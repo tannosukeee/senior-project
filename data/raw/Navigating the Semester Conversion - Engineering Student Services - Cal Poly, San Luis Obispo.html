@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head profile="http://www.w3.org/1999/xhtml/vocab">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><script type="text/javascript">(window.NREUM||(NREUM={})).init={ajax:{deny_list:["bam.nr-data.net"]}};(window.NREUM||(NREUM={})).loader_config={licenseKey:"4e34bbaf17",applicationID:"4513637",browserID:"4513646"};;/*! For license information please see nr-loader-rum-1.322.0.min.js.LICENSE.txt */
+(()=>{var e={8122(e,t,r){"use strict";r.d(t,{a:()=>i});var n=r(944);function i(e,t){try{if(!e||"object"!=typeof e)return(0,n.R)(3);if(!t||"object"!=typeof t)return(0,n.R)(4);const r=Object.create(Object.getPrototypeOf(t),Object.getOwnPropertyDescriptors(t)),a=0===Object.keys(r).length?e:r;for(let s in a)if(void 0!==e[s])try{if(null===e[s]){r[s]=null;continue}Array.isArray(e[s])&&Array.isArray(t[s])?r[s]=Array.from(new Set([...e[s],...t[s]])):e[s]instanceof Map||e[s]instanceof Set||e[s]instanceof Date||e[s]instanceof RegExp?r[s]=e[s]:"object"==typeof e[s]&&null!==t[s]&&"object"==typeof t[s]?r[s]=i(e[s],t[s]):r[s]=e[s]}catch(e){r[s]||(0,n.R)(1,e)}return r}catch(e){(0,n.R)(2,e)}}},2555(e,t,r){"use strict";r.d(t,{f:()=>s});var n=r(384),i=r(8122);const a={beacon:n.NT.beacon,errorBeacon:n.NT.errorBeacon,licenseKey:void 0,applicationID:void 0,sa:void 0,queueTime:void 0,applicationTime:void 0,ttGuid:void 0,user:void 0,account:void 0,product:void 0,extra:void 0,jsAttributes:{},userAttributes:void 0,atts:void 0,transactionName:void 0,tNamePlain:void 0};function s(e){try{return!!e.licenseKey&&!!e.errorBeacon&&!!e.applicationID}catch(e){return!1}}r.d(t,["D",0,e=>(0,i.a)(e,a)])},7699(e,t,r){"use strict";var n=r(860);const i={[n.K7.logging]:!0,[n.K7.genericEvents]:!0,[n.K7.jserrors]:!0,[n.K7.ajax]:!0};r.d(t,["It",0,1e6,"KC",0,i,"qh",0,"SESSION_ERROR"])},9324(e,t,r){"use strict";r.d(t,["xv",0,"1.322.0"])},981(e,t,r){"use strict";r.d(t,["R",0,{AJAX:"AjaxRequest",PA:"PageAction",UA:"UserAction",BP:"BrowserPerformance",WS:"WebSocket",SPV:"SecurityPolicyViolation",JSE:"JavaScriptError",LOG:"Log",PVE:"PageView",PVT:"PageViewTiming",SR:"SessionReplay",ST:"SessionTrace",BI:"BrowserInteraction"}])},6154(e,t,r){"use strict";var n=r(1863);const i="undefined"!=typeof window&&!!window.document,a="undefined"!=typeof WorkerGlobalScope&&("undefined"!=typeof self&&self instanceof WorkerGlobalScope&&self.navigator instanceof WorkerNavigator||"undefined"!=typeof globalThis&&globalThis instanceof WorkerGlobalScope&&globalThis.navigator instanceof WorkerNavigator),s=i?window:"undefined"!=typeof WorkerGlobalScope&&("undefined"!=typeof self&&self instanceof WorkerGlobalScope&&self||"undefined"!=typeof globalThis&&globalThis instanceof WorkerGlobalScope&&globalThis),o=Boolean("hidden"===s?.document?.visibilityState),c=""+s?.location,u=/iPad|iPhone|iPod/.test(s.navigator?.userAgent),d=u&&"undefined"==typeof SharedWorker,l=((()=>{const e=s.navigator?.userAgent?.match(/Firefox[/\s](\d+\.\d+)/);Array.isArray(e)&&e.length>=2&&e[1]})(),Date.now()-(0,n.t)());r.d(t,["OF",0,u,"RI",0,i,"WN",0,l,"bv",0,a,"gm",0,s,"m",0,c,"mw",0,o,"sb",0,d,"zk",0,()=>{const e=s?.performance?.getEntriesByType?.("navigation")?.[0];if(e&&e.responseStart>0&&e.responseStart<s.performance.now())return e}])},3241(e,t,r){"use strict";r.d(t,{W:()=>i});var n=r(6154);function i(e={}){try{n.gm.dispatchEvent(new CustomEvent("newrelic",{detail:e}))}catch(e){}}},1687(e,t,r){"use strict";r.d(t,{Ak:()=>o,Ze:()=>u,x3:()=>c});var n=r(3241),i=r(3606),a=r(860),s=r(2646);function o(e,t){if(!e)return;const r={staged:!1,priority:a.P3[t]||0};e.runtime.drainRegistry.get(t)||e.runtime.drainRegistry.set(t,r)}function c(e,t){if(!e)return;const r=e.runtime.drainRegistry;r&&(r.get(t)&&r.delete(t),l(e,t,!1),r.size&&d(e))}function u(e,t="feature",r=!1){if(e){if(!e.runtime.drainRegistry.get(t)||r)return l(e,t);e.runtime.drainRegistry.get(t).staged=!0,d(e)}}function d(e){if(!e)return;const t=Array.from(e.runtime.drainRegistry);t.every(([e,t])=>t.staged)&&(t.sort((e,t)=>e[1].priority-t[1].priority),t.forEach(([t])=>{e.runtime.drainRegistry.delete(t),l(e,t)}))}function l(e,t,r=!0){if(!e)return;const a=e.ee,o=i.i.handlers;if(a&&!a.aborted&&a.backlog&&o){if((0,n.W)({type:"lifecycle",name:"drain",feature:t}),r){const e=a.backlog[t],r=o[t];if(r){for(let t=0;e&&t<e.length;++t)f(e[t],r);Object.entries(r).forEach(([e,t])=>{Object.values(t||{}).forEach(t=>{t[0]?.on&&t[0].context()instanceof s.y&&!t[0].listeners(e).includes(t[1])&&t[0].on(e,t[1])})})}}a.isolatedBacklog||delete o[t],a.backlog[t]=null,a.emit("drain-"+t,[])}}function f(e,t){var r=e[1];Object.values(t[r]||{}).forEach(t=>{var r=e[0];if(t[0]===r){var n=t[1],i=e[3],a=e[2];n.apply(i,a)}})}},7836(e,t,r){"use strict";var n=r(384),i=r(8990),a=r(2646),s=r(5607);const o="nr@context:".concat(s.W),c=function e(t,r){var n={},s={},d={},l=!1;try{l=16===r.length&&u.initializedAgents?.[r]?.runtime.isolatedBacklog}catch(e){}var f={on:p,addEventListener:p,removeEventListener:function(e,t){var r=n[e];if(!r)return;for(var i=0;i<r.length;i++)r[i]===t&&r.splice(i,1)},emit:function(e,r,n,i,a){!1!==a&&(a=!0);if(c.aborted&&!i)return;t&&a&&t.emit(e,r,n);var o=g(n);m(e).forEach(e=>{e.apply(o,r)});var u=v()[s[e]];u&&u.push([f,e,r,o]);return o},get:h,listeners:m,context:g,buffer:function(e,t){const r=v();if(t=t||"feature",f.aborted)return;Object.entries(e||{}).forEach(([e,n])=>{s[n]=t,t in r||(r[t]=[])})},abort:function(){f._aborted=!0,Object.keys(f.backlog).forEach(e=>{delete f.backlog[e]})},isBuffering:function(e){return!!v()[s[e]]},debugId:r,backlog:l?{}:t&&"object"==typeof t.backlog?t.backlog:{},isolatedBacklog:l};return Object.defineProperty(f,"aborted",{get:()=>{let e=f._aborted||!1;return e||(t&&(e=t.aborted),e)}}),f;function g(e){return e&&e instanceof a.y?e:e?(0,i.I)(e,o,()=>new a.y(o)):new a.y(o)}function p(e,t){n[e]=m(e).concat(t)}function m(e){return n[e]||[]}function h(t){return d[t]=d[t]||e(f,t)}function v(){return f.backlog}}(void 0,"globalEE"),u=(0,n.Zm)();u.ee||(u.ee=c),r.d(t,["P",0,o,"ee",0,c])},2646(e,t,r){"use strict";r.d(t,{y:()=>n});class n{constructor(e){this.contextId=e}}},9908(e,t,r){"use strict";r.d(t,{d:()=>n,p:()=>i});var n=r(7836).ee.get("handle");function i(e,t,r,i,a){a?(a.buffer([e],i),a.emit(e,t,r)):(n.buffer([e],i),n.emit(e,t,r))}},3606(e,t,r){"use strict";r.d(t,{i:()=>a});var n=r(9908);a.on=s;var i=a.handlers={};function a(e,t,r,a){s(a||n.d,i,e,t,r)}function s(e,t,r,i,a){a||(a="feature"),e||(e=n.d);var s=t[a]=t[a]||{};(s[r]=s[r]||[]).push([e,i])}},3878(e,t,r){"use strict";function n(e,t){return{capture:e,passive:!1,signal:t}}function i(e,t,r=!1,i){window.addEventListener(e,t,n(r,i))}function a(e,t,r=!1,i){document.addEventListener(e,t,n(r,i))}r.d(t,{DD:()=>a,jT:()=>n,sp:()=>i})},5607(e,t,r){"use strict";const n=(0,r(9566).bz)();r.d(t,["W",0,n])},9566(e,t,r){"use strict";r.d(t,{LA:()=>s,bz:()=>a});var n=r(6154);function i(e,t){return e?15&e[t]:16*Math.random()|0}function a(){const e=n.gm?.crypto||n.gm?.msCrypto;let t,r=0;return e&&e.getRandomValues&&(t=e.getRandomValues(new Uint8Array(30))),"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".split("").map(e=>"x"===e?i(t,r++).toString(16):"y"===e?(3&i()|8).toString(16):e).join("")}function s(e){const t=n.gm?.crypto||n.gm?.msCrypto;let r,a=0;t&&t.getRandomValues&&(r=t.getRandomValues(new Uint8Array(e)));const s=[];for(var o=0;o<e;o++)s.push(i(r,a++).toString(16));return s.join("")}},2614(e,t,r){"use strict";r.d(t,["BB",0,18e5,"Wt",0,"NRBA_SESSION::","iL",0,{SAME_TAB:"same-tab",CROSS_TAB:"cross-tab"},"tS",0,{STARTED:"session-started",PAUSE:"session-pause",RESET:"session-reset",RESUME:"session-resume",UPDATE:"session-update"},"wk",0,144e5])},1863(e,t,r){"use strict";function n(){return Math.floor(performance.now())}r.d(t,{t:()=>n})},944(e,t,r){"use strict";r.d(t,{R:()=>i});var n=r(3241);function i(e,t){"function"==typeof console.debug&&(console.debug("New Relic Warning: https://github.com/newrelic/newrelic-browser-agent/blob/main/docs/warning-codes.md#".concat(e),t),(0,n.W)({drained:null,type:"data",name:"warn",feature:"warn",data:{code:e,secondary:t}}))}},8990(e,t,r){"use strict";r.d(t,{I:()=>i});var n=Object.prototype.hasOwnProperty;function i(e,t,r){if(n.call(e,t))return e[t];var i=r();if(Object.defineProperty&&Object.keys)try{return Object.defineProperty(e,t,{value:i,writable:!0,enumerable:!1}),i}catch(e){}return e[t]=i,i}},6389(e,t,r){"use strict";function n(e,t=500,r={}){const n=r?.leading||!1;let i;return(...r)=>{n&&void 0===i&&(e.apply(this,r),i=setTimeout(()=>{i=clearTimeout(i)},t)),n||(clearTimeout(i),i=setTimeout(()=>{e.apply(this,r)},t))}}function i(e){let t=!1;return(...r)=>{t||(t=!0,e.apply(this,r))}}r.d(t,{J:()=>i,s:()=>n})},1910(e,t,r){"use strict";r.d(t,{i:()=>a});var n=r(944);const i=new Map;function a(...e){return e.every(e=>{if(i.has(e))return i.get(e);const t="function"==typeof e?e.toString():"",r=t.includes("[native code]"),a=t.includes("nrWrapper");return r||a||(0,n.R)(64,e?.name||t),i.set(e,r),r})}},5289(e,t,r){"use strict";r.d(t,{GG:()=>s,Qr:()=>c,sB:()=>o});var n=r(3878),i=r(6389);function a(){return"undefined"==typeof document||"complete"===document.readyState}function s(e,t){if(a())return e();const r=(0,i.J)(e),s=setInterval(()=>{a()&&(clearInterval(s),r())},500);(0,n.sp)("load",r,t)}function o(e){if(a())return e();(0,n.DD)("DOMContentLoaded",e)}function c(e){if(a())return e();(0,n.sp)("popstate",e)}},384(e,t,r){"use strict";r.d(t,{Zm:()=>c,bQ:()=>d,dV:()=>u,pV:()=>l});var n=r(6154),i=r(1863),a=r(944),s=r(1910);const o={beacon:"bam.nr-data.net",errorBeacon:"bam.nr-data.net"};function c(){return n.gm.NREUM||(n.gm.NREUM={}),void 0===n.gm.newrelic&&(n.gm.newrelic=n.gm.NREUM),n.gm.NREUM}function u(){let e=c();return e.o||(e.o={ST:n.gm.setTimeout,SI:n.gm.setImmediate||n.gm.setInterval,CT:n.gm.clearTimeout,XHR:n.gm.XMLHttpRequest,REQ:n.gm.Request,EV:n.gm.Event,PR:n.gm.Promise,MO:n.gm.MutationObserver,FETCH:n.gm.fetch,WS:n.gm.WebSocket},(0,s.i)(...Object.values(e.o))),e}function d(e,t){let r=c();r.initializedAgents??={},t.initializedAt={ms:(0,i.t)(),date:new Date},r.initializedAgents[e]=t,2===Object.keys(r.initializedAgents).length&&(0,a.R)(69)}function l(){return function(){let e=c();const t=e.info||{};e.info={beacon:o.beacon,errorBeacon:o.errorBeacon,...t}}(),function(){let e=c();const t=e.init||{};e.init={...t}}(),u(),function(){let e=c();const t=e.loader_config||{};e.loader_config={...t}}(),c()}r.d(t,["NT",0,o])},2843(e,t,r){"use strict";r.d(t,{G:()=>a,u:()=>i});var n=r(3878);function i(e,t=!1,r,i){(0,n.DD)("visibilitychange",function(){if(t)return void("hidden"===document.visibilityState&&e());e(document.visibilityState)},r,i)}function a(e,t,r){(0,n.sp)("pagehide",e,t,r)}},9300(e,t,r){"use strict";r(860).K7.ajax;r.d(t,["mo",0,{NONE:"none",FAILURES:"failures",ALL:"all"}])},3969(e,t,r){"use strict";const n=r(860).K7.metrics;r.d(t,["TZ",0,n,"XG",0,"storeEventMetrics","xV",0,"storeSupportabilityMetrics"])},6630(e,t,r){"use strict";const n=r(860).K7.pageViewEvent;r.d(t,["T",0,n])},782(e,t,r){"use strict";const n=r(860).K7.pageViewTiming;r.d(t,["T",0,n])},4234(e,t,r){"use strict";r.d(t,{W:()=>i});var n=r(1687);class i{constructor(e,t){this.agentRef=e,this.ee=e?.ee,this.featureName=t,this.blocked=!1}deregisterDrain(){(0,n.x3)(this.agentRef,this.featureName)}}},7767(e,t,r){"use strict";var n=r(6154);r.d(t,["V",0,e=>n.RI&&!0===e?.privacy.cookies_enabled])},8362(e,t,r){"use strict";r.d(t,{d:()=>a});var n=r(9566),i=r(1741);class a extends i.W{agentIdentifier=(0,n.LA)(16)}},1741(e,t,r){"use strict";r.d(t,{W:()=>a});var n=r(944),i=r(4261);class a{#e(e,...t){if(this[e]!==a.prototype[e])return this[e](...t);(0,n.R)(35,e)}addPageAction(e,t){return this.#e(i.hG,e,t)}register(e){return this.#e(i.eY,e)}recordCustomEvent(e,t){return this.#e(i.fF,e,t)}setPageViewName(e,t){return this.#e(i.Fw,e,t)}setCustomAttribute(e,t,r){return this.#e(i.cD,e,t,r)}noticeError(e,t){return this.#e(i.o5,e,t)}setUserId(e,t=!1){return this.#e(i.Dl,e,t)}setApplicationVersion(e){return this.#e(i.nb,e)}setErrorHandler(e){return this.#e(i.bt,e)}addRelease(e,t){return this.#e(i.k6,e,t)}log(e,t){return this.#e("log",e,t)}start(){return this.#e("start")}finished(e){return this.#e(i.BL,e)}recordReplay(){return this.#e(i.CH)}pauseReplay(){return this.#e(i.Tb)}addToTrace(e){return this.#e(i.U2,e)}setCurrentRouteName(e){return this.#e(i.PA,e)}interaction(e){return this.#e(i.dT,e)}wrapLogger(e,t,r){return this.#e(i.Wb,e,t,r)}measure(e,t){return this.#e(i.V1,e,t)}consent(e){return this.#e(i.Pv,e)}}},4261(e,t,r){"use strict";r.d(t,["BL",0,"finished","CH",0,"recordReplay","Dl",0,"setUserId","Fw",0,"setPageViewName","PA",0,"setCurrentRouteName","Pv",0,"consent","Tb",0,"pauseReplay","U2",0,"addToTrace","V1",0,"measure","Wb",0,"wrapLogger","bt",0,"setErrorHandler","cD",0,"setCustomAttribute","dT",0,"interaction","eY",0,"register","fF",0,"recordCustomEvent","hG",0,"addPageAction","k6",0,"addRelease","nb",0,"setApplicationVersion","o5",0,"noticeError"])},1738(e,t,r){"use strict";r.d(t,{U:()=>l,Y:()=>d});var n=r(3241),i=r(9908),a=r(1863),s=r(944),o=r(3969),c=r(8362),u=r(860);function d(e,t,r,a){const d=a||r;!d||d[e]&&d[e]!==c.d.prototype[e]||(d[e]=function(){(0,i.p)(o.xV,["API/"+e+"/called"],void 0,u.K7.metrics,r.ee),(0,n.W)({drained:!!r.runtime?.activatedFeatures,type:"data",name:"api",feature:"api-"+e,data:{}});try{return t.apply(this,arguments)}catch(e){(0,s.R)(23,e)}})}function l(e,t,r,n,s){const o=e.info;null===r?delete o.jsAttributes[t]:o.jsAttributes[t]=r,(s||null===r)&&(0,i.p)("api-"+n,[(0,a.t)(),t,r],void 0,"session",e.ee)}},8374(e,t,r){r.nc=(()=>{try{return document?.currentScript?.nonce}catch(e){}return""})()},860(e,t,r){"use strict";const n="events",i="jserrors",a="browser/blobs",s="browser/logs",o={ajax:"ajax",genericEvents:"generic_events",jserrors:i,logging:"logging",metrics:"metrics",pageAction:"page_action",pageViewEvent:"page_view_event",pageViewTiming:"page_view_timing",sessionReplay:"session_replay",sessionTrace:"session_trace",softNav:"soft_navigations"},c={[o.pageViewEvent]:1,[o.pageViewTiming]:2,[o.metrics]:3,[o.jserrors]:4,[o.softNav]:5,[o.ajax]:6,[o.sessionTrace]:7,[o.sessionReplay]:8,[o.logging]:9,[o.genericEvents]:10},u={[o.pageViewEvent]:"rum",[o.pageViewTiming]:n,[o.ajax]:n,[o.softNav]:n,[o.metrics]:i,[o.jserrors]:i,[o.sessionTrace]:a,[o.sessionReplay]:a,[o.logging]:s,[o.genericEvents]:"ins"};r.d(t,["$J",0,u,"K7",0,o,"P3",0,c,"XX",0,i,"Yy",0,s,"df",0,a,"hg",0,"connect"])}};const t={};function r(n){const i=t[n];if(void 0!==i)return i.exports;const a=t[n]={exports:{}};return e[n](a,a.exports,r),a.exports}r.m=e,r.d=(e,t)=>{if(Array.isArray(t))for(var n=0;n<t.length;){var i=t[n++],a=t[n++];r.o(e,i)?0===a&&n++:0===a?Object.defineProperty(e,i,{enumerable:!0,value:t[n++]}):Object.defineProperty(e,i,{enumerable:!0,get:a})}else for(var i in t)r.o(t,i)&&!r.o(e,i)&&Object.defineProperty(e,i,{enumerable:!0,get:t[i]})},r.f={},r.e=e=>Promise.all(Object.keys(r.f).reduce((t,n)=>(r.f[n](e,t),t),[])),r.u=e=>"nr-rum-1.322.0.min.js",r.o=(e,t)=>Object.prototype.hasOwnProperty.call(e,t),(()=>{const e={},t="NRBA-1.322.0.PROD:";r.l=(n,i,a,s)=>{if(e[n])return void e[n].push(i);let o,c;if(void 0!==a){const e=document.getElementsByTagName("script");for(var u=0;u<e.length;u++){const r=e[u];if(r.getAttribute("src")==n||r.getAttribute("data-webpack")==t+a){o=r;break}}}if(!o){c=!0;var d={296:"sha512-/59P7qAoMYQDJAZerTRPChdYcdrlcoEAw2TwA1wz6Y0/XLmt3sblLI5JCXAuxG0YxsW7iqJzgrcO7NJWO58EfQ=="};o=document.createElement("script"),o.charset="utf-8",r.nc&&o.setAttribute("nonce",r.nc),o.setAttribute("data-webpack",t+a),o.src=n,0!==o.src.indexOf(window.location.origin+"/")&&(o.crossOrigin="anonymous"),d[s]&&(o.integrity=d[s])}e[n]=[i];const l=(t,r)=>{o.onerror=o.onload=null,clearTimeout(f);const i=e[n];if(delete e[n],o.parentNode?.removeChild(o),i?.forEach(e=>e(r)),t)return t(r)},f=setTimeout(l.bind(null,void 0,{type:"timeout",target:o}),12e4);o.onerror=l.bind(null,o.onerror),o.onload=l.bind(null,o.onload),c&&document.head.appendChild(o)}})(),r.r=e=>{Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},r.p="https://js-agent.newrelic.com/",(()=>{const e={374:0,840:0};r.f.j=(t,n)=>{let i=r.o(e,t)?e[t]:void 0;if(0!==i)if(i)n.push(i[2]);else{const a=new Promise((r,n)=>i=e[t]=[r,n]);n.push(i[2]=a);const s=r.p+r.u(t),o=new Error,c=n=>{if(r.o(e,t)&&(i=e[t],0!==i&&(e[t]=void 0),i)){const e=n&&("load"===n.type?"missing":n.type),r=n&&n.target&&n.target.src;o.message="Loading chunk "+t+" failed: ("+e+": "+r+")",o.name="ChunkLoadError",o.type=e,o.request=r,i[1](o)}};r.l(s,c,"chunk-"+t,t)}};const t=(t,n)=>{let[i,a,s]=n;var o,c,u=0;if(i.some(t=>0!==e[t])){for(o in a)r.o(a,o)&&(r.m[o]=a[o]);if(s)s(r)}for(t&&t(n);u<i.length;u++)c=i[u],r.o(e,c)&&e[c]&&e[c][0](),e[c]=0},n=self["webpackChunk:NRBA-1.322.0.PROD"]=self["webpackChunk:NRBA-1.322.0.PROD"]||[];n.forEach(t.bind(null,0)),n.push=t.bind(null,n.push.bind(n))})(),(()=>{"use strict";r(8374);var e=r(8362),t=r(860);const n=Object.values(t.K7);var i=r(384),a=r(1741);var s=r(2555),o=r(981);t.K7.genericEvents,o.R.PA,o.R.UA,o.R.BP;const c={RESOURCES:"experimental.resources",REGISTER:"register"};var u=r(9300);const d=e=>{if(!e||"string"!=typeof e)return!1;try{document.createDocumentFragment().querySelector(e)}catch{return!1}return!0};var l=r(2614),f=r(944),g=r(8122);const p="[data-nr-mask]",m=e=>(0,g.a)(e,(()=>{const e={feature_flags:[],experimental:{register:!1,resources:!1,iframe_bridge:!1,iframe_domains:[]},mask_selector:"*",block_selector:"[data-nr-block]",mask_input_options:{color:!1,date:!1,"datetime-local":!1,email:!1,month:!1,number:!1,range:!1,search:!1,tel:!1,text:!1,time:!1,url:!1,week:!1,textarea:!1,select:!1,password:!0}};return{ajax:{deny_list:void 0,block_internal:!0,enabled:!0,autoStart:!0,capture_payloads:u.mo.NONE},api:{register:{get enabled(){return e.feature_flags.includes(c.REGISTER)||e.experimental.register},set enabled(t){e.experimental.register=t},duplicate_data_to_container:!1,get allow_iframe_bridge(){return e.feature_flags.includes(c.IFRAME_BRIDGE)||e.experimental.iframe_bridge},set allow_iframe_bridge(t){e.experimental.iframe_bridge=t},get iframe_domains(){return e.experimental.iframe_domains},set iframe_domains(t){Array.isArray(t)?e.experimental.iframe_domains=t:(0,f.R)(1,t)}}},browser_consent_mode:{enabled:!1},distributed_tracing:{enabled:void 0,exclude_newrelic_header:void 0,cors_use_newrelic_header:void 0,cors_use_tracecontext_headers:void 0,allowed_origins:void 0},get feature_flags(){return e.feature_flags},set feature_flags(t){e.feature_flags=t},generic_events:{enabled:!0,autoStart:!0},harvest:{interval:30},jserrors:{enabled:!0,autoStart:!0},logging:{enabled:!0,autoStart:!0},metrics:{enabled:!0,autoStart:!0},obfuscate:void 0,page_action:{enabled:!0},page_view_event:{enabled:!0,autoStart:!0},page_view_timing:{enabled:!0,autoStart:!0},performance:{capture_marks:!1,capture_measures:!1,capture_detail:!0,resources:{get enabled(){return e.feature_flags.includes(c.RESOURCES)||e.experimental.resources},set enabled(t){e.experimental.resources=t},asset_types:[],first_party_domains:[],ignore_newrelic:!0}},privacy:{cookies_enabled:!0},proxy:{assets:void 0,beacon:void 0},session:{expiresMs:l.wk,inactiveMs:l.BB},session_replay:{autoStart:!0,enabled:!1,preload:!1,sampling_rate:10,error_sampling_rate:100,collect_fonts:!1,inline_images:!1,fix_stylesheets:!0,mask_all_inputs:!0,get mask_text_selector(){return e.mask_selector},set mask_text_selector(t){d(t)?e.mask_selector="".concat(t,",").concat(p):""===t||null===t?e.mask_selector=p:(0,f.R)(5,t)},get block_class(){return"nr-block"},get ignore_class(){return"nr-ignore"},get mask_text_class(){return"nr-mask"},get block_selector(){return e.block_selector},set block_selector(t){d(t)?e.block_selector+=",".concat(t):""!==t&&(0,f.R)(6,t)},get mask_input_options(){return e.mask_input_options},set mask_input_options(t){t&&"object"==typeof t?e.mask_input_options={...t,password:!0}:(0,f.R)(7,t)}},session_trace:{enabled:!0,autoStart:!0},soft_navigations:{enabled:!0,autoStart:!0},ssl:void 0,user_actions:{enabled:!0,elementAttributes:["id","className","tagName","type"]},web_sockets:{enabled:!1}}})());var h=r(6154),v=r(9324);let b=0;const y={buildEnv:"PROD",distMethod:"CDN",version:v.xv,originTime:h.WN},_={consented:!1},w={activatedFeatures:void 0,appMetadata:{},configured:!1,get consented(){return this.session?.state?.consent||_.consented},set consented(e){_.consented=e},customTransaction:void 0,denyList:[],disabled:!1,drainRegistry:new Map,connector:void 0,harvester:void 0,v2Target:void 0,isolatedBacklog:!1,isRecording:!1,loaderType:void 0,maxBytes:3e4,obfuscator:void 0,onerror:void 0,ptid:void 0,releaseIds:{},session:void 0,timeKeeper:void 0,registeredEntities:[],jsAttributesMetadata:{bytes:0},get harvestCount(){return++b},listeningForIframeMessages:!1},R="BA";var A=r(7836),x=r(3241);const E={accountID:void 0,trustKey:void 0,agentID:void 0,licenseKey:void 0,applicationID:void 0,xpid:void 0};var S=r(9908);const k="newrelic-iframe-";function T(e,t={},n,o){let{init:c,info:u,loader_config:d,runtime:l={},exposed:f=!0}=t;if(!u){const e=(0,i.pV)();c=e.init,u=e.info,d=e.loader_config}var p;e.init=m(c||{}),e.loader_config=(p=d||{},(0,g.a)(p,E)),u.jsAttributes??={},h.bv&&(u.jsAttributes.isWorker=!0),e.info=(0,s.D)(u);const v=e.init;e.runtime??=(e=>{const t=(0,g.a)(e,w),r=Object.keys(y).reduce((e,t)=>(e[t]={value:y[t],writable:!1,configurable:!0,enumerable:!0},e),{});return Object.defineProperties(t,r)})(l),e.runtime.v2Target??={type:R,instance:e.agentIdentifier,get id(){return e.runtime.appMetadata?.agents?.[0]?.entityGuid},get attributes(){return{"entity.guid":this.id,appId:e.info.applicationID}}},v.proxy.assets&&(e=>{const t=e.startsWith("http");e+="/",r.p=t?e:"https://"+e})(v.proxy.assets),e.runtime.configured||(Object.defineProperty(e,"beacons",{get:()=>[e.info.beacon,e.info.errorBeacon,e.init.proxy.assets,e.init.proxy.beacon].filter(Boolean)}),Object.defineProperty(e.runtime,"denyList",{get:()=>[...e.init.ajax.deny_list||[],...e.init.ajax.block_internal?e.beacons:[]]}),e.runtime.ptid=e.agentIdentifier,function(e){const t=(0,i.pV)();Object.getOwnPropertyNames(a.W.prototype).forEach(r=>{const n=a.W.prototype[r];if("function"!=typeof n||"constructor"===n)return;let i=t[r];e[r]&&!1!==e.exposed&&"micro-agent"!==e.runtime?.loaderType&&(t[r]=(...t)=>{const n=e[r](...t);return i?i(...t):n})})}(e),e.runtime.loaderType=n,e.ee=A.ee.get(e.agentIdentifier),e.exposed=f,(0,x.W)({drained:!!e.runtime.activatedFeatures,type:"lifecycle",name:"initialize",feature:void 0,data:e.config}),e.init.api.register.allow_iframe_bridge&&h.gm.addEventListener("message",t=>{"string"==typeof t.data?.type&&t.data.type.startsWith(k)&&(0,S.p)("iframe-message",[t],void 0,"IFRAME",e.ee)}),e.runtime.configured=!0)}var j=r(1863),P=r(4261),N=r(1738);var O=r(1687),M=r(4234),I=r(5289),D=r(7767);function V(e){return!!(0,i.dV)().o.MO&&(0,D.V)(e)&&!0===e?.session_trace.enabled}var W=r(6389),B=r(7699);const C=new WeakSet,K=new WeakMap;class U extends M.W{constructor(e,t){super(e,t),this.abortHandler=void 0,this.featAggregate=void 0,this.loadedSuccessfully=void 0,this.onAggregateImported=new Promise(e=>{this.loadedSuccessfully=e}),this.deferred=Promise.resolve(),!1===e.init[this.featureName].autoStart?this.deferred=new Promise((t,r)=>{this.ee.on("manual-start-all",(0,W.J)(()=>{(0,O.Ak)(e,this.featureName),t()}))}):(0,O.Ak)(e,t)}importAggregator(e,t,n={}){if(this.featAggregate)return;const i=async()=>{if(await this.deferred,this.#t(e),!(0,s.f)(e.info))return(0,f.R)(43),e.ee.abort(),void this.loadedSuccessfully(!1);try{await async function(e,t,n){if(K.has(e))return K.get(e);const i=(async()=>{if((0,D.V)(e.init))try{const{setupAgentSession:t}=await r.e(296).then(r.bind(r,1768));t(e)}catch(e){(0,f.R)(20,e),t.emit("internal-error",[e]),(0,S.p)(B.qh,[e],void 0,n,t)}if(e.init.api.register.allow_iframe_bridge)try{const{setupIframeMFEMessageListener:t}=await Promise.resolve().then(function(){const e=new Error("Cannot find module '../../loaders/configure/iframe-message-handler'");throw e.code="MODULE_NOT_FOUND",e});t(e)}catch(e){(0,f.R)(23,e)}const[{Connector:i},{Harvester:a}]=await Promise.all([r.e(296).then(r.bind(r,6589)),r.e(296).then(r.bind(r,5237))]);e.runtime.connector=new i(e),e.runtime.harvester=new a(e);const s=Object.values(e.features).filter(t=>e.runtime.drainRegistry.has(t.featureName));Promise.all(s.map(e=>e.onAggregateImported)).then(()=>e.runtime.harvester.startTimer())})();K.set(e,i),await i}(e,this.ee,this.featureName)}catch(e){return(0,f.R)(79,e),this.ee.abort(),void this.loadedSuccessfully(!1)}try{if(!this.#r(this.featureName,e.runtime.session,e.init))return this.abortHandler?.(),(0,O.Ze)(this.agentRef,this.featureName),void this.loadedSuccessfully(!1);const{Aggregate:r}=await t();this.featAggregate=new r(e,n),e.runtime.harvester.initializedAggregates.push(this.featAggregate),this.loadedSuccessfully(!0)}catch(e){(0,f.R)(34,e),this.abortHandler?.(),(0,O.Ze)(this.agentRef,this.featureName,!0),this.loadedSuccessfully(!1)}};h.RI?(0,I.GG)(()=>i(),!0):i()}#r(e,r,n){if(this.blocked)return!1;switch(e){case t.K7.sessionReplay:return V(n)&&!!r;case t.K7.sessionTrace:return!!r;default:return!0}}#t(e){if(!C.has(e)&&(C.add(e),!(0,s.f)(e.info))){const t=(0,i.pV)();let r={...t.info?.jsAttributes};try{r={...r,...e.info?.jsAttributes}}catch(e){}T(e,{...t,info:{...t.info,jsAttributes:r},runtime:e.runtime},e.runtime.loaderType)}}}var L=r(6630);class F extends U{static featureName=L.T;constructor(e){var t;super(e,L.T),this.setupInspectionEvents(),t=e,(0,N.Y)(P.Fw,function(e,r){"string"==typeof e&&("/"!==e.charAt(0)&&(e="/"+e),t.runtime.customTransaction=(r||"http://custom.transaction")+e,(0,S.p)("api-"+P.Fw,[(0,j.t)()],void 0,void 0,t.ee))},t),this.importAggregator(e,()=>e.init.feature_flags.includes("rum_v2")?r.e(296).then(r.bind(r,908)):r.e(296).then(r.bind(r,7927)))}setupInspectionEvents(){const e=(e,t)=>{e&&(0,x.W)({timeStamp:e.timeStamp,loaded:"complete"===e.target.readyState,type:"window",name:t,data:e.target.location+""})};(0,I.sB)(t=>{e(t,"DOMContentLoaded")}),(0,I.GG)(t=>{e(t,"load")}),(0,I.Qr)(t=>{e(t,"navigate")}),this.ee.on(l.tS.UPDATE,(e,t)=>{(0,x.W)({type:"lifecycle",name:"session",data:t})})}}class G extends e.d{constructor(e){var t;(super(),h.gm)?(this.features={},(0,i.bQ)(this.agentIdentifier,this),this.desiredFeatures=new Set(e.features||[]),this.desiredFeatures.add(F),T(this,e,e.loaderType||"agent"),t=this,(0,N.Y)(P.cD,function(e,r,n=!1){if("string"==typeof e){if(["string","number","boolean"].includes(typeof r)||null===r)return(0,N.U)(t,e,r,P.cD,n);(0,f.R)(40,typeof r)}else(0,f.R)(39,typeof e)},t),function(e){(0,N.Y)(P.Dl,function(t,r=!1){if("string"!=typeof t&&null!==t)return void(0,f.R)(41,typeof t);const n=e.info.jsAttributes["enduser.id"];r&&null!=n&&n!==t?(0,S.p)("api-setUserIdAndResetSession",[t],void 0,"session",e.ee):(0,N.U)(e,"enduser.id",t,P.Dl,!0)},e)}(this),function(e){(0,N.Y)(P.nb,function(t){if("string"==typeof t||null===t)return(0,N.U)(e,"application.version",t,P.nb,!1);(0,f.R)(42,typeof t)},e)}(this),function(e){(0,N.Y)("start",function(){e.ee.emit("manual-start-all")},e)}(this),function(e){(0,N.Y)(P.Pv,function(t=!0){if("boolean"==typeof t){if((0,S.p)("api-"+P.Pv,[t],void 0,"session",e.ee),e.runtime.consented=t,t){const t=e.features.page_view_event;t.onAggregateImported.then(e=>{const r=t.featAggregate;e&&!r.sentRum&&r.sendRum?.()})}}else(0,f.R)(65,typeof t)},e)}(this),this.run()):(0,f.R)(21)}get config(){return{info:this.info,init:this.init,loader_config:this.loader_config,runtime:this.runtime}}get api(){return this}run(){try{const e=function(e){const t={};return n.forEach(r=>{t[r]=!!e[r]?.enabled}),t}(this.init),r=[...this.desiredFeatures],i=this.init.feature_flags.includes("rum_v2");r.sort((e,r)=>t.P3[e.featureName]-t.P3[r.featureName]),r.forEach(r=>{if(!e[r.featureName]&&(i||r.featureName!==t.K7.pageViewEvent))return;const n=function(e){switch(e){case t.K7.ajax:return[t.K7.jserrors];case t.K7.sessionTrace:return[t.K7.ajax,t.K7.pageViewEvent];case t.K7.sessionReplay:return[t.K7.sessionTrace];case t.K7.pageViewTiming:return[t.K7.pageViewEvent];default:return[]}}(r.featureName).filter(e=>!(e in this.features));n.length>0&&(0,f.R)(36,{targetFeature:r.featureName,missingDependencies:n}),this.features[r.featureName]=new r(this)})}catch(e){(0,f.R)(22,e);for(const e in this.features)this.features[e].abortHandler?.();const t=(0,i.Zm)();delete t.initializedAgents[this.agentIdentifier]?.features,delete this.sharedAggregator;return t.ee.get(this.agentIdentifier).abort(),!1}}}var H=r(2843),z=r(782);class Y extends U{static featureName=z.T;constructor(e){super(e,z.T),h.RI&&((0,H.u)(()=>(0,S.p)("docHidden",[(0,j.t)()],void 0,z.T,this.ee),!0),(0,H.G)(()=>(0,S.p)("winPagehide",[(0,j.t)()],void 0,z.T,this.ee)),this.importAggregator(e,()=>r.e(296).then(r.bind(r,9981))))}}var Z=r(3969);class q extends U{static featureName=Z.TZ;constructor(e){super(e,Z.TZ),this.importAggregator(e,()=>r.e(296).then(r.bind(r,9623)))}}new G({features:[F,Y,q],loaderType:"lite"})})()})();</script>
+<link rel="shortcut icon" href="https://eadvise.calpoly.edu/sites/all/themes/cpstandard_r/common/images_html/favicon.ico" type="image/vnd.microsoft.icon" />
+<meta http-equiv="content-language" content="en" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="initial-scale=1" />
+<meta name="description" content="Starting in Fall 2026, our academic calendar will shift to a semester system. We understand that changes like this may bring questions, and this website will serve as your primary resource for everything related to the College of Engineering&#039;s transition—planning, updates, resources, advising, and more." />
+<link rel="canonical" href="https://eadvise.calpoly.edu/semester-conversion-ceng-transition" />
+<meta property="og:site_name" content="Engineering Student Services" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://eadvise.calpoly.edu/semester-conversion-ceng-transition" />
+<meta property="og:title" content="Navigating the Semester Conversion | Engineering Student Services" />
+<meta property="og:description" content="Starting in Fall 2026, our academic calendar will shift to a semester system. We understand that changes like this may bring questions, and this website will serve as your primary resource for everything related to the College of Engineering&#039;s transition—planning, updates, resources, advising, and more." />
+<meta name="dcterms.title" content="Navigating the Semester Conversion | Engineering Student Services" />
+<meta name="dcterms.description" content="Starting in Fall 2026, our academic calendar will shift to a semester system. We understand that changes like this may bring questions, and this website will serve as your primary resource for everything related to the College of Engineering&#039;s transition—planning, updates, resources, advising, and more." />
+<meta name="dcterms.type" content="Text" />
+<meta name="dcterms.format" content="text/html" />
+  <title>Navigating the Semester Conversion - Engineering Student Services - Cal Poly, San Luis Obispo</title>
+  <style type="text/css" media="all">
+@import url("https://eadvise.calpoly.edu/modules/system/system.base.css?tj7pvo");
+@import url("https://eadvise.calpoly.edu/modules/system/system.menus.css?tj7pvo");
+@import url("https://eadvise.calpoly.edu/modules/system/system.messages.css?tj7pvo");
+@import url("https://eadvise.calpoly.edu/modules/system/system.theme.css?tj7pvo");
+</style>
+<style type="text/css" media="all">
+@import url("https://eadvise.calpoly.edu/modules/aggregator/aggregator.css?tj7pvo");
+@import url("https://eadvise.calpoly.edu/modules/comment/comment.css?tj7pvo");
+@import url("https://eadvise.calpoly.edu/modules/field/theme/field.css?tj7pvo");
+@import url("https://eadvise.calpoly.edu/modules/node/node.css?tj7pvo");
+@import url("https://eadvise.calpoly.edu/modules/search/search.css?tj7pvo");
+@import url("https://eadvise.calpoly.edu/modules/user/user.css?tj7pvo");
+@import url("https://eadvise.calpoly.edu/sites/all/modules/views/css/views.css?tj7pvo");
+@import url("https://eadvise.calpoly.edu/sites/all/modules/ckeditor/css/ckeditor.css?tj7pvo");
+</style>
+<style type="text/css" media="all">
+@import url("https://eadvise.calpoly.edu/sites/all/modules/ctools/css/ctools.css?tj7pvo");
+@import url("https://eadvise.calpoly.edu/sites/all/modules/tableofcontents/tableofcontents.css?tj7pvo");
+</style>
+<link type="text/css" rel="stylesheet" href="//fonts.googleapis.com/css?family=Open+Sans:400,600%7CVollkorn:400italic,400" media="all" />
+<style type="text/css" media="all">
+@import url("https://eadvise.calpoly.edu/sites/all/themes/cpstandard_r/common/css/cp_style.min.css?tj7pvo");
+@import url("https://eadvise.calpoly.edu/sites/all/themes/cpstandard_r/common/css/font-awesome.min.css?tj7pvo");
+@import url("https://eadvise.calpoly.edu/sites/all/themes/cpstandard_r/common/css/jquery-ui.min.css?tj7pvo");
+@import url("https://eadvise.calpoly.edu/sites/all/themes/cpstandard_r/css/cp_custom.css?tj7pvo");
+@import url("https://eadvise.calpoly.edu/sites/all/themes/cpstandard_r/css/honeypot.css?tj7pvo");
+</style>
+<style type="text/css" media="print">
+@import url("https://eadvise.calpoly.edu/sites/all/themes/cpstandard_r/common/css/cp_print.min.css?tj7pvo");
+</style>
+  <script type="text/javascript" src="https://eadvise.calpoly.edu/sites/eadvise.calpoly.edu/files/js/js_YD9ro0PAqY25gGWrTki6TjRUG8TdokmmxjfqpNNfzVU.js"></script>
+<script type="text/javascript" src="https://eadvise.calpoly.edu/sites/eadvise.calpoly.edu/files/js/js_-zpHfuGV_8VVwgRhy2PKeQaVJAtxKrM3J3ALmgmc1PQ.js"></script>
+<script type="text/javascript" src="https://eadvise.calpoly.edu/sites/eadvise.calpoly.edu/files/js/js_Koy9SwiUJmXG6zyo7C_1eqnqg3wjiLSjat9vhI0EoTw.js"></script>
+<script type="text/javascript">
+//<![CDATA[
+jQuery.extend(Drupal.settings, {"basePath":"\/","pathPrefix":"","setHasJsCookie":0,"ajaxPageState":{"theme":"cpstandard_r","theme_token":"MtPE13-lyUV23WzEtmAXK6ZCfaX5YBt4J-FRu8QO85M","js":{"misc\/jquery.js":1,"misc\/jquery-extend-3.4.0.js":1,"misc\/jquery-html-prefilter-3.5.0-backport.js":1,"misc\/jquery.once.js":1,"misc\/drupal.js":1,"sites\/all\/modules\/tableofcontents\/jquery.scrollTo-min.js":1,"sites\/all\/modules\/tableofcontents\/jquery.localscroll-min.js":1,"sites\/all\/modules\/tableofcontents\/tableofcontents.js":1,"sites\/all\/themes\/cpstandard_r\/common\/js\/jquery-1.11.3.min.js":1,"sites\/all\/themes\/cpstandard_r\/common\/js\/jquery-ui.min.js":1,"sites\/all\/themes\/cpstandard_r\/common\/js\/noconflict.js":1,"sites\/all\/themes\/cpstandard_r\/common\/js\/calpoly.min.js":1,"sites\/all\/themes\/cpstandard_r\/common\/js\/_accordion.js":1},"css":{"modules\/system\/system.base.css":1,"modules\/system\/system.menus.css":1,"modules\/system\/system.messages.css":1,"modules\/system\/system.theme.css":1,"modules\/aggregator\/aggregator.css":1,"modules\/comment\/comment.css":1,"modules\/field\/theme\/field.css":1,"modules\/node\/node.css":1,"modules\/search\/search.css":1,"modules\/user\/user.css":1,"sites\/all\/modules\/views\/css\/views.css":1,"sites\/all\/modules\/ckeditor\/css\/ckeditor.css":1,"sites\/all\/modules\/ctools\/css\/ctools.css":1,"sites\/all\/modules\/tableofcontents\/tableofcontents.css":1,"\/\/fonts.googleapis.com\/css?family=Open+Sans:400,600%7CVollkorn:400italic,400":1,"sites\/all\/themes\/cpstandard_r\/common\/css\/cp_style.min.css":1,"sites\/all\/themes\/cpstandard_r\/common\/css\/font-awesome.min.css":1,"sites\/all\/themes\/cpstandard_r\/common\/css\/jquery-ui.min.css":1,"sites\/all\/themes\/cpstandard_r\/css\/cp_custom.css":1,"sites\/all\/themes\/cpstandard_r\/css\/honeypot.css":1,"sites\/all\/themes\/cpstandard_r\/common\/css\/cp_print.min.css":1}},"tableOfContents":{"boxSettings":{"hideText":"hide","showText":"show"}}});
+//]]>
+</script>
+  <!-- Global Site Tag (gtag.js) - Google Analytics -->
+<!-- Google Analytics - contact Cal Poly University Marketing for access to GA data -->
+<!-- GTM / Contact UCM -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-TKZNRR2');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CY2GPTVZY7"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag() {window.dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-CY2GPTVZY7'); </script>
+<!-- End GA gtag -->
+<!-- Slate / Contact SEM -->
+<script async="async" src="https://connect.calpoly.edu/ping">/**/</script>
+<!-- End Slate -->
+</head>
+
+<body class="html not-front not-logged-in no-sidebars page-node page-node- page-node-96 node-type-page" >
+    <!--Header Content for Analytics-->
+  <div id="header-blocks" class="region region-header-content">
+        <div id="block-block-7" class="block block-block " >
+<p><br /><!-- Add your analytics script here e.g. Google Analytics --><!-- If you don't want to use analytics, just ignore this block --></p></div>
+
+  </div>
+
+<div id="wrapper">
+
+  <header>
+    <div id="accessibilityNav"><ul><li><a href="#topH1" id="skip" title="skip to content">Skip to Content</a></li><li><a href="https://www.calpoly.edu/help.html" id="helpLink" title="help">?</a></li></ul></div>    <div id="audienceNav"></div>    <hr>
+    <div id="myCalPolyNav"><a href="https://my.calpoly.edu" id="login" title="my CalPoly login">my CalPoly login</a></div>    <div id="utilityNav"><ul><li id="contact"><a href="https://eadvise.calpoly.edu/about-us" title="">Contact</a></li>
+<li id="maps"><a href="https://maps.calpoly.edu/" title="">Maps</a></li>
+<li id="searchli"><div id="search"><form method="get" title="Search Form" action="https://www.calpoly.edu/search/?q=">
+	<div>
+		<input id="searchField" type="text" maxlength="256" placeholder="Search" title="Search this site" name="q" alt="Search Text" />
+		<input id="searchSubmit" type="image" name="submit" title="Submit Search Query" alt="Go" src="/sites/all/themes/cpstandard_r/common/images_html/header/search-arrow.png" />
+	</div>
+</form></div></li></ul></div>
+    <div id="headerContent">
+      <div id="headerTop">
+        <div id="cplogo">
+          <a href="https://www.calpoly.edu/" >
+            <img title="Go to Cal Poly Home" alt="Cal Poly" src="/sites/all/themes/cpstandard_r/common/images_html/header/cplogo.svg">
+          </a>
+        </div>
+
+        <div id="mobileNavDept">
+          <div id="mobileIcons">
+          </div>
+        </div>
+      </div>
+
+      <div id="mobileNav">
+        <ul id="mobileMenu" style="display: none;">
+        </ul>
+        <ul id="mobileSearch" style="display: none;"><li id="searchli"><div id="search"><form method="get" title="Search Form" action="https://www.calpoly.edu/search/?q=">
+	<div>
+		<input id="searchField" type="text" maxlength="256" placeholder="Search" title="Search this site" name="q" alt="Search Text" />
+		<input id="searchSubmit" type="image" name="submit" title="Submit Search Query" alt="Go" src="/sites/all/themes/cpstandard_r/common/images_html/header/search-arrow.png" />
+	</div>
+</form></div></li></ul>
+      </div><!-- end #mobileNav -->
+
+      <div id="headerBottom">
+        <div id="deptName"><h2><a href="/">Engineering Student Services</a></h2><h3><a href="https://engineering.calpoly.edu/">Cal Poly College of Engineering</a></h3></div>
+      </div>
+    </div>
+        </header>
+
+  <nav>
+    <!-- cp template ver 6.0 -->
+<ul id="cpUl">
+
+   <li id="meetwithusTab"><a href="/meet-with-us">Meet With Us</a>
+   <div class="largeNav" id="meetwithusNav">
+			<div>
+           	<h2><a href="/meet-with-us">Meet With Us (Click Here!)</a></h2>
+</div>
+ <div class="largeNavRight">
+<p class=":&quot;imageCaptionRight&quot;">
+											   <a href="/meet-with-us"><img src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/images/Team%20Photo_0.jpg" alt="Engineering Student Services Team"> </p>   <p>Engineering Student Services Team</p> <div class="clear"></div>
+
+<a href="javascript:;" class="largeNavClose" tabindex="2">CLOSE MENU</a><div class="largeNavRight">
+           </div>
+
+           </div>
+
+
+			   <li id="MajorsTab"><a href="/Majors">Majors</a>
+   <div class="largeNav" id="MajorsNav">
+			<div>
+
+
+           </div>
+
+           <div class="largeNavRight">
+               <div>
+				   <h3><span>Learn More About:</span></h3>
+
+
+
+
+           	<ul>
+				<li><a href="/majors/Aerospace-Engineering">Aerospace Engineering</a></li>
+				<li><a href="/majors/Biomedical-Engineering">Biomedical Engineering</a></li>
+				<li><a href="/majors/Civil-Engineering">Civil Engineering</a></li>
+				<li><a href="/majors/Computer-Engineering">Computer Engineering</a></li>
+<li><a href="/majors/Computer-Science">Computer Science</a></li>
+<li><a href="/majors/Electrical-Engineering">Electrical Engineering</a></li>
+<li><a href="/majors/Environmental-Engineering">Environmental Engineering</a></li>
+<li><a href="/majors/General-Engineering">General Engineering</a></li>
+<li><a href="/majors/Industrial-Engineering">Industrial Engineering</a></li>
+<li><a href="/majors/Manufacturing-Engineering">Manufacturing Engineering</a></li>
+<li><a href="/majors/Materials-Engineering">Materials Engineering</a></li>
+                <li><a href="/majors/Mechanical-Engineering">Mechanical Engineering</a></li>
+                <li><a href="/majors/Software-Engineering">Software Engineering</a></li></ul>
+               </div>
+
+
+
+
+               </div>
+
+
+
+   <li id="minorsTab"><a href="/minors">Minors</a>
+   <div class="largeNav" id="minorsNav">
+			<div>
+
+
+           </div>
+
+           <div class="largeNavRight">
+               <div>
+				   <h3><span>Learn More About:</span></h3>
+           	<ul>
+				<li><a href="/minors/computer-science">Computer Science Minor</a></li>
+				<li><a href="/minors/computing-for-interactive-arts">Computing for Interactive Arts Minor</a></li>
+<li><a href="https://statistics.calpoly.edu/data-science-minor">Cross Disciplinary Studies Minor in Data Science</a></li>
+
+               </ul>
+               </div>
+
+
+
+		</div>
+
+   <li id="flowchartsTab"><a href="/flowcharts">Flowcharts</a>
+   <div class="largeNav" id="aboutusNav">
+			<div>
+           	<h2><a href="/flowcharts">Flowcharts (Click Here!)</a></h2>
+</div>
+ <div class="largeNavRight">
+<p class=":&quot;imageCaptionRight&quot;">
+											   <a href="/flowcharts"><img src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/images/ESS%20Team%20Website_1.jpg" alt="Engineering Student Services Team"> </p>   <p>Engineering Student Services Team</p> <div class="clear"></div>
+
+<a href="javascript:;" class="largeNavClose" tabindex="2">CLOSE MENU</a><div class="largeNavRight">
+           </div>
+
+           </div>
+
+      </li>
+   <li id="semesterTab"><a href="/semester-conversion-ceng">Semester Conversion</a>
+   <div class="largeNav" id="aboutusNav">
+			<div>
+           	<h2><a href="/semester-conversion-ceng-transition">Semester Conversion (Click Here!)</a></h2>
+           </div>
+ <div class="largeNavRight">
+<p class=":&quot;imageCaptionRight&quot;">
+											   <a href="/semester-conversion-ceng"><img src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/images/COM%20Mega%20Nav%20Photo.jpg" alt="Changing Majors"> </p>   <p>Semester Conversion</p> <div class="clear"></div>
+
+<a href="javascript:;" class="largeNavClose" tabindex="2">CLOSE MENU</a><div class="largeNavRight">
+           </div>
+               </div>
+
+
+
+           </div>
+	      </li>
+   <li id="changingmajorsTab"><a href="/changing-majors">Changing Majors</a>
+   <div class="largeNav" id="aboutusNav">
+			<div>
+           	<h2><a href="/changing-majors">Changing Majors (Click Here!)</a></h2>
+           </div>
+ <div class="largeNavRight">
+<p class=":&quot;imageCaptionRight&quot;">
+											   <a href="/changing-majors"><img src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/images/COM%20Mega%20Nav%20Photo.jpg" alt="Changing Majors"> </p>   <p>Changing Majors</p> <div class="clear"></div>
+
+<a href="javascript:;" class="largeNavClose" tabindex="2">CLOSE MENU</a><div class="largeNavRight">
+           </div>
+               </div>
+
+
+
+           </div>
+ <li id="policiesandformsTab"><a href="/policiesandforms">Policies</a>
+   <div class="largeNav" id="minorsNav">
+			<div>
+
+
+           </div>
+
+           <div class="largeNavRight">
+               <div>
+				   <h3><span>Policies:</span></h3>
+           	<ul>
+				<li><a href="/policies-and-forms/academic-probation-and-disqualification">Academic Probation and Disqualification</a></li>
+				<li><a href="https://registrar.calpoly.edu/repeats">Repeating a Course</a></li>
+<li><a href="/policies-and-forms/double-majors">Double Majors</a></li>
+<li><a href="/policies-and-forms/credit-no-credit">Credit/No Credit</a></li>
+<li><a href="/policies-and-forms/permission-numbers">Permission Numbers</a></li>
+<li><a href="/policies-and-forms/CPT">Curricular Practical Training (CPT)</a></li>
+
+               </ul>
+               </div>
+	<div>
+				   <h3><span>Forms:</span></h3>
+           	<ul>
+				<li><a href="https://registrar.calpoly.edu/registrar_forms">Forms Available at the Office of the Registrar</a></li>
+				<li><a href="https://registrar.calpoly.edu/drops-withdraws-and-leaves">Drops, Withdraws, and Leaves</a></li>
+
+               </ul>
+               </div>
+
+
+           </div>
+   </div>
+   </li>
+   <li id="transferstudentsTab"><a href="/transfer-students">Transfers</a>
+   <div class="largeNav" id="aboutusNav">
+			<div>
+           	<h2><a href="/transfer-students">Transfer Students (Click Here!)</a></h2>
+           </div>
+ <div class="largeNavRight">
+<p class=":&quot;imageCaptionRight&quot;">
+											   <a href="/transfer-students"><img src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/images/Transfer%20Picture_0.JPG" alt="Transfer Students"> </p>   <p>Transfer Students</p> <div class="clear"></div>
+
+<a href="javascript:;" class="largeNavClose" tabindex="2">CLOSE MENU</a><div class="largeNavRight">
+           </div>
+
+           </div>
+  <li id="formerstudentsTab"><a href="/former-students">Former Students</a>
+   <div class="largeNav" id="minorsNav">
+			<div>
+
+
+           </div>
+
+           <div class="largeNavRight">
+               <div>
+				   <h3><span>Learn More About the Process for:</span></h3>
+           	<ul>
+				<li><a href="https://www.calpoly.edu/returning-students" target="_blank">Returning Students in Good Standing</a></li>
+				<li><a href="/Former-Students/Not-In-Good-Standing">Returning Students Not in Good Standing</a></li>
+<li><a href="/Former-Students/16-Units-Or-Less">Returning Students with 16 Units or Less to Complete Degree</a></li>
+
+               </ul>
+               </div>
+
+
+
+           </div>
+
+</ul>  </nav>
+
+
+
+  <!-- Old Breadcrumb Processing -->
+    <div id="breadcrumb"><a href="/">Home</a> : Navigating the Semester Conversion</div>
+
+    <main id="mainColFull">
+      <a id="topH1"></a>
+                  <div id="contentLine"></div>
+      <!-- Old Page Title Processing
+              <h1 class="page-title"></h1>
+            -->
+
+      <div id="mainLeftFull"><div id="contentHeader"><h1 class="page-title">Navigating the Semester Conversion</h1></div>    <div id="block-system-main" class="block block-system " >
+
+<div class="field field-name-body field-type-text-with-summary field-label-hidden"><div class="field-items"><div class="field-item even" property="content:encoded"><p>Starting in Fall 2026, our academic calendar will shift to a semester system. We understand that changes like this may bring questions, and this website will serve as your primary resource for everything related to the College of Engineering's transition—planning, updates, resources, advising, and more.</p>
+
+<h3 id="On_This_Webpage:">On This Webpage:</h3>
+
+<ul><li><a href="#Ways to Prepare for the Semester Conversion">How to Prepare for the Semester Conversion</a></li>
+	<li><a href="#Major Specific Advising Materials">Major Specific Advising Materials for the Semester Conversion</a></li>
+	<li><a href="#FAQs">Frequently Asked Questions (FAQs)</a></li>
+</ul><p>We also encourage you to explore the <a href="https://www.calpoly.edu/semester-conversion">general University-Wide Semester Conversion Webpage</a>. </p>
+
+<h2 class="h2_heavy" id="How_to_Preparefor_the_Semester_Conversion:"><a id="Ways to Prepare for the Semester Conversion" name="Ways to Prepare for the Semester Conversion"></a>How to Prepare for the Semester Conversion:</h2>
+
+<p>The <a href="http://catalog.calpoly.edu">Semester Catalog (2026–2028)</a> has been published and includes the finalized semester curriculum. <strong class="emphBlue">Students are encouraged to <a href="/meet-with-us">meet with an advisor</a> to design an individualized plan for 2025-2026 based on your unique circumstances and credit. </strong>To prepare for your appointment, you are encouraged to follow the steps below: </p>
+
+<h2 id="_Download_your_Major_Specific_Materials">Step #1: Understand Your Catalog Rights</h2>
+
+<p>You will have the option to stay on your current quarter-based catalog (2022–2026) or switch to the new semester catalog (2026-2028).</p>
+
+<ul><li><strong>Staying on the Quarter Catalog (2022-2026 or earlier)</strong> --&gt; You will take semester courses to complete your quarter catalog requirements as specified on the 2022-2026 catalog. You can use the tools below to understand which semester classes fulfill your remaining quarter requirements.</li>
+	<li><strong>Changing to the Semester Catalog (2026-2028)</strong> --&gt; You will follow the new semester curriculum and use the tools below to understand what previously taken quarter courses may count towards your new semester catalog requirements</li>
+</ul><p><b>Majors below may have a recommended Catalog based on when you started at Cal Poly. Click on your major in the section below to learn more.</b></p>
+
+<h2 id="Step_2:_Understand_Your_Current_Credit">Step #2: Understand Your Current Credit</h2>
+
+<p>Before you plan ahead, you should first know where you are now. You should understand your Degree Progress Report and identify what credit you have in the following areas:</p>
+
+<ul><li>General Education (GE) Courses</li>
+	<li>Major Courses</li>
+	<li>Support Courses</li>
+</ul><p>Understanding your current credit will help you determine which Catalog will be a better fit for you.</p>
+
+<div class="accordion">
+<div>
+<h4 id="Understanding_your_2022-26_Curriculum_Sheet">Understanding your 2022-26 Curriculum Sheet</h4>
+</div>
+
+<div>
+<p>Your Curriculum Sheet displays all of your degree course requirements in a one to two page snapshot. </p>
+
+<hr /><ol></ol><p><strong>How to access your Curriculum Sheet - 2022-2026 or Prior</strong></p>
+
+<ol><li>Go to the <a href="http://flowcharts.calpoly.edu/mymap.php">Degree Flowcharts and Curriculum Sheets</a> website</li>
+	<li>Select <strong>Your Catalog Year </strong>(please see your Poly Profile to determine your catalog year)</li>
+	<li>Select your <strong>major</strong></li>
+	<li>Select your <strong>concentration</strong> (if applicable)</li>
+	<li>Select <strong>Curriculum Sheet</strong></li>
+</ol><p>The Curriculum Sheet is broken down into four main sections that are described below:</p>
+
+<p><img alt="Picture of Curriculum Sheet" class="image_center" height="457" src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/2022_transfer/CSC%20Curriculum%20Sheet.PNG" width="350" /></p>
+
+<p><strong><img alt="" class="image_inline" height="32" src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/2022_transfer/1-1.PNG" width="25" />Major Courses</strong></p>
+
+<p>Major courses are the courses that make up your major curriculum. In some majors, this includes technical electives or concentrations.</p>
+
+<p><strong><img alt="" height="31" src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/images/2-1.PNG" width="25" />Support Courses</strong></p>
+
+<p>Support courses are courses chosen by your department to provide foundational support for your Major Courses. In the College of Engineering, these courses sometimes double count as General Education Courses.</p>
+
+<p><strong><img alt="" height="31" src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/images/3-1.PNG" width="25" />General Education (GE) Courses</strong></p>
+
+<p>General Education courses are broken down into several areas. You may notice some of these areas are completed through your Support Courses. In most cases, transfers still need to complete some GE courses at Cal Poly including the Upper Division C. </p>
+
+<p><strong><img alt="" height="31" src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/images/4-1.PNG" width="25" />Free Electives</strong></p>
+
+<p>Free Electives can be found on a few College of Engineering major curriculum sheets. In general, most students in the College of Engineering do not have Free Electives. If your major has Free Electives, you should have already fulfilled this requirement with transfer credit.</p>
+
+<table border="1" cellpadding="1" cellspacing="1"><tbody></tbody></table></div>
+</div>
+
+<div class="accordion">
+<div>
+<h4 id="Understanding_your_Degree_Progress_Report">Understanding your Degree Progress Report</h4>
+</div>
+
+<div>
+<h2 id="Your_Degree_Progress_Report"><strong>Your Degree Progress Report</strong></h2>
+
+<p>Your Degree Progress Report (also known as your DPR)<strong> is the most important tool to understand as a Cal Poly student</strong>. Like the Curriculum Sheet, the Degree Progress Report displays all of your degree requirements to graduate. The Evaluations Unit uses the Degree Progress Report to post your degree so it is important to make sure the courses you have and will be taking are fulfilling the requirements you expected in your DPR.</p>
+
+<p>Your DPR should be ran at least once per quarter to track your progress to degree.</p>
+
+<p>The Degree Progress Report is also broken down into sections that are described below.</p>
+
+<p><strong>As a reminder, your Degree Progress Report will reflect your current Catalog. At this time, the Degree Progress Report for the 2026-2028 is not available.</strong></p>
+
+<hr /><p><strong>How to access your <a href="https://registrar.calpoly.edu/DegreeProgressReport" rel="noopener" target="_blank">Degree Progress Report</a></strong></p>
+
+<ol><li>Log in to my.calpoly.edu</li>
+	<li>Go to your <strong>Student Center </strong>under My Apps on the left hand side</li>
+	<li>Click on <strong>Degree Progress Report</strong> under the drop-down menu and then click on the arrows</li>
+</ol><p> </p>
+
+<hr /><p><strong>How to read your <a href="https://registrar.calpoly.edu/degree-progress-report-guide" rel="noopener" target="_blank">Degree Progress Report</a></strong></p>
+
+<p>Scrolling through the Degree Progress Report can be a little confusing. It can be helpful to look at the Degree Progress Report with your Curriculum Sheet in hand as it is broken up into sections similarly to your Curriculum Sheet.</p>
+
+<p>You can view your Degree Progress Report through the PDF or online.</p>
+
+<p>If you view it online, you can select "Hide Satisfied Requirements" to see what requirements you will need to plan for.  </p>
+
+<hr /><p>At the top, you will find <strong>General Undergraduate Degree Requirements</strong>. These are important, but don't be concerned because most of these requirements will be met as you complete your courses.</p>
+
+<p>The <strong>United States Cultural Pluralism Requirement</strong> and the <strong>Graduation Writing Requirement</strong> are also in this section. We will review both of those requirements below.</p>
+
+<p><img alt="Picture of DPR" height="501" src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/images/general%20undergrad%20degree%20req.png" width="476" /></p>
+
+<hr /><p>Next your <strong>General Education Requirements</strong> appear.</p>
+
+<p><img alt="Picture of DPR" height="464" src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/images/GE%20Req.png" width="894" />    </p>
+
+<hr /><p>After GE Courses, you will see a section for your <strong>Major Requirements</strong>, which includes your support courses. If you have a declared concentration, then this section will also appear below your Major Requirements.</p>
+
+<p><img alt="Picture of DPR" height="461" src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/images/major%20and%20support%20req.png" width="880" /></p>
+ 
+
+<hr /><p> </p>
+
+<p>It is so important that you READ all the notes for each section in the DPR. Not reading the notes may mean you miss important information and take a class that is not necessary. If you have any questions, let us know at <a href="mailto:eadvise@calpoly.edu" rel="noopener" target="_blank">eadvise@calpoly.edu</a>. We are here to help!</p>
+</div>
+</div>
+
+<h2 id="Step_3:_Review_Major_Specific_Advising_Materials"><a id="Major Specific Advising Materials" name="Major Specific Advising Materials"></a>Step #3: Review Major Specific Advising Materials</h2>
+
+<p>Review details about your Major below to learn more about how the Semester Conversion may impact your future course planning.</p>
+
+<h2 class="h2_heavy" id="Major_Specific_Advising_Materialsfor_the_Semester_Conversion:">Major Specific Advising Materials for the Semester Conversion:</h2>
+
+<div class="accordion">
+<div>
+<h2 id="Aerospace_Engineering_AERO">Aerospace Engineering (AERO)</h2>
+</div>
+
+<div>
+<p><strong>Catalog Recommendations:</strong></p>
+
+<p>Students have the right to elect which Catalog they plan to graduate on. Below are general recommendations for your major, but you are encouraged to <a href="/meet-with-us">meet with an advisor</a> if you have any questions about your plan.</p>
+
+<table border="1" cellpadding="1" cellspacing="1"><thead><tr><th scope="row">started at Cal Poly</th>
+			<th scope="col">Summer/ Fall 2025</th>
+			<th scope="col">Summer/ Fall 2024</th>
+			<th scope="col">Summer/ Fall 2023</th>
+			<th scope="col">Summer/ Fall 2022 or prior</th>
+		</tr></thead><tbody><tr><th scope="row">Your Recommended Catalog is</th>
+			<td>
+			<p><strong>Semester Catalog (<a href="https://catalog.calpoly.edu/engineering/aerospace/aerospace-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>First Years will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and should talk to an Advisor</em></p>
+			</td>
+			<td>
+			<p><strong>Semester Catalog </strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/engineering/aerospace/aerospace-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>Current Second Years who started in Summer/Fall 2024 will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and may benefit from Quarter Catalog</em></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/aerospaceengineering/bsaerospaceengineering/">2022-2026</a>)</strong></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/aerospaceengineering/bsaerospaceengineering/">2022-2026</a>)</strong></p>
+			</td>
+		</tr></tbody></table><p><strong>Catalog Requirements:</strong></p>
+
+<p>Review the Curriculum Sheet for the Catalog you decide on to determine your Graduation Requirements.</p>
+
+<ul><li><a href="https://flowcharts.calpoly.edu/downloads/curric/22-26.Aerospace%20Engineering.pdf">2022-2026 Quarter Catalog Curriculum Sheet</a> (PDF)</li>
+	<li><a href="https://catalog.calpoly.edu/engineering/aerospace/aerospace-engineering-bs/aerospace-engineering-bs_requirementstext.pdf">2026-2028 Semester Catalog Curriculum Sheet</a> (PDF)</li>
+</ul><p><strong>Requirement Mappings:</strong></p>
+
+<p>Once you determine your Catalog choice, you can use the requirement mappings below to see how courses will apply. </p>
+
+<ul><li><a href="https://www.canva.com/design/DAGm5vDH24k/pV0XETHfmCyRS4Ikij1Lbg/view?utm_content=DAGm5vDH24k&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=he2eabdbc01">AERO Staying on the Quarter Catalog Requirements Mappings</a>
+
+	<ul><li><em>Shows how Semester Courses will count towards the 2022-2026 Quarter Catalog requirements</em></li>
+	</ul></li>
+	<li><a href="https://www.canva.com/design/DAGhc6uBTxw/rRRwKrRS_aHyM5G1t5VmdA/view?utm_content=DAGhc6uBTxw&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h6aa371081f">AERO Changing to the Semester Catalog Requirement Mappings</a>
+	<ul><li><em>Shows how previously taken Quarter courses will count towards the 2026-2028 Semester Catalog requirements</em></li>
+	</ul></li>
+</ul><p><strong>Flowchart Examples:</strong></p>
+
+<p>The examples below provide one possible way to complete your degree requirements.</p>
+
+<ul><li><a href="https://www.canva.com/design/DAGiHvspfR4/yrCj0kUo0_8nOcRix5aTMQ/view?utm_content=DAGiHvspfR4&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hb7aa4ca684">Semester Flowchart</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGsDY-mB8E/ydJ81jIBTSRYHcCm7UI9sg/view?utm_content=DAGsDY-mB8E&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h097fbdee97">1 Year Quarter + 3 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGiGuYk88I/n2ZeSdiryzjULAug0K85FA/view?utm_content=DAGiGuYk88I&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h2880db9a72">2 Years Quarter + 2 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGpnaUDkwQ/5eGuU6fMpiDNEE16kJgNeg/view?utm_content=DAGpnaUDkwQ&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h412a3c67dd">3 Years Quarter + 1 Year Semester Flowchart Example</a> (2022-2026 Quarter Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGsnZQUonM/AISR6ICp6JrPhn8raFxYCA/view?utm_content=DAGsnZQUonM&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hdddf5d9a00">Fall 2025 New Transfer Flowchart Example (Aeronautics)</a> (2022-2026 Quarter Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGtWlrDius/Rv_8aLQcObwdgbOc_Z94eQ/view?utm_content=DAGtWlrDius&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=he1d2e08140">Fall 2025 New Transfer Flowchart Example (Astronautics)</a> (2022-2026 Quarter Catalog)</li>
+</ul><p><strong>Make a Plan:</strong></p>
+
+<p>Use the resources below to make a graduation plan.</p>
+
+<ul><li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/AERO%202025-2026.pdf">AERO 2025-2026 Tentative Course Offerings</a></strong></li>
+	<li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/Fillable%20Course%20Planning%20Worksheet%20for%20Semester%20Conversion.pdf">Course Planning Worksheet for Semester Conversion (Fillable PDF)</a></strong></li>
+	<li><a href="/meet-with-us"><strong>Make an appointment with an advisor for further support</strong></a></li>
+</ul></div>
+</div>
+
+<div class="accordion">
+<div>
+<h2 id="Biomedical_Engineering_BMED">Biomedical Engineering (BMED)</h2>
+</div>
+
+<div>
+<p><strong>Catalog Recommendations:</strong></p>
+
+<p>Students have the right to elect which Catalog they plan to graduate on. Below are general recommendations for your major, but you are encouraged to <a href="https://eadvise.calpoly.edu/meet-with-us">meet with an advisor</a> if you have any questions about your plan.</p>
+
+<table border="1" cellpadding="1" cellspacing="1"><thead><tr><th scope="row">started at Cal Poly</th>
+			<th scope="col">Summer/ Fall 2025</th>
+			<th scope="col">Summer/ Fall 2024</th>
+			<th scope="col">Summer/ Fall 2023</th>
+			<th scope="col">Summer/ Fall 2022 or prior</th>
+		</tr></thead><tbody><tr><th scope="row">Your Recommended Catalog is</th>
+			<td>
+			<p><strong>Semester Catalog (<a href="https://catalog.calpoly.edu/engineering/biomedical/biomedical-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>First Years will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and should talk to an Advisor</em></p>
+			</td>
+			<td>
+			<p><strong>Semester Catalog </strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/engineering/biomedical/biomedical-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>Current Second Years who started in Summer/Fall 2024 will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and may benefit from Quarter Catalog</em></p>
+			</td>
+			<td>
+			<p><strong>Semester Catalog </strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/engineering/biomedical/biomedical-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/biomedicalengineering/bsbiomedicalengineering/">2022-2026</a>)</strong></p>
+			</td>
+		</tr></tbody></table><p><strong>Catalog Requirements:</strong></p>
+
+<p>Review the Curriculum Sheet for the Catalog you decide on to determine your Graduation Requirements.</p>
+
+<ul><li><a href="https://flowcharts.calpoly.edu/downloads/curric/22-26.Biomedical%20Engineering.pdf">2022-2026 Quarter Catalog Curriculum Sheet</a><a href="https://flowcharts.calpoly.edu/downloads/curric/22-26.Biomedical%20Engineering.pdf"> </a>(PDF)</li>
+	<li><a href="https://catalog.calpoly.edu/engineering/biomedical/biomedical-engineering-bs/biomedical-engineering-bs_requirementstext.pdf">2026-2028 Semester Catalog Curriculum Sheet</a> (PDF)</li>
+</ul><p><strong>Requirement Mappings:</strong></p>
+
+<p>Once you determine your Catalog choice, you can use the requirement mappings below to see how courses will apply.</p>
+
+<ul><li><a href="https://www.canva.com/design/DAGm5ZXSu2w/Ynm4Lj0eZecXbjueOky6-A/view?utm_content=DAGm5ZXSu2w&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h00a28f12b9">BMED Staying on the Quarter Catalog Requirements Mappings</a>
+
+	<ul><li><em>Shows how Semester Courses will count towards the 2022-2026 Quarter Catalog requirements</em></li>
+	</ul></li>
+	<li><a href="https://www.canva.com/design/DAGffmIQ4hs/UBFCmCRwYFsRiLsawowWdg/view?utm_content=DAGffmIQ4hs&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hc94d21041f">BMED Changing to the Semester Catalog Requirement Mappings</a>
+	<ul><li><em>Shows how previously taken Quarter courses will count towards the 2026-2028 Semester Catalog requirements</em></li>
+	</ul></li>
+</ul><p><strong>Flowchart Examples:</strong></p>
+
+<p>The examples below provide one possible way to complete your degree requirements.</p>
+
+<ul><li><a href="https://www.canva.com/design/DAGgz4TZTUM/S97beegebnnStWHHM3zKKg/view?utm_content=DAGgz4TZTUM&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h4573dadd15">Semester Flowchart</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGsIvChv-w/GWgPHHstA432WHWoGWCA8g/view?utm_content=DAGsIvChv-w&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hbf7b5ccbc3">1 Year Quarter + 3 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGffSXJ8Qg/j1sbaeSWQ587UUuyf0pOPQ/view?utm_content=DAGffSXJ8Qg&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h86baab0afc">2 Years Quarter + 2 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAG0F0yZ_A0/UPBr8UsayW1aPJ_1eoyEmQ/view?utm_content=DAG0F0yZ_A0&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=ha27e6b1d07">3 Years Quarter + 1 Year Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGrTP1C6gI/Lt3w98x99_WRafqvBWI6Ug/view?utm_content=DAGrTP1C6gI&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h039a06426e">Fall 2025 New Transfer Flowchart Example</a> (2022-2026 Quarter Catalog)</li>
+</ul><p><strong>Make a Plan:</strong></p>
+
+<p>Use the resources below to make a graduation plan.</p>
+
+<ul><li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/BMED%202025-2026%20TTO%20Proposed%20Classes.pdf">BMED 2025-2026 Tentative Course Offerings</a></strong></li>
+	<li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/Fillable%20Course%20Planning%20Worksheet%20for%20Semester%20Conversion.pdf">Course Planning Worksheet for Semester Conversion (Fillable PDF)</a></strong></li>
+	<li><a href="https://eadvise.calpoly.edu/meet-with-us"><strong>Make an appointment with an advisor for further support</strong></a></li>
+</ul><p> </p>
+</div>
+</div>
+
+<div class="accordion">
+<div>
+<h2 id="Civil_Engineering_CE">Civil Engineering (CE)</h2>
+</div>
+
+<div>
+<p><strong>Catalog Recommendations:</strong></p>
+
+<p>Students have the right to elect which Catalog they plan to graduate on. Below are general recommendations for your major, but you are encouraged to <a href="https://eadvise.calpoly.edu/meet-with-us">meet with an advisor</a> if you have any questions about your plan.</p>
+
+<table border="1" cellpadding="1" cellspacing="1"><thead><tr><th scope="row">started at Cal Poly</th>
+			<th scope="col">Summer/ Fall 2025</th>
+			<th scope="col">Summer/ Fall 2024</th>
+			<th scope="col">Summer/ Fall 2023</th>
+			<th scope="col">Summer/ Fall 2022 or prior</th>
+		</tr></thead><tbody><tr><th scope="row">Your Recommended Catalog is</th>
+			<td>
+			<p><strong>Semester Catalog (<a href="https://catalog.calpoly.edu/engineering/civil-environmental/civil-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>First Years will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and should talk to an Advisor</em></p>
+			</td>
+			<td>
+			<p><strong>Semester Catalog </strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/engineering/civil-environmental/civil-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>Current Second Years who started in Summer/Fall 2024 will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and may benefit from Quarter Catalog</em></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/civilenvironmentalengineering/bscivilengineering/">2022-2026</a>)</strong></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/civilenvironmentalengineering/bscivilengineering/">2022-2026</a>)</strong></p>
+			</td>
+		</tr></tbody></table><p><strong>Catalog Requirements:</strong></p>
+
+<p>Review the Curriculum Sheet for the Catalog you decide on to determine your Graduation Requirements.</p>
+
+<ul><li><a href="https://flowcharts.calpoly.edu/downloads/curric/22-26.Civil%20Engineering.pdf">2022-2026 Quarter Catalog Curriculum Sheet </a>(PDF)</li>
+	<li><a href="https://catalog.calpoly.edu/engineering/civil-environmental/civil-engineering-bs/civil-engineering-bs_requirementstext.pdf">2026-2028 Semester Catalog Curriculum Sheet</a> (PDF)</li>
+</ul><p><strong>Requirement Mappings:</strong></p>
+
+<p>Once you determine your Catalog choice, you can use the requirement mappings below to see how courses will apply. </p>
+
+<ul><li><a href="https://www.canva.com/design/DAGhpfI2sbI/xgyxnY6z51Zp9UWBEvydSQ/view?utm_content=DAGhpfI2sbI&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h8152f596e1">CE Staying on the Quarter Catalog Requirements Mappings</a>
+
+	<ul><li><em>Shows how Semester Courses will count towards the 2022-2026 Quarter Catalog requirements</em></li>
+	</ul></li>
+	<li><a href="https://www.canva.com/design/DAGm5edDIXY/znYCOSXbMWqd2Fx2AliE4w/view?utm_content=DAGm5edDIXY&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h606f33863a">CE Changing to the Semester Catalog Requirement Mappings</a>
+	<ul><li><em>Shows how previously taken Quarter courses will count towards the 2026-2028 Semester Catalog requirements</em></li>
+	</ul></li>
+</ul><p><strong>Flowchart Examples:</strong></p>
+
+<p>The examples below provide one possible way to complete your degree requirements.</p>
+
+<ul><li><a href="https://www.canva.com/design/DAGhYxVmTDA/XetVQMh8Zh2E2Xy1uJJ7zQ/view?utm_content=DAGhYxVmTDA&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hd726b956c1">Semester Flowchart</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGsC_ASDsk/NrSJ-vY1g6Xe0mb-rlZt7g/view?utm_content=DAGsC_ASDsk&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h378d2db688">1 Year Quarter + 3 Years Semester Flowchart Example</a>(2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGiZ9Y7zwc/iSrIfus-mjMvwTim5hQETg/view?utm_content=DAGiZ9Y7zwc&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h211d6a818e">2 Years Quarter + 2 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGqQfYJx5E/PxM5h0yUkudJ8ag1irG2Sw/view?utm_content=DAGqQfYJx5E&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h80b77611e8">3 Years Quarter + 1 Year Semester Flowchart Example</a> (2022-2026 Quarter Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGrfflIuFo/PGyP2-acwbfYtJ70HAT5KQ/view?utm_content=DAGrfflIuFo&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hfd43208148">Fall 2025 New Transfer Flowchart Example</a> (2022-2026 Quarter Catalog)</li>
+</ul><p><strong>Make a Plan:</strong></p>
+
+<p>Use the resources below to make a graduation plan.</p>
+
+<ul><li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/CE_ENVE%202025-2026_tentative_offerings.pdf">CE/ENVE 2025-2026 Tentative Course Offerings</a></strong></li>
+	<li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/Fillable%20Course%20Planning%20Worksheet%20for%20Semester%20Conversion.pdf">Course Planning Worksheet for Semester Conversion (Fillable PDF)</a></strong></li>
+	<li><a href="https://eadvise.calpoly.edu/meet-with-us"><strong>Make an appointment with an advisor for further support</strong></a></li>
+</ul><p> </p>
+</div>
+</div>
+
+<div class="accordion">
+<div>
+<h2 id="Computer_Engineering_CPE">Computer Engineering (CPE)</h2>
+</div>
+
+<div>
+<p><strong>Catalog Recommendations:</strong></p>
+
+<p>Students have the right to elect which Catalog they plan to graduate on. Below are general recommendations for your major, but you are encouraged to <a href="https://eadvise.calpoly.edu/meet-with-us">meet with an advisor</a> if you have any questions about your plan.</p>
+
+<table border="1" cellpadding="1" cellspacing="1"><thead><tr><th scope="row">started at Cal Poly</th>
+			<th scope="col">Summer/ Fall 2025</th>
+			<th scope="col">Summer/ Fall 2024</th>
+			<th scope="col">Summer/ Fall 2023</th>
+			<th scope="col">Summer/ Fall 2022 or prior</th>
+		</tr></thead><tbody><tr><th scope="row">Your Recommended Catalog is</th>
+			<td>
+			<p><strong>Semester Catalog (<a href="https://catalog.calpoly.edu/engineering/computer-engineering/computer-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>First Years will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and should talk to an Advisor</em></p>
+			</td>
+			<td>
+			<p><strong>Semester Catalog </strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/engineering/computer-engineering/computer-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>Current Second Years who started in Summer/Fall 2024 will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and may benefit from Quarter Catalog</em></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/computerengineering/bscomputerengineering/">2022-2026</a>)</strong></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/computerengineering/bscomputerengineering/">2022-2026</a>)</strong></p>
+			</td>
+		</tr></tbody></table><p><strong>Catalog Requirements:</strong></p>
+
+<p>Review the Curriculum Sheet for the Catalog you decide on to determine your Graduation Requirements.</p>
+
+<ul><li><a href="https://flowcharts.calpoly.edu/downloads/curric/22-26.Computer%20Engineering.pdf">2022-2026 Quarter Catalog Curriculum Sheet</a> (PDF)</li>
+	<li><a href="https://catalog.calpoly.edu/engineering/computer-engineering/computer-engineering-bs/computer-engineering-bs_requirementstext.pdf">2026-2028 Semester Catalog Curriculum Sheet</a> (PDF)</li>
+</ul><p><strong>Requirement Mappings:</strong></p>
+
+<p>Once you determine your Catalog choice, you can use the requirement mappings below to see how courses will apply. </p>
+
+<ul><li><a href="https://www.canva.com/design/DAGm5qI1mIk/H_QkiXv50Tf3ArUat1-J2A/view?utm_content=DAGm5qI1mIk&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hd2b02a5ec1">CPE Staying on the Quarter Catalog Requirements Mappings</a>
+
+	<ul><li><em>Shows how Semester Courses will count towards the 2022-2026 Quarter Catalog requirements</em></li>
+	</ul></li>
+	<li><a href="https://www.canva.com/design/DAGi1xfxs7k/UPZOgTDutQl6PSZlXwqFGg/view?utm_content=DAGi1xfxs7k&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hb308db29b4">CPE Changing to the Semester Catalog Requirement Mappings</a>
+	<ul><li><em>Shows how previously taken Quarter courses will count towards the 2026-2028 Semester Catalog requirements</em></li>
+	</ul></li>
+</ul><p><strong>Flowchart Examples:</strong></p>
+
+<p>The examples below provide one possible way to complete your degree requirements.</p>
+
+<ul><li><a href="https://www.canva.com/design/DAGfwnn53Lg/y-Wvdu9H-w6pN2SACxAGDA/view?utm_content=DAGfwnn53Lg&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h2fca4cfbeb">Semester Flowchart</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGsI4Mhc3k/v9Ruj_wjRzswkufIDCdjGg/view?utm_content=DAGsI4Mhc3k&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=haa732d2a28">1 Year Quarter + 3 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGmhSv28jc/gVNQkjVXiWWXbOBsdP6zlg/view?utm_content=DAGmhSv28jc&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hba8b1dbad5">2 Years Quarter + 2 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGqoZqErwc/TK_mxDYM0mufY59QXaRH8g/view?utm_content=DAGqoZqErwc&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h780f22a769">3 Years Quarter + 1 Year Semester Flowchart Example</a> (2022-2026 Quarter Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGr9N0wm4c/2NxHBXG5D1iWTEYu2ug8eQ/view?utm_content=DAGr9N0wm4c&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h85735c89ea">Fall 2025 New Transfer Flowchart Example</a> (2022-2026 Quarter Catalog)</li>
+</ul><p><strong>Make a Plan:</strong></p>
+
+<p>Use the resources below to make a graduation plan.</p>
+
+<ul><li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/CPE%202025-2026.pdf">CPE 2025-2026 Tentative Course Offerings</a></strong></li>
+	<li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/Fillable%20Course%20Planning%20Worksheet%20for%20Semester%20Conversion.pdf">Course Planning Worksheet for Semester Conversion (Fillable PDF)</a></strong></li>
+	<li><a href="https://eadvise.calpoly.edu/meet-with-us"><strong>Make an appointment with an advisor for further support</strong></a></li>
+</ul><p> </p>
+</div>
+</div>
+
+<div class="accordion">
+<div>
+<h2 id="Computer_Science_CSC">Computer Science (CSC)</h2>
+</div>
+
+<div>
+<p><strong>Department Resources:</strong></p>
+
+<ul><li><a href="https://users.csc.calpoly.edu/~akeen/cpq2s/index.html">Firefox Extension</a> (tool to support your planning)</li>
+</ul><p><strong>Catalog Recommendations:</strong></p>
+
+<p>Students have the right to elect which Catalog they plan to graduate on. Below are general recommendations for your major, but you are encouraged to <a href="https://eadvise.calpoly.edu/meet-with-us">meet with an advisor</a> if you have any questions about your plan.</p>
+
+<table border="1" cellpadding="1" cellspacing="1"><thead><tr><th scope="row">started at Cal Poly</th>
+			<th scope="col">Summer/ Fall 2025</th>
+			<th scope="col">Summer/ Fall 2024</th>
+			<th scope="col">Summer/ Fall 2023</th>
+			<th scope="col">Summer/ Fall 2022 or prior</th>
+		</tr></thead><tbody><tr><th scope="row">Your Recommended Catalog is</th>
+			<td>
+			<p><strong>Semester Catalog (<a href="https://catalog.calpoly.edu/engineering/computer-science-software/computer-science-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>First Years will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and should talk to an Advisor</em></p>
+			</td>
+			<td>
+			<p><strong>Semester Catalog </strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/engineering/computer-science-software/computer-science-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>Current Second Years who started in Summer/Fall 2024 will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and may benefit from Quarter Catalog</em></p>
+			</td>
+			<td>
+			<p><strong>Semester Catalog </strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/engineering/computer-science-software/computer-science-bs/#requirementstext">2026-2028</a>)</strong></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/computersciencesoftwareengineering/bscomputerscience/">2022-2026</a>)</strong></p>
+			</td>
+		</tr></tbody></table><p><strong>Catalog Requirements:</strong></p>
+
+<p>Review the Curriculum Sheet for the Catalog you decide on to determine your Graduation Requirements.</p>
+
+<ul><li><a href="https://flowcharts.calpoly.edu/downloads/curric/22-26.Computer%20Science.pdf">2022-2026 Quarter Catalog Curriculum Sheet</a> (PDF)</li>
+	<li><a href="https://catalog.calpoly.edu/engineering/computer-science-software/computer-science-bs/computer-science-bs_requirementstext.pdf">2026-2028 Semester Catalog Curriculum Sheet </a>(PDF)</li>
+</ul><p><strong>Requirement Mappings:</strong></p>
+
+<p>Once you determine your Catalog choice, you can use the requirement mappings below to see how courses will apply. </p>
+
+<ul><li><a href="https://www.canva.com/design/DAGeMbTHpjo/g-wVy2b6SpqAN3J1bl3DSQ/view?utm_content=DAGeMbTHpjo&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h86be164e05">CSC Staying on the Quarter Catalog Requirements Mappings</a>
+
+	<ul><li><em>Shows how Semester Courses will count towards the 2022-2026 Quarter Catalog requirements</em></li>
+	</ul></li>
+	<li><a href="https://www.canva.com/design/DAGm5WahYFI/WonYHNvMOK9DnKUb4jVIZQ/view?utm_content=DAGm5WahYFI&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h1c9fc2b194">CSC Changing to the Semester Catalog Requirement Mappings</a>
+	<ul><li><em>Shows how previously taken Quarter courses will count towards the 2026-2028 Semester Catalog requirements</em></li>
+	</ul></li>
+</ul><p><strong>Flowchart Examples:</strong></p>
+
+<p>The examples below provide one possible way to complete your degree requirements.</p>
+
+<ul><li><a href="https://www.canva.com/design/DAGeGGeA7No/16B-UEUwo7MQqXBlvdW6yA/view?utm_content=DAGeGGeA7No&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h2dab751756">Semester Flowchart</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGsf4yYQwM/_TzBFBHSvTcuYAynzAaJmw/view?utm_content=DAGsf4yYQwM&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h518561cdc3">1 Year Quarter + 3 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGdnhHoisA/qKrZ17ReK4cI-irj010GFQ/view?utm_content=DAGdnhHoisA&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hd17961568a">2 Years Quarter + 2 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGrNTesFJc/-0Z06BEO5QzbkAjy7qAASA/view?utm_content=DAGrNTesFJc&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h975ee3f972">3 Years Quarter + 1 Year Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGpaPEJBFw/QnmeSBU3McjhbFKGkS7z-Q/view?utm_content=DAGpaPEJBFw&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h2c01fddce6">Fall 2025 New Transfer Flowchart Example</a> (2022-2026 Quarter Catalog)</li>
+</ul><p><strong>Make a Plan:</strong></p>
+
+<p>Use the resources below to make a graduation plan.</p>
+
+<ul><li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/CSC%202025-2026.pdf">CSC 2025-2026 Tentative Course Offerings</a></strong></li>
+	<li><a href="https://github.com/CalPoly-CSSE/csse-scheduling-public/blob/main/2026-2027-course-offerings.md"><strong>CSC 2026-2027 Tentative Course Offerings</strong></a></li>
+	<li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/Fillable%20Course%20Planning%20Worksheet%20for%20Semester%20Conversion.pdf">Course Planning Worksheet for Semester Conversion (Fillable PDF)</a></strong></li>
+	<li><a href="https://eadvise.calpoly.edu/meet-with-us"><strong>Make an appointment with an advisor for further support</strong></a></li>
+</ul><p> </p>
+</div>
+</div>
+
+<div class="accordion">
+<div>
+<h2 id="Electrical_Engineering_EE">Electrical Engineering (EE)</h2>
+</div>
+
+<div>
+<p><strong>Department Resources:</strong></p>
+
+<ul><li><strong><a href="https://cpslo-my.sharepoint.com/:f:/g/personal/wpilking_calpoly_edu/EiiM5NlBiJNIrtlNnv-KUNAByAKqIUcaVsq2zpVXcs0g1A?e=Aigble">EE Degree Completion Planning Tool</a></strong>
+
+	<ul><li>This tool will support you in making a decision about your Catalog and future course planning into the Semester conversion.</li>
+	</ul></li>
+</ul><p><strong>Catalog Recommendations:</strong></p>
+
+<p>Students have the right to elect which Catalog they plan to graduate on. Below are general recommendations for your major, but you are encouraged to <a href="https://eadvise.calpoly.edu/meet-with-us">meet with an advisor</a> if you have any questions about your plan.</p>
+
+<table border="1" cellpadding="1" cellspacing="1"><thead><tr><th scope="row">started at Cal Poly</th>
+			<th scope="col">Summer/ Fall 2025</th>
+			<th scope="col">Summer/ Fall 2024</th>
+			<th scope="col">Summer/ Fall 2023</th>
+			<th scope="col">Summer/ Fall 2022 or prior</th>
+		</tr></thead><tbody><tr><th scope="row">Your Recommended Catalog is</th>
+			<td>
+			<p><strong>Semester Catalog (<a href="https://catalog.calpoly.edu/engineering/electrical/electrical-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>First Years will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and should talk to an Advisor</em></p>
+			</td>
+			<td>
+			<p><strong>Semester Catalog </strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/engineering/electrical/electrical-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>Current Second Years who started in Summer/Fall 2024 will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and may benefit from Quarter Catalog</em></p>
+			</td>
+			<td>
+			<p><strong>Semester Catalog</strong></p>
+
+			<p><strong>(<a href="https://content-calpoly-edu.s3.amazonaws.com/previouscatalogs/1/documents/previous-catalogs/2022-2026_Catalog.pdf">2026-202</a><a href="http://catalog.calpoly.edu/engineering/electrical/electrical-engineering-bs/#requirementstext">8</a>)</strong></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/electricalengineering/bselectricalengineering/">2022-2026</a>)</strong></p>
+			</td>
+		</tr></tbody></table><p><strong>Catalog Requirements:</strong></p>
+
+<p>Review the Curriculum Sheet for the Catalog you decide on to determine your Graduation Requirements.</p>
+
+<ul><li><a href="https://flowcharts.calpoly.edu/downloads/curric/22-26.Electrical%20Engineering.pdf">2022-2026 Quarter Catalog Curriculum Sheet </a>(PDF)</li>
+	<li><a href="https://catalog.calpoly.edu/engineering/electrical/electrical-engineering-bs/electrical-engineering-bs_requirementstext.pdf">2026-2028 Semester Catalog Curriculum Sheet</a> (PDF)</li>
+</ul><p><strong>Requirement Mappings:</strong></p>
+
+<p>Once you determine your Catalog choice, you can use the requirement mappings below to see how courses will apply. </p>
+
+<ul><li><a href="https://www.canva.com/design/DAGe1GKLbQU/RKNtoIOfJUkbXOJ-iGrT0Q/view?utm_content=DAGe1GKLbQU&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h9cd5d1ff51">EE Staying on the Quarter Catalog Requirements Mappings</a>
+
+	<ul><li><em>Shows how Semester Courses will count towards the 2022-2026 Quarter Catalog requirements</em></li>
+	</ul></li>
+	<li><a href="https://www.canva.com/design/DAGm5fhJNCo/pB27LxylyC4btQeWlbqB1w/view?utm_content=DAGm5fhJNCo&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h91f6545643">EE Changing to the Semester Catalog Requirement Mappings</a>
+	<ul><li><em>Shows how previously taken Quarter courses will count towards the 2026-2028 Semester Catalog requirements</em></li>
+	</ul></li>
+</ul><p><strong>Flowchart Examples:</strong></p>
+
+<p>The examples below provide one possible way to complete your degree requirements.</p>
+
+<ul><li><a href="https://www.canva.com/design/DAGeL3HGSbw/C_I_2xaqArCDKbHoaR2xsw/view?utm_content=DAGeL3HGSbw&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h10b1e1f052">Semester Flowchart</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGshFyWne4/CY7mks2zCVAgIRF8TPZGqg/view?utm_content=DAGshFyWne4&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h9b8bc675a2">1 Year Quarter + 3 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGdh8KdgRw/3t3WjTjJVZpWE9Gy9enjFw/view?utm_content=DAGdh8KdgRw&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h55cb2c3ac9">2 Years Quarter + 2 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGq6xSDGU0/sEG1K6UcxtDR4UXqQPzprg/view?utm_content=DAGq6xSDGU0&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h34fbc62571">3 Years Quarter + 1 Year Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGsfyhqWGw/T4m7R_PW1w8jbpKvNqOvmw/view?utm_content=DAGsfyhqWGw&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hf56ec68efc">Fall 2025 New Transfer Flowchart Example</a> (2022-2026 Quarter Catalog)</li>
+</ul><p><strong>Make a Plan:</strong></p>
+
+<p>Use the resources below to make a graduation plan.</p>
+
+<ul><li><a href="https://content-calpoly-edu.s3.amazonaws.com/ee/1/documents/EECOURSEOFFERINGS25-26ACADEMICYEAR%20V2.pdf"><strong>EE 2025-2026 Tentative Course Offerings</strong></a></li>
+	<li><strong><a href="https://cpslo-my.sharepoint.com/:f:/g/personal/wpilking_calpoly_edu/EiiM5NlBiJNIrtlNnv-KUNAByAKqIUcaVsq2zpVXcs0g1A?e=Aigble">EE Degree Completion Planning Tool</a> - Use this tool to compare plans on different Catalogs</strong></li>
+	<li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/Fillable%20Course%20Planning%20Worksheet%20for%20Semester%20Conversion.pdf">Course Planning Worksheet for Semester Conversion (Fillable PDF)</a></strong></li>
+	<li><a href="https://eadvise.calpoly.edu/meet-with-us"><strong>Make an appointment with an advisor for further support</strong></a></li>
+</ul><p> </p>
+</div>
+</div>
+
+<div class="accordion">
+<div>
+<h2 id="Environmental_Engineering_ENVE">Environmental Engineering (ENVE)</h2>
+</div>
+
+<div>
+<p><strong>Catalog Recommendations:</strong></p>
+
+<p>Students have the right to elect which Catalog they plan to graduate on. Below are general recommendations for your major, but you are encouraged to <a href="https://eadvise.calpoly.edu/meet-with-us">meet with an advisor</a> if you have any questions about your plan.</p>
+
+<table border="1" cellpadding="1" cellspacing="1"><thead><tr><th scope="row">started at Cal Poly</th>
+			<th scope="col">Summer/ Fall 2025</th>
+			<th scope="col">Summer/ Fall 2024</th>
+			<th scope="col">Summer/ Fall 2023</th>
+			<th scope="col">Summer/ Fall 2022 or prior</th>
+		</tr></thead><tbody><tr><th scope="row">Your Recommended Catalog is</th>
+			<td>
+			<p><strong>Semester Catalog (<a href="https://catalog.calpoly.edu/engineering/civil-environmental/environmental-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>First Years will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and should talk to an Advisor</em></p>
+			</td>
+			<td>
+			<p><strong>Semester Catalog </strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/engineering/civil-environmental/environmental-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>Current Second Years who started in Summer/Fall 2024 will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and may benefit from Quarter Catalog</em></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/civilenvironmentalengineering/bsenvironmentalengineering/">2022-2026</a>)</strong></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/civilenvironmentalengineering/bsenvironmentalengineering/">2022-2026</a>)</strong></p>
+			</td>
+		</tr></tbody></table><p><strong>Catalog Requirements:</strong></p>
+
+<p>Review the Curriculum Sheet for the Catalog you decide on to determine your Graduation Requirements.</p>
+
+<ul><li><a href="https://flowcharts.calpoly.edu/downloads/curric/22-26.Environmental%20Engineering.pdf">2022-2026 Quarter Catalog Curriculum Sheet </a>(PDF)</li>
+	<li><a href="https://catalog.calpoly.edu/engineering/civil-environmental/environmental-engineering-bs/environmental-engineering-bs_requirementstext.pdf">2026-2028 Semester Catalog Curriculum Sheet</a> (PDF)</li>
+</ul><p><strong>Requirement Mappings:</strong></p>
+
+<p>Once you determine your Catalog choice, you can use the requirement mappings below to see how courses will apply. </p>
+
+<ul><li><a href="https://www.canva.com/design/DAGiGZcmeok/nUGhxNPCfp6Cstas02yUSA/view?utm_content=DAGiGZcmeok&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hc3da3ab097">ENVE Staying on the Quarter Catalog Requirements Mappings</a>
+
+	<ul><li><em>Shows how Semester Courses will count towards the 2022-2026 Quarter Catalog requirements</em></li>
+	</ul></li>
+	<li><a href="https://www.canva.com/design/DAGm5vmnAR4/IQGyNR_-iQlpAly0seSzhA/view?utm_content=DAGm5vmnAR4&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h521dab7c99">ENVE Changing to the Semester Catalog Requirement Mappings</a>
+	<ul><li><em>Shows how previously taken Quarter courses will count towards the 2026-2028 Semester Catalog requirements</em></li>
+	</ul></li>
+</ul><p><strong>Flowchart Examples:</strong></p>
+
+<p>The examples below provide one possible way to complete your degree requirements.</p>
+
+<ul><li><a href="https://www.canva.com/design/DAGkXYCT3CU/gNEVbuYcnQIMsVB1WYjk3w/view?utm_content=DAGkXYCT3CU&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=heda14e6892">Semester Flowchart</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGsDbZKilM/qnw3xq5zw-Q42PYfJUH-kg/view?utm_content=DAGsDbZKilM&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=ha3b85359e8">1 Year Quarter + 3 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGkz2PWyIw/zqzEvmnbQuw8cNfTwJADGw/view?utm_content=DAGkz2PWyIw&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h68902be4ef">2 Years Quarter + 2 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGquK3ZQtc/_8_79PIHPzTZrk1PLPId0Q/view?utm_content=DAGquK3ZQtc&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h4a5fa4e716">3 Years Quarter + 1 Year Semester Flowchart Example</a> (2022-2026 Quarter Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGsCyEMc9Y/Lw8K4mF_MpK0z9W1hAv35Q/view?utm_content=DAGsCyEMc9Y&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hf1ce94a86f">Fall 2025 New Transfer Flowchart Example</a> (2022-2026 Quarter Catalog)</li>
+</ul><p><strong>Make a Plan:</strong></p>
+
+<p>Use the resources below to make a graduation plan.</p>
+
+<ul><li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/CE_ENVE%202025-2026_tentative_offerings.pdf">CE/ENVE 2025-2026 Tentative Course Offerings</a></strong></li>
+	<li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/Fillable%20Course%20Planning%20Worksheet%20for%20Semester%20Conversion.pdf">Course Planning Worksheet for Semester Conversion (Fillable PDF)</a></strong></li>
+	<li><a href="https://eadvise.calpoly.edu/meet-with-us"><strong>Make an appointment with an advisor for further support</strong></a></li>
+</ul><p> </p>
+</div>
+</div>
+
+<div class="accordion">
+<div>
+<h2 id="General_Engineering_GENE">General Engineering (GENE)</h2>
+</div>
+
+<div>
+<p><strong>Catalog Recommendations:</strong></p>
+
+<p>Students have the right to elect which Catalog they plan to graduate on. Below are general recommendations for your major, but you are encouraged to <a href="https://eadvise.calpoly.edu/meet-with-us">meet with an advisor</a> if you have any questions about your plan.</p>
+
+<table border="1" cellpadding="1" cellspacing="1"><thead><tr><th scope="row">started at Cal Poly</th>
+			<th scope="col">Summer/ Fall 2025</th>
+			<th scope="col">Summer/ Fall 2024</th>
+			<th scope="col">Summer/ Fall 2023</th>
+			<th scope="col">Summer/ Fall 2022 or prior</th>
+		</tr></thead><tbody><tr><th scope="row">Your Recommended Catalog is</th>
+			<td>
+			<p><strong>Semester Catalog (<a href="https://catalog.calpoly.edu/engineering/general/engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>First Years will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and should talk to an Advisor</em></p>
+			</td>
+			<td>
+			<p><strong>Semester Catalog </strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/engineering/general/engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>Current Second Years who started in Summer/Fall 2024 will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and may benefit from Quarter Catalog</em></p>
+			</td>
+			<td>
+			<p><strong>Semester Catalog </strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/engineering/general/engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/generalengineering/bsgeneralengineering/">2022-2026</a>)</strong></p>
+			</td>
+		</tr></tbody></table><p><strong>Catalog Requirements:</strong></p>
+
+<p>Review the Curriculum Sheet for the Catalog you decide on to determine your Graduation Requirements.</p>
+
+<ul><li><a href="https://flowcharts.calpoly.edu/downloads/curric/22-26.General%20Engineering.pdf">2022-2026 Quarter Catalog Curriculum Sheet</a> (PDF)</li>
+	<li><a href="https://catalog.calpoly.edu/engineering/general/engineering-bs/engineering-bs_requirementstext.pdf">2026-2028 Semester Catalog Curriculum Sheet </a>(PDF)</li>
+</ul><p><strong>Requirement Mappings:</strong></p>
+
+<p>Once you determine your Catalog choice, you can use the requirement mappings below to see how courses will apply. </p>
+
+<ul><li><a href="https://www.canva.com/design/DAGi171aA3w/MSRFntYSqb417Rb-yRZxug/view?utm_content=DAGi171aA3w&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h2c48a4f51a">GENE Staying on the Quarter Catalog Requirements Mappings</a>
+
+	<ul><li><em>Shows how Semester Courses will count towards the 2022-2026 Quarter Catalog requirements</em></li>
+	</ul></li>
+	<li><a href="https://www.canva.com/design/DAGm5j5GAHw/tEskS2HqoXy2_Dy1p-D26g/view?utm_content=DAGm5j5GAHw&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h882fff3d0b">GENE Changing to the Semester Catalog Requirement Mappings</a>
+	<ul><li><em>Shows how previously taken Quarter courses will count towards the 2026-2028 Semester Catalog requirements</em></li>
+	</ul></li>
+</ul><p><strong>Flowchart Examples:</strong></p>
+
+<p>The examples below provide one possible way to complete your degree requirements.</p>
+
+<ul><li><a href="https://www.canva.com/design/DAGkvIo4F9w/2I3knnis4ZK5a-WcgKXy8g/view?utm_content=DAGkvIo4F9w&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hb100999d09">Semester Flowchart</a> (2026-2028 Semester Catalog)</li>
+	<li>1 Year Quarter + 3 Years Semester Flowchart Example (Coming Soon!) (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGm_GOfSbM/IGVGC-_CujjhYste4GaXvg/view?utm_content=DAGm_GOfSbM&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=haf725834d6">2 Years Quarter + 2 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAG1Jbz64yE/xgjPwn1WXwoxtuKB-xVDQg/view?utm_content=DAG1Jbz64yE&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h5394ed2c02">3 Years Quarter + 1 Year Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+</ul><p><strong>Make a Plan:</strong></p>
+
+<p>Use the resources below to make a graduation plan.</p>
+
+<ul><li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/Fillable%20Course%20Planning%20Worksheet%20for%20Semester%20Conversion.pdf">Course Planning Worksheet for Semester Conversion (Fillable PDF)</a></strong></li>
+	<li><a href="https://eadvise.calpoly.edu/meet-with-us"><strong>Make an appointment with an advisor for further support</strong></a></li>
+</ul><ul></ul><p> </p>
+</div>
+</div>
+
+<div class="accordion">
+<div>
+<h2 id="Industrial_Engineering_IE">Industrial Engineering (IE)</h2>
+</div>
+
+<div>
+<p><strong>Catalog Recommendations:</strong></p>
+
+<p>Students have the right to elect which Catalog they plan to graduate on. Below are general recommendations for your major, but you are encouraged to <a href="https://eadvise.calpoly.edu/meet-with-us">meet with an advisor</a> if you have any questions about your plan.</p>
+
+<table border="1" cellpadding="1" cellspacing="1"><thead><tr><th scope="row">started at Cal Poly</th>
+			<th scope="col">Summer/ Fall 2025</th>
+			<th scope="col">Summer/ Fall 2024</th>
+			<th scope="col">Summer/ Fall 2023</th>
+			<th scope="col">Summer/ Fall 2022 or prior</th>
+		</tr></thead><tbody><tr><th scope="row">Your Recommended Catalog is</th>
+			<td>
+			<p><strong>Semester Catalog (<a href="https://catalog.calpoly.edu/engineering/industrial-manufacturing/industrial-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>First Years will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and should talk to an Advisor</em></p>
+			</td>
+			<td>
+			<p><strong>Semester Catalog </strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/engineering/industrial-manufacturing/industrial-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>Current Second Years who started in Summer/Fall 2024 will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and may benefit from Quarter Catalog</em></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/industrialmanufacturingengineering/bsindustrialengineering/">2022-2026</a>)</strong></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/industrialmanufacturingengineering/bsindustrialengineering/">2022-2026</a>)</strong></p>
+			</td>
+		</tr></tbody></table><p><strong>Catalog Requirements:</strong></p>
+
+<p>Review the Curriculum Sheet for the Catalog you decide on to determine your Graduation Requirements.</p>
+
+<ul><li><a href="https://flowcharts.calpoly.edu/downloads/curric/22-26.Industrial%20Engineering.pdf">2022-2026 Quarter Catalog Curriculum Sheet </a>(PDF)</li>
+	<li><a href="https://catalog.calpoly.edu/engineering/industrial-manufacturing/industrial-engineering-bs/industrial-engineering-bs_requirementstext.pdf">2026-2028 Semester Catalog Curriculum Sheet</a> (PDF)</li>
+</ul><p><strong>Requirement Mappings:</strong></p>
+
+<p>Once you determine your Catalog choice, you can use the requirement mappings below to see how courses will apply. </p>
+
+<ul><li><a href="https://www.canva.com/design/DAGiHJem8y0/ioAMfib_MmAvHjdmdDblkw/view?utm_content=DAGiHJem8y0&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hbe33fe2675">IE Staying on the Quarter Catalog Requirements Mappings</a>
+
+	<ul><li><em>Shows how Semester Courses will count towards the 2022-2026 Quarter Catalog requirements</em></li>
+	</ul></li>
+	<li><a href="https://www.canva.com/design/DAGm5TVnILs/zXs3vVSYznxOlmX-T-RazQ/view?utm_content=DAGm5TVnILs&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h4f3a848da7">IE Changing to the Semester Catalog Requirement Mappings</a>
+	<ul><li><em>Shows how previously taken Quarter courses will count towards the 2026-2028 Semester Catalog requirements</em></li>
+	</ul></li>
+</ul><p><strong>Flowchart Examples:</strong></p>
+
+<p>The examples below provide one possible way to complete your degree requirements.</p>
+
+<ul><li><a href="https://www.canva.com/design/DAGi21ndrqs/0fm7oEkNveiYS_P0y9KDkg/view?utm_content=DAGi21ndrqs&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h3d3b7fa794">Semester Flowchart</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGsC16cmNs/BhvtbWpiSDNj9jLKRRtMQQ/view?utm_content=DAGsC16cmNs&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hd90f77a4e9">1 Year Quarter + 3 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGi3JTv62o/UfPltvcnRwjSoXxP_CnO5Q/view?utm_content=DAGi3JTv62o&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h115937b2c9">2 Years Quarter + 2 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGqvrzvUss/g1o1XtphhgoGwm9z7b3_3g/view?utm_content=DAGqvrzvUss&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hb4aeef9c33">3 Years Quarter + 1 Year Semester Flowchart Example </a>(2022-2026 Quarter Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGr9t5JRN0/zNM0jwq1CdrzFwa6yJhSUQ/view?utm_content=DAGr9t5JRN0&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hd06b6cc1a2">Fall 2025 New Transfer Flowchart Example</a> (2022-2026 Quarter Catalog)</li>
+</ul><p><strong>Make a Plan:</strong></p>
+
+<p>Use the resources below to make a graduation plan.</p>
+
+<ul><li><strong><a href="https://ime.calpoly.edu/course-offerings/">IME 2025-2026 Tentative Course Offerings</a></strong></li>
+	<li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/Fillable%20Course%20Planning%20Worksheet%20for%20Semester%20Conversion.pdf">Course Planning Worksheet for Semester Conversion (Fillable PDF)</a></strong></li>
+	<li><a href="https://eadvise.calpoly.edu/meet-with-us"><strong>Make an appointment with an advisor for further support</strong></a></li>
+</ul><p> </p>
+</div>
+</div>
+
+<div class="accordion">
+<div>
+<h2 id="Liberal_Arts_and_Engineering_Studies_LAES">Liberal Arts &amp; Engineering Studies (LAES)</h2>
+</div>
+
+<div>
+<p>Visit the <a href="https://cla.calpoly.edu/navigating-semester-conversion">CLA Advising Website for details about LAES</a>.</p>
+</div>
+</div>
+
+<div class="accordion">
+<div>
+<h2 id="ManufacturingEngineering_MFGE">Manufacturing Engineering (MFGE)</h2>
+</div>
+
+<div>
+<p><strong>Catalog Recommendations:</strong></p>
+
+<p>Students have the right to elect which Catalog they plan to graduate on. Below are general recommendations for your major, but you are encouraged to <a href="https://eadvise.calpoly.edu/meet-with-us">meet with an advisor</a> if you have any questions about your plan.</p>
+
+<table border="1" cellpadding="1" cellspacing="1"><thead><tr><th scope="row">started at Cal Poly</th>
+			<th scope="col">Summer/ Fall 2025</th>
+			<th scope="col">Summer/ Fall 2024</th>
+			<th scope="col">Summer/ Fall 2023</th>
+			<th scope="col">Summer/ Fall 2022 or prior</th>
+		</tr></thead><tbody><tr><th scope="row">Your Recommended Catalog is</th>
+			<td>
+			<p><strong>Semester Catalog (<a href="https://catalog.calpoly.edu/engineering/industrial-manufacturing/manufacturing-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>First Years will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and should talk to an Advisor</em></p>
+			</td>
+			<td>
+			<p><strong>Semester Catalog </strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/engineering/industrial-manufacturing/manufacturing-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>Current Second Years who started in Summer/Fall 2024 will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and may benefit from Quarter Catalog</em></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/industrialmanufacturingengineering/bsmanufacturingengineering/">2022-2026</a>)</strong></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/industrialmanufacturingengineering/bsmanufacturingengineering/">2022-2026</a>)</strong></p>
+			</td>
+		</tr></tbody></table><p><strong>Catalog Requirements:</strong></p>
+
+<p>Review the Curriculum Sheet for the Catalog you decide on to determine your Graduation Requirements.</p>
+
+<ul><li><a href="https://flowcharts.calpoly.edu/downloads/curric/22-26.Manufacturing%20Engineering.pdf">2022-2026 Quarter Catalog Curriculum Sheet </a>(PDF)</li>
+	<li><a href="https://catalog.calpoly.edu/engineering/industrial-manufacturing/manufacturing-engineering-bs/manufacturing-engineering-bs_requirementstext.pdf">2026-2028 Semester Catalog Curriculum Sheet </a>(PDF)</li>
+</ul><p><strong>Requirement Mappings:</strong></p>
+
+<p>Once you determine your Catalog choice, you can use the requirement mappings below to see how courses will apply. </p>
+
+<ul><li><a href="https://www.canva.com/design/DAGiMeuE-AA/8YYTcz6lApq2mSbouRZWCg/view?utm_content=DAGiMeuE-AA&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h85c7149113">MFGE Staying on the Quarter Catalog Requirements Mappings</a>
+
+	<ul><li><em>Shows how Semester Courses will count towards the 2022-2026 Quarter Catalog requirements</em></li>
+	</ul></li>
+	<li><a href="https://www.canva.com/design/DAGm5TBWVPU/2zOYKReVXv731b-_jHxgbg/view?utm_content=DAGm5TBWVPU&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h598c66a6af">MFGE Changing to the Semester Catalog Requirement Mappings</a>
+	<ul><li><em>Shows how previously taken Quarter courses will count towards the 2026-2028 Semester Catalog requirements</em></li>
+	</ul></li>
+</ul><p><strong>Flowchart Examples:</strong></p>
+
+<p>The examples below provide one possible way to complete your degree requirements.</p>
+
+<ul><li><a href="https://www.canva.com/design/DAGmhpsfuJk/4bQa60I7e4BtC33g3fEHLg/view?utm_content=DAGmhpsfuJk&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h03bcfaec38">Semester Flowchart</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGsgbjx8NQ/cnLOSkOBroYRw9TGEvT7aQ/view?utm_content=DAGsgbjx8NQ&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h7d2a34981d">1 Year Quarter + 3 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGmmvwUbM8/sAkK6SRgpmrqYN7nSPVeng/view?utm_content=DAGmmvwUbM8&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h210dec9840">2 Years Quarter + 2 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGqt0lUpuU/OTbWVaQbLkF9JwTWJY7_lA/view?utm_content=DAGqt0lUpuU&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hce976a0b18">3 Years Quarter + 1 Year Semester Flowchart Example</a> (2022-2026 Quarter Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGsDLCbGvs/a0OwX3LPAm0QqIatWPGq6w/view?utm_content=DAGsDLCbGvs&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=he337e7e685">Fall 2025 New Transfer Flowchart Example</a> (2022-2026 Quarter Catalog)</li>
+</ul><p><strong>Make a Plan:</strong></p>
+
+<p>Use the resources below to make a graduation plan.</p>
+
+<ul><li><strong><a href="https://ime.calpoly.edu/course-offerings/">IME 2025-2026 Tentative Course Offerings</a></strong></li>
+	<li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/Fillable%20Course%20Planning%20Worksheet%20for%20Semester%20Conversion.pdf">Course Planning Worksheet for Semester Conversion (Fillable PDF)</a></strong></li>
+	<li><a href="https://eadvise.calpoly.edu/meet-with-us"><strong>Make an appointment with an advisor for further support</strong></a></li>
+</ul></div>
+</div>
+
+<div class="accordion">
+<div>
+<h2 id="Materials_Engineering_MATE">Materials Engineering (MATE)</h2>
+</div>
+
+<div>
+<p><strong>Department Resources:</strong></p>
+
+<ul><li><strong><a href="https://cpslo-my.sharepoint.com/:f:/g/personal/eadvise_calpoly_edu/EsWTG79z6apGsJbuF8_GS8kBgowRBQzAZkUPfXUcmtVNHg?e=RFRDvG">MATE Course Planners</a></strong></li>
+</ul><p><strong>Catalog Recommendations:</strong></p>
+
+<p>Students have the right to elect which Catalog they plan to graduate on. Below are general recommendations for your major, but you are encouraged to <a href="https://eadvise.calpoly.edu/meet-with-us">meet with an advisor</a> if you have any questions about your plan.</p>
+
+<table border="1" cellpadding="1" cellspacing="1"><thead><tr><th scope="row">started at Cal Poly</th>
+			<th scope="col">Summer/ Fall 2025</th>
+			<th scope="col">Summer/ Fall 2024</th>
+			<th scope="col">Summer/ Fall 2023</th>
+			<th scope="col">Summer/ Fall 2022 or prior</th>
+		</tr></thead><tbody><tr><th scope="row">Your Recommended Catalog is</th>
+			<td>
+			<p><strong>Semester Catalog (<a href="https://catalog.calpoly.edu/engineering/materials/materials-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>First Years will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and should talk to an Advisor</em></p>
+			</td>
+			<td>
+			<p><strong>Semester Catalog </strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/engineering/materials/materials-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>Current Second Years who started in Summer/Fall 2024 will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and may benefit from Quarter Catalog</em></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/materialsengineering/bsmaterialsengineering/">2022-2026</a>)</strong></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/materialsengineering/bsmaterialsengineering/">2022-2026</a>)</strong></p>
+			</td>
+		</tr></tbody></table><p><strong>Catalog Requirements:</strong></p>
+
+<p>Review the Curriculum Sheet for the Catalog you decide on to determine your Graduation Requirements.</p>
+
+<ul><li><a href="https://flowcharts.calpoly.edu/downloads/curric/22-26.Materials%20Engineering.pdf">2022-2026 Quarter Catalog Curriculum Sheet </a>(PDF)</li>
+	<li><a href="https://catalog.calpoly.edu/engineering/materials/materials-engineering-bs/materials-engineering-bs_requirementstext.pdf">2026-2028 Semester Catalog Curriculum Sheet </a>(PDF)</li>
+</ul><p><strong>Requirement Mappings:</strong></p>
+
+<p>Once you determine your Catalog choice, you can use the requirement mappings below to see how courses will apply. </p>
+
+<ul><li><a href="https://www.canva.com/design/DAGiMR-8bKM/BssDNh5cOSntEF6eG0pCKw/view?utm_content=DAGiMR-8bKM&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h025cf7cf9e">MATE Staying on the Quarter Catalog Requirements Mappings</a>
+
+	<ul><li><em>Shows how Semester Courses will count towards the 2022-2026 Quarter Catalog requirements</em></li>
+	</ul></li>
+	<li><a href="https://www.canva.com/design/DAGm5bgN-8A/WDsB5rmsPz_nzwib01beZA/view?utm_content=DAGm5bgN-8A&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hf4d706c5cc">MATE Changing to the Semester Catalog Requirement Mappings</a>
+	<ul><li><em>Shows how previously taken Quarter courses will count towards the 2026-2028 Semester Catalog requirements</em></li>
+	</ul></li>
+</ul><p><strong>Flowchart Examples:</strong></p>
+
+<p>The examples below provide one possible way to complete your degree requirements.</p>
+
+<ul><li><a href="https://www.canva.com/design/DAGkumy8tyE/m4uNaaQmxhSddDYQsXkV1Q/view?utm_content=DAGkumy8tyE&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h3dec256db2">Semester Flowchart</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGsgH4f2Vg/tujxI-q1GORKTBQy8znkeQ/view?utm_content=DAGsgH4f2Vg&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hf0e3236657">1 Year Quarter + 3 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGmVlIjVf4/EVL0inTm9UupgHatAwflIQ/view?utm_content=DAGmVlIjVf4&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h3be87041bd">2 Years Quarter + 2 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGqonVHvuw/rH2ByDs57wr6kcscJjrUvg/view?utm_content=DAGqonVHvuw&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h30562c302a">3 Years Quarter + 1 Year Semester Flowchart Example</a> (2022-2026 Quarter Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGreEEjZOI/-K3Y-zPN9aI-fCF2ncpnfw/view?utm_content=DAGreEEjZOI&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=he1388a752a">Fall 2025 New Transfer Flowchart Example</a> (2022-2026 Quarter Catalog)</li>
+</ul><p><strong>Make a Plan:</strong></p>
+
+<p>Use the resources below to make a graduation plan.</p>
+
+<ul><li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/MATE%202025-2026.pdf">MATE 2025-2026 Tentative Course Offerings</a></strong></li>
+	<li><strong><a href="https://cpslo-my.sharepoint.com/:f:/g/personal/eadvise_calpoly_edu/EsWTG79z6apGsJbuF8_GS8kBgowRBQzAZkUPfXUcmtVNHg?e=RFRDvG">MATE Course Planners</a></strong></li>
+	<li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/Fillable%20Course%20Planning%20Worksheet%20for%20Semester%20Conversion.pdf">Course Planning Worksheet for Semester Conversion (Fillable PDF)</a></strong></li>
+	<li><a href="https://eadvise.calpoly.edu/meet-with-us"><strong>Make an appointment with an advisor for further support</strong></a></li>
+</ul><p> </p>
+</div>
+</div>
+
+<div class="accordion">
+<div>
+<h2 id="Mechanical_Engineering_ME">Mechanical Engineering (ME)</h2>
+</div>
+
+<div>
+<p><strong>Department Resources:</strong></p>
+
+<ul><li>Folder with <a href="https://cpslo-my.sharepoint.com/:f:/g/personal/jpeuker_calpoly_edu/EpV5HH7DotFLs6BcrcV6ciYBHnnO2db64DwLWHvTOqJ3Ew?e=0TRscF">Important Department Information for Conversion Planning</a>
+
+	<ul><li><a href="https://cpslo-my.sharepoint.com/:b:/r/personal/jpeuker_calpoly_edu/Documents/Curriculum/Q2S%20info%20for%20students/which%20catalog%20.pdf?csf=1&amp;web=1&amp;e=PQxdw3">Which Catalog Decision Flow</a></li>
+		<li><a href="https://cpslo-my.sharepoint.com/:x:/r/personal/jpeuker_calpoly_edu/Documents/Curriculum/Q2S%20info%20for%20students/Semester%20course%20student%20tool.xlsx?d=w679c9750a47940088fc5f5a2992ad370&amp;csf=1&amp;web=1&amp;e=9TFHUL">Semester Course Student Tool</a></li>
+	</ul></li>
+</ul><p><strong>Catalog Recommendations:</strong></p>
+
+<p>Students have the right to elect which Catalog they plan to graduate on. Below are general recommendations for your major, but you are encouraged to <a href="https://eadvise.calpoly.edu/meet-with-us">meet with an advisor</a> if you have any questions about your plan. In addition, you are encouraged to use this document to determine your catalog: <a href="https://cpslo-my.sharepoint.com/:b:/r/personal/jpeuker_calpoly_edu/Documents/Curriculum/Q2S%20info%20for%20students/which%20catalog%20.pdf?csf=1&amp;web=1&amp;e=PQxdw3">Which Catalog Decision Flow</a></p>
+
+<table border="1" cellpadding="1" cellspacing="1"><thead><tr><th scope="row">started at Cal Poly</th>
+			<th scope="col">Summer/ Fall 2025</th>
+			<th scope="col">Summer/ Fall 2024</th>
+			<th scope="col">Summer/ Fall 2023</th>
+			<th scope="col">Summer/ Fall 2022 or prior</th>
+		</tr></thead><tbody><tr><th scope="row">Your Recommended Catalog is</th>
+			<td>
+			<p><strong>Semester Catalog (<a href="https://catalog.calpoly.edu/engineering/mechanical/mechanical-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>First Years will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and should talk to an Advisor</em></p>
+			</td>
+			<td>
+			<p><strong>Semester Catalog </strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/engineering/mechanical/mechanical-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>Current Second Years who started in Summer/Fall 2024 will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and may benefit from Quarter Catalog</em></p>
+			</td>
+			<td>
+			<p><b>Review </b><strong><a href="https://cpslo-my.sharepoint.com/:b:/r/personal/jpeuker_calpoly_edu/Documents/Curriculum/Q2S%20info%20for%20students/which%20catalog%20.pdf?csf=1&amp;web=1&amp;e=PQxdw3">Which Catalog Decision Flow</a></strong></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/mechanicalengineering/bsmechanicalengineering/">2022-2026</a>)</strong></p>
+			</td>
+		</tr></tbody></table><p><strong>Catalog Requirements:</strong></p>
+
+<p>Review the Curriculum Sheet for the Catalog you decide on to determine your Graduation Requirements.</p>
+
+<ul><li><a href="https://flowcharts.calpoly.edu/downloads/curric/22-26.Mechanical%20Engineering.pdf">2022-2026 Quarter Catalog Curriculum Sheet </a>(PDF)</li>
+	<li><a href="https://catalog.calpoly.edu/engineering/mechanical/mechanical-engineering-bs/mechanical-engineering-bs_requirementstext.pdf">2026-2028 Semester Catalog Curriculum Sheet</a> (PDF)</li>
+</ul><p><strong>Requirement Mappings:</strong></p>
+
+<p>Once you determine your Catalog choice, you can use the requirement mappings below to see how courses will apply. </p>
+
+<ul><li><a href="https://www.canva.com/design/DAGm5vduFvE/OqVTReW7gn2WQOvnLdxsIA/view?utm_content=DAGm5vduFvE&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h63a6efc4e7">ME Staying on the Quarter Catalog Requirements Mappings</a>
+
+	<ul><li><em>Shows how Semester Courses will count towards the 2022-2026 Quarter Catalog requirements</em></li>
+	</ul></li>
+	<li><a href="https://www.canva.com/design/DAGgK_bk2Fc/RUyRBf63XnH_vKnIHK1hZg/view?utm_content=DAGgK_bk2Fc&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=ha613d4ac90">ME Changing to the Semester Catalog Requirement Mappings</a>
+	<ul><li><em>Shows how previously taken Quarter courses will count towards the 2026-2028 Semester Catalog requirements</em></li>
+	</ul></li>
+</ul><p><strong>Flowchart Examples:</strong></p>
+
+<p>The examples below provide one possible way to complete your degree requirements.</p>
+
+<ul><li><a href="https://www.canva.com/design/DAGgEPf_yq4/ropSShHg_3Amm-8w_TUywQ/view?utm_content=DAGgEPf_yq4&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h81ff52da26">Semester Flowchart</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGsIEAOT24/JnpIuBNnhl7d2hNwq4BP8Q/view?utm_content=DAGsIEAOT24&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h0fbd3823cc">1 Year Quarter + 3 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGewAyF-zY/alLKHRl9UntLctk8i5er2A/view?utm_content=DAGewAyF-zY&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h7eb142b071">2 Years Quarter + 2 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGqRHz955A/5gJSetRhGVZnX8BaITSKAg/view?utm_content=DAGqRHz955A&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h8c0fb9a3f1">3 Years Quarter + 1 Year Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGr9TXQO8M/YDaKNURBm6QokcmlP9jziA/view?utm_content=DAGr9TXQO8M&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=ha786f6cfff">Fall 2025 New Transfer Flowchart Example</a> (2022-2026 Quarter Catalog)</li>
+</ul><p><strong>Make a Plan:</strong></p>
+
+<p>Use the resources below to make a graduation plan.</p>
+
+<ul><li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/ME%20Tentative%20Grad%20and%20Tech%20Elective%20Classes%202025-2026.pdf">ME 2025-2026 Technical Elective Tentative Course Offerings</a></strong></li>
+	<li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/ME%20Course%20Offerings%202025-26%20AY.pdf">ME 2025-2026 Tentative Course Offerings</a></strong></li>
+	<li><strong><a href="https://cpslo-my.sharepoint.com/:x:/r/personal/jpeuker_calpoly_edu/Documents/Curriculum/Q2S%20info%20for%20students/Semester%20course%20student%20tool.xlsx?d=w679c9750a47940088fc5f5a2992ad370&amp;csf=1&amp;web=1&amp;e=9TFHUL">Semester Course Student Tool</a></strong></li>
+	<li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/Fillable%20Course%20Planning%20Worksheet%20for%20Semester%20Conversion.pdf">Course Planning Worksheet for Semester Conversion (Fillable PDF)</a></strong></li>
+	<li><a href="https://eadvise.calpoly.edu/meet-with-us"><strong>Make an appointment with an advisor for further support</strong></a></li>
+</ul><p> </p>
+</div>
+</div>
+
+<div class="accordion">
+<div>
+<h2 id="Software_Engineering_SE">Software Engineering (SE)</h2>
+</div>
+
+<div>
+<p><strong>Department Resources:</strong></p>
+
+<ul><li><a href="https://users.csc.calpoly.edu/~akeen/cpq2s/index.html">Firefox Extension</a> (tool to support your planning)</li>
+</ul><p><strong>Catalog Recommendations:</strong></p>
+
+<p>Students have the right to elect which Catalog they plan to graduate on. Below are general recommendations for your major, but you are encouraged to <a href="https://eadvise.calpoly.edu/meet-with-us">meet with an advisor</a> if you have any questions about your plan.</p>
+
+<table border="1" cellpadding="1" cellspacing="1"><thead><tr><th scope="row">started at Cal Poly</th>
+			<th scope="col">Summer/ Fall 2025</th>
+			<th scope="col">Summer/ Fall 2024</th>
+			<th scope="col">Summer/ Fall 2023</th>
+			<th scope="col">Summer/ Fall 2022 or prior</th>
+		</tr></thead><tbody><tr><th scope="row">Your Recommended Catalog is</th>
+			<td>
+			<p><strong>Semester Catalog (<a href="https://catalog.calpoly.edu/engineering/computer-science-software/software-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>First Years will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and should talk to an Advisor</em></p>
+			</td>
+			<td>
+			<p><strong>Semester Catalog </strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/engineering/computer-science-software/software-engineering-bs/#requirementstext">2026-2028</a>)</strong></p>
+
+			<p> </p>
+
+			<p>Current Second Years who started in Summer/Fall 2024 will be migrated automatically.</p>
+
+			<p> </p>
+
+			<p><em>Transfer Students will not be migrated and may benefit from Quarter Catalog</em></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/computersciencesoftwareengineering/bssoftwareengineering/">2022-2026</a>)</strong></p>
+			</td>
+			<td>
+			<p><strong>Quarter Catalog</strong></p>
+
+			<p><strong>(<a href="https://catalog.calpoly.edu/previouscatalogs/2022-2026/collegesandprograms/collegeofengineering/computersciencesoftwareengineering/bssoftwareengineering/">2022-2026</a>)</strong></p>
+			</td>
+		</tr></tbody></table><p><strong>Catalog Requirements:</strong></p>
+
+<p>Review the Curriculum Sheet for the Catalog you decide on to determine your Graduation Requirements.</p>
+
+<ul><li><a href="https://flowcharts.calpoly.edu/downloads/curric/22-26.Software%20Engineering.pdf">2022-2026 Quarter Catalog Curriculum Sheet</a> (PDF)</li>
+	<li><a href="https://catalog.calpoly.edu/engineering/computer-science-software/software-engineering-bs/software-engineering-bs_requirementstext.pdf">2026-2028 Semester Catalog Curriculum Sheet</a> (PDF)</li>
+</ul><p><strong>Requirement Mappings:</strong></p>
+
+<p>Once you determine your Catalog choice, you can use the requirement mappings below to see how courses will apply. </p>
+
+<ul><li><a href="https://www.canva.com/design/DAGm5azYqeA/DA4sYkajd_X2vIDIJBzxCQ/view?utm_content=DAGm5azYqeA&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hbcd1445df5">SE Staying on the Quarter Catalog Requirements Mappings</a>
+
+	<ul><li><em>Shows how Semester Courses will count towards the 2022-2026 Quarter Catalog requirements</em></li>
+	</ul></li>
+	<li><a href="https://www.canva.com/design/DAGheZZtr3I/KPt8azwrOO5ig3jhGh4zjg/view?utm_content=DAGheZZtr3I&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hc894e6aeb4">SE Changing to the Semester Catalog Requirement Mappings</a>
+	<ul><li><em>Shows how previously taken Quarter courses will count towards the 2026-2028 Semester Catalog requirements</em></li>
+	</ul></li>
+</ul><p><strong>Flowchart Examples:</strong></p>
+
+<p>The examples below provide one possible way to complete your degree requirements.</p>
+
+<ul><li><a href="https://www.canva.com/design/DAGhWvWyV3c/zvrRpuP1UIqw2QBv24Dj-Q/view?utm_content=DAGhWvWyV3c&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h591a2f172b">Semester Flowchart</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGshqQG1Ow/bebsr1uyFcdqG8z1xJF0EA/view?utm_content=DAGshqQG1Ow&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h76b4ab3f1a">1 Year Quarter + 3 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGhhzxBybQ/hxUHIQQJ8yzeE6052Mc6xQ/view?utm_content=DAGhhzxBybQ&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h5d06a529d5">2 Years Quarter + 2 Years Semester Flowchart Example</a> (2026-2028 Semester Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGqKKTwqCU/EgGj3DjpVvs1sOranE42RQ/view?utm_content=DAGqKKTwqCU&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h4aedba8255">3 Years Quarter + 1 Year Semester Flowchart Example</a> (2022-2026 Quarter Catalog)</li>
+	<li><a href="https://www.canva.com/design/DAGqQ6VjSV4/Ee3Gp_shjpdW1d0imogRlg/view?utm_content=DAGqQ6VjSV4&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h211e63034e">Fall 2025 New Transfer Flowchart Example</a> (2022-2026 Quarter Catalog)</li>
+</ul><p><strong>Make a Plan:</strong></p>
+
+<p>Use the resources below to make a graduation plan.</p>
+
+<ul><li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/CSC%202025-2026.pdf">CSC 2025-2026 Tentative Course Offerings</a></strong></li>
+	<li><a href="https://github.com/CalPoly-CSSE/csse-scheduling-public/blob/main/2026-2027-course-offerings.md"><strong>CSC 2026-2027 Tentative Course Offerings</strong></a></li>
+	<li><strong><a href="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/documents/Q2S/Fillable%20Course%20Planning%20Worksheet%20for%20Semester%20Conversion.pdf">Course Planning Worksheet for Semester Conversion (Fillable PDF)</a></strong></li>
+	<li><a href="https://eadvise.calpoly.edu/meet-with-us"><strong>Make an appointment with an advisor for further support</strong></a></li>
+</ul><p> </p>
+</div>
+</div>
+
+<h2 class="h2_heavy" id="Frequently_Asked_Questions_FAQs"><a id="FAQs" name="FAQs"></a>Frequently Asked Questions (FAQs)</h2>
+
+<p>You can view more Frequently Asked Questions on the <a href="https://semesters.calpoly.edu/frequently-asked-questions">University Semester Conversion FAQ Webpage</a>.</p>
+
+<div class="accordion">
+<div>
+<h4 id="What-s_changing_in_Fall_2026">What's changing in Fall 2026?</h4>
+</div>
+
+<div>
+<table border="1" cellpadding="1" cellspacing="1"><tbody><tr><td> </td>
+			<td><strong>Quarters</strong></td>
+			<td><strong>Semesters</strong></td>
+		</tr><tr><td><strong>Academic Year</strong></td>
+			<td>Three academic year terms: Fall, Winter, and Spring. Plus Summer.</td>
+			<td>Two academic year terms: Fall &amp; Spring. Plus Summer.</td>
+		</tr><tr><td><strong>Term Length</strong></td>
+			<td>10 Week + Finals</td>
+			<td>15 Week</td>
+		</tr><tr><td><strong>Typical Course Unit</strong></td>
+			<td>4 units</td>
+			<td>3 &amp; 4 units</td>
+		</tr><tr><td><strong>Recommended Course Load</strong></td>
+			<td>
+			<p>16 units per quarter</p>
+
+			<p>4 classes</p>
+			</td>
+			<td>
+			<p>15 units per semester</p>
+
+			<p>5 classes</p>
+			</td>
+		</tr><tr><td><strong>Full-Time Status (take note for financial aid)</strong></td>
+			<td>12 units</td>
+			<td>12 units</td>
+		</tr><tr><td><strong>Academic Year Calendar</strong></td>
+			<td>Begins in September and ends in June (<a href="https://registrar.calpoly.edu/academic-calendar-2025-2026">view 2025-2026 Academic Calendar</a>)</td>
+			<td>Begins in August and ends in May (<a href="https://registrar.calpoly.edu/academic-calendar-2026-2027">view 2026-2027 Academic Calendar</a>)</td>
+		</tr><tr><td><strong>Course Numbers</strong></td>
+			<td>3 digits (ex. ENGL 145)</td>
+			<td>
+			<p>4 digits (ex. ENGL 1145)</p>
+			</td>
+		</tr><tr><td><strong>General Education (GE) Pattern</strong></td>
+			<td><a href="https://catalog.calpoly.edu/generalrequirementsbachelorsdegree/#generaleducationtext">Current GE Information</a></td>
+			<td><a href="https://ge.calpoly.edu/ge-2026">GE 2026 Template</a></td>
+		</tr><tr><td><strong>Class Standing</strong></td>
+			<td>
+			<p>Units Completed: </p>
+
+			<p>0-44 Freshman</p>
+
+			<p>45-89 Sophomore</p>
+
+			<p>90-134 Junior</p>
+
+			<p>135+ Senior</p>
+			</td>
+			<td>
+			<p>Units Completed: </p>
+
+			<p>0-29 Freshman</p>
+
+			<p>30-59 Sophomore</p>
+
+			<p>60-89 Junior</p>
+
+			<p>90+ Senior</p>
+			</td>
+		</tr></tbody></table></div>
+</div>
+
+<div class="accordion">
+<div>
+<h4 id="What_is_changing_with_General_Education_GE_Courses">What is changing with General Education (GE) Courses?</h4>
+</div>
+
+<div>
+<p>The 2026-28 Semester Catalog will have a new GE pattern. Changes to the new GE pattern and how they align with the previous GE pattern can be found on the <a href="https://registrar.calpoly.edu/GE_2026">GE 2026 Webpage</a>.</p>
+
+<p><strong>Semester Catalog Changes:</strong></p>
+
+<ul><li><strong>Reduction in GE Units:</strong> The total number of lower-division GE units will be reduced by five semester units. This includes:
+
+	<ul><li>Removal of GE Area E (Lifelong Learning)</li>
+		<li>Removal of the Lower Division Area C Elective (Arts and Humanities) - <em>GE C1 (3A) and GE C2 (3B) will still be required</em></li>
+	</ul></li>
+	<li><strong>Addition</strong> of an Upper Division D Elective (will be known as Upper Division 4 in the Semester system)</li>
+</ul><p><strong>Quarter Catalog Changes:</strong></p>
+
+<ul><li><strong>No requirement changes </strong> - you must complete your GE courses on the Quarter Catalog</li>
+	<li>You will notice that the GE courses in the Semester system have a new numbering system. Use the <a href="https://ge.calpoly.edu/ge-2026">GE 2026 Webpage</a> to see how the GE's align.</li>
+</ul></div>
+</div></div></div></div></div>
+
+<h2 id="relatedLinksTitle">Related Content</h2><div id="relatedLinksBottom"></div></div>
+      <div class="clear"></div>
+          </main>
+
+    <div class="clear"></div>
+
+    <section class="widgets">    <div class="widget">
+        <h2>Multicultural Engineering Program</h2>
+
+
+
+
+	<a href="https://mep.calpoly.edu/"><img 0="" src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/widget_images/MEP%20Logo%20for%20Website.png" alt="" /></a>
+
+
+	<p><a href="https://mep.calpoly.edu/" class="linkArrow">MEP</a></p>
+	</div>
+<div class="widget">
+        <h2>International Exchange Program - Study Abroad</h2>
+
+
+
+
+	<a href="https://eadvise.calpoly.edu/International-Exchange-Program"><img 0="" src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/widget_images/IEP%20Widget%20for%20Website.png" alt="" /></a>
+
+
+	<p><a href="https://eadvise.calpoly.edu/International-Exchange-Program" class="linkArrow">IEP</a></p>
+	</div>
+<div class="widget">
+        <h2>Writing and Learning- Tutoring</h2>
+
+
+
+
+	<a href="https://writingandlearning.calpoly.edu/"><img 0="" src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/widget_images/Tutoring%20Widget%20for%20Website%20%281%29.png" alt="" /></a>
+
+
+	<p><a href="https://writingandlearning.calpoly.edu/" class="linkArrow">Tutoring</a></p>
+	</div>
+<div class="widget">
+        <h2>Quick Links</h2>
+  			<p><a href="/Policies-And-Forms/Academic-Probation-And-Disqualification"><img alt="Academic Probation" height="63" src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/images/ACADEMIC%20PROBATION.JPG" title="Academic Probation" width="200" /></a><br /><a href="https://advising.calpoly.edu/block-schedules"><img alt="Block Scheduling" height="63" src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/images/BLOCK%20SCHEDULING.JPG" title="Block Scheduling" width="200" /></a><br /><a href="http://advising.calpoly.edu"><img alt="Advising.calpoly.edu" height="63" src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/images/ADVISING.CALPOLY.EDU_.JPG" title="Advising Website" width="200" /></a><br /><a href="http://registrar.calpoly.edu"><img alt="Office of the Registrar" height="63" src="https://content-calpoly-edu.s3.amazonaws.com/eadvise/1/images/OFFICE%20OF%20THE%20REGISTRAR.JPG" title="Office of the Registrar" width="200" /></a></p>	</div>
+<div class="widget">
+        <h2>Calendar</h2>
+
+
+
+
+	<a href="https://calendar.google.com/calendar/embed?src=cpcengadvising%40gmail.com&amp;ctz=America/Los_Angeles"><img 0="" src="https://eadvise.calpoly.edu/" alt="" /></a>
+
+	<p><iframe src="https://calendar.google.com/calendar/embed?showTitle=0&amp;showNav=0&amp;showDate=0&amp;showPrint=0&amp;showTabs=0&amp;showCalendars=0&amp;showTz=0&amp;mode=AGENDA&amp;height=300&amp;wkst=1&amp;bgcolor=%23ffffff&amp;src=cpcengadvising%40gmail.com&amp;color=%232F6309&amp;ctz=America%2FLos_Angeles" style="border-width:0" width="175" height="300" frameborder="0" scrolling="no"></iframe></p>
+
+	<p><a href="https://calendar.google.com/calendar/embed?src=cpcengadvising%40gmail.com&amp;ctz=America/Los_Angeles" class="linkArrow">Calendar</a></p>
+	</div>
+</section>
+  <footer>
+
+      <ul id="footer_links">
+        <li><a href="https://www.calpoly.edu/">CP Home</a></li>
+        <li><a href="https://myportal.calpoly.edu/s/directory">Directory</a></li>
+        <li><a href="https://maps.calpoly.edu/">Campus Maps &amp; Directions</a></li>
+        <li><a href="https://www.bkstr.com/calpolystore">University Store</a></li>
+        <li><a href="https://registrar.calpoly.edu/acad_cal/">Calendar</a></li>
+        <li><a href="https://afd.calpoly.edu/hr/job-opportunities/">Employment</a></li>
+        <li><a href="https://policy.calpoly.edu/">Campus Policies</a></li>
+        <li><a href="https://www.calpoly.edu/contact/">Contact Us</a></li>
+      </ul>
+
+<div id="getPlugins">
+      <ul>
+        <li><a href="https://www.calpoly.edu/privacy/">Privacy Notice</a></li>
+        <li><a href="https://accessibility.calpoly.edu/website-accessibility-statement">Web Accessibility Statement</a></li>
+        <li><a href="https://crco.calpoly.edu/content/title-ix">Title IX</a></li>
+      </ul>
+</div>
+
+<div id="footer_deptinfo">
+  <p>&#169; 2026 California Polytechnic State University &nbsp;<img src="/sites/all/themes/cpstandard_r/common/images_html/footer/footer_separator.jpg" alt="" height="10" width="1" />&nbsp; San Luis Obispo, California 93407<br>Phone: 805-756-1111</p>
+</div>
+
+      </footer>
+
+      <div class="clear"></div>
+</div>
+
+<div id="closure-blocks" class="region region-closure">
+    <div id="block-block-8" class="block block-block " >
+<p><br /><!-- Add your analytics script here e.g. CrazyEgg --><!-- If you don't want to use analytics, just ignore this block --></p></div>
+
+</div>
+	<script type="text/javascript">window.NREUM||(NREUM={});NREUM.info={"beacon":"bam.nr-data.net","licenseKey":"4e34bbaf17","applicationID":"4513637","transactionName":"YldTYBRYXUVVURdZXFsdZEYPFlpYUFcbHkNdQg==","queueTime":0,"applicationTime":29,"atts":"ThBQFlxCTks=","errorBeacon":"bam.nr-data.net","agent":""}</script>
+<script>(function trackOutbounds(){var hitCallbackHandler=function(url,win){if(win){window.open(url,win)}else{window.location.href=url}};var addEvent=function(el,eventName,handler){if(el.addEventListener){el.addEventListener(eventName,handler)}else{el.attachEvent('on'+eventName,function(){handler.call(el)})}}
+if(document.getElementsByTagName){var el=document.getElementsByTagName('a');var getDomain=document.domain.split('.').reverse()[1]+'.'+document.domain.split('.').reverse()[0];for(var i=0;i<el.length;i++){var href=(typeof(el[i].getAttribute('href'))=='string')?el[i].getAttribute('href'):'';var myDomain=href.match(getDomain);if((href.match(/^(https?:|\/\/)/i)&&!myDomain)||href.match(/^mailto\:/i)){addEvent(el[i],'click',function(e){var url=this.getAttribute('href'),win=(typeof(this.getAttribute('target'))=='string')?this.getAttribute('target'):'';console.log("add event",url);ga('send','event','outbound','click',url,{'hitCallback':hitCallbackHandler(url,win)},{'nonInteraction':1});e.preventDefault()})}}}})();</script></body>
+</html>

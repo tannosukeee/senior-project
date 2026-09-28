@@ -1,0 +1,15 @@
+[
+  {
+    "subject": "csc",
+    "url": "https://catalog.calpoly.edu/courses/csc/",
+    "fetched_at": "2026-09-14",
+    "method": "manual browser save",
+    "note": "Webpage HTML only"
+  },
+  {
+    "subject": "math",
+    "url": "https://catalog.calpoly.edu/courses/math/",
+    "fetched_at": "2026-09-14",
+    "method": "manual browser save"
+  }
+]
