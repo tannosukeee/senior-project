@@ -9,18 +9,12 @@ OUT = Path("data/interim/courses_raw.json")
 def text_only(el):
     if el is None:
         return None
-
     parts = []
-
     for c in el.children:
         if isinstance(c, NavigableString):
             parts.append(str(c))
-
     s = " ".join(parts).strip()
-    if s == "":
-        return None
-    else:
-        return s
+    return s or None
 
 
 def extract_block(b, source):
@@ -46,7 +40,7 @@ def main():
             rows.append(extract_block(b, path.name))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(rows, indent=2, ensure_ascii=False))
-    print(f"{len(rows)} classes -> {OUT}")
+    print(f"{len(rows)} courses -> {OUT}")
 
 
 if __name__ == "__main__":

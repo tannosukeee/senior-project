@@ -1,0 +1,437 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Course Planner (prototype)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            font-weight: 400;
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        #top {
+            padding: 8px;
+            border-bottom: 1px solid #ccc;
+            line-height: 2;
+        }
+
+        #main {
+            flex: 1;
+            display: flex;
+            min-height: 0;
+        }
+
+        #cy {
+            flex: 1;
+            min-width: 0;
+        }
+
+        #panel {
+            width: 340px;
+            padding: 8px;
+            border-left: 1px solid #ccc;
+            overflow-y: auto;
+        }
+
+        b,
+        strong,
+        h3,
+        button,
+        select,
+        input {
+            font-family: "Inter", sans-serif;
+            font-weight: 400;
+        }
+
+        a {
+            cursor: pointer;
+            color: blue;
+            text-decoration: underline;
+        }
+
+        .grey {
+            color: #888;
+        }
+
+        .tree {
+            margin: 0;
+            padding-left: 16px;
+        }
+
+        .ok {
+            color: green;
+        }
+
+        .no {
+            color: red;
+        }
+
+        .unk {
+            color: orange;
+        }
+
+        @media (max-width: 700px) {
+            #main {
+                flex-direction: column;
+            }
+
+            #cy {
+                height: 55vh;
+                flex: none;
+            }
+
+            #panel {
+                width: auto;
+                border-left: 0;
+                border-top: 1px solid #ccc;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="top">
+        <b>Course Planner</b> (prototype) &nbsp;
+        Major: <select id="major">
+            <option>All</option>
+            <option>CSC</option>
+            <option>MATH</option>
+        </select>
+        Catalog: <select id="catalog">
+            <option value="semester">Semester 2026-28</option>
+            <option value="quarter">Quarter 2022-26</option>
+        </select>
+        &nbsp;
+        Find: <input id="search" list="codes" size="11"> <datalist id="codes"></datalist><datalist
+            id="addCodes"></datalist>
+        &nbsp; My courses: <input id="addCourse" list="addCodes" size="11" placeholder="e.g. CSC 1001">
+        <button id="addBtn">Add</button> <span id="myList"></span> <span id="msg" class="no"></span>
+        <br>
+        Standing:
+        <select id="standing">
+            <option>freshman</option>
+            <option>sophomore</option>
+            <option>junior</option>
+            <option>senior</option>
+            <option>graduate</option>
+        </select>
+        <label><input type="checkbox" id="hideFinished" checked> Hide what I've finished</label>
+        <label><input type="checkbox" id="hideLocked"> Hide what I can't take yet</label>
+        &nbsp; <a id="example">example student</a> | <a id="clearAll">clear</a>
+    </div>
+    <div id="main">
+        <div id="cy"></div>
+        <div id="panel"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dagre/0.8.5/dagre.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/cytoscape-dagre@2.5.0/cytoscape-dagre.min.js"></script>
+    <script src="graph_data.js"></script>
+    <script src="quarter_data.js"></script>
+    <script>
+        const G = window.GRAPH;
+        const byId = {};
+        for (const n of G.nodes) byId[n.id] = n;
+
+        // Only current-catalog courses are drawn. Retired/outside codes still appear
+        // inside the requirement logic text, just not as nodes.
+        const isCatalog = id => byId[id] && byId[id].kind === "catalog";
+
+        // Quarter catalog (optional file). mapping: quarter code -> [semester codes],
+        // taken from the "Formerly ..." / "Replaced ..." notes in the semester catalog.
+        const Q = window.QUARTER || { catalogs: {}, mapping: {} };
+        const oldCodes = {};   // semester code -> [quarter codes]
+        for (const [q, sems] of Object.entries(Q.mapping)) for (const sc of sems) (oldCodes[sc] = oldCodes[sc] || []).push(q);
+        const subjectOf = id => id.split(" ")[0];
+        const major = () => document.getElementById("major").value;
+        const catalogMode = () => document.getElementById("catalog").value;
+        const inMajor = id => major() === "All" || subjectOf(id) === major();
+
+        // ---------------- adjacency ----------------
+        const prereqIn = {}, prereqOut = {};
+        for (const n of G.nodes) { prereqIn[n.id] = []; prereqOut[n.id] = []; }
+        for (const e of G.edges) {
+            if (e.type !== "prereq") continue;
+            prereqIn[e.target].push(e.source);
+            prereqOut[e.source].push(e.target);
+        }
+        const connected = new Set();
+        for (const e of G.edges) { connected.add(e.source); connected.add(e.target); }
+
+        // All courses reachable from `start` along `adj` (breadth-first search).
+        function reach(start, adj) {
+            const seen = new Set([start]);
+            const queue = [start];
+            while (queue.length > 0) {
+                const cur = queue.shift();
+                for (const next of adj[cur]) if (!seen.has(next)) { seen.add(next); queue.push(next); }
+            }
+            seen.delete(start);
+            return seen;
+        }
+
+        // ---------------- the student ----------------
+        const LEVELS = ["freshman", "sophomore", "junior", "senior", "graduate"];
+        let me = { courses: [], standing: "freshman", from: {} };
+        try { const saved = JSON.parse(localStorage.getItem("prereq-me")); if (saved) me = saved; } catch (e) { }
+        me.from = me.from || {};   // semester code -> quarter code the student typed
+        function save() { try { localStorage.setItem("prereq-me", JSON.stringify(me)); } catch (e) { } }
+
+        // Three-valued evaluation: true, false, or null (unknown: placement, consent, major, GE, exam).
+        function evalTree(t) {
+            if (t.leaf) {
+                if (t.leaf === "COURSE") return me.courses.includes(t.code);
+                if (t.leaf === "STANDING") return LEVELS.indexOf(me.standing) >= LEVELS.indexOf(t.level);
+                return null;
+            }
+            const vals = t.args.map(evalTree);
+            if (t.op === "AND") return vals.includes(false) ? false : vals.includes(null) ? null : true;
+            return vals.includes(true) ? true : vals.includes(null) ? null : false;   // OR
+        }
+
+        // Courses upstream of something you completed: you are already past them.
+        let behind = new Set();
+        function computeBehind() {
+            behind = new Set();
+            for (const c of me.courses) for (const u of reach(c, prereqIn)) behind.add(u);
+        }
+
+        // done | past | open | check | locked
+        function statusOf(id) {
+            if (me.courses.includes(id)) return "done";
+            if (behind.has(id)) return "past";
+            const n = byId[id];
+            if (!n.tree) return "open";
+            const v = evalTree(n.tree);
+            return v === true ? "open" : v === null ? "check" : "locked";
+        }
+        const finished = id => { const s = statusOf(id); return s === "done" || s === "past"; };
+        const hideFinished = () => document.getElementById("hideFinished").checked;
+        const hideLocked = () => document.getElementById("hideLocked").checked;
+        // Should this course be hidden by the two checkboxes? (The selected course is always shown.)
+        const hiddenByUser = id => (hideFinished() && finished(id)) || (hideLocked() && statusOf(id) === "locked");
+
+        const COLOR = { done: "green", past: "lightgreen", open: "blue", check: "orange", locked: "lightgray" };
+
+        // ---------------- graph ----------------
+        document.getElementById("codes").innerHTML =
+            G.nodes.filter(n => n.kind === "catalog").map(n => `<option value="${n.id}">`).join("");
+
+        cytoscape.use(cytoscapeDagre);
+        const cy = cytoscape({
+            container: document.getElementById("cy"),
+            maxZoom: 1.3,   // a small graph would otherwise be blown up until labels collide
+            elements: [
+                ...G.nodes.filter(n => n.kind === "catalog").map(n => ({ data: { id: n.id, label: n.id, color: "lightgray" } })),
+                ...G.edges.filter(e => e.type === "prereq" && isCatalog(e.source) && isCatalog(e.target))
+                    .map((e, i) => ({ data: { id: "e" + i, source: e.source, target: e.target } })),
+            ],
+            style: [
+                {
+                    selector: "node", style: {
+                        "label": "data(label)", "font-size": 9, "font-family": "Inter, sans-serif", "font-weight": 400, "width": 12, "height": 12,
+                        "background-color": "data(color)", "text-valign": "bottom"
+                    }
+                },
+                {
+                    selector: "edge", style: {
+                        "width": 1, "line-color": "#ccc", "target-arrow-color": "#ccc",
+                        "target-arrow-shape": "triangle", "curve-style": "bezier"
+                    }
+                },
+                { selector: ".focus", style: { "border-width": 3, "border-color": "red", "width": 18, "height": 18 } },
+            ],
+        });
+
+        function recolor() {
+            cy.nodes().forEach(n => n.data("color", COLOR[statusOf(n.id())]));
+        }
+
+        // Draw only the nodes where keep(id) is true, then lay them out top to bottom.
+        function draw(keep) {
+            cy.nodes().forEach(n => {
+                const id = n.id();
+                let show = connected.has(id) && keep(id);
+                if (hiddenByUser(id) && id !== current) show = false;
+                n.style("display", show ? "element" : "none");
+            });
+            const visible = cy.elements(":visible");
+            // With locked courses hidden, the overview has almost no edges left, so a
+            // layered layout puts everything in one long row. Use a grid there instead.
+            const layout = (current === null && hideLocked())
+                ? { name: "grid", avoidOverlap: true, avoidOverlapPadding: 30, spacingFactor: 1.4, condense: true }
+                : { name: "dagre", rankDir: "TB", nodeSep: 40, rankSep: 60 };
+            visible.layout({ ...layout, animate: false }).run();
+            cy.fit(visible, 30);
+        }
+
+        // ---------------- select a course ----------------
+        let current = null;
+
+        function focus(id) {
+            current = id;
+            const up = reach(id, prereqIn), down = reach(id, prereqOut);
+            draw(nid => nid === id || up.has(nid) || down.has(nid));
+            cy.nodes().removeClass("focus");
+            cy.getElementById(id).addClass("focus");
+            showCourse(id, down);
+            document.getElementById("search").value = id;
+        }
+
+        function reset() {
+            current = null;
+            cy.nodes().removeClass("focus");
+            draw(inMajor);
+            showOverview();
+            document.getElementById("search").value = "";
+        }
+
+        // ---------------- panel ----------------
+        const link = id => isCatalog(id) ? `<a data-go="${id}">${id}</a>` : `<span class="grey">${id}</span>`;
+
+        function treeHtml(t) {
+            if (t.leaf) {
+                const v = evalTree(t);
+                const mark = v === true ? '<span class="ok">[have]</span>'
+                    : v === false ? '<span class="no">[missing]</span>' : '<span class="unk">[check]</span>';
+                const label = t.leaf === "COURSE" ? link(t.code) : t.leaf === "STANDING" ? `${t.level} standing` : (t.text || t.leaf);
+                return `<li>${label} ${mark}</li>`;
+            }
+            return `<li><b>${t.op === "AND" ? "ALL of:" : "ONE of:"}</b><ul class="tree">${t.args.map(treeHtml).join("")}</ul></li>`;
+        }
+
+        const STATUS_TEXT = {
+            done: '<span class="ok">Completed.</span>',
+            past: '<span class="ok">Below your level (a course you completed builds on it).</span>',
+            open: '<span style="color:blue">You can take this now.</span>',
+            check: '<span class="unk">Depends on something not tracked here (placement, consent, major, GE, exam).</span>',
+            locked: '<span class="no">Not yet. See what is missing below.</span>',
+        };
+
+        function showCourse(id, down) {
+            const n = byId[id];
+            const unlocks = [...down].filter(isCatalog).filter(d => !hiddenByUser(d)).sort();
+            let html = `<h3>${id}</h3><p>${n.title}<br>${n.units}, offered: ${n.term || "not listed"}</p>`;
+            if (oldCodes[id]) html += `<p><b>Quarter equivalent:</b> ${oldCodes[id].join(", ")}</p>`;
+            html += `<p><b>For you:</b> ${STATUS_TEXT[statusOf(id)]}</p>`;
+            html += `<p><b>Catalog says:</b> ${n.prereq_text || "no prerequisite"}</p>`;
+            if (n.tree) html += `<p><b>What you need:</b></p><ul class="tree">${treeHtml(n.tree)}</ul>`;
+            html += `<p><b>Leads to (${unlocks.length}):</b> ${unlocks.length ? unlocks.map(link).join(", ") : "none"}</p>`;
+            html += `<p class="grey">Click empty space to go back.</p>`;
+            document.getElementById("panel").innerHTML = html;
+        }
+
+        function showOverview() {
+            const cat = G.nodes.filter(n => n.kind === "catalog" && inMajor(n.id)).map(n => n.id);
+            const count = s => cat.filter(id => statusOf(id) === s).length;
+            const score = id => [...reach(id, prereqOut)].filter(isCatalog).length;
+            const open = cat.filter(id => statusOf(id) === "open" && score(id) > 0)
+                .sort((a, b) => score(b) - score(a) || a.localeCompare(b));
+            let html = "";
+            if (me.courses.length === 0) {
+                html += `<p>Add the courses you have completed above, or try the <a data-act="example">example student</a>.</p>`;
+            }
+            html += `<p>blue = can take now (${count("open")})<br>orange = needs a check (${count("check")})<br>
+           gray = locked (${count("locked")})<br>green = finished (${count("done") + count("past")})</p>`;
+            html += `<p><b>Suggested next:</b></p><ol>`;
+            for (const id of open.slice(0, 10)) html += `<li>${link(id)} ${byId[id].title}</li>`;
+            html += `</ol><p class="grey">Ranked by how many later courses depend on it. Click a course for details.</p>`;
+            document.getElementById("panel").innerHTML = html;
+        }
+
+        // ---------------- "my courses" ----------------
+        function refresh() {
+            document.getElementById("myList").innerHTML = me.courses.length
+                ? me.courses.map(c => `${me.from[c] ? me.from[c] + " = " : ""}${c} <a data-rm="${c}">x</a>`).join(", ")
+                : '<span class="grey">none</span>';
+            fillAddList();
+            document.getElementById("standing").value = me.standing;
+            save();
+            computeBehind();
+            recolor();
+            if (current) focus(current); else reset();
+        }
+        // The "My courses" suggestions follow the chosen catalog and major.
+        function fillAddList() {
+            let options;
+            if (catalogMode() === "quarter") {
+                // Show the quarter code followed by its semester equivalent: "CSC 480 (CSC 4880)".
+                options = Object.entries(Q.catalogs).filter(([subj]) => major() === "All" || subj === major())
+                    .flatMap(([, list]) => list.map(c => {
+                        const sems = (Q.mapping[c.code] || []).filter(isCatalog);
+                        return `${c.code} (${sems.length ? sems.join(", ") : "no semester equivalent"})`;
+                    }));
+            } else {
+                options = G.nodes.filter(n => n.kind === "catalog" && inMajor(n.id)).map(n => n.id);
+            }
+            document.getElementById("addCodes").innerHTML = options.map(o => `<option value="${o}">`).join("");
+        }
+
+        function addCourse() {
+            const box = document.getElementById("addCourse");
+            const v = box.value.split("(")[0].trim().toUpperCase().replace(/\s+/g, " ");
+            const msg = document.getElementById("msg");
+            msg.textContent = "";
+            if (catalogMode() === "quarter" && !isCatalog(v)) {
+                // A quarter code: translate it to its semester equivalent(s).
+                const sems = (Q.mapping[v] || []).filter(isCatalog);
+                if (sems.length === 0) msg.textContent = `No semester equivalent found for ${v}.`;
+                for (const sc of sems) { if (!me.courses.includes(sc)) me.courses.push(sc); me.from[sc] = v; }
+            } else if (isCatalog(v) && !me.courses.includes(v)) {
+                me.courses.push(v);
+            } else if (v && !isCatalog(v)) {
+                msg.textContent = `${v} is not in the semester catalog. Switch Catalog to Quarter for old course numbers.`;
+            }
+            box.value = "";
+            refresh();
+        }
+
+        // ---------------- events ----------------
+        cy.on("tap", "node", ev => focus(ev.target.id()));
+        cy.on("tap", ev => { if (ev.target === cy) reset(); });
+        document.addEventListener("click", ev => {
+            const t = ev.target;
+            if (t.dataset.go) focus(t.dataset.go);
+            if (t.dataset.rm) { me.courses = me.courses.filter(c => c !== t.dataset.rm); delete me.from[t.dataset.rm]; refresh(); }
+            if (t.id === "example" || t.dataset.act === "example") {
+                me = { courses: ["CSC 1001", "CSC 1001L", "CSC 2001", "MATH 1261", "MATH 1262"], standing: "sophomore", from: {} };
+                current = null; refresh();
+            }
+            if (t.id === "clearAll") { me = { courses: [], standing: "freshman", from: {} }; current = null; refresh(); }
+        });
+        document.getElementById("addBtn").addEventListener("click", addCourse);
+        document.getElementById("addCourse").addEventListener("keydown", ev => { if (ev.key === "Enter") addCourse(); });
+        document.getElementById("standing").addEventListener("change", ev => { me.standing = ev.target.value; refresh(); });
+        document.getElementById("hideFinished").addEventListener("change", refresh);
+        document.getElementById("hideLocked").addEventListener("change", refresh);
+        document.getElementById("major").addEventListener("change", () => { current = null; refresh(); });
+        document.getElementById("catalog").addEventListener("change", () => {
+            if (catalogMode() === "quarter" && Object.keys(Q.catalogs).length === 0)
+                document.getElementById("msg").textContent = "Quarter catalog data not loaded (run quarter.py).";
+            refresh();
+        });
+        document.getElementById("search").addEventListener("change", ev => {
+            const v = ev.target.value.trim().toUpperCase();
+            if (isCatalog(v) && v !== current) focus(v);   // "change" re-fires on blur; ignore repeats
+        });
+        window.addEventListener("resize", () => { cy.resize(); cy.fit(cy.elements(":visible"), 30); });
+
+        refresh();
+        // The graph is drawn on a canvas, so redraw the labels once the web font has loaded.
+        if (document.fonts) document.fonts.ready.then(() => cy.style().update());
+        window.__viewer = { cy, focus, statusOf, get me() { return me; } };
+    </script>
+</body>
+
+</html>
