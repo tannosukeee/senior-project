@@ -139,6 +139,7 @@
     <script src="https://cdn.jsdelivr.net/npm/cytoscape-dagre@2.5.0/cytoscape-dagre.min.js"></script>
     <script src="graph_data.js"></script>
     <script src="quarter_data.js"></script>
+    <script src="requirements_data.js"></script>
     <script>
         const G = window.GRAPH;
         const byId = {};
@@ -175,7 +176,7 @@
             const queue = [start];
             while (queue.length > 0) {
                 const cur = queue.shift();
-                for (const next of adj[cur]) if (!seen.has(next)) { seen.add(next); queue.push(next); }
+                for (const next of adj[cur] || []) if (!seen.has(next)) { seen.add(next); queue.push(next); }
             }
             seen.delete(start);
             return seen;
@@ -216,6 +217,86 @@
             const v = evalTree(n.tree);
             return v === true ? "open" : v === null ? "check" : "locked";
         }
+
+        // Has the student finished every course in this option?
+        function optionDone(opt) {
+            return opt.every(code => me.courses.includes(code));
+        }
+
+        // "(4 units)" -> 4,  "(1-2 units)" -> 1
+        function unitsOf(code) {
+            const n = byId[code];
+            if (!n || !n.units) return 0;                 // courses we never scraped: count 0
+            const m = n.units.match(/(\d+)/);
+            return m ? Number(m[1]) : 0;
+        }
+
+        // Has the student satisfied this degree requirement group?
+        function groupDone(g) {
+            if (g.kind === "note") return null;           // not a course requirement
+            if (g.kind === "required") return optionDone(g.options[0]);
+
+            const [minUnits, maxUnits] = g.units || [0, 0];
+            if (minUnits === maxUnits) {
+                return g.options.some(opt => optionDone(opt));
+            }
+            // choose options until at least minUnits are done
+            let total = 0;
+            for (const opt of g.options) {
+                if (optionDone(opt)) {
+                    for (const code of opt) {
+                        total += unitsOf(code);
+                    }
+                }
+            }
+            return total >= minUnits;
+        }
+
+        // A short readable name for a requirement group.
+        function groupName(g) {
+            if (g.kind === "required" || g.options.length > 4) {
+                return g.label;   // e.g. "Linear Algebra", "Technical Electives"
+            }
+            return g.options.map(opt => opt.join(" & ")).join(" or ");          // e.g. "CHEM 1120 or PHYS 1141"
+        }
+
+        function progressHtml() {
+            const groups = REQUIREMENTS.groups.filter(g => g.kind !== "note");
+            const major = groups.filter(g => g.section === "Major Courses");
+            const majorDone = major.filter(m => groupDone(m) == true).length;
+
+            let html = `<p><b>Degree progress (BS Computer Science)</b><br>
+              Major courses: ${majorDone} of ${major.length} done</p><ul>`;
+            for (const g of groups.filter(g => g.section !== "Major Courses")) {
+                let mark;
+                if (groupDone(g) == true) {
+                    mark = "[done]";
+                } else {
+                    mark = "[missing]";
+                }
+                html += `<li>${mark} ${groupName(g)}</li>`;
+            }
+            return html + "</ul>";
+        }
+
+        // Every course code that appears anywhere in the degree requirements
+        const reqCodes = new Set(REQUIREMENTS.groups.flatMap(g => g.options.flat()));
+
+        // Courses that would still help: every course in a requirement group that is not done yet.
+        // Returns a Map: course code -> the group it belongs to.
+        function neededCourses() {
+            const needed = new Map();
+            for (const g of REQUIREMENTS.groups) {
+                if (g.kind == "note" || groupDone(g)) continue;                          // (H) skip notes and groups already done
+                for (const opt of g.options) {
+                    for (const code of opt) {
+                        if (!needed.has(code)) needed.set(code, g);
+                    }
+                }
+            }
+            return needed;
+        }
+
         const finished = id => { const s = statusOf(id); return s === "done" || s === "past"; };
         const hideFinished = () => document.getElementById("hideFinished").checked;
         const hideLocked = () => document.getElementById("hideLocked").checked;
@@ -335,19 +416,42 @@
         function showOverview() {
             const cat = G.nodes.filter(n => n.kind === "catalog" && inMajor(n.id)).map(n => n.id);
             const count = s => cat.filter(id => statusOf(id) === s).length;
-            const score = id => [...reach(id, prereqOut)].filter(isCatalog).length;
-            const open = cat.filter(id => statusOf(id) === "open" && score(id) > 0)
-                .sort((a, b) => score(b) - score(a) || a.localeCompare(b));
             let html = "";
             if (me.courses.length === 0) {
                 html += `<p>Add the courses you have completed above, or try the <a data-act="example">example student</a>.</p>`;
             }
             html += `<p>blue = can take now (${count("open")})<br>orange = needs a check (${count("check")})<br>
            gray = locked (${count("locked")})<br>green = finished (${count("done") + count("past")})</p>`;
-            html += `<p><b>Suggested next:</b></p><ol>`;
-            for (const id of open.slice(0, 10)) html += `<li>${link(id)} ${byId[id].title}</li>`;
-            html += `</ol><p class="grey">Ranked by how many later courses depend on it. Click a course for details.</p>`;
-            document.getElementById("panel").innerHTML = html;
+            const needed = neededCourses();
+            const allOpen = G.nodes.filter(n => n.kind === "catalog" && statusOf(n.id) === "open").map(n => n.id);
+            const isElective = g => g.label === "Technical Electives" || g.label === "Approved External Electives";
+
+            const dependents = id =>
+                [...reach(id, prereqOut)].filter(d => needed.has(d) && isElective(needed.get(d)) == false).length;          // (K)
+
+            // One line explaining why a course is suggested.
+            const reason = id => {
+                const parts = [];
+                if (needed.has(id)) parts.push(needed.get(id).section || needed.get(id).label);
+                const n = dependents(id);
+                if (n > 0) parts.push(`${n} required course${n > 1 ? "s" : ""} depend${n > 1 ? "" : "s"} on it`);
+                if (byId[id].term) parts.push(`Offered ${byId[id].term}`);
+                return parts.join(" · ");
+            };
+
+            const required = allOpen.filter(id => needed.has(id) == true && isElective(needed.get(id)) == false);
+            required.sort((a, b) => dependents(b) - dependents(a) || a.localeCompare(b));
+            const electives = allOpen.filter(id => needed.has(id) == true && isElective(needed.get(id)) == true);
+            const others = allOpen.filter(id => !needed.has(id) && inMajor(id));
+
+            const list = (title, ids) =>
+                `<p><b>${title} (${ids.length})</b></p>` +
+                (ids.length ? `<ul>${ids.map(id => `<li>${link(id)} ${byId[id].title}<br><span class="grey">${reason(id)}</span></li>`).join("")}</ul>` : "<p>none</p>");
+
+            html += list("Required for your degree", required);
+            html += list("Technical electives", electives);
+            html += list("Other courses you can take", others);
+            document.getElementById("panel").innerHTML = progressHtml() + html;
         }
 
         // ---------------- "my courses" ----------------
@@ -383,14 +487,14 @@
             const v = box.value.split("(")[0].trim().toUpperCase().replace(/\s+/g, " ");
             const msg = document.getElementById("msg");
             msg.textContent = "";
-            if (catalogMode() === "quarter" && !isCatalog(v)) {
+            if (catalogMode() === "quarter" && !isCatalog(v) && !reqCodes.has(v)) {
                 // A quarter code: translate it to its semester equivalent(s).
                 const sems = (Q.mapping[v] || []).filter(isCatalog);
                 if (sems.length === 0) msg.textContent = `No semester equivalent found for ${v}.`;
                 for (const sc of sems) { if (!me.courses.includes(sc)) me.courses.push(sc); me.from[sc] = v; }
-            } else if (isCatalog(v) && !me.courses.includes(v)) {
+            } else if ((isCatalog(v) || reqCodes.has(v)) && !me.courses.includes(v)) {
                 me.courses.push(v);
-            } else if (v && !isCatalog(v)) {
+            } else if (v && !isCatalog(v) && !reqCodes.has(v)) {
                 msg.textContent = `${v} is not in the semester catalog. Switch Catalog to Quarter for old course numbers.`;
             }
             box.value = "";
@@ -405,7 +509,7 @@
             if (t.dataset.go) focus(t.dataset.go);
             if (t.dataset.rm) { me.courses = me.courses.filter(c => c !== t.dataset.rm); delete me.from[t.dataset.rm]; refresh(); }
             if (t.id === "example" || t.dataset.act === "example") {
-                me = { courses: ["CSC 1001", "CSC 1001L", "CSC 2001", "MATH 1261", "MATH 1262"], standing: "sophomore", from: {} };
+                me = { courses: ["CSC 1001", "CSC 1001L", "CSC 2001", "CSC 2001L", "MATH 1261", "MATH 1262"], standing: "sophomore", from: {} };
                 current = null; refresh();
             }
             if (t.id === "clearAll") { me = { courses: [], standing: "freshman", from: {} }; current = null; refresh(); }
