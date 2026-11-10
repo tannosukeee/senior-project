@@ -282,6 +282,8 @@
         // Every course code that appears anywhere in the degree requirements
         const reqCodes = new Set(REQUIREMENTS.groups.flatMap(g => g.options.flat()));
 
+        const isElective = g => g.label === "Technical Electives" || g.label === "Approved External Electives";
+
         // Courses that would still help: every course in a requirement group that is not done yet.
         // Returns a Map: course code -> the group it belongs to.
         function neededCourses() {
@@ -295,6 +297,139 @@
                 }
             }
             return needed;
+        }
+
+        // How many terms is one standing level? 30 units at about 15 units per term (see ADR 0001).
+        const TERMS_PER_LEVEL = 2;
+
+        // Terms until the student reaches a class standing.
+        function termsToStanding(level) {
+            const gap = LEVELS.indexOf(level) - LEVELS.indexOf(me.standing);
+            return gap > 0 ? gap * TERMS_PER_LEVEL : 0;                                        // (M)
+        }
+
+        // Minimum number of terms until this course can be COMPLETED (0 if already done).
+        // Lower bound: assumes every course is offered every term and no unit limit.
+        let stepsMemo = {};
+        function stepsTo(code) {
+            if (me.courses.includes(code)) return 0;
+            if (code in stepsMemo) return stepsMemo[code];
+            stepsMemo[code] = Infinity;                         // guard: a cycle would otherwise recurse forever
+            const n = byId[code];
+            stepsMemo[code] = 1 + (n && n.tree ? stepsTree(n.tree) : 0);
+            return stepsMemo[code];
+        }
+
+        // An OR option a student can really take: not consent, and not a retired
+        // course we have no data for (unless the student already has it).
+        const usable = a => a.leaf !== "CONSENT"
+            && !(a.leaf === "COURSE" && !isCatalog(a.code) && !me.courses.includes(a.code));                                  // (X)
+
+        // ADR 0001: in an OR, ignore unusable options whenever a usable one exists.
+        function usableArgs(t) {
+            return (t.op === "OR" && t.args.some(usable)) ? t.args.filter(usable) : t.args;
+        }
+
+        // The courses the forward pass actually uses in a tree:
+        // every branch of an AND, but only the quickest branch of an OR.
+        function usedCourses(t, out = new Set()) {
+            if (t.leaf) {
+                if (t.leaf === "COURSE") out.add(t.code);
+                return out;
+            }
+            const args = usableArgs(t);
+            if (t.op === "AND") {
+                for (const a of args) usedCourses(a, out);
+                return out;
+            }
+            const best = args.reduce((b, a) => stepsTree(a) < stepsTree(b) ? a : b);                                      // (Y)
+            return usedCourses(best, out);
+        }
+
+        // Terms needed before a requirement tree is satisfied.
+        function stepsTree(t) {
+            if (t.leaf) {
+                if (t.leaf === "COURSE") return stepsTo(t.code);
+                if (t.leaf === "STANDING") return termsToStanding(t.level);
+                return 0;                                         // placement, consent, GE...: not modelled
+            }
+            // ADR 0001: consent is a rare exception, not a real path. In an OR, ignore it
+            // whenever there is another option, or min() would always pick it (0 terms).
+            const args = usableArgs(t);
+            const vals = args.map(stepsTree);
+            return t.op === "AND" ? Math.max(...vals) : Math.min(...vals);                // (N)
+        }
+
+        // Do we have prerequisite data for every course in this option (or is it already done)?
+        const isKnown = opt => opt.every(code => isCatalog(code) || me.courses.includes(code));
+
+        // An option like ["MATH 1261", "MATH 1262"] is finished when ALL its courses are finished.
+        function stepsForOption(opt) {
+            return Math.max(...opt.map(stepsTo));                                        // (O)
+        }
+
+        // A group is finished when its quickest option is finished.
+        function stepsForGroup(g) {
+            const known = g.options.filter(isKnown);
+            const opts = known.length > 0 ? known : g.options;  // prefer options we can actually measure
+            return Math.min(...opts.map(stepsForOption));                                        // (P)
+        }
+
+        // Minimum terms to finish every required group that is not done yet.
+        function degreeTerms() {
+            stepsMemo = {};
+            const groups = REQUIREMENTS.groups.filter(g => g.kind !== "note" && !groupDone(g) && !isElective(g));
+            return Math.max(0, ...groups.map(stepsForGroup));
+        }
+
+        // The option a student would actually take in a group: the quickest one we can measure.
+        function chosenOption(g) {
+            const known = g.options.filter(isKnown);
+            const opts = known.length > 0 ? known : g.options;
+            return opts.reduce((best, opt) => stepsForOption(opt) < stepsForOption(best) ? opt : best);
+        }
+
+        // Required courses on the student's plan: the chosen option of every unfinished group.
+        function plannedCourses() {
+            const plan = new Set();
+            for (const g of REQUIREMENTS.groups) {
+                if (g.kind === "note" || groupDone(g) || isElective(g)) continue;
+                for (const code of chosenOption(g)) {
+                    if (!me.courses.includes(code)) plan.add(code);
+                }
+            }
+            return plan;
+        }
+
+        // Latest term a planned course can finish without delaying graduation.
+        // It must finish one term before every planned course that depends on it.
+        function latestFinish(code, plan, total, memo) {
+            if (code in memo) return memo[code];
+            let latest = total;
+            for (const next of prereqOut[code] || []) {
+                if (plan.has(next) && byId[next].tree && usedCourses(byId[next].tree).has(code))
+                    latest = Math.min(latest, latestFinish(next, plan, total, memo) - 1);
+            }
+            memo[code] = latest;
+            return latest;
+        }
+
+        function floatOf(code) {
+            const total = degreeTerms(), plan = plannedCourses();
+            return latestFinish(code, plan, total, {}) - stepsTo(code);
+        }
+
+        // Float of every course in the plan, computed once.
+        // Must call degreeTerms() first: it resets stepsMemo for the current courses.
+        function floatTable() {
+            const total = degreeTerms();
+            const plan = plannedCourses();
+            const memo = {};                 // shared, so latestFinish visits each course once
+            const out = new Map();
+            for (const code of plan) {
+                out.set(code, latestFinish(code, plan, total, memo) - stepsTo(code));           // (T)
+            }
+            return { total, floats: out };
         }
 
         const finished = id => { const s = statusOf(id); return s === "done" || s === "past"; };
@@ -414,9 +549,11 @@
         }
 
         function showOverview() {
+            const { total, floats } = floatTable();
             const cat = G.nodes.filter(n => n.kind === "catalog" && inMajor(n.id)).map(n => n.id);
             const count = s => cat.filter(id => statusOf(id) === s).length;
             let html = "";
+            html += `<p>At least ${total} more terms to graduate (assuming every course is offered every term).</p>`;
             if (me.courses.length === 0) {
                 html += `<p>Add the courses you have completed above, or try the <a data-act="example">example student</a>.</p>`;
             }
@@ -424,7 +561,6 @@
            gray = locked (${count("locked")})<br>green = finished (${count("done") + count("past")})</p>`;
             const needed = neededCourses();
             const allOpen = G.nodes.filter(n => n.kind === "catalog" && statusOf(n.id) === "open").map(n => n.id);
-            const isElective = g => g.label === "Technical Electives" || g.label === "Approved External Electives";
 
             const dependents = id =>
                 [...reach(id, prereqOut)].filter(d => needed.has(d) && isElective(needed.get(d)) == false).length;          // (K)
@@ -435,12 +571,17 @@
                 if (needed.has(id)) parts.push(needed.get(id).section || needed.get(id).label);
                 const n = dependents(id);
                 if (n > 0) parts.push(`${n} required course${n > 1 ? "s" : ""} depend${n > 1 ? "" : "s"} on it`);
+
+                const f = floats.get(id);
+                const timing = f === undefined ? "" : f === 0 ? "critical: delaying it delays graduation" : `can wait ${f} term${f === 1 ? "" : "s"}`;     // (V)
+                if (timing) parts.push(timing);
+
                 if (byId[id].term) parts.push(`Offered ${byId[id].term}`);
                 return parts.join(" · ");
             };
 
             const required = allOpen.filter(id => needed.has(id) == true && isElective(needed.get(id)) == false);
-            required.sort((a, b) => dependents(b) - dependents(a) || a.localeCompare(b));
+            required.sort((a, b) => (floats.get(a) ?? 99) - (floats.get(b) ?? 99) || dependents(b) - dependents(a) || a.localeCompare(b));
             const electives = allOpen.filter(id => needed.has(id) == true && isElective(needed.get(id)) == true);
             const others = allOpen.filter(id => !needed.has(id) && inMajor(id));
 
