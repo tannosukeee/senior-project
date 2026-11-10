@@ -432,6 +432,195 @@
             return { total, floats: out };
         }
 
+
+        // ---------------- term-by-term plan (list scheduling) ----------------
+        // The CPM numbers above are a lower bound: every course offered every term, no unit limit.
+        // Here we drop both assumptions and build a real schedule, one term at a time.
+
+        // "F, SP" -> ["F", "SP"]. "TBD" or not listed -> assume every regular term (F and SP).
+        function seasonsOf(code) {
+            const n = byId[code];
+            const term = n && n.term ? n.term : "";
+            const seasons = term.split(",").map(s => s.trim()).filter(s => ["F", "SP", "SU"].includes(s));
+            return seasons.length > 0 ? seasons : ["F", "SP"];
+        }
+        const offeringKnown = code => Boolean(byId[code] && byId[code].term && byId[code].term !== "TBD");
+
+        // Units of a course. Courses outside the scraped catalog (CPE 2300, STAT 3210, ...) have no
+        // unit data, so take it from the degree requirement: group units / courses in the option.
+        function planUnits(code) {
+            const u = unitsOf(code);
+            if (u > 0) return u;
+            for (const g of REQUIREMENTS.groups) {
+                for (const opt of g.options) {
+                    if (opt.includes(code) && g.units) return Math.max(1, Math.round(g.units[0] / opt.length));
+                }
+            }
+            return 3;   // nothing known: a typical course
+        }
+
+        // Is a requirement tree satisfied by a set of finished courses and a standing level?
+        // Same rules as stepsTree: OR ignores consent and retired codes when a real option exists,
+        // and leaves we do not model (placement, consent, GE...) count as satisfied.
+        function satisfied(t, done, level) {
+            if (t.leaf) {
+                if (t.leaf === "COURSE") return done.has(t.code);
+                if (t.leaf === "STANDING") return level >= LEVELS.indexOf(t.level);
+                return true;
+            }
+            const args = usableArgs(t);
+            return t.op === "AND" ? args.every(a => satisfied(a, done, level))
+                : args.some(a => satisfied(a, done, level));
+        }
+
+        // The planned courses, plus any prerequisite they need that is neither planned nor done
+        // (e.g. a course outside the degree list that sits on the only path to a required one).
+        function scheduleSet() {
+            const plan = plannedCourses();
+            const queue = [...plan];
+            while (queue.length > 0) {
+                const code = queue.shift();
+                const n = byId[code];
+                if (!n || !n.tree) continue;
+                for (const pre of usedCourses(n.tree)) {
+                    if (!plan.has(pre) && !me.courses.includes(pre) && isCatalog(pre)) {
+                        plan.add(pre);
+                        queue.push(pre);
+                    }
+                }
+            }
+            return plan;
+        }
+
+        // Labs and lectures marked "concurrent" in the catalog (CSC 1001 + CSC 1001L) go together.
+        function bundles(plan) {
+            const partner = {};
+            for (const e of G.edges) {
+                if (e.type === "concurrent" && plan.has(e.source) && plan.has(e.target)) partner[e.source] = e.target;
+            }
+            const seen = new Set(), out = [];
+            for (const code of plan) {
+                if (seen.has(code)) continue;
+                const group = [code];
+                if (partner[code] && !seen.has(partner[code])) group.push(partner[code]);
+                group.forEach(c => seen.add(c));
+                out.push(group);
+            }
+            return out;
+        }
+
+        const SEASON_NAME = { F: "Fall", SP: "Spring", SU: "Summer" };
+
+        // The terms after `start` ("SP 2027"), with or without summers.
+        function termSequence(start, count, summer) {
+            let [season, year] = start.split(" ");
+            year = Number(year);
+            const order = summer ? ["SP", "SU", "F"] : ["SP", "F"];
+            const out = [];
+            while (out.length < count) {
+                out.push({ season, year, label: `${SEASON_NAME[season]} ${year}` });
+                const i = order.indexOf(season);
+                if (i === order.length - 1) { season = order[0]; year++; } else season = order[i + 1];
+            }
+            return out;
+        }
+
+        // Build the plan. Every term: take the courses whose prerequisites are finished and that
+        // are offered this season, most urgent first (lowest float), until the unit cap is reached.
+        // This greedy "list scheduling" is not guaranteed optimal (the exact problem is NP-hard).
+        function buildPlan(opts) {
+            const total = degreeTerms();                 // also resets stepsMemo
+            const plan = scheduleSet();
+            const memo = {};
+            const float = code => latestFinish(code, plan, total, memo) - stepsTo(code);
+            const depCount = code => [...reach(code, prereqOut)].filter(d => plan.has(d)).length;
+            const priority = group => Math.min(...group.map(float));
+            const pending = bundles(plan).sort((a, b) =>
+                priority(a) - priority(b)
+                || seasonsOf(a[0]).length - seasonsOf(b[0]).length      // rarely offered first: fewer chances later
+                || depCount(b[0]) - depCount(a[0])
+                || a[0].localeCompare(b[0]));
+
+            const done = new Set(me.courses);
+            let level = LEVELS.indexOf(me.standing);
+            let regular = 0;                             // fall/spring terms finished, for standing
+            const terms = [];
+            const MAX_TERMS = 20;
+
+            for (const term of termSequence(opts.start, MAX_TERMS, opts.summer)) {
+                if (pending.length === 0) break;
+                const cap = term.season === "SU" ? Math.floor(opts.cap / 2) : opts.cap;
+                const taken = [];
+                let units = 0;
+                for (const group of [...pending]) {
+                    const ready = group.every(c => !byId[c] || !byId[c].tree || satisfied(byId[c].tree, done, level));
+                    const offered = group.every(c => seasonsOf(c).includes(term.season));
+                    const u = group.reduce((sum, c) => sum + planUnits(c), 0);
+                    const fits = units + u <= cap || taken.length === 0;   // always allow one course
+                    if (ready && offered && fits) {
+                        taken.push(...group);
+                        units += u;
+                        pending.splice(pending.indexOf(group), 1);
+                    }
+                }
+                // Courses finish at the END of the term, so they unlock the next term, not this one.
+                taken.forEach(c => done.add(c));
+                if (term.season !== "SU") {
+                    regular++;
+                    if (regular % TERMS_PER_LEVEL === 0) level = Math.min(level + 1, LEVELS.length - 1);
+                }
+                // An empty summer is just a summer off, not a delay: leave it out of the plan.
+                if (term.season !== "SU" || taken.length > 0) terms.push({ ...term, courses: taken, units, cap });
+            }
+            while (terms.length > 0 && terms[terms.length - 1].courses.length === 0) terms.pop();
+            return { total, terms, unscheduled: pending.flat(), floats: Object.fromEntries([...plan].map(c => [c, float(c)])) };
+        }
+
+        // Settings for the plan, saved with the student.
+        function planOpts() {
+            me.plan = me.plan || { start: "SP 2027", cap: 16, summer: false };
+            return me.plan;
+        }
+
+        function planHtml() {
+            const opts = planOpts();
+            const r = buildPlan(opts);
+            const regularTerms = r.terms.filter(t => t.season !== "SU").length;
+            const starts = ["SP 2027", "F 2027", "SP 2028", "F 2028"];
+            let html = `<p><b>Term-by-term plan</b><br>
+                Start <select id="planStart">${starts.map(s => `<option value="${s}" ${s === opts.start ? "selected" : ""}>${SEASON_NAME[s.split(" ")[0]]} ${s.split(" ")[1]}</option>`).join("")}</select>
+                Units/term <input id="planCap" type="number" min="4" max="24" value="${opts.cap}" style="width:44px">
+                <label><input type="checkbox" id="planSummer" ${opts.summer ? "checked" : ""}> summers</label></p>`;
+            if (r.terms.length === 0 && r.unscheduled.length === 0) return html + "<p>Nothing left to schedule.</p>";
+
+            // Two lower bounds: the longest prerequisite chain (CPM), and total units / units per term.
+            const allUnits = r.terms.reduce((sum, t) => sum + t.units, 0);
+            // (With summers the unit cap changes from term to term, so only the chain bound is used.)
+            const unitBound = opts.summer ? 0 : Math.ceil(allUnits / opts.cap);
+            const bound = Math.max(r.total, unitBound);
+            const gap = r.terms.length - bound;
+            html += `<p>Plan: ${r.terms.length} term${r.terms.length === 1 ? "" : "s"}` +
+                (opts.summer ? ` (${regularTerms} fall/spring)` : "") + `<br>
+                Lower bound: ${bound} (prerequisite chain ${r.total}` + (opts.summer ? "" : `, units ${allUnits} / ${opts.cap} = ${unitBound}`) + `)<br>` +
+                (gap > 0 ? `<span class="no">${gap} term${gap === 1 ? "" : "s"} lost to ${opts.summer ? "course offerings and the unit cap" : "course offerings"}</span>` : `<span class="ok">Meets the lower bound</span>`) + `</p>`;
+            for (const t of r.terms) {
+                const items = t.courses.map(c => {
+                    const flags = [];
+                    if (r.floats[c] === 0) flags.push("critical");
+                    if (!isCatalog(c)) flags.push("no prereq data");
+                    else if (!offeringKnown(c)) flags.push("offering TBD");
+                    return `${link(c)} (${planUnits(c)})${flags.length ? ` <span class="grey">${flags.join(", ")}</span>` : ""}`;
+                });
+                html += `<p>${t.label} · ${t.units}/${t.cap} units<br>${items.length ? items.join("<br>") : '<span class="grey">nothing can be taken this term</span>'}</p>`;
+            }
+            if (r.unscheduled.length) {
+                html += `<p class="no">Could not schedule within ${r.terms.length} terms: ${r.unscheduled.join(", ")}</p>`;
+            }
+            html += `<p class="grey">Required courses only; the rest of each term is room for GE and electives.
+                Standing goes up one level every ${TERMS_PER_LEVEL} fall/spring terms.</p>`;
+            return html;
+        }
+
         const finished = id => { const s = statusOf(id); return s === "done" || s === "past"; };
         const hideFinished = () => document.getElementById("hideFinished").checked;
         const hideLocked = () => document.getElementById("hideLocked").checked;
@@ -589,6 +778,7 @@
                 `<p><b>${title} (${ids.length})</b></p>` +
                 (ids.length ? `<ul>${ids.map(id => `<li>${link(id)} ${byId[id].title}<br><span class="grey">${reason(id)}</span></li>`).join("")}</ul>` : "<p>none</p>");
 
+            html += planHtml();
             html += list("Required for your degree", required);
             html += list("Technical electives", electives);
             html += list("Other courses you can take", others);
@@ -655,6 +845,14 @@
             }
             if (t.id === "clearAll") { me = { courses: [], standing: "freshman", from: {} }; current = null; refresh(); }
         });
+        document.addEventListener("change", ev => {
+            const t = ev.target, opts = planOpts();
+            if (t.id === "planStart") opts.start = t.value;
+            else if (t.id === "planCap") opts.cap = Math.max(4, Math.min(24, Number(t.value) || 16));
+            else if (t.id === "planSummer") opts.summer = t.checked;
+            else return;
+            refresh();
+        });
         document.getElementById("addBtn").addEventListener("click", addCourse);
         document.getElementById("addCourse").addEventListener("keydown", ev => { if (ev.key === "Enter") addCourse(); });
         document.getElementById("standing").addEventListener("change", ev => { me.standing = ev.target.value; refresh(); });
@@ -675,7 +873,7 @@
         refresh();
         // The graph is drawn on a canvas, so redraw the labels once the web font has loaded.
         if (document.fonts) document.fonts.ready.then(() => cy.style().update());
-        window.__viewer = { cy, focus, statusOf, get me() { return me; } };
+        window.__viewer = { cy, focus, statusOf, buildPlan, floatTable, get me() { return me; } };
     </script>
 </body>
 
