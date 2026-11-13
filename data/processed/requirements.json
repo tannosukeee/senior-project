@@ -1,0 +1,1251 @@
+{
+  "degree": "BS Computer Science",
+  "catalog": "2026-28",
+  "groups": [
+    {
+      "source": "core",
+      "section": "Major Courses",
+      "label": "Computing Majors Orientation",
+      "kind": "required",
+      "units": [
+        1,
+        1
+      ],
+      "options": [
+        [
+          "CSC 1000"
+        ]
+      ],
+      "id": "g0"
+    },
+    {
+      "source": "core",
+      "section": "Major Courses",
+      "label": "Fundamentals of Computer Science and Fundamentals of Computer Science Laboratory",
+      "kind": "required",
+      "units": [
+        4,
+        4
+      ],
+      "options": [
+        [
+          "CSC 1001",
+          "CSC 1001L"
+        ]
+      ],
+      "id": "g1"
+    },
+    {
+      "source": "core",
+      "section": "Major Courses",
+      "label": "Introduction to Computing",
+      "kind": "required",
+      "units": [
+        2,
+        2
+      ],
+      "options": [
+        [
+          "CSC 1024"
+        ]
+      ],
+      "id": "g2"
+    },
+    {
+      "source": "core",
+      "section": "Major Courses",
+      "label": "Data Structures and Data Structures Laboratory",
+      "kind": "required",
+      "units": [
+        4,
+        4
+      ],
+      "options": [
+        [
+          "CSC 2001",
+          "CSC 2001L"
+        ]
+      ],
+      "id": "g3"
+    },
+    {
+      "source": "core",
+      "section": "Major Courses",
+      "label": "System Software Mechanics",
+      "kind": "required",
+      "units": [
+        3,
+        3
+      ],
+      "options": [
+        [
+          "CSC 2050"
+        ]
+      ],
+      "id": "g4"
+    },
+    {
+      "source": "core",
+      "section": "Major Courses",
+      "label": "Introduction to Computer Systems",
+      "kind": "required",
+      "units": [
+        3,
+        3
+      ],
+      "options": [
+        [
+          "CPE 2300"
+        ]
+      ],
+      "id": "g5"
+    },
+    {
+      "source": "core",
+      "section": "Major Courses",
+      "label": "Modern Application Development",
+      "kind": "required",
+      "units": [
+        4,
+        4
+      ],
+      "options": [
+        [
+          "CSC 3001"
+        ]
+      ],
+      "id": "g6"
+    },
+    {
+      "source": "core",
+      "section": "Major Courses",
+      "label": "Software Engineering",
+      "kind": "required",
+      "units": [
+        4,
+        4
+      ],
+      "options": [
+        [
+          "CSC 3100"
+        ]
+      ],
+      "id": "g7"
+    },
+    {
+      "source": "core",
+      "section": "Major Courses",
+      "label": "Introduction to Computer Security",
+      "kind": "required",
+      "units": [
+        3,
+        3
+      ],
+      "options": [
+        [
+          "CSC 3201"
+        ]
+      ],
+      "id": "g8"
+    },
+    {
+      "source": "core",
+      "section": "Major Courses",
+      "label": "Programming Languages",
+      "kind": "required",
+      "units": [
+        3,
+        3
+      ],
+      "options": [
+        [
+          "CSC 3300"
+        ]
+      ],
+      "id": "g9"
+    },
+    {
+      "source": "core",
+      "section": "Major Courses",
+      "label": "Algorithms and Complexity",
+      "kind": "required",
+      "units": [
+        4,
+        4
+      ],
+      "options": [
+        [
+          "CSC 3449"
+        ]
+      ],
+      "id": "g10"
+    },
+    {
+      "source": "core",
+      "section": "Major Courses",
+      "label": "Introduction to Operating Systems",
+      "kind": "required",
+      "units": [
+        3,
+        3
+      ],
+      "options": [
+        [
+          "CSC 4553"
+        ]
+      ],
+      "id": "g11"
+    },
+    {
+      "source": "core",
+      "section": "General Curriculum In Computer Science Or Concentration",
+      "label": "(See General Curriculum in Computer Science and list of Concentrations below)",
+      "kind": "note",
+      "units": [
+        23,
+        23
+      ],
+      "options": [],
+      "id": "g12"
+    },
+    {
+      "source": "core",
+      "section": "Support Courses",
+      "label": "Support Courses",
+      "kind": "choose",
+      "units": [
+        4,
+        4
+      ],
+      "options": [
+        [
+          "CHEM 1120"
+        ],
+        [
+          "PHYS 1141"
+        ]
+      ],
+      "id": "g13"
+    },
+    {
+      "source": "core",
+      "section": "Support Courses",
+      "label": "Linear Algebra",
+      "kind": "required",
+      "units": [
+        3,
+        3
+      ],
+      "options": [
+        [
+          "MATH 1151"
+        ]
+      ],
+      "id": "g14"
+    },
+    {
+      "source": "core",
+      "section": "Support Courses",
+      "label": "Support Courses",
+      "kind": "choose",
+      "units": [
+        8,
+        8
+      ],
+      "options": [
+        [
+          "MATH 1261",
+          "MATH 1262"
+        ],
+        [
+          "MATH 1264",
+          "MATH 1265"
+        ]
+      ],
+      "id": "g15"
+    },
+    {
+      "source": "core",
+      "section": "Support Courses",
+      "label": "Transition to Advanced Mathematics",
+      "kind": "required",
+      "units": [
+        3,
+        3
+      ],
+      "options": [
+        [
+          "MATH 2031"
+        ]
+      ],
+      "id": "g16"
+    },
+    {
+      "source": "core",
+      "section": "Support Courses",
+      "label": "Ethics, Science, and Technology (Upper-Division 3) 1",
+      "kind": "required",
+      "units": [
+        3,
+        3
+      ],
+      "options": [
+        [
+          "PHIL 3323"
+        ]
+      ],
+      "id": "g17"
+    },
+    {
+      "source": "core",
+      "section": "Support Courses",
+      "label": "Engineering Statistics (Upper-Division 2/5) 1",
+      "kind": "required",
+      "units": [
+        3,
+        3
+      ],
+      "options": [
+        [
+          "STAT 3210"
+        ]
+      ],
+      "id": "g18"
+    },
+    {
+      "source": "core",
+      "section": "Support Courses",
+      "label": "Gender, Race, Culture, Science, and Technology",
+      "kind": "choose",
+      "units": [
+        4,
+        4
+      ],
+      "options": [
+        [
+          "WGQS 3350"
+        ],
+        [
+          "WGQS 3351"
+        ]
+      ],
+      "id": "g19"
+    },
+    {
+      "source": "core",
+      "section": "Support Courses",
+      "label": "Life Science Support Elective",
+      "kind": "choose",
+      "units": [
+        4,
+        4
+      ],
+      "options": [
+        [
+          "BIO 1111",
+          "BIO 1112"
+        ],
+        [
+          "BIO 1150"
+        ],
+        [
+          "BIO 1151"
+        ],
+        [
+          "BOT 1121"
+        ],
+        [
+          "MCRO 2221"
+        ]
+      ],
+      "id": "g20"
+    },
+    {
+      "source": "core",
+      "section": "General Education (Ge)",
+      "label": "(See GE program requirements below)",
+      "kind": "note",
+      "units": [
+        27,
+        27
+      ],
+      "options": [],
+      "id": "g21"
+    },
+    {
+      "source": "core",
+      "section": "Free Electives",
+      "label": "Free Electives",
+      "kind": "note",
+      "units": [
+        0,
+        0
+      ],
+      "options": [],
+      "id": "g22"
+    },
+    {
+      "source": "general curriculum",
+      "section": "Required Courses",
+      "label": "Senior Project",
+      "kind": "choose",
+      "units": [
+        2,
+        8
+      ],
+      "options": [
+        [
+          "CSC 4160",
+          "CSC 4161"
+        ],
+        [
+          "CSC 4260",
+          "CSC 4261"
+        ],
+        [
+          "CSC 4460"
+        ],
+        [
+          "CSC 4461"
+        ],
+        [
+          "DATA 4460"
+        ],
+        [
+          "ENGR 4460",
+          "ENGR 4461"
+        ],
+        [
+          "ENGR 4463",
+          "ENGR 4464"
+        ]
+      ],
+      "id": "g23"
+    },
+    {
+      "source": "general curriculum",
+      "section": "Required Courses",
+      "label": "Technical Electives",
+      "kind": "choose",
+      "units": [
+        9,
+        16
+      ],
+      "options": [
+        [
+          "CSC 3113"
+        ],
+        [
+          "CSC 3203"
+        ],
+        [
+          "CSC 3250"
+        ],
+        [
+          "CSC 3445"
+        ],
+        [
+          "CSC 3660"
+        ],
+        [
+          "CSC 3662"
+        ],
+        [
+          "CSC 3665"
+        ],
+        [
+          "CSC 3710"
+        ],
+        [
+          "CSC 3760"
+        ],
+        [
+          "CSC 3780"
+        ],
+        [
+          "CSC 4036"
+        ],
+        [
+          "CSC 4037"
+        ],
+        [
+          "CSC 4091"
+        ],
+        [
+          "CSC 4092"
+        ],
+        [
+          "CSC 4093"
+        ],
+        [
+          "CSC 4100"
+        ],
+        [
+          "CSC 4160",
+          "CSC 4161"
+        ],
+        [
+          "CSC 4170"
+        ],
+        [
+          "CSC 4184"
+        ],
+        [
+          "CSC 4186"
+        ],
+        [
+          "CSC 4191"
+        ],
+        [
+          "CSC 4192"
+        ],
+        [
+          "CSC 4193"
+        ],
+        [
+          "CSC 4210"
+        ],
+        [
+          "CSC 4212"
+        ],
+        [
+          "CSC 4214"
+        ],
+        [
+          "CSC 4230"
+        ],
+        [
+          "CSC 4260",
+          "CSC 4261"
+        ],
+        [
+          "CSC 4270"
+        ],
+        [
+          "CSC 4291"
+        ],
+        [
+          "CSC 4292"
+        ],
+        [
+          "CSC 4293"
+        ],
+        [
+          "CSC 4310"
+        ],
+        [
+          "CSC 4400"
+        ],
+        [
+          "CSC 4448"
+        ],
+        [
+          "CSC 4470"
+        ],
+        [
+          "CSC 4471"
+        ],
+        [
+          "CSC 4472"
+        ],
+        [
+          "CSC 4495"
+        ],
+        [
+          "CSC 4554"
+        ],
+        [
+          "CSC 4570"
+        ],
+        [
+          "CSC 4610"
+        ],
+        [
+          "CSC 4620"
+        ],
+        [
+          "CSC 4665"
+        ],
+        [
+          "CSC 4667"
+        ],
+        [
+          "CSC 4691"
+        ],
+        [
+          "CSC 4692"
+        ],
+        [
+          "CSC 4693"
+        ],
+        [
+          "CSC 4710"
+        ],
+        [
+          "CSC 4730"
+        ],
+        [
+          "CSC 4740"
+        ],
+        [
+          "CSC 4760"
+        ],
+        [
+          "CSC 4770"
+        ],
+        [
+          "CSC 4791"
+        ],
+        [
+          "CSC 4792"
+        ],
+        [
+          "CSC 4793"
+        ],
+        [
+          "CSC 4820"
+        ],
+        [
+          "CSC 4880"
+        ],
+        [
+          "CSC 4881"
+        ],
+        [
+          "CSC 4888"
+        ],
+        [
+          "CSC 4891"
+        ],
+        [
+          "CSC 4892"
+        ],
+        [
+          "CSC 4893"
+        ],
+        [
+          "CSC 4991"
+        ],
+        [
+          "CSC 4992"
+        ],
+        [
+          "CSC 4993"
+        ],
+        [
+          "CSC 5100"
+        ],
+        [
+          "CSC 5113"
+        ],
+        [
+          "CSC 5170"
+        ],
+        [
+          "CSC 5201"
+        ],
+        [
+          "CSC 5210"
+        ],
+        [
+          "CSC 5220"
+        ],
+        [
+          "CSC 5270"
+        ],
+        [
+          "CSC 5281"
+        ],
+        [
+          "CSC 5370"
+        ],
+        [
+          "CSC 5445"
+        ],
+        [
+          "CSC 5447"
+        ],
+        [
+          "CSC 5449"
+        ],
+        [
+          "CSC 5550"
+        ],
+        [
+          "CSC 5570"
+        ],
+        [
+          "CSC 5571"
+        ],
+        [
+          "CSC 5572"
+        ],
+        [
+          "CSC 5660"
+        ],
+        [
+          "CSC 5666"
+        ],
+        [
+          "CSC 5669"
+        ],
+        [
+          "CSC 5670"
+        ],
+        [
+          "CSC 5710"
+        ],
+        [
+          "CSC 5740"
+        ],
+        [
+          "CSC 5770"
+        ],
+        [
+          "CSC 5820"
+        ],
+        [
+          "CSC 5870"
+        ],
+        [
+          "CSC 5880"
+        ],
+        [
+          "CSC 5887"
+        ],
+        [
+          "CPE 2301"
+        ],
+        [
+          "CPE 3160"
+        ],
+        [
+          "CPE 3300"
+        ],
+        [
+          "CPE 4140"
+        ],
+        [
+          "CPE 4160"
+        ],
+        [
+          "CPE 4180"
+        ],
+        [
+          "CPE 4190"
+        ],
+        [
+          "CPE 4220"
+        ],
+        [
+          "CPE 4250"
+        ],
+        [
+          "CPE 4280"
+        ],
+        [
+          "CPE 4300"
+        ],
+        [
+          "CPE 4390"
+        ],
+        [
+          "CPE 4420"
+        ],
+        [
+          "CPE 4455"
+        ],
+        [
+          "CPE 4464"
+        ],
+        [
+          "CPE 4465"
+        ],
+        [
+          "CPE 4470"
+        ],
+        [
+          "CPE 4471"
+        ],
+        [
+          "CPE 4472"
+        ],
+        [
+          "CPE 4491"
+        ],
+        [
+          "CPE 4492"
+        ],
+        [
+          "CPE 4493"
+        ],
+        [
+          "CPE 4650"
+        ],
+        [
+          "CPE 4669"
+        ],
+        [
+          "CPE 5300"
+        ],
+        [
+          "CPE 5420"
+        ],
+        [
+          "CPE 5564"
+        ],
+        [
+          "CPE 5660"
+        ],
+        [
+          "DATA 3301"
+        ],
+        [
+          "DATA 3302"
+        ],
+        [
+          "DATA 4401"
+        ],
+        [
+          "DATA 4632"
+        ],
+        [
+          "DATA 4720"
+        ],
+        [
+          "ENGR 2995"
+        ],
+        [
+          "ENGR 4460",
+          "ENGR 4461"
+        ],
+        [
+          "ENGR 4463",
+          "ENGR 4464"
+        ],
+        [
+          "ENGR 4995"
+        ]
+      ],
+      "id": "g24"
+    },
+    {
+      "source": "general curriculum",
+      "section": "Approved External Electives",
+      "label": "Approved External Electives",
+      "kind": "choose",
+      "units": [
+        5,
+        6
+      ],
+      "options": [
+        [
+          "AERO 2220"
+        ],
+        [
+          "AERO 4450"
+        ],
+        [
+          "ART 1102"
+        ],
+        [
+          "ART 1103"
+        ],
+        [
+          "ART 1104"
+        ],
+        [
+          "ART 1141"
+        ],
+        [
+          "ART 3332"
+        ],
+        [
+          "ART 4433"
+        ],
+        [
+          "ASTR 3301"
+        ],
+        [
+          "ASTR 3302"
+        ],
+        [
+          "BIO 1113"
+        ],
+        [
+          "BIO 1114"
+        ],
+        [
+          "BIO 2213"
+        ],
+        [
+          "BIO 2217"
+        ],
+        [
+          "BIO 2252"
+        ],
+        [
+          "BIO 3312"
+        ],
+        [
+          "BIO 3315"
+        ],
+        [
+          "BIO 3318"
+        ],
+        [
+          "BIO 3323"
+        ],
+        [
+          "BIO 3351"
+        ],
+        [
+          "BMED 2310"
+        ],
+        [
+          "BMED 2311"
+        ],
+        [
+          "BOT 3313"
+        ],
+        [
+          "BUS 2212"
+        ],
+        [
+          "BUS 3302"
+        ],
+        [
+          "BUS 3310"
+        ],
+        [
+          "CHEM 1120"
+        ],
+        [
+          "CHEM 1122"
+        ],
+        [
+          "COMS 2213"
+        ],
+        [
+          "COMS 2226"
+        ],
+        [
+          "COMS 2250"
+        ],
+        [
+          "COMS 3301"
+        ],
+        [
+          "COMS 3302"
+        ],
+        [
+          "COMS 3395"
+        ],
+        [
+          "COMS 4402"
+        ],
+        [
+          "COMS 4404"
+        ],
+        [
+          "COMS 4421"
+        ],
+        [
+          "COMS 4430"
+        ],
+        [
+          "COMS 4435"
+        ],
+        [
+          "CSC 4495"
+        ],
+        [
+          "DATA 1810"
+        ],
+        [
+          "DATA 3800"
+        ],
+        [
+          "DATA 3820"
+        ],
+        [
+          "EE 2115"
+        ],
+        [
+          "EE 2115L"
+        ],
+        [
+          "EE 2201"
+        ],
+        [
+          "EE 2211"
+        ],
+        [
+          "EE 2241"
+        ],
+        [
+          "ENGL 3387"
+        ],
+        [
+          "ENGL 3390"
+        ],
+        [
+          "ENGR 2211"
+        ],
+        [
+          "ENGR 2212"
+        ],
+        [
+          "ENGR 2234"
+        ],
+        [
+          "ENGR 3302"
+        ],
+        [
+          "ENVE 3323"
+        ],
+        [
+          "ENVE 3324"
+        ],
+        [
+          "GEOL 2240"
+        ],
+        [
+          "GEOL 2241"
+        ],
+        [
+          "GEOL 3330"
+        ],
+        [
+          "GRC 4290"
+        ],
+        [
+          "HLTH 2281"
+        ],
+        [
+          "HLTH 2297"
+        ],
+        [
+          "HLTH 3337"
+        ],
+        [
+          "IME 1140"
+        ],
+        [
+          "IME 1141"
+        ],
+        [
+          "IME 1142"
+        ],
+        [
+          "IME 1143"
+        ],
+        [
+          "IME 1156"
+        ],
+        [
+          "IME 1223"
+        ],
+        [
+          "IME 2212"
+        ],
+        [
+          "IME 2243"
+        ],
+        [
+          "IME 2315"
+        ],
+        [
+          "IME 3303"
+        ],
+        [
+          "IME 3326"
+        ],
+        [
+          "IME 3327"
+        ],
+        [
+          "IME 4403"
+        ],
+        [
+          "IME 4408"
+        ],
+        [
+          "IME 4421"
+        ],
+        [
+          "IME 4435"
+        ],
+        [
+          "IME 4456"
+        ],
+        [
+          "ISLA 3340"
+        ],
+        [
+          "ISLA 3341"
+        ],
+        [
+          "KINE 1181"
+        ],
+        [
+          "KINE 2266"
+        ],
+        [
+          "MATE 1220"
+        ],
+        [
+          "MATH 2263"
+        ],
+        [
+          "MATH 2341"
+        ],
+        [
+          "MATH 2343"
+        ],
+        [
+          "MATH 2621"
+        ],
+        [
+          "MATH 3051"
+        ],
+        [
+          "MATH 3055"
+        ],
+        [
+          "MATH 3111"
+        ],
+        [
+          "MATH 3511"
+        ],
+        [
+          "MATH 3622"
+        ],
+        [
+          "MATH 3651"
+        ],
+        [
+          "MATH 3680"
+        ],
+        [
+          "MATH 3681"
+        ],
+        [
+          "MATH 4052"
+        ],
+        [
+          "MATH 4531"
+        ],
+        [
+          "MATH 4911"
+        ],
+        [
+          "MCRO 2227"
+        ],
+        [
+          "MCRO 3301"
+        ],
+        [
+          "MCRO 3342"
+        ],
+        [
+          "MCRO 4421"
+        ],
+        [
+          "ME 2204"
+        ],
+        [
+          "ME 2210"
+        ],
+        [
+          "ME 2212"
+        ],
+        [
+          "MSCI 1111"
+        ],
+        [
+          "MSCI 1112"
+        ],
+        [
+          "PHIL 2241"
+        ],
+        [
+          "PHIL 3321"
+        ],
+        [
+          "PHIL 3322"
+        ],
+        [
+          "PHIL 3327"
+        ],
+        [
+          "PHIL 3328"
+        ],
+        [
+          "PHIL 3331"
+        ],
+        [
+          "PHIL 3341"
+        ],
+        [
+          "PHIL 4412"
+        ],
+        [
+          "PHIL 4422"
+        ],
+        [
+          "PHIL 4423"
+        ],
+        [
+          "PHYS 1141"
+        ],
+        [
+          "PHYS 1143"
+        ],
+        [
+          "PHYS 2211"
+        ],
+        [
+          "PSY 3302"
+        ],
+        [
+          "PSY 3350"
+        ],
+        [
+          "PSY 3357"
+        ],
+        [
+          "STAT 1510"
+        ],
+        [
+          "STAT 2610"
+        ],
+        [
+          "STAT 3430"
+        ],
+        [
+          "STAT 3520"
+        ],
+        [
+          "STAT 3540"
+        ],
+        [
+          "STAT 3820"
+        ],
+        [
+          "STAT 4610"
+        ],
+        [
+          "STAT 4750"
+        ],
+        [
+          "STAT 4770"
+        ],
+        [
+          "STAT 4790"
+        ]
+      ],
+      "id": "g25"
+    }
+  ]
+}

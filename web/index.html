@@ -140,6 +140,7 @@
     <script src="graph_data.js"></script>
     <script src="quarter_data.js"></script>
     <script src="requirements_data.js"></script>
+    <script src="dominance_data.js"></script>
     <script>
         const G = window.GRAPH;
         const byId = {};
@@ -528,22 +529,30 @@
         // Build the plan. Every term: take the courses whose prerequisites are finished and that
         // are offered this season, most urgent first (lowest float), until the unit cap is reached.
         // This greedy "list scheduling" is not guaranteed optimal (the exact problem is NP-hard).
+        // opts.failed: courses the student fails on the first attempt (what-if). A failed attempt
+        // still uses its units that term, but the course is not finished and must be retaken.
         function buildPlan(opts) {
             const total = degreeTerms();                 // also resets stepsMemo
+            const toFail = new Set(opts.failed || []);
             const plan = scheduleSet();
             const memo = {};
             const float = code => latestFinish(code, plan, total, memo) - stepsTo(code);
             const depCount = code => [...reach(code, prereqOut)].filter(d => plan.has(d)).length;
             const priority = group => Math.min(...group.map(float));
-            const pending = bundles(plan).sort((a, b) =>
+            const order = (a, b) =>
                 priority(a) - priority(b)
                 || seasonsOf(a[0]).length - seasonsOf(b[0]).length      // rarely offered first: fewer chances later
                 || depCount(b[0]) - depCount(a[0])
-                || a[0].localeCompare(b[0]));
+                || a[0].localeCompare(b[0]);
+            const pending = bundles(plan).sort(order);
 
             const done = new Set(me.courses);
             let level = LEVELS.indexOf(me.standing);
-            let regular = 0;                             // fall/spring terms finished, for standing
+            // Standing follows units earned (30 per level), starting at the beginning of the current
+            // level. Each term is assumed full: required courses plus GE/electives up to the cap.
+            // A failed course earns nothing, so failures can also delay standing.
+            const UNITS_PER_LEVEL = 30;
+            let earned = 0;
             const terms = [];
             const MAX_TERMS = 20;
 
@@ -564,21 +573,62 @@
                     }
                 }
                 // Courses finish at the END of the term, so they unlock the next term, not this one.
-                taken.forEach(c => done.add(c));
-                if (term.season !== "SU") {
-                    regular++;
-                    if (regular % TERMS_PER_LEVEL === 0) level = Math.min(level + 1, LEVELS.length - 1);
+                // A course marked as failed is not finished: it goes back in the queue for a retake.
+                const failedHere = taken.filter(c => toFail.has(c));
+                for (const c of failedHere) {
+                    toFail.delete(c);                    // only the first attempt fails
+                    pending.push([c]);
+                }
+                pending.sort(order);
+                taken.filter(c => !failedHere.includes(c)).forEach(c => done.add(c));
+                // opts.keepStanding: pretend a failure costs no units, to separate the two kinds of delay.
+                const lost = opts.keepStanding ? 0 : failedHere.reduce((sum, c) => sum + planUnits(c), 0);
+                // A full load counts as 15 units (30 per level / 2 terms, as in termsToStanding), so a
+                // higher cap does not make standing rise faster than the CPM lower bound assumes.
+                const load = Math.min(cap, UNITS_PER_LEVEL / TERMS_PER_LEVEL);
+                if (term.season !== "SU" || taken.length > 0) earned += Math.max(0, load - lost);   // a summer off earns nothing
+                while (earned >= UNITS_PER_LEVEL && level < LEVELS.length - 1) {
+                    earned -= UNITS_PER_LEVEL;
+                    level++;
                 }
                 // An empty summer is just a summer off, not a delay: leave it out of the plan.
-                if (term.season !== "SU" || taken.length > 0) terms.push({ ...term, courses: taken, units, cap });
+                if (term.season !== "SU" || taken.length > 0) terms.push({ ...term, courses: taken, failed: failedHere, units, cap });
             }
             while (terms.length > 0 && terms[terms.length - 1].courses.length === 0) terms.pop();
             return { total, terms, unscheduled: pending.flat(), floats: Object.fromEntries([...plan].map(c => [c, float(c)])) };
         }
 
+        // Term index (0-based) in which each course is finally passed.
+        function passTerm(result) {
+            const at = {};
+            result.terms.forEach((t, i) => t.courses.forEach(c => { if (!t.failed.includes(c)) at[c] = i; }));
+            return at;
+        }
+
+        // Delay cost of failing each course once: re-solve the schedule with that course displaced
+        // and count the extra terms. Measured on top of the failures already toggled.
+        // Returns { course: { total, prereq } }: total delay, and the part that remains when the
+        // failure does not slow down class standing (prerequisites, offerings and the unit cap only).
+        function delayCosts(opts) {
+            const failed = opts.failed || [];
+            const now = buildPlan(opts).terms.length;
+            const nowKeep = buildPlan({ ...opts, keepStanding: true }).terms.length;
+            const cost = {};
+            for (const c of Object.keys(passTerm(buildPlan(opts)))) {
+                if (failed.includes(c)) continue;
+                const f = [...failed, c];
+                cost[c] = {
+                    total: buildPlan({ ...opts, failed: f }).terms.length - now,
+                    prereq: buildPlan({ ...opts, failed: f, keepStanding: true }).terms.length - nowKeep,
+                };
+            }
+            return cost;
+        }
+
         // Settings for the plan, saved with the student.
         function planOpts() {
             me.plan = me.plan || { start: "SP 2027", cap: 16, summer: false };
+            me.plan.failed = me.plan.failed || [];
             return me.plan;
         }
 
@@ -593,6 +643,24 @@
                 <label><input type="checkbox" id="planSummer" ${opts.summer ? "checked" : ""}> summers</label></p>`;
             if (r.terms.length === 0 && r.unscheduled.length === 0) return html + "<p>Nothing left to schedule.</p>";
 
+            // What-if: compare with the same plan without any failure.
+            const cost = delayCosts(opts);
+            if (opts.failed.length > 0) {
+                const base = buildPlan({ ...opts, failed: [] });
+                const before = passTerm(base), after = passTerm(r);
+                const extra = r.terms.length - base.terms.length;
+                // Propagation: courses that need a failed course (directly or further down) and moved later.
+                const downstream = new Set(opts.failed.flatMap(f => [...reach(f, prereqOut)]));
+                const pushed = Object.keys(after)
+                    .filter(c => downstream.has(c) && before[c] !== undefined && after[c] > before[c])
+                    .sort((a, b) => (after[b] - before[b]) - (after[a] - before[a]) || a.localeCompare(b));
+                html += `<p><b>What-if:</b> failing ${opts.failed.map(link).join(", ")}
+                    (<a data-act="clearFails">reset</a>)<br>
+                    ${extra > 0 ? `<span class="no">Graduation moves back ${extra} term${extra === 1 ? "" : "s"}</span>` : `<span class="ok">Graduation does not move</span>`}
+                    (${base.terms.length} -> ${r.terms.length} terms)` +
+                    (pushed.length ? `<br>Pushed back with it: ${pushed.map(c => `${c} (+${after[c] - before[c]})`).join(", ")}` : "") + `</p>`;
+            }
+
             // Two lower bounds: the longest prerequisite chain (CPM), and total units / units per term.
             const allUnits = r.terms.reduce((sum, t) => sum + t.units, 0);
             // (With summers the unit cap changes from term to term, so only the chain bound is used.)
@@ -605,19 +673,28 @@
                 (gap > 0 ? `<span class="no">${gap} term${gap === 1 ? "" : "s"} lost to ${opts.summer ? "course offerings and the unit cap" : "course offerings"}</span>` : `<span class="ok">Meets the lower bound</span>`) + `</p>`;
             for (const t of r.terms) {
                 const items = t.courses.map(c => {
+                    if (t.failed.includes(c)) {
+                        return `<s>${c}</s> (${planUnits(c)}) <span class="no">failed</span> <a data-fail="${c}">undo</a>`;
+                    }
                     const flags = [];
                     if (r.floats[c] === 0) flags.push("critical");
                     if (!isCatalog(c)) flags.push("no prereq data");
                     else if (!offeringKnown(c)) flags.push("offering TBD");
-                    return `${link(c)} (${planUnits(c)})${flags.length ? ` <span class="grey">${flags.join(", ")}</span>` : ""}`;
+                    // A negative cost can happen: greedy scheduling is not monotone (Graham's anomaly).
+                    const k = cost[c];
+                    const sign = n => `${n >= 0 ? "+" : "-"}${Math.abs(n)}`;
+                    const why = k === undefined ? "" : `${sign(k.total)} terms: ${sign(k.prereq)} from the schedule (prerequisites, offerings, unit cap), the rest from fewer units toward class standing`;
+                    const what = k === undefined ? "" : ` · <a data-fail="${c}">fail</a> <span class="${k.total > 0 ? "no" : "grey"}" title="${why}">${sign(k.total)}</span>`;
+                    return `${link(c)} (${planUnits(c)})${flags.length ? ` <span class="grey">${flags.join(", ")}</span>` : ""}${what}`;
                 });
                 html += `<p>${t.label} · ${t.units}/${t.cap} units<br>${items.length ? items.join("<br>") : '<span class="grey">nothing can be taken this term</span>'}</p>`;
             }
             if (r.unscheduled.length) {
                 html += `<p class="no">Could not schedule within ${r.terms.length} terms: ${r.unscheduled.join(", ")}</p>`;
             }
-            html += `<p class="grey">Required courses only; the rest of each term is room for GE and electives.
-                Standing goes up one level every ${TERMS_PER_LEVEL} fall/spring terms.</p>`;
+            html += `<p class="grey">"fail +N": terms added to graduation if you fail that course once (click to try it; hover for the cause).<br>
+                Required courses only; the rest of each term is room for GE and electives.
+                Standing goes up every 30 units, counting each term as a full load of up to 15 units; a failed course earns no units.</p>`;
             return html;
         }
 
@@ -728,10 +805,28 @@
             const n = byId[id];
             const unlocks = [...down].filter(isCatalog).filter(d => !hiddenByUser(d)).sort();
             let html = `<h3>${id}</h3><p>${n.title}<br>${n.units}, offered: ${n.term || "not listed"}</p>`;
-            if (oldCodes[id]) html += `<p><b>Quarter equivalent:</b> ${oldCodes[id].join(", ")}</p>`;
+            const fromQuarter = window.Q2S && Q2S.bySemester[id];
+            if (fromQuarter) {
+                const rows = fromQuarter.map(r =>
+                    `${r.quarter} <span class="grey">(${r.sources.join(", ")})</span>`
+                    + (r.sources.length === 1 ? ' <span class="unk">only one source</span>' : ""));
+                html += `<p><b>Counts from quarter courses:</b><br>${rows.join("<br>")}</p>`;
+            } else if (oldCodes[id]) {
+                html += `<p><b>Quarter equivalent:</b> ${oldCodes[id].join(", ")}</p>`;
+            }
             html += `<p><b>For you:</b> ${STATUS_TEXT[statusOf(id)]}</p>`;
             html += `<p><b>Catalog says:</b> ${n.prereq_text || "no prerequisite"}</p>`;
             if (n.tree) html += `<p><b>What you need:</b></p><ul class="tree">${treeHtml(n.tree)}</ul>`;
+            // Bottleneck by dominance (for a student starting from zero; see docs/analysis/dominance.md)
+            const D = window.DOMINANCE;
+            if (D) {
+                const essential = D.essential.includes(id);          // (A)
+                const blocks = D.dominates[id] || 0;
+                const cannotAvoid = D.immediate_dominators[id] || [];
+                html += `<p><b>Bottleneck:</b> ${essential ? "on every path to the degree" : "not required on every path"}`
+                    + (blocks > 0 ? ` · ${blocks} course${blocks > 1 ? "s" : ""} impossible without it` : "") + `</p>`;
+                if (cannotAvoid.length > 0) html += `<p><b>Cannot avoid:</b> ${cannotAvoid.map(link).join(", ")}</p>`;
+            }
             html += `<p><b>Leads to (${unlocks.length}):</b> ${unlocks.length ? unlocks.map(link).join(", ") : "none"}</p>`;
             html += `<p class="grey">Click empty space to go back.</p>`;
             document.getElementById("panel").innerHTML = html;
@@ -838,6 +933,12 @@
         document.addEventListener("click", ev => {
             const t = ev.target;
             if (t.dataset.go) focus(t.dataset.go);
+            if (t.dataset.fail) {
+                const f = planOpts().failed, c = t.dataset.fail;
+                planOpts().failed = f.includes(c) ? f.filter(x => x !== c) : [...f, c];
+                refresh();
+            }
+            if (t.dataset.act === "clearFails") { planOpts().failed = []; refresh(); }
             if (t.dataset.rm) { me.courses = me.courses.filter(c => c !== t.dataset.rm); delete me.from[t.dataset.rm]; refresh(); }
             if (t.id === "example" || t.dataset.act === "example") {
                 me = { courses: ["CSC 1001", "CSC 1001L", "CSC 2001", "CSC 2001L", "MATH 1261", "MATH 1262"], standing: "sophomore", from: {} };
@@ -873,7 +974,7 @@
         refresh();
         // The graph is drawn on a canvas, so redraw the labels once the web font has loaded.
         if (document.fonts) document.fonts.ready.then(() => cy.style().update());
-        window.__viewer = { cy, focus, statusOf, buildPlan, floatTable, get me() { return me; } };
+        window.__viewer = { cy, focus, statusOf, buildPlan, floatTable, delayCosts, passTerm, get me() { return me; } };
     </script>
 </body>
 

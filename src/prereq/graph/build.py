@@ -29,8 +29,43 @@ OUT_JSON = Path("data/processed/graph.json")
 OUT_JS = Path("web/graph_data.js")
 
 # Subjects we scraped. A code in one of these subjects that is NOT in the catalog
-# must be a retired code (usually an old quarter-system number).
+# must be a retired code (usually an old quarter-system number). Filled in by build()
+# from the catalog pages actually present.
 SCRAPED_SUBJECTS = {"CSC", "MATH"}
+
+# Cross-listed courses appear once per department page (CSC 2050 and CPE 2050, same title).
+# They are one course: every code is mapped to a single canonical id, chosen by this order,
+# so adding a department never renames a course that already existed.
+SUBJECT_PRIORITY = ["CSC", "MATH", "CPE", "STAT", "DATA", "EE", "ME", "PHYS", "CHEM",
+                    "ENGR", "IME", "MATE", "CE"]
+ALIAS = {}   # code -> canonical code, filled in by crosslist_aliases()
+
+
+CROSSLIST_RE = re.compile(r"Crosslisted as ((?:[A-Z]{2,4}\s*/\s*)+[A-Z]{2,4})\s*(\d{3,4}[A-Z]?)")
+
+
+def crosslist_aliases(rows):
+    """'Crosslisted as CPE/CSC 2050' in a description -> CPE 2050 and CSC 2050 are one course.
+
+    Only this explicit note counts: two departments' "Special Problems" share a number and a
+    title but are different courses."""
+    rank = lambda code: (SUBJECT_PRIORITY.index(code.split()[0]) if code.split()[0] in SUBJECT_PRIORITY
+                         else len(SUBJECT_PRIORITY), code)
+    present = {r["code"] for r in rows}
+    alias = {}
+    for r in rows:
+        m = CROSSLIST_RE.search(normalize(r["description"] or ""))
+        if not m:
+            continue
+        codes = [f"{p.strip()} {m.group(2)}" for p in m.group(1).split("/")]
+        codes = [c for c in codes if c in present]
+        if len(codes) > 1:
+            canonical = min(codes, key=rank)
+            for c in codes:
+                if c != canonical:
+                    alias[c] = canonical
+    return alias
+
 
 # Which clause types become edges. "recommended" is deliberately absent:
 # a recommended course is not a requirement, so it must not become an edge.
@@ -48,11 +83,14 @@ def resolve(prefixes, number, catalog):
       2. otherwise prefer a prefix from a scraped subject
       3. otherwise use the first prefix
     """
-    candidates = [f"{p} {number}" for p in prefixes]
+    candidates = [ALIAS.get(f"{p} {number}", f"{p} {number}") for p in prefixes]
     for c in candidates:
         if c in catalog:
             return c
-    for p in prefixes:
+    # A retired cross-listed code ("CPE/CSC 202"): use the same subject order as for aliases,
+    # so it stays "CSC 202" no matter which departments were scraped.
+    order = lambda p: SUBJECT_PRIORITY.index(p) if p in SUBJECT_PRIORITY else len(SUBJECT_PRIORITY)
+    for p in sorted(prefixes, key=order):
         if p in SCRAPED_SUBJECTS:
             return f"{p} {number}"
     return candidates[0]
@@ -78,6 +116,10 @@ def node_kind(code, catalog):
 
 
 def build(rows):
+    ALIAS.clear()
+    ALIAS.update(crosslist_aliases(rows))
+    SCRAPED_SUBJECTS.update(r["code"].split()[0] for r in rows)
+    rows = [r for r in rows if r["code"] not in ALIAS]        # keep one row per cross-listed course
     catalog = {r["code"]: r for r in rows}
 
     nodes = {}
@@ -147,6 +189,7 @@ def main():
     print(f"  edge types: {dict(etypes)}")
     print(f"  parse:      {meta['parse_status']}")
     print(f"  cycles on prereq edges: {len(cycles)}  {cycles[:3]}")
+    print(f"  cross-listed codes merged: {len(ALIAS)}")
     print(f"  catalog courses with no edges: {sum(1 for n in nodes if n['kind']=='catalog' and n['id'] not in touched)}")
     legacy = sorted(n["id"] for n in nodes if n["kind"] == "legacy")
     print(f"  retired codes (scraped subject, missing from catalog): {len(legacy)}")

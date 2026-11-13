@@ -1,0 +1,396 @@
+{
+ "source": "CSC Requirement Mappings: Quarter to Semester (College of Engineering Student Services, Canva page, 2 pages, watermarked UNOFFICIAL). Transcribed by hand from screenshots in this folder.",
+ "rows": [
+  {
+   "page": 1,
+   "section": "Major",
+   "quarter": [
+    "CSC 123"
+   ],
+   "quarter_op": "AND",
+   "semester": [
+    "CSC 1000",
+    "CSC 1024"
+   ],
+   "semester_op": "AND",
+   "note": null
+  },
+  {
+   "page": 1,
+   "section": "Major",
+   "quarter": [
+    "CSC 101"
+   ],
+   "quarter_op": "AND",
+   "semester": [
+    "CSC 1001",
+    "CSC 1001L"
+   ],
+   "semester_op": "AND",
+   "note": null
+  },
+  {
+   "page": 1,
+   "section": "Major",
+   "quarter": [
+    "CSC 202"
+   ],
+   "quarter_op": "AND",
+   "semester": [
+    "CSC 2001",
+    "CSC 2001L"
+   ],
+   "semester_op": "AND",
+   "note": null
+  },
+  {
+   "page": 1,
+   "section": "Major",
+   "quarter": [
+    "CSC 203"
+   ],
+   "quarter_op": "AND",
+   "semester": [],
+   "semester_op": "AND",
+   "note": "Free electives"
+  },
+  {
+   "page": 1,
+   "section": "Major",
+   "quarter": [
+    "CSC 357"
+   ],
+   "quarter_op": "AND",
+   "semester": [
+    "CSC 2050"
+   ],
+   "semester_op": "AND",
+   "note": null
+  },
+  {
+   "page": 1,
+   "section": "Major",
+   "quarter": [
+    "CSC 225"
+   ],
+   "quarter_op": "AND",
+   "semester": [
+    "CPE 2300"
+   ],
+   "semester_op": "AND",
+   "note": null
+  },
+  {
+   "page": 1,
+   "section": "Major",
+   "quarter": [
+    "CSC 364",
+    "CSC 464"
+   ],
+   "quarter_op": "OR",
+   "semester": [
+    "CSC 3001"
+   ],
+   "semester_op": "AND",
+   "note": null
+  },
+  {
+   "page": 1,
+   "section": "Major",
+   "quarter": [
+    "CSC 307"
+   ],
+   "quarter_op": "AND",
+   "semester": [
+    "CSC 3100"
+   ],
+   "semester_op": "AND",
+   "note": null
+  },
+  {
+   "page": 1,
+   "section": "Major",
+   "quarter": [
+    "CSC 308",
+    "CSC 309"
+   ],
+   "quarter_op": "AND",
+   "semester": [
+    "CSC 3100"
+   ],
+   "semester_op": "AND",
+   "note": null
+  },
+  {
+   "page": 1,
+   "section": "Major",
+   "quarter": [
+    "CSC 321",
+    "CSC 323",
+    "CSC 325"
+   ],
+   "quarter_op": "OR",
+   "semester": [
+    "CSC 3201"
+   ],
+   "semester_op": "AND",
+   "note": null
+  },
+  {
+   "page": 1,
+   "section": "Major",
+   "quarter": [
+    "CSC 430"
+   ],
+   "quarter_op": "AND",
+   "semester": [
+    "CSC 3300"
+   ],
+   "semester_op": "AND",
+   "note": null
+  },
+  {
+   "page": 1,
+   "section": "Major",
+   "quarter": [
+    "CSC 349"
+   ],
+   "quarter_op": "AND",
+   "semester": [
+    "CSC 3449"
+   ],
+   "semester_op": "AND",
+   "note": null
+  },
+  {
+   "page": 1,
+   "section": "Major",
+   "quarter": [
+    "CSC 453"
+   ],
+   "quarter_op": "AND",
+   "semester": [
+    "CSC 4553"
+   ],
+   "semester_op": "AND",
+   "note": null
+  },
+  {
+   "page": 1,
+   "section": "General Concentration",
+   "quarter": [
+    "CSC 491",
+    "CSC 492"
+   ],
+   "quarter_op": "AND",
+   "semester": [
+    "CSC 4460"
+   ],
+   "semester_op": "AND",
+   "note": null
+  },
+  {
+   "page": 1,
+   "section": "General Concentration",
+   "quarter": [
+    "CSC 469"
+   ],
+   "quarter_op": "AND",
+   "semester": [
+    "CSC 4669"
+   ],
+   "semester_op": "AND",
+   "note": "Tech elective"
+  },
+  {
+   "page": 1,
+   "section": "General Concentration",
+   "quarter": [
+    "CSC 365"
+   ],
+   "quarter_op": "AND",
+   "semester": [
+    "CSC 3665"
+   ],
+   "semester_op": "AND",
+   "note": "Tech elective"
+  },
+  {
+   "page": 1,
+   "section": "General Concentration",
+   "quarter": [
+    "CSC 445"
+   ],
+   "quarter_op": "AND",
+   "semester": [
+    "CSC 3445"
+   ],
+   "semester_op": "AND",
+   "note": "Tech elective"
+  },
+  {
+   "page": 2,
+   "section": "General Concentration",
+   "quarter": [
+    "PHYS 142",
+    "PHYS 143",
+    "CHEM 125",
+    "CHEM 126",
+    "BIO 111",
+    "BIO 161",
+    "BOT 121",
+    "MCRO 221"
+   ],
+   "quarter_op": "OR",
+   "semester": [],
+   "semester_op": "AND",
+   "note": "Approved external electives"
+  },
+  {
+   "page": 2,
+   "section": "Support",
+   "quarter": [
+    "MATH 141",
+    "MATH 142",
+    "MATH 143"
+   ],
+   "quarter_op": "AND",
+   "semester": [
+    "MATH 1261",
+    "MATH 1262"
+   ],
+   "semester_op": "AND",
+   "note": null
+  },
+  {
+   "page": 2,
+   "section": "Support",
+   "quarter": [
+    "MATH 141",
+    "MATH 142"
+   ],
+   "quarter_op": "AND",
+   "semester": [
+    "MATH 1261",
+    "MATH 1262"
+   ],
+   "semester_op": "AND",
+   "note": "plus MATH 1262 taken in semesters"
+  },
+  {
+   "page": 2,
+   "section": "Support",
+   "quarter": [
+    "MATH 141",
+    "MATH 141B"
+   ],
+   "quarter_op": "AND",
+   "semester": [
+    "MATH 1261",
+    "MATH 1262"
+   ],
+   "semester_op": "AND",
+   "note": "MATH 141B is the bridge course; plus MATH 1262 taken in semesters"
+  },
+  {
+   "page": 2,
+   "section": "Support",
+   "quarter": [
+    "MATH 206",
+    "MATH 244"
+   ],
+   "quarter_op": "OR",
+   "semester": [
+    "MATH 1151"
+   ],
+   "semester_op": "AND",
+   "note": null
+  },
+  {
+   "page": 2,
+   "section": "Support",
+   "quarter": [
+    "CSC 248"
+   ],
+   "quarter_op": "AND",
+   "semester": [
+    "MATH 2031"
+   ],
+   "semester_op": "AND",
+   "note": null
+  },
+  {
+   "page": 2,
+   "section": "Support",
+   "quarter": [
+    "CSC 300",
+    "PHIL 323"
+   ],
+   "quarter_op": "OR",
+   "semester": [
+    "PHIL 3323"
+   ],
+   "semester_op": "AND",
+   "note": null
+  },
+  {
+   "page": 2,
+   "section": "Support",
+   "quarter": [
+    "PHYS 141",
+    "CHEM 124"
+   ],
+   "quarter_op": "OR",
+   "semester": [
+    "PHYS 1141",
+    "CHEM 1120"
+   ],
+   "semester_op": "OR",
+   "note": null
+  },
+  {
+   "page": 2,
+   "section": "Support",
+   "quarter": [
+    "STAT 312"
+   ],
+   "quarter_op": "AND",
+   "semester": [
+    "STAT 3210"
+   ],
+   "semester_op": "AND",
+   "note": null
+  },
+  {
+   "page": 2,
+   "section": "Support",
+   "quarter": [
+    "WGQS 350",
+    "WGQS 351"
+   ],
+   "quarter_op": "OR",
+   "semester": [
+    "WGQS 3350",
+    "WGQS 3351"
+   ],
+   "semester_op": "OR",
+   "note": null
+  },
+  {
+   "page": 2,
+   "section": "Support",
+   "quarter": [
+    "BIO 111",
+    "BIO 213",
+    "BMED 213",
+    "BIO 161",
+    "BOT 121",
+    "MCRO 221"
+   ],
+   "quarter_op": "OR",
+   "semester": [],
+   "semester_op": "AND",
+   "note": "Life science elective"
+  }
+ ]
+}

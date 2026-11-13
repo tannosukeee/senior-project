@@ -2,10 +2,13 @@
 
 Courseleaf program pages list requirements in <table class="sc_courselist">:
   - a row with class "areaheader"           -> starts a section (MAJOR COURSES, SUPPORT COURSES, ...)
-  - a comment row "Select from the following" -> starts a choice group; its options are the
+  - a comment row "Select ..." (from the following, N units from, any course from List A)
+                                            -> starts a choice group; its options are the
                                                following rows marked with "blockindent"
+                                               (but "Select from the list in X" points elsewhere: a note)
   - any other comment row (e.g. "Technical Electives") -> a label for the next group
   - a row with class "orclass" ("or X")      -> an alternative to the row just above it
+  - a row with course codes but no units     -> starts (or continues) an elective list
   - any other row with course codes          -> a single required item ("A & B" = take both)
 
 Run from the repo root:
@@ -16,7 +19,6 @@ Reads:  data/raw/semester-2026/bs-computer-science.html
 Writes: data/processed/requirements.json
         web/requirements_data.js
 """
-
 import json
 import re
 from pathlib import Path
@@ -32,7 +34,7 @@ OUT_JSON = Path("data/processed/requirements.json")
 OUT_JS = Path("web/requirements_data.js")
 
 CODE_RE = re.compile(r"((?:[A-Z]{2,4}/)*[A-Z]{2,4}) (\d{3,4}[A-Z]?)")
-TABLES = {0: "core", 1: "general curriculum"}  # 2..6 are concentrations, 7 is GE
+TABLES = {0: "core", 1: "general curriculum"}   # 2..6 are concentrations, 7 is GE
 
 
 def codes_in(text, catalog):
@@ -71,40 +73,50 @@ def parse_table(table, catalog, source):
             section, label = text.title(), None
             continue
 
-        if code_td is None:  # a comment row
-            if text.lower().startswith("select from the following"):
+        if code_td is None:                       # a comment row
+            # "Select from the following", "Select 8-12 units from the following ...",
+            # "Select any course from List A ...": all start a choice group.
+            if text.lower().startswith("select") and not text.lower().startswith("select from the list"):
                 close()
-                current = {"source": source, "section": section, "label": label or section, "kind": "choose", "units": hours, "options": []}
+                current = {"source": source, "section": section, "label": label or section,
+                           "kind": "choose", "units": hours, "options": []}
                 label = None
-            elif hours is None:  # plain label, e.g. "Technical Electives"
+            elif hours is None:                   # plain label, e.g. "Technical Electives"
                 close()
                 label = text
-            else:  # e.g. "(See General Curriculum ...) 23"
+            else:                                 # e.g. "(See General Curriculum ...) 23"
                 close()
-                groups.append({"source": source, "section": section, "label": text, "kind": "note", "units": hours, "options": []})
+                groups.append({"source": source, "section": section, "label": text,
+                               "kind": "note", "units": hours, "options": []})
             continue
 
         codes = codes_in(code_td.get_text(" ", strip=True), catalog)
         if not codes:
             continue
-        indented = (
-            code_td.select_one(".blockindent") is not None
-            and code_td.select_one(".blockindent").find_next("a") is not None
+        indented = code_td.select_one(".blockindent") is not None and code_td.select_one(".blockindent").find_next("a") is not None \
             and str(code_td).find("blockindent") < str(code_td).find("<a")
-        )
 
         if "orclass" in cls and groups and groups[-1]["kind"] in ("required", "choose") and current is None:
-            prev = groups[-1]  # "or X": the item above becomes a one-of choice
+            prev = groups[-1]                     # "or X": the item above becomes a one-of choice
             prev["kind"] = "choose"
             prev["options"].append(codes)
             continue
         if current is not None and (indented or hours is None):
-            current["options"].append(codes)  # an option inside "Select from the following"
+            current["options"].append(codes)      # an option inside "Select from the following"
+            continue
+        if hours is None:
+            # A course row with no units outside a choice group is the first entry of an
+            # elective list ("EE Technical Electives", "List A - General Mathematics Electives").
+            close()
+            current = {"source": source, "section": section, "label": label or section,
+                       "kind": "choose", "units": None, "options": [codes]}
+            label = None
             continue
 
         close()
         title = normalize(tds[1].get_text(" ", strip=True)) if len(tds) > 2 else ""
-        groups.append({"source": source, "section": section, "label": label or title, "kind": "required", "units": hours, "options": [codes]})
+        groups.append({"source": source, "section": section, "label": label or title,
+                       "kind": "required", "units": hours, "options": [codes]})
         label = None
     close()
     return groups

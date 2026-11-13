@@ -1,0 +1,551 @@
+{
+ "degree": "BS Computer Science",
+ "catalog": "2022-26 (quarter)",
+ "note": "Hand-transcribed from the official 2022-26 curriculum sheet (data/raw/official/22-26-computer-science.pdf), General Curriculum. GE and free electives omitted, as in the semester requirements.",
+ "groups": [
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Major Courses",
+   "label": "Fundamentals of Computer Science",
+   "kind": "required",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "CSC 101"
+    ]
+   ],
+   "id": "q0"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Major Courses",
+   "label": "Introduction to Computing",
+   "kind": "required",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "CSC 123"
+    ]
+   ],
+   "id": "q1"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Major Courses",
+   "label": "Data Structures",
+   "kind": "required",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "CSC 202"
+    ]
+   ],
+   "id": "q2"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Major Courses",
+   "label": "Project-Based Object-Oriented Programming and Design",
+   "kind": "required",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "CSC 203"
+    ]
+   ],
+   "id": "q3"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Major Courses",
+   "label": "Introduction to Computer Organization",
+   "kind": "required",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "CSC 225"
+    ]
+   ],
+   "id": "q4"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Major Courses",
+   "label": "Discrete Structures",
+   "kind": "required",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "CSC 248"
+    ]
+   ],
+   "id": "q5"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Major Courses",
+   "label": "Professional Responsibilities",
+   "kind": "choose",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "CSC 300"
+    ],
+    [
+     "PHIL 323"
+    ]
+   ],
+   "id": "q6"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Major Courses",
+   "label": "Software Engineering",
+   "kind": "choose",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "CSC 307"
+    ],
+    [
+     "CSC 308",
+     "CSC 309"
+    ]
+   ],
+   "id": "q7"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Major Courses",
+   "label": "Security",
+   "kind": "choose",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "CSC 321"
+    ],
+    [
+     "CSC 323"
+    ],
+    [
+     "CSC 325"
+    ]
+   ],
+   "id": "q8"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Major Courses",
+   "label": "Design and Analysis of Algorithms",
+   "kind": "required",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "CSC 349"
+    ]
+   ],
+   "id": "q9"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Major Courses",
+   "label": "Systems Programming",
+   "kind": "required",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "CSC 357"
+    ]
+   ],
+   "id": "q10"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Major Courses",
+   "label": "Networks",
+   "kind": "choose",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "CSC 364"
+    ],
+    [
+     "CSC 464",
+     "CSC 469"
+    ]
+   ],
+   "id": "q11"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Major Courses",
+   "label": "Introduction to Database Systems",
+   "kind": "required",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "CSC 365"
+    ]
+   ],
+   "id": "q12"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Major Courses",
+   "label": "Programming Languages",
+   "kind": "required",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "CSC 430"
+    ]
+   ],
+   "id": "q13"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Major Courses",
+   "label": "Theory of Computation I",
+   "kind": "required",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "CSC 445"
+    ]
+   ],
+   "id": "q14"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Major Courses",
+   "label": "Introduction to Operating Systems",
+   "kind": "required",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "CSC 453"
+    ]
+   ],
+   "id": "q15"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Major Courses",
+   "label": "Senior Project",
+   "kind": "choose",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "CSC 491",
+     "CSC 492"
+    ],
+    [
+     "CSC 497",
+     "CSC 498"
+    ]
+   ],
+   "id": "q16"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Support Courses",
+   "label": "Gender, Race, Culture, Science and Technology",
+   "kind": "choose",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "WGQS 350"
+    ],
+    [
+     "ES 351"
+    ]
+   ],
+   "id": "q17"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Support Courses",
+   "label": "Calculus",
+   "kind": "required",
+   "units": [
+    12,
+    12
+   ],
+   "options": [
+    [
+     "MATH 141",
+     "MATH 142",
+     "MATH 143"
+    ]
+   ],
+   "id": "q18"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Support Courses",
+   "label": "Linear Algebra",
+   "kind": "choose",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "MATH 206"
+    ],
+    [
+     "MATH 244"
+    ]
+   ],
+   "id": "q19"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Support Courses",
+   "label": "Philosophical Classics",
+   "kind": "choose",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "PHIL 230"
+    ],
+    [
+     "PHIL 231"
+    ]
+   ],
+   "id": "q20"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Support Courses",
+   "label": "Statistical Methods for Engineers",
+   "kind": "required",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "STAT 312"
+    ]
+   ],
+   "id": "q21"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Support Courses",
+   "label": "Life Science Support Elective",
+   "kind": "choose",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "BIO 111"
+    ],
+    [
+     "BIO 213",
+     "BMED 213"
+    ],
+    [
+     "MCRO 221"
+    ],
+    [
+     "BIO 161"
+    ],
+    [
+     "BOT 121"
+    ]
+   ],
+   "id": "q22"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Support Courses",
+   "label": "Physical Science Support Elective",
+   "kind": "choose",
+   "units": [
+    12,
+    12
+   ],
+   "options": [
+    [
+     "CHEM 124",
+     "CHEM 125",
+     "CHEM 126"
+    ],
+    [
+     "PHYS 141",
+     "PHYS 142",
+     "PHYS 143"
+    ]
+   ],
+   "id": "q23"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "Support Courses",
+   "label": "Additional Science Support Elective",
+   "kind": "choose",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "BIO 111"
+    ],
+    [
+     "BOT 121"
+    ],
+    [
+     "MCRO 221"
+    ],
+    [
+     "BIO 161"
+    ],
+    [
+     "CHEM 124"
+    ],
+    [
+     "PHYS 141"
+    ]
+   ],
+   "id": "q24"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "General Curriculum",
+   "label": "Mathematics/Statistics Elective",
+   "kind": "choose",
+   "units": [
+    4,
+    4
+   ],
+   "options": [
+    [
+     "MATH 241"
+    ],
+    [
+     "MATH 248"
+    ],
+    [
+     "MATH 306"
+    ],
+    [
+     "MATH 334"
+    ],
+    [
+     "MATH 335"
+    ],
+    [
+     "MATH 437"
+    ],
+    [
+     "MATH 470"
+    ],
+    [
+     "STAT 305"
+    ],
+    [
+     "STAT 323"
+    ],
+    [
+     "STAT 324"
+    ],
+    [
+     "STAT 330"
+    ],
+    [
+     "STAT 331"
+    ],
+    [
+     "STAT 334"
+    ],
+    [
+     "STAT 416"
+    ],
+    [
+     "STAT 418"
+    ],
+    [
+     "STAT 419"
+    ],
+    [
+     "STAT 434"
+    ]
+   ],
+   "id": "q25"
+  },
+  {
+   "source": "curriculum sheet 2022-26",
+   "section": "General Curriculum",
+   "label": "Technical Electives",
+   "kind": "choose",
+   "units": [
+    20,
+    20
+   ],
+   "options": [],
+   "id": "q26"
+  }
+ ]
+}

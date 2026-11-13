@@ -1,0 +1,6853 @@
+{
+  "meta": {
+    "source": "data/interim/quarter_clauses.json",
+    "node_kinds": {
+      "catalog": 217,
+      "external": 22,
+      "legacy": 7
+    },
+    "edge_types": {
+      "prereq": 305,
+      "concurrent": 18,
+      "coreq": 5
+    },
+    "parse_status": {
+      "ok": 177,
+      "partial": 22,
+      "override": 1,
+      "none": 17
+    }
+  },
+  "nodes": [
+    {
+      "id": "CSC 101",
+      "title": "Fundamentals of Computer Science",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "Appropriate Math Placement Level; or MATH 117 with a grade of C- or better; or MATH 118 with a grade of C- or better; or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "PLACEMENT",
+            "text": "Appropriate Math Placement Level"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 117"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 118"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 121",
+      "title": "Computing for All I",
+      "units": "(4 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "MATH 115; or appropriate Math Placement Level.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 115"
+          },
+          {
+            "leaf": "PLACEMENT",
+            "text": "appropriate Math Placement Level"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 122",
+      "title": "Computing for All II",
+      "units": "(4 units)",
+      "term": "W",
+      "kind": "catalog",
+      "prereq_text": "CSC 121.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 121"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 123",
+      "title": "Introduction to Computing",
+      "units": "(4 units)",
+      "term": "F, W",
+      "kind": "catalog",
+      "prereq_text": "Basic computer literacy.",
+      "tree": {
+        "leaf": "OTHER",
+        "text": "Basic computer literacy"
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "CSC 200",
+      "title": "Special Problems for Undergraduates",
+      "units": "(1-2 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "Consent of instructor.",
+      "tree": {
+        "leaf": "CONSENT",
+        "text": "Consent of instructor"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 202",
+      "title": "Data Structures",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CPE/CSC 101 with a grade of C- or better; or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 101"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 203",
+      "title": "Project-Based Object-Oriented Programming and Design",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CPE/CSC 202 with a grade of C- or better or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 202"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 225",
+      "title": "Introduction to Computer Organization",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CPE/CSC 202.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 202"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 231",
+      "title": "Programming for Engineering Students",
+      "units": "(2 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 142; PHYS 121 or PHYS 131 or PHYS 141.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 142"
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "PHYS 121"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "PHYS 131"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "PHYS 141"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 232",
+      "title": "Computer Programming for Scientists and Engineers",
+      "units": "(3 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 118 or equivalent.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 118"
+          },
+          {
+            "leaf": "OTHER",
+            "text": "equivalent"
+          }
+        ]
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "CSC 234",
+      "title": "C and Unix",
+      "units": "(3 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 142.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 142"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 248",
+      "title": "Discrete Structures",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC/CPE 202 and CSC/CPE 203 with grades of C- or better; or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 202"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CSC 203"
+              }
+            ]
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 290",
+      "title": "Selected Topics",
+      "units": "(1-4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "Open to undergraduate students and consent of instructor.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "OTHER",
+            "text": "Open to undergraduate students"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "CSC 300",
+      "title": "Professional Responsibilities",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "Completion of GE Area A3 with a grade of C- or better; CSC/CPE 357; and junior standing.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "GE",
+            "text": "Completion of GE Area A3"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 357"
+          },
+          {
+            "leaf": "STANDING",
+            "level": "junior",
+            "text": "junior standing"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 304",
+      "title": "Software Engineering without Programming",
+      "units": "(4 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "Junior standing; one course in GE Area B4 with a grade of C- or better (GE Area B1 for students on the 2019-20 or earlier catalogs).",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "STANDING",
+            "level": "junior",
+            "text": "Junior standing"
+          },
+          {
+            "leaf": "GE",
+            "text": "one course in GE Area B4"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 305",
+      "title": "Individual Software Design and Development",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC/CPE 203.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 203"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 307",
+      "title": "Introduction to Software Engineering",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 248 or CSC 348; and CPE/CSC 357.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 248"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CSC 348"
+              }
+            ]
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 357"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 308",
+      "title": "Software Engineering I",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 248 or CSC 348.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 248"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 348"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 309",
+      "title": "Software Engineering II",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 308 and CSC/CPE 357.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 308"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 357"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 312",
+      "title": "Computational Thinking for Educators",
+      "units": "(4 units)",
+      "term": "SU",
+      "kind": "catalog",
+      "prereq_text": "Completion of GE Area C2; and completion of GE Area B4 with a grade of C- or better (GE Area B1 for students on the 2019-20 or earlier catalog.)",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "GE",
+            "text": "Completion of GE Area C2"
+          },
+          {
+            "leaf": "GE",
+            "text": "completion of GE Area B4 (GE Area B1 for students on the 2019-20 or earlier catalog.)"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 313",
+      "title": "Teaching Computing",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CPE/CSC 202 or CSC 314.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 202"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 314"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 314",
+      "title": "Software Design and Data Structures for Educators",
+      "units": "(4 units)",
+      "term": "SU",
+      "kind": "catalog",
+      "prereq_text": "CSC 312.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 312"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 320",
+      "title": "Practical Computer Security for Everyone",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "Junior standing; completion of GE Area A with grades of C- or better; and one course in GE Area B4 with a grade of C- or better (GE Area B1 for students on the 2019-20 or earlier catalogs).",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "STANDING",
+            "level": "junior",
+            "text": "Junior standing"
+          },
+          {
+            "leaf": "GE",
+            "text": "completion of GE Area A"
+          },
+          {
+            "leaf": "GE",
+            "text": "one course in GE Area B4"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 321",
+      "title": "Introduction to Computer Security",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CPE/CSC 357.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 357"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 323",
+      "title": "Cryptography Engineering",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CPE/CSC 357.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 357"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 325",
+      "title": "Introduction to Privacy: Policy and Technology",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "Completion of GE Area A3 with a grade of C- or better; CPE/CSC 203; CSC 300 or PHIL 323.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "GE",
+            "text": "Completion of GE Area A3"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 203"
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 300"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "PHIL 323"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 344",
+      "title": "Music Programming",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 248 or CSC 348; and CPE/CSC 357.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 248"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CSC 348"
+              }
+            ]
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 357"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 349",
+      "title": "Design and Analysis of Algorithms",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CPE/CSC 102 and CPE/CSC 103 or CPE/CSC 202 and CPE/CSC 203; MATH 142; and CSC 248, CSC 348, or MATH 248.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "op": "AND",
+                "args": [
+                  {
+                    "leaf": "COURSE",
+                    "code": "CSC 102"
+                  },
+                  {
+                    "leaf": "COURSE",
+                    "code": "CSC 103"
+                  }
+                ]
+              },
+              {
+                "op": "AND",
+                "args": [
+                  {
+                    "leaf": "COURSE",
+                    "code": "CSC 202"
+                  },
+                  {
+                    "leaf": "COURSE",
+                    "code": "CSC 203"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 142"
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 248"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CSC 348"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 248"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "override"
+    },
+    {
+      "id": "CSC 350",
+      "title": "Computing for Interactive Arts Capstone I",
+      "units": "(2 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "ART 384; CSC/CPE 103 or CSC/CPE 202; and junior standing.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "ART 384"
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 103"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CSC 202"
+              }
+            ]
+          },
+          {
+            "leaf": "STANDING",
+            "level": "junior",
+            "text": "junior standing"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 357",
+      "title": "Systems Programming",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC/CPE 102 and CSC/CPE 103 with a grade of C- or better or consent of instructor, or CSC/CPE 202 and CSC/CPE 203 with a grade of C- or better or consent of instructor; and CSC 225 or CPE/EE 229 or CPE/EE 233.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "op": "AND",
+                "args": [
+                  {
+                    "leaf": "COURSE",
+                    "code": "CSC 102"
+                  },
+                  {
+                    "op": "OR",
+                    "args": [
+                      {
+                        "leaf": "COURSE",
+                        "code": "CSC 103"
+                      },
+                      {
+                        "leaf": "CONSENT",
+                        "text": "consent of instructor"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "AND",
+                "args": [
+                  {
+                    "leaf": "COURSE",
+                    "code": "CSC 202"
+                  },
+                  {
+                    "op": "OR",
+                    "args": [
+                      {
+                        "leaf": "COURSE",
+                        "code": "CSC 203"
+                      },
+                      {
+                        "leaf": "CONSENT",
+                        "text": "consent of instructor"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 225"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CPE 229"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CPE 233"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 364",
+      "title": "Introduction to Networked, Distributed, and Parallel Computing",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CPE/CSC 203.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 203"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 365",
+      "title": "Introduction to Database Systems",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 248 or CSC 348; or CPE/CSC 102 and CPE/CSC 103 and MATH 248; or CPE/CSC 202 and CPE/CSC 203 and MATH 248.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 248"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 348"
+          },
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 102"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CSC 103"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 248"
+              }
+            ]
+          },
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 202"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CSC 203"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 248"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 366",
+      "title": "Database Modeling, Design and Implementation",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 365.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 365"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 369",
+      "title": "Introduction to Distributed Computing",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC/CPE 102 and CSC/CPE 103, or CSC/CPE 202 and CSC/CPE 203; and one of the following: STAT 301, STAT 312, STAT 321 or STAT 350.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "op": "AND",
+                "args": [
+                  {
+                    "leaf": "COURSE",
+                    "code": "CSC 102"
+                  },
+                  {
+                    "leaf": "COURSE",
+                    "code": "CSC 103"
+                  }
+                ]
+              },
+              {
+                "op": "AND",
+                "args": [
+                  {
+                    "leaf": "COURSE",
+                    "code": "CSC 202"
+                  },
+                  {
+                    "leaf": "COURSE",
+                    "code": "CSC 203"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "STAT 301"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "STAT 312"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "STAT 321"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "STAT 350"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 371",
+      "title": "Game Design",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC/CPE 102 and CSC/CPE 103; or CSC/CPE 202 and junior standing.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 102"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CSC 103"
+              }
+            ]
+          },
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 202"
+              },
+              {
+                "leaf": "STANDING",
+                "level": "junior",
+                "text": "junior standing"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 377",
+      "title": "Introduction to Mixed Reality",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CPE/CSC 202.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 202"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 378",
+      "title": "Interactive Entertainment Engineering",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CPE/CSC 102 and CPE/CSC 103, or CPE/CSC 202 and junior standing.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 102"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CSC 103"
+              }
+            ]
+          },
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 202"
+              },
+              {
+                "leaf": "STANDING",
+                "level": "junior",
+                "text": "junior standing"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 400",
+      "title": "Special Problems",
+      "units": "(1-4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "Consent of instructor.",
+      "tree": {
+        "leaf": "CONSENT",
+        "text": "Consent of instructor"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 402",
+      "title": "Software Requirements Engineering",
+      "units": "(4 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "CSC 307 or CSC 309.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 307"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 309"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 405",
+      "title": "Software Construction",
+      "units": "(4 units)",
+      "term": "W",
+      "kind": "catalog",
+      "prereq_text": "CSC 305 and CSC 402.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 305"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 402"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 406",
+      "title": "Senior Project - Software Deployment",
+      "units": "(4 units)",
+      "term": "SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 405.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 405"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 409",
+      "title": "Current Topics in Software Engineering",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 307 or CSC 309.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 307"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 309"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 410",
+      "title": "Software Evaluation",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 349; and one of the following: STAT 301, STAT 312, STAT 321 or STAT 350.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 349"
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "STAT 301"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "STAT 312"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "STAT 321"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "STAT 350"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 421",
+      "title": "Binary Exploitation: Tools and Techniques",
+      "units": "(4 units)",
+      "term": "W",
+      "kind": "catalog",
+      "prereq_text": "CSC 321; CSC 300 or PHIL 323.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 321"
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 300"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "PHIL 323"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 422",
+      "title": "Network Security",
+      "units": "(4 units)",
+      "term": "SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 364 or CPE 464.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 364"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CPE 464"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 424",
+      "title": "Software Security",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 307 or CSC 309; CPE/CSC 321.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 307"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CSC 309"
+              }
+            ]
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 321"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 425",
+      "title": "Wireless Security",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CPE/CSC 321.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 321"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 429",
+      "title": "Current Topics in Computer Security",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CPE/CSC 321 and CPE/CSC 357.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 321"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 357"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 430",
+      "title": "Programming Languages",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 349.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 349"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 431",
+      "title": "Compiler Construction",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 430.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 430"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 436",
+      "title": "Mobile Application Development",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC/CPE 357.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 357"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 437",
+      "title": "Dynamic Web Development",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CPE/CSC 203.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 203"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 445",
+      "title": "Theory of Computation I",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 248 or CSC 348.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 248"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 348"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 448",
+      "title": "Bioinformatics Algorithms",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 349.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 349"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 450",
+      "title": "Computing for Interactive Arts Capstone II",
+      "units": "(2 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "ART/CSC 350.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 350"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 453",
+      "title": "Introduction to Operating Systems",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC/CPE 357; and CSC 225, CPE/EE 229, or CPE/EE 233.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 357"
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 225"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CPE 229"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CPE 233"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 454",
+      "title": "Implementation of Operating Systems",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC/CPE 453.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 453"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 458",
+      "title": "Current Topics in Computer Systems",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC/CPE 357.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 357"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 466",
+      "title": "Knowledge Discovery from Data",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 349 and one of the following: STAT 252, STAT 302, STAT 312, STAT 321 or STAT 350.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 349"
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "STAT 252"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "STAT 302"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "STAT 312"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "STAT 321"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "STAT 350"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 468",
+      "title": "Database Management Systems Implementation",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 365.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 365"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 469",
+      "title": "Distributed Systems",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC/CPE 357.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 357"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 471",
+      "title": "Introduction to Computer Graphics",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CPE/CSC 357.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 357"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 473",
+      "title": "Advanced Rendering Techniques",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC/CPE 471.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 471"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 474",
+      "title": "Computer Animation",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC/CPE 471.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 471"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 476",
+      "title": "Real-Time 3D Computer Graphics Software",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC/CPE 471.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 471"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 477",
+      "title": "Scientific and Information Visualization",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 349.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 349"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 478",
+      "title": "Current Topics in Computer Graphics",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC/CPE 471.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 471"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 480",
+      "title": "Artificial Intelligence",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "either CSC/CPE 102 and CSC/CPE 103 with a grade of C- or better or consent of instructor; or CSC/CPE 202 with a grade of C- or better and junior standing.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "OTHER",
+                "text": "either CSC/CPE 102"
+              },
+              {
+                "op": "OR",
+                "args": [
+                  {
+                    "leaf": "COURSE",
+                    "code": "CSC 103"
+                  },
+                  {
+                    "leaf": "CONSENT",
+                    "text": "consent of instructor"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 202"
+              },
+              {
+                "leaf": "STANDING",
+                "level": "junior",
+                "text": "junior standing"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "CSC 481",
+      "title": "Knowledge Based Systems",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 480.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 480"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 482",
+      "title": "Speech and Language Processing",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 466 or CSC 480 or graduate standing.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 466"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 480"
+          },
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "graduate standing"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 484",
+      "title": "User-Centered Interface Design and Development",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 307 or CSC 308; junior standing.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 307"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CSC 308"
+              }
+            ]
+          },
+          {
+            "leaf": "STANDING",
+            "level": "junior",
+            "text": "junior standing"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 486",
+      "title": "Human-Computer Interaction Theory and Design",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 307 or CSC 308.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 307"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 308"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 487",
+      "title": "Deep Learning",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 349, and MATH 206 or MATH 244.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 349"
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 206"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 244"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 490",
+      "title": "Selected Advanced Topics",
+      "units": "(1-4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "Consent of instructor.",
+      "tree": {
+        "leaf": "CONSENT",
+        "text": "Consent of instructor"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 491",
+      "title": "Senior Project I",
+      "units": "(2 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 307 or CSC 309; and consent of instructor.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 307"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CSC 309"
+              }
+            ]
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 492",
+      "title": "Senior Project II",
+      "units": "(2 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 491 and consent of instructor.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 491"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 493",
+      "title": "Cooperative Education Experience",
+      "units": "(1-2 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "Consent of instructor.",
+      "tree": {
+        "leaf": "CONSENT",
+        "text": "Consent of instructor"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 496",
+      "title": "Selected Advanced Laboratory",
+      "units": "(1-4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "Consent of instructor.",
+      "tree": {
+        "leaf": "CONSENT",
+        "text": "Consent of instructor"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 497",
+      "title": "Research Senior Project I",
+      "units": "(2 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 307 or CSC 309; and consent of instructor.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 307"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CSC 309"
+              }
+            ]
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 498",
+      "title": "Research Senior Project II",
+      "units": "(2 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 497 and consent of instructor.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 497"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 500",
+      "title": "Directed Study",
+      "units": "(1-4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "Fully classified graduate standing and consent of instructor.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "OTHER",
+            "text": "Fully classified graduate standing"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "CSC 508",
+      "title": "Software Engineering I",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "CSC 307 or CSC 308 and graduate standing, or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "op": "OR",
+                "args": [
+                  {
+                    "leaf": "COURSE",
+                    "code": "CSC 307"
+                  },
+                  {
+                    "leaf": "COURSE",
+                    "code": "CSC 308"
+                  }
+                ]
+              },
+              {
+                "leaf": "STANDING",
+                "level": "graduate",
+                "text": "graduate standing"
+              }
+            ]
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 509",
+      "title": "Software Engineering II",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "CSC 508 and graduate standing, or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 508"
+              },
+              {
+                "leaf": "STANDING",
+                "level": "graduate",
+                "text": "graduate standing"
+              }
+            ]
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 513",
+      "title": "Computing Education Research and Practice",
+      "units": "(4 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "Graduate standing or senior standing.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "Graduate standing"
+          },
+          {
+            "leaf": "STANDING",
+            "level": "senior",
+            "text": "senior standing"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 515",
+      "title": "Computer Architecture",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "CPE 315 or CPE 333, and graduate standing; or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "op": "OR",
+                "args": [
+                  {
+                    "leaf": "COURSE",
+                    "code": "CPE 315"
+                  },
+                  {
+                    "leaf": "COURSE",
+                    "code": "CPE 333"
+                  }
+                ]
+              },
+              {
+                "leaf": "STANDING",
+                "level": "graduate",
+                "text": "graduate standing"
+              }
+            ]
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 521",
+      "title": "Computer Security",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "CPE/CSC 321 and graduate standing.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 321"
+          },
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "graduate standing"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 522",
+      "title": "Advanced Network Security",
+      "units": "(4 units)",
+      "term": "W",
+      "kind": "catalog",
+      "prereq_text": "CPE/CSC 321 and CPE 464; or graduate standing.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 321"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CPE 464"
+              }
+            ]
+          },
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "graduate standing"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 524",
+      "title": "System Security",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "CPE/CSC 357 or graduate standing.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 357"
+          },
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "graduate standing"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 530",
+      "title": "Languages and Translators",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "CSC 430 and graduate standing, or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 430"
+              },
+              {
+                "leaf": "STANDING",
+                "level": "graduate",
+                "text": "graduate standing"
+              }
+            ]
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 540",
+      "title": "Theory of Computation II",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "CSC 445 and graduate standing, or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 445"
+              },
+              {
+                "leaf": "STANDING",
+                "level": "graduate",
+                "text": "graduate standing"
+              }
+            ]
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 549",
+      "title": "Advanced Algorithm Design and Analysis",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "CSC 349.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "CSC 349"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 550",
+      "title": "Operating Systems",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "CSC/CPE 453 and graduate standing, or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 453"
+              },
+              {
+                "leaf": "STANDING",
+                "level": "graduate",
+                "text": "graduate standing"
+              }
+            ]
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 560",
+      "title": "Database Systems",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "CSC 365 and graduate standing, or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 365"
+              },
+              {
+                "leaf": "STANDING",
+                "level": "graduate",
+                "text": "graduate standing"
+              }
+            ]
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 564",
+      "title": "Computer Networks: Research Topics",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "CSC 364 or CPE 464, and graduate standing; or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "op": "OR",
+                "args": [
+                  {
+                    "leaf": "COURSE",
+                    "code": "CSC 364"
+                  },
+                  {
+                    "leaf": "COURSE",
+                    "code": "CPE 464"
+                  }
+                ]
+              },
+              {
+                "leaf": "STANDING",
+                "level": "graduate",
+                "text": "graduate standing"
+              }
+            ]
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 566",
+      "title": "Topics in Advanced Data Mining",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "CSC 466 or CSC 480 or CSC 582.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 466"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 480"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 582"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 569",
+      "title": "Distributed Computing",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "CSC 248 or CSC 348; and CPE/CSC 357; or graduate standing and consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 248"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 348"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CSC 357"
+          },
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "STANDING",
+                "level": "graduate",
+                "text": "graduate standing"
+              },
+              {
+                "leaf": "CONSENT",
+                "text": "consent of instructor"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 570",
+      "title": "Current Topics in Computer Science",
+      "units": "(2-4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "Graduate standing and evidence of satisfactory preparation in computer science.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "Graduate standing"
+          },
+          {
+            "leaf": "OTHER",
+            "text": "evidence of satisfactory preparation in computer science"
+          }
+        ]
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "CSC 572",
+      "title": "Computer Graphics",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "Successful completion of CSC/CPE 471 and graduate standing, or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "OTHER",
+                "text": "Successful completion of CSC/CPE 471"
+              },
+              {
+                "leaf": "STANDING",
+                "level": "graduate",
+                "text": "graduate standing"
+              }
+            ]
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "CSC 574",
+      "title": "Advanced Compute Shaders in Computer Graphics",
+      "units": "(4 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "CPE/CSC 471 or graduate standing.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 471"
+          },
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "graduate standing"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 580",
+      "title": "Artificial Intelligence",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "CSC 480 and graduate standing, or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 480"
+              },
+              {
+                "leaf": "STANDING",
+                "level": "graduate",
+                "text": "graduate standing"
+              }
+            ]
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 581",
+      "title": "Computer Support for Knowledge Management",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "CSC 480 or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 480"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 582",
+      "title": "Computational Linguistics",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "CSC 482 or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 482"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 587",
+      "title": "Advanced Deep Learning",
+      "units": "(4 units)",
+      "term": "SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 487; or Data Science Minor and DATA 402; or graduate standing.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 487"
+          },
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "OTHER",
+                "text": "Data Science Minor"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "DATA 402"
+              }
+            ]
+          },
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "graduate standing"
+          }
+        ]
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "CSC 590",
+      "title": "Thesis Seminar",
+      "units": "(1 unit)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "Graduate standing or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "Graduate standing"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 593",
+      "title": "Cooperative Education Experience",
+      "units": "(2 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "Graduate standing and consent of instructor.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "Graduate standing"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 594",
+      "title": "Cooperative Education Experience",
+      "units": "(6 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "Graduate standing and consent of instructor.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "Graduate standing"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 595",
+      "title": "Cooperative Education Experience",
+      "units": "(12 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "Graduate standing and consent of instructor.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "Graduate standing"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 596",
+      "title": "Research in Computer Science I",
+      "units": "(2 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "Consent of instructor.",
+      "tree": {
+        "leaf": "CONSENT",
+        "text": "Consent of instructor"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 597",
+      "title": "Research in Computer Science II",
+      "units": "(2 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 596 and consent of instructor.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 596"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "CSC 599",
+      "title": "Thesis",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "CSC 590; CSC 498 or CSC 597; graduate standing; and consent of instructor.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 590"
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 498"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CSC 597"
+              }
+            ]
+          },
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "graduate standing"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 112",
+      "title": "Nature of Modern Math",
+      "units": "(4 units)",
+      "term": "W, SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 95 or appropriate Math Placement Level.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "OTHER",
+            "text": "MATH 95"
+          },
+          {
+            "leaf": "PLACEMENT",
+            "text": "appropriate Math Placement Level"
+          }
+        ]
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "MATH 115",
+      "title": "Stretch Precalculus Algebra I",
+      "units": "(3 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "Appropriate Math Placement Level.",
+      "tree": {
+        "leaf": "PLACEMENT",
+        "text": "Appropriate Math Placement Level"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 116",
+      "title": "Precalculus Algebra I",
+      "units": "(3 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "MATH 96 or appropriate Math Placement Level.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "OTHER",
+            "text": "MATH 96"
+          },
+          {
+            "leaf": "PLACEMENT",
+            "text": "appropriate Math Placement Level"
+          }
+        ]
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "MATH 117",
+      "title": "Precalculus Algebra II",
+      "units": "(3 units)",
+      "term": "W",
+      "kind": "catalog",
+      "prereq_text": "MATH 115 with a grade of C- or better; or MATH 116 with a grade of C- or better; or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 115"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 116"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 118",
+      "title": "Precalculus Algebra",
+      "units": "(4 units)",
+      "term": "F,W,SP,SU",
+      "kind": "catalog",
+      "prereq_text": "Appropriate Math Level Placement.",
+      "tree": {
+        "leaf": "PLACEMENT",
+        "text": "Appropriate Math Level Placement"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 119",
+      "title": "Precalculus Trigonometry",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "Appropriate Math Placement Level.",
+      "tree": {
+        "leaf": "PLACEMENT",
+        "text": "Appropriate Math Placement Level"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 126",
+      "title": "Pre-Calculus Algebra Workshop I",
+      "units": "(1 unit)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": null,
+      "tree": null,
+      "parse": "none"
+    },
+    {
+      "id": "MATH 127",
+      "title": "Pre-Calculus Algebra Workshop II",
+      "units": "(1 unit)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": null,
+      "tree": null,
+      "parse": "none"
+    },
+    {
+      "id": "MATH 128",
+      "title": "Pre-Calculus Algebra Workshop",
+      "units": "(1 unit)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": null,
+      "tree": null,
+      "parse": "none"
+    },
+    {
+      "id": "MATH 129",
+      "title": "Precalculus Trigonometry Workshop",
+      "units": "(1 unit)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": null,
+      "tree": null,
+      "parse": "none"
+    },
+    {
+      "id": "MATH 141",
+      "title": "Calculus I",
+      "units": "(4 units)",
+      "term": "F,W,SP,SU",
+      "kind": "catalog",
+      "prereq_text": "Appropriate Math Placement Level; or MATH 117 and high school trigonometry; or MATH 118 and high school trigonometry; or MATH 119.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "PLACEMENT",
+            "text": "Appropriate Math Placement Level"
+          },
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 117"
+              },
+              {
+                "leaf": "OTHER",
+                "text": "high school trigonometry"
+              }
+            ]
+          },
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 118"
+              },
+              {
+                "leaf": "OTHER",
+                "text": "high school trigonometry"
+              }
+            ]
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 119"
+          }
+        ]
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "MATH 142",
+      "title": "Calculus II",
+      "units": "(4 units)",
+      "term": "F,W,SP,SU",
+      "kind": "catalog",
+      "prereq_text": "MATH 141 with a grade of C- or better or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 141"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 143",
+      "title": "Calculus III",
+      "units": "(4 units)",
+      "term": "F,W,SP,SU",
+      "kind": "catalog",
+      "prereq_text": "MATH 142 with a grade of C- or better or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 142"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 151",
+      "title": "Calculus Workshop I",
+      "units": "(1 unit)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": null,
+      "tree": null,
+      "parse": "none"
+    },
+    {
+      "id": "MATH 152",
+      "title": "Calculus Workshop II",
+      "units": "(1 unit)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": null,
+      "tree": null,
+      "parse": "none"
+    },
+    {
+      "id": "MATH 153",
+      "title": "Calculus Workshop III",
+      "units": "(1 unit)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": null,
+      "tree": null,
+      "parse": "none"
+    },
+    {
+      "id": "MATH 161",
+      "title": "Calculus for the Life Sciences I",
+      "units": "(4 units)",
+      "term": "W, SP, SU",
+      "kind": "catalog",
+      "prereq_text": "Appropriate Math Placement Level; or MATH 117; or MATH 118; or MATH 119.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "PLACEMENT",
+            "text": "Appropriate Math Placement Level"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 117"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 118"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 119"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 162",
+      "title": "Calculus for the Life Sciences II",
+      "units": "(4 units)",
+      "term": "F, SP, SU",
+      "kind": "catalog",
+      "prereq_text": "MATH 161.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 161"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 171",
+      "title": "Calculus for the Life Sciences Workshop I",
+      "units": "(1 unit)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": null,
+      "tree": null,
+      "parse": "none"
+    },
+    {
+      "id": "MATH 172",
+      "title": "Calculus for the Life Sciences Workshop II",
+      "units": "(1 unit)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": null,
+      "tree": null,
+      "parse": "none"
+    },
+    {
+      "id": "MATH 182",
+      "title": "Calculus for Architecture and Construction Management",
+      "units": "(4 units)",
+      "term": "W, SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 141.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 141"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 192",
+      "title": "Calculus for Architecture and Construction Management Workshop",
+      "units": "(1 unit)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": null,
+      "tree": null,
+      "parse": "none"
+    },
+    {
+      "id": "MATH 202",
+      "title": "Orientation to Mathematics Major",
+      "units": "(1 unit)",
+      "term": "F, SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 143.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 143"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 206",
+      "title": "Linear Algebra I",
+      "units": "(4 units)",
+      "term": "F,W,SP,SU",
+      "kind": "catalog",
+      "prereq_text": "MATH 122 or MATH 143.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 122"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 143"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 221",
+      "title": "Calculus for Business and Economics",
+      "units": "(4 units)",
+      "term": "W, SP",
+      "kind": "catalog",
+      "prereq_text": "Appropriate Math Placement Level; or MATH 117; or MATH 118; or MATH 119.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "PLACEMENT",
+            "text": "Appropriate Math Placement Level"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 117"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 118"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 119"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 227",
+      "title": "Mathematics for Elementary Teaching I",
+      "units": "(4 units)",
+      "term": "F, W",
+      "kind": "catalog",
+      "prereq_text": "MATH 95 or appropriate Math Placement Level.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "OTHER",
+            "text": "MATH 95"
+          },
+          {
+            "leaf": "PLACEMENT",
+            "text": "appropriate Math Placement Level"
+          }
+        ]
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "MATH 231",
+      "title": "Calculus for Business and Economics Workshop",
+      "units": "(1 unit)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": null,
+      "tree": null,
+      "parse": "none"
+    },
+    {
+      "id": "MATH 241",
+      "title": "Calculus IV",
+      "units": "(4 units)",
+      "term": "F,W,SP,SU",
+      "kind": "catalog",
+      "prereq_text": "MATH 143.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 143"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 242",
+      "title": "Differential Equations I",
+      "units": "(4 units)",
+      "term": "W, SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 206; and MATH 123 or MATH 241.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 206"
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 123"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 241"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 244",
+      "title": "Linear Analysis I",
+      "units": "(4 units)",
+      "term": "F,W,SP,SU",
+      "kind": "catalog",
+      "prereq_text": "MATH 122 or MATH 143.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 122"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 143"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 248",
+      "title": "Methods of Proof in Mathematics",
+      "units": "(4 units)",
+      "term": "F,W,SP,SU",
+      "kind": "catalog",
+      "prereq_text": "MATH 123 or MATH 143.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 123"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 143"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 251",
+      "title": "Calculus Workshop IV",
+      "units": "(1 unit)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": null,
+      "tree": null,
+      "parse": "none"
+    },
+    {
+      "id": "MATH 253",
+      "title": "Introduction to Mathematical Optimization",
+      "units": "(4 units)",
+      "term": "W, SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 123 or MATH 241; and MATH 206.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 123"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 241"
+              }
+            ]
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 206"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 254",
+      "title": "Linear Analysis Workshop I",
+      "units": "(1 unit)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": null,
+      "tree": null,
+      "parse": "none"
+    },
+    {
+      "id": "MATH 258",
+      "title": "Methods of Proof in Mathematics Workshop",
+      "units": "(1 unit)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": null,
+      "tree": null,
+      "parse": "none"
+    },
+    {
+      "id": "MATH 270",
+      "title": "Selected Topics",
+      "units": "(1-4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "Consent of instructor.",
+      "tree": {
+        "leaf": "CONSENT",
+        "text": "Consent of instructor"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 300",
+      "title": "Technology in Mathematics Education",
+      "units": "(4 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "MATH 248.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 248"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 304",
+      "title": "Vector Analysis",
+      "units": "(4 units)",
+      "term": "W, SP",
+      "kind": "catalog",
+      "prereq_text": "Junior standing or Mathematics major; completion of GE Area A with grades of C- or better; and one course in GE Area B4 with a grade of C- or better (GE Area B1 for students on the 2019-20 or earlier catalogs); MATH 206 or MATH 244; and MATH 241.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "STANDING",
+                "level": "junior",
+                "text": "Junior standing"
+              },
+              {
+                "leaf": "OTHER",
+                "text": "Mathematics major"
+              }
+            ]
+          },
+          {
+            "leaf": "GE",
+            "text": "completion of GE Area A"
+          },
+          {
+            "leaf": "GE",
+            "text": "one course in GE Area B4"
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 206"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 244"
+              }
+            ]
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 241"
+          }
+        ]
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "MATH 306",
+      "title": "Linear Algebra II",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 206 or MATH 244; and MATH 123 or MATH 143; and MATH 248 with a grade of C- or better or consent of instructor.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 206"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 244"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 123"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 143"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 248"
+              },
+              {
+                "leaf": "CONSENT",
+                "text": "consent of instructor"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 316",
+      "title": "Introduction to Linear Algebra Workshop II",
+      "units": "(1 unit)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": null,
+      "tree": null,
+      "parse": "none"
+    },
+    {
+      "id": "MATH 328",
+      "title": "Mathematics for Elementary Teaching II",
+      "units": "(4 units)",
+      "term": "W, SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 227 with a grade of C- or better or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 227"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 329",
+      "title": "Mathematics for Elementary Teaching III",
+      "units": "(4 units)",
+      "term": "F, SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 328.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 328"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 330",
+      "title": "Algebraic Thinking with Technology",
+      "units": "(4 units)",
+      "term": "F, W",
+      "kind": "catalog",
+      "prereq_text": "MATH 329.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 329"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 334",
+      "title": "Combinatorial Math",
+      "units": "(4 units)",
+      "term": "F, W",
+      "kind": "catalog",
+      "prereq_text": "Junior standing or Mathematics major; completion of GE Area A with grades of C- or better; and one course in GE Area B4 with a grade of C- or better (GE Area B1 for students on the 2019-20 or or earlier catalogs); and one of the following courses: CSC 248, MATH 206, or MATH 248.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "STANDING",
+                "level": "junior",
+                "text": "Junior standing"
+              },
+              {
+                "leaf": "OTHER",
+                "text": "Mathematics major"
+              }
+            ]
+          },
+          {
+            "leaf": "GE",
+            "text": "completion of GE Area A"
+          },
+          {
+            "leaf": "GE",
+            "text": "one course in GE Area B4"
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "OTHER",
+                "text": "one of the following courses: CSC 248"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 206"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 248"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "MATH 335",
+      "title": "Graph Theory",
+      "units": "(4 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "MATH 248 or junior standing.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 248"
+          },
+          {
+            "leaf": "STANDING",
+            "level": "junior",
+            "text": "junior standing"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 341",
+      "title": "Theory of Numbers",
+      "units": "(4 units)",
+      "term": "SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 248 with a grade of C- or better or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 248"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 344",
+      "title": "Linear Analysis II",
+      "units": "(4 units)",
+      "term": "F, W, SP",
+      "kind": "catalog",
+      "prereq_text": "Junior standing or one of the following majors: BMED, MATH, or ME; completion of GE Area A with grades of C- or better; and one course in GE Area B4 with a grade of C- or better (GE Area B1 for students on the 2019-20 or earlier catalogs); and MATH 242 or MATH 244; and MATH 123 or MATH 241.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "STANDING",
+                "level": "junior",
+                "text": "Junior standing"
+              },
+              {
+                "leaf": "OTHER",
+                "text": "one of the following majors: BMED"
+              },
+              {
+                "leaf": "OTHER",
+                "text": "MATH"
+              },
+              {
+                "leaf": "OTHER",
+                "text": "ME"
+              }
+            ]
+          },
+          {
+            "leaf": "GE",
+            "text": "completion of GE Area A"
+          },
+          {
+            "leaf": "GE",
+            "text": "one course in GE Area B4"
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 242"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 244"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 123"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 241"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "MATH 350",
+      "title": "Mathematical Software",
+      "units": "(4 units)",
+      "term": "SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 206 or MATH 244, and MATH 241, and an introductory college-level programming course, or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 206"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 244"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 241"
+          },
+          {
+            "leaf": "OTHER",
+            "text": "an introductory college-level programming course"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "MATH 351",
+      "title": "Typesetting with LaTeX",
+      "units": "(1 unit)",
+      "term": "W",
+      "kind": "catalog",
+      "prereq_text": "Junior standing.",
+      "tree": {
+        "leaf": "STANDING",
+        "level": "junior",
+        "text": "Junior standing"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 370",
+      "title": "Putnam Exam Seminar",
+      "units": "(2 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "Consent of instructor.",
+      "tree": {
+        "leaf": "CONSENT",
+        "text": "Consent of instructor"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 371",
+      "title": "Math Modeling Seminar",
+      "units": "(2 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "Consent of instructor.",
+      "tree": {
+        "leaf": "CONSENT",
+        "text": "Consent of instructor"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 400",
+      "title": "Special Problems for Advanced Undergraduates",
+      "units": "(1-4 units)",
+      "term": "F,W,SP,SU",
+      "kind": "catalog",
+      "prereq_text": "Junior standing and consent of department chair.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "STANDING",
+            "level": "junior",
+            "text": "Junior standing"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of department chair"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 404",
+      "title": "Introduction to Differential Geometry",
+      "units": "(4 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "MATH 304.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 304"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 406",
+      "title": "Linear Algebra III",
+      "units": "(4 units)",
+      "term": "SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 306.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 306"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 410",
+      "title": "Complex Analysis I",
+      "units": "(4 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "MATH 242, or MATH 241 and MATH 244.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 242"
+          },
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 241"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 244"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 411",
+      "title": "Complex Analysis II",
+      "units": "(4 units)",
+      "term": "W",
+      "kind": "catalog",
+      "prereq_text": "MATH 408 or MATH 410.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 408"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 410"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 412",
+      "title": "Introduction to Analysis I",
+      "units": "(4 units)",
+      "term": "F, W",
+      "kind": "catalog",
+      "prereq_text": "MATH 306.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 306"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 413",
+      "title": "Introduction to Analysis II",
+      "units": "(4 units)",
+      "term": "W, SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 412.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 412"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 414",
+      "title": "Introduction to Analysis III",
+      "units": "(4 units)",
+      "term": "SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 413.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 413"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 416",
+      "title": "Differential Equations II",
+      "units": "(4 units)",
+      "term": "F, W",
+      "kind": "catalog",
+      "prereq_text": "MATH 242 or MATH 244; and MATH 123 or MATH 241.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 242"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 244"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 123"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 241"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 418",
+      "title": "Partial Differential Equations",
+      "units": "(4 units)",
+      "term": "F, SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 344.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 344"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 419",
+      "title": "Introduction to the History of Mathematics",
+      "units": "(4 units)",
+      "term": "W",
+      "kind": "catalog",
+      "prereq_text": "MATH 248 with a grade of C- or better and at least one upper division course in mathematics, or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 248"
+              },
+              {
+                "leaf": "OTHER",
+                "text": "at least one upper division course in mathematics"
+              }
+            ]
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "MATH 422",
+      "title": "Introduction to Analysis I Workshop",
+      "units": "(1 unit)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": null,
+      "tree": null,
+      "parse": "none"
+    },
+    {
+      "id": "MATH 423",
+      "title": "Advanced Mathematics for Teaching",
+      "units": "(4 units)",
+      "term": "SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 442 and MATH 481.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 442"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 481"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 424",
+      "title": "Organizing and Teaching Mathematics",
+      "units": "(4 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "Acceptance into the Mathematics Single Subject Credential Program.",
+      "tree": {
+        "leaf": "OTHER",
+        "text": "Acceptance into the Mathematics Single Subject Credential Program"
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "MATH 425",
+      "title": "Mathematics Student Teaching Seminar",
+      "units": "(2 units)",
+      "term": "W, SP",
+      "kind": "catalog",
+      "prereq_text": "Acceptance into Step II of the Single Subject Credential Program in Mathematics.",
+      "tree": {
+        "leaf": "OTHER",
+        "text": "Acceptance into Step II of the Single Subject Credential Program in Mathematics"
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "MATH 435",
+      "title": "Discrete Mathematics with Applications I",
+      "units": "(4 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "MATH 248 with a grade of C- or better and MATH 334 or MATH 336, or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 248"
+              },
+              {
+                "op": "OR",
+                "args": [
+                  {
+                    "leaf": "COURSE",
+                    "code": "MATH 334"
+                  },
+                  {
+                    "leaf": "COURSE",
+                    "code": "MATH 336"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 436",
+      "title": "Discrete Math with Applications II",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "MATH 435.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 435"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 437",
+      "title": "Game Theory",
+      "units": "(4 units)",
+      "term": "SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 206 or MATH 244, and MATH 248 with a grade of C- or better, or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 206"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 244"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 248"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 440",
+      "title": "Topology I",
+      "units": "(4 units)",
+      "term": "W",
+      "kind": "catalog",
+      "prereq_text": "MATH 412.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 412"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 441",
+      "title": "Topology II",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "MATH 440.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 440"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 442",
+      "title": "Euclidean Geometry",
+      "units": "(4 units)",
+      "term": "W",
+      "kind": "catalog",
+      "prereq_text": "MATH 248 with a grade of C- or better or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 248"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 443",
+      "title": "Modern Geometries",
+      "units": "(4 units)",
+      "term": "SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 442.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 442"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 451",
+      "title": "Numerical Analysis I",
+      "units": "(4 units)",
+      "term": "W",
+      "kind": "catalog",
+      "prereq_text": "MATH 242 or MATH 244; and MATH 123 or MATH 241; and an introductory college-level programming course.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 242"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 244"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 123"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 241"
+              }
+            ]
+          },
+          {
+            "leaf": "OTHER",
+            "text": "an introductory college-level programming course"
+          }
+        ]
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "MATH 452",
+      "title": "Numerical Analysis II",
+      "units": "(4 units)",
+      "term": "SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 451.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 451"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 453",
+      "title": "Numerical Optimization",
+      "units": "(4 units)",
+      "term": "SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 306 and MATH 451.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 306"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 451"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 459",
+      "title": "Senior Project Seminar",
+      "units": "(4 units)",
+      "term": "F, SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 412 or MATH 481.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 412"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 481"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 460",
+      "title": "Senior Project Applied Seminar",
+      "units": "(4 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "CSC/CPE 101 or MATH 350; MATH 306; and MATH 344.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CSC 101"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 350"
+              }
+            ]
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 306"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 344"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 461",
+      "title": "Senior Project I",
+      "units": "(2 units)",
+      "term": "F,W,SP,SU",
+      "kind": "catalog",
+      "prereq_text": "Senior Standing.",
+      "tree": {
+        "leaf": "STANDING",
+        "level": "senior",
+        "text": "Senior Standing"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 462",
+      "title": "Senior Project II",
+      "units": "(2 units)",
+      "term": "F,W,SP,SU",
+      "kind": "catalog",
+      "prereq_text": "MATH 461.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 461"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 470",
+      "title": "Selected Advanced Topics",
+      "units": "(1-4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "Consent of instructor.",
+      "tree": {
+        "leaf": "CONSENT",
+        "text": "Consent of instructor"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 474",
+      "title": "Advanced Topics in Geometry and Topology",
+      "units": "(1 unit)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "MATH 248 and consent of instructor.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 248"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 475",
+      "title": "Advanced Topics in Mathematics",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "MATH 306 and consent of instructor.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 306"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 476",
+      "title": "Advanced Topics in Applied Mathematics",
+      "units": "(4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "MATH 306 and consent of instructor.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 306"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 481",
+      "title": "Abstract Algebra I",
+      "units": "(4 units)",
+      "term": "F, W",
+      "kind": "catalog",
+      "prereq_text": "MATH 306 or MATH 341.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 306"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 341"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 482",
+      "title": "Abstract Algebra II",
+      "units": "(4 units)",
+      "term": "W, SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 481.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 481"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 483",
+      "title": "Abstract Algebra III",
+      "units": "(4 units)",
+      "term": "SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 482.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 482"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 485",
+      "title": "Cooperative Education Experience",
+      "units": "(6 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "Consent of instructor.",
+      "tree": {
+        "leaf": "CONSENT",
+        "text": "Consent of instructor"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 491",
+      "title": "Abstract Algebra I Workshop",
+      "units": "(1 unit)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": null,
+      "tree": null,
+      "parse": "none"
+    },
+    {
+      "id": "MATH 495",
+      "title": "Cooperative Education Experience",
+      "units": "(12 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "Consent of instructor.",
+      "tree": {
+        "leaf": "CONSENT",
+        "text": "Consent of instructor"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 500",
+      "title": "Individual Study",
+      "units": "(1-4 units)",
+      "term": "F,W,SP,SU",
+      "kind": "catalog",
+      "prereq_text": "Graduate standing and consent of department chair.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "Graduate standing"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of department chair"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 501",
+      "title": "Analytic Methods in Applied Mathematics",
+      "units": "(4 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "MATH 344 or AERO 300, and graduate standing.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 344"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "AERO 300"
+              }
+            ]
+          },
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "graduate standing"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 502",
+      "title": "Numerical Methods in Applied Mathematics",
+      "units": "(4 units)",
+      "term": "W",
+      "kind": "catalog",
+      "prereq_text": "Graduate standing, or CSC/CPE 101 or CSC 231 or CSC 232; and one of the following: AERO 300 or EE 228 or MATH 344 or PHYS 321.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "STANDING",
+                "level": "graduate",
+                "text": "Graduate standing"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CSC 101"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CSC 231"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CSC 232"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "AERO 300"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "EE 228"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 344"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "PHYS 321"
+              }
+            ]
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 505",
+      "title": "Graduate Teaching Seminar",
+      "units": "(1 unit)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "Graduate standing.",
+      "tree": {
+        "leaf": "STANDING",
+        "level": "graduate",
+        "text": "Graduate standing"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 520",
+      "title": "Applied Analysis I",
+      "units": "(4 units)",
+      "term": "W",
+      "kind": "catalog",
+      "prereq_text": "MATH 408 or MATH 410; MATH 412; and graduate standing.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 408"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 410"
+              }
+            ]
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 412"
+          },
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "graduate standing"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 521",
+      "title": "Applied Analysis II",
+      "units": "(4 units)",
+      "term": "SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 520.",
+      "tree": {
+        "leaf": "COURSE",
+        "code": "MATH 520"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 530",
+      "title": "Discrete Mathematics with Applications I",
+      "units": "(4 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "MATH 248 with a grade of C- or better and MATH 334 or MATH 336 and graduate standing, or consent of instructor.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "op": "AND",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 248"
+              },
+              {
+                "op": "OR",
+                "args": [
+                  {
+                    "leaf": "COURSE",
+                    "code": "MATH 334"
+                  },
+                  {
+                    "leaf": "COURSE",
+                    "code": "MATH 336"
+                  }
+                ]
+              },
+              {
+                "leaf": "STANDING",
+                "level": "graduate",
+                "text": "graduate standing"
+              }
+            ]
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 531",
+      "title": "Discrete Mathematics with Applications II",
+      "units": "(4 units)",
+      "term": "W",
+      "kind": "catalog",
+      "prereq_text": "MATH 435 or MATH 530.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 435"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 530"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 540",
+      "title": "Topology I",
+      "units": "(4 units)",
+      "term": "W",
+      "kind": "catalog",
+      "prereq_text": "MATH 412 or graduate standing in Mathematics.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 412"
+          },
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "graduate standing in Mathematics"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 541",
+      "title": "Topology II",
+      "units": "(4 units)",
+      "term": "SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 440 or MATH 540.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 440"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 540"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 548",
+      "title": "Transition to Graduate Mathematics",
+      "units": "(4 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "Graduate standing.",
+      "tree": {
+        "leaf": "STANDING",
+        "level": "graduate",
+        "text": "Graduate standing"
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 550",
+      "title": "Real Analysis",
+      "units": "(4 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "Satisfactory completion of the Graduate Written Examination in Analysis or consent of the Graduate Committee.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "OTHER",
+            "text": "Satisfactory completion of the Graduate Written Examination in Analysis"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of the Graduate Committee"
+          }
+        ]
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "MATH 560",
+      "title": "Field Theory",
+      "units": "(4 units)",
+      "term": "SP",
+      "kind": "catalog",
+      "prereq_text": "MATH 482 or graduate standing.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 482"
+          },
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "graduate standing"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 561",
+      "title": "Graduate Algebra",
+      "units": "(4 units)",
+      "term": "F",
+      "kind": "catalog",
+      "prereq_text": "Completion of the Graduate Written Exam in Algebra or consent of the Graduate Committee.",
+      "tree": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "OTHER",
+            "text": "Completion of the Graduate Written Exam in Algebra"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of the Graduate Committee"
+          }
+        ]
+      },
+      "parse": "partial"
+    },
+    {
+      "id": "MATH 570",
+      "title": "Selected Advanced Topics",
+      "units": "(1-4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "Graduate standing and consent of instructor.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "Graduate standing"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 580",
+      "title": "Seminar",
+      "units": "(1-4 units)",
+      "term": "TBD",
+      "kind": "catalog",
+      "prereq_text": "Graduate standing and consent of instructor.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "Graduate standing"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "MATH 599",
+      "title": "Thesis",
+      "units": "(3 units)",
+      "term": "F,W,SP,SU",
+      "kind": "catalog",
+      "prereq_text": "Graduate standing and consent of instructor.",
+      "tree": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "Graduate standing"
+          },
+          {
+            "leaf": "CONSENT",
+            "text": "consent of instructor"
+          }
+        ]
+      },
+      "parse": "ok"
+    },
+    {
+      "id": "PHYS 121",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "PHYS 131",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "PHYS 141",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "CSC 348",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "legacy",
+      "prereq_text": null
+    },
+    {
+      "id": "PHIL 323",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "CSC 102",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "legacy",
+      "prereq_text": null
+    },
+    {
+      "id": "CSC 103",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "legacy",
+      "prereq_text": null
+    },
+    {
+      "id": "ART 384",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "CPE 229",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "CPE 233",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "STAT 301",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "STAT 312",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "STAT 321",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "STAT 350",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "CPE 464",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "STAT 252",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "STAT 302",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "CPE 315",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "CPE 333",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "DATA 402",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "MATH 122",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "legacy",
+      "prereq_text": null
+    },
+    {
+      "id": "MATH 123",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "legacy",
+      "prereq_text": null
+    },
+    {
+      "id": "MATH 408",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "legacy",
+      "prereq_text": null
+    },
+    {
+      "id": "EDUC 469",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "EDUC 479",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "MATH 336",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "legacy",
+      "prereq_text": null
+    },
+    {
+      "id": "AERO 300",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "EE 228",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    },
+    {
+      "id": "PHYS 321",
+      "title": null,
+      "units": null,
+      "term": null,
+      "kind": "external",
+      "prereq_text": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "AERO 300",
+      "target": "MATH 501",
+      "type": "prereq"
+    },
+    {
+      "source": "AERO 300",
+      "target": "MATH 502",
+      "type": "prereq"
+    },
+    {
+      "source": "ART 384",
+      "target": "CSC 350",
+      "type": "prereq"
+    },
+    {
+      "source": "CPE 229",
+      "target": "CSC 357",
+      "type": "prereq"
+    },
+    {
+      "source": "CPE 229",
+      "target": "CSC 453",
+      "type": "prereq"
+    },
+    {
+      "source": "CPE 233",
+      "target": "CSC 357",
+      "type": "prereq"
+    },
+    {
+      "source": "CPE 233",
+      "target": "CSC 453",
+      "type": "prereq"
+    },
+    {
+      "source": "CPE 315",
+      "target": "CSC 515",
+      "type": "prereq"
+    },
+    {
+      "source": "CPE 333",
+      "target": "CSC 515",
+      "type": "prereq"
+    },
+    {
+      "source": "CPE 464",
+      "target": "CSC 422",
+      "type": "prereq"
+    },
+    {
+      "source": "CPE 464",
+      "target": "CSC 522",
+      "type": "prereq"
+    },
+    {
+      "source": "CPE 464",
+      "target": "CSC 564",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 101",
+      "target": "CSC 202",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 101",
+      "target": "MATH 460",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 101",
+      "target": "MATH 502",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 102",
+      "target": "CSC 349",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 102",
+      "target": "CSC 357",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 102",
+      "target": "CSC 365",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 102",
+      "target": "CSC 369",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 102",
+      "target": "CSC 371",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 102",
+      "target": "CSC 378",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 102",
+      "target": "CSC 480",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 103",
+      "target": "CSC 349",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 103",
+      "target": "CSC 350",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 103",
+      "target": "CSC 357",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 103",
+      "target": "CSC 365",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 103",
+      "target": "CSC 369",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 103",
+      "target": "CSC 371",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 103",
+      "target": "CSC 378",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 103",
+      "target": "CSC 480",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 121",
+      "target": "CSC 122",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 202",
+      "target": "CSC 203",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 202",
+      "target": "CSC 225",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 202",
+      "target": "CSC 248",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 202",
+      "target": "CSC 313",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 202",
+      "target": "CSC 349",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 202",
+      "target": "CSC 350",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 202",
+      "target": "CSC 357",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 202",
+      "target": "CSC 365",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 202",
+      "target": "CSC 369",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 202",
+      "target": "CSC 371",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 202",
+      "target": "CSC 377",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 202",
+      "target": "CSC 378",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 202",
+      "target": "CSC 480",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 203",
+      "target": "CSC 248",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 203",
+      "target": "CSC 305",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 203",
+      "target": "CSC 325",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 203",
+      "target": "CSC 349",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 203",
+      "target": "CSC 357",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 203",
+      "target": "CSC 364",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 203",
+      "target": "CSC 365",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 203",
+      "target": "CSC 369",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 203",
+      "target": "CSC 437",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 225",
+      "target": "CSC 357",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 225",
+      "target": "CSC 453",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 231",
+      "target": "MATH 502",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 232",
+      "target": "MATH 502",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 248",
+      "target": "CSC 307",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 248",
+      "target": "CSC 308",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 248",
+      "target": "CSC 344",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 248",
+      "target": "CSC 349",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 248",
+      "target": "CSC 365",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 248",
+      "target": "CSC 445",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 248",
+      "target": "CSC 569",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 248",
+      "target": "MATH 334",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 300",
+      "target": "CSC 325",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 300",
+      "target": "CSC 421",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 305",
+      "target": "CSC 405",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 307",
+      "target": "CSC 402",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 307",
+      "target": "CSC 409",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 307",
+      "target": "CSC 424",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 307",
+      "target": "CSC 484",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 307",
+      "target": "CSC 486",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 307",
+      "target": "CSC 491",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 307",
+      "target": "CSC 497",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 307",
+      "target": "CSC 508",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 308",
+      "target": "CSC 309",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 308",
+      "target": "CSC 484",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 308",
+      "target": "CSC 486",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 308",
+      "target": "CSC 508",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 309",
+      "target": "CSC 402",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 309",
+      "target": "CSC 409",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 309",
+      "target": "CSC 424",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 309",
+      "target": "CSC 491",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 309",
+      "target": "CSC 497",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 312",
+      "target": "CSC 314",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 314",
+      "target": "CSC 313",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 321",
+      "target": "CSC 421",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 321",
+      "target": "CSC 424",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 321",
+      "target": "CSC 425",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 321",
+      "target": "CSC 429",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 321",
+      "target": "CSC 521",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 321",
+      "target": "CSC 522",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 348",
+      "target": "CSC 307",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 348",
+      "target": "CSC 308",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 348",
+      "target": "CSC 344",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 348",
+      "target": "CSC 349",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 348",
+      "target": "CSC 365",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 348",
+      "target": "CSC 445",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 348",
+      "target": "CSC 569",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 349",
+      "target": "CSC 410",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 349",
+      "target": "CSC 430",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 349",
+      "target": "CSC 448",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 349",
+      "target": "CSC 466",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 349",
+      "target": "CSC 477",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 349",
+      "target": "CSC 487",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 349",
+      "target": "CSC 549",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 350",
+      "target": "CSC 450",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 357",
+      "target": "CSC 300",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 357",
+      "target": "CSC 307",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 357",
+      "target": "CSC 309",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 357",
+      "target": "CSC 321",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 357",
+      "target": "CSC 323",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 357",
+      "target": "CSC 344",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 357",
+      "target": "CSC 429",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 357",
+      "target": "CSC 436",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 357",
+      "target": "CSC 453",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 357",
+      "target": "CSC 458",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 357",
+      "target": "CSC 469",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 357",
+      "target": "CSC 471",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 357",
+      "target": "CSC 524",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 357",
+      "target": "CSC 569",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 364",
+      "target": "CSC 422",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 364",
+      "target": "CSC 564",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 365",
+      "target": "CSC 366",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 365",
+      "target": "CSC 468",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 365",
+      "target": "CSC 560",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 402",
+      "target": "CSC 405",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 405",
+      "target": "CSC 406",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 430",
+      "target": "CSC 431",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 430",
+      "target": "CSC 530",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 445",
+      "target": "CSC 540",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 453",
+      "target": "CSC 454",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 453",
+      "target": "CSC 550",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 466",
+      "target": "CSC 482",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 466",
+      "target": "CSC 566",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 471",
+      "target": "CSC 473",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 471",
+      "target": "CSC 474",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 471",
+      "target": "CSC 476",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 471",
+      "target": "CSC 478",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 471",
+      "target": "CSC 572",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 471",
+      "target": "CSC 574",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 480",
+      "target": "CSC 481",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 480",
+      "target": "CSC 482",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 480",
+      "target": "CSC 566",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 480",
+      "target": "CSC 580",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 480",
+      "target": "CSC 581",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 482",
+      "target": "CSC 582",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 487",
+      "target": "CSC 587",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 491",
+      "target": "CSC 492",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 497",
+      "target": "CSC 498",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 498",
+      "target": "CSC 599",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 508",
+      "target": "CSC 509",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 582",
+      "target": "CSC 566",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 590",
+      "target": "CSC 599",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 596",
+      "target": "CSC 597",
+      "type": "prereq"
+    },
+    {
+      "source": "CSC 597",
+      "target": "CSC 599",
+      "type": "prereq"
+    },
+    {
+      "source": "DATA 402",
+      "target": "CSC 587",
+      "type": "prereq"
+    },
+    {
+      "source": "EDUC 469",
+      "target": "MATH 425",
+      "type": "concurrent"
+    },
+    {
+      "source": "EDUC 479",
+      "target": "MATH 425",
+      "type": "concurrent"
+    },
+    {
+      "source": "EE 228",
+      "target": "MATH 502",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 115",
+      "target": "CSC 121",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 115",
+      "target": "MATH 117",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 116",
+      "target": "MATH 117",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 116",
+      "target": "MATH 126",
+      "type": "concurrent"
+    },
+    {
+      "source": "MATH 117",
+      "target": "CSC 101",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 117",
+      "target": "MATH 127",
+      "type": "concurrent"
+    },
+    {
+      "source": "MATH 117",
+      "target": "MATH 141",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 117",
+      "target": "MATH 161",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 117",
+      "target": "MATH 221",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 118",
+      "target": "CSC 101",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 118",
+      "target": "CSC 232",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 118",
+      "target": "MATH 128",
+      "type": "concurrent"
+    },
+    {
+      "source": "MATH 118",
+      "target": "MATH 141",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 118",
+      "target": "MATH 161",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 118",
+      "target": "MATH 221",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 119",
+      "target": "MATH 129",
+      "type": "coreq"
+    },
+    {
+      "source": "MATH 119",
+      "target": "MATH 141",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 119",
+      "target": "MATH 161",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 119",
+      "target": "MATH 221",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 122",
+      "target": "MATH 206",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 122",
+      "target": "MATH 244",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 123",
+      "target": "MATH 242",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 123",
+      "target": "MATH 248",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 123",
+      "target": "MATH 253",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 123",
+      "target": "MATH 306",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 123",
+      "target": "MATH 344",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 123",
+      "target": "MATH 416",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 123",
+      "target": "MATH 451",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 141",
+      "target": "MATH 142",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 141",
+      "target": "MATH 151",
+      "type": "concurrent"
+    },
+    {
+      "source": "MATH 141",
+      "target": "MATH 182",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 142",
+      "target": "CSC 231",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 142",
+      "target": "CSC 234",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 142",
+      "target": "CSC 349",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 142",
+      "target": "MATH 143",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 142",
+      "target": "MATH 152",
+      "type": "concurrent"
+    },
+    {
+      "source": "MATH 143",
+      "target": "MATH 153",
+      "type": "concurrent"
+    },
+    {
+      "source": "MATH 143",
+      "target": "MATH 202",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 143",
+      "target": "MATH 206",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 143",
+      "target": "MATH 241",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 143",
+      "target": "MATH 244",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 143",
+      "target": "MATH 248",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 143",
+      "target": "MATH 306",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 161",
+      "target": "MATH 162",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 161",
+      "target": "MATH 171",
+      "type": "concurrent"
+    },
+    {
+      "source": "MATH 162",
+      "target": "MATH 172",
+      "type": "concurrent"
+    },
+    {
+      "source": "MATH 182",
+      "target": "MATH 192",
+      "type": "concurrent"
+    },
+    {
+      "source": "MATH 206",
+      "target": "CSC 487",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 206",
+      "target": "MATH 242",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 206",
+      "target": "MATH 253",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 206",
+      "target": "MATH 304",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 206",
+      "target": "MATH 306",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 206",
+      "target": "MATH 334",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 206",
+      "target": "MATH 350",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 206",
+      "target": "MATH 437",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 221",
+      "target": "MATH 231",
+      "type": "concurrent"
+    },
+    {
+      "source": "MATH 227",
+      "target": "MATH 328",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 241",
+      "target": "MATH 242",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 241",
+      "target": "MATH 251",
+      "type": "concurrent"
+    },
+    {
+      "source": "MATH 241",
+      "target": "MATH 253",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 241",
+      "target": "MATH 304",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 241",
+      "target": "MATH 344",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 241",
+      "target": "MATH 350",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 241",
+      "target": "MATH 410",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 241",
+      "target": "MATH 416",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 241",
+      "target": "MATH 451",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 242",
+      "target": "MATH 344",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 242",
+      "target": "MATH 410",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 242",
+      "target": "MATH 416",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 242",
+      "target": "MATH 451",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 244",
+      "target": "CSC 487",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 244",
+      "target": "MATH 254",
+      "type": "concurrent"
+    },
+    {
+      "source": "MATH 244",
+      "target": "MATH 304",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 244",
+      "target": "MATH 306",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 244",
+      "target": "MATH 344",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 244",
+      "target": "MATH 350",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 244",
+      "target": "MATH 410",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 244",
+      "target": "MATH 416",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 244",
+      "target": "MATH 437",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 244",
+      "target": "MATH 451",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 248",
+      "target": "CSC 349",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 248",
+      "target": "CSC 365",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 248",
+      "target": "MATH 258",
+      "type": "concurrent"
+    },
+    {
+      "source": "MATH 248",
+      "target": "MATH 300",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 248",
+      "target": "MATH 306",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 248",
+      "target": "MATH 334",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 248",
+      "target": "MATH 335",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 248",
+      "target": "MATH 341",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 248",
+      "target": "MATH 419",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 248",
+      "target": "MATH 435",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 248",
+      "target": "MATH 437",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 248",
+      "target": "MATH 442",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 248",
+      "target": "MATH 474",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 248",
+      "target": "MATH 530",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 304",
+      "target": "MATH 404",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 306",
+      "target": "MATH 316",
+      "type": "concurrent"
+    },
+    {
+      "source": "MATH 306",
+      "target": "MATH 406",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 306",
+      "target": "MATH 412",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 306",
+      "target": "MATH 453",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 306",
+      "target": "MATH 460",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 306",
+      "target": "MATH 475",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 306",
+      "target": "MATH 476",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 306",
+      "target": "MATH 481",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 328",
+      "target": "MATH 329",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 329",
+      "target": "MATH 330",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 334",
+      "target": "MATH 435",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 334",
+      "target": "MATH 530",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 336",
+      "target": "MATH 435",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 336",
+      "target": "MATH 530",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 341",
+      "target": "MATH 481",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 344",
+      "target": "MATH 418",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 344",
+      "target": "MATH 460",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 344",
+      "target": "MATH 501",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 344",
+      "target": "MATH 502",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 350",
+      "target": "MATH 460",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 408",
+      "target": "MATH 411",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 408",
+      "target": "MATH 520",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 410",
+      "target": "MATH 411",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 410",
+      "target": "MATH 520",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 412",
+      "target": "MATH 413",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 412",
+      "target": "MATH 422",
+      "type": "concurrent"
+    },
+    {
+      "source": "MATH 412",
+      "target": "MATH 440",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 412",
+      "target": "MATH 459",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 412",
+      "target": "MATH 520",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 412",
+      "target": "MATH 540",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 413",
+      "target": "MATH 414",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 435",
+      "target": "MATH 436",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 435",
+      "target": "MATH 531",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 440",
+      "target": "MATH 441",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 440",
+      "target": "MATH 541",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 442",
+      "target": "MATH 423",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 442",
+      "target": "MATH 443",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 451",
+      "target": "MATH 452",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 451",
+      "target": "MATH 453",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 461",
+      "target": "MATH 462",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 481",
+      "target": "MATH 423",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 481",
+      "target": "MATH 440",
+      "type": "coreq"
+    },
+    {
+      "source": "MATH 481",
+      "target": "MATH 459",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 481",
+      "target": "MATH 482",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 481",
+      "target": "MATH 491",
+      "type": "concurrent"
+    },
+    {
+      "source": "MATH 481",
+      "target": "MATH 540",
+      "type": "coreq"
+    },
+    {
+      "source": "MATH 482",
+      "target": "MATH 436",
+      "type": "coreq"
+    },
+    {
+      "source": "MATH 482",
+      "target": "MATH 483",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 482",
+      "target": "MATH 531",
+      "type": "coreq"
+    },
+    {
+      "source": "MATH 482",
+      "target": "MATH 560",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 520",
+      "target": "MATH 521",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 530",
+      "target": "MATH 531",
+      "type": "prereq"
+    },
+    {
+      "source": "MATH 540",
+      "target": "MATH 541",
+      "type": "prereq"
+    },
+    {
+      "source": "PHIL 323",
+      "target": "CSC 325",
+      "type": "prereq"
+    },
+    {
+      "source": "PHIL 323",
+      "target": "CSC 421",
+      "type": "prereq"
+    },
+    {
+      "source": "PHYS 121",
+      "target": "CSC 231",
+      "type": "prereq"
+    },
+    {
+      "source": "PHYS 131",
+      "target": "CSC 231",
+      "type": "prereq"
+    },
+    {
+      "source": "PHYS 141",
+      "target": "CSC 231",
+      "type": "prereq"
+    },
+    {
+      "source": "PHYS 321",
+      "target": "MATH 502",
+      "type": "prereq"
+    },
+    {
+      "source": "STAT 252",
+      "target": "CSC 466",
+      "type": "prereq"
+    },
+    {
+      "source": "STAT 301",
+      "target": "CSC 369",
+      "type": "prereq"
+    },
+    {
+      "source": "STAT 301",
+      "target": "CSC 410",
+      "type": "prereq"
+    },
+    {
+      "source": "STAT 302",
+      "target": "CSC 466",
+      "type": "prereq"
+    },
+    {
+      "source": "STAT 312",
+      "target": "CSC 369",
+      "type": "prereq"
+    },
+    {
+      "source": "STAT 312",
+      "target": "CSC 410",
+      "type": "prereq"
+    },
+    {
+      "source": "STAT 312",
+      "target": "CSC 466",
+      "type": "prereq"
+    },
+    {
+      "source": "STAT 321",
+      "target": "CSC 369",
+      "type": "prereq"
+    },
+    {
+      "source": "STAT 321",
+      "target": "CSC 410",
+      "type": "prereq"
+    },
+    {
+      "source": "STAT 321",
+      "target": "CSC 466",
+      "type": "prereq"
+    },
+    {
+      "source": "STAT 350",
+      "target": "CSC 369",
+      "type": "prereq"
+    },
+    {
+      "source": "STAT 350",
+      "target": "CSC 410",
+      "type": "prereq"
+    },
+    {
+      "source": "STAT 350",
+      "target": "CSC 466",
+      "type": "prereq"
+    }
+  ]
+}

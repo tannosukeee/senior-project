@@ -1,0 +1,2275 @@
+{
+  "sources": [
+    "data/raw/official/csc_requirement_mapping.json",
+    "data/raw/official/math-course-mapping.pdf"
+  ],
+  "mapping": {
+    "ASTR 301": [
+      "ASTR 3301"
+    ],
+    "ASTR 302": [],
+    "ASTR 326": [
+      "ASTR 3302"
+    ],
+    "CPE 345": [
+      "CPE 3345"
+    ],
+    "CSC 101": [
+      "CSC 1001",
+      "CSC 1001L"
+    ],
+    "CSC 202": [
+      "CSC 2001",
+      "CSC 2001L"
+    ],
+    "CSC 203": [],
+    "CSC 225": [
+      "CPE 2300"
+    ],
+    "CSC 349": [
+      "CSC 3449"
+    ],
+    "CSC 357": [
+      "CSC 2050"
+    ],
+    "CSC 365": [
+      "CSC 3665"
+    ],
+    "CSC 448": [
+      "CSC 4448"
+    ],
+    "DATA 301": [
+      "DATA 3301"
+    ],
+    "DATA 401": [
+      "DATA 4401"
+    ],
+    "DATA 403": [],
+    "ECON 311": [
+      "ECON 3030"
+    ],
+    "ECON 312": [
+      "ECON 3050"
+    ],
+    "ECON 313": [
+      "ECON 3040"
+    ],
+    "ECON 403": [
+      "ECON 4031"
+    ],
+    "MATH 141": [
+      "MATH 1261",
+      "MATH 1262"
+    ],
+    "MATH 142": [
+      "MATH 1261",
+      "MATH 1262"
+    ],
+    "MATH 143": [
+      "MATH 1261",
+      "MATH 1262"
+    ],
+    "MATH 202": [
+      "MATH 2001"
+    ],
+    "MATH 206": [
+      "MATH 1151"
+    ],
+    "MATH 241": [
+      "MATH 2263"
+    ],
+    "MATH 242": [
+      "MATH 2343"
+    ],
+    "MATH 248": [
+      "MATH 2031"
+    ],
+    "MATH 300": [
+      "MATH 3971"
+    ],
+    "MATH 304": [],
+    "MATH 306": [
+      "MATH 3152"
+    ],
+    "MATH 334": [
+      "MATH 3051"
+    ],
+    "MATH 335": [
+      "MATH 3055"
+    ],
+    "MATH 341": [
+      "MATH 3111"
+    ],
+    "MATH 344": [
+      "MATH 3351"
+    ],
+    "MATH 350": [
+      "MATH 3681"
+    ],
+    "MATH 404": [
+      "MATH 4531"
+    ],
+    "MATH 406": [],
+    "MATH 410": [
+      "MATH 3301"
+    ],
+    "MATH 411": [],
+    "MATH 412": [
+      "MATH 4264"
+    ],
+    "MATH 413": [],
+    "MATH 414": [
+      "MATH 4265"
+    ],
+    "MATH 416": [
+      "MATH 4342"
+    ],
+    "MATH 418": [
+      "MATH 4352"
+    ],
+    "MATH 419": [
+      "MATH 3011"
+    ],
+    "MATH 423": [
+      "MATH 4972"
+    ],
+    "MATH 435": [
+      "MATH 4052"
+    ],
+    "MATH 437": [
+      "MATH 4911"
+    ],
+    "MATH 440": [
+      "MATH 4541"
+    ],
+    "MATH 442": [
+      "MATH 3511"
+    ],
+    "MATH 443": [
+      "MATH 4512"
+    ],
+    "MATH 451": [
+      "MATH 3651"
+    ],
+    "MATH 452": [
+      "MATH 4652"
+    ],
+    "MATH 453": [
+      "MATH 4653"
+    ],
+    "MATH 459": [
+      "MATH 4463"
+    ],
+    "MATH 460": [
+      "MATH 4464"
+    ],
+    "MATH 461": [
+      "MATH 4461"
+    ],
+    "MATH 462": [
+      "MATH 4462"
+    ],
+    "MATH 470": [
+      "MATH 4470"
+    ],
+    "MATH 475": [
+      "MATH 4981"
+    ],
+    "MATH 476": [
+      "MATH 4982"
+    ],
+    "MATH 481": [
+      "MATH 4201"
+    ],
+    "MATH 482": [],
+    "MATH 483": [
+      "MATH 4202"
+    ],
+    "MATH 531": [],
+    "MATH 541": [
+      "MATH 5542"
+    ],
+    "ME 211": [
+      "ME 2210"
+    ],
+    "ME 212": [
+      "ME 2212"
+    ],
+    "ME 302": [],
+    "ME 326": [
+      "ME 3313"
+    ],
+    "ME 341": [
+      "ME 3341"
+    ],
+    "OR 481": [
+      "MATH 4201"
+    ],
+    "PHYS 141": [
+      "PHYS 1141"
+    ],
+    "PHYS 142": [],
+    "PHYS 143": [],
+    "PHYS 211": [
+      "PHYS 2211"
+    ],
+    "PHYS 301": [
+      "PHYS 3301"
+    ],
+    "PHYS 305": [
+      "PHYS 3305"
+    ],
+    "PHYS 306": [
+      "PHYS 3306"
+    ],
+    "PHYS 313": [],
+    "PHYS 314": [
+      "PHYS 3314"
+    ],
+    "PHYS 318": [],
+    "PHYS 323": [
+      "PHYS 3323"
+    ],
+    "PHYS 345": [
+      "PHYS 3345"
+    ],
+    "PHYS 405": [
+      "PHYS 4405"
+    ],
+    "PHYS 408": [
+      "PHYS 4408"
+    ],
+    "PHYS 425": [
+      "PHYS 4425"
+    ],
+    "PHYS 428": [
+      "PHYS 4428"
+    ],
+    "SCM 300": [
+      "SCM 3300"
+    ],
+    "STAT 301": [
+      "STAT 1510"
+    ],
+    "STAT 302": [
+      "STAT 3520"
+    ],
+    "STAT 305": [
+      "STAT 2610"
+    ],
+    "STAT 323": [
+      "STAT 3540"
+    ],
+    "STAT 330": [
+      "STAT 3800"
+    ],
+    "STAT 331": [
+      "STAT 1810"
+    ],
+    "STAT 334": [
+      "STAT 3530"
+    ],
+    "STAT 416": [
+      "STAT 4760"
+    ],
+    "STAT 417": [
+      "STAT 4770"
+    ],
+    "STAT 418": [
+      "STAT 4780"
+    ],
+    "STAT 419": [
+      "STAT 4790"
+    ],
+    "STAT 421": [],
+    "STAT 423": [],
+    "STAT 425": [
+      "STAT 4610"
+    ],
+    "STAT 426": [
+      "STAT 4620"
+    ],
+    "STAT 427": [],
+    "BIO 111": [],
+    "BIO 161": [],
+    "BIO 213": [],
+    "BMED 213": [],
+    "BOT 121": [],
+    "CHEM 124": [
+      "CHEM 1120"
+    ],
+    "CHEM 125": [],
+    "CHEM 126": [],
+    "CSC 123": [
+      "CSC 1000",
+      "CSC 1024"
+    ],
+    "CSC 248": [
+      "MATH 2031"
+    ],
+    "CSC 300": [
+      "PHIL 3323"
+    ],
+    "CSC 307": [
+      "CSC 3100"
+    ],
+    "CSC 308": [
+      "CSC 3100"
+    ],
+    "CSC 309": [
+      "CSC 3100"
+    ],
+    "CSC 321": [
+      "CSC 3201"
+    ],
+    "CSC 323": [
+      "CSC 3201"
+    ],
+    "CSC 325": [
+      "CSC 3201"
+    ],
+    "CSC 364": [
+      "CSC 3001"
+    ],
+    "CSC 430": [
+      "CSC 3300"
+    ],
+    "CSC 445": [
+      "CSC 3445"
+    ],
+    "CSC 453": [
+      "CSC 4553"
+    ],
+    "CSC 464": [
+      "CSC 3001"
+    ],
+    "CSC 469": [
+      "CSC 4669"
+    ],
+    "CSC 491": [
+      "CSC 4460"
+    ],
+    "CSC 492": [
+      "CSC 4460"
+    ],
+    "MATH 141B": [
+      "MATH 1261",
+      "MATH 1262"
+    ],
+    "MATH 244": [
+      "MATH 1151"
+    ],
+    "MCRO 221": [],
+    "PHIL 323": [
+      "PHIL 3323"
+    ],
+    "STAT 312": [
+      "STAT 3210"
+    ],
+    "WGQS 350": [
+      "WGQS 3350"
+    ],
+    "WGQS 351": [
+      "WGQS 3351"
+    ]
+  },
+  "csc": {
+    "BIO 111": [],
+    "BIO 161": [],
+    "BIO 213": [],
+    "BMED 213": [],
+    "BOT 121": [],
+    "CHEM 124": [
+      "CHEM 1120"
+    ],
+    "CHEM 125": [],
+    "CHEM 126": [],
+    "CSC 101": [
+      "CSC 1001",
+      "CSC 1001L"
+    ],
+    "CSC 123": [
+      "CSC 1000",
+      "CSC 1024"
+    ],
+    "CSC 202": [
+      "CSC 2001",
+      "CSC 2001L"
+    ],
+    "CSC 203": [],
+    "CSC 225": [
+      "CPE 2300"
+    ],
+    "CSC 248": [
+      "MATH 2031"
+    ],
+    "CSC 300": [
+      "PHIL 3323"
+    ],
+    "CSC 307": [
+      "CSC 3100"
+    ],
+    "CSC 308": [
+      "CSC 3100"
+    ],
+    "CSC 309": [
+      "CSC 3100"
+    ],
+    "CSC 321": [
+      "CSC 3201"
+    ],
+    "CSC 323": [
+      "CSC 3201"
+    ],
+    "CSC 325": [
+      "CSC 3201"
+    ],
+    "CSC 349": [
+      "CSC 3449"
+    ],
+    "CSC 357": [
+      "CSC 2050"
+    ],
+    "CSC 364": [
+      "CSC 3001"
+    ],
+    "CSC 365": [
+      "CSC 3665"
+    ],
+    "CSC 430": [
+      "CSC 3300"
+    ],
+    "CSC 445": [
+      "CSC 3445"
+    ],
+    "CSC 453": [
+      "CSC 4553"
+    ],
+    "CSC 464": [
+      "CSC 3001"
+    ],
+    "CSC 469": [
+      "CSC 4669"
+    ],
+    "CSC 491": [
+      "CSC 4460"
+    ],
+    "CSC 492": [
+      "CSC 4460"
+    ],
+    "MATH 141": [
+      "MATH 1261",
+      "MATH 1262"
+    ],
+    "MATH 141B": [
+      "MATH 1261",
+      "MATH 1262"
+    ],
+    "MATH 142": [
+      "MATH 1261",
+      "MATH 1262"
+    ],
+    "MATH 143": [
+      "MATH 1261",
+      "MATH 1262"
+    ],
+    "MATH 206": [
+      "MATH 1151"
+    ],
+    "MATH 244": [
+      "MATH 1151"
+    ],
+    "MCRO 221": [],
+    "PHIL 323": [
+      "PHIL 3323"
+    ],
+    "PHYS 141": [
+      "PHYS 1141"
+    ],
+    "PHYS 142": [],
+    "PHYS 143": [],
+    "STAT 312": [
+      "STAT 3210"
+    ],
+    "WGQS 350": [
+      "WGQS 3350"
+    ],
+    "WGQS 351": [
+      "WGQS 3351"
+    ]
+  },
+  "math": {
+    "ASTR 301": [
+      "ASTR 3301"
+    ],
+    "ASTR 302": [],
+    "ASTR 326": [
+      "ASTR 3302"
+    ],
+    "CPE 345": [
+      "CPE 3345"
+    ],
+    "CSC 101": [
+      "CSC 1001"
+    ],
+    "CSC 202": [
+      "CSC 2001"
+    ],
+    "CSC 203": [],
+    "CSC 225": [
+      "CSC 2300"
+    ],
+    "CSC 349": [
+      "CSC 3449"
+    ],
+    "CSC 357": [
+      "CSC 2050"
+    ],
+    "CSC 365": [
+      "CSC 3665"
+    ],
+    "CSC 448": [
+      "CSC 4448"
+    ],
+    "DATA 301": [
+      "DATA 3301"
+    ],
+    "DATA 401": [
+      "DATA 4401"
+    ],
+    "DATA 403": [],
+    "ECON 311": [
+      "ECON 3030"
+    ],
+    "ECON 312": [
+      "ECON 3050"
+    ],
+    "ECON 313": [
+      "ECON 3040"
+    ],
+    "ECON 403": [
+      "ECON 4031"
+    ],
+    "MATH 141": [
+      "MATH 1261"
+    ],
+    "MATH 142": [],
+    "MATH 143": [
+      "MATH 1262"
+    ],
+    "MATH 202": [
+      "MATH 2001"
+    ],
+    "MATH 206": [
+      "MATH 1151"
+    ],
+    "MATH 241": [
+      "MATH 2263"
+    ],
+    "MATH 242": [
+      "MATH 2343"
+    ],
+    "MATH 248": [
+      "MATH 2031"
+    ],
+    "MATH 300": [
+      "MATH 3971"
+    ],
+    "MATH 304": [],
+    "MATH 306": [
+      "MATH 3152"
+    ],
+    "MATH 334": [
+      "MATH 3051"
+    ],
+    "MATH 335": [
+      "MATH 3055"
+    ],
+    "MATH 341": [
+      "MATH 3111"
+    ],
+    "MATH 344": [
+      "MATH 3351"
+    ],
+    "MATH 350": [
+      "MATH 3681"
+    ],
+    "MATH 404": [
+      "MATH 4531"
+    ],
+    "MATH 406": [],
+    "MATH 410": [
+      "MATH 3301"
+    ],
+    "MATH 411": [],
+    "MATH 412": [
+      "MATH 4264"
+    ],
+    "MATH 413": [],
+    "MATH 414": [
+      "MATH 4265"
+    ],
+    "MATH 416": [
+      "MATH 4342"
+    ],
+    "MATH 418": [
+      "MATH 4352"
+    ],
+    "MATH 419": [
+      "MATH 3011"
+    ],
+    "MATH 423": [
+      "MATH 4972"
+    ],
+    "MATH 435": [
+      "MATH 4052"
+    ],
+    "MATH 437": [
+      "MATH 4911"
+    ],
+    "MATH 440": [
+      "MATH 4541"
+    ],
+    "MATH 442": [
+      "MATH 3511"
+    ],
+    "MATH 443": [
+      "MATH 4512"
+    ],
+    "MATH 451": [
+      "MATH 3651"
+    ],
+    "MATH 452": [
+      "MATH 4652"
+    ],
+    "MATH 453": [
+      "MATH 4653"
+    ],
+    "MATH 459": [
+      "MATH 4463"
+    ],
+    "MATH 460": [
+      "MATH 4464"
+    ],
+    "MATH 461": [
+      "MATH 4461"
+    ],
+    "MATH 462": [
+      "MATH 4462"
+    ],
+    "MATH 470": [
+      "MATH 4470"
+    ],
+    "MATH 475": [
+      "MATH 4981"
+    ],
+    "MATH 476": [
+      "MATH 4982"
+    ],
+    "MATH 481": [
+      "MATH 4201"
+    ],
+    "MATH 482": [],
+    "MATH 483": [
+      "MATH 4202"
+    ],
+    "MATH 531": [],
+    "MATH 541": [
+      "MATH 5542"
+    ],
+    "ME 211": [
+      "ME 2210"
+    ],
+    "ME 212": [
+      "ME 2212"
+    ],
+    "ME 302": [],
+    "ME 326": [
+      "ME 3313"
+    ],
+    "ME 341": [
+      "ME 3341"
+    ],
+    "OR 481": [
+      "MATH 4201"
+    ],
+    "PHYS 141": [
+      "PHYS 1141"
+    ],
+    "PHYS 142": [],
+    "PHYS 143": [
+      "PHYS 1143"
+    ],
+    "PHYS 211": [
+      "PHYS 2211"
+    ],
+    "PHYS 301": [
+      "PHYS 3301"
+    ],
+    "PHYS 305": [
+      "PHYS 3305"
+    ],
+    "PHYS 306": [
+      "PHYS 3306"
+    ],
+    "PHYS 313": [],
+    "PHYS 314": [
+      "PHYS 3314"
+    ],
+    "PHYS 318": [],
+    "PHYS 323": [
+      "PHYS 3323"
+    ],
+    "PHYS 345": [
+      "PHYS 3345"
+    ],
+    "PHYS 405": [
+      "PHYS 4405"
+    ],
+    "PHYS 408": [
+      "PHYS 4408"
+    ],
+    "PHYS 425": [
+      "PHYS 4425"
+    ],
+    "PHYS 428": [
+      "PHYS 4428"
+    ],
+    "SCM 300": [
+      "SCM 3300"
+    ],
+    "STAT 301": [
+      "STAT 1510"
+    ],
+    "STAT 302": [
+      "STAT 3520"
+    ],
+    "STAT 305": [
+      "STAT 2610"
+    ],
+    "STAT 323": [
+      "STAT 3540"
+    ],
+    "STAT 330": [
+      "STAT 3800"
+    ],
+    "STAT 331": [
+      "STAT 1810"
+    ],
+    "STAT 334": [
+      "STAT 3530"
+    ],
+    "STAT 416": [
+      "STAT 4760"
+    ],
+    "STAT 417": [
+      "STAT 4770"
+    ],
+    "STAT 418": [
+      "STAT 4780"
+    ],
+    "STAT 419": [
+      "STAT 4790"
+    ],
+    "STAT 421": [],
+    "STAT 423": [],
+    "STAT 425": [
+      "STAT 4610"
+    ],
+    "STAT 426": [
+      "STAT 4620"
+    ],
+    "STAT 427": []
+  },
+  "both_cover": [
+    "CSC 101",
+    "CSC 202",
+    "CSC 203",
+    "CSC 225",
+    "CSC 349",
+    "CSC 357",
+    "CSC 365",
+    "MATH 141",
+    "MATH 142",
+    "MATH 143",
+    "MATH 206",
+    "PHYS 141",
+    "PHYS 142",
+    "PHYS 143"
+  ],
+  "csc_vs_math_disagree": {
+    "CSC 101": {
+      "csc": [
+        "CSC 1001",
+        "CSC 1001L"
+      ],
+      "math": [
+        "CSC 1001"
+      ]
+    },
+    "CSC 202": {
+      "csc": [
+        "CSC 2001",
+        "CSC 2001L"
+      ],
+      "math": [
+        "CSC 2001"
+      ]
+    },
+    "CSC 225": {
+      "csc": [
+        "CPE 2300"
+      ],
+      "math": [
+        "CSC 2300"
+      ]
+    },
+    "MATH 141": {
+      "csc": [
+        "MATH 1261",
+        "MATH 1262"
+      ],
+      "math": [
+        "MATH 1261"
+      ]
+    },
+    "MATH 142": {
+      "csc": [
+        "MATH 1261",
+        "MATH 1262"
+      ],
+      "math": []
+    },
+    "MATH 143": {
+      "csc": [
+        "MATH 1261",
+        "MATH 1262"
+      ],
+      "math": [
+        "MATH 1262"
+      ]
+    },
+    "PHYS 143": {
+      "csc": [],
+      "math": [
+        "PHYS 1143"
+      ]
+    }
+  },
+  "internal_conflicts": {
+    "PHYS 211": {
+      "PHYS 2211": 1,
+      "PHYS 2111": 1
+    },
+    "STAT 301": {
+      "STAT 1510": 4,
+      "NONE": 1
+    }
+  },
+  "rows": [
+    {
+      "quarter": "MATH 141",
+      "semester": "MATH 1261",
+      "page": 1,
+      "line": "MATH 141 Calculus I MATH 1261 Calculus I"
+    },
+    {
+      "quarter": "MATH 142",
+      "semester": "NONE",
+      "page": 1,
+      "line": "MATH 142 Calculus II No semester equivalent"
+    },
+    {
+      "quarter": "MATH 143",
+      "semester": "MATH 1262",
+      "page": 1,
+      "line": "MATH 143 Calculus III MATH 1262 Calculus II MATH 141 & MATH 142 or MATH 141"
+    },
+    {
+      "quarter": "MATH 202",
+      "semester": "MATH 2001",
+      "page": 1,
+      "line": "MATH 202 Orientation to Mathematics Major MATH 2001 Mathematics Orientation"
+    },
+    {
+      "quarter": "MATH 206",
+      "semester": "MATH 1151",
+      "page": 1,
+      "line": "MATH 206 Linear Algebra I MATH 1151 Linear Algebra"
+    },
+    {
+      "quarter": "MATH 241",
+      "semester": "MATH 2263",
+      "page": 1,
+      "line": "MATH 241 Calculus IV MATH 2263 Calculus III"
+    },
+    {
+      "quarter": "MATH 242",
+      "semester": "MATH 2343",
+      "page": 1,
+      "line": "MATH 242 Differential Equations I MATH 2343 Differential Equations"
+    },
+    {
+      "quarter": "MATH 306",
+      "semester": "MATH 3152",
+      "page": 1,
+      "line": "MATH 306 Linear Algebra II MATH 3152 Advanced Linear Algebra"
+    },
+    {
+      "quarter": "MATH 334",
+      "semester": "MATH 3051",
+      "page": 1,
+      "line": "MATH 334 Combinational Math MATH 3051 Combinatorics I GE Upper Div 2/5"
+    },
+    {
+      "quarter": "MATH 412",
+      "semester": "MATH 4264",
+      "page": 1,
+      "line": "MATH 412 Introduction to Analysis I MATH 4264 Real Analysis I MATH 412 & MATH 413 in order"
+    },
+    {
+      "quarter": "MATH 481",
+      "semester": "MATH 4201",
+      "page": 1,
+      "line": "MATH 481 Abstract Algebra I MATH 4201 Abstract Algebra I MATH 481 & MATH 482 in order"
+    },
+    {
+      "quarter": "CSC 101",
+      "semester": "CSC 1001",
+      "page": 1,
+      "line": "CSC/CPE 101 Fundamentals of CSC 1001 Fundamentals of"
+    },
+    {
+      "quarter": "PHYS 141",
+      "semester": "PHYS 1141",
+      "page": 1,
+      "line": "PHYS 141 General Physics I PHYS 1141 General Physics I"
+    },
+    {
+      "quarter": "PHYS 143",
+      "semester": "PHYS 1143",
+      "page": 1,
+      "line": "PHYS 143 maps to PHYS 1143. Units will apply to List A"
+    },
+    {
+      "quarter": "MATH 459",
+      "semester": "MATH 4463",
+      "page": 1,
+      "line": "MATH 459 Senior Project Seminar MATH 4463 Senior Project Seminar"
+    },
+    {
+      "quarter": "MATH 460",
+      "semester": "MATH 4464",
+      "page": 1,
+      "line": "MATH 460 Senior Project Applied Seminar MATH 4464 Senior Project Applied Seminar"
+    },
+    {
+      "quarter": "MATH 461",
+      "semester": "MATH 4461",
+      "page": 1,
+      "line": "MATH 461 Senior Project I & MATH 4461 Senior Project I &"
+    },
+    {
+      "quarter": "MATH 462",
+      "semester": "MATH 4462",
+      "page": 1,
+      "line": "MATH 462 Senior Project II MATH 4462 Senior Project II"
+    },
+    {
+      "quarter": "STAT 301",
+      "semester": "STAT 1510",
+      "page": 2,
+      "line": "STAT 301 Statistics I STAT 1510 Statistics I"
+    },
+    {
+      "quarter": "STAT 305",
+      "semester": "STAT 2610",
+      "page": 2,
+      "line": "STAT 305 Introduction to Probability & Simulation STAT 2610 Introduction to Probability & Simulation"
+    },
+    {
+      "quarter": "MATH 413",
+      "semester": "NONE",
+      "page": 2,
+      "line": "MATH 413 Introduction to Analysis II MATH 413 Units applied to List A MATH 4265 major required"
+    },
+    {
+      "quarter": "MATH 414",
+      "semester": "MATH 4265",
+      "page": 2,
+      "line": "MATH 414 Introduction to Analysis III MATH 4265 Real Analysis II (List A) 412 & 413 or MATH 4264)."
+    },
+    {
+      "quarter": "MATH 413",
+      "semester": "NONE",
+      "page": 2,
+      "line": "MATH 413 Introduction to Analysis II MATH 413 Units Applied to List A"
+    },
+    {
+      "quarter": "MATH 482",
+      "semester": "NONE",
+      "page": 2,
+      "line": "MATH 482 Units applied to List A"
+    },
+    {
+      "quarter": "MATH 413",
+      "semester": "NONE",
+      "page": 2,
+      "line": "MATH 413 Units applied to List A"
+    },
+    {
+      "quarter": "OR 481",
+      "semester": "MATH 4201",
+      "page": 2,
+      "line": "OR 481 & MATH 482, or MATH 4201)"
+    },
+    {
+      "quarter": "MATH 304",
+      "semester": "NONE",
+      "page": 2,
+      "line": "MATH 304 Units applied to List A"
+    },
+    {
+      "quarter": "MATH 335",
+      "semester": "MATH 3055",
+      "page": 2,
+      "line": "MATH 335 Graph Theory MATH 3055 Graph Theory (List B)"
+    },
+    {
+      "quarter": "MATH 435",
+      "semester": "MATH 4052",
+      "page": 2,
+      "line": "MATH 435 Discrete Mathematics with Applications I MATH 4052 Combinatorics II (List A)"
+    },
+    {
+      "quarter": "MATH 344",
+      "semester": "MATH 3351",
+      "page": 2,
+      "line": "MATH 344 Linear Analysis II MATH 3351 Differential Equations & Bound. Value"
+    },
+    {
+      "quarter": "MATH 416",
+      "semester": "MATH 4342",
+      "page": 2,
+      "line": "MATH 416 Differential Equations II MATH 4342 Nonlinear Dynamical Systems (List B)"
+    },
+    {
+      "quarter": "MATH 418",
+      "semester": "MATH 4352",
+      "page": 2,
+      "line": "MATH 418 Partial Differential Equations MATH 4352 Partial Differential Equations (List A)"
+    },
+    {
+      "quarter": "MATH 411",
+      "semester": "NONE",
+      "page": 2,
+      "line": "MATH 411 Units applied to List A"
+    },
+    {
+      "quarter": "MATH 443",
+      "semester": "MATH 4512",
+      "page": 3,
+      "line": "MATH 443 Modern Geometries MATH 4512 Non-Euclidean Geometry (major"
+    },
+    {
+      "quarter": "MATH 452",
+      "semester": "MATH 4652",
+      "page": 3,
+      "line": "MATH 452 Numerical Analysis II MATH 4652 Numerical Differential Equations (List A Units applied to List A or List B"
+    },
+    {
+      "quarter": "CSC 202",
+      "semester": "CSC 2001",
+      "page": 3,
+      "line": "CSC/CPE 202 CSC/CPE 2001-units applied to major area"
+    },
+    {
+      "quarter": "CSC 203",
+      "semester": "NONE",
+      "page": 3,
+      "line": "CSC/CPE 203 No semester equivalent-Units applied to List A"
+    },
+    {
+      "quarter": "CSC 349",
+      "semester": "CSC 3449",
+      "page": 3,
+      "line": "CSC 349 CSC 3449"
+    },
+    {
+      "quarter": "CSC 365",
+      "semester": "CSC 3665",
+      "page": 3,
+      "line": "CSC 365 CSC 3665"
+    },
+    {
+      "quarter": "MATH 304",
+      "semester": "NONE",
+      "page": 3,
+      "line": "MATH 304 No semester equivalent-Units applied to List A"
+    },
+    {
+      "quarter": "MATH 335",
+      "semester": "MATH 3055",
+      "page": 3,
+      "line": "MATH 335 MATH 3055"
+    },
+    {
+      "quarter": "MATH 341",
+      "semester": "MATH 3111",
+      "page": 3,
+      "line": "MATH 341 MATH 3111"
+    },
+    {
+      "quarter": "MATH 344",
+      "semester": "MATH 3351",
+      "page": 3,
+      "line": "MATH 344 MATH 3351"
+    },
+    {
+      "quarter": "MATH 350",
+      "semester": "MATH 3681",
+      "page": 3,
+      "line": "MATH 350 MATH 3681"
+    },
+    {
+      "quarter": "MATH 404",
+      "semester": "MATH 4531",
+      "page": 3,
+      "line": "MATH 404 MATH 4531"
+    },
+    {
+      "quarter": "MATH 406",
+      "semester": "NONE",
+      "page": 3,
+      "line": "MATH 406 No semester equivalent -Units applied to List A"
+    },
+    {
+      "quarter": "MATH 410",
+      "semester": "MATH 3301",
+      "page": 3,
+      "line": "MATH 410 MATH 3301"
+    },
+    {
+      "quarter": "MATH 411",
+      "semester": "NONE",
+      "page": 3,
+      "line": "MATH 411 No semester equivalent-Units applied to List A"
+    },
+    {
+      "quarter": "MATH 413",
+      "semester": "NONE",
+      "page": 3,
+      "line": "MATH 413 NO semester equivalent - Units applied to List A"
+    },
+    {
+      "quarter": "MATH 414",
+      "semester": "MATH 4265",
+      "page": 3,
+      "line": "MATH 414 MATH 4265"
+    },
+    {
+      "quarter": "MATH 416",
+      "semester": "MATH 4342",
+      "page": 3,
+      "line": "MATH 416 MATH 4342"
+    },
+    {
+      "quarter": "MATH 418",
+      "semester": "MATH 4352",
+      "page": 3,
+      "line": "MATH 418 MATH 4352"
+    },
+    {
+      "quarter": "MATH 419",
+      "semester": "MATH 3011",
+      "page": 3,
+      "line": "MATH 419 MATH 3011"
+    },
+    {
+      "quarter": "MATH 435",
+      "semester": "MATH 4052",
+      "page": 4,
+      "line": "MATH 435 MATH 4052"
+    },
+    {
+      "quarter": "MATH 437",
+      "semester": "MATH 4911",
+      "page": 4,
+      "line": "MATH 437 MATH 4911"
+    },
+    {
+      "quarter": "MATH 440",
+      "semester": "MATH 4541",
+      "page": 4,
+      "line": "MATH 440 MATH 4541"
+    },
+    {
+      "quarter": "MATH 442",
+      "semester": "MATH 3511",
+      "page": 4,
+      "line": "MATH 442 MATH 3511"
+    },
+    {
+      "quarter": "MATH 443",
+      "semester": "MATH 4512",
+      "page": 4,
+      "line": "MATH 443 MATH 4512"
+    },
+    {
+      "quarter": "MATH 451",
+      "semester": "MATH 3651",
+      "page": 4,
+      "line": "MATH 451 MATH 3651"
+    },
+    {
+      "quarter": "MATH 452",
+      "semester": "MATH 4652",
+      "page": 4,
+      "line": "MATH 452 MATH 4652"
+    },
+    {
+      "quarter": "MATH 453",
+      "semester": "MATH 4653",
+      "page": 4,
+      "line": "MATH 453 MATH 4653"
+    },
+    {
+      "quarter": "MATH 459",
+      "semester": "MATH 4463",
+      "page": 4,
+      "line": "MATH 459 MATH 4463"
+    },
+    {
+      "quarter": "MATH 460",
+      "semester": "MATH 4464",
+      "page": 4,
+      "line": "MATH 460 MATH 4464"
+    },
+    {
+      "quarter": "MATH 461",
+      "semester": "MATH 4461",
+      "page": 4,
+      "line": "MATH 461 MATH 4461"
+    },
+    {
+      "quarter": "MATH 470",
+      "semester": "MATH 4470",
+      "page": 4,
+      "line": "MATH 470 MATH 4470"
+    },
+    {
+      "quarter": "MATH 475",
+      "semester": "MATH 4981",
+      "page": 4,
+      "line": "MATH 475 MATH 4981"
+    },
+    {
+      "quarter": "MATH 476",
+      "semester": "MATH 4982",
+      "page": 4,
+      "line": "MATH 476 MATH 4982"
+    },
+    {
+      "quarter": "MATH 482",
+      "semester": "NONE",
+      "page": 4,
+      "line": "MATH 482 No semester equivalent -Units applied to List A"
+    },
+    {
+      "quarter": "MATH 483",
+      "semester": "MATH 4202",
+      "page": 4,
+      "line": "MATH 483 MATH 4202"
+    },
+    {
+      "quarter": "MATH 531",
+      "semester": "NONE",
+      "page": 4,
+      "line": "MATH 531 No semester equivalent -Units applied to List A"
+    },
+    {
+      "quarter": "MATH 541",
+      "semester": "MATH 5542",
+      "page": 4,
+      "line": "MATH 541 MATH 5542"
+    },
+    {
+      "quarter": "PHYS 142",
+      "semester": "NONE",
+      "page": 4,
+      "line": "PHYS 142 No semester equivalent - Units applied to List A"
+    },
+    {
+      "quarter": "PHYS 143",
+      "semester": "PHYS 1143",
+      "page": 4,
+      "line": "PHYS 143 PHYS 1143"
+    },
+    {
+      "quarter": "PHYS 211",
+      "semester": "PHYS 2211",
+      "page": 4,
+      "line": "PHYS 211 PHYS 2211"
+    },
+    {
+      "quarter": "PHYS 301",
+      "semester": "PHYS 3301",
+      "page": 4,
+      "line": "PHYS 301 PHYS 3301"
+    },
+    {
+      "quarter": "PHYS 305",
+      "semester": "PHYS 3305",
+      "page": 4,
+      "line": "PHYS 305 PHYS 3305"
+    },
+    {
+      "quarter": "PHYS 323",
+      "semester": "PHYS 3323",
+      "page": 4,
+      "line": "PHYS 323 PHYS 3323"
+    },
+    {
+      "quarter": "PHYS 405",
+      "semester": "PHYS 4405",
+      "page": 4,
+      "line": "PHYS 405 PHYS 4405"
+    },
+    {
+      "quarter": "PHYS 408",
+      "semester": "PHYS 4408",
+      "page": 4,
+      "line": "PHYS 408 PHYS 4408"
+    },
+    {
+      "quarter": "STAT 301",
+      "semester": "STAT 1510",
+      "page": 4,
+      "line": "STAT 301 STAT 1510"
+    },
+    {
+      "quarter": "STAT 302",
+      "semester": "STAT 3520",
+      "page": 4,
+      "line": "STAT 302 STAT 3520"
+    },
+    {
+      "quarter": "STAT 305",
+      "semester": "STAT 2610",
+      "page": 4,
+      "line": "STAT 305 STAT 2610"
+    },
+    {
+      "quarter": "STAT 425",
+      "semester": "STAT 4610",
+      "page": 4,
+      "line": "STAT 425 STAT 4610"
+    },
+    {
+      "quarter": "STAT 426",
+      "semester": "STAT 4620",
+      "page": 4,
+      "line": "STAT 426 STAT 4620"
+    },
+    {
+      "quarter": "STAT 427",
+      "semester": "NONE",
+      "page": 4,
+      "line": "STAT 427 No semester equivalent-Units applied to List A"
+    },
+    {
+      "quarter": "MATH 341",
+      "semester": "MATH 3111",
+      "page": 5,
+      "line": "MATH 341 Theory of Numbers MATH 3111 Number Theory"
+    },
+    {
+      "quarter": "MATH 419",
+      "semester": "MATH 3011",
+      "page": 5,
+      "line": "MATH 419 Introduction to the History of Mathematics MATH 3011 History of Mathematics"
+    },
+    {
+      "quarter": "MATH 423",
+      "semester": "MATH 4972",
+      "page": 5,
+      "line": "MATH 423 Advanced Mathematics for MATH 4972 Advanced Mathematics for"
+    },
+    {
+      "quarter": "MATH 442",
+      "semester": "MATH 3511",
+      "page": 5,
+      "line": "MATH 442 Euclidean Geometry MATH 3511 Euclidean Geometry"
+    },
+    {
+      "quarter": "MATH 443",
+      "semester": "MATH 4512",
+      "page": 5,
+      "line": "MATH 443 Modern Geometries MATH 4512 Non-Euclidean Geometry"
+    },
+    {
+      "quarter": "MATH 482",
+      "semester": "NONE",
+      "page": 5,
+      "line": "MATH 482 Abstract Algebra II Units applied to List A"
+    },
+    {
+      "quarter": "SCM 300",
+      "semester": "SCM 3300",
+      "page": 5,
+      "line": "SCM 300 Early Field Experience SCM 3300 Early Field Experience"
+    },
+    {
+      "quarter": "STAT 301",
+      "semester": "STAT 1510",
+      "page": 5,
+      "line": "STAT 301 Statistics I STAT 1510 Statistics I"
+    },
+    {
+      "quarter": "STAT 302",
+      "semester": "STAT 3520",
+      "page": 5,
+      "line": "STAT 302 Statistics II STAT 3520 Statistics II"
+    },
+    {
+      "quarter": "STAT 305",
+      "semester": "STAT 2610",
+      "page": 5,
+      "line": "STAT 305 Intro to Probability and Simulation STAT 2610 Intro to Probability and Simulation"
+    },
+    {
+      "quarter": "CSC 202",
+      "semester": "CSC 2001",
+      "page": 5,
+      "line": "CSC/CPE 202 Data Structures CSC/CPE 2001 Data Structures (major area)"
+    },
+    {
+      "quarter": "STAT 301",
+      "semester": "NONE",
+      "page": 5,
+      "line": "STAT 301 Statistics I Units applied to List A"
+    },
+    {
+      "quarter": "MATH 304",
+      "semester": "NONE",
+      "page": 5,
+      "line": "MATH 304 Vector Analysis No semester equivalentUnits applied to List A"
+    },
+    {
+      "quarter": "MATH 335",
+      "semester": "MATH 3055",
+      "page": 5,
+      "line": "MATH 335 Graph Theory MATH 3055 Graph Theory"
+    },
+    {
+      "quarter": "MATH 344",
+      "semester": "MATH 3351",
+      "page": 5,
+      "line": "MATH 344 Linear Analysis II MATH 3351 Diff. Equations & Boun. Value Problems"
+    },
+    {
+      "quarter": "MATH 350",
+      "semester": "MATH 3681",
+      "page": 5,
+      "line": "MATH 350 Mathematical Software MATH 3681 Mathematical Programming"
+    },
+    {
+      "quarter": "MATH 406",
+      "semester": "NONE",
+      "page": 5,
+      "line": "MATH 406 Linear Algebra III No semester equivalent - Units applied to List A"
+    },
+    {
+      "quarter": "MATH 410",
+      "semester": "MATH 3301",
+      "page": 5,
+      "line": "MATH 410 Complex Analysis I MATH 3301 Complex Analysis"
+    },
+    {
+      "quarter": "MATH 413",
+      "semester": "NONE",
+      "page": 5,
+      "line": "MATH 413 Intro to Analysis II No semester equivalent-Units applied to List A"
+    },
+    {
+      "quarter": "MATH 416",
+      "semester": "MATH 4342",
+      "page": 5,
+      "line": "MATH 416 Differential Equations II MATH 4342 Nonlinear Dynamical Systems"
+    },
+    {
+      "quarter": "MATH 435",
+      "semester": "MATH 4052",
+      "page": 5,
+      "line": "MATH 435 Discrete Mathematics with Applications I MATH 4052 Combinatorics II"
+    },
+    {
+      "quarter": "MATH 437",
+      "semester": "MATH 4911",
+      "page": 5,
+      "line": "MATH 437 Game Theory MATH 4911 Game Theory"
+    },
+    {
+      "quarter": "MATH 440",
+      "semester": "MATH 4541",
+      "page": 5,
+      "line": "MATH 440 Topology I MATH 4541 Intro to Topology"
+    },
+    {
+      "quarter": "MATH 451",
+      "semester": "MATH 3651",
+      "page": 5,
+      "line": "MATH 451 Numerical Analysis I MATH 3651 Intro to Numerical Analysis"
+    },
+    {
+      "quarter": "MATH 459",
+      "semester": "MATH 4463",
+      "page": 5,
+      "line": "MATH 459 Senior Project Seminar MATH 4463 Senior Project Seminar"
+    },
+    {
+      "quarter": "MATH 460",
+      "semester": "MATH 4464",
+      "page": 6,
+      "line": "MATH 460 Senior Project Applied Seminar MATH 4464 Senior Project Applied Seminar"
+    },
+    {
+      "quarter": "MATH 461",
+      "semester": "MATH 4461",
+      "page": 6,
+      "line": "MATH 461 Senior Project I MATH 4461 Senior Project I"
+    },
+    {
+      "quarter": "MATH 462",
+      "semester": "MATH 4462",
+      "page": 6,
+      "line": "MATH 462 Senior Project II MATH 4462 Senior Project II"
+    },
+    {
+      "quarter": "MATH 470",
+      "semester": "MATH 4470",
+      "page": 6,
+      "line": "MATH 470 Selected Advanced Topics MATH 4470 Special Advanced Topics"
+    },
+    {
+      "quarter": "MATH 483",
+      "semester": "MATH 4202",
+      "page": 6,
+      "line": "MATH 483 Abstract Algebra III MATH 4202 Abstract Algebra II"
+    },
+    {
+      "quarter": "PHYS 142",
+      "semester": "NONE",
+      "page": 6,
+      "line": "PHYS 142 General Physics II PHYS 142 No semester equivalent-Units applied to List A"
+    },
+    {
+      "quarter": "PHYS 143",
+      "semester": "PHYS 1143",
+      "page": 6,
+      "line": "PHYS 143 General Physics III PHYS 1143 General Physics III"
+    },
+    {
+      "quarter": "PHYS 305",
+      "semester": "PHYS 3305",
+      "page": 6,
+      "line": "PHYS 305 Classical Mechanics I PHYS 3305 Classical Mechanics I"
+    },
+    {
+      "quarter": "STAT 425",
+      "semester": "STAT 4610",
+      "page": 6,
+      "line": "STAT 425 Probability Theory STAT 4610 Probability Theory"
+    },
+    {
+      "quarter": "MATH 410",
+      "semester": "MATH 3301",
+      "page": 7,
+      "line": "MATH 410 Complex Analysis I MATH 3301 Complex Analysis"
+    },
+    {
+      "quarter": "MATH 413",
+      "semester": "NONE",
+      "page": 7,
+      "line": "MATH 413 Introduction to Analysis II Units applied to LIst A"
+    },
+    {
+      "quarter": "MATH 440",
+      "semester": "MATH 4541",
+      "page": 7,
+      "line": "MATH 440 Topology I MATH 4541 Introduction to Topology"
+    },
+    {
+      "quarter": "MATH 482",
+      "semester": "NONE",
+      "page": 7,
+      "line": "MATH 482 Abstract Algebra II Units applied to List A"
+    },
+    {
+      "quarter": "MATH 406",
+      "semester": "NONE",
+      "page": 7,
+      "line": "MATH 406 Linear Algebra III No semester equivalent -Units applied to List A"
+    },
+    {
+      "quarter": "MATH 411",
+      "semester": "NONE",
+      "page": 7,
+      "line": "MATH 411 Complex Analysis II No semester equivalent -Units applied to List A"
+    },
+    {
+      "quarter": "MATH 414",
+      "semester": "MATH 4265",
+      "page": 7,
+      "line": "MATH 414 Introduction to Analysis III MATH 4265 Real Analysis II"
+    },
+    {
+      "quarter": "MATH 435",
+      "semester": "MATH 4052",
+      "page": 7,
+      "line": "MATH 435 Discrete Mathematics with Applications I MATH 4052 Combinatorics II"
+    },
+    {
+      "quarter": "MATH 483",
+      "semester": "MATH 4202",
+      "page": 7,
+      "line": "MATH 483 Abstract Algebra III MATH 4202 Abstract Algebra II"
+    },
+    {
+      "quarter": "MATH 350",
+      "semester": "MATH 3681",
+      "page": 7,
+      "line": "MATH 350 Mathematical Software MATH 3681 Mathematical Programming"
+    },
+    {
+      "quarter": "STAT 301",
+      "semester": "STAT 1510",
+      "page": 7,
+      "line": "STAT 301 Statistics I STAT 1510 Statistics I"
+    },
+    {
+      "quarter": "STAT 305",
+      "semester": "STAT 2610",
+      "page": 7,
+      "line": "STAT 305 Intro to Probability and Simulation STAT 2610 Intro to Probability and Simulation"
+    },
+    {
+      "quarter": "MATH 304",
+      "semester": "NONE",
+      "page": 7,
+      "line": "MATH 304 Vector Analysis No semester equivalent-Units applied to List A"
+    },
+    {
+      "quarter": "MATH 335",
+      "semester": "MATH 3055",
+      "page": 7,
+      "line": "MATH 335 Graph Theory MATH 3055 Graph Theory"
+    },
+    {
+      "quarter": "MATH 341",
+      "semester": "MATH 3111",
+      "page": 7,
+      "line": "MATH 341 Theory of Numbers MATH 3111 Number Theory"
+    },
+    {
+      "quarter": "MATH 344",
+      "semester": "MATH 3351",
+      "page": 7,
+      "line": "MATH 344 Linear Analysis II MATH 3351 Diff. Equations & Bound. Value Prob."
+    },
+    {
+      "quarter": "MATH 350",
+      "semester": "MATH 3681",
+      "page": 7,
+      "line": "MATH 350 Mathematical Software MATH 3681 Mathematical Programming"
+    },
+    {
+      "quarter": "MATH 404",
+      "semester": "MATH 4531",
+      "page": 7,
+      "line": "MATH 404 Intro to Differential Geometry MATH 4531 Differential Geometry"
+    },
+    {
+      "quarter": "MATH 406",
+      "semester": "NONE",
+      "page": 7,
+      "line": "MATH 406 Linear Algebra III No semester equivalent -Units applied to List A"
+    },
+    {
+      "quarter": "MATH 411",
+      "semester": "NONE",
+      "page": 7,
+      "line": "MATH 411 Complex Analysis II No semester equivalent -Units applied to List A"
+    },
+    {
+      "quarter": "MATH 414",
+      "semester": "MATH 4265",
+      "page": 7,
+      "line": "MATH 414 Introduction to Analysis III MATH 4265 Real Analysis II"
+    },
+    {
+      "quarter": "MATH 416",
+      "semester": "MATH 4342",
+      "page": 7,
+      "line": "MATH 416 Differential Equations II MATH 4342 Nonlinear Dynamical Systems"
+    },
+    {
+      "quarter": "MATH 418",
+      "semester": "MATH 4352",
+      "page": 7,
+      "line": "MATH 418 Partial Differential Equations MATH 4352 Partial Differential Equations"
+    },
+    {
+      "quarter": "MATH 435",
+      "semester": "MATH 4052",
+      "page": 7,
+      "line": "MATH 435 Discrete Mathematics with Applications I MATH 4052 Combinatorics II"
+    },
+    {
+      "quarter": "MATH 437",
+      "semester": "MATH 4911",
+      "page": 7,
+      "line": "MATH 437 Game Theory MATH 4911 Game Theory"
+    },
+    {
+      "quarter": "MATH 451",
+      "semester": "MATH 3651",
+      "page": 7,
+      "line": "MATH 451 Numerical Analysis I MATH 3651 Intro to Numerical Analysis"
+    },
+    {
+      "quarter": "MATH 452",
+      "semester": "MATH 4652",
+      "page": 7,
+      "line": "MATH 452 Numerical Analysis II MATH 4652 Numerical Differential Equations"
+    },
+    {
+      "quarter": "MATH 453",
+      "semester": "MATH 4653",
+      "page": 7,
+      "line": "MATH 453 Numerical Optimization MATH 4653 Numerical Optimization"
+    },
+    {
+      "quarter": "MATH 470",
+      "semester": "MATH 4470",
+      "page": 7,
+      "line": "MATH 470 Selected Advanced Topics MATH 4470 Special Advanced Topics"
+    },
+    {
+      "quarter": "MATH 475",
+      "semester": "MATH 4981",
+      "page": 7,
+      "line": "MATH 475 Advanced Topics in Mathematics MATH 4981 Advanced Topics in Mathematics"
+    },
+    {
+      "quarter": "MATH 483",
+      "semester": "MATH 4202",
+      "page": 7,
+      "line": "MATH 483 Abstract Algebra III MATH 4202 Abstract Algebra II"
+    },
+    {
+      "quarter": "MATH 531",
+      "semester": "NONE",
+      "page": 7,
+      "line": "MATH 531 Discrete Mathematics with Applications II No semester equivalent - Units applied to List A"
+    },
+    {
+      "quarter": "MATH 541",
+      "semester": "MATH 5542",
+      "page": 7,
+      "line": "MATH 541 Topology II MATH 5542 Topology"
+    },
+    {
+      "quarter": "STAT 425",
+      "semester": "STAT 4610",
+      "page": 7,
+      "line": "STAT 425 Probability Theory STAT 4610 Probability Theory"
+    },
+    {
+      "quarter": "MATH 304",
+      "semester": "NONE",
+      "page": 8,
+      "line": "MATH 304 Vector Analysis No semester equivalent Units applied to List A"
+    },
+    {
+      "quarter": "MATH 410",
+      "semester": "MATH 3301",
+      "page": 8,
+      "line": "MATH 410 Complex Analysis I MATH 3301 Complex Analysis"
+    },
+    {
+      "quarter": "MATH 413",
+      "semester": "NONE",
+      "page": 8,
+      "line": "MATH 413 Introduction to Analysis II No semester equivalent Units applied to List A"
+    },
+    {
+      "quarter": "MATH 416",
+      "semester": "MATH 4342",
+      "page": 8,
+      "line": "MATH 416 Differential Equations II MATH 4342 Nonlinear Dynamical Systems"
+    },
+    {
+      "quarter": "MATH 418",
+      "semester": "MATH 4352",
+      "page": 8,
+      "line": "MATH 418 Partial Differential Equations MATH 4352 Partial Differential Equations"
+    },
+    {
+      "quarter": "MATH 451",
+      "semester": "MATH 3651",
+      "page": 8,
+      "line": "MATH 451 Numerical Analysis I MATH 3651 Intro to Numerical Analysis"
+    },
+    {
+      "quarter": "MATH 335",
+      "semester": "MATH 3055",
+      "page": 8,
+      "line": "MATH 335 MATH 3055"
+    },
+    {
+      "quarter": "MATH 341",
+      "semester": "MATH 3111",
+      "page": 8,
+      "line": "MATH 341 MATH 3111"
+    },
+    {
+      "quarter": "MATH 406",
+      "semester": "NONE",
+      "page": 8,
+      "line": "MATH 406 No semester equivalent-Units applied to List A"
+    },
+    {
+      "quarter": "MATH 411",
+      "semester": "NONE",
+      "page": 8,
+      "line": "MATH 411 No semester equivalent-Units applied to List A"
+    },
+    {
+      "quarter": "MATH 414",
+      "semester": "MATH 4265",
+      "page": 8,
+      "line": "MATH 414 MATH 4265"
+    },
+    {
+      "quarter": "MATH 416",
+      "semester": "MATH 4342",
+      "page": 8,
+      "line": "MATH 416 MATH 4342"
+    },
+    {
+      "quarter": "MATH 418",
+      "semester": "MATH 4352",
+      "page": 8,
+      "line": "MATH 418 MATH 4352"
+    },
+    {
+      "quarter": "MATH 435",
+      "semester": "MATH 4052",
+      "page": 8,
+      "line": "MATH 435 MATH 4052"
+    },
+    {
+      "quarter": "MATH 437",
+      "semester": "MATH 4911",
+      "page": 8,
+      "line": "MATH 437 MATH 4911"
+    },
+    {
+      "quarter": "MATH 452",
+      "semester": "MATH 4652",
+      "page": 8,
+      "line": "MATH 452 MATH 4652"
+    },
+    {
+      "quarter": "MATH 453",
+      "semester": "MATH 4653",
+      "page": 8,
+      "line": "MATH 453 MATH 4653"
+    },
+    {
+      "quarter": "MATH 460",
+      "semester": "MATH 4464",
+      "page": 8,
+      "line": "MATH 460 MATH 4464"
+    },
+    {
+      "quarter": "MATH 461",
+      "semester": "MATH 4461",
+      "page": 8,
+      "line": "MATH 461 MATH 4461"
+    },
+    {
+      "quarter": "MATH 462",
+      "semester": "MATH 4462",
+      "page": 8,
+      "line": "MATH 462 MATH 4462"
+    },
+    {
+      "quarter": "MATH 476",
+      "semester": "MATH 4982",
+      "page": 8,
+      "line": "MATH 476 MATH 4982"
+    },
+    {
+      "quarter": "MATH 482",
+      "semester": "NONE",
+      "page": 8,
+      "line": "MATH 482 No semester equivalent-Units applied to List A"
+    },
+    {
+      "quarter": "MATH 483",
+      "semester": "MATH 4202",
+      "page": 8,
+      "line": "MATH 483 MATH 4202"
+    },
+    {
+      "quarter": "DATA 301",
+      "semester": "DATA 3301",
+      "page": 9,
+      "line": "DATA 301 DATA 3301"
+    },
+    {
+      "quarter": "DATA 401",
+      "semester": "DATA 4401",
+      "page": 9,
+      "line": "DATA 401 DATA 4401"
+    },
+    {
+      "quarter": "MATH 335",
+      "semester": "MATH 3055",
+      "page": 9,
+      "line": "MATH 335 MATH 3055"
+    },
+    {
+      "quarter": "DATA 403",
+      "semester": "NONE",
+      "page": 9,
+      "line": "DATA 403 No semester equivalent-Units applied to List A"
+    },
+    {
+      "quarter": "MATH 453",
+      "semester": "MATH 4653",
+      "page": 9,
+      "line": "MATH 453 MATH 4653"
+    },
+    {
+      "quarter": "MATH 435",
+      "semester": "MATH 4052",
+      "page": 9,
+      "line": "MATH 435 MATH 4052"
+    },
+    {
+      "quarter": "ASTR 301",
+      "semester": "ASTR 3301",
+      "page": 9,
+      "line": "ASTR 301 ASTR 3301"
+    },
+    {
+      "quarter": "ASTR 302",
+      "semester": "NONE",
+      "page": 9,
+      "line": "ASTR 302 No semester equivalent -Units applied to List A"
+    },
+    {
+      "quarter": "ASTR 326",
+      "semester": "ASTR 3302",
+      "page": 9,
+      "line": "ASTR 326 ASTR 3302"
+    },
+    {
+      "quarter": "PHYS 142",
+      "semester": "NONE",
+      "page": 9,
+      "line": "PHYS 142 No semester equivalent -Units applied to List A"
+    },
+    {
+      "quarter": "PHYS 143",
+      "semester": "PHYS 1143",
+      "page": 9,
+      "line": "PHYS 143 PHYS 1143"
+    },
+    {
+      "quarter": "PHYS 211",
+      "semester": "PHYS 2111",
+      "page": 9,
+      "line": "PHYS 211 PHYS 2111"
+    },
+    {
+      "quarter": "PHYS 301",
+      "semester": "PHYS 3301",
+      "page": 9,
+      "line": "PHYS 301 PHYS 3301"
+    },
+    {
+      "quarter": "PHYS 305",
+      "semester": "PHYS 3305",
+      "page": 9,
+      "line": "PHYS 305 PHYS 3305"
+    },
+    {
+      "quarter": "PHYS 306",
+      "semester": "PHYS 3306",
+      "page": 9,
+      "line": "PHYS 306 PHYS 3306"
+    },
+    {
+      "quarter": "PHYS 313",
+      "semester": "NONE",
+      "page": 9,
+      "line": "PHYS 313 No semester equivalent -Units applied to List A"
+    },
+    {
+      "quarter": "PHYS 314",
+      "semester": "PHYS 3314",
+      "page": 9,
+      "line": "PHYS 314 PHYS 3314"
+    },
+    {
+      "quarter": "PHYS 318",
+      "semester": "NONE",
+      "page": 9,
+      "line": "PHYS 318 No semester equivalent -Units applied to List A"
+    },
+    {
+      "quarter": "PHYS 323",
+      "semester": "PHYS 3323",
+      "page": 9,
+      "line": "PHYS 323 PHYS 3323"
+    },
+    {
+      "quarter": "PHYS 345",
+      "semester": "PHYS 3345",
+      "page": 9,
+      "line": "PHYS 345 PHYS 3345"
+    },
+    {
+      "quarter": "PHYS 405",
+      "semester": "PHYS 4405",
+      "page": 9,
+      "line": "PHYS 405 PHYS 4405"
+    },
+    {
+      "quarter": "PHYS 408",
+      "semester": "PHYS 4408",
+      "page": 9,
+      "line": "PHYS 408 PHYS 4408"
+    },
+    {
+      "quarter": "PHYS 425",
+      "semester": "PHYS 4425",
+      "page": 9,
+      "line": "PHYS 425 PHYS 4425"
+    },
+    {
+      "quarter": "PHYS 428",
+      "semester": "PHYS 4428",
+      "page": 9,
+      "line": "PHYS 428 PHYS 4428"
+    },
+    {
+      "quarter": "STAT 302",
+      "semester": "STAT 3520",
+      "page": 9,
+      "line": "STAT 302 STAT 3520"
+    },
+    {
+      "quarter": "STAT 305",
+      "semester": "STAT 2610",
+      "page": 9,
+      "line": "STAT 305 STAT 2610"
+    },
+    {
+      "quarter": "STAT 323",
+      "semester": "STAT 3540",
+      "page": 9,
+      "line": "STAT 323 STAT 3540"
+    },
+    {
+      "quarter": "STAT 330",
+      "semester": "STAT 3800",
+      "page": 9,
+      "line": "STAT 330 STAT 3800"
+    },
+    {
+      "quarter": "STAT 331",
+      "semester": "STAT 1810",
+      "page": 9,
+      "line": "STAT 331 STAT 1810"
+    },
+    {
+      "quarter": "STAT 334",
+      "semester": "STAT 3530",
+      "page": 9,
+      "line": "STAT 334 STAT 3530"
+    },
+    {
+      "quarter": "STAT 416",
+      "semester": "STAT 4760",
+      "page": 9,
+      "line": "STAT 416 STAT 4760"
+    },
+    {
+      "quarter": "STAT 417",
+      "semester": "STAT 4770",
+      "page": 9,
+      "line": "STAT 417 STAT 4770"
+    },
+    {
+      "quarter": "STAT 418",
+      "semester": "STAT 4780",
+      "page": 9,
+      "line": "STAT 418 STAT 4780"
+    },
+    {
+      "quarter": "STAT 419",
+      "semester": "STAT 4790",
+      "page": 9,
+      "line": "STAT 419 STAT 4790"
+    },
+    {
+      "quarter": "STAT 421",
+      "semester": "NONE",
+      "page": 9,
+      "line": "STAT 421 No semester equivalent-Units applied to List A"
+    },
+    {
+      "quarter": "STAT 423",
+      "semester": "NONE",
+      "page": 9,
+      "line": "STAT 423 No semester equivalent -Units applied to List A"
+    },
+    {
+      "quarter": "STAT 425",
+      "semester": "STAT 4610",
+      "page": 9,
+      "line": "STAT 425 STAT 4610"
+    },
+    {
+      "quarter": "STAT 426",
+      "semester": "STAT 4620",
+      "page": 9,
+      "line": "STAT 426 STAT 4620"
+    },
+    {
+      "quarter": "STAT 427",
+      "semester": "NONE",
+      "page": 9,
+      "line": "STAT 427 No semester equivalent - Units applied to List A"
+    },
+    {
+      "quarter": "CSC 202",
+      "semester": "CSC 2001",
+      "page": 10,
+      "line": "CSC 202 CSC 2001"
+    },
+    {
+      "quarter": "CSC 203",
+      "semester": "NONE",
+      "page": 10,
+      "line": "CSC 203 No semester equivalent-Units applied to List A"
+    },
+    {
+      "quarter": "CSC 225",
+      "semester": "CSC 2300",
+      "page": 10,
+      "line": "CSC 225 CSC 2300"
+    },
+    {
+      "quarter": "CPE 345",
+      "semester": "CPE 3345",
+      "page": 10,
+      "line": "CPE 345 CPE 3345"
+    },
+    {
+      "quarter": "CSC 349",
+      "semester": "CSC 3449",
+      "page": 10,
+      "line": "CSC 349 CSC 3449"
+    },
+    {
+      "quarter": "CSC 357",
+      "semester": "CSC 2050",
+      "page": 10,
+      "line": "CSC 357 CSC 2050"
+    },
+    {
+      "quarter": "CSC 365",
+      "semester": "CSC 3665",
+      "page": 10,
+      "line": "CSC 365 CSC 3665"
+    },
+    {
+      "quarter": "CSC 448",
+      "semester": "CSC 4448",
+      "page": 10,
+      "line": "CSC 448 CSC 4448"
+    },
+    {
+      "quarter": "ME 211",
+      "semester": "ME 2210",
+      "page": 10,
+      "line": "ME 211 ME 2210"
+    },
+    {
+      "quarter": "ME 302",
+      "semester": "NONE",
+      "page": 10,
+      "line": "ME 302 No semester equivalent -Units applied to List A"
+    },
+    {
+      "quarter": "ME 341",
+      "semester": "ME 3341",
+      "page": 10,
+      "line": "ME 341 ME 3341"
+    },
+    {
+      "quarter": "ME 212",
+      "semester": "ME 2212",
+      "page": 10,
+      "line": "ME 212 ME 2212"
+    },
+    {
+      "quarter": "ME 326",
+      "semester": "ME 3313",
+      "page": 10,
+      "line": "ME 326 ME 3313"
+    },
+    {
+      "quarter": "ECON 311",
+      "semester": "ECON 3030",
+      "page": 10,
+      "line": "ECON 311 ECON 3030"
+    },
+    {
+      "quarter": "ECON 312",
+      "semester": "ECON 3050",
+      "page": 10,
+      "line": "ECON 312 ECON 3050"
+    },
+    {
+      "quarter": "ECON 313",
+      "semester": "ECON 3040",
+      "page": 10,
+      "line": "ECON 313 ECON 3040"
+    },
+    {
+      "quarter": "ECON 403",
+      "semester": "ECON 4031",
+      "page": 10,
+      "line": "ECON 403 ECON 4031"
+    },
+    {
+      "quarter": "MATH 248",
+      "semester": "MATH 2031",
+      "page": null,
+      "line": "page 1: 'MATH 2031 Transition to Advanced Mathematics' is printed above the quarter title"
+    },
+    {
+      "quarter": "MATH 300",
+      "semester": "MATH 3971",
+      "page": null,
+      "line": "page 5: 'MATH 3971 Technology in Mathematics Education' is printed above the quarter title"
+    }
+  ]
+}
