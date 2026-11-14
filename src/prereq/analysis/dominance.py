@@ -240,6 +240,7 @@ def analyse(graph, requirements):
             [len([x for x in reachable if x != c and c in dom[x]]) for c in sorted(deg_relevant)]),
     }
     return {
+        "partial_parses": sum(1 for n in graph["nodes"] if n.get("parse") == "partial"),
         "essential": essential,
         "hidden_essential": sorted(set(essential) - listed),
         "stats": stats,
@@ -348,12 +349,13 @@ def write_report(res, top=15):
         "",
         "## Why the conventional metrics mislead here",
         "",
-        "1. **The flat graph turns every OR into an AND.** Betweenness and articulation points run on a graph "
-        "where any course mentioned in a requirement is an edge. \"MATH 1262 or MATH 1265\" becomes two edges, "
-        "and paths through either count, although a student needs only one. "
-        f"So MATH 1262 ranks #{rows['MATH 1262']['betweenness_rank']} by betweenness and is an articulation point, "
-        f"yet it dominates {rows['MATH 1262']['dominates']} courses: every course after it also accepts "
-        "MATH 1263 or MATH 1265.",
+        "1. **Centrality measures importance to the whole catalog, not to this degree.** Betweenness and "
+        "articulation points run on the flat graph of every scraped department, where any course mentioned in a "
+        "requirement is an edge, AND or OR alike. "
+        f"MATH 1262 ranks #{rows['MATH 1262']['betweenness_rank']} by betweenness and is an articulation point; across "
+        f"the catalog it really does block {rows['MATH 1262']['dominates']} courses (mostly engineering). Yet it is "
+        f"{'on' if rows['MATH 1262']['essential'] else 'not on'} every path to the CS degree, because the CS support "
+        "courses accept the other calculus track (MATH 1264 and MATH 1265), an OR that the flat graph cannot see.",
         "2. **Betweenness measures being in the middle, not being needed.** It counts how often a course lies "
         "strictly between two others. Required courses at the start or end of a chain score zero: "
         f"{', '.join(zero_b)} are on every path to the degree and have betweenness 0.",
@@ -364,12 +366,13 @@ def write_report(res, top=15):
         "splits the undirected catalog graph, which mostly means it is the only link to some elective leaf. "
         f"{st['articulation_total']} catalog courses are articulation points; {st['articulation_hits']} are essential.",
         "5. **Dominance answers the advising question directly:** \"can I graduate without this course?\" "
-        "Its weight (how many courses become impossible without it) also orders the bottlenecks differently: "
-        "CSC 1001 dominates more courses than CSC 2001, though betweenness ranks CSC 2001 first.",
+        "Its weight (how many courses become impossible without it) ranks the courses that are both unavoidable "
+        "and far-reaching: " + ", ".join(f"{c} ({rows[c]['dominates']})" for c in sorted(
+            (c for c in res["essential"] if c in rows), key=lambda c: -rows[c]["dominates"])[:4]) + ".",
         "",
-        "Limitations: one degree (BS CS, general curriculum); 12 requirement strings were parsed only partially, "
-        "so a few courses may look more bypassable than they are; placement, GE and standing are treated as "
-        "always reachable.",
+        f"Limitations: one degree (BS CS, general curriculum); {res['partial_parses']} requirement strings in the "
+        "catalog were parsed only partially, so a few courses may look more bypassable than they are; placement, "
+        "GE and standing are treated as always reachable.",
     ]
     OUT_MD.parent.mkdir(parents=True, exist_ok=True)
     OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")

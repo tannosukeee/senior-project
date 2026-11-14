@@ -1,0 +1,5 @@
+{
+  "_comment": "Optional per-course pass rates for the simulator (0-1). Rename to pass_rates.json to use. Courses not listed get BASE_PASS.",
+  "MATH 1261": 0.80,
+  "CSC 2001": 0.85
+}

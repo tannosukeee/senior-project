@@ -1,0 +1,481 @@
+"""Agent-based cohort simulation of student trajectories, and structural features per student-term.
+
+Each agent is one student starting from zero in a major (general curriculum). Every term the agent
+  1. recomputes the CPM for its own state (what it has passed, its class standing),
+  2. picks courses it is eligible for and that are offered that season (F/SP, SU optional),
+     lowest float first, until the unit cap,
+  3. passes each course with its own probability (course pass rate, shifted by the agent's ability),
+  4. earns units for what it passed; class standing follows units (30 per level).
+It stops when every non-elective requirement group is satisfied, or after MAX_TERMS.
+
+Pass rates: there is no grade data, so every course gets BASE_PASS unless data/raw/pass_rates.json
+gives its own rate ({"MATH 1261": 0.78, ...}). Agent ability a ~ Normal(0, ABILITY_SD) shifts every
+pass rate on the logit scale, so some students fail more than others. The rates are an assumption;
+the sensitivity table varies BASE_PASS.
+
+Structural features, recorded at the start of every term (input for a later predictive model):
+  remaining_float     terms of slack before the nominal 8-semester finish:
+                      (8 - terms used) - CPM minimum terms still needed. Negative = already late.
+  critical_done_frac  share of the major's critical courses (longest chain + float-0 courses of a
+                      new student) already passed.
+  dominator_depth     deepest dominance level reached: max over passed courses of the number of
+                      courses that dominate it (how far into the dominance order the student is).
+  blocked_downstream  remaining planned courses that are dominated by a course the student has
+                      failed and not yet passed (work that cannot start until the retake).
+Label: terms to degree, and late = more than 8 semesters.
+
+Run from the repo root (after build and programs):
+    PYTHONPATH=src python -m prereq.analysis.simulate            # all majors, default settings
+    PYTHONPATH=src python -m prereq.analysis.simulate CS 2000    # one major, cohort size
+
+Writes: data/processed/simulation.json, data/processed/features_<MAJOR>.csv, docs/analysis/simulation.md
+"""
+import csv
+import json
+import math
+import random
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+from statistics import mean
+
+from prereq.analysis.crossmajor import is_elective
+from prereq.analysis.dominance import UNSAT, Model, is_retired
+from prereq.analysis.q2s import transition_only
+
+GRAPH = Path("data/processed/graph.json")
+PROGRAMS = Path("data/processed/programs.json")
+PASS_RATES = Path("data/raw/pass_rates.json")
+OUT_JSON = Path("data/processed/simulation.json")
+OUT_MD = Path("docs/analysis/simulation.md")
+FEATURES = "data/processed/features_{}.csv"
+
+LEVELS = ["freshman", "sophomore", "junior", "senior", "graduate"]
+UNITS_PER_LEVEL = 30
+FULL_LOAD = 15                 # units a full term counts toward standing (as in the web app)
+NOMINAL_TERMS = 8
+MAX_TERMS = 16
+COHORT = 500
+BASE_PASS = 0.90
+ABILITY_SD = 0.5
+UNIT_CAP = 16
+SUMMERS = False
+SEED = 2026
+FEATURE_NAMES = ["remaining_float", "critical_done_frac", "dominator_depth", "blocked_downstream"]
+
+
+def units_of(node):
+    m = re.search(r"(\d+)", (node or {}).get("units") or "")
+    return int(m.group(1)) if m else 3
+
+
+def seasons_of(node):
+    term = (node or {}).get("term") or ""
+    s = [x.strip() for x in term.split(",") if x.strip() in ("F", "SP", "SU")]
+    return set(s) if s else {"F", "SP"}
+
+
+class Curriculum:
+    """Everything about one major that does not depend on the student."""
+
+    def __init__(self, graph, program, excluded):
+        self.byid = {n["id"]: n for n in graph["nodes"]}
+        self.out = defaultdict(list)
+        for e in graph["edges"]:
+            if e["type"] == "prereq":
+                self.out[e["source"]].append(e["target"])
+        groups = [g for g in program["groups"] if g["kind"] != "note" and g["options"]]
+        self.groups = [g for g in groups if not is_elective(g)]
+        self.excluded = excluded
+        self.name = program["name"]
+
+        model = Model(graph, {"groups": groups})
+        model.takeable = lambda c: not is_retired(c) and c not in excluded
+        self.dom = model.dominators()
+        self.dom_depth = {c: len(d) - 1 for c, d in self.dom.items() if d is not UNSAT and c != "DEGREE"}
+
+    def catalog(self, c):
+        return c in self.byid and self.byid[c]["kind"] == "catalog"
+
+    def usable(self, a):
+        leaf = a.get("leaf")
+        if leaf == "CONSENT":
+            return False
+        if leaf == "STANDING" and a.get("level") == "graduate":
+            return False
+        if leaf == "COURSE" and (a["code"] in self.excluded or not self.catalog(a["code"])):
+            return False
+        return True
+
+    def args(self, t):
+        if t["op"] == "OR" and any(self.usable(a) for a in t["args"]):
+            return [a for a in t["args"] if self.usable(a)]
+        return t["args"]
+
+    def tree(self, c):
+        return (self.byid.get(c) or {}).get("tree")
+
+
+class State:
+    """CPM for one student at one moment: what is passed, and the current standing level."""
+
+    def __init__(self, cur, done, level):
+        self.cur, self.done, self.level = cur, done, level
+        self.memo = {}
+
+    def steps(self, c):
+        if c in self.done:
+            return 0
+        if c in self.memo:
+            return self.memo[c]
+        self.memo[c] = math.inf
+        t = self.cur.tree(c)
+        self.memo[c] = 1 + (self.steps_tree(t) if t else 0)
+        return self.memo[c]
+
+    def steps_tree(self, t):
+        if "leaf" in t:
+            if t["leaf"] == "COURSE":
+                return self.steps(t["code"])
+            if t["leaf"] == "STANDING":
+                return max(0, LEVELS.index(t["level"]) - self.level) * 2
+            return 0
+        vals = [self.steps_tree(a) for a in self.cur.args(t)]
+        return max(vals) if t["op"] == "AND" else min(vals)
+
+    def satisfied(self, t):
+        if "leaf" in t:
+            if t["leaf"] == "COURSE":
+                return t["code"] in self.done
+            if t["leaf"] == "STANDING":
+                return self.level >= LEVELS.index(t["level"])
+            return True
+        a = self.cur.args(t)
+        return all(map(self.satisfied, a)) if t["op"] == "AND" else any(map(self.satisfied, a))
+
+    def used(self, t, out):
+        if "leaf" in t:
+            if t["leaf"] == "COURSE":
+                out.add(t["code"])
+            return out
+        a = self.cur.args(t)
+        if t["op"] == "AND":
+            for x in a:
+                self.used(x, out)
+            return out
+        return self.used(min(a, key=self.steps_tree), out)
+
+    def options(self, g):
+        known = [o for o in g["options"] if all(self.cur.catalog(c) or c in self.done for c in o)]
+        return known or g["options"]
+
+    def open_groups(self):
+        return [g for g in self.cur.groups if not any(all(c in self.done for c in o) for o in g["options"])]
+
+    def plan(self):
+        """Chosen option of every open group, plus prerequisites they still need."""
+        plan = set()
+        for g in self.open_groups():
+            best = min(self.options(g), key=lambda o: max(self.steps(c) for c in o))
+            plan |= {c for c in best if c not in self.done}
+        stack = list(plan)
+        while stack:
+            t = self.cur.tree(stack.pop())
+            if not t:
+                continue
+            for p in self.used(t, set()):
+                if p not in plan and p not in self.done and not is_retired(p) and p not in self.cur.excluded:
+                    plan.add(p)
+                    stack.append(p)
+        return plan
+
+    def floats(self, plan):
+        total = max([self.steps(c) for c in plan] or [0])
+        memo = {}
+
+        def latest(c):
+            if c in memo:
+                return memo[c]
+            v = total
+            for n in self.cur.out[c]:
+                t = self.cur.tree(n)
+                if n in plan and t and c in self.used(t, set()):
+                    v = min(v, latest(n) - 1)
+            memo[c] = v
+            return v
+
+        return total, {c: latest(c) - self.steps(c) for c in plan}
+
+
+def critical_set(cur):
+    """Critical courses of a new student: float 0, plus one longest chain ignoring standing."""
+    s = State(cur, set(), 0)
+    plan = s.plan()
+    _, fl = s.floats(plan)
+    crit = {c for c, v in fl.items() if v == 0}
+    chain_state = State(cur, set(), LEVELS.index("graduate"))      # standing never binds
+    c = max(sorted(plan), key=chain_state.steps)
+    while c:
+        crit.add(c)
+        t = cur.tree(c)
+        prev = [p for p in (chain_state.used(t, set()) if t else set())
+                if chain_state.steps(p) == chain_state.steps(c) - 1]
+        c = sorted(prev)[0] if prev else None
+    return crit
+
+
+def logit(p):
+    return math.log(p / (1 - p))
+
+
+def simulate_student(cur, crit, rates, rng, opts, writer, sid):
+    ability = rng.gauss(0, opts["ability_sd"])
+    done, failed_open, attempts = set(), set(), Counter()
+    level, earned, used_terms = 0, 0, 0
+    seasons = ["SP", "SU", "F"] if opts["summers"] else ["SP", "F"]
+    season_i = seasons.index("F") if "F" in seasons else 0
+    rows = []
+    while used_terms < MAX_TERMS:
+        state = State(cur, done, level)
+        if not state.open_groups():
+            break
+        season = seasons[season_i]
+        season_i = (season_i + 1) % len(seasons)
+        plan = state.plan()
+        total, fl = state.floats(plan)
+        regular = sum(1 for r in rows if r["season"] != "SU")
+        feat = {
+            "remaining_float": (NOMINAL_TERMS - regular) - total,
+            "critical_done_frac": round(len(crit & done) / len(crit), 3) if crit else 1.0,
+            "dominator_depth": max([cur.dom_depth.get(c, 0) for c in done] or [0]),
+            "blocked_downstream": sum(1 for c in plan
+                                      if any(f in (cur.dom.get(c) or set()) and f != c for f in failed_open)),
+        }
+        cap = opts["cap"] if season != "SU" else opts["cap"] // 2
+        ready = [c for c in plan if cur.catalog(c) or cur.tree(c) is None]
+        ready = [c for c in ready if season in seasons_of(cur.byid.get(c))
+                 and (not cur.tree(c) or state.satisfied(cur.tree(c)))]
+        ready.sort(key=lambda c: (fl.get(c, 99), len(seasons_of(cur.byid.get(c))),
+                                  -len(cur.out[c]), c))
+        taken, units = [], 0
+        for c in ready:
+            u = units_of(cur.byid.get(c))
+            if units + u <= cap or not taken:
+                taken.append(c)
+                units += u
+        lost = 0
+        for c in taken:
+            attempts[c] += 1
+            p = rates.get(c, opts["base_pass"])
+            p = 1 / (1 + math.exp(-(logit(p) + ability)))
+            if rng.random() < p:
+                done.add(c)
+                failed_open.discard(c)
+            else:
+                failed_open.add(c)
+                lost += units_of(cur.byid.get(c))
+        if season != "SU" or taken:
+            earned += max(0, min(cap, FULL_LOAD) - lost)
+            while earned >= UNITS_PER_LEVEL and level < len(LEVELS) - 2:
+                earned -= UNITS_PER_LEVEL
+                level += 1
+        used_terms += 1
+        rows.append({"student": sid, "term": used_terms, "season": season, **feat,
+                     "taken": len(taken), "failed": sum(1 for c in taken if c not in done)})
+    finished = not State(cur, done, level).open_groups()
+    terms = sum(1 for r in rows if r["season"] != "SU") if finished else None
+    for r in rows:
+        r["terms_to_degree"] = terms if terms is not None else ""
+        r["late"] = int(terms is None or terms > NOMINAL_TERMS)
+        if writer:
+            writer.writerow(r)
+    return {"terms": terms, "failed": [c for c, k in attempts.items() if k > 1 or c in failed_open],
+            "rows": rows}
+
+
+def auc(scores, labels):
+    """Probability that a random late student has a higher score than a random on-time one."""
+    pos = [s for s, y in zip(scores, labels) if y]
+    neg = [s for s, y in zip(scores, labels) if not y]
+    if not pos or not neg:
+        return None
+    wins = 0.0
+    neg_sorted = sorted(neg)
+    import bisect
+    for s in pos:
+        lo = bisect.bisect_left(neg_sorted, s)
+        hi = bisect.bisect_right(neg_sorted, s)
+        wins += lo + 0.5 * (hi - lo)
+    return round(wins / (len(pos) * len(neg)), 3)
+
+
+def run_major(graph, key, program, rates, opts, write_features=True):
+    excluded = transition_only(graph)
+    cur = Curriculum(graph, program, excluded)
+    crit = critical_set(cur)
+    rng = random.Random(f"{opts['seed']}-{key}-{opts['base_pass']}")
+    writer, fh = None, None
+    if write_features:
+        Path(FEATURES.format(key)).parent.mkdir(parents=True, exist_ok=True)
+        fh = open(FEATURES.format(key), "w", newline="", encoding="utf-8")
+        writer = csv.DictWriter(fh, fieldnames=["student", "term", "season", *FEATURE_NAMES, "taken",
+                                                "failed", "terms_to_degree", "late"])
+        writer.writeheader()
+    results = [simulate_student(cur, crit, rates, rng, opts, writer, i) for i in range(opts["cohort"])]
+    if fh:
+        fh.close()
+
+    # Deterministic plan (everyone passes): the same simulator with pass rate 1.
+    det = simulate_student(cur, crit, {}, random.Random(0), {**opts, "base_pass": 0.999999, "ability_sd": 0},
+                           None, -1)["terms"]
+    done_terms = [r["terms"] for r in results if r["terms"] is not None]
+    late = [r for r in results if r["terms"] is None or r["terms"] > NOMINAL_TERMS]
+
+    # Which failures cost the most: mean terms to degree of students who had to retake the course,
+    # minus the mean of those who did not (only courses failed by at least 10 students).
+    fin = [r for r in results if r["terms"] is not None]
+    failers = defaultdict(list)
+    for r in fin:
+        for c in set(r["failed"]):
+            failers[c].append(r["terms"])
+    all_terms = [r["terms"] for r in fin]
+    risky = []
+    for c, ts in failers.items():
+        if len(ts) >= 10:
+            others = [t for r, t in zip(fin, all_terms) if c not in set(r["failed"])]
+            if others:
+                risky.append((c, round(mean(ts) - mean(others), 2), len(ts)))
+    risky.sort(key=lambda x: (-x[1], x[0]))
+
+    # Feature AUCs at the start of term 3 (one year in), predicting late graduation.
+    snap = [r["rows"][2] for r in results if len(r["rows"]) > 2]
+    labels = [s["late"] for s in snap]
+    sign = {"remaining_float": -1, "critical_done_frac": -1, "dominator_depth": -1, "blocked_downstream": 1}
+    aucs = {f: auc([sign[f] * s[f] for s in snap], labels) for f in FEATURE_NAMES}
+    by_term = {}
+    for t in range(1, 7):
+        sn = [r["rows"][t] for r in results if len(r["rows"]) > t]
+        by_term[t + 1] = {f: auc([sign[f] * x[f] for x in sn], [x["late"] for x in sn]) for f in FEATURE_NAMES}
+
+    return {
+        "name": cur.name,
+        "cohort": len(results),
+        "deterministic_terms": det,
+        "mean_terms": round(mean(done_terms), 2) if done_terms else None,
+        "on_time": round(sum(1 for t in done_terms if t <= NOMINAL_TERMS) / len(results), 3),
+        "within_10": round(sum(1 for t in done_terms if t <= 10) / len(results), 3),
+        "not_finished": sum(1 for r in results if r["terms"] is None),
+        "distribution": dict(sorted(Counter(r["terms"] if r["terms"] is not None else f">{MAX_TERMS}"
+                                            for r in results).items(), key=lambda kv: str(kv[0]).zfill(3))),
+        "critical_courses": sorted(crit),
+        "riskiest_failures": risky[:8],
+        "feature_auc_term3": aucs,
+        "feature_auc_by_term": by_term,
+    }
+
+
+def default_opts(**kw):
+    return {"cohort": COHORT, "base_pass": BASE_PASS, "ability_sd": ABILITY_SD, "cap": UNIT_CAP,
+            "summers": SUMMERS, "seed": SEED, **kw}
+
+
+def write_report(res, sens, opts):
+    L = ["# Trajectory simulation and structural features", "",
+         f"Generated by `prereq.analysis.simulate`. Cohort of {opts['cohort']} students per major, starting from "
+         f"zero in fall, general curriculum. Pass rate {opts['base_pass']:.2f} for every course (no grade data; "
+         f"see assumptions), student ability sd {opts['ability_sd']} on the logit scale, unit cap {opts['cap']}, "
+         f"{'with' if opts['summers'] else 'no'} summer terms. Required courses only.", "",
+         "## Time to degree", "",
+         "| Major | Everyone passes | Mean (semesters) | On time (<= 8) | Within 10 | Not finished in 16 |",
+         "|---|---|---|---|---|---|"]
+    for k, r in res.items():
+        L.append(f"| {r['name']} | {r['deterministic_terms']} | {r['mean_terms']} | {r['on_time']:.0%} | "
+                 f"{r['within_10']:.0%} | {r['not_finished']} |")
+    L += ["", "## Which failures cost the most", "",
+          "Extra semesters to degree for students who had to retake a course, compared with students who did not "
+          "(courses failed by at least 10 simulated students; n = how many).", ""]
+    for k, r in res.items():
+        items = ", ".join(f"{c} (+{d}, n={n})" for c, d, n in r["riskiest_failures"][:5]) or "none"
+        L.append(f"- **{r['name']}**: {items}")
+    L += ["", "## Structural features as early-warning signals", "",
+          "AUC of each feature, measured at the start of the third semester, for predicting a late finish "
+          "(0.5 = no signal, 1.0 = perfect).", "",
+          "| Major | " + " | ".join(FEATURE_NAMES) + " |", "|---|" + "---|" * len(FEATURE_NAMES)]
+    for k, r in res.items():
+        L.append(f"| {r['name']} | " + " | ".join(str(r["feature_auc_term3"][f]) for f in FEATURE_NAMES) + " |")
+    cs = res.get("CS") or next(iter(res.values()))
+    L += ["", f"Same AUCs for {cs['name']}, by the semester at which the features are read:", "",
+          "| Start of semester | " + " | ".join(FEATURE_NAMES) + " |", "|---|" + "---|" * len(FEATURE_NAMES)]
+    for t, a in cs["feature_auc_by_term"].items():
+        L.append(f"| {t} | " + " | ".join(str(a[f]) for f in FEATURE_NAMES) + " |")
+    L += ["", "## Sensitivity to the pass rate (Computer Science)", "",
+          "| Pass rate | Mean (semesters) | On time | Within 10 |", "|---|---|---|---|"]
+    for p, r in sens.items():
+        L.append(f"| {p:.2f} | {r['mean_terms']} | {r['on_time']:.0%} | {r['within_10']:.0%} |")
+    zero = [r for r in res.values() if r["deterministic_terms"] == NOMINAL_TERMS and r["on_time"] < 0.25]
+    slack = [r for r in res.values() if r["on_time"] >= 0.9]
+    best = Counter(max(FEATURE_NAMES, key=lambda f: r["feature_auc_term3"][f] or 0) for r in res.values())
+    top_cost = [f"{r['name']} ({r['riskiest_failures'][0][0]}, +{r['riskiest_failures'][0][1]})"
+                for r in res.values() if r["riskiest_failures"]]
+    L += ["", "## Findings", "",
+          f"1. **No slack means almost nobody finishes on time.** {', '.join(r['name'] for r in zero)} need "
+          f"exactly {NOMINAL_TERMS} semesters even when every course is passed; at a {opts['base_pass']:.0%} pass "
+          f"rate only {min(r['on_time'] for r in zero):.0%} to {max(r['on_time'] for r in zero):.0%} of their "
+          f"students finish on time. Majors with slack ({', '.join(r['name'] for r in slack)}) absorb the same "
+          f"failure rate: {min(r['on_time'] for r in slack):.0%} or more finish on time.",
+          "2. **The most expensive failures are at the end of the chain, not the start.** The costliest retake "
+          f"in each major: {'; '.join(top_cost)}. Senior project sequences are offered once a year and have "
+          "nothing after them to overlap with, so a failure there costs a full year; an early failure can "
+          "usually be absorbed by reordering.",
+          f"3. **Remaining float is the strongest early-warning feature.** It has the highest AUC at the start of "
+          f"the third semester in {best.get('remaining_float', 0)} of {len(res)} majors, and its signal grows "
+          "through the second and third year. Dominator depth carries little signal early on: after one year "
+          "most students have reached the same depth.",
+          ]
+    L += ["", "## Assumptions and limitations", "",
+          "- **Pass rates are assumed, not measured.** There is no grade data in this project. Every course gets "
+          "the same base rate unless `data/raw/pass_rates.json` gives one; the sensitivity table shows how much "
+          "the conclusions move. With real per-course rates the same code gives calibrated answers.",
+          "- **The features are evaluated on simulated outcomes produced by the same structure they describe**, so "
+          "their AUCs show that the features carry the structural signal, not that they predict real students. "
+          "That needs real trajectories.",
+          "- Required courses only; GE and electives fill the rest of each term (a term counts as a full load of "
+          "up to 15 units toward standing; a failed course earns nothing).",
+          "- Students follow the advice of the tool (lowest float first) and never change major or take a term off.",
+          "- Course offerings follow the catalog's 'Term Typically Offered'; TBD means fall and spring.",
+          "- Generated feature tables: `data/processed/features_<MAJOR>.csv`, one row per student-term, "
+          "ready for a predictive model."]
+    OUT_MD.parent.mkdir(parents=True, exist_ok=True)
+    OUT_MD.write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+def main():
+    graph = json.loads(GRAPH.read_text(encoding="utf-8"))
+    programs = json.loads(PROGRAMS.read_text(encoding="utf-8"))
+    rates = json.loads(PASS_RATES.read_text(encoding="utf-8")) if PASS_RATES.exists() else {}
+    keys = [sys.argv[1]] if len(sys.argv) > 1 else list(programs)
+    opts = default_opts(cohort=int(sys.argv[2]) if len(sys.argv) > 2 else COHORT)
+
+    res = {}
+    for k in keys:
+        res[k] = run_major(graph, k, programs[k], rates, opts)
+        r = res[k]
+        print(f"{k:5} plan {r['deterministic_terms']}  mean {r['mean_terms']}  on time {r['on_time']:.0%}  "
+              f"within 10 {r['within_10']:.0%}  unfinished {r['not_finished']}  AUC {r['feature_auc_term3']}")
+    sens_key = "CS" if "CS" in programs else keys[0]
+    sens = {}
+    for p in (0.85, 0.90, 0.95, 0.98):
+        sens[p] = run_major(graph, sens_key, programs[sens_key], rates,
+                            default_opts(cohort=opts["cohort"], base_pass=p), write_features=False)
+    print("sensitivity:", {p: (r["mean_terms"], r["on_time"]) for p, r in sens.items()})
+
+    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
+    OUT_JSON.write_text(json.dumps({"options": opts, "results": res,
+                                    "sensitivity": {str(p): r for p, r in sens.items()}}, indent=2), encoding="utf-8")
+    write_report(res, sens, opts)
+    print(f"-> {OUT_JSON}, {OUT_MD}, {FEATURES.format('<MAJOR>')}")
+
+
+if __name__ == "__main__":
+    main()
