@@ -44,12 +44,8 @@
 
         #stage { display: grid; grid-template-rows: auto 1fr; min-width: 0; border-right: 1px solid #ccc; }
         #status { padding: 6px 10px; border-bottom: 1px solid #ddd; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
-        #status .spacer { flex: 1; }
         #graphBox { position: relative; min-height: 0; }
-        #cy, #graph3d, #labels3d { position: absolute; inset: 0; }
-        [hidden] { display: none !important; }
-        #labels3d { pointer-events: none; overflow: hidden; }
-        #labels3d span { position: absolute; transform: translate(-50%, 6px); font-size: 11px; white-space: nowrap; }
+        #cy { position: absolute; inset: 0; }
 
         .swatch i { display: inline-block; width: 9px; height: 9px; margin-right: 3px; }
 
@@ -110,13 +106,9 @@
                 <span id="hudCritical"></span>
                 <span id="hudProgress"></span>
                 <span id="hudCounts"></span>
-                <span class="spacer"></span>
-                <span>View: <button id="view2d">2D</button> <button id="view3d">3D</button></span>
             </div>
             <div id="graphBox">
                 <div id="cy"></div>
-                <div id="graph3d" hidden></div>
-                <div id="labels3d" hidden></div>
             </div>
         </div>
         <div id="side">
@@ -153,7 +145,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dagre/0.8.5/dagre.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/cytoscape-dagre@2.5.0/cytoscape-dagre.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/3d-force-graph@1.79.1/dist/3d-force-graph.min.js"></script>
     <script src="graph_data.js"></script>
     <script src="quarter_data.js"></script>
     <script src="requirements_data.js"></script>
@@ -853,7 +844,6 @@
             cy.getElementById(id).addClass("focus");
             showCourse(id, down);
             document.getElementById("search").value = id;
-            render3d();
         }
 
         function reset() {
@@ -862,7 +852,6 @@
             draw(inMajor);
             showOverview();
             document.getElementById("search").value = "";
-            render3d();
         }
 
         // ---------------- panel ----------------
@@ -1055,102 +1044,6 @@
             const top = Object.entries(bySubject).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([s]) => s);
             document.getElementById("major").innerHTML = `<option value="Degree">Your degree</option><option value="All">All courses</option>`
                 + top.map(s => `<option value="${s}">${s} only</option>`).join("");
-        }
-
-        // ---------------- 3D view ----------------
-        // The same visible courses and links as the 2D graph, as spheres layered top to bottom by
-        // prerequisite depth (dagMode "td"). Labels are HTML placed with graph2ScreenCoords.
-        const CRITICAL = "#dd2222";
-        let view3d = false, fg3d = null, nodes3d = new Map(), labelLoop = null, fitted3d = false;
-        const has3d = () => typeof ForceGraph3D === "function";
-
-        function data3d() {
-            const nodes = cy.nodes(":visible").map(n => {
-                const id = n.id();
-                const o = nodes3d.get(id) || { id };           // reuse the object: keeps its position
-                o.color = n.hasClass("critical") ? CRITICAL : n.data("color");
-                o.focus = n.hasClass("focus");
-                nodes3d.set(id, o);
-                return o;
-            });
-            const links = cy.edges(":visible").map(e => ({ source: e.source().id(), target: e.target().id(), critical: e.hasClass("critical") }));
-            return { nodes, links };
-        }
-
-        function render3d() {
-            if (!view3d || !has3d()) return;
-            const el = document.getElementById("graph3d");
-            if (!fg3d) {
-                fg3d = ForceGraph3D({ controlType: "orbit" })(el)
-                    .backgroundColor("rgba(0,0,0,0)")
-                    .showNavInfo(false)
-                    .dagMode("td").dagLevelDistance(70).onDagError(() => { })
-                    .cooldownTime(2500)
-                    .nodeRelSize(7).nodeVal(n => n.focus ? 4 : 1.5).nodeResolution(20)
-                    .nodeColor(n => n.color).nodeOpacity(1)
-                    .nodeLabel(n => n.id)
-                    .linkColor(l => l.critical ? CRITICAL : "#999999").linkOpacity(0.6)
-                    .linkWidth(l => l.critical ? 1.4 : 0.3)
-                    .linkDirectionalArrowLength(3.5).linkDirectionalArrowRelPos(1)
-                    .linkDirectionalParticles(l => l.critical ? 3 : 0).linkDirectionalParticleWidth(1.8)
-                    .linkDirectionalParticleColor(() => CRITICAL)
-                    .onNodeClick(n => focus(n.id))
-                    .onBackgroundClick(() => reset())
-                    .onEngineStop(() => { if (!fitted3d) { fit3d(500); fitted3d = true; } });
-                fg3d.d3Force("charge").strength(-160);      // spread courses apart so labels can be read
-            }
-            fitted3d = false;
-            fg3d.width(el.clientWidth).height(el.clientHeight).graphData(data3d());
-            setTimeout(() => { if (view3d && !fitted3d) fit3d(400); }, 700);   // early frame, refined on stop
-            buildLabels();
-        }
-
-        // Frame the courses tightly: the library's zoomToFit fits a bounding sphere and leaves the
-        // graph small, so place the camera from the box and the field of view instead.
-        function fit3d(ms) {
-            const box = fg3d.getGraphBbox();
-            if (!box) return;
-            const el = document.getElementById("graph3d");
-            const cam = fg3d.camera();
-            const half = Math.tan((cam.fov * Math.PI / 180) / 2);
-            const w = box.x[1] - box.x[0] + 60, h = box.y[1] - box.y[0] + 60;
-            const dist = Math.max(h / 2 / half, w / 2 / (half * (el.clientWidth / el.clientHeight)));
-            const c = { x: (box.x[0] + box.x[1]) / 2, y: (box.y[0] + box.y[1]) / 2, z: (box.z[0] + box.z[1]) / 2 };
-            fg3d.cameraPosition({ x: c.x, y: c.y, z: box.z[1] + dist }, c, ms);
-        }
-
-        function buildLabels() {
-            const box = document.getElementById("labels3d");
-            const nodes = fg3d.graphData().nodes;
-            // Labels only when they can be read; the tooltip still names every sphere.
-            box.innerHTML = nodes.length <= 90 ? nodes.map(n => `<span data-id="${n.id}">${n.id}</span>`).join("") : "";
-            const spans = [...box.children];
-            cancelAnimationFrame(labelLoop);
-            const tick = () => {
-                if (!view3d) return;
-                for (const s of spans) {
-                    const n = nodes3d.get(s.dataset.id);
-                    if (!n || n.x === undefined) continue;
-                    const p = fg3d.graph2ScreenCoords(n.x, n.y, n.z);
-                    s.style.left = p.x + "px";
-                    s.style.top = p.y + "px";
-                }
-                labelLoop = requestAnimationFrame(tick);
-            };
-            tick();
-        }
-
-        function setView(three) {
-            if (three && !has3d()) { document.getElementById("msg").textContent = "The 3D view could not load (no internet connection?)."; return; }
-            view3d = three;
-            document.getElementById("view2d").disabled = !three;
-            document.getElementById("view3d").disabled = three;
-            document.getElementById("cy").hidden = three;
-            document.getElementById("graph3d").hidden = !three;
-            document.getElementById("labels3d").hidden = !three;
-            if (three) render3d();
-            else { cancelAnimationFrame(labelLoop); if (fg3d) fg3d.pauseAnimation(); cy.resize(); cy.fit(cy.elements(":visible"), 48); }
-            if (three && fg3d) fg3d.resumeAnimation();
         }
 
         // ---------------- sign in and setup ----------------
@@ -1386,10 +1279,6 @@
         document.addEventListener("keydown", ev => {
             if (ev.key === "Escape" && !gate.hidden && gateMode === "account") hideGate();
         });
-        window.addEventListener("resize", () => {
-            if (fg3d && view3d) { const el = document.getElementById("graph3d"); fg3d.width(el.clientWidth).height(el.clientHeight); }
-        });
-        window.__fg3d = () => fg3d;   // for tests
 
         // ---------------- events ----------------
         cy.on("tap", "node", ev => focus(ev.target.id()));
@@ -1432,8 +1321,6 @@
         window.addEventListener("resize", () => { cy.resize(); cy.fit(cy.elements(":visible"), 30); });
 
         document.getElementById("accountBtn").addEventListener("click", () => signOut());
-        document.getElementById("view2d").addEventListener("click", () => setView(false));
-        document.getElementById("view3d").addEventListener("click", () => setView(true));
         document.getElementById("majorPick").addEventListener("change", ev => {
             me.major = ev.target.value;    // every analysis depends on the major: save and reload
             save();
@@ -1443,7 +1330,7 @@
         if (store.active && store.accounts[store.active]) startAccount(store.active, false); else showGate("login");
         // The graph is drawn on a canvas, so redraw the labels once the web font has loaded.
         if (document.fonts) document.fonts.ready.then(() => cy.style().update());
-        window.__viewer = { cy, focus, statusOf, buildPlan, floatTable, delayCosts, passTerm, startAccount, showGate, setView, get me() { return me; }, get store() { return store; } };
+        window.__viewer = { cy, focus, statusOf, buildPlan, floatTable, delayCosts, passTerm, startAccount, showGate, get me() { return me; }, get store() { return store; } };
     </script>
 </body>
 
