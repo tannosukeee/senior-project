@@ -12,7 +12,7 @@
             height: 100vh;
             display: grid;
             grid-template-rows: auto 1fr;
-            font: 13px/1.45 Verdana, Geneva, sans-serif;
+            font: 15px/1.4 "Times New Roman", Times, serif;
             color: #222;
             background: #fff;
         }
@@ -43,7 +43,7 @@
         #main { display: grid; grid-template-columns: 1fr 380px; min-height: 0; }
 
         #stage { display: grid; grid-template-rows: auto 1fr; min-width: 0; border-right: 1px solid #ccc; }
-        #status { padding: 6px 10px; border-bottom: 1px solid #ddd; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
+        #status { padding: 6px 10px; border-bottom: 1px solid #ddd; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
         #graphBox { position: relative; min-height: 0; }
         #cy { position: absolute; inset: 0; }
 
@@ -113,7 +113,7 @@
         </div>
         <div id="side">
             <div id="mine">
-                <h2>Courses you have completed</h2>
+                <h2>Courses taken</h2>
                 <div class="row">
                     <input id="addCourse" list="addCodes" placeholder="e.g. CSC 1001">
                     <button id="addBtn">Add</button>
@@ -703,7 +703,7 @@
             const r = buildPlan(opts);
             const regularTerms = r.terms.filter(t => t.season !== "SU").length;
             const starts = ["SP 2027", "F 2027", "SP 2028", "F 2028"];
-            let html = `<p><b>Term-by-term plan</b><br>
+            let html = `<p>
                 Start <select id="planStart">${starts.map(s => `<option value="${s}" ${s === opts.start ? "selected" : ""}>${SEASON_NAME[s.split(" ")[0]]} ${s.split(" ")[1]}</option>`).join("")}</select>
                 Units/term <input id="planCap" type="number" min="4" max="24" value="${opts.cap}" style="width:44px">
                 <label><input type="checkbox" id="planSummer" ${opts.summer ? "checked" : ""}> summers</label></p>`;
@@ -758,9 +758,7 @@
             if (r.unscheduled.length) {
                 html += `<p class="no">Could not schedule within ${r.terms.length} terms: ${r.unscheduled.join(", ")}</p>`;
             }
-            html += `<p class="grey">"fail +N": terms added to graduation if you fail that course once (click to try it; hover for the cause).<br>
-                Required courses only; the rest of each term is room for GE and electives.
-                Standing goes up every 30 units, counting each term as a full load of up to 15 units; a failed course earns no units.</p>`;
+            html += `<p class="grey">fail +N = extra terms if you fail it once. Required courses only.</p>`;
             return html;
         }
 
@@ -788,7 +786,7 @@
             style: [
                 {
                     selector: "node", style: {
-                        "label": "data(label)", "font-size": 11, "font-family": "Verdana, Geneva, sans-serif",
+                        "label": "data(label)", "font-size": 12, "font-family": "Times New Roman, Times, serif",
                         "color": "#222", "width": 12, "height": 12, "background-color": "data(color)",
                         "text-valign": "bottom", "text-margin-y": 3
                     }
@@ -915,7 +913,7 @@
             const count = s => cat.filter(id => statusOf(id) === s).length;
             let html = "";
             if (me.courses.length === 0) {
-                html += `<p class="empty">Add the courses you have completed above, and the suggestions, plan and critical path appear here.</p>`;
+                html += `<p class="empty">Add courses you have taken.</p>`;
             }
             const needed = neededCourses();
             const allOpen = G.nodes.filter(n => n.kind === "catalog" && statusOf(n.id) === "open").map(n => n.id);
@@ -945,16 +943,16 @@
 
             const items = ids => ids.length
                 ? `<ul class="courses">${ids.map(id => `<li class="${floats.get(id) === 0 ? "crit" : ""}">${link(id)} ${byId[id].title}<br><span class="grey">${reason(id)}</span></li>`).join("")}</ul>`
-                : `<p class="grey">None right now.</p>`;
+                : `<p class="grey">none</p>`;
             const section = (title, ids, open) =>
                 `<details class="section"${open ? " open" : ""}><summary>${title} <span class="count">${ids.length}</span></summary>${items(ids)}</details>`;
 
-            html += `<p class="lead">At least <span class="big">${total}</span> more term${total === 1 ? "" : "s"} to graduate, if every course were offered every term.</p>`;
-            html += section("Take next for your degree", required, true);
-            html += section("Technical electives you can take", electives, false);
-            html += section("Other courses you can take", others, false);
-            html += `<details class="section" open><summary>Term-by-term plan</summary>${planHtml()}</details>`;
-            html += `<details class="section"><summary>Degree progress</summary>${progressHtml()}</details>`;
+            html += `<p>Min. terms left: <b>${total}</b></p>`;
+            html += section("Take next", required, true);
+            html += section("Electives", electives, false);
+            html += section("Other courses", others, false);
+            html += `<details class="section" open><summary>Plan</summary>${planHtml()}</details>`;
+            html += `<details class="section"><summary>Progress</summary>${progressHtml()}</details>`;
             document.getElementById("panel").innerHTML = html;
         }
 
@@ -1018,8 +1016,7 @@
         function updateHud() {
             const { total, floats } = floatTable();
             const crit = [...floats.values()].filter(f => f === 0).length;
-            document.getElementById("hudCritical").innerHTML =
-                `Critical courses: <b>${crit}</b>. At least <b>${total}</b> ${total === 1 ? "term" : "terms"} left.`;
+            document.getElementById("hudCritical").innerHTML = `critical: ${crit} | min terms: ${total} |`;
             const cat = G.nodes.filter(n => n.kind === "catalog" && inMajor(n.id)).map(n => n.id);
             const count = s => cat.filter(id => statusOf(id) === s).length;
             const sw = (color, label, n) => `<span class="swatch"><i style="background:${color}"></i>${label} ${n}</span>`;
@@ -1029,7 +1026,7 @@
                  sw(COLOR.locked, "locked", count("locked")), sw(COLOR.done, "done", count("done") + count("past"))].join(" ");
             const groups = requiredGroups();
             const done = groups.filter(g => groupDone(g) === true).length;
-            document.getElementById("hudProgress").textContent = `Requirements done: ${done} of ${groups.length}.`;
+            document.getElementById("hudProgress").textContent = `requirements: ${done}/${groups.length} |`;
         }
 
         // Header and side panel: major names, and the subjects offered in "Show".
@@ -1068,16 +1065,16 @@
             if (gateMode === "account") return renderAccount();
             const recent = Object.entries(store.accounts).filter(([id]) => id !== SAMPLE_ID).slice(0, 4);
             gateCard.innerHTML = `
-                <h1>Course Planner: sign in</h1>
+                <h1>Sign in</h1>
                 <form id="loginForm" class="field" novalidate>
-                    <label for="email">Cal Poly email</label><br>
+                    <label for="email">Cal Poly email:</label><br>
                     <input type="email" id="email" placeholder="you@calpoly.edu" autocomplete="email" value="${loginMsg ? escapeHtml(lastEmail) : ""}">
                     <button type="submit">Continue</button>
                     ${loginMsg ? `<p class="no" role="alert">${loginMsg}</p>` : ""}
                 </form>
-                ${recent.length ? `<p>Used on this computer before: ${recent.map(([id, a]) => `<button data-account="${escapeHtml(id)}">${escapeHtml(a.name)}</button>`).join(" ")}</p>` : ""}
-                <p class="grey">There is no password. Your plan is only saved in this browser.</p>
-                <p><button data-act="sample">Use a sample student instead</button></p>`;
+                ${recent.length ? `<p>Recent: ${recent.map(([id, a]) => `<button data-account="${escapeHtml(id)}">${escapeHtml(a.name)}</button>`).join(" ")}</p>` : ""}
+                <p class="grey">(no password, your plan is saved in this browser only)</p>
+                <p><button data-act="sample">Sample student</button></p>`;
             const box = gateCard.querySelector("#email");
             if (box) box.focus();
         }
@@ -1087,9 +1084,9 @@
         function signIn(raw) {
             const email = raw.trim().toLowerCase();
             lastEmail = raw;
-            if (!email) { loginMsg = "Type your Cal Poly email."; return renderGate(); }
+            if (!email) { loginMsg = "Enter your email."; return renderGate(); }
             if (!EMAIL_RE.test(email)) {
-                loginMsg = email.includes("@") ? "Use your @calpoly.edu email." : "That is not an email address. Use your @calpoly.edu email.";
+                loginMsg = email.includes("@") ? "Must be a @calpoly.edu email." : "Must be a @calpoly.edu email.";
                 return renderGate();
             }
             loginMsg = "";
@@ -1109,7 +1106,7 @@
         const STEPS = 5;
         function renderWizard() {
             const w = wizard;
-            const head = `<p class="grey">Step ${w.step} of ${STEPS} (${escapeHtml(w.email)})</p>`;
+            const head = `<p class="grey">${w.step}/${STEPS}</p>`;
             const nav = (next, label = "Next") => `<div class="nav">
                 <button data-act="${w.step === 1 ? "cancelWizard" : "wizardBack"}">${w.step === 1 ? "Cancel" : "Back"}</button>
                 <button data-act="${next}">${label}</button></div>`;
@@ -1117,20 +1114,18 @@
                 `<label><input type="radio" name="${name}" value="${v}" ${checked ? "checked" : ""}>${label}</label>`;
             let body;
             if (w.step === 1) {
-                body = `<h1>Your name</h1>
+                body = `<h1>Name</h1>
                     <div class="field"><input type="text" id="wzName" value="${escapeHtml(w.name)}" placeholder="Name" autocomplete="given-name"></div>
                     ${w.msg ? `<p class="no" role="alert">${w.msg}</p>` : ""}${nav("wizardNext")}`;
             } else if (w.step === 2) {
                 const codes = window.PROGRAMS ? Object.keys(PROGRAMS) : ["CS"];
                 body = `<h1>Major</h1>
-                    <p class="sub">Requirements come from the 2026-28 catalog. You can change this later.</p>
                     <div class="field"><div class="choices">${codes.map(c =>
                         radio("wzMajor", c, `${majorName(c)} (${c})`, w.major === c)).join("")}</div></div>
                     ${nav("wizardNext")}`;
             } else if (w.step === 3) {
                 body = `<h1>Catalog</h1>
-                    <p class="sub">If you started before Fall 2026, choose the quarter catalog: you can type your old course numbers
-                    and they are converted to their semester equivalents.</p>
+                    <p class="grey">(quarter = old numbers like CSC 202)</p>
                     <div class="field"><div class="choices">${radio("wzCatalog", "semester", "Semester 2026-28", w.catalog === "semester")}
                         ${radio("wzCatalog", "quarter", "Quarter 2022-26", w.catalog === "quarter")}</div></div>
                     ${nav("wizardNext")}`;
@@ -1141,9 +1136,9 @@
             } else {
                 const chips = w.courses.length
                     ? w.courses.map(c => `<span class="chip">${w.from[c] ? w.from[c] + " = " : ""}${c}<button class="x" data-wzrm="${c}" aria-label="Remove ${c}">x</button></span>`).join("")
-                    : `<span class="grey">None yet. You can also add courses later.</span>`;
-                body = `<h1>Courses you have completed</h1>
-                    ${w.imported && w.courses.length ? `<p class="sub">Filled in from the earlier version of this planner on this computer.</p>` : ""}
+                    : `<span class="grey">none yet</span>`;
+                body = `<h1>Courses taken</h1>
+                    ${w.imported && w.courses.length ? `<p class="grey">(from your old saved plan)</p>` : ""}
                     <div class="field"><div class="row-input">
                         <input type="text" id="wzCourse" list="wzCodes" placeholder="${w.catalog === "quarter" ? "e.g. CSC 202" : "e.g. CSC 2001"}" autocomplete="off">
                         <button data-act="wizardAdd">Add</button></div>
@@ -1259,7 +1254,7 @@
                 case "cancelWizard": wizard = null; return showGate("login");
                 case "wizardBack": wizard.step--; wizard.msg = ""; return renderWizard();
                 case "wizardNext":
-                    if (wizard.step === 1 && !wizard.name) { wizard.msg = "Type a name for your plan."; return renderWizard(); }
+                    if (wizard.step === 1 && !wizard.name) { wizard.msg = "Enter a name."; return renderWizard(); }
                     wizard.step++; wizard.msg = ""; return renderWizard();
                 case "wizardAdd": return wizardAdd();
                 case "wizardDone":
