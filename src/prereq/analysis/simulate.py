@@ -239,7 +239,10 @@ def logit(p):
     return math.log(p / (1 - p))
 
 
-def simulate_student(cur, crit, rates, rng, opts, writer, sid):
+def simulate_student(cur, crit, rates, rng, opts, writer, sid, states=None):
+    """One student, term by term. If `states` is a list, the student's state at the start of every
+    term (courses passed, failed and not yet retaken, standing level) is appended to it; the random
+    draws are the same either way."""
     ability = rng.gauss(0, opts["ability_sd"])
     done, failed_open, attempts = set(), set(), Counter()
     level, earned, used_terms = 0, 0, 0
@@ -251,6 +254,8 @@ def simulate_student(cur, crit, rates, rng, opts, writer, sid):
         state = State(cur, done, level)
         if not state.open_groups():
             break
+        if states is not None:
+            states.append({"done": set(done), "failed_open": set(failed_open), "level": level})
         season = seasons[season_i]
         season_i = (season_i + 1) % len(seasons)
         plan = state.plan()

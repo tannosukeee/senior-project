@@ -1,0 +1,403 @@
+{
+  "snapshot": 3,
+  "cohort": 1000,
+  "decision_rule": {
+    "min_gain": 0.01,
+    "wins": "2/3",
+    "p": 0.05
+  },
+  "hyperparameters": {
+    "hidden": 32,
+    "layers": 3,
+    "epochs": 120,
+    "patience": 15,
+    "batch": 64,
+    "lr": 0.003,
+    "weight_decay": 0.0001,
+    "val": 0.15,
+    "seeds": 3
+  },
+  "node_features": [
+    "passed",
+    "failed_pending",
+    "required",
+    "units",
+    "seasons",
+    "ready",
+    "offered_next"
+  ],
+  "majors": {
+    "CS": {
+      "students": 1000,
+      "late_rate": 0.156,
+      "nodes": 49,
+      "edges": 63,
+      "gnn_params": 11970
+    },
+    "SE": {
+      "students": 1000,
+      "late_rate": 0.309,
+      "nodes": 30,
+      "edges": 34,
+      "gnn_params": 11970
+    },
+    "CPE": {
+      "students": 1000,
+      "late_rate": 0.934,
+      "nodes": 44,
+      "edges": 51,
+      "gnn_params": 11970
+    },
+    "EE": {
+      "students": 1000,
+      "late_rate": 0.965,
+      "nodes": 49,
+      "edges": 56,
+      "gnn_params": 11970
+    },
+    "ME": {
+      "students": 1000,
+      "late_rate": 0.95,
+      "nodes": 52,
+      "edges": 79,
+      "gnn_params": 11970
+    },
+    "MATH": {
+      "students": 1000,
+      "late_rate": 0.057,
+      "nodes": 47,
+      "edges": 94,
+      "gnn_params": 11970
+    },
+    "STAT": {
+      "students": 1000,
+      "late_rate": 0.02,
+      "nodes": 50,
+      "edges": 130,
+      "gnn_params": 11970
+    },
+    "PHYS": {
+      "students": 1000,
+      "late_rate": 0.496,
+      "nodes": 51,
+      "edges": 89,
+      "gnn_params": 11970
+    }
+  },
+  "models": {
+    "A": "boosted trees, tabular",
+    "B": "boosted trees, tabular + hand-crafted structure",
+    "C": "boosted trees, tabular + course status",
+    "D": "GNN + tabular",
+    "E": "GNN without edges + tabular",
+    "F": "logistic / ridge, tabular + hand-crafted structure"
+  },
+  "summary": {
+    "A": {
+      "auc": [
+        0.7577
+      ],
+      "brier": [
+        0.1031
+      ],
+      "mae": [
+        0.8062
+      ]
+    },
+    "B": {
+      "auc": [
+        0.7665
+      ],
+      "brier": [
+        0.1034
+      ],
+      "mae": [
+        0.7996
+      ]
+    },
+    "C": {
+      "auc": [
+        0.773
+      ],
+      "brier": [
+        0.1041
+      ],
+      "mae": [
+        0.8034
+      ]
+    },
+    "D": {
+      "auc": [
+        0.8105
+      ],
+      "brier": [
+        0.0874
+      ],
+      "mae": [
+        0.7473
+      ]
+    },
+    "E": {
+      "auc": [
+        0.8075
+      ],
+      "brier": [
+        0.0877
+      ],
+      "mae": [
+        0.7537
+      ]
+    },
+    "F": {
+      "auc": [
+        0.813
+      ],
+      "brier": [
+        0.0873
+      ],
+      "mae": [
+        0.757
+      ]
+    }
+  },
+  "per_major_auc": {
+    "CS": {
+      "A": 0.757,
+      "B": 0.765,
+      "C": 0.759,
+      "D": 0.81,
+      "E": 0.805,
+      "F": 0.811
+    },
+    "SE": {
+      "A": 0.692,
+      "B": 0.684,
+      "C": 0.692,
+      "D": 0.753,
+      "E": 0.755,
+      "F": 0.752
+    },
+    "CPE": {
+      "A": 0.901,
+      "B": 0.901,
+      "C": 0.901,
+      "D": 0.919,
+      "E": 0.919,
+      "F": 0.919
+    },
+    "EE": {
+      "A": 0.886,
+      "B": 0.887,
+      "C": 0.886,
+      "D": 0.911,
+      "E": 0.911,
+      "F": 0.911
+    },
+    "ME": {
+      "A": 0.893,
+      "B": 0.893,
+      "C": 0.893,
+      "D": 0.899,
+      "E": 0.899,
+      "F": 0.899
+    },
+    "MATH": {
+      "A": 0.636,
+      "B": 0.625,
+      "C": 0.641,
+      "D": 0.73,
+      "E": 0.727,
+      "F": 0.726
+    },
+    "STAT": {
+      "A": 0.691,
+      "B": 0.764,
+      "C": 0.799,
+      "D": 0.795,
+      "E": 0.778,
+      "F": 0.816
+    },
+    "PHYS": {
+      "A": 0.606,
+      "B": 0.613,
+      "C": 0.614,
+      "D": 0.666,
+      "E": 0.665,
+      "F": 0.669
+    }
+  },
+  "comparisons": {
+    "D - B": {
+      "auc": {
+        "mean": 0.044,
+        "sd": 0.0522,
+        "wins": 32,
+        "pairs": 40,
+        "p": 0.0
+      },
+      "brier": {
+        "mean": -0.016,
+        "sd": 0.0135,
+        "wins": 38,
+        "pairs": 40,
+        "p": 0.0
+      },
+      "mae": {
+        "mean": -0.0522,
+        "sd": 0.1248,
+        "wins": 38,
+        "pairs": 40,
+        "p": 0.0
+      }
+    },
+    "D - F": {
+      "auc": {
+        "mean": -0.0025,
+        "sd": 0.023,
+        "wins": 12,
+        "pairs": 40,
+        "p": 0.387
+      },
+      "brier": {
+        "mean": 0.0,
+        "sd": 0.0021,
+        "wins": 21,
+        "pairs": 40,
+        "p": 0.7547
+      },
+      "mae": {
+        "mean": -0.0096,
+        "sd": 0.119,
+        "wins": 35,
+        "pairs": 40,
+        "p": 0.0
+      }
+    },
+    "D - E": {
+      "auc": {
+        "mean": 0.003,
+        "sd": 0.0213,
+        "wins": 14,
+        "pairs": 40,
+        "p": 0.4188
+      },
+      "brier": {
+        "mean": -0.0003,
+        "sd": 0.0011,
+        "wins": 21,
+        "pairs": 40,
+        "p": 0.4598
+      },
+      "mae": {
+        "mean": -0.0063,
+        "sd": 0.0196,
+        "wins": 27,
+        "pairs": 40,
+        "p": 0.0278
+      }
+    },
+    "D - C": {
+      "auc": {
+        "mean": 0.0375,
+        "sd": 0.046,
+        "wins": 34,
+        "pairs": 40,
+        "p": 0.0
+      },
+      "brier": {
+        "mean": -0.0167,
+        "sd": 0.0138,
+        "wins": 38,
+        "pairs": 40,
+        "p": 0.0
+      },
+      "mae": {
+        "mean": -0.0561,
+        "sd": 0.1259,
+        "wins": 38,
+        "pairs": 40,
+        "p": 0.0
+      }
+    },
+    "F - B": {
+      "auc": {
+        "mean": 0.0465,
+        "sd": 0.0394,
+        "wins": 35,
+        "pairs": 40,
+        "p": 0.0
+      },
+      "brier": {
+        "mean": -0.0161,
+        "sd": 0.0133,
+        "wins": 38,
+        "pairs": 40,
+        "p": 0.0
+      },
+      "mae": {
+        "mean": -0.0426,
+        "sd": 0.0283,
+        "wins": 37,
+        "pairs": 40,
+        "p": 0.0
+      }
+    },
+    "B - A": {
+      "auc": {
+        "mean": 0.0088,
+        "sd": 0.0291,
+        "wins": 15,
+        "pairs": 40,
+        "p": 0.2297
+      },
+      "brier": {
+        "mean": 0.0003,
+        "sd": 0.0043,
+        "wins": 21,
+        "pairs": 40,
+        "p": 0.8561
+      },
+      "mae": {
+        "mean": -0.0066,
+        "sd": 0.0241,
+        "wins": 22,
+        "pairs": 40,
+        "p": 0.3472
+      }
+    },
+    "C - A": {
+      "auc": {
+        "mean": 0.0153,
+        "sd": 0.0405,
+        "wins": 21,
+        "pairs": 40,
+        "p": 0.0261
+      },
+      "brier": {
+        "mean": 0.001,
+        "sd": 0.0041,
+        "wins": 14,
+        "pairs": 40,
+        "p": 0.1214
+      },
+      "mae": {
+        "mean": -0.0028,
+        "sd": 0.0226,
+        "wins": 18,
+        "pairs": 40,
+        "p": 0.868
+      }
+    }
+  },
+  "seconds": {
+    "A": 217.3,
+    "B": 88.3,
+    "C": 247.6,
+    "D": 200.0,
+    "E": 137.3,
+    "F": 0.3
+  },
+  "verdict": "the GNN passes the rule against boosted trees",
+  "attribution": "removing the edges does not hurt the network, and logistic regression on the four hand-crafted features does as well as the GNN: any gain over boosted trees comes from the model class, not the graph",
+  "conclusion": "negative result: the graph does not earn its place"
+}
