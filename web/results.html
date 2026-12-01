@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Results: Course Planner</title>
+    <meta name="description" content="What the prerequisite-graph analysis found: degree length, prediction, advising and the graph neural network comparison.">
+
+    <style>
+        /* Same tokens as index.html (copied from its :root block). */
+        :root {
+            --page: #f7f6f2;      /* page background, paper */
+            --surface: #ffffff;   /* side panel, cards, inputs */
+            --raised: #efede8;    /* hover, code tags, callouts */
+            --text: #1f1d1a;      /* primary text */
+            --text-2: #55514a;    /* secondary text */
+            --muted: #6b665d;     /* meta and captions */
+            --line: rgba(31, 29, 26, 0.10);
+            --line-strong: rgba(31, 29, 26, 0.18);
+
+            --green: #154734;     /* Poly Green: the accent */
+            --green-hover: #0f3527;
+            --green-tint: #e3eee8;
+            --gold: #bd8b13;      /* critical path, lines only, never text */
+            --on-accent: #fdfcf9; /* text on Poly Green */
+            --green-underline: rgba(21, 71, 52, 0.35);
+            --code-bg: rgba(21, 71, 52, 0.07);
+            --code-bg-hover: rgba(21, 71, 52, 0.14);
+            --grid-line: rgba(31, 29, 26, 0.045);
+
+            /* course status: shared by the graph, the legend and the panel */
+            --past-fill: #a9c1b3;
+            --past-text: #163d2c;
+            --check-fill: #f6e9c9;
+            --check-line: #c9a048;
+            --check-text: #6b4a00;
+            --locked-fill: #eeece7;
+            --locked-line: #d6d2c9;
+            --locked-text: #8f8a80;
+            --edge: #c8c4bb;
+
+            --ok: #154734;
+            --bad: #b42318;
+            --warn: #7a5200;
+
+            --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+            --serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * { box-sizing: border-box; }
+        html, body { overflow-x: clip; }
+        body { margin: 0; font: 14px/20px var(--sans); color: var(--text); background: var(--page); -webkit-font-smoothing: antialiased; }
+        a { color: var(--green); text-decoration: underline; text-decoration-color: var(--green-underline); text-underline-offset: 2px; }
+        a:hover { text-decoration-color: currentColor; }
+        a:focus-visible, select:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+        .fig { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+        .grey { color: var(--muted); }
+        .code {
+            font-family: var(--mono); font-size: 12px; line-height: 20px; white-space: nowrap;
+            padding: 0 4px; border-radius: 4px; background: var(--code-bg); color: var(--green);
+        }
+
+        #top {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+            min-height: 56px; padding: 12px 20px; border-bottom: 1px solid var(--line);
+        }
+        #top .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; color: var(--green); margin-right: 16px; text-decoration: none; }
+        #top a.nav { color: var(--text-2); font-weight: 500; text-decoration: none; }
+        #top a.nav:hover { color: var(--text); text-decoration: underline; }
+        #top a.nav[aria-current] { color: var(--text); }
+
+        main { max-width: 880px; padding: 32px 20px 64px; margin: 0 auto; }
+        h1 { font: 400 32px/40px var(--serif); margin: 0 0 8px; text-wrap: balance; }
+        .lede { color: var(--text-2); margin: 0 0 32px; max-width: 64ch; }
+        section { padding: 28px 0; border-top: 1px solid var(--line); }
+        h2 { font: 400 22px/28px var(--serif); margin: 0 0 8px; text-wrap: balance; }
+        section > p { margin: 0 0 16px; max-width: 68ch; color: var(--text-2); }
+        .answer { color: var(--text); font-weight: 500; }
+
+        table { border-collapse: collapse; width: 100%; font-size: 13px; }
+        th { text-align: left; font-weight: 500; color: var(--muted); font-size: 12px; padding: 0 12px 8px 0; border-bottom: 1px solid var(--line-strong); }
+        td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+        td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+        tr.hi td { background: var(--green-tint); }
+        .wrap { overflow-x: auto; }
+
+        /* Bars: one hue (Poly Green), length is the value; the number sits beside it. */
+        .bar { display: flex; align-items: center; gap: 8px; min-width: 160px; }
+        .bar i { display: block; height: 10px; border-radius: 0 4px 4px 0; background: var(--green); min-width: 1px; }
+        .bar i.soft { background: var(--past-fill); }
+        .bar span { font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text); }
+
+        .scenario { padding: 16px; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+        .scenario h3 { font-size: 14px; font-weight: 500; margin: 0 0 4px; }
+        .scenario .meta { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+        .scenario ul { margin: 0; padding: 0; list-style: none; }
+        .scenario li { padding: 8px 0; border-top: 1px solid var(--line); }
+        .scenario li:first-child { border-top: 0; padding-top: 0; }
+        .scenario li.urgent { border-left: 2px solid var(--gold); padding-left: 10px; }
+        label.pick { display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); margin: 0 0 16px; }
+        select {
+            font: inherit; height: 32px; padding: 0 28px 0 8px; border: 1px solid var(--line-strong); border-radius: 6px;
+            background-color: var(--surface); appearance: none; cursor: pointer;
+            background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+            background-position: calc(100% - 16px) 50%, calc(100% - 12px) 50%; background-size: 4px 4px; background-repeat: no-repeat;
+        }
+
+        .verdict { padding: 16px; border-radius: 8px; background: var(--raised); margin: 0 0 16px; }
+        .verdict p { margin: 0 0 8px; }
+        .verdict p:last-child { margin: 0; }
+        .note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+        @media (max-width: 640px) {
+            main { padding: 24px 16px 48px; }
+            h1 { font-size: 26px; line-height: 32px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition: none !important; animation: none !important; }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="top">
+        <a class="brand" href="index.html"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="10" height="6" rx="1.5" fill="currentColor"/><rect x="7.75" y="10.75" width="9.5" height="6.5" rx="1.5" style="fill: var(--green-tint)" stroke="currentColor" stroke-width="1.5"/><path d="M4 7v7h3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Course Planner</a>
+        <a class="nav" href="index.html">Planner</a>
+        <a class="nav" href="results.html" aria-current="page">Results</a>
+    </div>
+    <main>
+        <h1>What the analysis found</h1>
+        <p class="lede">Every number on this page comes from simulated cohorts of <span id="cohort" class="fig"></span> students per
+            major, built from the 2026-28 catalog with the planner's own rules. They show what the method can do; they are not
+            records of real Cal Poly students.</p>
+
+        <section id="sim">
+            <h2>How long each degree takes</h2>
+            <p>Students who pass everything finish in the planned number of terms. With failures and course offerings, the
+                average moves later and the share finishing on time (8 regular terms) drops.</p>
+            <div class="wrap"><table id="simTable"></table></div>
+        </section>
+
+        <section id="predict">
+            <h2>Does structure help predict late graduation?</h2>
+            <p id="predictLead"></p>
+            <div class="wrap"><table id="predictTable"></table></div>
+            <p class="note">AUC of logistic regression at the start of semester <span class="fig" id="predictSnap"></span>, 5-fold
+                cross-validation inside each major. Tabular: units, GPA, failures, standing and load. Structure adds remaining
+                float, critical courses done, dominator depth and courses blocked downstream.</p>
+        </section>
+
+        <section id="explain">
+            <h2>Which structural features the model uses</h2>
+            <p>Shuffling one feature for the held-out students and measuring how much the AUC drops. Remaining float carries
+                almost all of it; the two dominance features are close to zero.</p>
+            <div class="wrap"><table id="importanceTable"></table></div>
+            <p class="note">Logistic regression, <span class="fig" id="repeats"></span> shuffles per fold, mean over every major and
+                fold. "All four together" shuffles the structural features at once. It is larger than the gain from adding
+                them (above) because the fitted model is kept: refitting without them recovers part of the information from
+                units earned.</p>
+        </section>
+
+        <section id="advice">
+            <h2>Advising: what to take next term</h2>
+            <p>A risk model per major compares taking each course now with putting it off one term. The planner's float and
+                dominance give the reason; the model gives the cost of waiting.</p>
+            <label class="pick">Major <select id="adviceMajor"></select></label>
+            <div id="adviceCases"></div>
+            <p class="note" id="riskNote"></p>
+        </section>
+
+        <section id="gnn">
+            <h2>Does the graph earn its place?</h2>
+            <div class="verdict" id="gnnVerdict"></div>
+            <div class="wrap"><table id="gnnModels"></table></div>
+            <p class="note">Mean AUC over majors, late graduation at the start of semester <span class="fig" id="gnnSnap"></span>.</p>
+            <div class="wrap" style="margin-top: 20px"><table id="gnnControls"></table></div>
+            <p class="note">Each row compares two models over every (major, fold) pair: the mean AUC difference, how many pairs
+                the first model wins, and the Wilcoxon signed-rank p. Full report: docs/analysis/gnn.md.</p>
+        </section>
+    </main>
+
+    <script src="results_data.js"></script>
+    <script>
+        const R = window.RESULTS || {};
+        const $ = id => document.getElementById(id);
+        const pct = x => `${Math.round(x * 100)}%`;
+        const f3 = x => (x === null || x === undefined ? "n/a" : x.toFixed(3));
+        const signed = x => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(3);
+        const pval = p => (p < 0.001 ? "<0.001" : p.toFixed(3));
+        // Course codes in any sentence become code tags, as in the planner.
+        const codes = s => s.replace(/\b([A-Z]{2,4} \d{3,4}L?)\b/g, '<span class="code">$1</span>');
+        const bar = (value, max, label, soft) =>
+            `<div class="bar" title="${label}"><i class="${soft ? "soft" : ""}" style="width:${Math.max(0, value / max) * 120}px"></i><span>${label}</span></div>`;
+        const missing = (el, what) => { el.innerHTML = `<p class="grey">No ${what} results yet. Run the analysis, then prereq.web.export_results.</p>`; };
+
+        // ---- simulation
+        if (R.simulation) {
+            $("cohort").textContent = R.simulation.cohort;
+            const rows = Object.entries(R.simulation.majors);
+            $("simTable").innerHTML = `<tr><th>Major</th><th class="num">Planned terms</th><th class="num">Mean terms</th><th>On time</th><th class="num">Within 10</th></tr>`
+                + rows.map(([m, r]) => `<tr><td>${r.name} <span class="grey">(${m})</span></td><td class="num">${r.deterministic_terms}</td>`
+                    + `<td class="num">${r.mean_terms.toFixed(2)}</td><td>${bar(r.on_time, 1, pct(r.on_time))}</td><td class="num">${pct(r.within_10)}</td></tr>`).join("");
+        } else missing($("sim"), "simulation");
+
+        // ---- prediction
+        if (R.predict) {
+            const P = R.predict, lin = P.per_major.linear, g = P.structure_gain.linear.auc;
+            $("predictSnap").textContent = P.snapshot;
+            const gains = Object.entries(lin).map(([m, r]) => [m, r.auc_full - r.auc_tabular]).sort((a, b) => b[1] - a[1]);
+            const [topM, topG] = gains[0];
+            const topName = R.simulation && R.simulation.majors[topM] ? R.simulation.majors[topM].name : topM;
+            $("predictLead").innerHTML = `<span class="answer">${g[0] < 0.02 ? "A little, and not everywhere." : "Yes."}</span> Adding the four structural
+                features raises AUC by <span class="fig">${signed(g[0])}</span> on average and helps in <span class="fig">${g[2]}</span> of
+                <span class="fig">${g[3]}</span> major-fold pairs. The largest gain is in ${topName} (<span class="fig">${signed(topG)}</span>).`;
+            $("predictTable").innerHTML = `<tr><th>Major</th><th class="num">Late</th><th class="num">Tabular</th><th class="num">+ structure</th><th>Gain</th></tr>`
+                + Object.entries(lin).map(([m, r]) => {
+                    const d = r.auc_full - r.auc_tabular;
+                    return `<tr class="${d >= 0.02 ? "hi" : ""}"><td>${m}</td><td class="num">${pct(P.late_by_major[m])}</td><td class="num">${f3(r.auc_tabular)}</td>`
+                        + `<td class="num">${f3(r.auc_full)}</td><td>${bar(Math.max(d, 0), 0.08, signed(d), d < 0.005)}</td></tr>`;
+                }).join("");
+        } else missing($("predict"), "prediction");
+
+        // ---- permutation importance and advice
+        if (R.explain) {
+            const E = R.explain, imp = E.importance.linear.auc_drop;
+            $("repeats").textContent = E.repeats;
+            const feats = [["remaining_float", "Remaining float"], ["critical_done_frac", "Critical courses done"],
+            ["dominator_depth", "Dominator depth"], ["blocked_downstream", "Courses blocked downstream"], ["all structure", "All four together"]];
+            const max = Math.max(...feats.map(([k]) => imp[k][0]), 0.01);
+            $("importanceTable").innerHTML = `<tr><th>Feature</th><th>AUC drop when shuffled</th><th class="num">Pairs with a drop</th></tr>`
+                + feats.map(([k, name]) => `<tr><td>${name}</td><td>${bar(Math.max(imp[k][0], 0), max, signed(imp[k][0]))}</td><td class="num">${imp[k][2]}/${imp[k][3]}</td></tr>`).join("");
+
+            const sel = $("adviceMajor");
+            const names = R.simulation ? Object.fromEntries(Object.entries(R.simulation.majors).map(([m, r]) => [m, r.name])) : {};
+            sel.innerHTML = Object.keys(E.advice).map(m => `<option value="${m}">${names[m] || m}</option>`).join("");
+            const season = { F: "Fall", SP: "Spring", SU: "Summer" };
+            const show = m => {
+                const q = E.risk_model[m];
+                $("riskNote").textContent = q ? `Risk model for ${names[m] || m}: logistic regression, cross-validated AUC ${f3(q.cv_auc)} (folds grouped by student).` : "";
+                $("adviceCases").innerHTML = E.advice[m].map(a => `<div class="scenario">
+                        <h3>${a.student[0].toUpperCase() + a.student.slice(1)}</h3>
+                        <p class="meta">Next term ${season[a.season]}, at least <span class="fig">${a.terms_left_min}</span> terms left,
+                            ${a.load_units} units recommended</p>
+                        <ul>${a.items.map(i => `<li class="${i.risk_skip - i.risk_take >= 0.02 ? "urgent" : ""}">${codes(i.sentence)}</li>`).join("")}</ul>
+                    </div>`).join("");
+            };
+            sel.addEventListener("change", () => show(sel.value));
+            show(sel.value);
+        } else { missing($("explain"), "explanation"); missing($("advice"), "advising"); }
+
+        // ---- GNN
+        if (R.gnn) {
+            const N = R.gnn, s = N.summary, c = N.comparisons;
+            $("gnnSnap").textContent = N.snapshot;
+            const negative = N.conclusion.startsWith("negative");
+            $("gnnVerdict").innerHTML = `<p class="answer">${negative ? "No. A graph neural network does no better than logistic regression on the four hand-crafted features."
+                : "Yes. The graph neural network beats the hand-crafted features."}</p>
+                <p>${N.attribution[0].toUpperCase() + N.attribution.slice(1)}.</p>`;
+            const order = ["F", "D", "E", "C", "B", "A"];
+            $("gnnModels").innerHTML = `<tr><th>Model</th><th class="num">AUC</th><th class="num">MAE (terms)</th><th class="num">Training time</th></tr>`
+                + order.map(k => `<tr class="${k === "D" ? "hi" : ""}"><td>${N.models[k]}</td><td class="num">${f3(s[k].auc[0])}</td>`
+                    + `<td class="num">${f3(s[k].mae[0])}</td><td class="num">${N.seconds[k]} s</td></tr>`).join("");
+            const rows = [["D - B", "GNN vs boosted trees, hand-crafted features"], ["D - F", "GNN vs logistic regression, hand-crafted features"],
+            ["D - E", "GNN vs the same network without edges"], ["F - B", "Logistic vs boosted trees, same features"]];
+            $("gnnControls").innerHTML = `<tr><th>Comparison</th><th class="num">AUC diff</th><th class="num">Wins</th><th class="num">p</th></tr>`
+                + rows.filter(([k]) => c[k]).map(([k, name]) => `<tr><td>${name}</td><td class="num">${signed(c[k].auc.mean)}</td>`
+                    + `<td class="num">${c[k].auc.wins}/${c[k].auc.pairs}</td><td class="num">${pval(c[k].auc.p)}</td></tr>`).join("");
+        } else missing($("gnn"), "GNN");
+    </script>
+</body>
+
+</html>
