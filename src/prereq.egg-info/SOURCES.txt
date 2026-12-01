@@ -1,9 +1,0 @@
-pyproject.toml
-src/prereq.egg-info/PKG-INFO
-src/prereq.egg-info/SOURCES.txt
-src/prereq.egg-info/dependency_links.txt
-src/prereq.egg-info/top_level.txt
-src/prereq/parse/__init__.py
-src/prereq/parse/clauses.py
-src/prereq/scrape/extract.py
-tests/test_normalize.py
