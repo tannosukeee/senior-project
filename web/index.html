@@ -8,6 +8,16 @@
     <meta name="description" content="Prerequisite-graph course planner for Cal Poly majors.">
 
     <style>
+        /* Source Sans 3: Cal Poly's brand sans (Source Sans Pro), SIL Open Font License, shipped with the
+           page in web/fonts so nothing is loaded from the network. */
+        @font-face {
+            font-family: "Source Sans 3";
+            src: url("fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");
+            font-weight: 200 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
         /* Course Planner: a department flowchart sheet. Quiet paper chrome, Poly Green as the
            one accent, Cal Poly gold only for the critical path, course codes always in mono. */
         :root {
@@ -45,9 +55,9 @@
             --bad: #b42318;
             --warn: #7a5200;
 
-            --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-            --serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+            /* One family for everything; figures line up through tabular-nums, not a monospace face.
+               Trebuchet MS is Cal Poly's listed fallback for Source Sans. */
+            --sans: "Source Sans 3", "Trebuchet MS", system-ui, sans-serif;
 
             --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
@@ -59,7 +69,8 @@
             height: 100vh;
             display: grid;
             grid-template-rows: auto 1fr;
-            font: 14px/20px var(--sans);
+            font: 15px/20px var(--sans);
+            font-variant-numeric: tabular-nums;
             color: var(--text);
             background: var(--page);
             -webkit-font-smoothing: antialiased;
@@ -67,7 +78,7 @@
 
         a { color: var(--green); cursor: pointer; text-decoration: underline; text-decoration-color: var(--green-underline); text-underline-offset: 2px; }
         a:hover { text-decoration-color: currentColor; }
-        h1 { font: 400 28px/36px var(--serif); margin: 0 0 24px; text-wrap: balance; }
+        h1 { font: 600 28px/36px var(--sans); margin: 0 0 24px; text-wrap: balance; }
         h2 { font-size: 13px; font-weight: 500; color: var(--text-2); margin: 0 0 8px; }
         h4 { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted); margin: 0 0 4px; }
 
@@ -76,7 +87,7 @@
         .no { color: var(--bad); }
         .unk { color: var(--warn); }
         .open { color: var(--green); }
-        .fig { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+        .fig { font-family: var(--sans); font-variant-numeric: tabular-nums; }
 
         /* ---- controls ---- */
         button, input, select { font: inherit; color: inherit; }
@@ -122,7 +133,7 @@
             cursor: pointer;
         }
         input[type="checkbox"], input[type="radio"] { accent-color: var(--green); margin: 0; width: 16px; height: 16px; }
-        #search, #addCourse, #wzCourse, #planCap { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+        #search, #addCourse, #wzCourse, #planCap { font-family: var(--sans); font-variant-numeric: tabular-nums; }
 
         a:focus-visible, button:focus-visible, input:focus-visible,
         select:focus-visible, summary:focus-visible {
@@ -132,8 +143,9 @@
 
         /* ---- course codes: the signature, a stamped code tag ---- */
         a[data-go], .code {
-            font-family: var(--mono);
-            font-size: 12px;
+            font-family: var(--sans);
+            font-size: 13px;
+            font-weight: 600;
             line-height: 20px;
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
@@ -225,7 +237,7 @@
             padding: 0 0 0 8px;
             border-radius: 4px;
             background: var(--raised);
-            font-family: var(--mono);
+            font-family: var(--sans);
             font-size: 12px;
             font-variant-numeric: tabular-nums;
             color: var(--text);
@@ -247,14 +259,14 @@
         #panel p { margin: 0 0 12px; }
         #panel .empty { color: var(--text-2); }
         #panel .back { margin: 0 0 16px -8px; }
-        #panel .course-id { font: 500 13px/20px var(--mono); color: var(--green); margin: 0 0 4px; }
-        #panel .course-title { font: 400 22px/28px var(--serif); margin: 0 0 4px; }
+        #panel .course-id { font: 600 14px/20px var(--sans); color: var(--green); margin: 0 0 4px; }
+        #panel .course-title { font: 600 22px/28px var(--sans); margin: 0 0 4px; }
         #panel .course-meta { color: var(--muted); font-size: 13px; margin: 0 0 24px; }
         #panel .block { margin: 0 0 20px; }
         #panel .block p { margin: 0; }
 
         .lead { display: flex; align-items: baseline; gap: 12px; margin: 0 0 20px; }
-        .lead .big { font: 400 40px/1 var(--serif); font-variant-numeric: tabular-nums lining-nums; color: var(--text); }
+        .lead .big { font: 600 40px/1 var(--sans); font-variant-numeric: tabular-nums lining-nums; color: var(--text); }
         .lead .what { color: var(--text-2); }
 
         .section { border-top: 1px solid var(--line); padding: 12px 0; }
@@ -279,7 +291,7 @@
             transition: transform 160ms var(--ease);
         }
         .section[open] > summary::before { transform: rotate(45deg); }
-        .section .count { margin-left: auto; font: 12px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+        .section .count { margin-left: auto; font: 13px var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
 
         ul.courses { list-style: none; margin: 8px 0 4px; padding: 0; }
         ul.courses li { padding: 8px 0 8px 12px; border-left: 2px solid transparent; }
@@ -321,7 +333,7 @@
         ul.term-list li + li { border-top: 1px solid var(--line); }
         ul.term-list .flags { font-size: 12px; color: var(--muted); }
         ul.term-list .tail { margin-left: auto; display: inline-flex; gap: 8px; align-items: baseline; font-size: 12px; white-space: nowrap; }
-        ul.term-list .u { font-family: var(--mono); color: var(--muted); min-width: 16px; text-align: right; font-variant-numeric: tabular-nums; }
+        ul.term-list .u { font-family: var(--sans); color: var(--muted); min-width: 16px; text-align: right; font-variant-numeric: tabular-nums; }
         .note { font-size: 12px; line-height: 16px; color: var(--muted); }
 
         /* ---- sign in / setup ---- */
@@ -1087,7 +1099,7 @@
         // One status palette for the graph, the legend and the panel (see the CSS variables).
         const token = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
         const COLOR = { done: token("--green"), past: token("--past-fill"), open: token("--green-tint"), check: token("--check-fill"), locked: token("--locked-fill") };
-        const MONO = 'ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace';
+        const MONO = '"Source Sans 3", "Trebuchet MS", sans-serif';      // graph labels: same face as the page
 
         // ---------------- graph ----------------
         document.getElementById("codes").innerHTML =
@@ -1107,7 +1119,7 @@
                     // Each course is a boxed code, like a department flowchart.
                     selector: "node", style: {
                         // 13px so that at MIN_ZOOM (0.85) a code is still about 11px on screen.
-                        "label": "data(label)", "font-size": 13, "font-family": MONO,
+                        "label": "data(label)", "font-size": 14, "font-weight": 600, "font-family": MONO,
                         "shape": "round-rectangle", "corner-radius": 4,
                         "width": n => Math.round(n.data("label").length * 7.9 + 24), "height": 28,
                         "background-color": "data(color)", "border-width": 1, "border-color": token("--locked-line"),
@@ -1672,6 +1684,8 @@
         });
         window.addEventListener("resize", () => { cy.resize(); cy.fit(cy.elements(":visible"), 30); keepReadable(cy.elements(":visible")); });
 
+        // The graph is drawn on a canvas: redraw its labels once the page font has loaded.
+        if (document.fonts) document.fonts.ready.then(() => cy.style().update());
         document.getElementById("accountBtn").addEventListener("click", () => signOut());
         document.getElementById("majorPick").addEventListener("change", ev => {
             me.major = ev.target.value;    // every analysis depends on the major: save and reload
