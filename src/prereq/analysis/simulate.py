@@ -22,11 +22,18 @@ Structural features, recorded at the start of every term (input for a later pred
                       courses that dominate it (how far into the dominance order the student is).
   blocked_downstream  remaining planned courses that are dominated by a course the student has
                       failed and not yet passed (work that cannot start until the retake).
+Non-structural columns recorded alongside (TABULAR_NAMES): units earned so far (required courses plus
+the GE/elective load that fills each term), GPA over required courses, courses passed and failed,
+failed units, retakes pending, standing level, and last term's load. GPA comes from the same latent
+score that decides pass/fail: z = logit(pass rate) + ability + logistic noise; pass if z > 0, and the
+grade points of a pass are 1 + z, clipped to [1, 4]. So GPA and failures share a cause (ability),
+as in real data.
 Label: terms to degree, and late = more than 8 semesters.
 
 Run from the repo root (after build and programs):
     PYTHONPATH=src python -m prereq.analysis.simulate            # all majors, default settings
     PYTHONPATH=src python -m prereq.analysis.simulate CS 2000    # one major, cohort size
+    PYTHONPATH=src python -m prereq.analysis.simulate 1000       # all majors, cohort size
 
 Writes: data/processed/simulation.json, data/processed/features_<MAJOR>.csv, docs/analysis/simulation.md
 """
@@ -63,6 +70,9 @@ UNIT_CAP = 16
 SUMMERS = False
 SEED = 2026
 FEATURE_NAMES = ["remaining_float", "critical_done_frac", "dominator_depth", "blocked_downstream"]
+# Non-structural columns, the kind a registrar's table already has (baselines for the model).
+TABULAR_NAMES = ["units_earned", "gpa", "courses_passed", "courses_failed", "failed_units",
+                 "retakes_pending", "standing", "last_load"]
 
 
 def units_of(node):
@@ -215,7 +225,7 @@ def critical_set(cur):
     _, fl = s.floats(plan)
     crit = {c for c, v in fl.items() if v == 0}
     chain_state = State(cur, set(), LEVELS.index("graduate"))      # standing never binds
-    c = max(sorted(plan), key=chain_state.steps)
+    c = max(sorted(plan), key=chain_state.steps)      # sorted: ties broken the same way every run
     while c:
         crit.add(c)
         t = cur.tree(c)
@@ -236,6 +246,7 @@ def simulate_student(cur, crit, rates, rng, opts, writer, sid):
     seasons = ["SP", "SU", "F"] if opts["summers"] else ["SP", "F"]
     season_i = seasons.index("F") if "F" in seasons else 0
     rows = []
+    total_units, gp_sum, gp_units, n_pass, n_fail, failed_units, last_load = 0, 0.0, 0, 0, 0, 0, 0
     while used_terms < MAX_TERMS:
         state = State(cur, done, level)
         if not state.open_groups():
@@ -252,6 +263,16 @@ def simulate_student(cur, crit, rates, rng, opts, writer, sid):
             "blocked_downstream": sum(1 for c in plan
                                       if any(f in (cur.dom.get(c) or set()) and f != c for f in failed_open)),
         }
+        tab = {
+            "units_earned": total_units,
+            "gpa": round(gp_sum / gp_units, 3) if gp_units else 0.0,
+            "courses_passed": n_pass,
+            "courses_failed": n_fail,
+            "failed_units": failed_units,
+            "retakes_pending": len(failed_open),
+            "standing": level,
+            "last_load": last_load,
+        }
         cap = opts["cap"] if season != "SU" else opts["cap"] // 2
         ready = [c for c in plan if cur.catalog(c) or cur.tree(c) is None]
         ready = [c for c in ready if season in seasons_of(cur.byid.get(c))
@@ -267,21 +288,30 @@ def simulate_student(cur, crit, rates, rng, opts, writer, sid):
         lost = 0
         for c in taken:
             attempts[c] += 1
+            u_c = units_of(cur.byid.get(c))
             p = rates.get(c, opts["base_pass"])
-            p = 1 / (1 + math.exp(-(logit(p) + ability)))
-            if rng.random() < p:
+            r = min(max(rng.random(), 1e-12), 1 - 1e-12)
+            z = logit(p) + ability + math.log(r / (1 - r))      # pass if z > 0: P(pass) = sigmoid(logit p + ability)
+            if z > 0:
                 done.add(c)
                 failed_open.discard(c)
+                n_pass += 1
+                gp_sum += min(4.0, 1.0 + z) * u_c
             else:
                 failed_open.add(c)
-                lost += units_of(cur.byid.get(c))
+                lost += u_c
+                n_fail += 1
+                failed_units += u_c
+            gp_units += u_c
+        last_load = units
         if season != "SU" or taken:
             earned += max(0, min(cap, FULL_LOAD) - lost)
+            total_units += max(0, min(cap, FULL_LOAD) - lost)
             while earned >= UNITS_PER_LEVEL and level < len(LEVELS) - 2:
                 earned -= UNITS_PER_LEVEL
                 level += 1
         used_terms += 1
-        rows.append({"student": sid, "term": used_terms, "season": season, **feat,
+        rows.append({"student": sid, "term": used_terms, "season": season, **feat, **tab,
                      "taken": len(taken), "failed": sum(1 for c in taken if c not in done)})
     finished = not State(cur, done, level).open_groups()
     terms = sum(1 for r in rows if r["season"] != "SU") if finished else None
@@ -319,7 +349,7 @@ def run_major(graph, key, program, rates, opts, write_features=True):
     if write_features:
         Path(FEATURES.format(key)).parent.mkdir(parents=True, exist_ok=True)
         fh = open(FEATURES.format(key), "w", newline="", encoding="utf-8")
-        writer = csv.DictWriter(fh, fieldnames=["student", "term", "season", *FEATURE_NAMES, "taken",
+        writer = csv.DictWriter(fh, fieldnames=["student", "term", "season", *FEATURE_NAMES, *TABULAR_NAMES, "taken",
                                                 "failed", "terms_to_degree", "late"])
         writer.writeheader()
     results = [simulate_student(cur, crit, rates, rng, opts, writer, i) for i in range(opts["cohort"])]
@@ -454,8 +484,10 @@ def main():
     graph = json.loads(GRAPH.read_text(encoding="utf-8"))
     programs = json.loads(PROGRAMS.read_text(encoding="utf-8"))
     rates = json.loads(PASS_RATES.read_text(encoding="utf-8")) if PASS_RATES.exists() else {}
-    keys = [sys.argv[1]] if len(sys.argv) > 1 else list(programs)
-    opts = default_opts(cohort=int(sys.argv[2]) if len(sys.argv) > 2 else COHORT)
+    args = sys.argv[1:]
+    keys = [a for a in args if a in programs] or list(programs)
+    sizes = [int(a) for a in args if a.isdigit()]
+    opts = default_opts(cohort=sizes[0] if sizes else COHORT)
 
     res = {}
     for k in keys:

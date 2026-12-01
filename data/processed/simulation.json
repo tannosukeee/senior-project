@@ -1,6 +1,6 @@
 {
   "options": {
-    "cohort": 500,
+    "cohort": 1000,
     "base_pass": 0.9,
     "ability_sd": 0.5,
     "cap": 16,
@@ -10,20 +10,21 @@
   "results": {
     "CS": {
       "name": "Computer Science",
-      "cohort": 500,
+      "cohort": 1000,
       "deterministic_terms": 6,
-      "mean_terms": 7.73,
-      "on_time": 0.832,
-      "within_10": 0.988,
+      "mean_terms": 7.63,
+      "on_time": 0.844,
+      "within_10": 0.977,
       "not_finished": 0,
       "distribution": {
-        "6": 77,
-        "7": 113,
-        "8": 226,
-        "9": 46,
-        "10": 32,
-        "11": 1,
-        "12": 5
+        "6": 199,
+        "7": 252,
+        "8": 393,
+        "9": 81,
+        "10": 52,
+        "11": 6,
+        "12": 11,
+        "14": 6
       },
       "critical_courses": [
         "CSC 4610",
@@ -35,107 +36,107 @@
       ],
       "riskiest_failures": [
         [
+          "CSC 4161",
+          4.44,
+          16
+        ],
+        [
+          "CSC 4160",
+          2.21,
+          11
+        ],
+        [
           "CSC 4460",
-          1.65,
-          19
+          1.98,
+          23
         ],
         [
           "MATH 1261",
-          1.12,
-          50
+          1.6,
+          110
         ],
         [
           "MATH 1151",
-          1.11,
-          52
+          1.3,
+          100
+        ],
+        [
+          "DATA 3301",
+          1.29,
+          118
         ],
         [
           "CSC 4610",
-          0.99,
-          48
+          1.18,
+          119
         ],
         [
           "DATA 4460",
-          0.94,
-          42
-        ],
-        [
-          "CHEM 1120",
-          0.91,
-          70
-        ],
-        [
-          "STAT 3210",
-          0.8,
-          72
-        ],
-        [
-          "CSC 2001",
-          0.75,
-          46
+          1.05,
+          60
         ]
       ],
       "feature_auc_term3": {
-        "remaining_float": 0.692,
-        "critical_done_frac": 0.66,
-        "dominator_depth": 0.534,
-        "blocked_downstream": 0.632
+        "remaining_float": 0.699,
+        "critical_done_frac": 0.68,
+        "dominator_depth": 0.531,
+        "blocked_downstream": 0.634
       },
       "feature_auc_by_term": {
         "2": {
-          "remaining_float": 0.583,
-          "critical_done_frac": 0.583,
+          "remaining_float": 0.625,
+          "critical_done_frac": 0.625,
           "dominator_depth": 0.5,
-          "blocked_downstream": 0.618
+          "blocked_downstream": 0.63
         },
         "3": {
-          "remaining_float": 0.692,
-          "critical_done_frac": 0.66,
-          "dominator_depth": 0.534,
-          "blocked_downstream": 0.632
+          "remaining_float": 0.699,
+          "critical_done_frac": 0.68,
+          "dominator_depth": 0.531,
+          "blocked_downstream": 0.634
         },
         "4": {
-          "remaining_float": 0.718,
-          "critical_done_frac": 0.703,
-          "dominator_depth": 0.582,
-          "blocked_downstream": 0.565
+          "remaining_float": 0.743,
+          "critical_done_frac": 0.732,
+          "dominator_depth": 0.601,
+          "blocked_downstream": 0.567
         },
         "5": {
-          "remaining_float": 0.751,
-          "critical_done_frac": 0.743,
-          "dominator_depth": 0.612,
-          "blocked_downstream": 0.573
+          "remaining_float": 0.789,
+          "critical_done_frac": 0.773,
+          "dominator_depth": 0.602,
+          "blocked_downstream": 0.592
         },
         "6": {
-          "remaining_float": 0.781,
-          "critical_done_frac": 0.758,
-          "dominator_depth": 0.621,
-          "blocked_downstream": 0.571
+          "remaining_float": 0.822,
+          "critical_done_frac": 0.798,
+          "dominator_depth": 0.635,
+          "blocked_downstream": 0.58
         },
         "7": {
-          "remaining_float": 0.734,
-          "critical_done_frac": 0.729,
-          "dominator_depth": 0.563,
-          "blocked_downstream": 0.518
+          "remaining_float": 0.757,
+          "critical_done_frac": 0.757,
+          "dominator_depth": 0.544,
+          "blocked_downstream": 0.531
         }
       }
     },
     "SE": {
       "name": "Software Engineering",
-      "cohort": 500,
+      "cohort": 1000,
       "deterministic_terms": 8,
-      "mean_terms": 8.71,
-      "on_time": 0.704,
-      "within_10": 0.944,
-      "not_finished": 1,
+      "mean_terms": 8.74,
+      "on_time": 0.691,
+      "within_10": 0.945,
+      "not_finished": 0,
       "distribution": {
-        "8": 352,
+        "8": 691,
         "9": 2,
-        "10": 118,
-        "12": 23,
-        "13": 1,
-        "14": 3,
-        ">16": 1
+        "10": 252,
+        "11": 1,
+        "12": 46,
+        "14": 6,
+        "16": 2
       },
       "critical_courses": [
         "CSC 3300",
@@ -148,109 +149,108 @@
       "riskiest_failures": [
         [
           "CSC 4161",
-          2.41,
-          64
+          2.43,
+          130
         ],
         [
-          "COMS 2217",
-          0.87,
-          59
+          "CSC 3665",
+          1.03,
+          24
+        ],
+        [
+          "CSC 3100",
+          0.93,
+          111
         ],
         [
           "CSC 4160",
-          0.85,
-          46
+          0.83,
+          127
         ],
         [
-          "BIO 1112",
-          0.77,
-          59
+          "MATH 1151",
+          0.81,
+          107
         ],
         [
           "CSC 3449",
-          0.77,
-          56
+          0.76,
+          103
+        ],
+        [
+          "BIO 1111",
+          0.7,
+          109
         ],
         [
           "MATH 1261",
-          0.77,
-          47
-        ],
-        [
-          "CHEM 1120",
-          0.74,
-          45
-        ],
-        [
-          "CSC 3001",
-          0.74,
-          58
+          0.67,
+          113
         ]
       ],
       "feature_auc_term3": {
-        "remaining_float": 0.592,
-        "critical_done_frac": 0.608,
-        "dominator_depth": 0.559,
-        "blocked_downstream": 0.56
+        "remaining_float": 0.633,
+        "critical_done_frac": 0.602,
+        "dominator_depth": 0.548,
+        "blocked_downstream": 0.57
       },
       "feature_auc_by_term": {
         "2": {
           "remaining_float": 0.5,
-          "critical_done_frac": 0.563,
+          "critical_done_frac": 0.561,
           "dominator_depth": 0.5,
-          "blocked_downstream": 0.607
+          "blocked_downstream": 0.574
         },
         "3": {
-          "remaining_float": 0.592,
-          "critical_done_frac": 0.608,
-          "dominator_depth": 0.559,
-          "blocked_downstream": 0.56
+          "remaining_float": 0.633,
+          "critical_done_frac": 0.602,
+          "dominator_depth": 0.548,
+          "blocked_downstream": 0.57
         },
         "4": {
-          "remaining_float": 0.557,
-          "critical_done_frac": 0.613,
-          "dominator_depth": 0.599,
-          "blocked_downstream": 0.543
+          "remaining_float": 0.542,
+          "critical_done_frac": 0.639,
+          "dominator_depth": 0.575,
+          "blocked_downstream": 0.605
         },
         "5": {
-          "remaining_float": 0.553,
-          "critical_done_frac": 0.656,
-          "dominator_depth": 0.598,
-          "blocked_downstream": 0.614
+          "remaining_float": 0.588,
+          "critical_done_frac": 0.682,
+          "dominator_depth": 0.623,
+          "blocked_downstream": 0.617
         },
         "6": {
-          "remaining_float": 0.74,
-          "critical_done_frac": 0.679,
-          "dominator_depth": 0.655,
-          "blocked_downstream": 0.607
+          "remaining_float": 0.707,
+          "critical_done_frac": 0.7,
+          "dominator_depth": 0.685,
+          "blocked_downstream": 0.613
         },
         "7": {
-          "remaining_float": 0.547,
-          "critical_done_frac": 0.636,
-          "dominator_depth": 0.633,
-          "blocked_downstream": 0.589
+          "remaining_float": 0.586,
+          "critical_done_frac": 0.624,
+          "dominator_depth": 0.622,
+          "blocked_downstream": 0.582
         }
       }
     },
     "CPE": {
       "name": "Computer Engineering",
-      "cohort": 500,
+      "cohort": 1000,
       "deterministic_terms": 8,
-      "mean_terms": 10.25,
-      "on_time": 0.068,
-      "within_10": 0.806,
-      "not_finished": 2,
+      "mean_terms": 10.26,
+      "on_time": 0.066,
+      "within_10": 0.801,
+      "not_finished": 0,
       "distribution": {
-        "8": 34,
-        "9": 2,
-        "10": 367,
-        "11": 34,
-        "12": 39,
-        "13": 11,
-        "14": 8,
-        "15": 2,
-        "16": 1,
-        ">16": 2
+        "8": 66,
+        "9": 9,
+        "10": 726,
+        "11": 60,
+        "12": 103,
+        "13": 18,
+        "14": 13,
+        "15": 3,
+        "16": 2
       },
       "critical_courses": [
         "CPE 3160",
@@ -263,106 +263,107 @@
       "riskiest_failures": [
         [
           "CPE 4460",
-          2.63,
-          51
+          2.38,
+          112
         ],
         [
           "CPE 4461",
-          1.55,
-          52
+          1.26,
+          97
         ],
         [
-          "MATH 1261",
-          0.68,
-          66
+          "EE 2201",
+          0.9,
+          21
         ],
         [
-          "MATH 1151",
-          0.54,
-          70
+          "CPE 2300",
+          0.66,
+          104
         ],
         [
-          "MATH 1262",
-          0.52,
-          63
+          "EE 2328",
+          0.64,
+          17
         ],
         [
-          "CSC 2050",
-          0.5,
-          63
+          "PHYS 1143",
+          0.64,
+          130
+        ],
+        [
+          "EE 2211",
+          0.55,
+          104
         ],
         [
           "MATH 2031",
-          0.5,
-          49
-        ],
-        [
-          "BIO 1111",
-          0.47,
-          66
+          0.51,
+          114
         ]
       ],
       "feature_auc_term3": {
-        "remaining_float": 0.901,
-        "critical_done_frac": 0.619,
-        "dominator_depth": 0.505,
-        "blocked_downstream": 0.733
+        "remaining_float": 0.883,
+        "critical_done_frac": 0.611,
+        "dominator_depth": 0.509,
+        "blocked_downstream": 0.721
       },
       "feature_auc_by_term": {
         "2": {
           "remaining_float": 0.5,
-          "critical_done_frac": 0.573,
+          "critical_done_frac": 0.562,
           "dominator_depth": 0.5,
-          "blocked_downstream": 0.674
+          "blocked_downstream": 0.651
         },
         "3": {
-          "remaining_float": 0.901,
-          "critical_done_frac": 0.619,
-          "dominator_depth": 0.505,
-          "blocked_downstream": 0.733
+          "remaining_float": 0.883,
+          "critical_done_frac": 0.611,
+          "dominator_depth": 0.509,
+          "blocked_downstream": 0.721
         },
         "4": {
-          "remaining_float": 0.521,
-          "critical_done_frac": 0.668,
-          "dominator_depth": 0.716,
-          "blocked_downstream": 0.641
+          "remaining_float": 0.52,
+          "critical_done_frac": 0.646,
+          "dominator_depth": 0.694,
+          "blocked_downstream": 0.622
         },
         "5": {
-          "remaining_float": 0.976,
-          "critical_done_frac": 0.702,
-          "dominator_depth": 0.761,
-          "blocked_downstream": 0.544
+          "remaining_float": 0.973,
+          "critical_done_frac": 0.688,
+          "dominator_depth": 0.754,
+          "blocked_downstream": 0.542
         },
         "6": {
-          "remaining_float": 0.573,
-          "critical_done_frac": 0.57,
-          "dominator_depth": 0.619,
-          "blocked_downstream": 0.516
+          "remaining_float": 0.572,
+          "critical_done_frac": 0.561,
+          "dominator_depth": 0.63,
+          "blocked_downstream": 0.512
         },
         "7": {
-          "remaining_float": 0.996,
-          "critical_done_frac": 0.521,
-          "dominator_depth": 0.587,
-          "blocked_downstream": 0.504
+          "remaining_float": 0.993,
+          "critical_done_frac": 0.522,
+          "dominator_depth": 0.595,
+          "blocked_downstream": 0.507
         }
       }
     },
     "EE": {
       "name": "Electrical Engineering",
-      "cohort": 500,
+      "cohort": 1000,
       "deterministic_terms": 8,
-      "mean_terms": 9.48,
-      "on_time": 0.04,
-      "within_10": 0.892,
-      "not_finished": 0,
+      "mean_terms": 9.52,
+      "on_time": 0.035,
+      "within_10": 0.877,
+      "not_finished": 1,
       "distribution": {
-        "8": 20,
-        "9": 303,
-        "10": 123,
-        "11": 34,
-        "12": 11,
-        "13": 8,
-        "14": 1
+        "8": 35,
+        "9": 577,
+        "10": 265,
+        "11": 83,
+        "12": 32,
+        "13": 3,
+        "14": 4,
+        ">16": 1
       },
       "critical_courses": [
         "EE 2201",
@@ -376,105 +377,107 @@
       "riskiest_failures": [
         [
           "EE 4462",
-          1.33,
-          64
+          1.5,
+          98
         ],
         [
           "EE 4461",
-          1.25,
-          51
-        ],
-        [
-          "EE 3302",
-          0.85,
-          43
-        ],
-        [
-          "EE 4314",
-          0.83,
-          47
+          1.36,
+          119
         ],
         [
           "MATH 1261",
-          0.83,
-          47
+          0.74,
+          111
         ],
         [
-          "EE 3335",
-          0.77,
-          51
+          "MATH 1262",
+          0.71,
+          114
         ],
         [
-          "EE 3306",
-          0.76,
-          59
+          "MATH 1265",
+          0.62,
+          70
         ],
         [
-          "EE 2211",
-          0.72,
-          57
+          "MATH 2341",
+          0.6,
+          95
+        ],
+        [
+          "EE 2328",
+          0.57,
+          103
+        ],
+        [
+          "CPE 2300",
+          0.56,
+          102
         ]
       ],
       "feature_auc_term3": {
-        "remaining_float": 0.874,
-        "critical_done_frac": 0.581,
-        "dominator_depth": 0.503,
-        "blocked_downstream": 0.735
+        "remaining_float": 0.889,
+        "critical_done_frac": 0.607,
+        "dominator_depth": 0.506,
+        "blocked_downstream": 0.74
       },
       "feature_auc_by_term": {
         "2": {
           "remaining_float": 0.5,
-          "critical_done_frac": 0.549,
+          "critical_done_frac": 0.558,
           "dominator_depth": 0.5,
-          "blocked_downstream": 0.677
+          "blocked_downstream": 0.684
         },
         "3": {
-          "remaining_float": 0.874,
-          "critical_done_frac": 0.581,
-          "dominator_depth": 0.503,
-          "blocked_downstream": 0.735
+          "remaining_float": 0.889,
+          "critical_done_frac": 0.607,
+          "dominator_depth": 0.506,
+          "blocked_downstream": 0.74
         },
         "4": {
-          "remaining_float": 0.514,
-          "critical_done_frac": 0.625,
-          "dominator_depth": 0.688,
-          "blocked_downstream": 0.637
+          "remaining_float": 0.519,
+          "critical_done_frac": 0.646,
+          "dominator_depth": 0.714,
+          "blocked_downstream": 0.646
         },
         "5": {
-          "remaining_float": 0.953,
-          "critical_done_frac": 0.651,
-          "dominator_depth": 0.746,
+          "remaining_float": 0.96,
+          "critical_done_frac": 0.664,
+          "dominator_depth": 0.774,
           "blocked_downstream": 0.61
         },
         "6": {
-          "remaining_float": 0.557,
-          "critical_done_frac": 0.677,
-          "dominator_depth": 0.751,
-          "blocked_downstream": 0.576
+          "remaining_float": 0.574,
+          "critical_done_frac": 0.697,
+          "dominator_depth": 0.777,
+          "blocked_downstream": 0.596
         },
         "7": {
-          "remaining_float": 0.997,
-          "critical_done_frac": 0.556,
-          "dominator_depth": 0.603,
-          "blocked_downstream": 0.532
+          "remaining_float": 0.999,
+          "critical_done_frac": 0.562,
+          "dominator_depth": 0.608,
+          "blocked_downstream": 0.534
         }
       }
     },
     "ME": {
       "name": "Mechanical Engineering",
-      "cohort": 500,
+      "cohort": 1000,
       "deterministic_terms": 8,
-      "mean_terms": 9.59,
-      "on_time": 0.04,
-      "within_10": 0.864,
-      "not_finished": 0,
+      "mean_terms": 9.6,
+      "on_time": 0.05,
+      "within_10": 0.847,
+      "not_finished": 1,
       "distribution": {
-        "8": 20,
-        "9": 265,
-        "10": 147,
-        "11": 46,
-        "12": 14,
-        "13": 8
+        "8": 50,
+        "9": 522,
+        "10": 275,
+        "11": 99,
+        "12": 35,
+        "13": 14,
+        "14": 4,
+        ">16": 1
       },
       "critical_courses": [
         "ENGR 2211",
@@ -490,106 +493,107 @@
       "riskiest_failures": [
         [
           "ME 4461",
-          1.24,
-          65
+          1.44,
+          99
         ],
         [
           "ME 4460",
-          1.05,
-          42
+          1.22,
+          128
         ],
         [
-          "CSC 1001",
-          0.72,
-          52
+          "IME 1143",
+          0.8,
+          111
         ],
         [
-          "MATH 2263",
-          0.67,
-          56
-        ],
-        [
-          "ME 3328",
-          0.67,
-          57
-        ],
-        [
-          "ME 4417",
-          0.65,
-          56
-        ],
-        [
-          "PHYS 1143",
-          0.65,
-          70
+          "MATH 1261",
+          0.78,
+          109
         ],
         [
           "ME 3341",
-          0.63,
-          56
+          0.75,
+          118
+        ],
+        [
+          "MATH 1262",
+          0.73,
+          100
+        ],
+        [
+          "CHEM 1120",
+          0.72,
+          115
+        ],
+        [
+          "ENGR 2211",
+          0.71,
+          88
         ]
       ],
       "feature_auc_term3": {
-        "remaining_float": 0.864,
-        "critical_done_frac": 0.595,
-        "dominator_depth": 0.523,
-        "blocked_downstream": 0.606
+        "remaining_float": 0.878,
+        "critical_done_frac": 0.599,
+        "dominator_depth": 0.525,
+        "blocked_downstream": 0.605
       },
       "feature_auc_by_term": {
         "2": {
           "remaining_float": 0.5,
-          "critical_done_frac": 0.554,
+          "critical_done_frac": 0.558,
           "dominator_depth": 0.5,
-          "blocked_downstream": 0.645
+          "blocked_downstream": 0.658
         },
         "3": {
-          "remaining_float": 0.864,
-          "critical_done_frac": 0.595,
-          "dominator_depth": 0.523,
-          "blocked_downstream": 0.606
+          "remaining_float": 0.878,
+          "critical_done_frac": 0.599,
+          "dominator_depth": 0.525,
+          "blocked_downstream": 0.605
         },
         "4": {
-          "remaining_float": 0.51,
-          "critical_done_frac": 0.643,
-          "dominator_depth": 0.528,
-          "blocked_downstream": 0.694
+          "remaining_float": 0.52,
+          "critical_done_frac": 0.639,
+          "dominator_depth": 0.525,
+          "blocked_downstream": 0.693
         },
         "5": {
-          "remaining_float": 0.96,
-          "critical_done_frac": 0.683,
-          "dominator_depth": 0.734,
+          "remaining_float": 0.971,
+          "critical_done_frac": 0.68,
+          "dominator_depth": 0.746,
           "blocked_downstream": 0.721
         },
         "6": {
-          "remaining_float": 0.572,
-          "critical_done_frac": 0.733,
-          "dominator_depth": 0.604,
+          "remaining_float": 0.568,
+          "critical_done_frac": 0.725,
+          "dominator_depth": 0.597,
           "blocked_downstream": 0.706
         },
         "7": {
-          "remaining_float": 0.996,
-          "critical_done_frac": 0.766,
-          "dominator_depth": 0.74,
-          "blocked_downstream": 0.666
+          "remaining_float": 0.998,
+          "critical_done_frac": 0.757,
+          "dominator_depth": 0.731,
+          "blocked_downstream": 0.658
         }
       }
     },
     "MATH": {
       "name": "Mathematics",
-      "cohort": 500,
+      "cohort": 1000,
       "deterministic_terms": 6,
-      "mean_terms": 6.75,
-      "on_time": 0.962,
-      "within_10": 0.99,
+      "mean_terms": 6.77,
+      "on_time": 0.943,
+      "within_10": 0.994,
       "not_finished": 0,
       "distribution": {
-        "6": 309,
-        "7": 51,
-        "8": 121,
-        "9": 6,
-        "10": 8,
-        "12": 4,
-        "14": 1
+        "6": 633,
+        "7": 84,
+        "8": 226,
+        "9": 7,
+        "10": 44,
+        "11": 2,
+        "12": 2,
+        "14": 2
       },
       "critical_courses": [
         "MATH 1261",
@@ -602,106 +606,107 @@
       "riskiest_failures": [
         [
           "MATH 4202",
-          2.16,
-          49
-        ],
-        [
-          "MATH 2031",
-          1.82,
-          54
+          2.37,
+          104
         ],
         [
           "MATH 3351",
-          1.54,
-          12
+          2.27,
+          20
+        ],
+        [
+          "MATH 2031",
+          1.96,
+          113
         ],
         [
           "MATH 4463",
-          0.85,
-          58
+          1.14,
+          100
+        ],
+        [
+          "MATH 3152",
+          0.72,
+          121
+        ],
+        [
+          "MATH 1264",
+          0.64,
+          110
+        ],
+        [
+          "MATH 4201",
+          0.64,
+          98
         ],
         [
           "MATH 2341",
           0.57,
-          50
-        ],
-        [
-          "MATH 4201",
-          0.57,
-          59
-        ],
-        [
-          "CSC 2001L",
-          0.48,
-          50
-        ],
-        [
-          "MATH 1262",
-          0.48,
-          56
+          112
         ]
       ],
       "feature_auc_term3": {
-        "remaining_float": 0.562,
-        "critical_done_frac": 0.569,
-        "dominator_depth": 0.496,
-        "blocked_downstream": 0.57
+        "remaining_float": 0.593,
+        "critical_done_frac": 0.612,
+        "dominator_depth": 0.53,
+        "blocked_downstream": 0.556
       },
       "feature_auc_by_term": {
         "2": {
-          "remaining_float": 0.525,
-          "critical_done_frac": 0.504,
+          "remaining_float": 0.531,
+          "critical_done_frac": 0.56,
           "dominator_depth": 0.5,
-          "blocked_downstream": 0.491
+          "blocked_downstream": 0.651
         },
         "3": {
-          "remaining_float": 0.562,
-          "critical_done_frac": 0.569,
-          "dominator_depth": 0.496,
-          "blocked_downstream": 0.57
+          "remaining_float": 0.593,
+          "critical_done_frac": 0.612,
+          "dominator_depth": 0.53,
+          "blocked_downstream": 0.556
         },
         "4": {
-          "remaining_float": 0.752,
-          "critical_done_frac": 0.735,
-          "dominator_depth": 0.577,
-          "blocked_downstream": 0.677
+          "remaining_float": 0.742,
+          "critical_done_frac": 0.749,
+          "dominator_depth": 0.586,
+          "blocked_downstream": 0.669
         },
         "5": {
-          "remaining_float": 0.75,
-          "critical_done_frac": 0.764,
-          "dominator_depth": 0.52,
-          "blocked_downstream": 0.528
+          "remaining_float": 0.763,
+          "critical_done_frac": 0.748,
+          "dominator_depth": 0.547,
+          "blocked_downstream": 0.635
         },
         "6": {
-          "remaining_float": 0.771,
-          "critical_done_frac": 0.786,
-          "dominator_depth": 0.5,
-          "blocked_downstream": 0.588
+          "remaining_float": 0.821,
+          "critical_done_frac": 0.797,
+          "dominator_depth": 0.516,
+          "blocked_downstream": 0.662
         },
         "7": {
-          "remaining_float": 0.571,
-          "critical_done_frac": 0.649,
-          "dominator_depth": 0.529,
-          "blocked_downstream": 0.515
+          "remaining_float": 0.639,
+          "critical_done_frac": 0.665,
+          "dominator_depth": 0.511,
+          "blocked_downstream": 0.583
         }
       }
     },
     "STAT": {
       "name": "Statistics",
-      "cohort": 500,
+      "cohort": 1000,
       "deterministic_terms": 4,
-      "mean_terms": 5.73,
-      "on_time": 0.974,
-      "within_10": 1.0,
+      "mean_terms": 5.74,
+      "on_time": 0.98,
+      "within_10": 0.999,
       "not_finished": 0,
       "distribution": {
-        "4": 66,
-        "5": 163,
-        "6": 189,
-        "7": 25,
-        "8": 44,
-        "9": 7,
-        "10": 6
+        "4": 140,
+        "5": 311,
+        "6": 371,
+        "7": 63,
+        "8": 95,
+        "9": 5,
+        "10": 14,
+        "12": 1
       },
       "critical_courses": [
         "CSC 1001",
@@ -712,107 +717,110 @@
       ],
       "riskiest_failures": [
         [
-          "STAT 4620",
-          1.77,
-          50
-        ],
-        [
           "STAT 4610",
-          1.62,
-          54
+          1.82,
+          116
         ],
         [
-          "MATH 1265",
-          1.13,
-          58
+          "STAT 4740",
+          1.78,
+          12
         ],
         [
-          "MATH 1261",
-          1.12,
-          47
-        ],
-        [
-          "CSC 1001",
-          1.08,
-          57
+          "STAT 4620",
+          1.65,
+          112
         ],
         [
           "STAT 2610",
-          1.01,
-          60
+          1.22,
+          114
+        ],
+        [
+          "CSC 1001",
+          1.1,
+          118
+        ],
+        [
+          "MATH 1261",
+          1.04,
+          104
+        ],
+        [
+          "STAT 3540",
+          0.71,
+          116
         ],
         [
           "STAT 4750",
-          0.8,
-          52
-        ],
-        [
-          "STAT 3530",
-          0.79,
-          56
+          0.68,
+          89
         ]
       ],
       "feature_auc_term3": {
-        "remaining_float": 0.701,
-        "critical_done_frac": 0.693,
+        "remaining_float": 0.758,
+        "critical_done_frac": 0.769,
         "dominator_depth": 0.5,
-        "blocked_downstream": 0.68
+        "blocked_downstream": 0.501
       },
       "feature_auc_by_term": {
         "2": {
-          "remaining_float": 0.672,
-          "critical_done_frac": 0.671,
+          "remaining_float": 0.702,
+          "critical_done_frac": 0.696,
           "dominator_depth": 0.5,
           "blocked_downstream": 0.5
         },
         "3": {
-          "remaining_float": 0.701,
-          "critical_done_frac": 0.693,
+          "remaining_float": 0.758,
+          "critical_done_frac": 0.769,
           "dominator_depth": 0.5,
-          "blocked_downstream": 0.68
+          "blocked_downstream": 0.501
         },
         "4": {
-          "remaining_float": 0.75,
-          "critical_done_frac": 0.724,
-          "dominator_depth": 0.628,
-          "blocked_downstream": 0.582
+          "remaining_float": 0.735,
+          "critical_done_frac": 0.792,
+          "dominator_depth": 0.561,
+          "blocked_downstream": 0.539
         },
         "5": {
-          "remaining_float": 0.685,
-          "critical_done_frac": 0.699,
-          "dominator_depth": 0.589,
-          "blocked_downstream": 0.519
+          "remaining_float": 0.729,
+          "critical_done_frac": 0.761,
+          "dominator_depth": 0.579,
+          "blocked_downstream": 0.548
         },
         "6": {
-          "remaining_float": 0.6,
-          "critical_done_frac": 0.608,
-          "dominator_depth": 0.537,
-          "blocked_downstream": 0.601
+          "remaining_float": 0.771,
+          "critical_done_frac": 0.748,
+          "dominator_depth": 0.497,
+          "blocked_downstream": 0.754
         },
         "7": {
-          "remaining_float": 0.516,
-          "critical_done_frac": 0.483,
+          "remaining_float": 0.658,
+          "critical_done_frac": 0.657,
           "dominator_depth": 0.5,
-          "blocked_downstream": 0.523
+          "blocked_downstream": 0.677
         }
       }
     },
     "PHYS": {
       "name": "Physics",
-      "cohort": 500,
+      "cohort": 1000,
       "deterministic_terms": 7,
-      "mean_terms": 8.72,
-      "on_time": 0.528,
-      "within_10": 0.864,
-      "not_finished": 0,
+      "mean_terms": 8.69,
+      "on_time": 0.504,
+      "within_10": 0.899,
+      "not_finished": 1,
       "distribution": {
-        "7": 54,
-        "8": 210,
-        "9": 155,
-        "10": 13,
-        "11": 54,
-        "13": 13,
-        "15": 1
+        "7": 112,
+        "8": 392,
+        "9": 357,
+        "10": 38,
+        "11": 70,
+        "12": 4,
+        "13": 21,
+        "14": 1,
+        "15": 4,
+        ">16": 1
       },
       "critical_courses": [
         "MATH 1261",
@@ -826,87 +834,87 @@
       "riskiest_failures": [
         [
           "PHYS 3341",
-          2.05,
-          62
-        ],
-        [
-          "PHYS 3339",
-          1.39,
-          47
+          1.63,
+          107
         ],
         [
           "PHYS 3340",
-          1.24,
-          65
+          1.49,
+          115
         ],
         [
-          "PHYS 2211",
-          1.13,
-          58
+          "PHYS 3339",
+          1.15,
+          98
         ],
         [
           "MATH 2263",
-          1.07,
-          55
+          1.1,
+          129
         ],
         [
           "PHYS 4461",
-          1.01,
-          45
+          1.02,
+          125
         ],
         [
-          "PHYS 1143",
-          0.92,
-          45
+          "MATH 1262",
+          0.85,
+          81
         ],
         [
-          "PHYS 3305",
-          0.88,
-          58
+          "MATH 1261",
+          0.78,
+          98
+        ],
+        [
+          "PHYS 4408",
+          0.77,
+          93
         ]
       ],
       "feature_auc_term3": {
-        "remaining_float": 0.6,
-        "critical_done_frac": 0.566,
-        "dominator_depth": 0.52,
-        "blocked_downstream": 0.566
+        "remaining_float": 0.612,
+        "critical_done_frac": 0.575,
+        "dominator_depth": 0.522,
+        "blocked_downstream": 0.569
       },
       "feature_auc_by_term": {
         "2": {
           "remaining_float": 0.5,
-          "critical_done_frac": 0.552,
+          "critical_done_frac": 0.553,
           "dominator_depth": 0.5,
-          "blocked_downstream": 0.604
+          "blocked_downstream": 0.584
         },
         "3": {
-          "remaining_float": 0.6,
-          "critical_done_frac": 0.566,
-          "dominator_depth": 0.52,
-          "blocked_downstream": 0.566
+          "remaining_float": 0.612,
+          "critical_done_frac": 0.575,
+          "dominator_depth": 0.522,
+          "blocked_downstream": 0.569
         },
         "4": {
-          "remaining_float": 0.521,
-          "critical_done_frac": 0.596,
-          "dominator_depth": 0.567,
-          "blocked_downstream": 0.567
+          "remaining_float": 0.519,
+          "critical_done_frac": 0.623,
+          "dominator_depth": 0.576,
+          "blocked_downstream": 0.587
         },
         "5": {
-          "remaining_float": 0.602,
-          "critical_done_frac": 0.635,
-          "dominator_depth": 0.629,
-          "blocked_downstream": 0.574
+          "remaining_float": 0.599,
+          "critical_done_frac": 0.67,
+          "dominator_depth": 0.66,
+          "blocked_downstream": 0.6
         },
         "6": {
-          "remaining_float": 0.595,
-          "critical_done_frac": 0.597,
-          "dominator_depth": 0.65,
-          "blocked_downstream": 0.57
+          "remaining_float": 0.584,
+          "critical_done_frac": 0.62,
+          "dominator_depth": 0.679,
+          "blocked_downstream": 0.593
         },
         "7": {
-          "remaining_float": 0.606,
-          "critical_done_frac": 0.75,
-          "dominator_depth": 0.722,
-          "blocked_downstream": 0.77
+          "remaining_float": 0.617,
+          "critical_done_frac": 0.746,
+          "dominator_depth": 0.73,
+          "blocked_downstream": 0.738
         }
       }
     }
@@ -914,23 +922,24 @@
   "sensitivity": {
     "0.85": {
       "name": "Computer Science",
-      "cohort": 500,
+      "cohort": 1000,
       "deterministic_terms": 6,
-      "mean_terms": 8.36,
-      "on_time": 0.684,
-      "within_10": 0.936,
-      "not_finished": 0,
+      "mean_terms": 8.3,
+      "on_time": 0.66,
+      "within_10": 0.942,
+      "not_finished": 1,
       "distribution": {
-        "6": 34,
-        "7": 89,
-        "8": 219,
-        "9": 60,
-        "10": 66,
-        "11": 8,
-        "12": 14,
-        "13": 1,
-        "14": 6,
-        "16": 3
+        "6": 69,
+        "7": 187,
+        "8": 404,
+        "9": 166,
+        "10": 116,
+        "11": 23,
+        "12": 25,
+        "13": 2,
+        "14": 5,
+        "16": 2,
+        ">16": 1
       },
       "critical_courses": [
         "CSC 4610",
@@ -943,106 +952,218 @@
       "riskiest_failures": [
         [
           "CSC 4161",
-          4.85,
-          15
+          4.1,
+          28
         ],
         [
           "CSC 4160",
-          2.31,
-          19
+          1.63,
+          26
         ],
         [
           "CSC 4460",
-          1.89,
-          25
-        ],
-        [
-          "MATH 1151",
-          1.52,
-          94
+          1.45,
+          42
         ],
         [
           "MATH 1261",
-          1.35,
-          82
+          1.33,
+          153
         ],
         [
           "CHEM 1120",
-          1.34,
-          93
+          1.04,
+          162
         ],
         [
-          "CSC 4610",
-          1.12,
-          79
+          "MATH 1151",
+          1.04,
+          149
         ],
         [
           "DATA 3301",
-          0.89,
-          72
+          0.93,
+          144
+        ],
+        [
+          "CSC 4610",
+          0.86,
+          141
         ]
       ],
       "feature_auc_term3": {
-        "remaining_float": 0.653,
-        "critical_done_frac": 0.637,
-        "dominator_depth": 0.545,
-        "blocked_downstream": 0.627
+        "remaining_float": 0.685,
+        "critical_done_frac": 0.659,
+        "dominator_depth": 0.547,
+        "blocked_downstream": 0.65
       },
       "feature_auc_by_term": {
         "2": {
-          "remaining_float": 0.584,
-          "critical_done_frac": 0.584,
+          "remaining_float": 0.599,
+          "critical_done_frac": 0.599,
           "dominator_depth": 0.5,
-          "blocked_downstream": 0.573
+          "blocked_downstream": 0.628
         },
         "3": {
-          "remaining_float": 0.653,
-          "critical_done_frac": 0.637,
-          "dominator_depth": 0.545,
-          "blocked_downstream": 0.627
+          "remaining_float": 0.685,
+          "critical_done_frac": 0.659,
+          "dominator_depth": 0.547,
+          "blocked_downstream": 0.65
         },
         "4": {
-          "remaining_float": 0.725,
-          "critical_done_frac": 0.709,
-          "dominator_depth": 0.617,
-          "blocked_downstream": 0.599
+          "remaining_float": 0.723,
+          "critical_done_frac": 0.713,
+          "dominator_depth": 0.613,
+          "blocked_downstream": 0.602
         },
         "5": {
-          "remaining_float": 0.773,
-          "critical_done_frac": 0.762,
-          "dominator_depth": 0.629,
-          "blocked_downstream": 0.599
+          "remaining_float": 0.769,
+          "critical_done_frac": 0.751,
+          "dominator_depth": 0.612,
+          "blocked_downstream": 0.572
         },
         "6": {
           "remaining_float": 0.808,
-          "critical_done_frac": 0.789,
-          "dominator_depth": 0.668,
-          "blocked_downstream": 0.618
+          "critical_done_frac": 0.79,
+          "dominator_depth": 0.643,
+          "blocked_downstream": 0.606
         },
         "7": {
-          "remaining_float": 0.767,
-          "critical_done_frac": 0.759,
-          "dominator_depth": 0.571,
-          "blocked_downstream": 0.608
+          "remaining_float": 0.76,
+          "critical_done_frac": 0.757,
+          "dominator_depth": 0.572,
+          "blocked_downstream": 0.587
         }
       }
     },
     "0.9": {
       "name": "Computer Science",
-      "cohort": 500,
+      "cohort": 1000,
       "deterministic_terms": 6,
-      "mean_terms": 7.73,
-      "on_time": 0.832,
-      "within_10": 0.988,
+      "mean_terms": 7.63,
+      "on_time": 0.844,
+      "within_10": 0.977,
       "not_finished": 0,
       "distribution": {
-        "6": 77,
-        "7": 113,
-        "8": 226,
-        "9": 46,
-        "10": 32,
-        "11": 1,
-        "12": 5
+        "6": 199,
+        "7": 252,
+        "8": 393,
+        "9": 81,
+        "10": 52,
+        "11": 6,
+        "12": 11,
+        "14": 6
+      },
+      "critical_courses": [
+        "CSC 4610",
+        "DATA 3301",
+        "DATA 4401",
+        "DATA 4460",
+        "MATH 1151",
+        "MATH 1261"
+      ],
+      "riskiest_failures": [
+        [
+          "CSC 4161",
+          4.44,
+          16
+        ],
+        [
+          "CSC 4160",
+          2.21,
+          11
+        ],
+        [
+          "CSC 4460",
+          1.98,
+          23
+        ],
+        [
+          "MATH 1261",
+          1.6,
+          110
+        ],
+        [
+          "MATH 1151",
+          1.3,
+          100
+        ],
+        [
+          "DATA 3301",
+          1.29,
+          118
+        ],
+        [
+          "CSC 4610",
+          1.18,
+          119
+        ],
+        [
+          "DATA 4460",
+          1.05,
+          60
+        ]
+      ],
+      "feature_auc_term3": {
+        "remaining_float": 0.699,
+        "critical_done_frac": 0.68,
+        "dominator_depth": 0.531,
+        "blocked_downstream": 0.634
+      },
+      "feature_auc_by_term": {
+        "2": {
+          "remaining_float": 0.625,
+          "critical_done_frac": 0.625,
+          "dominator_depth": 0.5,
+          "blocked_downstream": 0.63
+        },
+        "3": {
+          "remaining_float": 0.699,
+          "critical_done_frac": 0.68,
+          "dominator_depth": 0.531,
+          "blocked_downstream": 0.634
+        },
+        "4": {
+          "remaining_float": 0.743,
+          "critical_done_frac": 0.732,
+          "dominator_depth": 0.601,
+          "blocked_downstream": 0.567
+        },
+        "5": {
+          "remaining_float": 0.789,
+          "critical_done_frac": 0.773,
+          "dominator_depth": 0.602,
+          "blocked_downstream": 0.592
+        },
+        "6": {
+          "remaining_float": 0.822,
+          "critical_done_frac": 0.798,
+          "dominator_depth": 0.635,
+          "blocked_downstream": 0.58
+        },
+        "7": {
+          "remaining_float": 0.757,
+          "critical_done_frac": 0.757,
+          "dominator_depth": 0.544,
+          "blocked_downstream": 0.531
+        }
+      }
+    },
+    "0.95": {
+      "name": "Computer Science",
+      "cohort": 1000,
+      "deterministic_terms": 6,
+      "mean_terms": 6.98,
+      "on_time": 0.964,
+      "within_10": 0.999,
+      "not_finished": 0,
+      "distribution": {
+        "6": 404,
+        "7": 261,
+        "8": 299,
+        "9": 27,
+        "10": 8,
+        "12": 1
       },
       "critical_courses": [
         "CSC 4610",
@@ -1055,213 +1176,104 @@
       "riskiest_failures": [
         [
           "CSC 4460",
-          1.65,
-          19
-        ],
-        [
-          "MATH 1261",
-          1.12,
-          50
-        ],
-        [
-          "MATH 1151",
-          1.11,
-          52
-        ],
-        [
-          "CSC 4610",
-          0.99,
-          48
-        ],
-        [
-          "DATA 4460",
-          0.94,
-          42
-        ],
-        [
-          "CHEM 1120",
-          0.91,
-          70
-        ],
-        [
-          "STAT 3210",
-          0.8,
-          72
-        ],
-        [
-          "CSC 2001",
-          0.75,
-          46
-        ]
-      ],
-      "feature_auc_term3": {
-        "remaining_float": 0.692,
-        "critical_done_frac": 0.66,
-        "dominator_depth": 0.534,
-        "blocked_downstream": 0.632
-      },
-      "feature_auc_by_term": {
-        "2": {
-          "remaining_float": 0.583,
-          "critical_done_frac": 0.583,
-          "dominator_depth": 0.5,
-          "blocked_downstream": 0.618
-        },
-        "3": {
-          "remaining_float": 0.692,
-          "critical_done_frac": 0.66,
-          "dominator_depth": 0.534,
-          "blocked_downstream": 0.632
-        },
-        "4": {
-          "remaining_float": 0.718,
-          "critical_done_frac": 0.703,
-          "dominator_depth": 0.582,
-          "blocked_downstream": 0.565
-        },
-        "5": {
-          "remaining_float": 0.751,
-          "critical_done_frac": 0.743,
-          "dominator_depth": 0.612,
-          "blocked_downstream": 0.573
-        },
-        "6": {
-          "remaining_float": 0.781,
-          "critical_done_frac": 0.758,
-          "dominator_depth": 0.621,
-          "blocked_downstream": 0.571
-        },
-        "7": {
-          "remaining_float": 0.734,
-          "critical_done_frac": 0.729,
-          "dominator_depth": 0.563,
-          "blocked_downstream": 0.518
-        }
-      }
-    },
-    "0.95": {
-      "name": "Computer Science",
-      "cohort": 500,
-      "deterministic_terms": 6,
-      "mean_terms": 6.94,
-      "on_time": 0.952,
-      "within_10": 1.0,
-      "not_finished": 0,
-      "distribution": {
-        "6": 218,
-        "7": 126,
-        "8": 132,
-        "9": 16,
-        "10": 8
-      },
-      "critical_courses": [
-        "CSC 4610",
-        "DATA 3301",
-        "DATA 4401",
-        "DATA 4460",
-        "MATH 1151",
-        "MATH 1261"
-      ],
-      "riskiest_failures": [
-        [
-          "DATA 4460",
-          1.48,
-          19
-        ],
-        [
-          "MATH 1151",
-          1.43,
-          27
-        ],
-        [
-          "MATH 1261",
-          1.39,
-          33
+          2.12,
+          15
         ],
         [
           "DATA 3301",
-          1.38,
-          23
-        ],
-        [
-          "CSC 4610",
-          1.33,
-          24
+          1.34,
+          53
         ],
         [
           "DATA 4401",
-          1.26,
-          20
+          1.32,
+          54
         ],
         [
-          "STAT 3210",
-          0.94,
-          24
+          "MATH 1261",
+          1.32,
+          51
+        ],
+        [
+          "MATH 1151",
+          1.28,
+          62
+        ],
+        [
+          "CSC 4610",
+          1.18,
+          54
+        ],
+        [
+          "DATA 4460",
+          1.14,
+          41
         ],
         [
           "CHEM 1120",
-          0.81,
-          33
+          0.86,
+          60
         ]
       ],
       "feature_auc_term3": {
-        "remaining_float": 0.657,
-        "critical_done_frac": 0.66,
-        "dominator_depth": 0.498,
-        "blocked_downstream": 0.601
+        "remaining_float": 0.628,
+        "critical_done_frac": 0.618,
+        "dominator_depth": 0.511,
+        "blocked_downstream": 0.603
       },
       "feature_auc_by_term": {
         "2": {
-          "remaining_float": 0.575,
-          "critical_done_frac": 0.575,
+          "remaining_float": 0.56,
+          "critical_done_frac": 0.56,
           "dominator_depth": 0.5,
-          "blocked_downstream": 0.61
+          "blocked_downstream": 0.557
         },
         "3": {
-          "remaining_float": 0.657,
-          "critical_done_frac": 0.66,
-          "dominator_depth": 0.498,
-          "blocked_downstream": 0.601
+          "remaining_float": 0.628,
+          "critical_done_frac": 0.618,
+          "dominator_depth": 0.511,
+          "blocked_downstream": 0.603
         },
         "4": {
-          "remaining_float": 0.685,
-          "critical_done_frac": 0.685,
-          "dominator_depth": 0.556,
-          "blocked_downstream": 0.578
+          "remaining_float": 0.781,
+          "critical_done_frac": 0.768,
+          "dominator_depth": 0.53,
+          "blocked_downstream": 0.525
         },
         "5": {
-          "remaining_float": 0.73,
-          "critical_done_frac": 0.692,
-          "dominator_depth": 0.544,
-          "blocked_downstream": 0.57
+          "remaining_float": 0.802,
+          "critical_done_frac": 0.789,
+          "dominator_depth": 0.496,
+          "blocked_downstream": 0.525
         },
         "6": {
-          "remaining_float": 0.745,
-          "critical_done_frac": 0.71,
-          "dominator_depth": 0.597,
-          "blocked_downstream": 0.516
+          "remaining_float": 0.837,
+          "critical_done_frac": 0.829,
+          "dominator_depth": 0.522,
+          "blocked_downstream": 0.543
         },
         "7": {
-          "remaining_float": 0.661,
-          "critical_done_frac": 0.708,
-          "dominator_depth": 0.5,
-          "blocked_downstream": 0.505
+          "remaining_float": 0.766,
+          "critical_done_frac": 0.768,
+          "dominator_depth": 0.499,
+          "blocked_downstream": 0.549
         }
       }
     },
     "0.98": {
       "name": "Computer Science",
-      "cohort": 500,
+      "cohort": 1000,
       "deterministic_terms": 6,
-      "mean_terms": 6.38,
-      "on_time": 0.992,
+      "mean_terms": 6.42,
+      "on_time": 0.996,
       "within_10": 1.0,
       "not_finished": 0,
       "distribution": {
-        "6": 377,
-        "7": 58,
-        "8": 61,
-        "9": 4
+        "6": 717,
+        "7": 154,
+        "8": 125,
+        "9": 3,
+        "10": 1
       },
       "critical_courses": [
         "CSC 4610",
@@ -1273,88 +1285,88 @@
       ],
       "riskiest_failures": [
         [
-          "DATA 4460",
-          1.83,
-          12
+          "DATA 4401",
+          1.76,
+          21
         ],
         [
           "DATA 3301",
-          1.75,
-          11
+          1.7,
+          27
         ],
         [
           "MATH 1261",
-          1.67,
-          16
+          1.7,
+          31
         ],
         [
-          "MATH 2031",
-          1.0,
-          11
-        ],
-        [
-          "STAT 3210",
-          0.82,
-          11
-        ],
-        [
-          "CSC 4553",
-          0.41,
-          14
-        ],
-        [
-          "BIO 1112",
-          0.33,
+          "CSC 4610",
+          1.61,
           17
         ],
         [
-          "CSC 2001L",
-          0.26,
-          11
+          "DATA 4460",
+          1.61,
+          16
+        ],
+        [
+          "MATH 1151",
+          1.61,
+          18
+        ],
+        [
+          "CHEM 1120",
+          1.08,
+          19
+        ],
+        [
+          "CSC 3449",
+          0.94,
+          24
         ]
       ],
       "feature_auc_term3": {
-        "remaining_float": 0.475,
-        "critical_done_frac": 0.476,
-        "dominator_depth": 0.499,
-        "blocked_downstream": 0.478
+        "remaining_float": 0.725,
+        "critical_done_frac": 0.726,
+        "dominator_depth": 0.5,
+        "blocked_downstream": 0.466
       },
       "feature_auc_by_term": {
         "2": {
-          "remaining_float": 0.484,
-          "critical_done_frac": 0.484,
+          "remaining_float": 0.735,
+          "critical_done_frac": 0.735,
           "dominator_depth": 0.5,
-          "blocked_downstream": 0.477
+          "blocked_downstream": 0.715
         },
         "3": {
-          "remaining_float": 0.475,
-          "critical_done_frac": 0.476,
-          "dominator_depth": 0.499,
-          "blocked_downstream": 0.478
+          "remaining_float": 0.725,
+          "critical_done_frac": 0.726,
+          "dominator_depth": 0.5,
+          "blocked_downstream": 0.466
         },
         "4": {
-          "remaining_float": 0.589,
-          "critical_done_frac": 0.589,
-          "dominator_depth": 0.498,
-          "blocked_downstream": 0.478
+          "remaining_float": 0.838,
+          "critical_done_frac": 0.838,
+          "dominator_depth": 0.497,
+          "blocked_downstream": 0.473
         },
         "5": {
-          "remaining_float": 0.581,
-          "critical_done_frac": 0.581,
-          "dominator_depth": 0.495,
-          "blocked_downstream": 0.482
+          "remaining_float": 0.829,
+          "critical_done_frac": 0.829,
+          "dominator_depth": 0.494,
+          "blocked_downstream": 0.479
         },
         "6": {
-          "remaining_float": 0.699,
-          "critical_done_frac": 0.699,
-          "dominator_depth": 0.497,
-          "blocked_downstream": 0.617
+          "remaining_float": 0.945,
+          "critical_done_frac": 0.946,
+          "dominator_depth": 0.493,
+          "blocked_downstream": 0.741
         },
         "7": {
-          "remaining_float": 0.536,
-          "critical_done_frac": 0.66,
+          "remaining_float": 0.808,
+          "critical_done_frac": 0.808,
           "dominator_depth": 0.5,
-          "blocked_downstream": 0.596
+          "blocked_downstream": 0.6
         }
       }
     }
