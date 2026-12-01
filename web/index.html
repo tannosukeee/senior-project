@@ -8,117 +8,397 @@
     <meta name="description" content="Prerequisite-graph course planner for Cal Poly majors.">
 
     <style>
+        /* Course Planner: a department flowchart sheet. Quiet paper chrome, Poly Green as the
+           one accent, Cal Poly gold only for the critical path, course codes always in mono. */
         :root {
-            --ink: #222;          /* body text */
-            --paper: #fcfcfa;     /* page background */
-            --green: #154734;     /* Poly Green: header, links */
-            --on-green: #fcfcfa;  /* text on the header */
-            --muted: #777;
-            --ok: #2e7d32;
-            --bad: #c62828;
-            --warn: #9a6b00;
-            --blue: #1f7fb5;
-            --line: #ccc;
-            --line-soft: #ddd;
-            --chip: #bbb;
-            --focus: #1f7fb5;
+            --page: #f7f6f2;      /* page background, paper */
+            --surface: #ffffff;   /* side panel, cards, inputs */
+            --raised: #efede8;    /* hover, code tags, callouts */
+            --text: #1f1d1a;      /* primary text */
+            --text-2: #55514a;    /* secondary text */
+            --muted: #6b665d;     /* meta and captions */
+            --line: rgba(31, 29, 26, 0.10);
+            --line-strong: rgba(31, 29, 26, 0.18);
+
+            --green: #154734;     /* Poly Green: the accent */
+            --green-hover: #0f3527;
+            --green-tint: #e3eee8;
+            --gold: #bd8b13;      /* critical path, lines only, never text */
+            --on-accent: #fdfcf9; /* text on Poly Green */
+            --green-underline: rgba(21, 71, 52, 0.35);
+            --code-bg: rgba(21, 71, 52, 0.07);
+            --code-bg-hover: rgba(21, 71, 52, 0.14);
+            --grid-line: rgba(31, 29, 26, 0.045);
+
+            /* course status: shared by the graph, the legend and the panel */
+            --past-fill: #a9c1b3;
+            --past-text: #163d2c;
+            --check-fill: #f6e9c9;
+            --check-line: #c9a048;
+            --check-text: #6b4a00;
+            --locked-fill: #eeece7;
+            --locked-line: #d6d2c9;
+            --locked-text: #8f8a80;
+            --edge: #c8c4bb;
+
+            --ok: #154734;
+            --bad: #b42318;
+            --warn: #7a5200;
+
+            --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+            --serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
+
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
             height: 100vh;
             display: grid;
             grid-template-rows: auto 1fr;
-            font: 15px/1.4 "Times New Roman", Times, serif;
-            color: var(--ink);
-            background: var(--paper);
+            font: 14px/20px var(--sans);
+            color: var(--text);
+            background: var(--page);
+            -webkit-font-smoothing: antialiased;
         }
 
-        a { color: var(--green); cursor: pointer; text-decoration: underline; }
-        h1 { font-size: 18px; margin: 0 0 12px; text-wrap: balance; }
-        h2 { font-size: 13px; margin: 0 0 8px; text-wrap: balance; }
+        a { color: var(--green); cursor: pointer; text-decoration: underline; text-decoration-color: var(--green-underline); text-underline-offset: 2px; }
+        a:hover { text-decoration-color: currentColor; }
+        h1 { font: 400 28px/36px var(--serif); margin: 0 0 24px; text-wrap: balance; }
+        h2 { font-size: 13px; font-weight: 500; color: var(--text-2); margin: 0 0 8px; }
+        h4 { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted); margin: 0 0 4px; }
 
         .grey { color: var(--muted); }
         .ok { color: var(--ok); }
         .no { color: var(--bad); }
         .unk { color: var(--warn); }
-        .open { color: var(--blue); }
+        .open { color: var(--green); }
+        .fig { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
+        /* ---- controls ---- */
+        button, input, select { font: inherit; color: inherit; }
+        button {
+            height: 32px;
+            padding: 0 12px;
+            border: 1px solid var(--line-strong);
+            border-radius: 6px;
+            background: var(--surface);
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 140ms var(--ease), border-color 140ms var(--ease), transform 140ms var(--ease);
+        }
+        button:hover:not(:disabled) { background: var(--raised); }
+        button:active:not(:disabled) { transform: scale(0.98); }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        button.primary { background: var(--green); border-color: var(--green); color: var(--on-accent); }
+        button.primary:hover:not(:disabled) { background: var(--green-hover); }
+        button.quiet, button.back { border-color: transparent; background: none; color: var(--text-2); padding: 0 8px; }
+        button.quiet:hover:not(:disabled), button.back:hover:not(:disabled) { background: var(--raised); color: var(--text); }
+
+        input[type="text"], input[type="email"], input[type="number"], input:not([type]), select {
+            height: 32px;
+            padding: 0 8px;
+            border: 1px solid var(--line-strong);
+            border-radius: 6px;
+            background: var(--surface);
+            min-width: 0;
+            transition: border-color 140ms var(--ease);
+        }
+        input::placeholder { color: var(--muted); opacity: 0.8; }
+        select {
+            appearance: none;
+            padding-right: 28px;
+            /* a small caret drawn from two gradients, so it takes the muted token */
+            background-color: var(--surface);
+            background-image:
+                linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+                linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+            background-position: calc(100% - 16px) 50%, calc(100% - 12px) 50%;
+            background-size: 4px 4px;
+            background-repeat: no-repeat;
+            cursor: pointer;
+        }
+        input[type="checkbox"], input[type="radio"] { accent-color: var(--green); margin: 0; width: 16px; height: 16px; }
+        #search, #addCourse, #wzCourse, #planCap { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+        a:focus-visible, button:focus-visible, input:focus-visible,
+        select:focus-visible, summary:focus-visible {
+            outline: 2px solid var(--green);
+            outline-offset: 2px;
+        }
+
+        /* ---- course codes: the signature, a stamped code tag ---- */
+        a[data-go], .code {
+            font-family: var(--mono);
+            font-size: 12px;
+            line-height: 20px;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            padding: 0 4px;
+            border-radius: 4px;
+            background: var(--code-bg);
+            color: var(--green);
+            text-decoration: none;
+            transition: background-color 140ms var(--ease);
+        }
+        a[data-go]:hover { background: var(--code-bg-hover); }
+        .code.off { background: var(--raised); color: var(--muted); }
+
+        /* ---- header ---- */
         #top {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             gap: 8px 16px;
-            padding: 8px 12px;
-            background: var(--green);
-            color: var(--on-green);
+            min-height: 56px;
+            padding: 12px 20px;
+            background: var(--page);
+            border-bottom: 1px solid var(--line);
         }
-        #top .brand { font-weight: bold; }
+        #top .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; color: var(--green); margin-right: 16px; }
+        #top .brand svg { display: block; }
         #top .spacer { flex: 1; }
-        #top label { display: inline-flex; align-items: center; gap: 4px; }
+        #top label { display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); }
+        #top .account { color: var(--text-2); white-space: nowrap; }
+        #top .account #accountName { color: var(--text); font-weight: 500; }
+        #search { width: 128px; }
 
-        #main { display: grid; grid-template-columns: 1fr 380px; min-height: 0; }
+        #main { display: grid; grid-template-columns: 1fr 400px; min-height: 0; }
 
-        #stage { display: grid; grid-template-rows: auto 1fr; min-width: 0; border-right: 1px solid var(--line); }
-        #status { padding: 8px 12px; border-bottom: 1px solid var(--line-soft); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
-        #graphBox { position: relative; min-height: 0; }
+        /* ---- graph stage ---- */
+        #stage { display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+        #status {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 24px;
+            min-height: 44px;
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--line);
+            color: var(--text-2);
+            font-size: 13px;
+        }
+        #status:empty, #hudCritical:empty { display: none; }
+        #hudCritical, #hudCounts { display: inline-flex; flex-wrap: wrap; gap: 8px 24px; }
+        #hudCounts { margin-left: auto; gap: 8px 16px; }
+        #status .fig { color: var(--text); }
+        .key { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+        .key i { display: inline-block; width: 16px; height: 12px; border-radius: 3px; border: 1px solid transparent; }
+        .key i.k-open { background: var(--green-tint); border-color: var(--green); }
+        .key i.k-check { background: var(--check-fill); border-color: var(--check-line); }
+        .key i.k-locked { background: var(--locked-fill); border-color: var(--locked-line); }
+        .key i.k-done { background: var(--green); }
+        .key i.k-crit { width: 16px; height: 0; border: 0; border-top: 2px solid var(--gold); border-radius: 0; }
+        #graphBox {
+            position: relative;
+            min-height: 0;
+            /* graph paper, the flowchart sheet the graph is drawn on */
+            background-color: var(--page);
+            background-image:
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 24px 24px;
+            background-position: -1px -1px;
+        }
         #cy { position: absolute; inset: 0; }
 
-        .swatch i { display: inline-block; width: 9px; height: 9px; margin-right: 4px; }
-
-        #side { overflow-y: auto; padding: 12px 12px 24px; }
-        #mine { border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 12px; }
-        #mine .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+        /* ---- side panel ---- */
+        #side { overflow-y: auto; padding: 20px 20px 40px; background: var(--surface); border-left: 1px solid var(--line); }
+        #mine { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 20px; }
+        #mine .row { display: flex; gap: 8px; align-items: flex-end; margin-bottom: 12px; }
+        #mine .row label { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 16px; color: var(--muted); min-width: 0; }
+        #mine .row select { width: 100%; font-size: 14px; color: var(--text); }
         #addCourse { flex: 1; min-width: 120px; }
+        #myList { display: flex; flex-wrap: wrap; gap: 4px; }
+        #msg { margin: 8px 0 0; font-size: 13px; }
         #msg:empty { display: none; }
 
-        .chip { display: inline-block; border: 1px solid var(--chip); padding: 0 0 0 4px; margin: 0 4px 4px 0; }
-        .chip .x { border: 0; background: none; cursor: pointer; padding: 0 4px; }
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            height: 24px;
+            padding: 0 0 0 8px;
+            border-radius: 4px;
+            background: var(--raised);
+            font-family: var(--mono);
+            font-size: 12px;
+            font-variant-numeric: tabular-nums;
+            color: var(--text);
+        }
+        .chip .x {
+            height: 24px;
+            width: 24px;
+            padding: 0;
+            border: 0;
+            border-radius: 4px;
+            background: none;
+            color: var(--muted);
+            font-family: var(--sans);
+            font-size: 14px;
+            line-height: 1;
+        }
+        .chip .x:hover:not(:disabled) { background: var(--line-strong); color: var(--text); }
 
-        #panel p { margin: 0 0 8px; }
-        #panel .course-id { font-size: 18px; font-weight: bold; margin: 8px 0 0; }
-        #panel .big { font-weight: bold; }
-        .section { border-top: 1px solid var(--line-soft); padding: 8px 0; }
-        .section > summary { cursor: pointer; font-weight: bold; }
-        ul.courses { margin: 8px 0; padding-left: 20px; }
-        ul.courses li { margin-bottom: 4px; }
-        ul.courses li.crit { color: var(--bad); }
-        #panel ul { padding-left: 20px; }
-        #panel input[type="number"] { width: 50px; }
+        #panel p { margin: 0 0 12px; }
+        #panel .empty { color: var(--text-2); }
+        #panel .back { margin: 0 0 16px -8px; }
+        #panel .course-id { font: 500 13px/20px var(--mono); color: var(--green); margin: 0 0 4px; }
+        #panel .course-title { font: 400 22px/28px var(--serif); margin: 0 0 4px; }
+        #panel .course-meta { color: var(--muted); font-size: 13px; margin: 0 0 24px; }
+        #panel .block { margin: 0 0 20px; }
+        #panel .block p { margin: 0; }
 
-        /* sign in / setup */
-        #gate { position: fixed; inset: 0; z-index: 10; background: var(--paper); overflow-y: auto; padding: 40px 16px; }
-        #gateCard { max-width: 460px; margin: 0 auto; }
-        #gateCard .choices label { display: block; margin: 4px 0; }
-        #gateCard .nav { margin-top: 16px; display: flex; gap: 8px; }
-        #gateCard input[type="email"], #gateCard input[type="text"] { width: 240px; }
+        .lead { display: flex; align-items: baseline; gap: 12px; margin: 0 0 20px; }
+        .lead .big { font: 400 40px/1 var(--serif); font-variant-numeric: tabular-nums lining-nums; color: var(--text); }
+        .lead .what { color: var(--text-2); }
+
+        .section { border-top: 1px solid var(--line); padding: 12px 0; }
+        .section > summary {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 32px;
+            cursor: pointer;
+            font-weight: 500;
+            list-style: none;
+        }
+        .section > summary::-webkit-details-marker { display: none; }
+        .section > summary::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            margin: 0 4px 0 2px;
+            border-right: 1.5px solid var(--muted);
+            border-bottom: 1.5px solid var(--muted);
+            transform: rotate(-45deg);
+            transition: transform 160ms var(--ease);
+        }
+        .section[open] > summary::before { transform: rotate(45deg); }
+        .section .count { margin-left: auto; font: 12px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+        ul.courses { list-style: none; margin: 8px 0 4px; padding: 0; }
+        ul.courses li { padding: 8px 0 8px 12px; border-left: 2px solid transparent; }
+        ul.courses li + li { border-top: 1px solid var(--line); }
+        ul.courses li.crit { border-left-color: var(--gold); }
+        ul.courses li .grey { display: block; margin-top: 4px; font-size: 12px; line-height: 16px; }
+
+        #panel ul:not([class]) { padding-left: 20px; }
+
+        /* prerequisite tree: indented with a hairline guide, like a flowchart branch */
+        #panel ul.tree { list-style: none; margin: 4px 0 0; padding: 0 0 0 12px; border-left: 1px solid var(--line-strong); }
+        #panel > ul.tree { border-left: 0; padding-left: 0; margin-bottom: 20px; }
+        ul.tree li { margin: 4px 0; }
+        .op { font-size: 12px; font-weight: 500; color: var(--muted); }
+        .mark { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; font-size: 12px; }
+        .mark::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+        /* progress list */
+        ul.progress { list-style: none; padding: 0; margin: 0; }
+        ul.progress li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+        ul.progress li .mark { flex: none; }
+
+        /* ---- plan: a term ledger ---- */
+        .plan-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 8px 0 16px; }
+        .plan-controls label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 16px; color: var(--muted); }
+        .plan-controls label.check { flex-direction: row; align-items: center; gap: 8px; height: 32px; font-size: 14px; color: var(--text); }
+        .plan-controls select, .plan-controls input { color: var(--text); font-size: 14px; }
+        #panel input#planCap { width: 64px; }
+        .plan-sum { color: var(--text-2); }
+        .callout { background: var(--raised); border-radius: 8px; padding: 12px; }
+        .callout .reset { margin-left: 8px; }
+        .term { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+        .term-head { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 12px; background: var(--page); font-weight: 500; }
+        .term-head .fig { font-size: 12px; font-weight: 400; color: var(--muted); }
+        .term-bar { height: 2px; background: var(--line); }
+        .term-bar i { display: block; height: 100%; background: var(--green); }
+        ul.term-list { list-style: none; margin: 0; padding: 4px 12px; }
+        ul.term-list li { display: flex; align-items: baseline; gap: 8px; min-height: 32px; padding: 8px 0; }
+        ul.term-list li + li { border-top: 1px solid var(--line); }
+        ul.term-list .flags { font-size: 12px; color: var(--muted); }
+        ul.term-list .tail { margin-left: auto; display: inline-flex; gap: 8px; align-items: baseline; font-size: 12px; white-space: nowrap; }
+        ul.term-list .u { font-family: var(--mono); color: var(--muted); min-width: 16px; text-align: right; font-variant-numeric: tabular-nums; }
+        .note { font-size: 12px; line-height: 16px; color: var(--muted); }
+
+        /* ---- sign in / setup ---- */
+        #gate { position: fixed; inset: 0; z-index: 10; background: var(--page); overflow-y: auto; padding: 64px 16px; }
+        #gate .brand { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 15px; color: var(--green); margin: 0 0 24px; }
+        #gateCard {
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 32px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+        }
+        #gateCard label[for="email"] { display: block; font-size: 13px; color: var(--text-2); margin-bottom: 8px; }
+        #gateCard #loginForm br { display: none; }
+        #gateCard #loginForm { display: flex; flex-wrap: wrap; gap: 8px; }
+        #gateCard #loginForm label { flex-basis: 100%; margin: 0; }
+        #gateCard #loginForm input { flex: 1; }
+        #gateCard #loginForm p { flex-basis: 100%; margin: 0; }
+        #gateCard .recent { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+        #gateCard .hint { color: var(--muted); font-size: 13px; margin: 0 0 24px; }
+        #gateCard .alt { margin: 0; padding-top: 16px; border-top: 1px solid var(--line); }
+        #gateCard .alt button { margin-left: -8px; }
+        #gateCard .sub { color: var(--text-2); margin: -16px 0 24px; }
+        #gateCard .choices { display: flex; flex-direction: column; gap: 4px; }
+        #gateCard .choices label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 40px;
+            padding: 8px 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+        }
+        #gateCard .choices label:hover { background: var(--page); }
+        #gateCard .choices label:has(input:checked) { border-color: var(--green); background: var(--green-tint); }
+        #gateCard .choices.cap label { text-transform: capitalize; }
+        #gateCard .nav { margin-top: 24px; display: flex; gap: 8px; }
+        #gateCard .nav .spacer { flex: 1; }
+        #gateCard .nav button:last-child { margin-left: auto; }
+        #gateCard input[type="text"], #gateCard input[type="email"] { width: 100%; }
+        #gateCard .row-input { display: flex; gap: 8px; margin-bottom: 12px; }
+        #gateCard .row-input input { flex: 1; }
+        #gateCard .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+        .steps { display: flex; gap: 4px; margin: 0 0 8px; }
+        .steps i { flex: 1; height: 2px; border-radius: 1px; background: var(--line-strong); }
+        .steps i.on { background: var(--green); }
+        .step-label { font-size: 12px; line-height: 16px; color: var(--muted); margin: 0 0 16px; }
         .field { margin-bottom: 12px; }
+        .field + p.no, #gateCard p.no { font-size: 13px; }
 
         @media (max-width: 800px) {
             body { height: auto; }
+            #top { padding: 12px 16px; }
+            #top .spacer { display: none; }
             #main { grid-template-columns: 1fr; }
-            #stage { height: 60vh; border-right: 0; border-bottom: 1px solid var(--line); }
+            #stage { height: 60vh; }
+            #hudCounts { margin-left: 0; }
+            #side { border-left: 0; border-top: 1px solid var(--line); padding: 20px 16px 40px; }
+            #gate { padding: 32px 16px; }
+            #gateCard { padding: 24px; }
         }
 
         html, body { overflow-x: clip; }
 
-        button:active:not(:disabled) { filter: brightness(0.9); }
-        button:disabled { opacity: 0.5; cursor: not-allowed; }
-
-        a:focus-visible, button:focus-visible, input:focus-visible,
-        select:focus-visible, summary:focus-visible {
-            outline: 2px solid var(--focus);
-            outline-offset: 2px;
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition: none !important;
+                animation: none !important;
+            }
         }
     </style>
 </head>
 
 <body>
     <div id="top">
-        <span class="brand">Course Planner</span>
-        <span><span id="accountName"></span> (<span id="accountMajor"></span>)</span>
-        <button id="accountBtn">Sign out</button>
-        <span class="spacer"></span>
+        <span class="brand"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="10" height="6" rx="1.5" fill="currentColor"/><rect x="7.75" y="10.75" width="9.5" height="6.5" rx="1.5" style="fill: var(--green-tint)" stroke="currentColor" stroke-width="1.5"/><path d="M4 7v7h3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Course Planner</span>
         <label>Find <input id="search" list="codes" size="11" placeholder="CSC 3449"></label>
         <label>Show <select id="major">
                 <option value="Degree">Your degree</option>
@@ -126,6 +406,9 @@
             </select></label>
         <label><input type="checkbox" id="hideFinished" checked> Hide finished</label>
         <label><input type="checkbox" id="hideLocked"> Hide locked</label>
+        <span class="spacer"></span>
+        <span class="account"><span id="accountName"></span> (<span id="accountMajor"></span>)</span>
+        <button id="accountBtn" class="quiet">Sign out</button>
         <datalist id="codes"></datalist><datalist id="addCodes"></datalist>
     </div>
     <div id="main">
@@ -143,7 +426,7 @@
             <div id="mine">
                 <h2>Courses taken</h2>
                 <div class="row">
-                    <input id="addCourse" list="addCodes" placeholder="e.g. CSC 1001">
+                    <input id="addCourse" list="addCodes" placeholder="CSC 1001">
                     <button id="addBtn">Add</button>
                 </div>
                 <div class="row">
@@ -168,7 +451,7 @@
             <div id="panel" aria-live="polite"></div>
         </div>
     </div>
-    <div id="gate" hidden><div id="gateCard"></div></div>
+    <div id="gate" hidden><div class="brand"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="10" height="6" rx="1.5" fill="currentColor"/><rect x="7.75" y="10.75" width="9.5" height="6.5" rx="1.5" style="fill: var(--green-tint)" stroke="currentColor" stroke-width="1.5"/><path d="M4 7v7h3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Course Planner</div><div id="gateCard"></div></div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dagre/0.8.5/dagre.min.js"></script>
@@ -360,16 +643,16 @@
             const major = groups.filter(g => g.section === "Major Courses");
             const majorDone = major.filter(m => groupDone(m) == true).length;
 
-            let html = `<p><b>Degree progress (BS Computer Science)</b><br>
-              Major courses: ${majorDone} of ${major.length} done</p><ul>`;
+            let html = `<p>${REQUIREMENTS.degree}<br>
+              <span class="grey">Major courses: <span class="fig">${majorDone}</span> of <span class="fig">${major.length}</span> done</span></p><ul class="progress">`;
             for (const g of groups.filter(g => g.section !== "Major Courses")) {
                 let mark;
                 if (groupDone(g) == true) {
-                    mark = "[done]";
+                    mark = '<span class="mark ok">Done</span>';
                 } else {
-                    mark = "[missing]";
+                    mark = '<span class="mark no">Missing</span>';
                 }
-                html += `<li>${mark} ${groupName(g)}</li>`;
+                html += `<li><span>${groupName(g)}</span>${mark}</li>`;
             }
             return html + "</ul>";
         }
@@ -731,11 +1014,11 @@
             const r = buildPlan(opts);
             const regularTerms = r.terms.filter(t => t.season !== "SU").length;
             const starts = ["SP 2027", "F 2027", "SP 2028", "F 2028"];
-            let html = `<p>
-                Start <select id="planStart">${starts.map(s => `<option value="${s}" ${s === opts.start ? "selected" : ""}>${SEASON_NAME[s.split(" ")[0]]} ${s.split(" ")[1]}</option>`).join("")}</select>
-                Units/term <input id="planCap" type="number" min="4" max="24" value="${opts.cap}" style="width:44px">
-                <label><input type="checkbox" id="planSummer" ${opts.summer ? "checked" : ""}> summers</label></p>`;
-            if (r.terms.length === 0 && r.unscheduled.length === 0) return html + "<p>Nothing left to schedule.</p>";
+            let html = `<div class="plan-controls">
+                <label>Start <select id="planStart">${starts.map(s => `<option value="${s}" ${s === opts.start ? "selected" : ""}>${SEASON_NAME[s.split(" ")[0]]} ${s.split(" ")[1]}</option>`).join("")}</select></label>
+                <label>Units per term <input id="planCap" type="number" min="4" max="24" value="${opts.cap}"></label>
+                <label class="check"><input type="checkbox" id="planSummer" ${opts.summer ? "checked" : ""}> Summers</label></div>`;
+            if (r.terms.length === 0 && r.unscheduled.length === 0) return html + `<p class="grey">Nothing left to schedule</p>`;
 
             // What-if: compare with the same plan without any failure.
             const cost = delayCosts(opts);
@@ -748,11 +1031,11 @@
                 const pushed = Object.keys(after)
                     .filter(c => downstream.has(c) && before[c] !== undefined && after[c] > before[c])
                     .sort((a, b) => (after[b] - before[b]) - (after[a] - before[a]) || a.localeCompare(b));
-                html += `<p><b>What-if:</b> failing ${opts.failed.map(link).join(", ")}
-                    (<a data-act="clearFails">reset</a>)<br>
+                html += `<p class="callout"><b>What if</b> you fail ${opts.failed.map(link).join(", ")}
+                    <a data-act="clearFails" class="reset">reset</a><br>
                     ${extra > 0 ? `<span class="no">Graduation moves back ${extra} term${extra === 1 ? "" : "s"}</span>` : `<span class="ok">Graduation does not move</span>`}
-                    (${base.terms.length} -> ${r.terms.length} terms)` +
-                    (pushed.length ? `<br>Pushed back with it: ${pushed.map(c => `${c} (+${after[c] - before[c]})`).join(", ")}` : "") + `</p>`;
+                    <span class="grey fig">${base.terms.length} → ${r.terms.length} terms</span>` +
+                    (pushed.length ? `<br>Pushed back with it: ${pushed.map(c => `${c} <span class="fig">+${after[c] - before[c]}</span>`).join(", ")}` : "") + `</p>`;
             }
 
             // Two lower bounds: the longest prerequisite chain (CPM), and total units / units per term.
@@ -761,14 +1044,14 @@
             const unitBound = opts.summer ? 0 : Math.ceil(allUnits / opts.cap);
             const bound = Math.max(r.total, unitBound);
             const gap = r.terms.length - bound;
-            html += `<p>Plan: ${r.terms.length} term${r.terms.length === 1 ? "" : "s"}` +
-                (opts.summer ? ` (${regularTerms} fall/spring)` : "") + `<br>
-                Lower bound: ${bound} (prerequisite chain ${r.total}` + (opts.summer ? "" : `, units ${allUnits} / ${opts.cap} = ${unitBound}`) + `)<br>` +
+            html += `<p class="plan-sum"><span class="fig">${r.terms.length}</span> term${r.terms.length === 1 ? "" : "s"}` +
+                (opts.summer ? `, ${regularTerms} fall or spring` : "") + `<br>
+                Lower bound <span class="fig">${bound}</span> <span class="grey">(prerequisite chain ${r.total}` + (opts.summer ? "" : `, units ${allUnits} / ${opts.cap} = ${unitBound}`) + `)</span><br>` +
                 (gap > 0 ? `<span class="no">${gap} term${gap === 1 ? "" : "s"} lost to ${opts.summer ? "course offerings and the unit cap" : "course offerings"}</span>` : `<span class="ok">Meets the lower bound</span>`) + `</p>`;
             for (const t of r.terms) {
                 const items = t.courses.map(c => {
                     if (t.failed.includes(c)) {
-                        return `<s>${c}</s> (${planUnits(c)}) <span class="no">failed</span> <a data-fail="${c}">undo</a>`;
+                        return `<li><s class="code off">${c}</s> <span class="flags no">failed</span><span class="tail"><a data-fail="${c}">undo</a><span class="u">${planUnits(c)}</span></span></li>`;
                     }
                     const flags = [];
                     if (r.floats[c] === 0) flags.push("critical");
@@ -778,15 +1061,17 @@
                     const k = cost[c];
                     const sign = n => `${n >= 0 ? "+" : "-"}${Math.abs(n)}`;
                     const why = k === undefined ? "" : `${sign(k.total)} terms: ${sign(k.prereq)} from the schedule (prerequisites, offerings, unit cap), the rest from fewer units toward class standing`;
-                    const what = k === undefined ? "" : `, <a data-fail="${c}">fail</a> <span class="${k.total > 0 ? "no" : "grey"}" title="${why}">${sign(k.total)}</span>`;
-                    return `${link(c)} (${planUnits(c)})${flags.length ? ` <span class="grey">${flags.join(", ")}</span>` : ""}${what}`;
+                    const what = k === undefined ? "" : `<a data-fail="${c}">fail</a> <span class="fig ${k.total > 0 ? "no" : "grey"}" title="${why}">${sign(k.total)}</span>`;
+                    return `<li>${link(c)}${flags.length ? ` <span class="flags">${flags.join(", ")}</span>` : ""}<span class="tail">${what}<span class="u">${planUnits(c)}</span></span></li>`;
                 });
-                html += `<p>${t.label}, ${t.units}/${t.cap} units<br>${items.length ? items.join("<br>") : '<span class="grey">nothing can be taken this term</span>'}</p>`;
+                html += `<div class="term"><div class="term-head"><span>${t.label}</span><span class="fig">${t.units} / ${t.cap} units</span></div>`
+                    + `<div class="term-bar"><i style="width:${Math.min(100, Math.round(100 * t.units / t.cap))}%"></i></div>`
+                    + `<ul class="term-list">${items.length ? items.join("") : '<li class="grey">Nothing can be taken this term</li>'}</ul></div>`;
             }
             if (r.unscheduled.length) {
                 html += `<p class="no">Could not schedule within ${r.terms.length} terms: ${r.unscheduled.join(", ")}</p>`;
             }
-            html += `<p class="grey">fail +N = extra terms if you fail it once. Required courses only.</p>`;
+            html += `<p class="note">Fail +N is how many terms you lose if you fail the course once. Required courses only.</p>`;
             return html;
         }
 
@@ -796,7 +1081,10 @@
         // Should this course be hidden by the two checkboxes? (The selected course is always shown.)
         const hiddenByUser = id => (hideFinished() && finished(id)) || (hideLocked() && statusOf(id) === "locked");
 
-        const COLOR = { done: "#5a9e3a", past: "#a7c79a", open: "#1f7fb5", check: "#c9900c", locked: "#c8c8c8" };
+        // One status palette for the graph, the legend and the panel (see the CSS variables).
+        const token = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        const COLOR = { done: token("--green"), past: token("--past-fill"), open: token("--green-tint"), check: token("--check-fill"), locked: token("--locked-fill") };
+        const MONO = 'ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace';
 
         // ---------------- graph ----------------
         document.getElementById("codes").innerHTML =
@@ -807,32 +1095,42 @@
             container: document.getElementById("cy"),
             maxZoom: 1.3,   // a small graph would otherwise be blown up until labels collide
             elements: [
-                ...G.nodes.filter(n => n.kind === "catalog").map(n => ({ data: { id: n.id, label: n.id, color: "lightgray" } })),
+                ...G.nodes.filter(n => n.kind === "catalog").map(n => ({ data: { id: n.id, label: n.id, color: COLOR.locked, status: "locked" } })),
                 ...G.edges.filter(e => e.type === "prereq" && isCatalog(e.source) && isCatalog(e.target))
                     .map((e, i) => ({ data: { id: "e" + i, source: e.source, target: e.target } })),
             ],
             style: [
                 {
+                    // Each course is a boxed code, like a department flowchart.
                     selector: "node", style: {
-                        "label": "data(label)", "font-size": 12, "font-family": "Times New Roman, Times, serif",
-                        "color": "#222", "width": 12, "height": 12, "background-color": "data(color)",
-                        "text-valign": "bottom", "text-margin-y": 3
+                        // 13px so that at MIN_ZOOM (0.85) a code is still about 11px on screen.
+                        "label": "data(label)", "font-size": 13, "font-family": MONO,
+                        "shape": "round-rectangle", "corner-radius": 4,
+                        "width": n => Math.round(n.data("label").length * 7.9 + 24), "height": 28,
+                        "background-color": "data(color)", "border-width": 1, "border-color": token("--locked-line"),
+                        "color": token("--locked-text"), "text-valign": "center", "text-halign": "center"
                     }
                 },
+                { selector: 'node[status = "done"]', style: { "border-width": 0, "color": token("--on-accent") } },
+                { selector: 'node[status = "past"]', style: { "border-width": 0, "color": token("--past-text") } },
+                { selector: 'node[status = "open"]', style: { "border-color": token("--green"), "color": token("--green") } },
+                { selector: 'node[status = "check"]', style: { "border-color": token("--check-line"), "color": token("--check-text") } },
                 {
                     selector: "edge", style: {
-                        "width": 1, "line-color": "#bbb", "target-arrow-color": "#bbb",
-                        "target-arrow-shape": "triangle", "curve-style": "bezier"
+                        "width": 1, "line-color": token("--edge"), "target-arrow-color": token("--edge"),
+                        "target-arrow-shape": "triangle", "arrow-scale": 0.8,
+                        "curve-style": "taxi", "taxi-direction": "downward", "taxi-turn": "50%"
                     }
                 },
-                { selector: "node.critical", style: { "border-width": 2, "border-color": "#d22" } },
-                { selector: "edge.critical", style: { "width": 2, "line-color": "#d22", "target-arrow-color": "#d22" } },
-                { selector: ".focus", style: { "border-width": 3, "border-color": "#000", "width": 18, "height": 18 } },
+                // The critical path: Cal Poly gold, as a halo on the box and a heavier line.
+                { selector: "node.critical", style: { "underlay-color": token("--gold"), "underlay-opacity": 0.55, "underlay-padding": 3, "underlay-shape": "round-rectangle" } },
+                { selector: "edge.critical", style: { "width": 2, "line-color": token("--gold"), "target-arrow-color": token("--gold"), "z-index": 2 } },
+                { selector: ".focus", style: { "border-width": 2, "border-color": token("--text"), "font-weight": 600 } },
             ],
         });
 
         function recolor() {
-            cy.nodes().forEach(n => n.data("color", COLOR[statusOf(n.id())]));
+            cy.nodes().forEach(n => { const s = statusOf(n.id()); n.data("color", COLOR[s]); n.data("status", s); });
             // Mark the critical path: planned courses with float 0, and the prerequisite links between them.
             const { floats } = floatTable();
             const crit = new Set([...floats].filter(([, f]) => f === 0).map(([c]) => c));
@@ -854,9 +1152,19 @@
             // layered layout puts everything in one long row. Use a grid there instead.
             const layout = (current === null && hideLocked())
                 ? { name: "grid", avoidOverlap: true, avoidOverlapPadding: 30, spacingFactor: 1.4, condense: true }
-                : { name: "dagre", rankDir: "TB", nodeSep: 75, rankSep: 70 };
+                : { name: "dagre", rankDir: "TB", nodeSep: 24, rankSep: 56 };
             visible.layout({ ...layout, animate: false }).run();
             cy.fit(visible, 48);
+            keepReadable(visible);
+        }
+
+        // A wide graph would be fitted until its codes are unreadable. Below MIN_ZOOM, hold the
+        // zoom and center on the selected course (or the whole visible set); the rest is a pan away.
+        const MIN_ZOOM = 0.85;
+        function keepReadable(visible) {
+            if (cy.zoom() >= MIN_ZOOM) return;
+            cy.zoom(MIN_ZOOM);
+            cy.center(current ? cy.getElementById(current) : visible);
         }
 
         // ---------------- select a course ----------------
@@ -881,56 +1189,56 @@
         }
 
         // ---------------- panel ----------------
-        const link = id => isCatalog(id) ? `<a data-go="${id}">${id}</a>` : `<span class="grey">${id}</span>`;
+        const link = id => isCatalog(id) ? `<a data-go="${id}">${id}</a>` : `<span class="code off">${id}</span>`;
 
         function treeHtml(t) {
             if (t.leaf) {
                 const v = evalTree(t);
-                const mark = v === true ? '<span class="ok">[have]</span>'
-                    : v === false ? '<span class="no">[missing]</span>' : '<span class="unk">[check]</span>';
+                const mark = v === true ? '<span class="mark ok">have</span>'
+                    : v === false ? '<span class="mark no">missing</span>' : '<span class="mark unk">check</span>';
                 const label = t.leaf === "COURSE" ? link(t.code) : t.leaf === "STANDING" ? `${t.level} standing` : (t.text || t.leaf);
                 return `<li>${label} ${mark}</li>`;
             }
-            return `<li><b>${t.op === "AND" ? "ALL of:" : "ONE of:"}</b><ul class="tree">${t.args.map(treeHtml).join("")}</ul></li>`;
+            return `<li><span class="op">${t.op === "AND" ? "All of" : "One of"}</span><ul class="tree">${t.args.map(treeHtml).join("")}</ul></li>`;
         }
 
         const STATUS_TEXT = {
-            done: '<span class="ok">Completed.</span>',
-            past: '<span class="ok">Below your level (a course you completed builds on it).</span>',
-            open: '<span class="open">You can take this now.</span>',
-            check: '<span class="unk">Depends on something not tracked here (placement, consent, major, GE, exam).</span>',
-            locked: '<span class="no">Not yet. See what is missing below.</span>',
+            done: '<span class="ok">Completed</span>',
+            past: '<span class="ok">Below your level: a course you completed builds on it</span>',
+            open: '<span class="open">You can take this now</span>',
+            check: '<span class="unk">Depends on something not tracked here: placement, consent, major, GE or an exam</span>',
+            locked: '<span class="no">Not yet, see what is missing below</span>',
         };
 
         function showCourse(id, down) {
             const n = byId[id];
             const unlocks = [...down].filter(isCatalog).filter(d => !hiddenByUser(d)).sort();
             let html = `<h3 class="course-id">${id}</h3><p class="course-title">${n.title}</p>
-                <p class="grey">${n.units}, offered ${n.term || "term not listed"}</p>`;
+                <p class="course-meta">${n.units}, offered ${n.term || "term not listed"}</p>`;
             // Quarter courses that count toward this course, and which sources say so (docs/analysis/q2s.md)
             const fromQuarter = window.Q2S && Q2S.bySemester[id];
             if (fromQuarter) {
                 const rows = fromQuarter.map(r =>
                     `${r.quarter} <span class="grey">(${r.sources.join(", ")})</span>`
                     + (r.sources.length === 1 ? ' <span class="unk">only one source</span>' : ""));
-                html += `<p><b>Counts from quarter courses</b><br>${rows.join("<br>")}</p>`;
+                html += `<div class="block"><h4>Counts from quarter courses</h4><p>${rows.join("<br>")}</p></div>`;
             } else if (oldCodes[id]) {
-                html += `<p><b>Quarter equivalent</b><br>${oldCodes[id].join(", ")}</p>`;
+                html += `<div class="block"><h4>Quarter equivalent</h4><p>${oldCodes[id].join(", ")}</p></div>`;
             }
-            html += `<p><b>For you</b><br>${STATUS_TEXT[statusOf(id)]}</p>`;
-            html += `<p><b>Catalog says</b><br>${n.prereq_text || "no prerequisite"}</p>`;
-            if (n.tree) html += `<p><b>What you need</b></p><ul class="tree">${treeHtml(n.tree)}</ul>`;
+            html += `<div class="block"><h4>For you</h4><p>${STATUS_TEXT[statusOf(id)]}</p></div>`;
+            html += `<div class="block"><h4>Catalog says</h4><p>${n.prereq_text || "No prerequisite"}</p></div>`;
+            if (n.tree) html += `<h4>What you need</h4><ul class="tree">${treeHtml(n.tree)}</ul>`;
             // Bottleneck by dominance (for a student starting from zero; see docs/analysis/dominance.md)
             const D = window.DOMINANCE;
             if (D) {
                 const essential = D.essential.includes(id);          // (A)
                 const blocks = D.dominates[id] || 0;
                 const cannotAvoid = D.immediate_dominators[id] || [];
-                html += `<p><b>Bottleneck</b><br>${essential ? "on every path to the degree" : "not required on every path"}`
-                    + (blocks > 0 ? `, ${blocks} course${blocks > 1 ? "s" : ""} impossible without it` : "") + `</p>`;
-                if (cannotAvoid.length > 0) html += `<p><b>Cannot avoid</b><br>${cannotAvoid.map(link).join(", ")}</p>`;
+                html += `<div class="block"><h4>Bottleneck</h4><p>${essential ? "On every path to the degree" : "Not required on every path"}`
+                    + (blocks > 0 ? `, ${blocks} course${blocks > 1 ? "s" : ""} impossible without it` : "") + `</p></div>`;
+                if (cannotAvoid.length > 0) html += `<div class="block"><h4>Cannot avoid</h4><p>${cannotAvoid.map(link).join(" ")}</p></div>`;
             }
-            html += `<p><b>Leads to (${unlocks.length})</b><br>${unlocks.length ? unlocks.map(link).join(", ") : "none"}</p>`;
+            html += `<div class="block"><h4>Leads to <span class="fig">${unlocks.length}</span></h4><p>${unlocks.length ? unlocks.map(link).join(" ") : '<span class="grey">None</span>'}</p></div>`;
             html = `<button class="back" data-act="overview">Back to overview</button>` + html;
             document.getElementById("panel").innerHTML = html;
         }
@@ -941,7 +1249,7 @@
             const count = s => cat.filter(id => statusOf(id) === s).length;
             let html = "";
             if (me.courses.length === 0) {
-                html += `<p class="empty">Add courses you have taken.</p>`;
+                html += `<p class="empty">Add the courses you have taken</p>`;
             }
             const needed = neededCourses();
             const allOpen = G.nodes.filter(n => n.kind === "catalog" && statusOf(n.id) === "open").map(n => n.id);
@@ -971,11 +1279,11 @@
 
             const items = ids => ids.length
                 ? `<ul class="courses">${ids.map(id => `<li class="${floats.get(id) === 0 ? "crit" : ""}">${link(id)} ${byId[id].title}<br><span class="grey">${reason(id)}</span></li>`).join("")}</ul>`
-                : `<p class="grey">none</p>`;
+                : `<p class="grey">None</p>`;
             const section = (title, ids, open) =>
                 `<details class="section"${open ? " open" : ""}><summary>${title} <span class="count">${ids.length}</span></summary>${items(ids)}</details>`;
 
-            html += `<p>Min. terms left: <b>${total}</b></p>`;
+            html += `<div class="lead"><span class="big">${total}</span><span class="what">terms left at minimum</span></div>`;
             html += section("Take next", required, true);
             html += section("Electives", electives, false);
             html += section("Other courses", others, false);
@@ -988,7 +1296,7 @@
         function refresh() {
             document.getElementById("myList").innerHTML = me.courses.length
                 ? me.courses.map(c => `<span class="chip">${me.from[c] ? me.from[c] + " = " : ""}${c}<button class="x" data-rm="${c}" aria-label="Remove ${c}">x</button></span>`).join("")
-                : '<span class="grey">No courses yet.</span>';
+                : '<span class="grey">No courses yet</span>';
             me.catalog = catalogMode();
             fillAddList();
             document.getElementById("standing").value = me.standing;
@@ -1044,17 +1352,19 @@
         function updateHud() {
             const { total, floats } = floatTable();
             const crit = [...floats.values()].filter(f => f === 0).length;
-            document.getElementById("hudCritical").innerHTML = `critical: ${crit} | min terms: ${total} |`;
+            document.getElementById("hudCritical").innerHTML =
+                `<span>Terms left <span class="fig">${total}</span></span>`
+                + `<span class="key"><i class="k-crit"></i>Critical path <span class="fig">${crit}</span></span>`;
             const cat = G.nodes.filter(n => n.kind === "catalog" && inMajor(n.id)).map(n => n.id);
             const count = s => cat.filter(id => statusOf(id) === s).length;
-            const sw = (color, label, n) => `<span class="swatch"><i style="background:${color}"></i>${label} ${n}</span>`;
+            const sw = (key, label, n) => `<span class="key"><i class="k-${key}"></i>${label} <span class="fig">${n}</span></span>`;
             // (legend doubles as the counts)
             document.getElementById("hudCounts").innerHTML =
-                [sw(COLOR.open, "open", count("open")), sw(COLOR.check, "check", count("check")),
-                 sw(COLOR.locked, "locked", count("locked")), sw(COLOR.done, "done", count("done") + count("past"))].join(" ");
+                [sw("open", "Open", count("open")), sw("check", "Check", count("check")),
+                 sw("locked", "Locked", count("locked")), sw("done", "Done", count("done") + count("past"))].join("");
             const groups = requiredGroups();
             const met = groups.filter(g => groupDone(g) === true).length;
-            document.getElementById("hudProgress").textContent = `requirements: ${met}/${groups.length} |`;
+            document.getElementById("hudProgress").innerHTML = `Requirements <span class="fig">${met}</span> of <span class="fig">${groups.length}</span>`;
         }
 
         // Header and side panel: major names, and the subjects offered in "Show".
@@ -1095,14 +1405,14 @@
             gateCard.innerHTML = `
                 <h1>Sign in</h1>
                 <form id="loginForm" class="field" novalidate>
-                    <label for="email">Cal Poly email:</label><br>
+                    <label for="email">Cal Poly email</label><br>
                     <input type="email" id="email" placeholder="you@calpoly.edu" autocomplete="email" value="${loginMsg ? escapeHtml(lastEmail) : ""}">
-                    <button type="submit">Continue</button>
+                    <button type="submit" class="primary">Continue</button>
                     ${loginMsg ? `<p class="no" role="alert">${loginMsg}</p>` : ""}
                 </form>
-                ${recent.length ? `<p>Recent: ${recent.map(([id, a]) => `<button data-account="${escapeHtml(id)}">${escapeHtml(a.name)}</button>`).join(" ")}</p>` : ""}
-                <p class="grey">(no password, your plan is saved in this browser only)</p>
-                <p><button data-act="sample">Sample student</button></p>`;
+                ${recent.length ? `<p class="recent">Recent ${recent.map(([id, a]) => `<button data-account="${escapeHtml(id)}">${escapeHtml(a.name)}</button>`).join(" ")}</p>` : ""}
+                <p class="hint">No password. Your plan is saved in this browser only.</p>
+                <p class="alt"><button data-act="sample" class="quiet">Open the sample student</button></p>`;
             const box = gateCard.querySelector("#email");
             if (box) box.focus();
         }
@@ -1134,15 +1444,16 @@
         const STEPS = 5;
         function renderWizard() {
             const w = wizard;
-            const head = `<p class="grey">${w.step}/${STEPS}</p>`;
+            const head = `<div class="steps">${Array.from({ length: STEPS }, (_, i) => `<i class="${i < w.step ? "on" : ""}"></i>`).join("")}</div>`
+                + `<p class="step-label">Step ${w.step} of ${STEPS}</p>`;
             const nav = (next, label = "Next") => `<div class="nav">
                 <button data-act="${w.step === 1 ? "cancelWizard" : "wizardBack"}">${w.step === 1 ? "Cancel" : "Back"}</button>
-                <button data-act="${next}">${label}</button></div>`;
+                <button data-act="${next}" class="primary">${label}</button></div>`;
             const radio = (name, v, label, checked) =>
                 `<label><input type="radio" name="${name}" value="${v}" ${checked ? "checked" : ""}>${label}</label>`;
             let body;
             if (w.step === 1) {
-                body = `<h1>Name</h1>
+                body = `<h1>Your name</h1>
                     <div class="field"><input type="text" id="wzName" value="${escapeHtml(w.name)}" placeholder="Name" autocomplete="given-name"></div>
                     ${w.msg ? `<p class="no" role="alert">${w.msg}</p>` : ""}${nav("wizardNext")}`;
             } else if (w.step === 2) {
@@ -1153,25 +1464,25 @@
                     ${nav("wizardNext")}`;
             } else if (w.step === 3) {
                 body = `<h1>Catalog</h1>
-                    <p class="grey">(quarter = old numbers like CSC 202)</p>
+                    <p class="sub">Quarter uses the old numbers, like CSC 202</p>
                     <div class="field"><div class="choices">${radio("wzCatalog", "semester", "Semester 2026-28", w.catalog === "semester")}
                         ${radio("wzCatalog", "quarter", "Quarter 2022-26", w.catalog === "quarter")}</div></div>
                     ${nav("wizardNext")}`;
             } else if (w.step === 4) {
                 body = `<h1>Class standing</h1>
-                    <div class="field"><div class="choices">${LEVELS.slice(0, 4).map(v => radio("wzStanding", v, v, w.standing === v)).join("")}</div></div>
+                    <div class="field"><div class="choices cap">${LEVELS.slice(0, 4).map(v => radio("wzStanding", v, v, w.standing === v)).join("")}</div></div>
                     ${nav("wizardNext")}`;
             } else {
                 const chips = w.courses.length
                     ? w.courses.map(c => `<span class="chip">${w.from[c] ? w.from[c] + " = " : ""}${c}<button class="x" data-wzrm="${c}" aria-label="Remove ${c}">x</button></span>`).join("")
-                    : `<span class="grey">none yet</span>`;
+                    : `<span class="grey">None yet</span>`;
                 body = `<h1>Courses taken</h1>
-                    ${w.imported && w.courses.length ? `<p class="grey">(from your old saved plan)</p>` : ""}
+                    ${w.imported && w.courses.length ? `<p class="sub">Imported from your old saved plan</p>` : ""}
                     <div class="field"><div class="row-input">
-                        <input type="text" id="wzCourse" list="wzCodes" placeholder="${w.catalog === "quarter" ? "e.g. CSC 202" : "e.g. CSC 2001"}" autocomplete="off">
+                        <input type="text" id="wzCourse" list="wzCodes" placeholder="${w.catalog === "quarter" ? "CSC 202" : "CSC 2001"}" autocomplete="off">
                         <button data-act="wizardAdd">Add</button></div>
                         <datalist id="wzCodes">${codeOptions(w.catalog).map(o => `<option value="${o}">`).join("")}</datalist>
-                        <div>${chips}</div>${w.msg ? `<p class="no" role="alert">${w.msg}</p>` : ""}</div>
+                        <div class="chips">${chips}</div>${w.msg ? `<p class="no" role="alert">${w.msg}</p>` : ""}</div>
                     ${nav("wizardDone", "Done")}`;
             }
             gateCard.innerHTML = head + body;
@@ -1183,7 +1494,7 @@
             const a = store.accounts[store.active];
             gateCard.innerHTML = `<h1>${escapeHtml(a.name)}</h1>
                 <p class="sub">${store.active === SAMPLE_ID ? "Sample student" : escapeHtml(store.active)}, ${majorName(MAJOR)}</p>
-                <div class="nav"><button data-act="signOut">Sign out</button><span class="spacer"></span>
+                <div class="nav"><button data-act="signOut">Sign out</button>
                 <button class="primary" data-act="closeGate">Back to my plan</button></div>`;
             gateCard.querySelector("[data-act=closeGate]").focus();
         }
@@ -1341,7 +1652,7 @@
             const v = ev.target.value.trim().toUpperCase();
             if (isCatalog(v) && v !== current) focus(v);   // "change" re-fires on blur; ignore repeats
         });
-        window.addEventListener("resize", () => { cy.resize(); cy.fit(cy.elements(":visible"), 30); });
+        window.addEventListener("resize", () => { cy.resize(); cy.fit(cy.elements(":visible"), 30); keepReadable(cy.elements(":visible")); });
 
         document.getElementById("accountBtn").addEventListener("click", () => signOut());
         document.getElementById("majorPick").addEventListener("change", ev => {
