@@ -1,40 +1,57 @@
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Course Planner</title>
-    
+    <meta name="description" content="Prerequisite-graph course planner for Cal Poly majors.">
+
     <style>
+        :root {
+            --ink: #222;          /* body text */
+            --paper: #fcfcfa;     /* page background */
+            --green: #154734;     /* Poly Green: header, links */
+            --on-green: #fcfcfa;  /* text on the header */
+            --muted: #777;
+            --ok: #2e7d32;
+            --bad: #c62828;
+            --warn: #9a6b00;
+            --blue: #1f7fb5;
+            --line: #ccc;
+            --line-soft: #ddd;
+            --chip: #bbb;
+            --focus: #1f7fb5;
+        }
+
         body {
             margin: 0;
             height: 100vh;
             display: grid;
             grid-template-rows: auto 1fr;
             font: 15px/1.4 "Times New Roman", Times, serif;
-            color: #222;
-            background: #fff;
+            color: var(--ink);
+            background: var(--paper);
         }
 
-        a { color: #154734; cursor: pointer; text-decoration: underline; }
-        h1 { font-size: 18px; margin: 0 0 10px; }
-        h2 { font-size: 13px; margin: 0 0 6px; }
+        a { color: var(--green); cursor: pointer; text-decoration: underline; }
+        h1 { font-size: 18px; margin: 0 0 12px; text-wrap: balance; }
+        h2 { font-size: 13px; margin: 0 0 8px; text-wrap: balance; }
 
-        .grey { color: #777; }
-        .ok { color: #2e7d32; }
-        .no { color: #c62828; }
-        .unk { color: #9a6b00; }
-        .open { color: #1f7fb5; }
+        .grey { color: var(--muted); }
+        .ok { color: var(--ok); }
+        .no { color: var(--bad); }
+        .unk { color: var(--warn); }
+        .open { color: var(--blue); }
 
         #top {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 6px 14px;
-            padding: 6px 10px;
-            background: #154734;
-            color: #fff;
+            gap: 8px 16px;
+            padding: 8px 12px;
+            background: var(--green);
+            color: var(--on-green);
         }
         #top .brand { font-weight: bold; }
         #top .spacer { flex: 1; }
@@ -42,45 +59,56 @@
 
         #main { display: grid; grid-template-columns: 1fr 380px; min-height: 0; }
 
-        #stage { display: grid; grid-template-rows: auto 1fr; min-width: 0; border-right: 1px solid #ccc; }
-        #status { padding: 6px 10px; border-bottom: 1px solid #ddd; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+        #stage { display: grid; grid-template-rows: auto 1fr; min-width: 0; border-right: 1px solid var(--line); }
+        #status { padding: 8px 12px; border-bottom: 1px solid var(--line-soft); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
         #graphBox { position: relative; min-height: 0; }
         #cy { position: absolute; inset: 0; }
 
-        .swatch i { display: inline-block; width: 9px; height: 9px; margin-right: 3px; }
+        .swatch i { display: inline-block; width: 9px; height: 9px; margin-right: 4px; }
 
-        #side { overflow-y: auto; padding: 10px 12px 24px; }
-        #mine { border-bottom: 1px solid #ccc; padding-bottom: 10px; margin-bottom: 10px; }
-        #mine .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+        #side { overflow-y: auto; padding: 12px 12px 24px; }
+        #mine { border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 12px; }
+        #mine .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
         #addCourse { flex: 1; min-width: 120px; }
         #msg:empty { display: none; }
 
-        .chip { display: inline-block; border: 1px solid #bbb; padding: 0 0 0 4px; margin: 0 4px 4px 0; }
+        .chip { display: inline-block; border: 1px solid var(--chip); padding: 0 0 0 4px; margin: 0 4px 4px 0; }
         .chip .x { border: 0; background: none; cursor: pointer; padding: 0 4px; }
 
         #panel p { margin: 0 0 8px; }
         #panel .course-id { font-size: 18px; font-weight: bold; margin: 8px 0 0; }
         #panel .big { font-weight: bold; }
-        .section { border-top: 1px solid #ddd; padding: 6px 0; }
+        .section { border-top: 1px solid var(--line-soft); padding: 8px 0; }
         .section > summary { cursor: pointer; font-weight: bold; }
-        ul.courses { margin: 6px 0; padding-left: 18px; }
+        ul.courses { margin: 8px 0; padding-left: 20px; }
         ul.courses li { margin-bottom: 4px; }
-        ul.courses li.crit { color: #c62828; }
-        #panel ul { padding-left: 18px; }
+        ul.courses li.crit { color: var(--bad); }
+        #panel ul { padding-left: 20px; }
         #panel input[type="number"] { width: 50px; }
 
         /* sign in / setup */
-        #gate { position: fixed; inset: 0; z-index: 10; background: #fff; overflow-y: auto; padding: 40px 16px; }
+        #gate { position: fixed; inset: 0; z-index: 10; background: var(--paper); overflow-y: auto; padding: 40px 16px; }
         #gateCard { max-width: 460px; margin: 0 auto; }
         #gateCard .choices label { display: block; margin: 4px 0; }
-        #gateCard .nav { margin-top: 14px; display: flex; gap: 8px; }
+        #gateCard .nav { margin-top: 16px; display: flex; gap: 8px; }
         #gateCard input[type="email"], #gateCard input[type="text"] { width: 240px; }
-        .field { margin-bottom: 10px; }
+        .field { margin-bottom: 12px; }
 
         @media (max-width: 800px) {
             body { height: auto; }
             #main { grid-template-columns: 1fr; }
-            #stage { height: 60vh; border-right: 0; border-bottom: 1px solid #ccc; }
+            #stage { height: 60vh; border-right: 0; border-bottom: 1px solid var(--line); }
+        }
+
+        html, body { overflow-x: clip; }
+
+        button:active:not(:disabled) { filter: brightness(0.9); }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        a:focus-visible, button:focus-visible, input:focus-visible,
+        select:focus-visible, summary:focus-visible {
+            outline: 2px solid var(--focus);
+            outline-offset: 2px;
         }
     </style>
 </head>
@@ -1025,8 +1053,8 @@
                 [sw(COLOR.open, "open", count("open")), sw(COLOR.check, "check", count("check")),
                  sw(COLOR.locked, "locked", count("locked")), sw(COLOR.done, "done", count("done") + count("past"))].join(" ");
             const groups = requiredGroups();
-            const done = groups.filter(g => groupDone(g) === true).length;
-            document.getElementById("hudProgress").textContent = `requirements: ${done}/${groups.length} |`;
+            const met = groups.filter(g => groupDone(g) === true).length;
+            document.getElementById("hudProgress").textContent = `requirements: ${met}/${groups.length} |`;
         }
 
         // Header and side panel: major names, and the subjects offered in "Show".
@@ -1059,7 +1087,7 @@
             gate.hidden = true;
         }
 
-        
+
         function renderGate() {
             if (gateMode === "wizard") return renderWizard();
             if (gateMode === "account") return renderAccount();
