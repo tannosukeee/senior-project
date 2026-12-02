@@ -103,7 +103,6 @@
         .dark :focus-visible { outline-color: var(--gold); }
 
         .wrap { padding-left: var(--side); padding-right: var(--side); }
-        .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
         .skip {
             position: absolute; left: 16px; top: -80px; z-index: 30;
@@ -150,31 +149,70 @@
         #top nav a:hover { color: var(--on-accent); text-decoration: underline; text-decoration-color: var(--gold); }
         #top nav a[aria-current] { color: var(--on-accent); box-shadow: inset 0 -3px 0 var(--gold); }
         #top .btn { min-height: 44px; font-size: 16px; padding: 0 16px; }
+        #top .btn { min-width: 0; flex: 0 1 auto; display: block; line-height: 40px; overflow: hidden; text-overflow: ellipsis; }   /* a long "Open my plan (name)" shrinks on phones */
 
-        /* hero: green block beside the CS building, full height at desktop */
-        .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: calc(100svh - 65px); background: var(--green); color: var(--on-accent); }
+        /* hero: green copy beside a live slice of the sample CS student's plan */
+        .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: calc(100svh - 65px); background: var(--green); color: var(--on-accent); }
         .hero .copy {
             padding: 72px 56px 72px var(--side);
             display: flex; flex-direction: column; justify-content: center;
         }
-        .hero h1 { font-size: clamp(52px, 6.6vw, 100px); line-height: 0.92; margin: 0 0 28px; max-width: 12ch; }
+        .hero h1 { font-size: clamp(52px, 5.6vw, 84px); line-height: 0.92; margin: 0 0 28px; max-width: 12ch; }
         .hero .lede { font-size: 21px; line-height: 31px; color: var(--on-accent-2); margin: 0 0 36px; max-width: 32ch; text-wrap: pretty; }
-        .hero figure { margin: 0; position: relative; min-height: 360px; }
-        .hero figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 55%; }
+
+        /* the demo: planner course tags on a timeline, built by the script at the end */
+        .demo { background: var(--page); color: var(--text); padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+        .demo > * { width: 100%; max-width: 640px; }
+        .demo-who { margin: 0; font-size: 16px; color: var(--muted); }
+        .demo-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; }
+        .demo-count { display: flex; align-items: baseline; gap: 12px; margin: 0; }
+        .demo-count .big { font-size: 112px; line-height: 0.8; color: var(--green); min-width: 0.6em; }
+        .demo-count .unit { font-size: 22px; font-weight: 600; }
+        .btn-line { border-color: var(--text); color: var(--text); background: transparent; min-width: 168px; }
+        .btn-line:hover { background: var(--text); color: var(--on-accent); }
+        .demo :focus-visible { outline-color: var(--green); }
+        .demo svg { display: block; height: auto; overflow: visible; }
+        .demo svg text { font-family: var(--sans); font-size: 14px; font-weight: 600; }
+        .demo .node { transition: transform 480ms var(--ease), opacity 240ms var(--ease); }
+        .demo .edges { transition: opacity 160ms linear; }
+        .demo .bar { transition: transform 480ms var(--ease); transform-box: fill-box; transform-origin: 0 0; }
+        .n-open rect.box { fill: var(--green-tint); stroke: var(--green); stroke-width: 1.5; }
+        .n-open text { fill: var(--green); }
+        .n-locked rect.box { fill: var(--locked-fill); stroke: var(--locked-line); stroke-width: 1.5; }
+        .n-locked text { fill: var(--muted); }
+        .n-req rect.box { fill: none; stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 5 4; }
+        .n-req text { fill: var(--text-2); font-weight: 400; }
+        .node rect.halo { fill: none; stroke: var(--gold); stroke-width: 3; }
+        .node .note { fill: var(--bad); font-size: 13px; opacity: 0; }
+        .node.failed rect.box { fill: var(--surface); stroke: var(--bad); stroke-width: 2; }
+        .node.failed text.code { fill: var(--bad); text-decoration: line-through; }
+        .node.failed .note { opacity: 1; }
+        .node.gone { opacity: 0; visibility: hidden; }
+        .edges path { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+        .demo .axis { stroke: var(--locked-line); stroke-width: 4; }
+        .demo .bar { fill: var(--green); }
+        .demo .div { stroke: var(--line); stroke-width: 1; }
+        .demo .term { fill: var(--muted); font-size: 13px; font-weight: 400; }
+        .demo .term.last { fill: var(--text); font-weight: 700; }
+        .demo-key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+        .demo-key li { display: inline-flex; align-items: center; gap: 8px; }
+        .demo-key i { width: 20px; height: 12px; border-radius: 3px; display: inline-block; }
+        .k-crit { border: 3px solid var(--gold); }
+        .k-req { border: 1.5px dashed var(--text-2); }
+        .k-fail { border: 2px solid var(--bad); background: var(--surface); }
+        .demo-live { margin: 0; min-height: 52px; font-size: 16px; line-height: 24px; color: var(--text-2); max-width: 56ch; }
 
         /* number tiles */
         .tiles { display: grid; grid-template-columns: repeat(3, 1fr); }
         .tile { padding: 48px 36px 44px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
         .tile:first-child { padding-left: var(--side); }
         .tile:last-child { padding-right: var(--side); }
-        .tile .num { font-size: clamp(88px, 10vw, 148px); line-height: 0.85; margin: 0; display: flex; align-items: center; gap: 0.12em; }
-        .tile .num svg { width: 0.62em; height: 0.62em; flex: none; }
+        .tile .num { font-size: clamp(88px, 10vw, 148px); line-height: 0.85; margin: 0; }
         .tile .label { margin: 0; max-width: 22ch; }
         .t-gold { background: var(--gold); color: var(--text); }
         .t-paper { background: var(--surface); color: var(--green); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
         .t-paper .label { color: var(--text); }
         .t-ink { background: var(--text); color: var(--on-accent); }
-        .t-ink .num svg { color: var(--gold); }
 
         /* paper sections */
         .band { padding-top: 112px; padding-bottom: 112px; }
@@ -210,9 +248,9 @@
         .finding p { margin: 0; color: var(--on-accent-2); }
         #found .shot { background: var(--green-tint); border-color: var(--on-accent); }
 
-        /* closing: library photograph with a green panel on it */
+        /* closing: the Computer Science building with a green panel on it */
         #close { position: relative; min-height: 600px; display: flex; align-items: flex-end; }
-        #close > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+        #close > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
         #close .wrap { position: relative; width: 100%; padding-bottom: 64px; }
         .panel { background: var(--green); color: var(--on-accent); padding: 40px 44px 44px; max-width: 560px; }
         .panel h2 { font-size: clamp(44px, 4.6vw, 68px); line-height: 0.95; margin: 0 0 16px; }
@@ -226,14 +264,13 @@
         footer .credits { margin: 0; border-top: 1px solid var(--on-accent-line); padding-top: 20px; }
 
         @media (max-width: 1100px) {
-            .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+            .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+            .hero .copy { padding: 64px var(--side) 56px; }
+            .demo { padding: 56px var(--side); }
             .split, #sheet .split, #found .split { grid-template-columns: minmax(0, 1fr); gap: 48px; }
             .paper { justify-self: start; }
         }
         @media (max-width: 860px) {
-            .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-            .hero .copy { padding: 56px var(--side) 56px; }
-            .hero figure { min-height: 0; aspect-ratio: 4 / 3; }
             .tiles { grid-template-columns: 1fr; }
             .tile, .tile:first-child, .tile:last-child { padding: 36px var(--side); min-height: 0; }
             .band { padding-top: 80px; padding-bottom: 80px; }
@@ -245,6 +282,9 @@
             #top nav { gap: 16px; }
             .brand span { display: none; }
             .hero .copy { padding-top: 40px; padding-bottom: 44px; }
+            .demo { padding-top: 40px; padding-bottom: 40px; }
+            .demo-count .big { font-size: 88px; }
+            .btn-line { flex: 1 1 100%; }
             .hero h1 { font-size: 52px; }
             .hero .lede { font-size: 19px; line-height: 28px; }
             .actions .btn { flex: 1 1 100%; }
@@ -256,7 +296,7 @@
             .panel { max-width: none; padding: 32px var(--side) 40px; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .btn { transition: none; }
+            .btn, .demo .node, .demo .edges, .demo .bar { transition: none; }
             .btn:active { transform: none; }
         }
     </style>
@@ -286,10 +326,24 @@
                     <a class="btn btn-ghost" href="results.html">See the results</a>
                 </div>
             </div>
-            <figure>
-                <img src="img/pilling-building.jpg" srcset="img/pilling-building-800.jpg 800w, img/pilling-building.jpg 1600w" sizes="(max-width: 860px) 100vw, 42vw" width="1600" height="1200" fetchpriority="high"
-                    alt="The Frank E. Pilling Building at Cal Poly, which houses Computer Science, with a flowering tree in front">
-            </figure>
+            <div class="demo" id="demo">
+                <p class="demo-who">Sample student, Computer Science, sophomore</p>
+                <div class="demo-head">
+                    <p class="demo-count"><span class="big display" id="demoLeft">5</span><span class="unit">terms left</span></p>
+                    <button class="btn btn-line" type="button" id="demoFail" aria-controls="demoSvg">Fail CSC 3100</button>
+                </div>
+                <svg id="demoSvg" role="img" aria-labelledby="demoTitle demoDesc">
+                    <title id="demoTitle">The sample student’s plan for CSC 3100, CSC 4160, CSC 3001, senior standing and CSC 4161</title>
+                    <desc id="demoDesc">CSC 3100 in Spring 2027, CSC 4160 and CSC 3001 in Fall 2027, senior standing from Spring 2029, CSC 4161 in Spring 2029.</desc>
+                    <g id="demoG"></g>
+                </svg>
+                <ul class="demo-key">
+                    <li><i class="k-crit"></i>Critical</li>
+                    <li><i class="k-req"></i>Requirement, not a course</li>
+                    <li><i class="k-fail"></i>Failed</li>
+                </ul>
+                <p class="demo-live" id="demoLive" aria-live="polite">5 terms left on the sample student’s plan.</p>
+            </div>
         </section>
 
         <section class="tiles" aria-label="The project in numbers">
@@ -302,8 +356,8 @@
                 <p class="label">Simulated students per major</p>
             </div>
             <div class="tile t-ink dark">
-                <p class="num display">5<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg><span class="sr">to</span>7</p>
-                <p class="label">Terms left after one failed class (sample CS student)</p>
+                <p class="num display">4</p>
+                <p class="label">Simple numbers that matched a graph neural network</p>
             </div>
         </section>
 
@@ -364,8 +418,8 @@
         </section>
 
         <section id="close" class="dark" aria-labelledby="close-h">
-            <img src="img/kennedy-library.jpg" srcset="img/kennedy-library-800.jpg 800w, img/kennedy-library.jpg 2000w" sizes="100vw" width="2000" height="1500" loading="lazy"
-                alt="The Robert E. Kennedy Library at Cal Poly on a sunny day, seen across the lawn">
+            <img src="img/pilling-building.jpg" srcset="img/pilling-building-800.jpg 800w, img/pilling-building.jpg 1600w" sizes="100vw" width="1600" height="1200" loading="lazy"
+                alt="The Frank E. Pilling Building at Cal Poly, which houses Computer Science, with a flowering tree in front">
             <div class="wrap">
                 <div class="panel">
                     <h2 id="close-h" class="display">Built for Cal Poly students</h2>
@@ -384,11 +438,9 @@
             <a href="about.html">About</a>
         </div>
         <p class="credits">
-            Photographs from Wikimedia Commons:
+            Photograph:
             <a href="https://commons.wikimedia.org/wiki/File:Frank_E._Pilling_Building,_exterior,_Cal_Poly_SLO_(September_2018)_1.jpg">Frank E. Pilling Building, exterior (September 2018) 1</a>
-            and
-            <a href="https://commons.wikimedia.org/wiki/File:Robert_E._Kennedy_Library,_exterior,_Cal_Poly_SLO_(September_2018).jpg">Robert E. Kennedy Library, exterior</a>,
-            both by Stilfehler, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized.
+            by Stilfehler, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized and cropped.
             Requirement sheet: BS Computer Science 2022-2026, Cal Poly Computer Science Department, cropped.
             Type: Barlow Condensed and Source Sans 3, SIL Open Font License.
         </p>
@@ -404,6 +456,149 @@
                 if (a && a.name) label = "Open my plan (" + a.name + ")";
             } catch (e) { }
             for (const el of document.querySelectorAll("[data-signin]")) el.textContent = label;
+        })();
+    </script>
+    <script>
+        // Hero demo: the sample CS student's plan, from the planner's own buildPlan
+        // (start Spring 2027, 16-unit cap, no summers), with and without failing CSC 3100.
+        (function () {
+            const svg = document.getElementById("demoSvg");
+            const g = document.getElementById("demoG");
+            const btn = document.getElementById("demoFail");
+            if (!svg || !g || !btn) return;
+            const TERMS = ["Spring 2027", "Fall 2027", "Spring 2028", "Fall 2028", "Spring 2029", "Fall 2029", "Spring 2030"];
+            const NODES = [
+                { id: "c3100", label: "CSC 3100", lane: 0, kind: "n-open", note: "Failed" },
+                { id: "r3100", label: "CSC 3100", lane: 0, kind: "n-open" },          // the retake
+                { id: "c4160", label: "CSC 4160", lane: 0, kind: "n-locked" },
+                { id: "c4161", label: "CSC 4161", lane: 0, kind: "n-locked", crit: true },
+                { id: "c3001", label: "CSC 3001", lane: 1, kind: "n-open" },
+                { id: "std", label: "Senior standing", lane: 1, kind: "n-req", w: 124 }
+            ];
+            const STATES = {
+                pass: { left: 5, last: 4, at: { c3100: 0, r3100: 1, c4160: 1, c4161: 4, c3001: 1, std: 4 }, from: "c3100",
+                    live: "5 terms left. CSC 3100 passed, so CSC 4161 is back in Spring 2029.",
+                    desc: "CSC 3100 in Spring 2027, CSC 4160 and CSC 3001 in Fall 2027, senior standing from Spring 2029, CSC 4161 in Spring 2029." },
+                fail: { left: 7, last: 6, at: { c3100: 0, r3100: 1, c4160: 3, c4161: 6, c3001: 1, std: 5 }, from: "r3100",
+                    live: "7 terms left. A failed class earns no units, so senior standing comes later and CSC 4161 moves to Spring 2030.",
+                    desc: "CSC 3100 failed in Spring 2027 and retaken in Fall 2027, CSC 3001 in Fall 2027, CSC 4160 in Fall 2028, senior standing from Fall 2029, CSC 4161 in Spring 2030." }
+            };
+            const NS = "http://www.w3.org/2000/svg";
+            const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+            const phone = matchMedia("(max-width: 560px)");
+            const still = matchMedia("(prefers-reduced-motion: reduce)");
+            let failed = false, geo, nodes = {}, edges, bar, labels = [], timer;
+
+            // Positions in (t, v): t runs along the terms, v across the two lanes; xy() maps them to the screen.
+            function layout() {
+                geo = phone.matches
+                    ? { across: false, w: 360, h: 452, step: 62, start: 18, lanes: [144, 294], axis: 94 }
+                    : { across: true, w: 640, h: 214, step: 640 / 7, start: 0, lanes: [38, 118], axis: 170 };
+                geo.xy = (t, v) => geo.across ? [t, v] : [v, t];
+                geo.mid = i => geo.start + (i + 0.5) * geo.step;
+                geo.half = n => { const a = (n.w || 76) / 2, b = 17; return geo.across ? { t: a, v: b } : { t: b, v: a }; };
+            }
+
+            function build() {
+                layout();
+                g.replaceChildren();
+                svg.setAttribute("viewBox", `0 0 ${geo.w} ${geo.h}`);
+                svg.style.width = "100%";
+                svg.style.maxWidth = geo.w + "px";
+                const defs = el("defs", {}, g);
+                const m = el("marker", { id: "demoArrow", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
+                el("path", { d: "M0 0L10 5L0 10z", style: "fill: var(--muted)" }, m);
+                // term dividers, axis, progress bar, labels
+                for (let i = 0; i <= 7; i++) {
+                    const t = geo.start + i * geo.step;
+                    const [x1, y1] = geo.xy(t, geo.across ? 4 : geo.axis);
+                    const [x2, y2] = geo.xy(t, geo.across ? geo.axis : geo.w);
+                    el("line", { class: "div", x1, y1, x2, y2 }, g);
+                }
+                const [ax1, ay1] = geo.xy(geo.start, geo.axis), [ax2, ay2] = geo.xy(geo.start + 7 * geo.step, geo.axis);
+                el("line", { class: "axis", x1: ax1, y1: ay1, x2: ax2, y2: ay2 }, g);
+                bar = el("rect", geo.across
+                    ? { class: "bar", x: 0, y: geo.axis - 2, width: 7 * geo.step, height: 4 }
+                    : { class: "bar", x: geo.axis - 2, y: geo.start, width: 4, height: 7 * geo.step }, g);
+                labels = TERMS.map((name, i) => {
+                    const [season, year] = name.split(" ");
+                    if (geo.across) {
+                        const t = el("text", { class: "term", x: geo.mid(i), y: geo.axis + 22, "text-anchor": "middle" }, g);
+                        el("tspan", { x: geo.mid(i), dy: 0 }, t).textContent = season;
+                        el("tspan", { x: geo.mid(i), dy: 16 }, t).textContent = year;
+                        return t;
+                    }
+                    const t = el("text", { class: "term", x: 0, y: geo.mid(i) + 5 }, g);
+                    t.textContent = name;
+                    return t;
+                });
+                edges = el("g", { class: "edges" }, g);
+                nodes = {};
+                for (const n of NODES) {
+                    const h = geo.half(n), w = 2 * (n.w ? n.w / 2 : 38);
+                    const node = el("g", { class: "node " + n.kind }, g);
+                    if (n.crit) el("rect", { class: "halo", x: -w / 2 - 4, y: -21, width: w + 8, height: 42, rx: 7 }, node);
+                    el("rect", { class: "box", x: -w / 2, y: -17, width: w, height: 34, rx: 5 }, node);
+                    const t = el("text", { class: "code", x: 0, y: 5, "text-anchor": "middle" }, node);
+                    t.textContent = n.label;
+                    if (n.note) { const nt = el("text", { class: "note", x: 0, y: 34, "text-anchor": "middle" }, node); nt.textContent = n.note; }
+                    nodes[n.id] = { n, node, h };
+                }
+                apply(false);
+            }
+
+            function place(id, st) { const { n } = nodes[id]; return { t: geo.mid(st.at[id]), v: geo.lanes[n.lane] }; }
+
+            function drawEdges(st) {
+                edges.replaceChildren();
+                const path = pts => el("path", { d: "M" + pts.map(p => geo.xy(p[0], p[1]).join(" ")).join("L"), "marker-end": "url(#demoArrow)" }, edges);
+                // the chain in lane 0
+                for (const [a, b] of [[st.from, "c4160"], ["c4160", "c4161"]]) {
+                    const pa = place(a, st), pb = place(b, st);
+                    path([[pa.t + nodes[a].h.t, pa.v], [pb.t - nodes[b].h.t - 4, pb.v]]);
+                }
+                // lane 1 into CSC 4161, on two separate tracks between the lanes
+                const tgt = place("c4161", st), th = nodes.c4161.h;
+                const end = tgt.v + th.v + 8;                       // just outside the gold outline
+                const mid = (end + geo.lanes[1] - nodes.std.h.v) / 2;
+                [["c3001", -0.55, mid - 6], ["std", 0, mid + 6]].forEach(([id, off, track]) => {
+                    const p = place(id, st), sv = p.v - nodes[id].h.v, tt = tgt.t + off * th.t;
+                    path(p.t === tt ? [[p.t, sv], [tt, end]] : [[p.t, sv], [p.t, track], [tt, track], [tt, end]]);
+                });
+            }
+
+            function apply(animate) {
+                const st = failed ? STATES.fail : STATES.pass;
+                for (const id in nodes) {
+                    const p = place(id, st), [x, y] = geo.xy(p.t, p.v);
+                    nodes[id].node.style.transform = `translate(${x}px, ${y}px)`;
+                }
+                nodes.c3100.node.classList.toggle("failed", failed);
+                nodes.r3100.node.classList.toggle("gone", !failed);
+                const share = (st.last + 1) / 7;
+                bar.style.transform = geo.across ? `scaleX(${share})` : `scaleY(${share})`;
+                labels.forEach((t, i) => t.classList.toggle("last", i === st.last));
+                clearTimeout(timer);
+                if (animate && !still.matches) {
+                    edges.style.opacity = 0;
+                    timer = setTimeout(() => { drawEdges(st); edges.style.opacity = 1; }, 480);
+                } else {
+                    drawEdges(st);
+                    edges.style.opacity = 1;
+                }
+            }
+
+            btn.addEventListener("click", () => {
+                failed = !failed;
+                const st = failed ? STATES.fail : STATES.pass;
+                btn.textContent = failed ? "Undo" : "Fail CSC 3100";
+                document.getElementById("demoLeft").textContent = st.left;
+                document.getElementById("demoDesc").textContent = st.desc;
+                document.getElementById("demoLive").textContent = st.live;
+                apply(true);
+            });
+            phone.addEventListener("change", build);
+            build();
         })();
     </script>
 </body>
