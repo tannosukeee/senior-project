@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About: Course Planner</title>
+    <meta name="description" content="A prerequisite-graph course planner for Cal Poly students. It reads the 2026-28 catalog for 8 majors and shows what to take next, which courses are critical, and how a failed class delays graduation.">
+    <meta name="theme-color" content="#154734">
+    <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+    <style>
+        /* About: one page, bold. Barlow Condensed (standing in for Abolition) for headlines,
+           Source Sans 3 for reading. Poly Green and gold fill whole blocks; text on gold is ink. */
+        @font-face {
+            font-family: "Source Sans 3";
+            src: url("fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");
+            font-weight: 200 900;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "Barlow Condensed";
+            src: url("fonts/barlow-condensed-latin-600-normal.woff2") format("woff2");
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "Barlow Condensed";
+            src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --page: #f7f6f2;      /* page background, paper */
+            --surface: #ffffff;   /* side panel, cards, inputs */
+            --raised: #efede8;    /* hover, code tags, callouts */
+            --text: #1f1d1a;      /* primary text */
+            --text-2: #55514a;    /* secondary text */
+            --muted: #6b665d;     /* meta and captions */
+            --line: rgba(31, 29, 26, 0.10);
+            --line-strong: rgba(31, 29, 26, 0.18);
+
+            --green: #154734;     /* Poly Green: the accent */
+            --green-hover: #0f3527;
+            --green-tint: #e3eee8;
+            --gold: #bd8b13;      /* critical path, lines only, never text */
+            --on-accent: #fdfcf9; /* text on Poly Green */
+            --green-underline: rgba(21, 71, 52, 0.35);
+            --code-bg: rgba(21, 71, 52, 0.07);
+            --code-bg-hover: rgba(21, 71, 52, 0.14);
+            --grid-line: rgba(31, 29, 26, 0.045);
+
+            /* course status: shared by the graph, the legend and the panel */
+            --past-fill: #a9c1b3;
+            --past-text: #163d2c;
+            --check-fill: #f6e9c9;
+            --check-line: #c9a048;
+            --check-text: #6b4a00;
+            --locked-fill: #eeece7;
+            --locked-line: #d6d2c9;
+            --locked-text: #8f8a80;
+            --edge: #c8c4bb;
+
+            --ok: #154734;
+            --bad: #b42318;
+            --warn: #7a5200;
+
+            /* One family for everything; figures line up through tabular-nums, not a monospace face.
+               Trebuchet MS is Cal Poly's listed fallback for Source Sans. */
+            --sans: "Source Sans 3", "Trebuchet MS", system-ui, sans-serif;
+
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* page-only additions: the display face and the content edge every block lines up on */
+        :root {
+            --display: "Barlow Condensed", "DIN Alternate", "DIN Condensed", "Arial Narrow", sans-serif;
+            --max: 1120px;
+            --side: max(32px, calc((100cqw - var(--max)) / 2 + 32px));
+            --on-accent-2: rgba(253, 252, 249, 0.78);
+            --on-accent-line: rgba(253, 252, 249, 0.16);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { overflow-x: clip; }
+        body {
+            container-type: inline-size;   /* --side measures the page, not the cell it is used in */
+            margin: 0;
+            font: 18px/28px var(--sans);
+            font-variant-numeric: tabular-nums;
+            color: var(--text);
+            background: var(--page);
+            -webkit-font-smoothing: antialiased;
+        }
+        img { display: block; max-width: 100%; height: auto; }
+        a { color: var(--green); text-decoration: underline; text-decoration-color: var(--green-underline); text-underline-offset: 3px; }
+        a:hover { text-decoration-color: currentColor; }
+        :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+        .dark :focus-visible { outline-color: var(--gold); }
+
+        .wrap { padding-left: var(--side); padding-right: var(--side); }
+        .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+        .skip {
+            position: absolute; left: 16px; top: -80px; z-index: 30;
+            background: var(--gold); color: var(--text); padding: 12px 16px; text-decoration: none; font-weight: 600;
+        }
+        .skip:focus { top: 12px; }
+
+        /* display type */
+        h1, h2 { text-wrap: balance; }
+        .display { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.005em; }
+        .label { font: 600 17px/24px var(--sans); }
+
+        /* buttons */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            min-height: 48px; padding: 0 24px;
+            font: 600 17px/1 var(--sans); text-decoration: none; white-space: nowrap;
+            border: 2px solid transparent;
+            transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease), transform 100ms var(--ease);
+        }
+        .btn:active { transform: translateY(1px); }
+        .btn-gold { background: var(--gold); border-color: var(--gold); color: var(--text); }
+        .btn-gold:hover { background: var(--on-accent); border-color: var(--on-accent); }
+        .btn-ghost { border-color: var(--on-accent); color: var(--on-accent); }
+        .btn-ghost:hover { background: var(--on-accent); color: var(--green); }
+        .btn-green { background: var(--green); border-color: var(--green); color: var(--on-accent); }
+        .btn-green:hover { background: var(--green-hover); border-color: var(--green-hover); }
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+        /* header */
+        #top {
+            position: sticky; top: 0; z-index: 20;
+            background: var(--green); color: var(--on-accent);
+            border-bottom: 1px solid var(--on-accent-line);
+        }
+        #top .wrap { display: flex; align-items: center; gap: 28px; min-height: 64px; }
+        .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--on-accent); text-decoration: none; font: 700 22px/1 var(--display); text-transform: uppercase; }
+        .brand svg { display: block; }
+        #top nav { display: flex; gap: 24px; margin-right: auto; }
+        #top nav a {
+            display: inline-flex; align-items: center; min-height: 44px;
+            color: var(--on-accent-2); text-decoration: none; font-weight: 500; font-size: 16px;
+        }
+        #top nav a:hover { color: var(--on-accent); text-decoration: underline; text-decoration-color: var(--gold); }
+        #top nav a[aria-current] { color: var(--on-accent); box-shadow: inset 0 -3px 0 var(--gold); }
+        #top .btn { min-height: 44px; font-size: 16px; padding: 0 16px; }
+
+        /* hero: green block beside the CS building, full height at desktop */
+        .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: calc(100svh - 65px); background: var(--green); color: var(--on-accent); }
+        .hero .copy {
+            padding: 72px 56px 72px var(--side);
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .hero h1 { font-size: clamp(52px, 6.6vw, 100px); line-height: 0.92; margin: 0 0 28px; max-width: 12ch; }
+        .hero .lede { font-size: 21px; line-height: 31px; color: var(--on-accent-2); margin: 0 0 36px; max-width: 32ch; text-wrap: pretty; }
+        .hero figure { margin: 0; position: relative; min-height: 360px; }
+        .hero figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 55%; }
+
+        /* number tiles */
+        .tiles { display: grid; grid-template-columns: repeat(3, 1fr); }
+        .tile { padding: 48px 36px 44px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+        .tile:first-child { padding-left: var(--side); }
+        .tile:last-child { padding-right: var(--side); }
+        .tile .num { font-size: clamp(88px, 10vw, 148px); line-height: 0.85; margin: 0; display: flex; align-items: center; gap: 0.12em; }
+        .tile .num svg { width: 0.62em; height: 0.62em; flex: none; }
+        .tile .label { margin: 0; max-width: 22ch; }
+        .t-gold { background: var(--gold); color: var(--text); }
+        .t-paper { background: var(--surface); color: var(--green); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+        .t-paper .label { color: var(--text); }
+        .t-ink { background: var(--text); color: var(--on-accent); }
+        .t-ink .num svg { color: var(--gold); }
+
+        /* paper sections */
+        .band { padding-top: 112px; padding-bottom: 112px; }
+        .band h2 { font-size: clamp(44px, 5vw, 76px); line-height: 0.95; margin: 0 0 40px; max-width: 16ch; }
+        .split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: start; }
+
+        /* screenshots: framed, cropped to 16:10 */
+        .shot {
+            aspect-ratio: 16 / 10; width: 100%;
+            background: var(--raised); border: 2px solid var(--text);
+            object-fit: cover;
+        }
+
+        .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px; }
+        .rows li { border-top: 4px solid var(--line-strong); padding-top: 16px; }
+        .rows li.crit { border-top-color: var(--gold); }
+        .rows h3 { font: 700 30px/32px var(--display); text-transform: uppercase; margin: 0 0 8px; }
+        .rows p { margin: 0; color: var(--text-2); }
+
+        /* the 2022-26 requirement sheet */
+        #sheet { background: var(--raised); }
+        #sheet .split { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; }
+        #sheet p { margin: 0 0 20px; color: var(--text-2); max-width: 45ch; }
+        #sheet p strong { color: var(--text); font-weight: 600; }
+        .paper { background: var(--surface); border: 2px solid var(--text); padding: 12px; max-width: 460px; justify-self: end; width: 100%; }
+        .paper img { width: 100%; }
+
+        /* findings: a whole green block */
+        #found { background: var(--green); color: var(--on-accent); }
+        #found .split { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; }
+        .finding { border-top: 4px solid var(--gold); padding-top: 20px; margin: 0 0 36px; }
+        .finding h3 { font-size: clamp(34px, 3.4vw, 50px); line-height: 0.98; margin: 0 0 8px; }
+        .finding p { margin: 0; color: var(--on-accent-2); }
+        #found .shot { background: var(--green-tint); border-color: var(--on-accent); }
+
+        /* closing: library photograph with a green panel on it */
+        #close { position: relative; min-height: 600px; display: flex; align-items: flex-end; }
+        #close > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+        #close .wrap { position: relative; width: 100%; padding-bottom: 64px; }
+        .panel { background: var(--green); color: var(--on-accent); padding: 40px 44px 44px; max-width: 560px; }
+        .panel h2 { font-size: clamp(44px, 4.6vw, 68px); line-height: 0.95; margin: 0 0 16px; }
+        .panel p { margin: 0 0 28px; color: var(--on-accent-2); }
+
+        footer { background: var(--text); color: var(--on-accent-2); padding-top: 40px; padding-bottom: 48px; font-size: 15px; line-height: 23px; }
+        footer .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-bottom: 20px; }
+        footer .row .brand { margin-right: auto; font-size: 20px; }
+        footer a { color: var(--on-accent); text-decoration-color: var(--gold); }
+        footer .row a:not(.brand) { display: inline-flex; align-items: center; min-height: 44px; }
+        footer .credits { margin: 0; border-top: 1px solid var(--on-accent-line); padding-top: 20px; }
+
+        @media (max-width: 1100px) {
+            .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+            .split, #sheet .split, #found .split { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+            .paper { justify-self: start; }
+        }
+        @media (max-width: 860px) {
+            .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+            .hero .copy { padding: 56px var(--side) 56px; }
+            .hero figure { min-height: 0; aspect-ratio: 4 / 3; }
+            .tiles { grid-template-columns: 1fr; }
+            .tile, .tile:first-child, .tile:last-child { padding: 36px var(--side); min-height: 0; }
+            .band { padding-top: 80px; padding-bottom: 80px; }
+        }
+        @media (max-width: 560px) {
+            :root { --side: 20px; }
+            body { font-size: 17px; line-height: 26px; }
+            #top .wrap { gap: 16px; }
+            #top nav { gap: 16px; }
+            .brand span { display: none; }
+            .hero .copy { padding-top: 40px; padding-bottom: 44px; }
+            .hero h1 { font-size: 52px; }
+            .hero .lede { font-size: 19px; line-height: 28px; }
+            .actions .btn { flex: 1 1 100%; }
+            .band { padding-top: 64px; padding-bottom: 64px; }
+            .band h2 { font-size: 44px; }
+            .rows h3 { font-size: 27px; line-height: 30px; }
+            #close { min-height: 0; padding-top: 220px; }
+            #close .wrap { padding-left: 0; padding-right: 0; padding-bottom: 0; }
+            .panel { max-width: none; padding: 32px var(--side) 40px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .btn { transition: none; }
+            .btn:active { transform: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header id="top" class="dark">
+        <div class="wrap">
+            <a class="brand" href="about.html" aria-label="Course Planner, about"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="10" height="6" rx="1.5" fill="currentColor"/><rect x="7.75" y="10.75" width="9.5" height="6.5" rx="1.5" style="fill: var(--gold)" stroke="currentColor" stroke-width="1.5"/><path d="M4 7v7h3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Course Planner</span></a>
+            <nav aria-label="Main">
+                <a href="results.html">Results</a>
+                <a href="about.html" aria-current="page">About</a>
+            </nav>
+            <a class="btn btn-gold" href="index.html" data-signin>Sign in</a>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="hero dark" aria-labelledby="h1">
+            <div class="copy">
+                <h1 id="h1" class="display">Plan your next term from the prerequisite graph</h1>
+                <p class="lede">It reads the 2026-28 catalog for 8 Cal&nbsp;Poly majors and shows what’s next.</p>
+                <div class="actions">
+                    <a class="btn btn-gold" href="index.html" data-signin>Sign in</a>
+                    <a class="btn btn-ghost" href="results.html">See the results</a>
+                </div>
+            </div>
+            <figure>
+                <img src="img/pilling-building.jpg" srcset="img/pilling-building-800.jpg 800w, img/pilling-building.jpg 1600w" sizes="(max-width: 860px) 100vw, 42vw" width="1600" height="1200" fetchpriority="high"
+                    alt="The Frank E. Pilling Building at Cal Poly, which houses Computer Science, with a flowering tree in front">
+            </figure>
+        </section>
+
+        <section class="tiles" aria-label="The project in numbers">
+            <div class="tile t-gold">
+                <p class="num display">8</p>
+                <p class="label">Majors, 2026-28 catalog</p>
+            </div>
+            <div class="tile t-paper">
+                <p class="num display">1,000</p>
+                <p class="label">Simulated students per major</p>
+            </div>
+            <div class="tile t-ink dark">
+                <p class="num display">5<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg><span class="sr">to</span>7</p>
+                <p class="label">Terms left after one failed class (sample CS student)</p>
+            </div>
+        </section>
+
+        <section id="does" class="band wrap">
+            <h2 class="display">What the planner shows each student</h2>
+            <div class="split">
+                <img class="shot" src="img/planner.png" width="3018" height="1856" loading="lazy"
+                    alt="The planner showing a sample Computer Science student’s prerequisite graph, with 5 terms left and the courses to take next">
+                <ul class="rows">
+                    <li>
+                        <h3>What to take next</h3>
+                        <p>The courses a student can take now, from the catalog’s prerequisites and the courses already done.</p>
+                    </li>
+                    <li class="crit">
+                        <h3>Which courses are critical</h3>
+                        <p>The courses on the critical path, where a delay pushes back everything after them.</p>
+                    </li>
+                    <li>
+                        <h3>How a failed class delays graduation</h3>
+                        <p>What failing one course does to the terms left before the degree is finished.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="sheet" class="band wrap">
+            <div class="split">
+                <div>
+                    <h2 class="display">The sheet lists courses. The planner draws how they connect.</h2>
+                    <p>The department’s requirement sheet is a table of course codes, titles and units. It does not show which course is a prerequisite for which.</p>
+                    <p><strong>The planner turns each prerequisite into an arrow,</strong> so it can show what is open now and what a delay pushes back.</p>
+                </div>
+                <div class="paper">
+                    <img src="img/cs-sheet-2022-26.png" width="1200" height="2006" loading="lazy"
+                        alt="Major courses table from the Cal Poly BS Computer Science 2022-2026 requirement sheet">
+                </div>
+            </div>
+        </section>
+
+        <section id="found" class="band wrap dark">
+            <div class="split">
+                <div>
+                    <h2 class="display">What 1,000 simulated students per major showed</h2>
+                    <div class="finding">
+                        <h3 class="display">Slack predicts late graduation best</h3>
+                        <p>Slack is how many terms a student can afford to lose.</p>
+                    </div>
+                    <div class="finding">
+                        <h3 class="display">A graph neural network did no better than four simple numbers</h3>
+                    </div>
+                    <div class="actions">
+                        <a class="btn btn-gold" href="results.html">See the results</a>
+                    </div>
+                </div>
+                <img class="shot" src="img/results.png" width="3018" height="1856" loading="lazy"
+                    alt="The results page: terms to graduate by major for the simulated cohorts">
+            </div>
+        </section>
+
+        <section id="close" class="dark" aria-labelledby="close-h">
+            <img src="img/kennedy-library.jpg" srcset="img/kennedy-library-800.jpg 800w, img/kennedy-library.jpg 2000w" sizes="100vw" width="2000" height="1500" loading="lazy"
+                alt="The Robert E. Kennedy Library at Cal Poly on a sunny day, seen across the lawn">
+            <div class="wrap">
+                <div class="panel">
+                    <h2 id="close-h" class="display">Built for Cal Poly students</h2>
+                    <p>Sign in with your Cal Poly email to open your plan.</p>
+                    <a class="btn btn-gold" href="index.html" data-signin>Sign in</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="wrap dark">
+        <div class="row">
+            <a class="brand" href="about.html">Course Planner</a>
+            <span>2026-28 catalog</span>
+            <a href="results.html">Results</a>
+            <a href="about.html">About</a>
+        </div>
+        <p class="credits">
+            Photographs from Wikimedia Commons:
+            <a href="https://commons.wikimedia.org/wiki/File:Frank_E._Pilling_Building,_exterior,_Cal_Poly_SLO_(September_2018)_1.jpg">Frank E. Pilling Building, exterior (September 2018) 1</a>
+            and
+            <a href="https://commons.wikimedia.org/wiki/File:Robert_E._Kennedy_Library,_exterior,_Cal_Poly_SLO_(September_2018).jpg">Robert E. Kennedy Library, exterior</a>,
+            both by Stilfehler, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized.
+            Requirement sheet: BS Computer Science 2022-2026, Cal Poly Computer Science Department, cropped.
+            Type: Barlow Condensed and Source Sans 3, SIL Open Font License.
+        </p>
+    </footer>
+
+    <script>
+        // Sign-in label: "Open my plan (name)" when an account is active, else "Sign in".
+        (function () {
+            let label = "Sign in";
+            try {
+                const st = JSON.parse(localStorage.getItem("prereq-accounts"));
+                const a = st && st.active && st.accounts && st.accounts[st.active];
+                if (a && a.name) label = "Open my plan (" + a.name + ")";
+            } catch (e) { }
+            for (const el of document.querySelectorAll("[data-signin]")) el.textContent = label;
+        })();
+    </script>
+</body>
+
+</html>
