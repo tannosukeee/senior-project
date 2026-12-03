@@ -5,3 +5,4 @@ __pycache__/
 *.zip
 data/processed/features_*.csv
 .DS_Store
+.taste-skill/

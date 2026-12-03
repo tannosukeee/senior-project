@@ -1,17 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>About: Course Planner</title>
     <meta name="description" content="A prerequisite-graph course planner for Cal Poly students. It reads the 2026-28 catalog for 8 majors and shows what to take next, which courses are critical, and how a failed class delays graduation.">
+    <meta name="page-type" content="software">
+    <meta name="site-kind" content="software">
     <meta name="theme-color" content="#154734">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About: Course Planner">
+    <meta property="og:description" content="A prerequisite-graph course planner for 8 Cal Poly majors, read from the 2026-28 catalog.">
+    <meta property="og:image" content="img/planner.png">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='1' y='1' width='10' height='6' rx='1.5' fill='%23154734'/%3E%3Crect x='7.75' y='10.75' width='9.5' height='6.5' rx='1.5' fill='%23bd8b13' stroke='%23154734' stroke-width='1.5'/%3E%3Cpath d='M4 7v7h3.75' fill='none' stroke='%23154734' stroke-width='1.5'/%3E%3C/svg%3E">
     <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 
     <style>
-        /* About: one page, bold. Barlow Condensed (standing in for Abolition) for headlines,
-           Source Sans 3 for reading. Poly Green and gold fill whole blocks; text on gold is ink. */
+        /* About: the page is a prerequisite chain. Every section is a course node on one spine,
+           in the planner's language: boxed course tags, grey arrows, gold only for zero float.
+           Barlow Condensed (standing in for Abolition) for headlines, Source Sans 3 for reading. */
         @font-face {
             font-family: "Source Sans 3";
             src: url("fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");
@@ -47,40 +55,30 @@
             --green: #154734;     /* Poly Green: the accent */
             --green-hover: #0f3527;
             --green-tint: #e3eee8;
-            --gold: #bd8b13;      /* critical path, lines only, never text */
+            --gold: #bd8b13;      /* zero float, lines only, never text */
             --on-accent: #fdfcf9; /* text on Poly Green */
             --green-underline: rgba(21, 71, 52, 0.35);
-            --code-bg: rgba(21, 71, 52, 0.07);
-            --code-bg-hover: rgba(21, 71, 52, 0.14);
-            --grid-line: rgba(31, 29, 26, 0.045);
 
             /* course status: shared by the graph, the legend and the panel */
-            --past-fill: #a9c1b3;
-            --past-text: #163d2c;
-            --check-fill: #f6e9c9;
-            --check-line: #c9a048;
-            --check-text: #6b4a00;
             --locked-fill: #eeece7;
             --locked-line: #d6d2c9;
             --locked-text: #8f8a80;
             --edge: #c8c4bb;
 
-            --ok: #154734;
             --bad: #b42318;
-            --warn: #7a5200;
 
-            /* One family for everything; figures line up through tabular-nums, not a monospace face.
-               Trebuchet MS is Cal Poly's listed fallback for Source Sans. */
             --sans: "Source Sans 3", "Trebuchet MS", system-ui, sans-serif;
-
             --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* page-only additions: the display face and the content edge every block lines up on */
+        /* page-only additions: the display face, the content edge, the spine */
         :root {
             --display: "Barlow Condensed", "DIN Alternate", "DIN Condensed", "Arial Narrow", sans-serif;
             --max: 1120px;
             --side: max(32px, calc((100cqw - var(--max)) / 2 + 32px));
+            --rail: 44px;          /* the spine's column; node content starts after it */
+            --spine-x: 11px;       /* spine centre, measured from the content edge */
+            --gap: 48px;           /* the one column gap for every multi-column section */
             --on-accent-2: rgba(253, 252, 249, 0.78);
             --on-accent-line: rgba(253, 252, 249, 0.16);
         }
@@ -88,7 +86,7 @@
         *, *::before, *::after { box-sizing: border-box; }
         html, body { overflow-x: clip; }
         body {
-            container-type: inline-size;   /* --side measures the page, not the cell it is used in */
+            container-type: inline-size;
             margin: 0;
             font: 18px/28px var(--sans);
             font-variant-numeric: tabular-nums;
@@ -97,10 +95,10 @@
             -webkit-font-smoothing: antialiased;
         }
         img { display: block; max-width: 100%; height: auto; }
-        a { color: var(--green); text-decoration: underline; text-decoration-color: var(--green-underline); text-underline-offset: 3px; }
+        a { color: var(--green); text-decoration: underline; text-decoration-color: var(--green-underline); text-underline-offset: 3px; transition: text-decoration-color 150ms var(--ease); }
         a:hover { text-decoration-color: currentColor; }
         :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
-        .dark :focus-visible { outline-color: var(--gold); }
+        .dark :focus-visible { outline-color: var(--on-accent); }
 
         .wrap { padding-left: var(--side); padding-right: var(--side); }
 
@@ -110,29 +108,27 @@
         }
         .skip:focus { top: 12px; }
 
-        /* display type */
         h1, h2 { text-wrap: balance; }
+        p { text-wrap: pretty; }
         .display { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.005em; }
-        .label { font: 600 17px/24px var(--sans); }
 
         /* buttons */
         .btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 8px;
             min-height: 48px; padding: 0 24px;
             font: 600 17px/1 var(--sans); text-decoration: none; white-space: nowrap;
-            border: 2px solid transparent;
+            border: 2px solid transparent; cursor: pointer;
             transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease), transform 100ms var(--ease);
         }
+        .btn:hover { transform: translateY(-1px); }
         .btn:active { transform: translateY(1px); }
         .btn-gold { background: var(--gold); border-color: var(--gold); color: var(--text); }
         .btn-gold:hover { background: var(--on-accent); border-color: var(--on-accent); }
         .btn-ghost { border-color: var(--on-accent); color: var(--on-accent); }
         .btn-ghost:hover { background: var(--on-accent); color: var(--green); }
-        .btn-green { background: var(--green); border-color: var(--green); color: var(--on-accent); }
-        .btn-green:hover { background: var(--green-hover); border-color: var(--green-hover); }
         .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-        /* header */
+        /* header (unchanged) */
         #top {
             position: sticky; top: 0; z-index: 20;
             background: var(--green); color: var(--on-accent);
@@ -149,31 +145,101 @@
         #top nav a:hover { color: var(--on-accent); text-decoration: underline; text-decoration-color: var(--gold); }
         #top nav a[aria-current] { color: var(--on-accent); box-shadow: inset 0 -3px 0 var(--gold); }
         #top .btn { min-height: 44px; font-size: 16px; padding: 0 16px; }
-        #top .btn { min-width: 0; flex: 0 1 auto; display: block; line-height: 40px; overflow: hidden; text-overflow: ellipsis; }   /* a long "Open my plan (name)" shrinks on phones */
+        #top .btn { min-width: 0; flex: 0 1 auto; display: block; line-height: 40px; overflow: hidden; text-overflow: ellipsis; }
 
-        /* hero: green copy beside a live slice of the sample CS student's plan */
-        .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: calc(100svh - 65px); background: var(--green); color: var(--on-accent); }
-        .hero .copy {
-            padding: 72px 56px 72px var(--side);
-            display: flex; flex-direction: column; justify-content: center;
+        /* ---------- the chain ---------- */
+        /* Each section is a node. Its tag is a planner course box that hangs into the rail, with
+           the spine entering its top edge and leaving its bottom edge. */
+        .node { position: relative; min-height: calc(100svh - 65px); padding-top: 96px; padding-bottom: 104px;
+            --sp-track: var(--line); --sp-fill: var(--muted); }
+        .node.dark { --sp-track: var(--on-accent-line); --sp-fill: var(--on-accent-2); }
+        .node > .wrap { padding-left: calc(var(--side) + var(--rail)); }
+        .p-page { background: var(--page); }
+        .p-raised { background: var(--raised); }
+        .p-green { background: var(--green); color: var(--on-accent); }
+        .p-ink { background: var(--text); color: var(--on-accent); }
+
+        .spine { position: absolute; left: calc(var(--side) + var(--spine-x) - 1px); width: 2px; background: var(--sp-track); pointer-events: none; }
+        .spine i { position: absolute; inset: 0; background: var(--sp-fill); transform-origin: 50% 0; transform: scaleY(var(--p, 1)); }
+        /* the arrowhead where the spine meets the next tag */
+        .spine.in::after {
+            content: ""; position: absolute; left: -4px; bottom: 0;
+            border: 5px solid transparent; border-bottom: 0; border-top: 7px solid var(--sp-fill);
+            opacity: var(--head, 1); transition: opacity 160ms linear;
         }
-        .hero h1 { font-size: clamp(52px, 5.6vw, 84px); line-height: 0.92; margin: 0 0 28px; max-width: 12ch; }
-        .hero .lede { font-size: 21px; line-height: 31px; color: var(--on-accent-2); margin: 0 0 36px; max-width: 32ch; text-wrap: pretty; }
 
-        /* the demo: planner course tags on a timeline, built by the script at the end */
-        .demo { background: var(--page); color: var(--text); padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
-        .demo > * { width: 100%; max-width: 640px; }
-        .demo-who { margin: 0; font-size: 16px; color: var(--muted); }
-        .demo-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; }
-        .demo-count { display: flex; align-items: baseline; gap: 12px; margin: 0; }
-        .demo-count .big { font-size: 112px; line-height: 0.8; color: var(--green); min-width: 0.6em; }
+        /* The node's h2 is its course tag: a planner box that hangs into the rail, with the spine
+           entering its top edge and leaving its bottom edge. */
+        .node-head {
+            position: relative; z-index: 1;
+            display: inline-block; max-width: calc(100% + var(--rail)); margin: 0 0 32px calc(-1 * var(--rail));
+            padding: 8px 16px 4px; border-radius: 4px; border: 2px solid transparent;
+            font: 700 clamp(36px, 4vw, 60px)/1 var(--display); text-transform: uppercase; letter-spacing: 0.005em;
+            background: var(--green); color: var(--on-accent);
+            transition: background-color 320ms var(--ease), color 320ms var(--ease), border-color 320ms var(--ease);
+        }
+        .dark .node-head { background: var(--on-accent); color: var(--green); }
+        /* before the spine reaches it, a node is locked, as in the planner */
+        .chain-live .node-head:not(.done) { background: var(--locked-fill); border-color: var(--locked-line); color: var(--text-2); }
+        .chain-live .dark .node-head:not(.done) { background: transparent; border-color: var(--on-accent-line); color: var(--on-accent-2); }
+
+        .node .intro { margin: 0 0 40px; max-width: 54ch; color: var(--text-2); }
+        .node.dark .intro { color: var(--on-accent-2); }
+        .split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--gap); align-items: start; }
+
+        /* 0. the problem */
+        .hero { padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; justify-content: center; }
+        .hero h1 { font-size: clamp(56px, 6.4vw, 96px); line-height: 0.9; margin: 0 0 28px; max-width: 13ch; }
+        .hero .lede { font-size: 21px; line-height: 31px; color: var(--on-accent-2); margin: 0 0 36px; max-width: 40ch; }
+        .hero .split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+        .facts { margin: 0; display: grid; gap: 28px; }
+        .facts div { border-top: 1px solid var(--on-accent-line); padding-top: 16px; }
+        .facts dt { font: 700 clamp(64px, 6.4vw, 96px)/0.85 var(--display); margin: 0 0 12px; }
+        .facts dd { margin: 0; color: var(--on-accent-2); max-width: 36ch; }
+        [data-enter] .wrap { animation: enter 700ms var(--ease) both; }
+        @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
+
+        /* 1. the data */
+        .stats { list-style: none; margin: 0 0 40px; padding: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px var(--gap); }
+        .stats b { display: block; font: 700 clamp(48px, 4.6vw, 68px)/0.9 var(--display); color: var(--green); }
+        .stats span { font-size: 16px; color: var(--text-2); }
+        .paper { background: var(--surface); border: 2px solid var(--text); padding: 12px; max-width: 420px; justify-self: end; width: 100%; }
+        .paper img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0; }
+
+        /* 2. the planner */
+        .shot { aspect-ratio: 16 / 10; width: 100%; background: var(--surface); border: 2px solid var(--text); object-fit: cover; object-position: 0 0; }
+        .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+        .rows li { border-top: 2px solid var(--line-strong); padding-top: 16px; }
+        .rows h3 { font: 700 28px/32px var(--display); text-transform: uppercase; margin: 0 0 8px; }
+        .rows p { margin: 0; color: var(--text-2); }
+
+        /* 3. the what-if */
+        .demo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--gap); align-items: start; }
+        .demo-who { margin: 0 0 24px; font-size: 16px; color: var(--muted); }
+        .pick { border: 0; margin: 0 0 24px; padding: 0; min-width: 0; }
+        .pick legend { padding: 0; margin: 0 0 8px; font-weight: 600; font-size: 16px; }
+        .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .seg label { position: relative; }
+        .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+        .seg span {
+            display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 12px;
+            border: 2px solid var(--text); font-weight: 600; font-size: 17px; background: var(--surface);
+            transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 100ms var(--ease);
+        }
+        .seg label:hover span { transform: translateY(-1px); }
+        .seg input:checked + span { background: var(--text); color: var(--on-accent); }
+        .seg input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 3px; }
+        .whatif { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 16px; border: 1.5px dashed var(--text-2); cursor: pointer; }
+        .whatif input { width: 20px; height: 20px; margin: 4px 0 0; accent-color: var(--green); flex: none; }
+        .whatif b { display: block; font-weight: 600; }
+        .whatif small { display: block; font-size: 15px; line-height: 22px; color: var(--muted); }
+
+        .demo-count { display: flex; align-items: baseline; gap: 12px; margin: 0 0 20px; }
+        .demo-count .big { font: 700 112px/0.8 var(--display); color: var(--green); min-width: 0.6em; }
         .demo-count .unit { font-size: 22px; font-weight: 600; }
-        .btn-line { border-color: var(--text); color: var(--text); background: transparent; min-width: 168px; }
-        .btn-line:hover { background: var(--text); color: var(--on-accent); }
-        .demo :focus-visible { outline-color: var(--green); }
         .demo svg { display: block; height: auto; overflow: visible; }
         .demo svg text { font-family: var(--sans); font-size: 14px; font-weight: 600; }
-        .demo .node { transition: transform 480ms var(--ease), opacity 240ms var(--ease); }
+        .demo .gnode { transition: transform 480ms var(--ease), opacity 240ms var(--ease); }
         .demo .edges { transition: opacity 160ms linear; }
         .demo .bar { transition: transform 480ms var(--ease); transform-box: fill-box; transform-origin: 0 0; }
         .n-open rect.box { fill: var(--green-tint); stroke: var(--green); stroke-width: 1.5; }
@@ -182,79 +248,77 @@
         .n-locked text { fill: var(--muted); }
         .n-req rect.box { fill: none; stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 5 4; }
         .n-req text { fill: var(--text-2); font-weight: 400; }
-        .node rect.halo { fill: none; stroke: var(--gold); stroke-width: 3; }
-        .node .note { fill: var(--bad); font-size: 13px; opacity: 0; }
-        .node.failed rect.box { fill: var(--surface); stroke: var(--bad); stroke-width: 2; }
-        .node.failed text.code { fill: var(--bad); text-decoration: line-through; }
-        .node.failed .note { opacity: 1; }
-        .node.gone { opacity: 0; visibility: hidden; }
+        .gnode rect.halo { fill: none; stroke: var(--gold); stroke-width: 3; }
+        .gnode .note { fill: var(--bad); font-size: 13px; opacity: 0; }
+        .gnode.failed rect.box { fill: var(--surface); stroke: var(--bad); stroke-width: 2; }
+        .gnode.failed text.code { fill: var(--bad); text-decoration: line-through; }
+        .gnode.failed .note { opacity: 1; }
+        .gnode.failed rect.halo, .gnode.gone { opacity: 0; visibility: hidden; }
         .edges path { fill: none; stroke: var(--muted); stroke-width: 1.5; }
         .demo .axis { stroke: var(--locked-line); stroke-width: 4; }
         .demo .bar { fill: var(--green); }
         .demo .div { stroke: var(--line); stroke-width: 1; }
         .demo .term { fill: var(--muted); font-size: 13px; font-weight: 400; }
         .demo .term.last { fill: var(--text); font-weight: 700; }
-        .demo-key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+        .demo-key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 20px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
         .demo-key li { display: inline-flex; align-items: center; gap: 8px; }
         .demo-key i { width: 20px; height: 12px; border-radius: 3px; display: inline-block; }
         .k-crit { border: 3px solid var(--gold); }
         .k-req { border: 1.5px dashed var(--text-2); }
         .k-fail { border: 2px solid var(--bad); background: var(--surface); }
-        .demo-live { margin: 0; min-height: 52px; font-size: 16px; line-height: 24px; color: var(--text-2); max-width: 56ch; }
+        .demo-live { margin: 16px 0 0; min-height: 52px; font-size: 17px; line-height: 26px; color: var(--text); max-width: 58ch; }
 
-        /* number tiles */
-        .tiles { display: grid; grid-template-columns: repeat(3, 1fr); }
-        .tile { padding: 48px 36px 44px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
-        .tile:first-child { padding-left: var(--side); }
-        .tile:last-child { padding-right: var(--side); }
-        .tile .num { font-size: clamp(88px, 10vw, 148px); line-height: 0.85; margin: 0; }
-        .tile .label { margin: 0; max-width: 22ch; }
-        .t-gold { background: var(--gold); color: var(--text); }
-        .t-paper { background: var(--surface); color: var(--green); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
-        .t-paper .label { color: var(--text); }
-        .t-ink { background: var(--text); color: var(--on-accent); }
-
-        /* paper sections */
-        .band { padding-top: 112px; padding-bottom: 112px; }
-        .band h2 { font-size: clamp(44px, 5vw, 76px); line-height: 0.95; margin: 0 0 40px; max-width: 16ch; }
-        .split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: start; }
-
-        /* screenshots: framed, cropped to 16:10 */
-        .shot {
-            aspect-ratio: 16 / 10; width: 100%;
-            background: var(--raised); border: 2px solid var(--text);
-            object-fit: cover;
+        /* 4. float and delay */
+        .why { list-style: none; margin: 0 0 48px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+        .why li { position: relative; border: 1.5px solid var(--locked-line); background: var(--surface); border-radius: 4px; padding: 16px; font-size: 16px; line-height: 24px; }
+        .why li b { display: block; font-weight: 600; font-size: 17px; }
+        .why li.fail { border: 2px solid var(--bad); }
+        /* the planner's grey arrow between steps: a 1.5px line and a small filled head */
+        .why li + li::before {
+            content: ""; position: absolute; left: calc(8px - var(--gap)); top: 50%; width: calc(var(--gap) - 20px); height: 1.5px; background: var(--muted);
         }
+        .why li + li::after {
+            content: ""; position: absolute; left: -12px; top: calc(50% - 4px); width: 8px; height: 10px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 10'%3E%3Cpath d='M0 0L8 5L0 10z' fill='%236b665d'/%3E%3C/svg%3E") no-repeat;
+        }
+        .ftable { width: 100%; max-width: 760px; border-collapse: collapse; font-size: 17px; }
+        .ftable th, .ftable td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line-strong); }
+        .ftable thead th { font-weight: 600; font-size: 15px; color: var(--muted); }
+        .ftable td.n { font-variant-numeric: tabular-nums; }
+        .ftable .code { font-weight: 600; color: var(--green); }
 
-        .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px; }
-        .rows li { border-top: 4px solid var(--line-strong); padding-top: 16px; }
-        .rows li.crit { border-top-color: var(--gold); }
-        .rows h3 { font: 700 30px/32px var(--display); text-transform: uppercase; margin: 0 0 8px; }
-        .rows p { margin: 0; color: var(--text-2); }
+        /* 5. simulation */
+        .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; position: relative; }
+        .bars li { display: grid; grid-template-columns: 13ch minmax(0, 1fr); gap: 16px; align-items: center; font-size: 16px; }
+        .bars .track { position: relative; height: 28px; }
+        .bars .track i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--v) / 11 * 100%); background: var(--on-accent); }
+        .bars .track em { position: absolute; top: 3px; left: calc(var(--v) / 11 * 100% + 8px); font-style: normal; font-weight: 600; }
+        .bars .track::after { content: ""; position: absolute; top: -5px; bottom: -5px; left: calc(8 / 11 * 100%); border-left: 2px dashed var(--on-accent-2); }
+        .bars-key { margin: 16px 0 0; font-size: 15px; color: var(--on-accent-2); }
+        .signal { border-top: 1px solid var(--on-accent-line); padding-top: 20px; margin: 0 0 32px; }
+        .signal p { margin: 0; font: 700 clamp(30px, 2.8vw, 40px)/1.02 var(--display); text-transform: uppercase; }
 
-        /* the 2022-26 requirement sheet */
-        #sheet { background: var(--raised); }
-        #sheet .split { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; }
-        #sheet p { margin: 0 0 20px; color: var(--text-2); max-width: 45ch; }
-        #sheet p strong { color: var(--text); font-weight: 600; }
-        .paper { background: var(--surface); border: 2px solid var(--text); padding: 12px; max-width: 460px; justify-self: end; width: 100%; }
-        .paper img { width: 100%; }
+        /* 6. the GNN */
+        .rule { margin: 0 0 36px; padding: 0 0 0 20px; border-left: 2px solid var(--on-accent-line); color: var(--on-accent-2); max-width: 70ch; }
+        .rule p { margin: 0; }
+        .rule cite { display: block; font-style: normal; font-size: 14px; margin-top: 8px; }
+        .gtable { width: 100%; border-collapse: collapse; font-size: 17px; margin: 0 0 36px; }
+        .gtable th, .gtable td { text-align: left; padding: 16px 20px 16px 0; border-bottom: 1px solid var(--on-accent-line); vertical-align: baseline; }
+        .gtable thead th { font-weight: 600; font-size: 15px; color: var(--on-accent-2); }
+        .gtable td.n { white-space: nowrap; }
+        .gtable .verdict { color: var(--on-accent-2); }
+        .gtable tr.pass td:first-child { box-shadow: inset 4px 0 0 var(--on-accent); padding-left: 16px; }
+        .verdict-q { margin: 0 0 32px; max-width: 62ch; }
+        .verdict-q p { margin: 0; font-size: 21px; line-height: 31px; }
+        .verdict-q cite { display: block; font-style: normal; font-size: 14px; color: var(--on-accent-2); margin-top: 8px; }
+        .p-ink a { color: var(--on-accent); text-decoration-color: var(--on-accent-2); }
 
-        /* findings: a whole green block */
-        #found { background: var(--green); color: var(--on-accent); }
-        #found .split { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; }
-        .finding { border-top: 4px solid var(--gold); padding-top: 20px; margin: 0 0 36px; }
-        .finding h3 { font-size: clamp(34px, 3.4vw, 50px); line-height: 0.98; margin: 0 0 8px; }
-        .finding p { margin: 0; color: var(--on-accent-2); }
-        #found .shot { background: var(--green-tint); border-color: var(--on-accent); }
-
-        /* closing: the Computer Science building with a green panel on it */
-        #close { position: relative; min-height: 600px; display: flex; align-items: flex-end; }
-        #close > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
-        #close .wrap { position: relative; width: 100%; padding-bottom: 64px; }
-        .panel { background: var(--green); color: var(--on-accent); padding: 40px 44px 44px; max-width: 560px; }
-        .panel h2 { font-size: clamp(44px, 4.6vw, 68px); line-height: 0.95; margin: 0 0 16px; }
-        .panel p { margin: 0 0 28px; color: var(--on-accent-2); }
+        /* 7. advising */
+        .close .split { align-items: center; }
+        .close p { margin: 0 0 20px; color: var(--on-accent-2); max-width: 46ch; }
+        .close .actions { margin-top: 12px; }
+        .photo { overflow: hidden; border: 2px solid var(--on-accent); }
+        .photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 45%; }
 
         footer { background: var(--text); color: var(--on-accent-2); padding-top: 40px; padding-bottom: 48px; font-size: 15px; line-height: 23px; }
         footer .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-bottom: 20px; }
@@ -264,45 +328,58 @@
         footer .credits { margin: 0; border-top: 1px solid var(--on-accent-line); padding-top: 20px; }
 
         @media (max-width: 1100px) {
-            .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-            .hero .copy { padding: 64px var(--side) 56px; }
-            .demo { padding: 56px var(--side); }
-            .split, #sheet .split, #found .split { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+            .split, .hero .split, .demo { grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
             .paper { justify-self: start; }
+            .why { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .why li:nth-child(3)::before, .why li:nth-child(3)::after { display: none; }
         }
         @media (max-width: 860px) {
-            .tiles { grid-template-columns: 1fr; }
-            .tile, .tile:first-child, .tile:last-child { padding: 36px var(--side); min-height: 0; }
-            .band { padding-top: 80px; padding-bottom: 80px; }
+            .node { padding-top: 72px; padding-bottom: 80px; min-height: 0; }
+            .hero { min-height: calc(100svh - 65px); }
+            .stats { grid-template-columns: 1fr; }
         }
         @media (max-width: 560px) {
-            :root { --side: 20px; }
+            :root { --side: 20px; --rail: 28px; --spine-x: 7px; }
             body { font-size: 17px; line-height: 26px; }
             #top .wrap { gap: 16px; }
             #top nav { gap: 16px; }
             .brand span { display: none; }
-            .hero .copy { padding-top: 40px; padding-bottom: 44px; }
-            .demo { padding-top: 40px; padding-bottom: 40px; }
-            .demo-count .big { font-size: 88px; }
-            .btn-line { flex: 1 1 100%; }
-            .hero h1 { font-size: 52px; }
+            .node { padding-top: 56px; padding-bottom: 64px; }
+            .hero { padding-top: 40px; padding-bottom: 44px; }
+            .hero h1 { font-size: 50px; }
             .hero .lede { font-size: 19px; line-height: 28px; }
+            .facts dt { font-size: 60px; }
+            .node-head { font-size: 32px; padding: 8px 12px 4px; }
             .actions .btn { flex: 1 1 100%; }
-            .band { padding-top: 64px; padding-bottom: 64px; }
-            .band h2 { font-size: 44px; }
-            .rows h3 { font-size: 27px; line-height: 30px; }
-            #close { min-height: 0; padding-top: 220px; }
-            #close .wrap { padding-left: 0; padding-right: 0; padding-bottom: 0; }
-            .panel { max-width: none; padding: 32px var(--side) 40px; }
+            .demo-count .big { font-size: 88px; }
+            .why { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+            .why li + li::before { left: 24px; top: -20px; width: 1.5px; height: 12px; }
+            .why li + li::after { left: 20px; top: -11px; transform: rotate(90deg); }
+            .why li:nth-child(3)::before, .why li:nth-child(3)::after { display: block; }
+            .ftable, .gtable { font-size: 15px; }
+            .ftable th, .ftable td { padding-right: 8px; }
+            .gtable thead { display: none; }
+            .gtable tr { display: grid; grid-template-columns: auto auto; gap: 4px 16px; border-bottom: 1px solid var(--on-accent-line); padding: 12px 0; }
+            .gtable td { border: 0; padding: 0; }
+            .gtable td:first-child, .gtable td.verdict { grid-column: 1 / -1; }
+            .gtable tr.pass td:first-child { padding-left: 12px; }
+            .bars li { grid-template-columns: 1fr; gap: 4px; }
+            .bars .track i { width: calc(var(--v) / 11 * 85%); }
+            .bars .track em { left: calc(var(--v) / 11 * 85% + 8px); }
+            .bars .track::after { left: calc(8 / 11 * 85%); }
         }
         @media (prefers-reduced-motion: reduce) {
-            .btn, .demo .node, .demo .edges, .demo .bar { transition: none; }
-            .btn:active { transform: none; }
+            .btn, .node-head, .seg span, .demo .gnode, .demo .edges, .demo .bar { transition: none; }
+            .btn:hover, .btn:active, .seg label:hover span { transform: none; }
+            [data-enter] .wrap { animation: none; }
         }
     </style>
 </head>
 
 <body>
+    <!-- Taste Skill plan: kind software; palette, type and hero kept from the brief (Poly Green, gold for
+         zero float only, Barlow Condensed + Source Sans 3). Moment: the spine draws into each node on
+         scroll (one orchestrated motion); reduced motion draws it from the start. -->
     <a class="skip" href="#main">Skip to content</a>
 
     <header id="top" class="dark">
@@ -317,114 +394,214 @@
     </header>
 
     <main id="main">
-        <section class="hero dark" aria-labelledby="h1">
-            <div class="copy">
-                <h1 id="h1" class="display">Plan your next term from the prerequisite graph</h1>
-                <p class="lede">It reads the 2026-28 catalog for 8 Cal&nbsp;Poly majors and shows what’s next.</p>
-                <div class="actions">
-                    <a class="btn btn-gold" href="index.html" data-signin>Sign in</a>
-                    <a class="btn btn-ghost" href="results.html">See the results</a>
-                </div>
-            </div>
-            <div class="demo" id="demo">
-                <p class="demo-who">Sample student, Computer Science, sophomore</p>
-                <div class="demo-head">
-                    <p class="demo-count"><span class="big display" id="demoLeft">5</span><span class="unit">terms left</span></p>
-                    <button class="btn btn-line" type="button" id="demoFail" aria-controls="demoSvg">Fail CSC 3100</button>
-                </div>
-                <svg id="demoSvg" role="img" aria-labelledby="demoTitle demoDesc">
-                    <title id="demoTitle">The sample student’s plan for CSC 3100, CSC 4160, CSC 3001, senior standing and CSC 4161</title>
-                    <desc id="demoDesc">CSC 3100 in Spring 2027, CSC 4160 and CSC 3001 in Fall 2027, senior standing from Spring 2029, CSC 4161 in Spring 2029.</desc>
-                    <g id="demoG"></g>
-                </svg>
-                <ul class="demo-key">
-                    <li><i class="k-crit"></i>Critical</li>
-                    <li><i class="k-req"></i>Requirement, not a course</li>
-                    <li><i class="k-fail"></i>Failed</li>
-                </ul>
-                <p class="demo-live" id="demoLive" aria-live="polite">5 terms left on the sample student’s plan.</p>
-            </div>
-        </section>
-
-        <section class="tiles" aria-label="The project in numbers">
-            <div class="tile t-gold">
-                <p class="num display">8</p>
-                <p class="label">Majors, 2026-28 catalog</p>
-            </div>
-            <div class="tile t-paper">
-                <p class="num display">1,000</p>
-                <p class="label">Simulated students per major</p>
-            </div>
-            <div class="tile t-ink dark">
-                <p class="num display">4</p>
-                <p class="label">Simple numbers that matched a graph neural network</p>
-            </div>
-        </section>
-
-        <section id="does" class="band wrap">
-            <h2 class="display">What the planner shows each student</h2>
-            <div class="split">
-                <img class="shot" src="img/planner.png" width="3018" height="1856" loading="lazy"
-                    alt="The planner showing a sample Computer Science student’s prerequisite graph, with 5 terms left and the courses to take next">
-                <ul class="rows">
-                    <li>
-                        <h3>What to take next</h3>
-                        <p>The courses a student can take now, from the catalog’s prerequisites and the courses already done.</p>
-                    </li>
-                    <li class="crit">
-                        <h3>Which courses are critical</h3>
-                        <p>The courses on the critical path, where a delay pushes back everything after them.</p>
-                    </li>
-                    <li>
-                        <h3>How a failed class delays graduation</h3>
-                        <p>What failing one course does to the terms left before the degree is finished.</p>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="sheet" class="band wrap">
-            <div class="split">
-                <div>
-                    <h2 class="display">The sheet lists courses. The planner draws how they connect.</h2>
-                    <p>The department’s requirement sheet is a table of course codes, titles and units. It does not show which course is a prerequisite for which.</p>
-                    <p><strong>The planner turns each prerequisite into an arrow,</strong> so it can show what is open now and what a delay pushes back.</p>
-                </div>
-                <div class="paper">
-                    <img src="img/cs-sheet-2022-26.png" width="1200" height="2006" loading="lazy"
-                        alt="Major courses table from the Cal Poly BS Computer Science 2022-2026 requirement sheet">
-                </div>
-            </div>
-        </section>
-
-        <section id="found" class="band wrap dark">
-            <div class="split">
-                <div>
-                    <h2 class="display">What 1,000 simulated students per major showed</h2>
-                    <div class="finding">
-                        <h3 class="display">Slack predicts late graduation best</h3>
-                        <p>Slack is how many terms a student can afford to lose.</p>
-                    </div>
-                    <div class="finding">
-                        <h3 class="display">A graph neural network did no better than four simple numbers</h3>
-                    </div>
-                    <div class="actions">
-                        <a class="btn btn-gold" href="results.html">See the results</a>
-                    </div>
-                </div>
-                <img class="shot" src="img/results.png" width="3018" height="1856" loading="lazy"
-                    alt="The results page: terms to graduate by major for the simulated cohorts">
-            </div>
-        </section>
-
-        <section id="close" class="dark" aria-labelledby="close-h">
-            <img src="img/pilling-building.jpg" srcset="img/pilling-building-800.jpg 800w, img/pilling-building.jpg 1600w" sizes="100vw" width="1600" height="1200" loading="lazy"
-                alt="The Frank E. Pilling Building at Cal Poly, which houses Computer Science, with a flowering tree in front">
+        <!-- 0. The problem -->
+        <section class="node hero p-green dark" aria-labelledby="h1" data-enter>
             <div class="wrap">
-                <div class="panel">
-                    <h2 id="close-h" class="display">Built for Cal Poly students</h2>
-                    <p>Sign in with your Cal Poly email to open your plan.</p>
-                    <a class="btn btn-gold" href="index.html" data-signin>Sign in</a>
+                <div class="split">
+                    <div>
+                        <h1 id="h1" class="display">Plan your next term from the prerequisite graph</h1>
+                        <p class="lede">A course planner reading the 2026-28 catalog for 8 Cal&nbsp;Poly majors.</p>
+                        <div class="actions">
+                            <a class="btn btn-gold" href="index.html" data-signin>Sign in</a>
+                            <a class="btn btn-ghost" href="results.html">See the results</a>
+                        </div>
+                    </div>
+                    <dl class="facts">
+                        <div>
+                            <dt>4% to 7%</dt>
+                            <dd>of simulated students finish Computer, Electrical or Mechanical Engineering on time. Each takes 8 semesters even if every course is passed.</dd>
+                        </div>
+                        <div>
+                            <dt>94%+</dt>
+                            <dd>finish Mathematics or Statistics on time, at the same 0.90 pass rate per course.</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. The data -->
+        <section class="node p-page" id="data" aria-labelledby="data-h">
+            <div class="wrap">
+                <div class="split">
+                    <div>
+                        <h2 id="data-h" class="node-head">The sheet lists courses</h2>
+                        <p class="intro">The 2022-26 requirement sheet for BS Computer Science is a table of codes, titles and units. The planner reads every prerequisite in the 2026-28 catalog and turns each one into an arrow.</p>
+                        <ul class="stats">
+                            <li><b>975</b><span>catalog courses</span></li>
+                            <li><b>2,649</b><span>prerequisite arrows</span></li>
+                            <li><b>8</b><span>majors</span></li>
+                        </ul>
+                    </div>
+                    <div class="paper">
+                        <img src="img/cs-sheet-2022-26.png" width="1200" height="2006" loading="lazy"
+                            alt="Major courses table from the Cal Poly BS Computer Science 2022-26 requirement sheet">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. The planner -->
+        <section class="node p-raised" id="planner" aria-labelledby="planner-h">
+            <div class="wrap">
+                <h2 id="planner-h" class="node-head">What the planner shows</h2>
+                <div class="split">
+                    <img class="shot" src="img/planner.png" width="3018" height="1856" loading="lazy"
+                        alt="The planner showing a sample Computer Science student’s prerequisite graph, with 5 terms left and the courses to take next">
+                    <ul class="rows">
+                        <li>
+                            <h3>What to take next</h3>
+                            <p>The courses open now, from the catalog’s prerequisites and the courses already done.</p>
+                        </li>
+                        <li>
+                            <h3>Which courses are critical</h3>
+                            <p>Courses with zero float: any delay delays graduation.</p>
+                        </li>
+                        <li>
+                            <h3>What a failed class costs</h3>
+                            <p>The terms one failure adds, from a full term-by-term plan.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. The failure what-if -->
+        <section class="node p-page" id="whatif" aria-labelledby="whatif-h">
+            <div class="wrap">
+                <h2 id="whatif-h" class="node-head">Failure what-if</h2>
+                <div class="demo" id="demo">
+                    <div>
+                        <p class="demo-who">Sample student, Computer Science, sophomore. Planned from Spring 2027, 16 units a term, no summers.</p>
+                        <fieldset class="pick">
+                            <legend>Fail one course</legend>
+                            <div class="seg">
+                                <label><input type="radio" name="fail" value="" checked><span>None</span></label>
+                                <label><input type="radio" name="fail" value="CSC 3100"><span>CSC 3100</span></label>
+                                <label><input type="radio" name="fail" value="CSC 3001"><span>CSC 3001</span></label>
+                                <label><input type="radio" name="fail" value="CSC 4161"><span>CSC 4161</span></label>
+                            </div>
+                        </fieldset>
+                        <label class="whatif">
+                            <input type="checkbox" id="keep">
+                            <span><b>What if failed units still counted?</b><small>A what-if for comparison only. In the planner, a failed class earns no units.</small></span>
+                        </label>
+                    </div>
+                    <div>
+                        <p class="demo-count"><span class="big" id="demoLeft">5</span><span class="unit">terms left</span></p>
+                        <svg id="demoSvg" role="img" aria-labelledby="demoTitle demoDesc">
+                            <title id="demoTitle">The sample student’s plan for CSC 3100, CSC 4160, CSC 3001, senior standing and CSC 4161</title>
+                            <desc id="demoDesc"></desc>
+                            <g id="demoG"></g>
+                        </svg>
+                        <ul class="demo-key">
+                            <li><i class="k-crit"></i>Zero float</li>
+                            <li><i class="k-req"></i>Requirement, not a course</li>
+                            <li><i class="k-fail"></i>Failed</li>
+                        </ul>
+                        <p class="demo-live" id="demoLive" aria-live="polite"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Float and delay -->
+        <section class="node p-raised" id="float" aria-labelledby="float-h">
+            <div class="wrap">
+                <h2 id="float-h" class="node-head">Float and delay</h2>
+                <p class="intro">Float measures prerequisite chains only. Fail CSC 3001 and nothing that depends on it moves. It still costs two terms.</p>
+                <ol class="why">
+                    <li class="fail"><b>CSC 3001 failed</b>Fall 2027</li>
+                    <li><b>4 units not earned</b>A failed class earns none</li>
+                    <li><b>Senior standing</b>Fall 2029, one term later</li>
+                    <li><b>CSC 4161</b>Needs senior standing, offered only in spring: Spring 2030</li>
+                </ol>
+                <table class="ftable">
+                    <thead>
+                        <tr><th scope="col">Course</th><th scope="col">Float</th><th scope="col">Failed</th><th scope="col">Failed, units counted</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row" class="code">CSC 3100</th><td class="n">2 terms</td><td class="n">+2 terms</td><td class="n">+0</td></tr>
+                        <tr><th scope="row" class="code">CSC 3001</th><td class="n">3 terms</td><td class="n">+2 terms</td><td class="n">+0</td></tr>
+                        <tr><th scope="row" class="code">CSC 4161</th><td class="n">0</td><td class="n">+2 terms</td><td class="n">+2 terms</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5. Simulation results -->
+        <section class="node p-green dark" id="simulation" aria-labelledby="sim-h">
+            <div class="wrap">
+                <div class="split">
+                    <div>
+                        <h2 id="sim-h" class="node-head">1,000 simulated students per major</h2>
+                        <p class="intro">Each starts from zero and passes each course with probability 0.90, at 16 units a term with no summers.</p>
+                        <div class="signal">
+                            <p>Remaining float (slack) is the strongest early-warning signal among the graph features.</p>
+                        </div>
+                        <div class="actions">
+                            <a class="btn btn-gold" href="results.html">See the results</a>
+                        </div>
+                    </div>
+                    <div>
+                        <ul class="bars" aria-label="Mean semesters to degree by major">
+                            <li><span>Computer Science</span><span class="track" style="--v: 7.63"><i></i><em>7.63</em></span></li>
+                            <li><span>Software Eng.</span><span class="track" style="--v: 8.74"><i></i><em>8.74</em></span></li>
+                            <li><span>Computer Eng.</span><span class="track" style="--v: 10.26"><i></i><em>10.26</em></span></li>
+                            <li><span>Electrical Eng.</span><span class="track" style="--v: 9.52"><i></i><em>9.52</em></span></li>
+                            <li><span>Mechanical Eng.</span><span class="track" style="--v: 9.6"><i></i><em>9.6</em></span></li>
+                            <li><span>Mathematics</span><span class="track" style="--v: 6.77"><i></i><em>6.77</em></span></li>
+                            <li><span>Statistics</span><span class="track" style="--v: 5.74"><i></i><em>5.74</em></span></li>
+                            <li><span>Physics</span><span class="track" style="--v: 8.69"><i></i><em>8.69</em></span></li>
+                        </ul>
+                        <p class="bars-key">Mean semesters to degree. Dashed line: 8 semesters, on time.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Does the graph earn its place -->
+        <section class="node p-ink dark" id="gnn" aria-labelledby="gnn-h">
+            <div class="wrap">
+                <h2 id="gnn-h" class="node-head">Does the graph earn its place</h2>
+                <blockquote class="rule">
+                    <p>“Decision rule, fixed before running: the GNN earns its place only if, against boosted trees on tabular + hand-crafted structure (B), it improves mean AUC by at least 0.01, wins in at least two thirds of the (major x fold) pairs, and the Wilcoxon signed-rank p is below 0.05.”</p>
+                    <cite>docs/analysis/gnn.md</cite>
+                </blockquote>
+                <table class="gtable">
+                    <thead>
+                        <tr><th scope="col">Comparison</th><th scope="col">AUC diff</th><th scope="col">Wins</th><th scope="col">p</th><th scope="col">Reading</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr class="pass"><td>GNN vs boosted trees on hand-crafted (D - B)</td><td class="n">+0.0440</td><td class="n">32/40</td><td class="n">&lt;0.001</td><td class="verdict">Passes the rule</td></tr>
+                        <tr><td>GNN vs GNN without edges (D - E)</td><td class="n">+0.0030</td><td class="n">14/40</td><td class="n">0.419</td><td class="verdict">Removing the edges does not hurt</td></tr>
+                        <tr><td>GNN vs logistic on hand-crafted (D - F)</td><td class="n">−0.0025</td><td class="n">12/40</td><td class="n">0.387</td><td class="verdict">Four features do as well</td></tr>
+                    </tbody>
+                </table>
+                <blockquote class="verdict-q">
+                    <p>“Controls: removing the edges does not hurt the network, and logistic regression on the four hand-crafted features does as well as the GNN: any gain over boosted trees comes from the model class, not the graph.”</p>
+                    <cite>docs/analysis/gnn.md, conclusion: negative result</cite>
+                </blockquote>
+                <p><a href="results.html#gnn">See the GNN tables</a></p>
+            </div>
+        </section>
+
+        <!-- 7. What it means for advising (the capstone) -->
+        <section class="node close p-green dark" id="advising" aria-labelledby="adv-h">
+            <div class="wrap">
+                <div class="split">
+                    <div>
+                        <h2 id="adv-h" class="node-head">What it means for advising</h2>
+                        <p>Every path to the Computer Science degree runs through some courses. Of those, CSC 1001, CSC 2001, CSC 2050 and MATH 2031 block the most.</p>
+                        <p>Next-term advice compares taking each course now with putting it off one term. Sign in with your Cal Poly email to open your plan.</p>
+                        <div class="actions">
+                            <a class="btn btn-gold" href="index.html" data-signin>Sign in</a>
+                        </div>
+                    </div>
+                    <div class="photo">
+                        <img src="img/pilling-building.jpg" srcset="img/pilling-building-800.jpg 800w, img/pilling-building.jpg 1600w" sizes="(max-width: 1100px) 100vw, 45vw" width="1600" height="1200" loading="lazy"
+                            alt="The Frank E. Pilling Building at Cal Poly, which houses Computer Science, with a flowering tree in front">
+                    </div>
                 </div>
             </div>
         </section>
@@ -459,41 +636,108 @@
         })();
     </script>
     <script>
-        // Hero demo: the sample CS student's plan, from the planner's own buildPlan
-        // (start Spring 2027, 16-unit cap, no summers), with and without failing CSC 3100.
+        // The spine: one line through every node. Each section holds the segment into its tag and the
+        // segment out of it. As the reader scrolls, the line draws down to a point 60% down the screen
+        // and every tag it reaches turns done. Without JS, or with reduced motion, it is drawn already.
+        (function () {
+            const nodes = [...document.querySelectorAll(".node")];
+            if (!nodes.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            document.documentElement.classList.add("chain-live");
+            const segs = [];
+            nodes.forEach((sec, i) => {
+                const tag = sec.querySelector(".node-head") || sec.querySelector("h1");   // the hero starts the chain
+                const mk = cls => { const s = document.createElement("span"); s.className = "spine " + cls; s.setAttribute("aria-hidden", "true"); s.appendChild(document.createElement("i")); sec.prepend(s); return s; };
+                const seg = { sec, tag, in: i > 0 ? mk("in") : null, out: i < nodes.length - 1 ? mk("out") : null };
+                segs.push(seg);
+            });
+            let geo = [];
+            function measure() {
+                geo = segs.map(s => {
+                    const top = s.sec.getBoundingClientRect().top + scrollY;
+                    const h = s.sec.offsetHeight;
+                    const t = s.tag.getBoundingClientRect();
+                    const tagTop = t.top + scrollY - top, tagBot = s.tag.classList.contains("node-head") ? tagTop + t.height : tagTop;
+                    if (s.in) { s.in.style.top = "0px"; s.in.style.height = tagTop + "px"; }
+                    if (s.out) { s.out.style.top = tagBot + "px"; s.out.style.height = (h - tagBot) + "px"; }
+                    return { top, h, tagTop, tagBot };
+                });
+                draw();
+            }
+            function draw() {
+                const a = scrollY + innerHeight * 0.6;
+                segs.forEach((s, i) => {
+                    const g = geo[i];
+                    const fill = (el, from, len) => {
+                        if (!el) return;
+                        const p = len > 0 ? Math.min(1, Math.max(0, (a - g.top - from) / len)) : 1;
+                        el.style.setProperty("--p", p.toFixed(4));
+                        el.style.setProperty("--head", p >= 1 ? 1 : 0);
+                    };
+                    fill(s.in, 0, g.tagTop);
+                    fill(s.out, g.tagBot, g.h - g.tagBot);
+                    s.tag.classList.toggle("done", a >= g.top + g.tagTop);
+                });
+            }
+            let raf = 0;
+            addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); }, { passive: true });
+            new ResizeObserver(measure).observe(document.body);
+            addEventListener("load", measure);
+            measure();
+        })();
+    </script>
+    <script>
+        // The what-if: the sample CS student's plan from the planner's own buildPlan
+        // (start Spring 2027, 16-unit cap, no summers). Term indexes below are its output for each
+        // failed course, with keepStanding off (the planner) and on (failed units still counted).
+        // Nothing is placed by hand: a course not listed in a state is not on the chart in that state.
         (function () {
             const svg = document.getElementById("demoSvg");
             const g = document.getElementById("demoG");
-            const btn = document.getElementById("demoFail");
-            if (!svg || !g || !btn) return;
+            const keep = document.getElementById("keep");
+            if (!svg || !g || !keep) return;
             const TERMS = ["Spring 2027", "Fall 2027", "Spring 2028", "Fall 2028", "Spring 2029", "Fall 2029", "Spring 2030"];
             const NODES = [
-                { id: "c3100", label: "CSC 3100", lane: 0, kind: "n-open", note: "Failed" },
-                { id: "r3100", label: "CSC 3100", lane: 0, kind: "n-open" },          // the retake
+                { id: "c3100", label: "CSC 3100", lane: 0, kind: "n-open" },
+                { id: "r3100", label: "CSC 3100", lane: 0, kind: "n-open" },      // the retake
                 { id: "c4160", label: "CSC 4160", lane: 0, kind: "n-locked" },
                 { id: "c4161", label: "CSC 4161", lane: 0, kind: "n-locked", crit: true },
+                { id: "r4161", label: "CSC 4161", lane: 0, kind: "n-locked", crit: true },
                 { id: "c3001", label: "CSC 3001", lane: 1, kind: "n-open" },
+                { id: "r3001", label: "CSC 3001", lane: 1, kind: "n-open" },
                 { id: "std", label: "Senior standing", lane: 1, kind: "n-req", w: 124 }
             ];
+            const CODE = { "CSC 3100": "3100", "CSC 3001": "3001", "CSC 4161": "4161" };
+            // key: failed course + "|" + keepStanding. std = first term with senior standing.
+            const BASE = { c3100: 0, c4160: 1, c3001: 1, std: 4, c4161: 4 };
             const STATES = {
-                pass: { left: 5, last: 4, at: { c3100: 0, r3100: 1, c4160: 1, c4161: 4, c3001: 1, std: 4 }, from: "c3100",
-                    live: "5 terms left. CSC 3100 passed, so CSC 4161 is back in Spring 2029.",
-                    desc: "CSC 3100 in Spring 2027, CSC 4160 and CSC 3001 in Fall 2027, senior standing from Spring 2029, CSC 4161 in Spring 2029." },
-                fail: { left: 7, last: 6, at: { c3100: 0, r3100: 1, c4160: 3, c4161: 6, c3001: 1, std: 5 }, from: "r3100",
-                    live: "7 terms left. A failed class earns no units, so senior standing comes later and CSC 4161 moves to Spring 2030.",
-                    desc: "CSC 3100 failed in Spring 2027 and retaken in Fall 2027, CSC 3001 in Fall 2027, CSC 4160 in Fall 2028, senior standing from Fall 2029, CSC 4161 in Spring 2030." }
+                "|0": { left: 5, at: BASE,
+                    live: "5 terms left. CSC 4161, the last course, is in Spring 2029." },
+                "|1": { left: 5, at: BASE,
+                    live: "5 terms left. Nothing failed, so the what-if changes nothing." },
+                "CSC 3100|0": { left: 7, at: { c3100: 0, r3100: 1, c3001: 1, c4160: 3, std: 5, c4161: 6 },
+                    live: "7 terms left. CSC 3100 is retaken in Fall 2027 and CSC 4160 moves to Fall 2028. The lost units push senior standing to Fall 2029, so CSC 4161 waits for Spring 2030." },
+                "CSC 3100|1": { left: 5, at: { c3100: 0, r3100: 1, c3001: 1, c4160: 3, std: 4, c4161: 4 },
+                    live: "5 terms left. CSC 4160 still moves to Fall 2028, but it had float to spare, and CSC 4161 stays in Spring 2029." },
+                "CSC 3001|0": { left: 7, at: { c3100: 0, c4160: 1, c3001: 1, r3001: 2, std: 5, c4161: 6 },
+                    live: "7 terms left. CSC 3001 is retaken in Spring 2028 and nothing after it moves. The lost units push senior standing to Fall 2029, so CSC 4161 waits for Spring 2030." },
+                "CSC 3001|1": { left: 5, at: { c3100: 0, c4160: 1, c3001: 1, r3001: 2, std: 4, c4161: 4 },
+                    live: "5 terms left. With its units counted, failing CSC 3001 costs no time." },
+                "CSC 4161|0": { left: 7, at: { c3100: 0, c4160: 1, c3001: 1, std: 4, c4161: 4, r4161: 6 },
+                    live: "7 terms left. CSC 4161 is offered only in spring, so the retake is Spring 2030." },
+                "CSC 4161|1": { left: 7, at: { c3100: 0, c4160: 1, c3001: 1, std: 4, c4161: 4, r4161: 6 },
+                    live: "7 terms left. Counting the units does not help: CSC 4161 has zero float and runs only in spring." }
             };
             const NS = "http://www.w3.org/2000/svg";
             const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
             const phone = matchMedia("(max-width: 560px)");
             const still = matchMedia("(prefers-reduced-motion: reduce)");
-            let failed = false, geo, nodes = {}, edges, bar, labels = [], timer;
+            let fail = "", geo, nodes = {}, edges, bar, labels = [], timer;
 
             // Positions in (t, v): t runs along the terms, v across the two lanes; xy() maps them to the screen.
             function layout() {
                 geo = phone.matches
-                    ? { across: false, w: 360, h: 452, step: 62, start: 18, lanes: [144, 294], axis: 94 }
-                    : { across: true, w: 640, h: 214, step: 640 / 7, start: 0, lanes: [38, 118], axis: 170 };
+                    ? { across: false, w: 340, h: 452, step: 62, start: 18, lanes: [150, 278], axis: 94 }
+                    : { across: true, w: 640, h: 228, step: 640 / 7, start: 0, lanes: [52, 132], axis: 184 };
                 geo.xy = (t, v) => geo.across ? [t, v] : [v, t];
                 geo.mid = i => geo.start + (i + 0.5) * geo.step;
                 geo.half = n => { const a = (n.w || 76) / 2, b = 17; return geo.across ? { t: a, v: b } : { t: b, v: a }; };
@@ -508,7 +752,6 @@
                 const defs = el("defs", {}, g);
                 const m = el("marker", { id: "demoArrow", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
                 el("path", { d: "M0 0L10 5L0 10z", style: "fill: var(--muted)" }, m);
-                // term dividers, axis, progress bar, labels
                 for (let i = 0; i <= 7; i++) {
                     const t = geo.start + i * geo.step;
                     const [x1, y1] = geo.xy(t, geo.across ? 4 : geo.axis);
@@ -535,49 +778,75 @@
                 edges = el("g", { class: "edges" }, g);
                 nodes = {};
                 for (const n of NODES) {
-                    const h = geo.half(n), w = 2 * (n.w ? n.w / 2 : 38);
-                    const node = el("g", { class: "node " + n.kind }, g);
+                    const h = geo.half(n), w = n.w || 76;
+                    const node = el("g", { class: "gnode " + n.kind }, g);
                     if (n.crit) el("rect", { class: "halo", x: -w / 2 - 4, y: -21, width: w + 8, height: 42, rx: 7 }, node);
                     el("rect", { class: "box", x: -w / 2, y: -17, width: w, height: 34, rx: 5 }, node);
                     const t = el("text", { class: "code", x: 0, y: 5, "text-anchor": "middle" }, node);
                     t.textContent = n.label;
-                    if (n.note) { const nt = el("text", { class: "note", x: 0, y: 34, "text-anchor": "middle" }, node); nt.textContent = n.note; }
+                    const nt = el("text", { class: "note", x: 0, y: 34, "text-anchor": "middle" }, node);
+                    nt.textContent = "Failed";
                     nodes[n.id] = { n, node, h };
                 }
                 apply(false);
             }
 
+            const state = () => STATES[fail + "|" + (keep.checked ? 1 : 0)];
+            const live = (code, st) => ("r" + code) in st.at ? "r" + code : "c" + code;   // the attempt that passes
             function place(id, st) { const { n } = nodes[id]; return { t: geo.mid(st.at[id]), v: geo.lanes[n.lane] }; }
 
             function drawEdges(st) {
                 edges.replaceChildren();
                 const path = pts => el("path", { d: "M" + pts.map(p => geo.xy(p[0], p[1]).join(" ")).join("L"), "marker-end": "url(#demoArrow)" }, edges);
-                // the chain in lane 0
-                for (const [a, b] of [[st.from, "c4160"], ["c4160", "c4161"]]) {
+                const a3100 = live("3100", st), a3001 = live("3001", st), a4161 = live("4161", st);
+                // lane 0: CSC 3100 -> CSC 4160 -> CSC 4161. When a failed attempt sits in between,
+                // the arrow goes over it instead of through it.
+                for (const [a, b] of [[a3100, "c4160"], ["c4160", a4161]]) {
                     const pa = place(a, st), pb = place(b, st);
-                    path([[pa.t + nodes[a].h.t, pa.v], [pb.t - nodes[b].h.t - 4, pb.v]]);
+                    const blocked = Object.keys(st.at).some(id => id !== a && id !== b && nodes[id].n.lane === 0
+                        && st.at[id] > st.at[a] && st.at[id] < st.at[b]);
+                    if (blocked) {
+                        const over = pa.v - nodes[a].h.v - 12;
+                        path([[pa.t, pa.v - nodes[a].h.v], [pa.t, over], [pb.t, over], [pb.t, pb.v - nodes[b].h.v - 4]]);
+                    } else {
+                        path([[pa.t + nodes[a].h.t, pa.v], [pb.t - nodes[b].h.t - 4, pb.v]]);
+                    }
                 }
                 // lane 1 into CSC 4161, on two separate tracks between the lanes
-                const tgt = place("c4161", st), th = nodes.c4161.h;
+                const tgt = place(a4161, st), th = nodes[a4161].h;
                 const end = tgt.v + th.v + 8;                       // just outside the gold outline
                 const mid = (end + geo.lanes[1] - nodes.std.h.v) / 2;
-                [["c3001", -0.55, mid - 6], ["std", 0, mid + 6]].forEach(([id, off, track]) => {
+                [[a3001, -0.55, mid - 6], ["std", 0, mid + 6]].forEach(([id, off, track]) => {
                     const p = place(id, st), sv = p.v - nodes[id].h.v, tt = tgt.t + off * th.t;
                     path(p.t === tt ? [[p.t, sv], [tt, end]] : [[p.t, sv], [p.t, track], [tt, track], [tt, end]]);
                 });
             }
 
+            function describe(st) {
+                const parts = [];
+                const name = { c3100: "CSC 3100", r3100: "CSC 3100 retaken", c4160: "CSC 4160", c4161: "CSC 4161", r4161: "CSC 4161 retaken", c3001: "CSC 3001", r3001: "CSC 3001 retaken", std: "senior standing from" };
+                for (const id in st.at) {
+                    const failed = fail && id === "c" + CODE[fail];
+                    parts.push(`${name[id]}${failed ? " failed" : ""} ${id === "std" ? "" : "in "}${TERMS[st.at[id]]}`);
+                }
+                return parts.join(", ") + ".";
+            }
+
             function apply(animate) {
-                const st = failed ? STATES.fail : STATES.pass;
+                const st = state();
                 for (const id in nodes) {
+                    const on = id in st.at;
+                    nodes[id].node.classList.toggle("gone", !on);
+                    nodes[id].node.classList.toggle("failed", Boolean(fail) && id === "c" + CODE[fail]);
+                    if (!on) continue;
                     const p = place(id, st), [x, y] = geo.xy(p.t, p.v);
                     nodes[id].node.style.transform = `translate(${x}px, ${y}px)`;
                 }
-                nodes.c3100.node.classList.toggle("failed", failed);
-                nodes.r3100.node.classList.toggle("gone", !failed);
-                const share = (st.last + 1) / 7;
-                bar.style.transform = geo.across ? `scaleX(${share})` : `scaleY(${share})`;
-                labels.forEach((t, i) => t.classList.toggle("last", i === st.last));
+                bar.style.transform = geo.across ? `scaleX(${st.left / 7})` : `scaleY(${st.left / 7})`;
+                labels.forEach((t, i) => t.classList.toggle("last", i === st.left - 1));
+                document.getElementById("demoLeft").textContent = st.left;
+                document.getElementById("demoDesc").textContent = describe(st);
+                document.getElementById("demoLive").textContent = st.live;
                 clearTimeout(timer);
                 if (animate && !still.matches) {
                     edges.style.opacity = 0;
@@ -588,16 +857,12 @@
                 }
             }
 
-            btn.addEventListener("click", () => {
-                failed = !failed;
-                const st = failed ? STATES.fail : STATES.pass;
-                btn.textContent = failed ? "Undo" : "Fail CSC 3100";
-                document.getElementById("demoLeft").textContent = st.left;
-                document.getElementById("demoDesc").textContent = st.desc;
-                document.getElementById("demoLive").textContent = st.live;
-                apply(true);
-            });
+            for (const r of document.querySelectorAll('input[name="fail"]')) {
+                r.addEventListener("change", () => { fail = r.value; apply(true); });
+            }
+            keep.addEventListener("change", () => apply(true));
             phone.addEventListener("change", build);
+            fail = (document.querySelector('input[name="fail"]:checked') || { value: "" }).value;   // a restored form keeps its choice
             build();
         })();
     </script>
