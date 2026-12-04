@@ -187,17 +187,87 @@
         .node.dark .intro { color: var(--on-accent-2); }
         .split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--gap); align-items: start; }
 
-        /* 0. the problem */
-        .hero { padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; justify-content: center; }
-        .hero h1 { font-size: clamp(56px, 6.4vw, 96px); line-height: 0.9; margin: 0 0 28px; max-width: 13ch; }
-        .hero .lede { font-size: 21px; line-height: 31px; color: var(--on-accent-2); margin: 0 0 36px; max-width: 40ch; }
-        .hero .split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
-        .facts { margin: 0; display: grid; gap: 28px; }
+        /* the stage: the sample student's real prerequisite graph, first screen */
+        .band { background: var(--green); color: var(--on-accent); padding-top: 40px; padding-bottom: 40px;
+            display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gap); align-items: end; }
+        .band h1 { font-size: clamp(44px, 4.8vw, 72px); line-height: 0.9; margin: 0 0 16px; max-width: 18ch; }
+        .band .lede { font-size: 20px; line-height: 28px; color: var(--on-accent-2); margin: 0 0 24px; max-width: 44ch; }
+        .count { margin: 0; text-align: right; }
+        .count b { display: block; font: 700 clamp(96px, 10vw, 152px)/0.8 var(--display); }
+        .count span { display: block; font-weight: 600; font-size: 20px; margin-top: 8px; }
+        .count small { display: block; font-size: 15px; color: var(--on-accent-2); }
+        [data-enter] .band { animation: enter 700ms var(--ease) both; }
+        @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
+
+        .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 24px; padding-bottom: 16px; }
+        .who { margin: 0 auto 0 0; color: var(--text-2); font-size: 16px; }
+        .whatif { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 16px; border: 1.5px dashed var(--text-2); cursor: pointer; font-size: 16px; }
+        .whatif input { width: 20px; height: 20px; margin: 0; accent-color: var(--green); flex: none; }
+        .whatif b { font-weight: 600; }
+        .whatif small { display: block; font-size: 14px; line-height: 20px; color: var(--muted); }
+        .btn-line { border-color: var(--text); color: var(--text); background: transparent; }
+        .btn-line:hover { background: var(--text); color: var(--on-accent); }
+
+        .graph { position: relative; }
+        .cols { position: relative; height: 36px; border-bottom: 1px solid var(--line-strong); }
+        .cols span { position: absolute; top: 8px; transform: translateX(-50%); font-size: 14px; color: var(--muted); white-space: nowrap; }
+        .cols span.last { color: var(--text); font-weight: 700; }
+        .lines { position: absolute; inset: 36px 0 0; pointer-events: none; }
+        .lines i { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); }
+        #cy { position: relative; width: 100%; height: 360px; }
+        .hit { position: absolute; left: 0; right: 0; top: 36px; pointer-events: none; }
+        .hit button {
+            position: absolute; left: 0; top: 0; pointer-events: auto; margin: 0; padding: 0; border: 0; border-radius: 4px;
+            background: transparent; cursor: pointer;
+            transition: transform 480ms var(--ease);
+        }
+        .hit button:hover { box-shadow: 0 0 0 2px var(--text); }
+        .hit button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+
+        .key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+        .key li { display: inline-flex; align-items: center; gap: 8px; }
+        .key i { width: 24px; height: 16px; border-radius: 4px; display: inline-block; background: var(--locked-fill); }
+        .k-crit { background: var(--green-tint) !important; border: 1px solid var(--green); box-shadow: 0 0 0 3px var(--gold); }
+        .k-fail { background: var(--surface) !important; border: 2px solid var(--bad); }
+        .k-pre { border: 1.5px dashed var(--text-2); }
+        .k-std { border: 4px double var(--text-2); }
+        .k-room { background: var(--surface) !important; border: 1.5px dotted var(--text-2); }
+        .k-early { background: var(--surface) !important; border: 1.5px solid var(--text-2); }
+        .k-done { background: var(--raised) !important; }
+        .live { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gap); padding-top: 24px; padding-bottom: 48px; }
+        .live p { margin: 0; font-size: 18px; line-height: 28px; }
+        .moves { margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 24px; color: var(--text-2); display: grid; gap: 4px; }
+        .moves b { color: var(--text); font-weight: 600; }
+
+        /* phone: the same courses as a term list */
+        .tl { display: none; }
+        .tl ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+        .tl h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--text-2); }
+        .tl h3.last { color: var(--text); font-weight: 700; }
+        .tl .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .c {
+            display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 44px; padding: 8px 12px;
+            border-radius: 4px; border: 1px solid var(--green); background: var(--green-tint); color: var(--green);
+            font: 600 15px/20px var(--sans); text-align: left; cursor: pointer;
+        }
+        .c small { font-weight: 400; font-size: 14px; color: var(--text-2); }
+        span.c { cursor: default; }
+        .c.done { border-color: transparent; background: var(--raised); color: var(--text-2); }
+        .c.crit { box-shadow: 0 0 0 3px var(--gold); }
+        .c.failed { border: 2px solid var(--bad); background: var(--surface); color: var(--bad); text-decoration: line-through; }
+        .c.w-prerequisite { border: 1.5px dashed var(--text-2); background: var(--locked-fill); color: var(--text); }
+        .c.w-standing { border: 4px double var(--text-2); background: var(--locked-fill); color: var(--text); }
+        .c.w-room { border: 1.5px dotted var(--text-2); background: var(--surface); color: var(--text); }
+        .c.w-earlier { border: 1.5px solid var(--text-2); background: var(--surface); color: var(--text); }
+        .c[aria-pressed="true"] { outline: 2px solid var(--bad); outline-offset: 2px; }
+        .no-graph .graph { display: none; }
+        .no-graph .tl { display: block; }
+
+        /* the problem */
+        .facts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
         .facts div { border-top: 1px solid var(--on-accent-line); padding-top: 16px; }
         .facts dt { font: 700 clamp(64px, 6.4vw, 96px)/0.85 var(--display); margin: 0 0 12px; }
         .facts dd { margin: 0; color: var(--on-accent-2); max-width: 36ch; }
-        [data-enter] .wrap { animation: enter 700ms var(--ease) both; }
-        @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
 
         /* 1. the data */
         .stats { list-style: none; margin: 0 0 40px; padding: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px var(--gap); }
@@ -205,68 +275,6 @@
         .stats span { font-size: 16px; color: var(--text-2); }
         .paper { background: var(--surface); border: 2px solid var(--text); padding: 12px; max-width: 420px; justify-self: end; width: 100%; }
         .paper img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0; }
-
-        /* 2. the planner */
-        .shot { aspect-ratio: 16 / 10; width: 100%; background: var(--surface); border: 2px solid var(--text); object-fit: cover; object-position: 0 0; }
-        .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
-        .rows li { border-top: 2px solid var(--line-strong); padding-top: 16px; }
-        .rows h3 { font: 700 28px/32px var(--display); text-transform: uppercase; margin: 0 0 8px; }
-        .rows p { margin: 0; color: var(--text-2); }
-
-        /* 3. the what-if */
-        .demo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--gap); align-items: start; }
-        .demo-who { margin: 0 0 24px; font-size: 16px; color: var(--muted); }
-        .pick { border: 0; margin: 0 0 24px; padding: 0; min-width: 0; }
-        .pick legend { padding: 0; margin: 0 0 8px; font-weight: 600; font-size: 16px; }
-        .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-        .seg label { position: relative; }
-        .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-        .seg span {
-            display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 12px;
-            border: 2px solid var(--text); font-weight: 600; font-size: 17px; background: var(--surface);
-            transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 100ms var(--ease);
-        }
-        .seg label:hover span { transform: translateY(-1px); }
-        .seg input:checked + span { background: var(--text); color: var(--on-accent); }
-        .seg input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 3px; }
-        .whatif { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 16px; border: 1.5px dashed var(--text-2); cursor: pointer; }
-        .whatif input { width: 20px; height: 20px; margin: 4px 0 0; accent-color: var(--green); flex: none; }
-        .whatif b { display: block; font-weight: 600; }
-        .whatif small { display: block; font-size: 15px; line-height: 22px; color: var(--muted); }
-
-        .demo-count { display: flex; align-items: baseline; gap: 12px; margin: 0 0 20px; }
-        .demo-count .big { font: 700 112px/0.8 var(--display); color: var(--green); min-width: 0.6em; }
-        .demo-count .unit { font-size: 22px; font-weight: 600; }
-        .demo svg { display: block; height: auto; overflow: visible; }
-        .demo svg text { font-family: var(--sans); font-size: 14px; font-weight: 600; }
-        .demo .gnode { transition: transform 480ms var(--ease), opacity 240ms var(--ease); }
-        .demo .edges { transition: opacity 160ms linear; }
-        .demo .bar { transition: transform 480ms var(--ease); transform-box: fill-box; transform-origin: 0 0; }
-        .n-open rect.box { fill: var(--green-tint); stroke: var(--green); stroke-width: 1.5; }
-        .n-open text { fill: var(--green); }
-        .n-locked rect.box { fill: var(--locked-fill); stroke: var(--locked-line); stroke-width: 1.5; }
-        .n-locked text { fill: var(--muted); }
-        .n-req rect.box { fill: none; stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 5 4; }
-        .n-req text { fill: var(--text-2); font-weight: 400; }
-        .gnode rect.halo { fill: none; stroke: var(--gold); stroke-width: 3; }
-        .gnode .note { fill: var(--bad); font-size: 13px; opacity: 0; }
-        .gnode.failed rect.box { fill: var(--surface); stroke: var(--bad); stroke-width: 2; }
-        .gnode.failed text.code { fill: var(--bad); text-decoration: line-through; }
-        .gnode.failed .note { opacity: 1; }
-        .gnode.failed rect.halo, .gnode.gone { opacity: 0; visibility: hidden; }
-        .edges path { fill: none; stroke: var(--muted); stroke-width: 1.5; }
-        .demo .axis { stroke: var(--locked-line); stroke-width: 4; }
-        .demo .bar { fill: var(--green); }
-        .demo .div { stroke: var(--line); stroke-width: 1; }
-        .demo .term { fill: var(--muted); font-size: 13px; font-weight: 400; }
-        .demo .term.last { fill: var(--text); font-weight: 700; }
-        .demo-key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 20px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
-        .demo-key li { display: inline-flex; align-items: center; gap: 8px; }
-        .demo-key i { width: 20px; height: 12px; border-radius: 3px; display: inline-block; }
-        .k-crit { border: 3px solid var(--gold); }
-        .k-req { border: 1.5px dashed var(--text-2); }
-        .k-fail { border: 2px solid var(--bad); background: var(--surface); }
-        .demo-live { margin: 16px 0 0; min-height: 52px; font-size: 17px; line-height: 26px; color: var(--text); max-width: 58ch; }
 
         /* 4. float and delay */
         .why { list-style: none; margin: 0 0 48px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
@@ -286,6 +294,8 @@
         .ftable thead th { font-weight: 600; font-size: 15px; color: var(--muted); }
         .ftable td.n { font-variant-numeric: tabular-nums; }
         .ftable .code { font-weight: 600; color: var(--green); }
+        .ftable tr.mine th, .ftable tr.mine td { background: var(--surface); }
+        .ftable tr.mine th { box-shadow: inset 4px 0 0 var(--green); padding-left: 12px; }
 
         /* 5. simulation */
         .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; position: relative; }
@@ -328,15 +338,20 @@
         footer .credits { margin: 0; border-top: 1px solid var(--on-accent-line); padding-top: 20px; }
 
         @media (max-width: 1100px) {
-            .split, .hero .split, .demo { grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+            .split, .live { grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+            .live { gap: 16px; }
             .paper { justify-self: start; }
             .why { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .why li:nth-child(3)::before, .why li:nth-child(3)::after { display: none; }
         }
         @media (max-width: 860px) {
             .node { padding-top: 72px; padding-bottom: 80px; min-height: 0; }
-            .hero { min-height: calc(100svh - 65px); }
-            .stats { grid-template-columns: 1fr; }
+            .stats, .facts { grid-template-columns: 1fr; }
+            .graph { display: none; }
+            .tl { display: block; }
+            .band { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+            .count { text-align: left; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+            .count span { margin: 0; }
         }
         @media (max-width: 560px) {
             :root { --side: 20px; --rail: 28px; --spine-x: 7px; }
@@ -345,13 +360,14 @@
             #top nav { gap: 16px; }
             .brand span { display: none; }
             .node { padding-top: 56px; padding-bottom: 64px; }
-            .hero { padding-top: 40px; padding-bottom: 44px; }
-            .hero h1 { font-size: 50px; }
-            .hero .lede { font-size: 19px; line-height: 28px; }
+            .band { padding-top: 32px; padding-bottom: 32px; }
+            .band h1 { font-size: 44px; }
+            .band .lede { font-size: 18px; line-height: 28px; }
+            .count b { font-size: 88px; }
+            .tools .btn, .whatif { flex: 1 1 100%; }
             .facts dt { font-size: 60px; }
             .node-head { font-size: 32px; padding: 8px 12px 4px; }
             .actions .btn { flex: 1 1 100%; }
-            .demo-count .big { font-size: 88px; }
             .why { grid-template-columns: minmax(0, 1fr); gap: 24px; }
             .why li + li::before { left: 24px; top: -20px; width: 1.5px; height: 12px; }
             .why li + li::after { left: 20px; top: -11px; transform: rotate(90deg); }
@@ -369,9 +385,9 @@
             .bars .track::after { left: calc(8 / 11 * 85%); }
         }
         @media (prefers-reduced-motion: reduce) {
-            .btn, .node-head, .seg span, .demo .gnode, .demo .edges, .demo .bar { transition: none; }
-            .btn:hover, .btn:active, .seg label:hover span { transform: none; }
-            [data-enter] .wrap { animation: none; }
+            .btn, .node-head, .hit button { transition: none; }
+            .btn:hover, .btn:active { transform: none; }
+            [data-enter] .band { animation: none; }
         }
     </style>
 </head>
@@ -394,33 +410,67 @@
     </header>
 
     <main id="main">
-        <!-- 0. The problem -->
-        <section class="node hero p-green dark" aria-labelledby="h1" data-enter>
-            <div class="wrap">
-                <div class="split">
-                    <div>
-                        <h1 id="h1" class="display">Plan your next term from the prerequisite graph</h1>
-                        <p class="lede">A course planner reading the 2026-28 catalog for 8 Cal&nbsp;Poly majors.</p>
-                        <div class="actions">
-                            <a class="btn btn-gold" href="index.html" data-signin>Sign in</a>
-                            <a class="btn btn-ghost" href="results.html">See the results</a>
-                        </div>
+        <!-- The stage: the sample student's real prerequisite graph. Outcomes come only from about_whatif.js,
+             written by scripts/export_about_whatif.mjs from the planner's buildPlan. -->
+        <section class="stage" id="stage" aria-labelledby="h1" data-enter>
+            <div class="band wrap dark">
+                <div>
+                    <h1 id="h1" class="display">Plan your next term from the prerequisite graph</h1>
+                    <p class="lede">A course planner reading the 2026-28 catalog for 8 Cal&nbsp;Poly majors.</p>
+                    <div class="actions">
+                        <a class="btn btn-gold" href="index.html" data-signin>Sign in</a>
+                        <a class="btn btn-ghost" href="results.html">See the results</a>
                     </div>
-                    <dl class="facts">
-                        <div>
-                            <dt>4% to 7%</dt>
-                            <dd>of simulated students finish Computer, Electrical or Mechanical Engineering on time. Each takes 8 semesters even if every course is passed.</dd>
-                        </div>
-                        <div>
-                            <dt>94%+</dt>
-                            <dd>finish Mathematics or Statistics on time, at the same 0.90 pass rate per course.</dd>
-                        </div>
-                    </dl>
                 </div>
+                <p class="count" aria-live="polite"><b id="left">5</b><span>terms left</span><small id="leftWas">Sample student, no failed course</small></p>
+            </div>
+            <div class="tools wrap">
+                <p class="who">Sample student, Computer Science, sophomore. Spring 2027 start, 16 units a term, no summers. Select a course to fail it.</p>
+                <label class="whatif"><input type="checkbox" id="keep"><span><b>What if failed units still counted?</b><small>A what-if for comparison only. In the planner, a failed class earns no units.</small></span></label>
+                <button class="btn btn-line" type="button" id="undo">Undo</button>
+            </div>
+            <div class="graph wrap">
+                <div class="cols" id="cols" aria-hidden="true"></div>
+                <div class="lines" id="lines" aria-hidden="true"></div>
+                <div id="cy" aria-hidden="true"></div>
+                <div class="hit" id="hit" role="group" aria-label="Courses in the sample plan. Press one to fail it; press it again to undo."></div>
+            </div>
+            <div class="tl wrap" id="tl" role="group" aria-label="The sample plan by term. Press a course to fail it; press it again to undo."></div>
+            <div class="wrap">
+                <ul class="key">
+                    <li><i class="k-done"></i>Completed</li>
+                    <li><i class="k-crit"></i>Zero float</li>
+                    <li><i class="k-fail"></i>Failed</li>
+                    <li><i class="k-pre"></i>Waits for a prerequisite</li>
+                    <li><i class="k-std"></i>Waits for senior standing</li>
+                    <li><i class="k-room"></i>Moved to make room</li>
+                    <li><i class="k-early"></i>Moved earlier</li>
+                </ul>
+            </div>
+            <div class="live wrap">
+                <p id="live" aria-live="polite">5 terms left on the sample student’s plan.</p>
+                <ul class="moves" id="moves"></ul>
             </div>
         </section>
 
-        <!-- 1. The data -->
+        <!-- 1. The problem -->
+        <section class="node p-green dark" id="problem" aria-labelledby="problem-h">
+            <div class="wrap">
+                <h2 id="problem-h" class="node-head">The problem</h2>
+                <dl class="facts">
+                    <div>
+                        <dt>4% to 7%</dt>
+                        <dd>of simulated students finish Computer, Electrical or Mechanical Engineering on time. Each takes 8 semesters even if every course is passed.</dd>
+                    </div>
+                    <div>
+                        <dt>94%+</dt>
+                        <dd>finish Mathematics or Statistics on time, at the same 0.90 pass rate per course.</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- 2. The data -->
         <section class="node p-page" id="data" aria-labelledby="data-h">
             <div class="wrap">
                 <div class="split">
@@ -436,70 +486,6 @@
                     <div class="paper">
                         <img src="img/cs-sheet-2022-26.png" width="1200" height="2006" loading="lazy"
                             alt="Major courses table from the Cal Poly BS Computer Science 2022-26 requirement sheet">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. The planner -->
-        <section class="node p-raised" id="planner" aria-labelledby="planner-h">
-            <div class="wrap">
-                <h2 id="planner-h" class="node-head">What the planner shows</h2>
-                <div class="split">
-                    <img class="shot" src="img/planner.png" width="3018" height="1856" loading="lazy"
-                        alt="The planner showing a sample Computer Science student’s prerequisite graph, with 5 terms left and the courses to take next">
-                    <ul class="rows">
-                        <li>
-                            <h3>What to take next</h3>
-                            <p>The courses open now, from the catalog’s prerequisites and the courses already done.</p>
-                        </li>
-                        <li>
-                            <h3>Which courses are critical</h3>
-                            <p>Courses with zero float: any delay delays graduation.</p>
-                        </li>
-                        <li>
-                            <h3>What a failed class costs</h3>
-                            <p>The terms one failure adds, from a full term-by-term plan.</p>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. The failure what-if -->
-        <section class="node p-page" id="whatif" aria-labelledby="whatif-h">
-            <div class="wrap">
-                <h2 id="whatif-h" class="node-head">Failure what-if</h2>
-                <div class="demo" id="demo">
-                    <div>
-                        <p class="demo-who">Sample student, Computer Science, sophomore. Planned from Spring 2027, 16 units a term, no summers.</p>
-                        <fieldset class="pick">
-                            <legend>Fail one course</legend>
-                            <div class="seg">
-                                <label><input type="radio" name="fail" value="" checked><span>None</span></label>
-                                <label><input type="radio" name="fail" value="CSC 3100"><span>CSC 3100</span></label>
-                                <label><input type="radio" name="fail" value="CSC 3001"><span>CSC 3001</span></label>
-                                <label><input type="radio" name="fail" value="CSC 4161"><span>CSC 4161</span></label>
-                            </div>
-                        </fieldset>
-                        <label class="whatif">
-                            <input type="checkbox" id="keep">
-                            <span><b>What if failed units still counted?</b><small>A what-if for comparison only. In the planner, a failed class earns no units.</small></span>
-                        </label>
-                    </div>
-                    <div>
-                        <p class="demo-count"><span class="big" id="demoLeft">5</span><span class="unit">terms left</span></p>
-                        <svg id="demoSvg" role="img" aria-labelledby="demoTitle demoDesc">
-                            <title id="demoTitle">The sample student’s plan for CSC 3100, CSC 4160, CSC 3001, senior standing and CSC 4161</title>
-                            <desc id="demoDesc"></desc>
-                            <g id="demoG"></g>
-                        </svg>
-                        <ul class="demo-key">
-                            <li><i class="k-crit"></i>Zero float</li>
-                            <li><i class="k-req"></i>Requirement, not a course</li>
-                            <li><i class="k-fail"></i>Failed</li>
-                        </ul>
-                        <p class="demo-live" id="demoLive" aria-live="polite"></p>
                     </div>
                 </div>
             </div>
@@ -521,9 +507,10 @@
                         <tr><th scope="col">Course</th><th scope="col">Float</th><th scope="col">Failed</th><th scope="col">Failed, units counted</th></tr>
                     </thead>
                     <tbody>
-                        <tr><th scope="row" class="code">CSC 3100</th><td class="n">2 terms</td><td class="n">+2 terms</td><td class="n">+0</td></tr>
-                        <tr><th scope="row" class="code">CSC 3001</th><td class="n">3 terms</td><td class="n">+2 terms</td><td class="n">+0</td></tr>
-                        <tr><th scope="row" class="code">CSC 4161</th><td class="n">0</td><td class="n">+2 terms</td><td class="n">+2 terms</td></tr>
+                        <tr data-course="CSC 3100"><th scope="row" class="code">CSC 3100</th><td class="n">2 terms</td><td class="n">+2 terms</td><td class="n">+0</td></tr>
+                        <tr data-course="CSC 3001"><th scope="row" class="code">CSC 3001</th><td class="n">3 terms</td><td class="n">+2 terms</td><td class="n">+0</td></tr>
+                        <tr data-course="CSC 4161"><th scope="row" class="code">CSC 4161</th><td class="n">0</td><td class="n">+2 terms</td><td class="n">+2 terms</td></tr>
+                        <tr class="mine" id="tryRow" hidden><th scope="row" class="code" id="tryCode"></th><td class="n" id="tryFloat"></td><td class="n" id="tryOff"></td><td class="n" id="tryOn"></td></tr>
                     </tbody>
                 </table>
             </div>
@@ -685,185 +672,284 @@
             measure();
         })();
     </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dagre/0.8.5/dagre.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/cytoscape-dagre@2.5.0/cytoscape-dagre.min.js"></script>
+    <script src="graph_data.js"></script>
+    <script src="about_whatif.js"></script>
     <script>
-        // The what-if: the sample CS student's plan from the planner's own buildPlan
-        // (start Spring 2027, 16-unit cap, no summers). Term indexes below are its output for each
-        // failed course, with keepStanding off (the planner) and on (failed units still counted).
-        // Nothing is placed by hand: a course not listed in a state is not on the chart in that state.
+        // The stage: the sample student's prerequisite graph from graph_data.js (the planner's data),
+        // drawn with Cytoscape + dagre (the planner's libraries). Every outcome is read from
+        // about_whatif.js, which scripts/export_about_whatif.mjs writes from the planner's buildPlan.
+        // Layout: one column per term; dagre only decides the order of courses inside a column.
         (function () {
-            const svg = document.getElementById("demoSvg");
-            const g = document.getElementById("demoG");
-            const keep = document.getElementById("keep");
-            if (!svg || !g || !keep) return;
-            const TERMS = ["Spring 2027", "Fall 2027", "Spring 2028", "Fall 2028", "Spring 2029", "Fall 2029", "Spring 2030"];
-            const NODES = [
-                { id: "c3100", label: "CSC 3100", lane: 0, kind: "n-open" },
-                { id: "r3100", label: "CSC 3100", lane: 0, kind: "n-open" },      // the retake
-                { id: "c4160", label: "CSC 4160", lane: 0, kind: "n-locked" },
-                { id: "c4161", label: "CSC 4161", lane: 0, kind: "n-locked", crit: true },
-                { id: "r4161", label: "CSC 4161", lane: 0, kind: "n-locked", crit: true },
-                { id: "c3001", label: "CSC 3001", lane: 1, kind: "n-open" },
-                { id: "r3001", label: "CSC 3001", lane: 1, kind: "n-open" },
-                { id: "std", label: "Senior standing", lane: 1, kind: "n-req", w: 124 }
-            ];
-            const CODE = { "CSC 3100": "3100", "CSC 3001": "3001", "CSC 4161": "4161" };
-            // key: failed course + "|" + keepStanding. std = first term with senior standing.
-            const BASE = { c3100: 0, c4160: 1, c3001: 1, std: 4, c4161: 4 };
-            const STATES = {
-                "|0": { left: 5, at: BASE,
-                    live: "5 terms left. CSC 4161, the last course, is in Spring 2029." },
-                "|1": { left: 5, at: BASE,
-                    live: "5 terms left. Nothing failed, so the what-if changes nothing." },
-                "CSC 3100|0": { left: 7, at: { c3100: 0, r3100: 1, c3001: 1, c4160: 3, std: 5, c4161: 6 },
-                    live: "7 terms left. CSC 3100 is retaken in Fall 2027 and CSC 4160 moves to Fall 2028. The lost units push senior standing to Fall 2029, so CSC 4161 waits for Spring 2030." },
-                "CSC 3100|1": { left: 5, at: { c3100: 0, r3100: 1, c3001: 1, c4160: 3, std: 4, c4161: 4 },
-                    live: "5 terms left. CSC 4160 still moves to Fall 2028, but it had float to spare, and CSC 4161 stays in Spring 2029." },
-                "CSC 3001|0": { left: 7, at: { c3100: 0, c4160: 1, c3001: 1, r3001: 2, std: 5, c4161: 6 },
-                    live: "7 terms left. CSC 3001 is retaken in Spring 2028 and nothing after it moves. The lost units push senior standing to Fall 2029, so CSC 4161 waits for Spring 2030." },
-                "CSC 3001|1": { left: 5, at: { c3100: 0, c4160: 1, c3001: 1, r3001: 2, std: 4, c4161: 4 },
-                    live: "5 terms left. With its units counted, failing CSC 3001 costs no time." },
-                "CSC 4161|0": { left: 7, at: { c3100: 0, c4160: 1, c3001: 1, std: 4, c4161: 4, r4161: 6 },
-                    live: "7 terms left. CSC 4161 is offered only in spring, so the retake is Spring 2030." },
-                "CSC 4161|1": { left: 7, at: { c3100: 0, c4160: 1, c3001: 1, std: 4, c4161: 4, r4161: 6 },
-                    live: "7 terms left. Counting the units does not help: CSC 4161 has zero float and runs only in spring." }
+            const D = window.ABOUT_WHATIF, G = window.GRAPH;
+            const stage = document.getElementById("stage");
+            if (!D || !G || !stage) return;
+            const $ = id => document.getElementById(id);
+            const keep = $("keep"), undo = $("undo");
+            const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+            const wide = matchMedia("(min-width: 861px)");
+
+            const byId = {};
+            for (const n of G.nodes) byId[n.id] = n;
+            const PLANNED = D.planned, DONE = D.student.courses;
+            const inSet = new Set([...DONE, ...PLANNED]);
+            const EDGES = G.edges.filter(e => e.type === "prereq" && inSet.has(e.source) && inSet.has(e.target) && e.source !== e.target);
+            const NT = D.terms.length;                       // term columns: every term any outcome needs
+            const ZERO = new Set(PLANNED.filter(c => D.floats[c] === 0));
+            const WHY = {
+                prerequisite: ["prerequisite", "waits for a prerequisite"],
+                standing: ["standing", "waits for senior standing"],
+                room: ["room", "moved to make room"],
+                earlier: ["earlier", "moved earlier"],
             };
-            const NS = "http://www.w3.org/2000/svg";
-            const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-            const phone = matchMedia("(max-width: 560px)");
-            const still = matchMedia("(prefers-reduced-motion: reduce)");
-            let fail = "", geo, nodes = {}, edges, bar, labels = [], timer;
+            const BASE = D.base.terms;
+            const T = i => D.terms[i];
+            const sign = n => (n > 0 ? "+" : "−") + Math.abs(n);
+            const terms = n => `${Math.abs(n)} term${Math.abs(n) === 1 ? "" : "s"}`;
+            let fail = null;
 
-            // Positions in (t, v): t runs along the terms, v across the two lanes; xy() maps them to the screen.
-            function layout() {
-                geo = phone.matches
-                    ? { across: false, w: 340, h: 452, step: 62, start: 18, lanes: [150, 278], axis: 94 }
-                    : { across: true, w: 640, h: 228, step: 640 / 7, start: 0, lanes: [52, 132], axis: 184 };
-                geo.xy = (t, v) => geo.across ? [t, v] : [v, t];
-                geo.mid = i => geo.start + (i + 0.5) * geo.step;
-                geo.half = n => { const a = (n.w || 76) / 2, b = 17; return geo.across ? { t: a, v: b } : { t: b, v: a }; };
+            const state = () => fail
+                ? D.fails[fail][keep.checked ? "on" : "off"]
+                : { terms: BASE, at: D.base.at, moved: {}, failedAt: null, retakeAt: null };
+
+            // ---- the words: everything below is built from the exported outcome ----
+            function words(st) {
+                $("left").textContent = st.terms;
+                $("leftWas").textContent = fail ? `${BASE} without a failed course` : "Sample student, no failed course";
+                let live;
+                if (!fail) live = `${BASE} terms left, ${T(0)} to ${T(BASE - 1)}. Select any course in the plan to fail it.`;
+                else {
+                    live = `${st.terms} terms left. ${fail} fails in ${T(st.failedAt)} and is retaken in ${T(st.retakeAt)}.`;
+                    if (!Object.keys(st.moved).length) live += " Nothing else moves.";
+                    if (keep.checked) live += " What-if: failed units still count.";
+                }
+                $("live").textContent = live;
+                $("moves").replaceChildren(...Object.entries(st.moved)
+                    .sort((a, b) => b[1].by - a[1].by || a[0].localeCompare(b[0]))
+                    .map(([c, m]) => {
+                        const li = document.createElement("li");
+                        const b = document.createElement("b");
+                        b.textContent = c;
+                        li.append(b, ` ${sign(m.by)} ${terms(m.by).replace(/^\d+ /, "")}, ${WHY[m.why][1]}${m.blocker ? ` (${m.blocker})` : ""}`);
+                        return li;
+                    }));
+                // The float node points at the last course tried.
+                const fmt = (n, delta) => n === 0 ? (delta ? "+0" : "0") : `${delta ? "+" : ""}${terms(n)}`;
+                for (const tr of document.querySelectorAll("tr[data-course]")) tr.classList.toggle("mine", tr.dataset.course === fail);
+                const row = $("tryRow");
+                const listed = fail && document.querySelector(`tr[data-course="${fail}"]`);
+                row.hidden = !fail || Boolean(listed);
+                if (fail && !listed) {
+                    $("tryCode").textContent = `${fail}, your try`;
+                    $("tryFloat").textContent = fmt(D.floats[fail], false);
+                    $("tryOff").textContent = fmt(D.fails[fail].off.terms - BASE, true);
+                    $("tryOn").textContent = fmt(D.fails[fail].on.terms - BASE, true);
+                }
             }
 
-            function build() {
-                layout();
-                g.replaceChildren();
-                svg.setAttribute("viewBox", `0 0 ${geo.w} ${geo.h}`);
-                svg.style.width = "100%";
-                svg.style.maxWidth = geo.w + "px";
-                const defs = el("defs", {}, g);
-                const m = el("marker", { id: "demoArrow", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
-                el("path", { d: "M0 0L10 5L0 10z", style: "fill: var(--muted)" }, m);
-                for (let i = 0; i <= 7; i++) {
-                    const t = geo.start + i * geo.step;
-                    const [x1, y1] = geo.xy(t, geo.across ? 4 : geo.axis);
-                    const [x2, y2] = geo.xy(t, geo.across ? geo.axis : geo.w);
-                    el("line", { class: "div", x1, y1, x2, y2 }, g);
+            // ---- shared look of one course in a state ----
+            function look(c, st) {
+                if (st.moved[c]) return { cls: "w-" + st.moved[c].why, sub: `${sign(st.moved[c].by)} ${WHY[st.moved[c].why][0]}` };
+                if (c === fail) return { cls: "retake", sub: "retake" };
+                return { cls: "open", sub: "" };
+            }
+
+            // ---- phone: the plan as a term list ----
+            function list(st) {
+                const ol = document.createElement("ol");
+                const row = (title, last) => {
+                    const li = document.createElement("li");
+                    const h = document.createElement("h3");
+                    h.textContent = title;
+                    if (last) h.className = "last";
+                    const tags = document.createElement("div");
+                    tags.className = "tags";
+                    li.append(h, tags);
+                    ol.append(li);
+                    return tags;
+                };
+                const done = row("Completed");
+                for (const c of DONE) {
+                    const s = document.createElement("span");
+                    s.className = "c done";
+                    s.textContent = c;
+                    done.append(s);
                 }
-                const [ax1, ay1] = geo.xy(geo.start, geo.axis), [ax2, ay2] = geo.xy(geo.start + 7 * geo.step, geo.axis);
-                el("line", { class: "axis", x1: ax1, y1: ay1, x2: ax2, y2: ay2 }, g);
-                bar = el("rect", geo.across
-                    ? { class: "bar", x: 0, y: geo.axis - 2, width: 7 * geo.step, height: 4 }
-                    : { class: "bar", x: geo.axis - 2, y: geo.start, width: 4, height: 7 * geo.step }, g);
-                labels = TERMS.map((name, i) => {
-                    const [season, year] = name.split(" ");
-                    if (geo.across) {
-                        const t = el("text", { class: "term", x: geo.mid(i), y: geo.axis + 22, "text-anchor": "middle" }, g);
-                        el("tspan", { x: geo.mid(i), dy: 0 }, t).textContent = season;
-                        el("tspan", { x: geo.mid(i), dy: 16 }, t).textContent = year;
-                        return t;
+                for (let k = 0; k < st.terms; k++) {
+                    const tags = row(T(k), k === st.terms - 1);
+                    if (fail && st.failedAt === k) {
+                        const g = document.createElement("span");
+                        g.className = "c failed";
+                        g.textContent = fail;
+                        g.append(Object.assign(document.createElement("small"), { textContent: "failed" }));
+                        tags.append(g);
                     }
-                    const t = el("text", { class: "term", x: 0, y: geo.mid(i) + 5 }, g);
-                    t.textContent = name;
-                    return t;
-                });
-                edges = el("g", { class: "edges" }, g);
-                nodes = {};
-                for (const n of NODES) {
-                    const h = geo.half(n), w = n.w || 76;
-                    const node = el("g", { class: "gnode " + n.kind }, g);
-                    if (n.crit) el("rect", { class: "halo", x: -w / 2 - 4, y: -21, width: w + 8, height: 42, rx: 7 }, node);
-                    el("rect", { class: "box", x: -w / 2, y: -17, width: w, height: 34, rx: 5 }, node);
-                    const t = el("text", { class: "code", x: 0, y: 5, "text-anchor": "middle" }, node);
-                    t.textContent = n.label;
-                    const nt = el("text", { class: "note", x: 0, y: 34, "text-anchor": "middle" }, node);
-                    nt.textContent = "Failed";
-                    nodes[n.id] = { n, node, h };
-                }
-                apply(false);
-            }
-
-            const state = () => STATES[fail + "|" + (keep.checked ? 1 : 0)];
-            const live = (code, st) => ("r" + code) in st.at ? "r" + code : "c" + code;   // the attempt that passes
-            function place(id, st) { const { n } = nodes[id]; return { t: geo.mid(st.at[id]), v: geo.lanes[n.lane] }; }
-
-            function drawEdges(st) {
-                edges.replaceChildren();
-                const path = pts => el("path", { d: "M" + pts.map(p => geo.xy(p[0], p[1]).join(" ")).join("L"), "marker-end": "url(#demoArrow)" }, edges);
-                const a3100 = live("3100", st), a3001 = live("3001", st), a4161 = live("4161", st);
-                // lane 0: CSC 3100 -> CSC 4160 -> CSC 4161. When a failed attempt sits in between,
-                // the arrow goes over it instead of through it.
-                for (const [a, b] of [[a3100, "c4160"], ["c4160", a4161]]) {
-                    const pa = place(a, st), pb = place(b, st);
-                    const blocked = Object.keys(st.at).some(id => id !== a && id !== b && nodes[id].n.lane === 0
-                        && st.at[id] > st.at[a] && st.at[id] < st.at[b]);
-                    if (blocked) {
-                        const over = pa.v - nodes[a].h.v - 12;
-                        path([[pa.t, pa.v - nodes[a].h.v], [pa.t, over], [pb.t, over], [pb.t, pb.v - nodes[b].h.v - 4]]);
-                    } else {
-                        path([[pa.t + nodes[a].h.t, pa.v], [pb.t - nodes[b].h.t - 4, pb.v]]);
+                    for (const c of order.filter(c => st.at[c] === k)) {
+                        const b = document.createElement("button");
+                        const lk = look(c, st);
+                        b.type = "button";
+                        b.className = "c " + lk.cls + (ZERO.has(c) ? " crit" : "");
+                        b.dataset.course = c;
+                        b.setAttribute("aria-pressed", String(c === fail));
+                        b.textContent = c;
+                        if (lk.sub) b.append(Object.assign(document.createElement("small"), { textContent: lk.sub }));
+                        tags.append(b);
                     }
                 }
-                // lane 1 into CSC 4161, on two separate tracks between the lanes
-                const tgt = place(a4161, st), th = nodes[a4161].h;
-                const end = tgt.v + th.v + 8;                       // just outside the gold outline
-                const mid = (end + geo.lanes[1] - nodes.std.h.v) / 2;
-                [[a3001, -0.55, mid - 6], ["std", 0, mid + 6]].forEach(([id, off, track]) => {
-                    const p = place(id, st), sv = p.v - nodes[id].h.v, tt = tgt.t + off * th.t;
-                    path(p.t === tt ? [[p.t, sv], [tt, end]] : [[p.t, sv], [p.t, track], [tt, track], [tt, end]]);
+                $("tl").replaceChildren(ol);
+            }
+
+            // ---- desktop: Cytoscape, term columns, dagre order ----
+            let cy = null, order = [...PLANNED], rank = {}, geo = null;
+            const token = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+            const FONT = '"Source Sans 3", "Trebuchet MS", sans-serif';
+            const lines = l => String(l).split("\n");
+            const nodeW = n => Math.round(Math.max(...lines(n.data("label")).map(s => s.length)) * 7.6 + 24);
+            const nodeH = n => lines(n.data("label")).length > 1 ? 44 : 28;
+            const ROW = 56, PAD = 16;
+
+            function initGraph() {
+                if (cy || !window.cytoscape || !window.cytoscapeDagre) return Boolean(cy);
+                cytoscape.use(cytoscapeDagre);
+                const els = [];
+                for (const c of DONE) els.push({ data: { id: c, label: c }, classes: "done" });
+                for (const c of PLANNED) els.push({ data: { id: c, label: c }, classes: "open" + (ZERO.has(c) ? " crit" : "") });
+                for (const e of EDGES) els.push({ data: { id: e.source + ">" + e.target, source: e.source, target: e.target } });
+                cy = cytoscape({
+                    container: $("cy"), elements: els,
+                    userZoomingEnabled: false, userPanningEnabled: false, boxSelectionEnabled: false,
+                    autoungrabify: true, autounselectify: true,
+                    style: [
+                        { selector: "node", style: {
+                            "label": "data(label)", "font-size": 14, "font-weight": 600, "font-family": FONT,
+                            "text-wrap": "wrap", "text-valign": "center", "text-halign": "center", "line-height": 1.25,
+                            "shape": "round-rectangle", "corner-radius": 4, "width": nodeW, "height": nodeH,
+                            "background-color": token("--green-tint"), "border-width": 1, "border-color": token("--green"), "color": token("--green") } },
+                        { selector: "node.done", style: { "background-color": token("--raised"), "border-width": 0, "color": token("--text-2") } },
+                        { selector: "node.crit", style: { "underlay-color": token("--gold"), "underlay-opacity": 0.55, "underlay-padding": 3, "underlay-shape": "round-rectangle" } },
+                        { selector: "node.failed", style: { "background-color": token("--surface"), "border-width": 2, "border-color": token("--bad"), "color": token("--bad"), "underlay-opacity": 0 } },
+                        { selector: "node.w-prerequisite", style: { "background-color": token("--locked-fill"), "border-width": 1.5, "border-style": "dashed", "border-color": token("--text-2"), "color": token("--text") } },
+                        { selector: "node.w-standing", style: { "background-color": token("--locked-fill"), "border-width": 4, "border-style": "double", "border-color": token("--text-2"), "color": token("--text") } },
+                        { selector: "node.w-room", style: { "background-color": token("--surface"), "border-width": 1.5, "border-style": "dotted", "border-color": token("--text-2"), "color": token("--text") } },
+                        { selector: "node.w-earlier", style: { "background-color": token("--surface"), "border-width": 1.5, "border-color": token("--text-2"), "color": token("--text") } },
+                        { selector: "edge", style: {
+                            "width": 1, "line-color": token("--edge"), "target-arrow-color": token("--edge"),
+                            "target-arrow-shape": "triangle", "arrow-scale": 0.8,
+                            "curve-style": "taxi", "taxi-direction": "rightward", "taxi-turn": "50%" } },
+                    ],
                 });
-            }
-
-            function describe(st) {
-                const parts = [];
-                const name = { c3100: "CSC 3100", r3100: "CSC 3100 retaken", c4160: "CSC 4160", c4161: "CSC 4161", r4161: "CSC 4161 retaken", c3001: "CSC 3001", r3001: "CSC 3001 retaken", std: "senior standing from" };
-                for (const id in st.at) {
-                    const failed = fail && id === "c" + CODE[fail];
-                    parts.push(`${name[id]}${failed ? " failed" : ""} ${id === "std" ? "" : "in "}${TERMS[st.at[id]]}`);
+                // dagre decides only the order inside each column.
+                cy.layout({ name: "dagre", rankDir: "LR", nodeSep: 12, rankSep: 40, animate: false, fit: false }).run();
+                cy.nodes().forEach(n => { rank[n.id()] = n.position("y"); });
+                order = [...PLANNED].sort((a, b) => rank[a] - rank[b]);
+                cy.add({ data: { id: "__failed", label: "" }, classes: "failed" });
+                cy.zoom(1);
+                cy.pan({ x: 0, y: 0 });
+                // Height: the fullest column over every exported outcome.
+                let most = DONE.length;
+                const outcomes = [{ at: D.base.at, failedAt: null }, ...PLANNED.flatMap(c => [D.fails[c].off, D.fails[c].on])];
+                for (const o of outcomes) {
+                    const per = {};
+                    for (const c of PLANNED) per[o.at[c]] = (per[o.at[c]] || 0) + 1;
+                    if (o.failedAt !== null) per[o.failedAt] = (per[o.failedAt] || 0) + 1;
+                    most = Math.max(most, ...Object.values(per));
                 }
-                return parts.join(", ") + ".";
+                $("cy").style.height = (2 * PAD + most * ROW) + "px";
+                cy.resize();
+                for (const c of PLANNED) {
+                    const b = document.createElement("button");
+                    b.type = "button";
+                    b.dataset.course = c;
+                    $("hit").append(b);
+                }
+                return true;
             }
 
-            function apply(animate) {
+            function columns(width) {
+                const u = width / (0.75 + NT);              // the Completed column is narrow
+                return { x: k => k === 0 ? 0.375 * u : 0.75 * u + (k - 0.5) * u, edge: k => k === 0 ? 0 : 0.75 * u + (k - 1) * u };
+            }
+
+            function graph(st, animate) {
+                if (!initGraph()) return;
+                const W = $("cy").clientWidth;
+                geo = columns(W);
+                // column heads and dividers
+                $("cols").replaceChildren(...["Completed", ...D.terms].map((name, k) => {
+                    const s = document.createElement("span");
+                    s.textContent = name;
+                    s.style.left = geo.x(k) + "px";
+                    if (k === st.terms) s.className = "last";
+                    return s;
+                }));
+                $("lines").replaceChildren(...Array.from({ length: NT }, (_, i) => {
+                    const l = document.createElement("i");
+                    l.style.left = geo.edge(i + 1) + "px";
+                    return l;
+                }));
+                // who sits in which column, in dagre order
+                const col = {};
+                const put = (id, k, key) => (col[k] = col[k] || []).push({ id, key });
+                DONE.forEach(c => put(c, 0, rank[c]));
+                PLANNED.forEach(c => put(c, st.at[c] + 1, rank[c]));
+                if (fail) put("__failed", st.failedAt + 1, rank[fail] - 0.5);
+                const pos = {};
+                for (const k in col) col[k].sort((a, b) => a.key - b.key).forEach((e, i) => { pos[e.id] = { x: geo.x(Number(k)), y: PAD + ROW / 2 + i * ROW }; });
+
+                const ghost = cy.getElementById("__failed");
+                ghost.style("display", fail ? "element" : "none");
+                if (fail) ghost.data("label", fail + "\nfailed");
+                for (const c of PLANNED) {
+                    const n = cy.getElementById(c), lk = look(c, st);
+                    n.classes(lk.cls + (ZERO.has(c) ? " crit" : ""));
+                    n.data("label", lk.sub ? c + "\n" + lk.sub : c);
+                }
+                const move = animate && !reduced.matches;
+                cy.batch(() => {
+                    for (const id in pos) {
+                        const n = cy.getElementById(id);
+                        if (move && id !== "__failed") n.animate({ position: pos[id] }, { duration: 480, easing: "ease-out-cubic" });
+                        else n.position(pos[id]);
+                    }
+                });
+                // the buttons sit exactly on the nodes
+                for (const b of $("hit").children) {
+                    const c = b.dataset.course, n = cy.getElementById(c), p = pos[c];
+                    const w = n.width() + 2, h = n.height() + 2;
+                    Object.assign(b.style, { transform: `translate(${p.x - w / 2}px, ${p.y - h / 2}px)`, width: w + "px", height: h + "px" });
+                    b.setAttribute("aria-pressed", String(c === fail));
+                    const lk = look(c, st), m = st.moved[c];
+                    b.setAttribute("aria-label", `${c}${byId[c] && byId[c].title ? ", " + byId[c].title : ""}, ${T(st.at[c])}`
+                        + (m ? `, ${sign(m.by)} ${terms(m.by).replace(/^\d+ /, "")}, ${WHY[m.why][1]}` : lk.sub ? ", " + lk.sub : "")
+                        + (ZERO.has(c) ? ", zero float" : ""));
+                }
+                $("hit").style.height = $("cy").style.height;
+            }
+
+            function update(animate) {
                 const st = state();
-                for (const id in nodes) {
-                    const on = id in st.at;
-                    nodes[id].node.classList.toggle("gone", !on);
-                    nodes[id].node.classList.toggle("failed", Boolean(fail) && id === "c" + CODE[fail]);
-                    if (!on) continue;
-                    const p = place(id, st), [x, y] = geo.xy(p.t, p.v);
-                    nodes[id].node.style.transform = `translate(${x}px, ${y}px)`;
-                }
-                bar.style.transform = geo.across ? `scaleX(${st.left / 7})` : `scaleY(${st.left / 7})`;
-                labels.forEach((t, i) => t.classList.toggle("last", i === st.left - 1));
-                document.getElementById("demoLeft").textContent = st.left;
-                document.getElementById("demoDesc").textContent = describe(st);
-                document.getElementById("demoLive").textContent = st.live;
-                clearTimeout(timer);
-                if (animate && !still.matches) {
-                    edges.style.opacity = 0;
-                    timer = setTimeout(() => { drawEdges(st); edges.style.opacity = 1; }, 480);
-                } else {
-                    drawEdges(st);
-                    edges.style.opacity = 1;
-                }
+                words(st);
+                list(st);
+                if (wide.matches) graph(st, animate);
             }
 
-            for (const r of document.querySelectorAll('input[name="fail"]')) {
-                r.addEventListener("change", () => { fail = r.value; apply(true); });
+            function choose(c) {
+                if (!c || !PLANNED.includes(c)) return;
+                fail = fail === c ? null : c;
+                update(true);
             }
-            keep.addEventListener("change", () => apply(true));
-            phone.addEventListener("change", build);
-            fail = (document.querySelector('input[name="fail"]:checked') || { value: "" }).value;   // a restored form keeps its choice
-            build();
+            stage.addEventListener("click", e => {
+                const b = e.target.closest("button[data-course]");
+                if (b) choose(b.dataset.course);
+            });
+            keep.addEventListener("change", () => update(true));
+            undo.addEventListener("click", () => { fail = null; keep.checked = false; update(true); });
+            wide.addEventListener("change", () => update(false));
+            new ResizeObserver(() => { if (wide.matches && cy) graph(state(), false); }).observe($("cy"));
+            if (!window.cytoscape || !window.cytoscapeDagre) stage.classList.add("no-graph");   // offline: the term list at every width
+            update(false);
         })();
     </script>
 </body>
