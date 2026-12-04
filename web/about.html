@@ -1,626 +1,388 @@
 <!doctype html>
-<html lang="en" data-type="software">
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>About: Course Planner</title>
     <meta name="description" content="A prerequisite-graph course planner for Cal Poly students. It reads the 2026-28 catalog for 8 majors and shows what to take next, which courses are critical, and how a failed class delays graduation.">
-    <meta name="page-type" content="software">
-    <meta name="site-kind" content="software">
-    <meta name="theme-color" content="#154734">
+    <meta name="theme-color" content="#f2ebdb">
     <meta property="og:type" content="website">
     <meta property="og:title" content="About: Course Planner">
     <meta property="og:description" content="A prerequisite-graph course planner for 8 Cal Poly majors, read from the 2026-28 catalog.">
-    <meta property="og:image" content="img/planner.png">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='1' y='1' width='10' height='6' rx='1.5' fill='%23154734'/%3E%3Crect x='7.75' y='10.75' width='9.5' height='6.5' rx='1.5' fill='%23bd8b13' stroke='%23154734' stroke-width='1.5'/%3E%3Cpath d='M4 7v7h3.75' fill='none' stroke='%23154734' stroke-width='1.5'/%3E%3C/svg%3E">
-    <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+        // The numeral rises in once its face has loaded; hide it until then. Shown after 3 s whatever happens.
+        document.documentElement.classList.add("numhide");
+        setTimeout(function () { document.documentElement.classList.remove("numhide"); }, 3000);
+    </script>
 
     <style>
-        /* About: the page is a prerequisite chain. Every section is a course node on one spine,
-           in the planner's language: boxed course tags, grey arrows, gold only for zero float.
-           Barlow Condensed (standing in for Abolition) for headlines, Source Sans 3 for reading. */
-        @font-face {
-            font-family: "Source Sans 3";
-            src: url("fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");
-            font-weight: 200 900;
-            font-style: normal;
-            font-display: swap;
-        }
-        @font-face {
-            font-family: "Barlow Condensed";
-            src: url("fonts/barlow-condensed-latin-600-normal.woff2") format("woff2");
-            font-weight: 600;
-            font-style: normal;
-            font-display: swap;
-        }
-        @font-face {
-            font-family: "Barlow Condensed";
-            src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
-            font-weight: 700;
-            font-style: normal;
-            font-display: swap;
-        }
+        /* A registrar's transcript printed as a two-ink riso poster: Poly Green on cream.
+           The type is the image. Gold is for lines and fills only, never text. */
+        @font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+        @font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+        @font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+        @font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-latin-900-normal.woff2") format("woff2"); font-weight: 900; font-display: swap; }
 
         :root {
-            --page: #f7f6f2;      /* page background, paper */
-            --surface: #ffffff;   /* side panel, cards, inputs */
-            --raised: #efede8;    /* hover, code tags, callouts */
-            --text: #1f1d1a;      /* primary text */
-            --text-2: #55514a;    /* secondary text */
-            --muted: #6b665d;     /* meta and captions */
-            --line: rgba(31, 29, 26, 0.10);
-            --line-strong: rgba(31, 29, 26, 0.18);
+            --ink: #154734;                     /* Poly Green, the one printing ink */
+            --tint: rgba(21, 71, 52, 0.14);     /* the same ink as a screen tint */
+            --paper: #f2ebdb;                   /* cream stock */
+            --paper-2: #e6dcc4;                 /* the same stock, one pass of tint */
+            --text: #1f1d1a;                    /* ink text on gold fills */
+            --gold: #bd8b13;                    /* lines and fills, never text */
+            --bad: #b42318;                     /* the planner's failed state */
+            --edge: #8f8a76;                    /* graph arrows */
+            --rule: rgba(21, 71, 52, 0.3);
 
-            --green: #154734;     /* Poly Green: the accent */
-            --green-hover: #0f3527;
-            --green-tint: #e3eee8;
-            --gold: #bd8b13;      /* zero float, lines only, never text */
-            --on-accent: #fdfcf9; /* text on Poly Green */
-            --green-underline: rgba(21, 71, 52, 0.35);
-
-            /* course status: shared by the graph, the legend and the panel */
-            --locked-fill: #eeece7;
-            --locked-line: #d6d2c9;
-            --locked-text: #8f8a80;
-            --edge: #c8c4bb;
-
-            --bad: #b42318;
-
+            --display: "Barlow Condensed", "Arial Narrow", sans-serif;
             --sans: "Source Sans 3", "Trebuchet MS", system-ui, sans-serif;
-            --ease: cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        /* page-only additions: the display face, the content edge, the spine */
-        :root {
-            --display: "Barlow Condensed", "DIN Alternate", "DIN Condensed", "Arial Narrow", sans-serif;
-            --max: 1120px;
-            --side: max(32px, calc((100cqw - var(--max)) / 2 + 32px));
-            --rail: 44px;          /* the spine's column; node content starts after it */
-            --spine-x: 11px;       /* spine centre, measured from the content edge */
-            --gap: 48px;           /* the one column gap for every multi-column section */
-            --on-accent-2: rgba(253, 252, 249, 0.78);
-            --on-accent-line: rgba(253, 252, 249, 0.16);
+            --side: clamp(16px, 3vw, 48px);
+            --gap: 48px;                        /* the one column gap */
+            --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
         }
 
         *, *::before, *::after { box-sizing: border-box; }
         html, body { overflow-x: clip; }
         body {
-            container-type: inline-size;
-            margin: 0;
-            font: 18px/28px var(--sans);
-            font-variant-numeric: tabular-nums;
-            color: var(--text);
-            background: var(--page);
+            margin: 0; background: var(--paper); color: var(--ink);
+            font: 17px/26px var(--sans); font-variant-numeric: tabular-nums;
             -webkit-font-smoothing: antialiased;
         }
-        img { display: block; max-width: 100%; height: auto; }
-        a { color: var(--green); text-decoration: underline; text-decoration-color: var(--green-underline); text-underline-offset: 3px; transition: text-decoration-color 150ms var(--ease); }
-        a:hover { text-decoration-color: currentColor; }
-        :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
-        .dark :focus-visible { outline-color: var(--on-accent); }
-
-        .wrap { padding-left: var(--side); padding-right: var(--side); }
-
-        .skip {
-            position: absolute; left: 16px; top: -80px; z-index: 30;
-            background: var(--gold); color: var(--text); padding: 12px 16px; text-decoration: none; font-weight: 600;
+        /* paper grain: a static riso stock texture over everything, never interactive */
+        body::after {
+            content: ""; position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0.3;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.28 0 0 0 0 0.2 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
         }
-        .skip:focus { top: 12px; }
-
+        ::selection { background: var(--ink); color: var(--paper); }
+        a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+        :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+        h1, h2, p { margin: 0; }
         h1, h2 { text-wrap: balance; }
-        p { text-wrap: pretty; }
-        .display { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.005em; }
+        .skip { position: absolute; left: 16px; top: -80px; z-index: 60; background: var(--ink); color: var(--paper); padding: 12px 16px; font-weight: 600; text-decoration: none; }
+        .skip:focus { top: 12px; }
+        .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        .defs { position: absolute; width: 0; height: 0; }
 
-        /* buttons */
-        .btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            min-height: 48px; padding: 0 24px;
-            font: 600 17px/1 var(--sans); text-decoration: none; white-space: nowrap;
-            border: 2px solid transparent; cursor: pointer;
-            transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease), transform 100ms var(--ease);
-        }
-        .btn:hover { transform: translateY(-1px); }
-        .btn:active { transform: translateY(1px); }
-        .btn-gold { background: var(--gold); border-color: var(--gold); color: var(--text); }
-        .btn-gold:hover { background: var(--on-accent); border-color: var(--on-accent); }
-        .btn-ghost { border-color: var(--on-accent); color: var(--on-accent); }
-        .btn-ghost:hover { background: var(--on-accent); color: var(--green); }
-        .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        /* ---------- A. the number is the hero ---------- */
+        .hero { position: relative; isolation: isolate; min-height: 100svh; overflow: hidden;
+            display: grid; align-content: space-between; gap: 24px; padding: 24px var(--side) 32px; }
+        .strip { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 32px; max-width: 60vw; }
+        .strip h1 { font: 800 clamp(24px, 2.6vw, 40px)/1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
+        .signin { font: 700 20px/1 var(--display); text-transform: uppercase; display: inline-flex; align-items: center; min-height: 44px; }
 
-        /* header (unchanged) */
-        #top {
-            position: sticky; top: 0; z-index: 20;
-            background: var(--green); color: var(--on-accent);
-            border-bottom: 1px solid var(--on-accent-line);
-        }
-        #top .wrap { display: flex; align-items: center; gap: 28px; min-height: 64px; }
-        .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--on-accent); text-decoration: none; font: 700 22px/1 var(--display); text-transform: uppercase; }
-        .brand svg { display: block; }
-        #top nav { display: flex; gap: 24px; margin-right: auto; }
-        #top nav a {
-            display: inline-flex; align-items: center; min-height: 44px;
-            color: var(--on-accent-2); text-decoration: none; font-weight: 500; font-size: 16px;
-        }
-        #top nav a:hover { color: var(--on-accent); text-decoration: underline; text-decoration-color: var(--gold); }
-        #top nav a[aria-current] { color: var(--on-accent); box-shadow: inset 0 -3px 0 var(--gold); }
-        #top .btn { min-height: 44px; font-size: 16px; padding: 0 16px; }
-        #top .btn { min-width: 0; flex: 0 1 auto; display: block; line-height: 40px; overflow: hidden; text-overflow: ellipsis; }
+        /* The terms-left numeral, cropped off the right edge. The solid layer runs under the sheet;
+           the tint layer is the same glyph printed over the sheet, so it crosses the graph. */
+        .layer { position: absolute; inset: 0; pointer-events: none; }
+        .layer.solid { z-index: -1; }
+        .layer.tint { z-index: 3; }
+        .num { position: absolute; right: -5vw; top: calc(50% - 50svh); height: 100svh; }
+        .num .d { position: absolute; right: 0; top: 0; font: 900 136svh/0.74 var(--display); letter-spacing: -0.03em; }
+        .layer.solid .d { color: var(--ink); }
+        .layer.tint .d { color: var(--tint); }
+        .numhide .num { visibility: hidden; }
 
-        /* ---------- the chain ---------- */
-        /* Each section is a node. Its tag is a planner course box that hangs into the rail, with
-           the spine entering its top edge and leaving its bottom edge. */
-        .node { position: relative; min-height: calc(100svh - 65px); padding-top: 96px; padding-bottom: 104px;
-            --sp-track: var(--line); --sp-fill: var(--muted); }
-        .node.dark { --sp-track: var(--on-accent-line); --sp-fill: var(--on-accent-2); }
-        .node > .wrap { padding-left: calc(var(--side) + var(--rail)); }
-        .p-page { background: var(--page); }
-        .p-raised { background: var(--raised); }
-        .p-green { background: var(--green); color: var(--on-accent); }
-        .p-ink { background: var(--text); color: var(--on-accent); }
+        .sheet { position: relative; background: var(--paper); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
+        .sheet > * { position: relative; z-index: 2; }
 
-        .spine { position: absolute; left: calc(var(--side) + var(--spine-x) - 1px); width: 2px; background: var(--sp-track); pointer-events: none; }
-        .spine i { position: absolute; inset: 0; background: var(--sp-fill); transform-origin: 50% 0; transform: scaleY(var(--p, 1)); }
-        /* the arrowhead where the spine meets the next tag */
-        .spine.in::after {
-            content: ""; position: absolute; left: -4px; bottom: 0;
-            border: 5px solid transparent; border-bottom: 0; border-top: 7px solid var(--sp-fill);
-            opacity: var(--head, 1); transition: opacity 160ms linear;
-        }
+        .graph { position: relative; }
+        .cols { position: relative; height: 36px; border-bottom: 1px solid var(--rule); overflow: hidden; }
+        .cols span { position: absolute; left: 0; top: 8px; font: 700 16px/20px var(--display); text-transform: uppercase; white-space: nowrap; }
+        .cols span.last { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+        .lines { position: absolute; inset: 36px 0 0; pointer-events: none; overflow: hidden; }
+        .lines i { position: absolute; left: 0; top: 0; bottom: 0; border-left: 1px solid var(--rule); }
+        #cy { position: relative; width: 100%; height: 360px; }
+        .hit { position: absolute; left: 0; right: 0; top: 36px; pointer-events: none; }
+        .hit button { position: absolute; left: 0; top: 0; pointer-events: auto; margin: 0; padding: 0; border: 0; border-radius: 4px; background: transparent; cursor: pointer; }
+        .hit button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+        @media (hover: hover) and (pointer: fine) { .hit button:hover { box-shadow: 0 0 0 2px var(--ink); } }
 
-        /* The node's h2 is its course tag: a planner box that hangs into the rail, with the spine
-           entering its top edge and leaving its bottom edge. */
-        .node-head {
-            position: relative; z-index: 1;
-            display: inline-block; max-width: calc(100% + var(--rail)); margin: 0 0 32px calc(-1 * var(--rail));
-            padding: 8px 16px 4px; border-radius: 4px; border: 2px solid transparent;
-            font: 700 clamp(36px, 4vw, 60px)/1 var(--display); text-transform: uppercase; letter-spacing: 0.005em;
-            background: var(--green); color: var(--on-accent);
-            transition: background-color 320ms var(--ease), color 320ms var(--ease), border-color 320ms var(--ease);
-        }
-        .dark .node-head { background: var(--on-accent); color: var(--green); }
-        /* before the spine reaches it, a node is locked, as in the planner */
-        .chain-live .node-head:not(.done) { background: var(--locked-fill); border-color: var(--locked-line); color: var(--text-2); }
-        .chain-live .dark .node-head:not(.done) { background: transparent; border-color: var(--on-accent-line); color: var(--on-accent-2); }
+        /* B. the F stamp: a real glyph, its edges and fill roughened by an ink filter */
+        .stamp { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; visibility: hidden;
+            font: 900 112px/0.8 var(--display); color: var(--ink); mix-blend-mode: multiply; will-change: transform; }
+        .stamp .ink { display: block; filter: url(#ink); }
+        .stamp.small { font-size: 56px; will-change: auto; }
 
-        .node .intro { margin: 0 0 40px; max-width: 54ch; color: var(--text-2); }
-        .node.dark .intro { color: var(--on-accent-2); }
-        .split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--gap); align-items: start; }
+        .foot { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 16px var(--gap); align-items: start; max-width: 62vw; }
+        .count { font: 800 clamp(32px, 3.4vw, 52px)/1 var(--display); }
+        .who { margin-top: 8px; max-width: 40ch; }
+        .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+        .whatif { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 16px; border: 2px dashed var(--ink); border-radius: 24px; cursor: pointer; }
+        .whatif input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); flex: none; }
+        .whatif b { font-weight: 600; }
+        .whatif small { display: block; font-size: 14px; line-height: 20px; }
+        .undo { min-height: 48px; padding: 4px 24px 0; border: 2px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper);
+            font: 700 20px/1 var(--display); text-transform: uppercase; cursor: pointer; transition: transform 120ms var(--ease-out); }
+        .undo:active { transform: scale(0.97); }
+        #live { font-size: 18px; line-height: 28px; }
+        .moves { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 16px; line-height: 24px; }
+        .moves b { font-weight: 700; }
+        .key { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
+        .key li { display: inline-flex; align-items: center; gap: 8px; }
+        .key i { width: 24px; height: 16px; border-radius: 4px; background: var(--paper); border: 1px solid var(--ink); }
+        .key .k-done { border: 0; background: var(--paper-2); }
+        .key .k-crit { box-shadow: 0 0 0 3px var(--gold); }
+        .key .k-fail { border: 2px solid var(--bad); }
+        .key .k-pre { border: 1.5px dashed var(--ink); background: var(--paper-2); }
+        .key .k-std { border: 4px double var(--ink); background: var(--paper-2); }
+        .key .k-room { border: 1.5px dotted var(--ink); }
 
-        /* 0. the problem */
-        .hero { padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; justify-content: center; }
-        .hero h1 { font-size: clamp(56px, 6.4vw, 96px); line-height: 0.9; margin: 0 0 28px; max-width: 13ch; }
-        .hero .lede { font-size: 21px; line-height: 31px; color: var(--on-accent-2); margin: 0 0 36px; max-width: 40ch; }
-        .hero .split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
-        .facts { margin: 0; display: grid; gap: 28px; }
-        .facts div { border-top: 1px solid var(--on-accent-line); padding-top: 16px; }
-        .facts dt { font: 700 clamp(64px, 6.4vw, 96px)/0.85 var(--display); margin: 0 0 12px; }
-        .facts dd { margin: 0; color: var(--on-accent-2); max-width: 36ch; }
-        [data-enter] .wrap { animation: enter 700ms var(--ease) both; }
-        @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
+        /* phone: the same plan as a term list */
+        .tl { display: none; padding: 16px 0; }
+        .tl ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+        .tl h3 { margin: 0 0 8px; font: 700 18px/1 var(--display); text-transform: uppercase; }
+        .tl h3.last { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+        .tl .row { display: flex; flex-wrap: wrap; gap: 8px; }
+        .c { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 44px; padding: 8px 12px;
+            border-radius: 4px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 600 15px/20px var(--sans); text-align: left; cursor: pointer; }
+        .c small { font-weight: 400; font-size: 14px; }
+        span.c { cursor: default; }
+        .c.done { border-color: transparent; background: var(--paper-2); }
+        .c.crit { box-shadow: 0 0 0 3px var(--gold); }
+        .c.failed { border: 2px solid var(--bad); }
+        .c.failed .stamp { visibility: visible; left: 50%; top: 50%; margin: -20px 0 0 -12px; transform: rotate(-12deg); }
+        .c.w-prerequisite { border: 1.5px dashed var(--ink); background: var(--paper-2); }
+        .c.w-standing { border: 4px double var(--ink); background: var(--paper-2); }
+        .c.w-room { border: 1.5px dotted var(--ink); }
+        .c.w-earlier { border: 1.5px solid var(--ink); }
+        .no-graph .graph { display: none; }
+        .no-graph .tl { display: block; }
 
-        /* 1. the data */
-        .stats { list-style: none; margin: 0 0 40px; padding: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px var(--gap); }
-        .stats b { display: block; font: 700 clamp(48px, 4.6vw, 68px)/0.9 var(--display); color: var(--green); }
-        .stats span { font-size: 16px; color: var(--text-2); }
-        .paper { background: var(--surface); border: 2px solid var(--text); padding: 12px; max-width: 420px; justify-self: end; width: 100%; }
-        .paper img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0; }
+        /* ---------- C. section openers: giant course codes ---------- */
+        .opener, .panel { position: relative; overflow: hidden; padding: 96px var(--side) 112px; border-top: 3px solid var(--ink); }
+        .code { font: 900 22vw/0.8 var(--display); letter-spacing: -0.02em; white-space: nowrap; margin: 0 0 32px -1.5vw; }
+        .outline .code { font-weight: 800; color: transparent; -webkit-text-stroke: 3px var(--ink); }
+        .bars { list-style: none; margin: 0 0 48px; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+        .bars li { min-height: 48px; display: inline-flex; align-items: center; padding: 4px 24px 0; border-radius: 999px;
+            background: var(--ink); color: var(--paper); font: 700 22px/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
+        .bars li.zero { background: var(--gold); color: var(--text); }
+        .body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: end; }
+        .col { grid-column: 8 / span 4; max-width: 34ch; text-align: justify; hyphens: auto; font-size: 16px; line-height: 24px; }
+        .col p + p, .col p + ol { margin-top: 12px; }
+        .why { margin: 12px 0 0; padding: 0 0 0 20px; }
+        .why li + li { margin-top: 4px; }
+        .ft { grid-column: 1 / span 6; align-self: start; border-collapse: collapse; width: 100%; font-size: 16px; }
+        .ft th, .ft td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); }
+        .ft thead th { font-weight: 600; font-size: 15px; border-bottom: 2px solid var(--ink); }
+        .ft tbody th { font-weight: 700; }
+        .ft tr.mine th, .ft tr.mine td { background: var(--paper-2); }
 
-        /* 2. the planner */
-        .shot { aspect-ratio: 16 / 10; width: 100%; background: var(--surface); border: 2px solid var(--text); object-fit: cover; object-position: 0 0; }
-        .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
-        .rows li { border-top: 2px solid var(--line-strong); padding-top: 16px; }
-        .rows h3 { font: 700 28px/32px var(--display); text-transform: uppercase; margin: 0 0 8px; }
-        .rows p { margin: 0; color: var(--text-2); }
+        /* ---------- D. findings as poster panels ---------- */
+        .fig { grid-column: 1 / span 7; margin: 0; font-weight: 400; }
+        .fig.right { grid-column: 6 / span 7; text-align: right; }
+        .big { display: block; font: 900 34vw/0.76 var(--display); letter-spacing: -0.03em; margin-left: -2vw; }
+        .fig.right .big { margin: 0 -2vw 0 0; }
+        .cap { display: block; margin-top: 16px; font: 800 clamp(24px, 2.4vw, 36px)/1.05 var(--display); text-transform: uppercase; }
+        .quote { grid-column: 9 / span 4; margin: 0; max-width: 34ch; text-align: justify; hyphens: auto; font-size: 16px; line-height: 24px; }
+        .quote cite { display: block; margin-top: 12px; font-style: normal; font-size: 14px; text-align: left; }
+        .quote.left { grid-column: 1 / span 5; }
+        .aucs { grid-column: 1 / span 8; margin: 0; display: grid; gap: 32px; }
+        .aucs dt { font: 900 clamp(96px, 16vw, 240px)/0.8 var(--display); letter-spacing: -0.02em; }
+        .aucs dd { margin: 8px 0 0; font: 700 22px/1.1 var(--display); text-transform: uppercase; max-width: 30ch; }
+        .aucs .lead dt { font-size: clamp(120px, 24vw, 360px); margin-left: -1vw; }
 
-        /* 3. the what-if */
-        .demo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--gap); align-items: start; }
-        .demo-who { margin: 0 0 24px; font-size: 16px; color: var(--muted); }
-        .pick { border: 0; margin: 0 0 24px; padding: 0; min-width: 0; }
-        .pick legend { padding: 0; margin: 0 0 8px; font-weight: 600; font-size: 16px; }
-        .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-        .seg label { position: relative; }
-        .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-        .seg span {
-            display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 12px;
-            border: 2px solid var(--text); font-weight: 600; font-size: 17px; background: var(--surface);
-            transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 100ms var(--ease);
-        }
-        .seg label:hover span { transform: translateY(-1px); }
-        .seg input:checked + span { background: var(--text); color: var(--on-accent); }
-        .seg input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 3px; }
-        .whatif { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 16px; border: 1.5px dashed var(--text-2); cursor: pointer; }
-        .whatif input { width: 20px; height: 20px; margin: 4px 0 0; accent-color: var(--green); flex: none; }
-        .whatif b { display: block; font-weight: 600; }
-        .whatif small { display: block; font-size: 15px; line-height: 22px; color: var(--muted); }
-
-        .demo-count { display: flex; align-items: baseline; gap: 12px; margin: 0 0 20px; }
-        .demo-count .big { font: 700 112px/0.8 var(--display); color: var(--green); min-width: 0.6em; }
-        .demo-count .unit { font-size: 22px; font-weight: 600; }
-        .demo svg { display: block; height: auto; overflow: visible; }
-        .demo svg text { font-family: var(--sans); font-size: 14px; font-weight: 600; }
-        .demo .gnode { transition: transform 480ms var(--ease), opacity 240ms var(--ease); }
-        .demo .edges { transition: opacity 160ms linear; }
-        .demo .bar { transition: transform 480ms var(--ease); transform-box: fill-box; transform-origin: 0 0; }
-        .n-open rect.box { fill: var(--green-tint); stroke: var(--green); stroke-width: 1.5; }
-        .n-open text { fill: var(--green); }
-        .n-locked rect.box { fill: var(--locked-fill); stroke: var(--locked-line); stroke-width: 1.5; }
-        .n-locked text { fill: var(--muted); }
-        .n-req rect.box { fill: none; stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 5 4; }
-        .n-req text { fill: var(--text-2); font-weight: 400; }
-        .gnode rect.halo { fill: none; stroke: var(--gold); stroke-width: 3; }
-        .gnode .note { fill: var(--bad); font-size: 13px; opacity: 0; }
-        .gnode.failed rect.box { fill: var(--surface); stroke: var(--bad); stroke-width: 2; }
-        .gnode.failed text.code { fill: var(--bad); text-decoration: line-through; }
-        .gnode.failed .note { opacity: 1; }
-        .gnode.failed rect.halo, .gnode.gone { opacity: 0; visibility: hidden; }
-        .edges path { fill: none; stroke: var(--muted); stroke-width: 1.5; }
-        .demo .axis { stroke: var(--locked-line); stroke-width: 4; }
-        .demo .bar { fill: var(--green); }
-        .demo .div { stroke: var(--line); stroke-width: 1; }
-        .demo .term { fill: var(--muted); font-size: 13px; font-weight: 400; }
-        .demo .term.last { fill: var(--text); font-weight: 700; }
-        .demo-key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 20px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
-        .demo-key li { display: inline-flex; align-items: center; gap: 8px; }
-        .demo-key i { width: 20px; height: 12px; border-radius: 3px; display: inline-block; }
-        .k-crit { border: 3px solid var(--gold); }
-        .k-req { border: 1.5px dashed var(--text-2); }
-        .k-fail { border: 2px solid var(--bad); background: var(--surface); }
-        .demo-live { margin: 16px 0 0; min-height: 52px; font-size: 17px; line-height: 26px; color: var(--text); max-width: 58ch; }
-
-        /* 4. float and delay */
-        .why { list-style: none; margin: 0 0 48px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
-        .why li { position: relative; border: 1.5px solid var(--locked-line); background: var(--surface); border-radius: 4px; padding: 16px; font-size: 16px; line-height: 24px; }
-        .why li b { display: block; font-weight: 600; font-size: 17px; }
-        .why li.fail { border: 2px solid var(--bad); }
-        /* the planner's grey arrow between steps: a 1.5px line and a small filled head */
-        .why li + li::before {
-            content: ""; position: absolute; left: calc(8px - var(--gap)); top: 50%; width: calc(var(--gap) - 20px); height: 1.5px; background: var(--muted);
-        }
-        .why li + li::after {
-            content: ""; position: absolute; left: -12px; top: calc(50% - 4px); width: 8px; height: 10px;
-            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 10'%3E%3Cpath d='M0 0L8 5L0 10z' fill='%236b665d'/%3E%3C/svg%3E") no-repeat;
-        }
-        .ftable { width: 100%; max-width: 760px; border-collapse: collapse; font-size: 17px; }
-        .ftable th, .ftable td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line-strong); }
-        .ftable thead th { font-weight: 600; font-size: 15px; color: var(--muted); }
-        .ftable td.n { font-variant-numeric: tabular-nums; }
-        .ftable .code { font-weight: 600; color: var(--green); }
-
-        /* 5. simulation */
-        .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; position: relative; }
-        .bars li { display: grid; grid-template-columns: 13ch minmax(0, 1fr); gap: 16px; align-items: center; font-size: 16px; }
-        .bars .track { position: relative; height: 28px; }
-        .bars .track i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--v) / 11 * 100%); background: var(--on-accent); }
-        .bars .track em { position: absolute; top: 3px; left: calc(var(--v) / 11 * 100% + 8px); font-style: normal; font-weight: 600; }
-        .bars .track::after { content: ""; position: absolute; top: -5px; bottom: -5px; left: calc(8 / 11 * 100%); border-left: 2px dashed var(--on-accent-2); }
-        .bars-key { margin: 16px 0 0; font-size: 15px; color: var(--on-accent-2); }
-        .signal { border-top: 1px solid var(--on-accent-line); padding-top: 20px; margin: 0 0 32px; }
-        .signal p { margin: 0; font: 700 clamp(30px, 2.8vw, 40px)/1.02 var(--display); text-transform: uppercase; }
-
-        /* 6. the GNN */
-        .rule { margin: 0 0 36px; padding: 0 0 0 20px; border-left: 2px solid var(--on-accent-line); color: var(--on-accent-2); max-width: 70ch; }
-        .rule p { margin: 0; }
-        .rule cite { display: block; font-style: normal; font-size: 14px; margin-top: 8px; }
-        .gtable { width: 100%; border-collapse: collapse; font-size: 17px; margin: 0 0 36px; }
-        .gtable th, .gtable td { text-align: left; padding: 16px 20px 16px 0; border-bottom: 1px solid var(--on-accent-line); vertical-align: baseline; }
-        .gtable thead th { font-weight: 600; font-size: 15px; color: var(--on-accent-2); }
-        .gtable td.n { white-space: nowrap; }
-        .gtable .verdict { color: var(--on-accent-2); }
-        .gtable tr.pass td:first-child { box-shadow: inset 4px 0 0 var(--on-accent); padding-left: 16px; }
-        .verdict-q { margin: 0 0 32px; max-width: 62ch; }
-        .verdict-q p { margin: 0; font-size: 21px; line-height: 31px; }
-        .verdict-q cite { display: block; font-style: normal; font-size: 14px; color: var(--on-accent-2); margin-top: 8px; }
-        .p-ink a { color: var(--on-accent); text-decoration-color: var(--on-accent-2); }
-
-        /* 7. advising */
-        .close .split { align-items: center; }
-        .close p { margin: 0 0 20px; color: var(--on-accent-2); max-width: 46ch; }
-        .close .actions { margin-top: 12px; }
-        .photo { overflow: hidden; border: 2px solid var(--on-accent); }
-        .photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 45%; }
-
-        footer { background: var(--text); color: var(--on-accent-2); padding-top: 40px; padding-bottom: 48px; font-size: 15px; line-height: 23px; }
-        footer .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-bottom: 20px; }
-        footer .row .brand { margin-right: auto; font-size: 20px; }
-        footer a { color: var(--on-accent); text-decoration-color: var(--gold); }
-        footer .row a:not(.brand) { display: inline-flex; align-items: center; min-height: 44px; }
-        footer .credits { margin: 0; border-top: 1px solid var(--on-accent-line); padding-top: 20px; }
+        /* the close */
+        .actions { grid-column: 8 / span 5; display: flex; flex-wrap: wrap; gap: 12px; }
+        .actions a { min-height: 48px; display: inline-flex; align-items: center; padding: 4px 24px 0; border-radius: 999px; border: 2px solid var(--ink);
+            font: 700 22px/1 var(--display); text-transform: uppercase; text-decoration: none; transition: transform 120ms var(--ease-out); }
+        .actions a.solid { background: var(--ink); color: var(--paper); }
+        .actions a:active { transform: scale(0.97); }
+        .colophon { padding: 24px var(--side) 32px; border-top: 3px solid var(--ink); font-size: 14px; line-height: 20px; }
 
         @media (max-width: 1100px) {
-            .split, .hero .split, .demo { grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
-            .paper { justify-self: start; }
-            .why { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .why li:nth-child(3)::before, .why li:nth-child(3)::after { display: none; }
+            .col, .quote, .quote.left, .actions, .ft, .fig, .fig.right, .aucs { grid-column: 1 / -1; }
+            .foot, .strip { max-width: 70vw; }
         }
         @media (max-width: 860px) {
-            .node { padding-top: 72px; padding-bottom: 80px; min-height: 0; }
-            .hero { min-height: calc(100svh - 65px); }
-            .stats { grid-template-columns: 1fr; }
+            .graph { display: none; }
+            .tl { display: block; }
+            /* on a phone the numeral is too wide to keep clear of the text: it prints as a tint behind it */
+            .layer.tint { display: none; }
+            .layer.solid .d { color: var(--tint); font-size: 110svh; }
+            .foot, .strip { max-width: none; }
+            .foot { grid-template-columns: minmax(0, 1fr); }
+            .code { font-size: 40vw; white-space: normal; }
+            .opener, .panel { padding-top: 64px; padding-bottom: 72px; }
+            .big { font-size: 48vw; }
+            .body { gap: 32px; }
         }
         @media (max-width: 560px) {
-            :root { --side: 20px; --rail: 28px; --spine-x: 7px; }
-            body { font-size: 17px; line-height: 26px; }
-            #top .wrap { gap: 16px; }
-            #top nav { gap: 16px; }
-            .brand span { display: none; }
-            .node { padding-top: 56px; padding-bottom: 64px; }
-            .hero { padding-top: 40px; padding-bottom: 44px; }
-            .hero h1 { font-size: 50px; }
-            .hero .lede { font-size: 19px; line-height: 28px; }
-            .facts dt { font-size: 60px; }
-            .node-head { font-size: 32px; padding: 8px 12px 4px; }
-            .actions .btn { flex: 1 1 100%; }
-            .demo-count .big { font-size: 88px; }
-            .why { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-            .why li + li::before { left: 24px; top: -20px; width: 1.5px; height: 12px; }
-            .why li + li::after { left: 20px; top: -11px; transform: rotate(90deg); }
-            .why li:nth-child(3)::before, .why li:nth-child(3)::after { display: block; }
-            .ftable, .gtable { font-size: 15px; }
-            .ftable th, .ftable td { padding-right: 8px; }
-            .gtable thead { display: none; }
-            .gtable tr { display: grid; grid-template-columns: auto auto; gap: 4px 16px; border-bottom: 1px solid var(--on-accent-line); padding: 12px 0; }
-            .gtable td { border: 0; padding: 0; }
-            .gtable td:first-child, .gtable td.verdict { grid-column: 1 / -1; }
-            .gtable tr.pass td:first-child { padding-left: 12px; }
-            .bars li { grid-template-columns: 1fr; gap: 4px; }
-            .bars .track i { width: calc(var(--v) / 11 * 85%); }
-            .bars .track em { left: calc(var(--v) / 11 * 85% + 8px); }
-            .bars .track::after { left: calc(8 / 11 * 85%); }
+            :root { --gap: 24px; }
+            .whatif, .undo { flex: 1 1 100%; }
+            .bars li { font-size: 18px; padding: 4px 16px 0; }
+            .outline .code { -webkit-text-stroke-width: 2px; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .btn, .node-head, .seg span, .demo .gnode, .demo .edges, .demo .bar { transition: none; }
-            .btn:hover, .btn:active, .seg label:hover span { transform: none; }
-            [data-enter] .wrap { animation: none; }
+            .undo, .actions a { transition: none; }
+            .undo:active, .actions a:active { transform: none; }
         }
     </style>
 </head>
 
 <body>
-    <!-- Taste Skill plan: kind software; palette, type and hero kept from the brief (Poly Green, gold for
-         zero float only, Barlow Condensed + Source Sans 3). Moment: the spine draws into each node on
-         scroll (one orchestrated motion); reduced motion draws it from the start. -->
-    <a class="skip" href="#main">Skip to content</a>
-
-    <header id="top" class="dark">
-        <div class="wrap">
-            <a class="brand" href="about.html" aria-label="Course Planner, about"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="10" height="6" rx="1.5" fill="currentColor"/><rect x="7.75" y="10.75" width="9.5" height="6.5" rx="1.5" style="fill: var(--gold)" stroke="currentColor" stroke-width="1.5"/><path d="M4 7v7h3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Course Planner</span></a>
-            <nav aria-label="Main">
-                <a href="results.html">Results</a>
-                <a href="about.html" aria-current="page">About</a>
-            </nav>
-            <a class="btn btn-gold" href="index.html" data-signin>Sign in</a>
-        </div>
-    </header>
+    <a class="skip" href="#main">Skip to the plan</a>
+    <!-- the ink texture for the F stamp: edges displaced, the fill speckled -->
+    <svg class="defs" aria-hidden="true" focusable="false">
+        <filter id="ink" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6" result="speck"/>
+            <feComposite in="d" in2="speck" operator="in"/>
+        </filter>
+    </svg>
 
     <main id="main">
-        <!-- 0. The problem -->
-        <section class="node hero p-green dark" aria-labelledby="h1" data-enter>
-            <div class="wrap">
-                <div class="split">
-                    <div>
-                        <h1 id="h1" class="display">Plan your next term from the prerequisite graph</h1>
-                        <p class="lede">A course planner reading the 2026-28 catalog for 8 Cal&nbsp;Poly majors.</p>
-                        <div class="actions">
-                            <a class="btn btn-gold" href="index.html" data-signin>Sign in</a>
-                            <a class="btn btn-ghost" href="results.html">See the results</a>
-                        </div>
-                    </div>
-                    <dl class="facts">
-                        <div>
-                            <dt>4% to 7%</dt>
-                            <dd>of simulated students finish Computer, Electrical or Mechanical Engineering on time. Each takes 8 semesters even if every course is passed.</dd>
-                        </div>
-                        <div>
-                            <dt>94%+</dt>
-                            <dd>finish Mathematics or Statistics on time, at the same 0.90 pass rate per course.</dd>
-                        </div>
-                    </dl>
-                </div>
-            </div>
-        </section>
+        <!-- A. The sample student's real plan, between two printings of its terms-left numeral.
+             Outcomes come only from about_whatif.js, written by scripts/export_about_whatif.mjs. -->
+        <section class="hero" id="stage" aria-labelledby="h1">
+            <div class="layer solid" aria-hidden="true"><div class="num"><span class="d">5</span></div></div>
 
-        <!-- 1. The data -->
-        <section class="node p-page" id="data" aria-labelledby="data-h">
-            <div class="wrap">
-                <div class="split">
-                    <div>
-                        <h2 id="data-h" class="node-head">The sheet lists courses</h2>
-                        <p class="intro">The 2022-26 requirement sheet for BS Computer Science is a table of codes, titles and units. The planner reads every prerequisite in the 2026-28 catalog and turns each one into an arrow.</p>
-                        <ul class="stats">
-                            <li><b>975</b><span>catalog courses</span></li>
-                            <li><b>2,649</b><span>prerequisite arrows</span></li>
-                            <li><b>8</b><span>majors</span></li>
-                        </ul>
-                    </div>
-                    <div class="paper">
-                        <img src="img/cs-sheet-2022-26.png" width="1200" height="2006" loading="lazy"
-                            alt="Major courses table from the Cal Poly BS Computer Science 2022-26 requirement sheet">
+            <header class="strip">
+                <h1 id="h1">Plan your next term from the prerequisite graph</h1>
+                <a class="signin" href="index.html" data-signin>Sign in</a>
+            </header>
+
+            <div class="sheet" id="sheet">
+                <div class="graph">
+                    <div class="cols" id="cols" aria-hidden="true"></div>
+                    <div class="lines" id="lines" aria-hidden="true"></div>
+                    <div id="cy" aria-hidden="true"></div>
+                    <div class="hit" id="hit" role="group" aria-label="Courses in the sample plan. Press one to fail it; press it again to undo."></div>
+                    <span class="stamp" id="stamp" aria-hidden="true"><span class="ink">F</span></span>
+                </div>
+                <div class="tl" id="tl" role="group" aria-label="The sample plan by term. Press a course to fail it; press it again to undo."></div>
+            </div>
+
+            <div class="layer tint" id="tintLayer" aria-hidden="true"><div class="num"><span class="d">5</span></div></div>
+
+            <div class="foot">
+                <div>
+                    <p class="count"><span id="left">5</span> terms left</p>
+                    <p class="who">The sample student is a Computer Science sophomore, planned from Spring 2027 at 16 units a term with no summers. Select a course to fail it.</p>
+                    <div class="controls">
+                        <label class="whatif"><input type="checkbox" id="keep"><span><b>What if failed units still counted?</b><small>A what-if for comparison only. In the planner, a failed class earns no units.</small></span></label>
+                        <button class="undo" type="button" id="undo">Undo</button>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- 2. The planner -->
-        <section class="node p-raised" id="planner" aria-labelledby="planner-h">
-            <div class="wrap">
-                <h2 id="planner-h" class="node-head">What the planner shows</h2>
-                <div class="split">
-                    <img class="shot" src="img/planner.png" width="3018" height="1856" loading="lazy"
-                        alt="The planner showing a sample Computer Science student’s prerequisite graph, with 5 terms left and the courses to take next">
-                    <ul class="rows">
-                        <li>
-                            <h3>What to take next</h3>
-                            <p>The courses open now, from the catalog’s prerequisites and the courses already done.</p>
-                        </li>
-                        <li>
-                            <h3>Which courses are critical</h3>
-                            <p>Courses with zero float: any delay delays graduation.</p>
-                        </li>
-                        <li>
-                            <h3>What a failed class costs</h3>
-                            <p>The terms one failure adds, from a full term-by-term plan.</p>
-                        </li>
+                <div>
+                    <p id="live" aria-live="polite">5 terms left, Spring 2027 to Spring 2029.</p>
+                    <ul class="moves" id="moves"></ul>
+                    <ul class="key">
+                        <li><i class="k-done"></i>Completed</li>
+                        <li><i class="k-crit"></i>Zero float</li>
+                        <li><i class="k-fail"></i>Failed</li>
+                        <li><i class="k-pre"></i>Waits for a prerequisite</li>
+                        <li><i class="k-std"></i>Waits for senior standing</li>
+                        <li><i class="k-room"></i>Moved to make room</li>
+                        <li><i class="k-early"></i>Moved earlier</li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- 3. The failure what-if -->
-        <section class="node p-page" id="whatif" aria-labelledby="whatif-h">
-            <div class="wrap">
-                <h2 id="whatif-h" class="node-head">Failure what-if</h2>
-                <div class="demo" id="demo">
-                    <div>
-                        <p class="demo-who">Sample student, Computer Science, sophomore. Planned from Spring 2027, 16 units a term, no summers.</p>
-                        <fieldset class="pick">
-                            <legend>Fail one course</legend>
-                            <div class="seg">
-                                <label><input type="radio" name="fail" value="" checked><span>None</span></label>
-                                <label><input type="radio" name="fail" value="CSC 3100"><span>CSC 3100</span></label>
-                                <label><input type="radio" name="fail" value="CSC 3001"><span>CSC 3001</span></label>
-                                <label><input type="radio" name="fail" value="CSC 4161"><span>CSC 4161</span></label>
-                            </div>
-                        </fieldset>
-                        <label class="whatif">
-                            <input type="checkbox" id="keep">
-                            <span><b>What if failed units still counted?</b><small>A what-if for comparison only. In the planner, a failed class earns no units.</small></span>
-                        </label>
-                    </div>
-                    <div>
-                        <p class="demo-count"><span class="big" id="demoLeft">5</span><span class="unit">terms left</span></p>
-                        <svg id="demoSvg" role="img" aria-labelledby="demoTitle demoDesc">
-                            <title id="demoTitle">The sample student’s plan for CSC 3100, CSC 4160, CSC 3001, senior standing and CSC 4161</title>
-                            <desc id="demoDesc"></desc>
-                            <g id="demoG"></g>
-                        </svg>
-                        <ul class="demo-key">
-                            <li><i class="k-crit"></i>Zero float</li>
-                            <li><i class="k-req"></i>Requirement, not a course</li>
-                            <li><i class="k-fail"></i>Failed</li>
-                        </ul>
-                        <p class="demo-live" id="demoLive" aria-live="polite"></p>
-                    </div>
+        <!-- C. CSC 3001: what float does not see -->
+        <section class="opener outline" aria-labelledby="h-3001">
+            <h2 id="h-3001" class="code">CSC 3001</h2>
+            <ul class="bars" aria-label="CSC 3001 in the sample plan">
+                <li>Float 3</li>
+                <li>Fall and spring</li>
+                <li>4 units</li>
+            </ul>
+            <div class="body">
+                <div class="col">
+                    <p>Float measures prerequisite chains only. Fail CSC 3001 and nothing that depends on it moves, yet the plan still runs two terms longer.</p>
+                    <ol class="why">
+                        <li>CSC 3001 failed in Fall 2027.</li>
+                        <li>4 units not earned: a failed class earns none.</li>
+                        <li>Senior standing in Fall 2029, one term later.</li>
+                        <li>CSC 4161 needs senior standing and is offered only in spring: Spring 2030.</li>
+                    </ol>
                 </div>
             </div>
         </section>
 
-        <!-- 4. Float and delay -->
-        <section class="node p-raised" id="float" aria-labelledby="float-h">
-            <div class="wrap">
-                <h2 id="float-h" class="node-head">Float and delay</h2>
-                <p class="intro">Float measures prerequisite chains only. Fail CSC 3001 and nothing that depends on it moves. It still costs two terms.</p>
-                <ol class="why">
-                    <li class="fail"><b>CSC 3001 failed</b>Fall 2027</li>
-                    <li><b>4 units not earned</b>A failed class earns none</li>
-                    <li><b>Senior standing</b>Fall 2029, one term later</li>
-                    <li><b>CSC 4161</b>Needs senior standing, offered only in spring: Spring 2030</li>
-                </ol>
-                <table class="ftable">
+        <!-- C. CSC 4161: zero float -->
+        <section class="opener" aria-labelledby="h-4161">
+            <h2 id="h-4161" class="code">CSC 4161</h2>
+            <ul class="bars" aria-label="CSC 4161 in the sample plan">
+                <li class="zero">Zero float</li>
+                <li>Spring only</li>
+                <li>Needs senior standing</li>
+            </ul>
+            <div class="body">
+                <table class="ft">
+                    <caption class="vh">Float and the delay a failure causes, for three courses in the sample plan</caption>
                     <thead>
                         <tr><th scope="col">Course</th><th scope="col">Float</th><th scope="col">Failed</th><th scope="col">Failed, units counted</th></tr>
                     </thead>
                     <tbody>
-                        <tr><th scope="row" class="code">CSC 3100</th><td class="n">2 terms</td><td class="n">+2 terms</td><td class="n">+0</td></tr>
-                        <tr><th scope="row" class="code">CSC 3001</th><td class="n">3 terms</td><td class="n">+2 terms</td><td class="n">+0</td></tr>
-                        <tr><th scope="row" class="code">CSC 4161</th><td class="n">0</td><td class="n">+2 terms</td><td class="n">+2 terms</td></tr>
+                        <tr data-course="CSC 3100"><th scope="row">CSC 3100</th><td>2 terms</td><td>+2 terms</td><td>+0</td></tr>
+                        <tr data-course="CSC 3001"><th scope="row">CSC 3001</th><td>3 terms</td><td>+2 terms</td><td>+0</td></tr>
+                        <tr data-course="CSC 4161"><th scope="row">CSC 4161</th><td>0</td><td>+2 terms</td><td>+2 terms</td></tr>
+                        <tr class="mine" id="tryRow" hidden><th scope="row" id="tryCode"></th><td id="tryFloat"></td><td id="tryOff"></td><td id="tryOn"></td></tr>
                     </tbody>
                 </table>
-            </div>
-        </section>
-
-        <!-- 5. Simulation results -->
-        <section class="node p-green dark" id="simulation" aria-labelledby="sim-h">
-            <div class="wrap">
-                <div class="split">
-                    <div>
-                        <h2 id="sim-h" class="node-head">1,000 simulated students per major</h2>
-                        <p class="intro">Each starts from zero and passes each course with probability 0.90, at 16 units a term with no summers.</p>
-                        <div class="signal">
-                            <p>Remaining float (slack) is the strongest early-warning signal among the graph features.</p>
-                        </div>
-                        <div class="actions">
-                            <a class="btn btn-gold" href="results.html">See the results</a>
-                        </div>
-                    </div>
-                    <div>
-                        <ul class="bars" aria-label="Mean semesters to degree by major">
-                            <li><span>Computer Science</span><span class="track" style="--v: 7.63"><i></i><em>7.63</em></span></li>
-                            <li><span>Software Eng.</span><span class="track" style="--v: 8.74"><i></i><em>8.74</em></span></li>
-                            <li><span>Computer Eng.</span><span class="track" style="--v: 10.26"><i></i><em>10.26</em></span></li>
-                            <li><span>Electrical Eng.</span><span class="track" style="--v: 9.52"><i></i><em>9.52</em></span></li>
-                            <li><span>Mechanical Eng.</span><span class="track" style="--v: 9.6"><i></i><em>9.6</em></span></li>
-                            <li><span>Mathematics</span><span class="track" style="--v: 6.77"><i></i><em>6.77</em></span></li>
-                            <li><span>Statistics</span><span class="track" style="--v: 5.74"><i></i><em>5.74</em></span></li>
-                            <li><span>Physics</span><span class="track" style="--v: 8.69"><i></i><em>8.69</em></span></li>
-                        </ul>
-                        <p class="bars-key">Mean semesters to degree. Dashed line: 8 semesters, on time.</p>
-                    </div>
+                <div class="col">
+                    <p>Fail CSC 4161 and the plan runs 7 terms whether or not the failed units count. With zero float, its delay is real either way.</p>
                 </div>
             </div>
         </section>
 
-        <!-- 6. Does the graph earn its place -->
-        <section class="node p-ink dark" id="gnn" aria-labelledby="gnn-h">
-            <div class="wrap">
-                <h2 id="gnn-h" class="node-head">Does the graph earn its place</h2>
-                <blockquote class="rule">
-                    <p>“Decision rule, fixed before running: the GNN earns its place only if, against boosted trees on tabular + hand-crafted structure (B), it improves mean AUC by at least 0.01, wins in at least two thirds of the (major x fold) pairs, and the Wilcoxon signed-rank p is below 0.05.”</p>
-                    <cite>docs/analysis/gnn.md</cite>
+        <!-- D. Finding: no slack -->
+        <section class="panel" aria-labelledby="h-slack">
+            <div class="body">
+                <h2 class="fig" id="h-slack"><span class="big">4%</span><span class="cap">of Electrical Engineering students finish on time</span></h2>
+                <blockquote class="quote">
+                    <p>“Computer Engineering, Electrical Engineering, Mechanical Engineering need exactly 8 semesters even when every course is passed; at a 90% pass rate only 4% to 7% of their students finish on time. Majors with slack (Mathematics, Statistics) absorb the same failure rate: 94% or more finish on time.”</p>
+                    <cite>docs/analysis/simulation.md</cite>
                 </blockquote>
-                <table class="gtable">
-                    <thead>
-                        <tr><th scope="col">Comparison</th><th scope="col">AUC diff</th><th scope="col">Wins</th><th scope="col">p</th><th scope="col">Reading</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr class="pass"><td>GNN vs boosted trees on hand-crafted (D - B)</td><td class="n">+0.0440</td><td class="n">32/40</td><td class="n">&lt;0.001</td><td class="verdict">Passes the rule</td></tr>
-                        <tr><td>GNN vs GNN without edges (D - E)</td><td class="n">+0.0030</td><td class="n">14/40</td><td class="n">0.419</td><td class="verdict">Removing the edges does not hurt</td></tr>
-                        <tr><td>GNN vs logistic on hand-crafted (D - F)</td><td class="n">−0.0025</td><td class="n">12/40</td><td class="n">0.387</td><td class="verdict">Four features do as well</td></tr>
-                    </tbody>
-                </table>
-                <blockquote class="verdict-q">
-                    <p>“Controls: removing the edges does not hurt the network, and logistic regression on the four hand-crafted features does as well as the GNN: any gain over boosted trees comes from the model class, not the graph.”</p>
-                    <cite>docs/analysis/gnn.md, conclusion: negative result</cite>
-                </blockquote>
-                <p><a href="results.html#gnn">See the GNN tables</a></p>
+            </div>
+            <div class="body">
+                <p class="fig right"><span class="big">98%</span><span class="cap">of Statistics students finish on time</span></p>
             </div>
         </section>
 
-        <!-- 7. What it means for advising (the capstone) -->
-        <section class="node close p-green dark" id="advising" aria-labelledby="adv-h">
-            <div class="wrap">
-                <div class="split">
-                    <div>
-                        <h2 id="adv-h" class="node-head">What it means for advising</h2>
-                        <p>Every path to the Computer Science degree runs through some courses. Of those, CSC 1001, CSC 2001, CSC 2050 and MATH 2031 block the most.</p>
-                        <p>Next-term advice compares taking each course now with putting it off one term. Sign in with your Cal Poly email to open your plan.</p>
-                        <div class="actions">
-                            <a class="btn btn-gold" href="index.html" data-signin>Sign in</a>
-                        </div>
-                    </div>
-                    <div class="photo">
-                        <img src="img/pilling-building.jpg" srcset="img/pilling-building-800.jpg 800w, img/pilling-building.jpg 1600w" sizes="(max-width: 1100px) 100vw, 45vw" width="1600" height="1200" loading="lazy"
-                            alt="The Frank E. Pilling Building at Cal Poly, which houses Computer Science, with a flowering tree in front">
-                    </div>
+        <!-- D. Finding: the graph neural network -->
+        <section class="panel" aria-labelledby="h-gnn">
+            <h2 class="vh" id="h-gnn">AUC of the graph neural network and two controls</h2>
+            <div class="body">
+                <dl class="aucs">
+                    <div class="lead"><dt>0.810</dt><dd>GNN + tabular</dd></div>
+                    <div><dt>0.807</dt><dd>GNN without edges + tabular</dd></div>
+                    <div><dt>0.813</dt><dd>Logistic / ridge, tabular + hand-crafted structure</dd></div>
+                </dl>
+                <blockquote class="quote">
+                    <p>“Controls: removing the edges does not hurt the network, and logistic regression on the four hand-crafted features does as well as the GNN: any gain over boosted trees comes from the model class, not the graph.”</p>
+                    <cite>docs/analysis/gnn.md</cite>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- The close: advising -->
+        <section class="opener outline" aria-labelledby="h-3100">
+            <h2 id="h-3100" class="code">CSC 3100</h2>
+            <ul class="bars" aria-label="CSC 3100 in the sample plan">
+                <li>Float 2</li>
+                <li>Fall and spring</li>
+                <li>4 units</li>
+            </ul>
+            <div class="body">
+                <blockquote class="quote left">
+                    <p>“Take CSC 3100 next term: can wait two terms, unlocks two downstream courses. Putting it off raises the predicted chance of finishing late from 16% to 19%.”</p>
+                    <cite>docs/analysis/explain.md, the web app’s sample student</cite>
+                </blockquote>
+                <div class="actions">
+                    <a class="solid" href="index.html" data-signin>Sign in</a>
+                    <a href="results.html">See the results</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="wrap dark">
-        <div class="row">
-            <a class="brand" href="about.html">Course Planner</a>
-            <span>2026-28 catalog</span>
-            <a href="results.html">Results</a>
-            <a href="about.html">About</a>
-        </div>
-        <p class="credits">
-            Photograph:
-            <a href="https://commons.wikimedia.org/wiki/File:Frank_E._Pilling_Building,_exterior,_Cal_Poly_SLO_(September_2018)_1.jpg">Frank E. Pilling Building, exterior (September 2018) 1</a>
-            by Stilfehler, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized and cropped.
-            Requirement sheet: BS Computer Science 2022-2026, Cal Poly Computer Science Department, cropped.
-            Type: Barlow Condensed and Source Sans 3, SIL Open Font License.
-        </p>
+    <footer class="colophon">
+        <p>Read from the 2026-28 catalog. Type: Barlow Condensed and Source Sans 3, SIL Open Font License.</p>
     </footer>
 
     <script>
@@ -635,235 +397,424 @@
             for (const el of document.querySelectorAll("[data-signin]")) el.textContent = label;
         })();
     </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dagre/0.8.5/dagre.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/cytoscape-dagre@2.5.0/cytoscape-dagre.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+    <script src="graph_data.js"></script>
+    <script src="about_whatif.js"></script>
     <script>
-        // The spine: one line through every node. Each section holds the segment into its tag and the
-        // segment out of it. As the reader scrolls, the line draws down to a point 60% down the screen
-        // and every tag it reaches turns done. Without JS, or with reduced motion, it is drawn already.
+        // The poster's one moving part: the sample student's plan from graph_data.js (the planner's
+        // data), drawn with Cytoscape + dagre (the planner's libraries), between two printings of its
+        // terms-left numeral. Every outcome comes from about_whatif.js (the planner's buildPlan).
+        // Columns: Completed, then one per term of the current plan; dagre orders courses inside a column.
         (function () {
-            const nodes = [...document.querySelectorAll(".node")];
-            if (!nodes.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-            document.documentElement.classList.add("chain-live");
-            const segs = [];
-            nodes.forEach((sec, i) => {
-                const tag = sec.querySelector(".node-head") || sec.querySelector("h1");   // the hero starts the chain
-                const mk = cls => { const s = document.createElement("span"); s.className = "spine " + cls; s.setAttribute("aria-hidden", "true"); s.appendChild(document.createElement("i")); sec.prepend(s); return s; };
-                const seg = { sec, tag, in: i > 0 ? mk("in") : null, out: i < nodes.length - 1 ? mk("out") : null };
-                segs.push(seg);
-            });
-            let geo = [];
-            function measure() {
-                geo = segs.map(s => {
-                    const top = s.sec.getBoundingClientRect().top + scrollY;
-                    const h = s.sec.offsetHeight;
-                    const t = s.tag.getBoundingClientRect();
-                    const tagTop = t.top + scrollY - top, tagBot = s.tag.classList.contains("node-head") ? tagTop + t.height : tagTop;
-                    if (s.in) { s.in.style.top = "0px"; s.in.style.height = tagTop + "px"; }
-                    if (s.out) { s.out.style.top = tagBot + "px"; s.out.style.height = (h - tagBot) + "px"; }
-                    return { top, h, tagTop, tagBot };
-                });
-                draw();
+            const D = window.ABOUT_WHATIF, G = window.GRAPH;
+            const stage = document.getElementById("stage");
+            if (!D || !G || !stage) { document.documentElement.classList.remove("numhide"); return; }
+            const $ = id => document.getElementById(id);
+            const keep = $("keep"), undo = $("undo");
+            const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+            const wide = matchMedia("(min-width: 861px)");
+            const GS = window.gsap || null;
+            let OUT = "power4.out", MOVE = "power3.inOut", EASE = "power1.inOut";
+            if (GS && window.CustomEase) {
+                GS.registerPlugin(CustomEase);
+                OUT = CustomEase.create("poster-out", "0.23, 1, 0.32, 1");      // strong ease-out
+                MOVE = CustomEase.create("poster-move", "0.77, 0, 0.175, 1");   // on-screen movement
+                EASE = CustomEase.create("poster-ease", "0.25, 0.1, 0.25, 1");  // CSS ease, for the reduced-motion crossfade
             }
-            function draw() {
-                const a = scrollY + innerHeight * 0.6;
-                segs.forEach((s, i) => {
-                    const g = geo[i];
-                    const fill = (el, from, len) => {
-                        if (!el) return;
-                        const p = len > 0 ? Math.min(1, Math.max(0, (a - g.top - from) / len)) : 1;
-                        el.style.setProperty("--p", p.toFixed(4));
-                        el.style.setProperty("--head", p >= 1 ? 1 : 0);
-                    };
-                    fill(s.in, 0, g.tagTop);
-                    fill(s.out, g.tagBot, g.h - g.tagBot);
-                    s.tag.classList.toggle("done", a >= g.top + g.tagTop);
-                });
-            }
-            let raf = 0;
-            addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); }, { passive: true });
-            new ResizeObserver(measure).observe(document.body);
-            addEventListener("load", measure);
-            measure();
-        })();
-    </script>
-    <script>
-        // The what-if: the sample CS student's plan from the planner's own buildPlan
-        // (start Spring 2027, 16-unit cap, no summers). Term indexes below are its output for each
-        // failed course, with keepStanding off (the planner) and on (failed units still counted).
-        // Nothing is placed by hand: a course not listed in a state is not on the chart in that state.
-        (function () {
-            const svg = document.getElementById("demoSvg");
-            const g = document.getElementById("demoG");
-            const keep = document.getElementById("keep");
-            if (!svg || !g || !keep) return;
-            const TERMS = ["Spring 2027", "Fall 2027", "Spring 2028", "Fall 2028", "Spring 2029", "Fall 2029", "Spring 2030"];
-            const NODES = [
-                { id: "c3100", label: "CSC 3100", lane: 0, kind: "n-open" },
-                { id: "r3100", label: "CSC 3100", lane: 0, kind: "n-open" },      // the retake
-                { id: "c4160", label: "CSC 4160", lane: 0, kind: "n-locked" },
-                { id: "c4161", label: "CSC 4161", lane: 0, kind: "n-locked", crit: true },
-                { id: "r4161", label: "CSC 4161", lane: 0, kind: "n-locked", crit: true },
-                { id: "c3001", label: "CSC 3001", lane: 1, kind: "n-open" },
-                { id: "r3001", label: "CSC 3001", lane: 1, kind: "n-open" },
-                { id: "std", label: "Senior standing", lane: 1, kind: "n-req", w: 124 }
-            ];
-            const CODE = { "CSC 3100": "3100", "CSC 3001": "3001", "CSC 4161": "4161" };
-            // key: failed course + "|" + keepStanding. std = first term with senior standing.
-            const BASE = { c3100: 0, c4160: 1, c3001: 1, std: 4, c4161: 4 };
-            const STATES = {
-                "|0": { left: 5, at: BASE,
-                    live: "5 terms left. CSC 4161, the last course, is in Spring 2029." },
-                "|1": { left: 5, at: BASE,
-                    live: "5 terms left. Nothing failed, so the what-if changes nothing." },
-                "CSC 3100|0": { left: 7, at: { c3100: 0, r3100: 1, c3001: 1, c4160: 3, std: 5, c4161: 6 },
-                    live: "7 terms left. CSC 3100 is retaken in Fall 2027 and CSC 4160 moves to Fall 2028. The lost units push senior standing to Fall 2029, so CSC 4161 waits for Spring 2030." },
-                "CSC 3100|1": { left: 5, at: { c3100: 0, r3100: 1, c3001: 1, c4160: 3, std: 4, c4161: 4 },
-                    live: "5 terms left. CSC 4160 still moves to Fall 2028, but it had float to spare, and CSC 4161 stays in Spring 2029." },
-                "CSC 3001|0": { left: 7, at: { c3100: 0, c4160: 1, c3001: 1, r3001: 2, std: 5, c4161: 6 },
-                    live: "7 terms left. CSC 3001 is retaken in Spring 2028 and nothing after it moves. The lost units push senior standing to Fall 2029, so CSC 4161 waits for Spring 2030." },
-                "CSC 3001|1": { left: 5, at: { c3100: 0, c4160: 1, c3001: 1, r3001: 2, std: 4, c4161: 4 },
-                    live: "5 terms left. With its units counted, failing CSC 3001 costs no time." },
-                "CSC 4161|0": { left: 7, at: { c3100: 0, c4160: 1, c3001: 1, std: 4, c4161: 4, r4161: 6 },
-                    live: "7 terms left. CSC 4161 is offered only in spring, so the retake is Spring 2030." },
-                "CSC 4161|1": { left: 7, at: { c3100: 0, c4160: 1, c3001: 1, std: 4, c4161: 4, r4161: 6 },
-                    live: "7 terms left. Counting the units does not help: CSC 4161 has zero float and runs only in spring." }
+            // position without motion, with or without GSAP
+            const place = (el, x, y, show) => {
+                if (GS) GS.set(el, { x, y: y || 0, autoAlpha: show === false ? 0 : 1 });
+                else { el.style.transform = `translate(${x}px, ${y || 0}px)`; el.style.visibility = show === false ? "hidden" : "visible"; }
             };
-            const NS = "http://www.w3.org/2000/svg";
-            const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-            const phone = matchMedia("(max-width: 560px)");
-            const still = matchMedia("(prefers-reduced-motion: reduce)");
-            let fail = "", geo, nodes = {}, edges, bar, labels = [], timer;
 
-            // Positions in (t, v): t runs along the terms, v across the two lanes; xy() maps them to the screen.
-            function layout() {
-                geo = phone.matches
-                    ? { across: false, w: 340, h: 452, step: 62, start: 18, lanes: [150, 278], axis: 94 }
-                    : { across: true, w: 640, h: 228, step: 640 / 7, start: 0, lanes: [52, 132], axis: 184 };
-                geo.xy = (t, v) => geo.across ? [t, v] : [v, t];
-                geo.mid = i => geo.start + (i + 0.5) * geo.step;
-                geo.half = n => { const a = (n.w || 76) / 2, b = 17; return geo.across ? { t: a, v: b } : { t: b, v: a }; };
+            const byId = {};
+            for (const n of G.nodes) byId[n.id] = n;
+            const PLANNED = D.planned, DONE = D.student.courses;
+            const inSet = new Set([...DONE, ...PLANNED]);
+            const EDGES = G.edges.filter(e => e.type === "prereq" && inSet.has(e.source) && inSet.has(e.target) && e.source !== e.target);
+            const ZERO = new Set(PLANNED.filter(c => D.floats[c] === 0));
+            const WHY = {
+                prerequisite: ["prerequisite", "waits for a prerequisite"],
+                standing: ["standing", "waits for senior standing"],
+                room: ["room", "moved to make room"],
+                earlier: ["earlier", "moved earlier"],
+            };
+            const BASE = D.base.terms;
+            const T = i => D.terms[i];
+            const sign = n => (n > 0 ? "+" : "−") + Math.abs(n);
+            const unit = n => Math.abs(n) === 1 ? "term" : "terms";
+            let fail = null, shown = BASE, lastFail = null, tl = null;
+
+            const state = () => fail
+                ? D.fails[fail][keep.checked ? "on" : "off"]
+                : { terms: BASE, at: D.base.at, moved: {}, failedAt: null, retakeAt: null };
+
+            // ---- words, all built from the exported outcome ----
+            function words(st) {
+                $("left").textContent = st.terms;
+                let live;
+                if (!fail) live = `${BASE} terms left, ${T(0)} to ${T(BASE - 1)}.`;
+                else {
+                    live = `${st.terms} terms left. ${fail} fails in ${T(st.failedAt)} and is retaken in ${T(st.retakeAt)}.`;
+                    if (!Object.keys(st.moved).length) live += " Nothing else moves.";
+                    if (keep.checked) live += " What-if: failed units still count.";
+                }
+                $("live").textContent = live;
+                $("moves").replaceChildren(...Object.entries(st.moved)
+                    .sort((a, b) => b[1].by - a[1].by || a[0].localeCompare(b[0]))
+                    .map(([c, m]) => {
+                        const li = document.createElement("li");
+                        const b = document.createElement("b");
+                        b.textContent = c;
+                        li.append(b, ` ${sign(m.by)} ${unit(m.by)}, ${WHY[m.why][1]}${m.blocker ? ` (${m.blocker})` : ""}`);
+                        return li;
+                    }));
+                // the float table points at the last course tried
+                const fmt = (n, delta) => n === 0 ? (delta ? "+0" : "0") : `${delta ? "+" : ""}${Math.abs(n)} ${unit(n)}`;
+                for (const tr of document.querySelectorAll("tr[data-course]")) tr.classList.toggle("mine", tr.dataset.course === fail);
+                const row = $("tryRow");
+                const listed = fail && document.querySelector(`tr[data-course="${fail}"]`);
+                row.hidden = !fail || Boolean(listed);
+                if (fail && !listed) {
+                    $("tryCode").textContent = `${fail}, your try`;
+                    $("tryFloat").textContent = fmt(D.floats[fail], false);
+                    $("tryOff").textContent = fmt(D.fails[fail].off.terms - BASE, true);
+                    $("tryOn").textContent = fmt(D.fails[fail].on.terms - BASE, true);
+                }
             }
 
-            function build() {
-                layout();
-                g.replaceChildren();
-                svg.setAttribute("viewBox", `0 0 ${geo.w} ${geo.h}`);
-                svg.style.width = "100%";
-                svg.style.maxWidth = geo.w + "px";
-                const defs = el("defs", {}, g);
-                const m = el("marker", { id: "demoArrow", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
-                el("path", { d: "M0 0L10 5L0 10z", style: "fill: var(--muted)" }, m);
-                for (let i = 0; i <= 7; i++) {
-                    const t = geo.start + i * geo.step;
-                    const [x1, y1] = geo.xy(t, geo.across ? 4 : geo.axis);
-                    const [x2, y2] = geo.xy(t, geo.across ? geo.axis : geo.w);
-                    el("line", { class: "div", x1, y1, x2, y2 }, g);
-                }
-                const [ax1, ay1] = geo.xy(geo.start, geo.axis), [ax2, ay2] = geo.xy(geo.start + 7 * geo.step, geo.axis);
-                el("line", { class: "axis", x1: ax1, y1: ay1, x2: ax2, y2: ay2 }, g);
-                bar = el("rect", geo.across
-                    ? { class: "bar", x: 0, y: geo.axis - 2, width: 7 * geo.step, height: 4 }
-                    : { class: "bar", x: geo.axis - 2, y: geo.start, width: 4, height: 7 * geo.step }, g);
-                labels = TERMS.map((name, i) => {
-                    const [season, year] = name.split(" ");
-                    if (geo.across) {
-                        const t = el("text", { class: "term", x: geo.mid(i), y: geo.axis + 22, "text-anchor": "middle" }, g);
-                        el("tspan", { x: geo.mid(i), dy: 0 }, t).textContent = season;
-                        el("tspan", { x: geo.mid(i), dy: 16 }, t).textContent = year;
-                        return t;
+            function look(c, st) {
+                if (st.moved[c]) return { cls: "w-" + st.moved[c].why, sub: `${sign(st.moved[c].by)} ${WHY[st.moved[c].why][0]}` };
+                if (c === fail) return { cls: "retake", sub: "retake" };
+                return { cls: "open", sub: "" };
+            }
+
+            // ---- phone: the plan as a term list ----
+            let order = [...PLANNED];
+            function list(st) {
+                const ol = document.createElement("ol");
+                const group = (title, last) => {
+                    const li = document.createElement("li");
+                    const h = document.createElement("h3");
+                    h.textContent = title;
+                    if (last) h.className = "last";
+                    const row = document.createElement("div");
+                    row.className = "row";
+                    li.append(h, row);
+                    ol.append(li);
+                    return row;
+                };
+                const done = group("Completed");
+                for (const c of DONE) done.append(Object.assign(document.createElement("span"), { className: "c done", textContent: c }));
+                for (let k = 0; k < st.terms; k++) {
+                    const row = group(T(k), k === st.terms - 1);
+                    if (fail && st.failedAt === k) {
+                        const g = Object.assign(document.createElement("span"), { className: "c failed", textContent: fail });
+                        g.append(Object.assign(document.createElement("small"), { textContent: "failed" }));
+                        const f = Object.assign(document.createElement("span"), { className: "stamp small" });
+                        f.append(Object.assign(document.createElement("span"), { className: "ink", textContent: "F" }));
+                        f.setAttribute("aria-hidden", "true");
+                        g.append(f);
+                        row.append(g);
                     }
-                    const t = el("text", { class: "term", x: 0, y: geo.mid(i) + 5 }, g);
-                    t.textContent = name;
-                    return t;
-                });
-                edges = el("g", { class: "edges" }, g);
-                nodes = {};
-                for (const n of NODES) {
-                    const h = geo.half(n), w = n.w || 76;
-                    const node = el("g", { class: "gnode " + n.kind }, g);
-                    if (n.crit) el("rect", { class: "halo", x: -w / 2 - 4, y: -21, width: w + 8, height: 42, rx: 7 }, node);
-                    el("rect", { class: "box", x: -w / 2, y: -17, width: w, height: 34, rx: 5 }, node);
-                    const t = el("text", { class: "code", x: 0, y: 5, "text-anchor": "middle" }, node);
-                    t.textContent = n.label;
-                    const nt = el("text", { class: "note", x: 0, y: 34, "text-anchor": "middle" }, node);
-                    nt.textContent = "Failed";
-                    nodes[n.id] = { n, node, h };
-                }
-                apply(false);
-            }
-
-            const state = () => STATES[fail + "|" + (keep.checked ? 1 : 0)];
-            const live = (code, st) => ("r" + code) in st.at ? "r" + code : "c" + code;   // the attempt that passes
-            function place(id, st) { const { n } = nodes[id]; return { t: geo.mid(st.at[id]), v: geo.lanes[n.lane] }; }
-
-            function drawEdges(st) {
-                edges.replaceChildren();
-                const path = pts => el("path", { d: "M" + pts.map(p => geo.xy(p[0], p[1]).join(" ")).join("L"), "marker-end": "url(#demoArrow)" }, edges);
-                const a3100 = live("3100", st), a3001 = live("3001", st), a4161 = live("4161", st);
-                // lane 0: CSC 3100 -> CSC 4160 -> CSC 4161. When a failed attempt sits in between,
-                // the arrow goes over it instead of through it.
-                for (const [a, b] of [[a3100, "c4160"], ["c4160", a4161]]) {
-                    const pa = place(a, st), pb = place(b, st);
-                    const blocked = Object.keys(st.at).some(id => id !== a && id !== b && nodes[id].n.lane === 0
-                        && st.at[id] > st.at[a] && st.at[id] < st.at[b]);
-                    if (blocked) {
-                        const over = pa.v - nodes[a].h.v - 12;
-                        path([[pa.t, pa.v - nodes[a].h.v], [pa.t, over], [pb.t, over], [pb.t, pb.v - nodes[b].h.v - 4]]);
-                    } else {
-                        path([[pa.t + nodes[a].h.t, pa.v], [pb.t - nodes[b].h.t - 4, pb.v]]);
+                    for (const c of order.filter(c => st.at[c] === k)) {
+                        const b = document.createElement("button");
+                        const lk = look(c, st);
+                        b.type = "button";
+                        b.className = "c " + lk.cls + (ZERO.has(c) ? " crit" : "");
+                        b.dataset.course = c;
+                        b.setAttribute("aria-pressed", String(c === fail));
+                        b.textContent = c;
+                        if (lk.sub) b.append(Object.assign(document.createElement("small"), { textContent: lk.sub }));
+                        row.append(b);
                     }
                 }
-                // lane 1 into CSC 4161, on two separate tracks between the lanes
-                const tgt = place(a4161, st), th = nodes[a4161].h;
-                const end = tgt.v + th.v + 8;                       // just outside the gold outline
-                const mid = (end + geo.lanes[1] - nodes.std.h.v) / 2;
-                [[a3001, -0.55, mid - 6], ["std", 0, mid + 6]].forEach(([id, off, track]) => {
-                    const p = place(id, st), sv = p.v - nodes[id].h.v, tt = tgt.t + off * th.t;
-                    path(p.t === tt ? [[p.t, sv], [tt, end]] : [[p.t, sv], [p.t, track], [tt, track], [tt, end]]);
+                $("tl").replaceChildren(ol);
+            }
+
+            // ---- desktop: Cytoscape on the sheet ----
+            let cy = null, rank = {}, heads = [], rules = [];
+            const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+            const FONT = '"Source Sans 3", "Trebuchet MS", sans-serif';
+            const lines = l => String(l).split("\n");
+            const nodeW = n => Math.round(Math.max(...lines(n.data("label")).map(s => s.length)) * 7.6 + 24);
+            const nodeH = n => lines(n.data("label")).length > 1 ? 44 : 28;
+            const ROW = 56, PAD = 16, HEAD = 36;
+
+            function initGraph() {
+                if (cy) return true;
+                if (!window.cytoscape || !window.cytoscapeDagre) return false;
+                cytoscape.use(cytoscapeDagre);
+                const els = [];
+                for (const c of DONE) els.push({ data: { id: c, label: c }, classes: "done" });
+                for (const c of PLANNED) els.push({ data: { id: c, label: c }, classes: "open" + (ZERO.has(c) ? " crit" : "") });
+                for (const e of EDGES) els.push({ data: { id: e.source + ">" + e.target, source: e.source, target: e.target } });
+                const ink = css("--ink"), paper = css("--paper"), paper2 = css("--paper-2");
+                cy = cytoscape({
+                    container: $("cy"), elements: els,
+                    userZoomingEnabled: false, userPanningEnabled: false, boxSelectionEnabled: false,
+                    autoungrabify: true, autounselectify: true,
+                    style: [
+                        { selector: "node", style: {
+                            "label": "data(label)", "font-size": 14, "font-weight": 600, "font-family": FONT,
+                            "text-wrap": "wrap", "text-valign": "center", "text-halign": "center", "line-height": 1.25,
+                            "shape": "round-rectangle", "corner-radius": 4, "width": nodeW, "height": nodeH,
+                            "background-color": paper, "border-width": 1, "border-color": ink, "color": ink } },
+                        { selector: "node.done", style: { "background-color": paper2, "border-width": 0 } },
+                        // zero float: the planner's gold halo around the box (index.html, node.critical)
+                        { selector: "node.crit", style: { "underlay-color": css("--gold"), "underlay-opacity": 0.55, "underlay-padding": 3, "underlay-shape": "round-rectangle" } },
+                        { selector: "node.failed", style: { "border-width": 2, "border-color": css("--bad"), "underlay-opacity": 0 } },
+                        { selector: "node.w-prerequisite", style: { "background-color": paper2, "border-width": 1.5, "border-style": "dashed" } },
+                        { selector: "node.w-standing", style: { "background-color": paper2, "border-width": 4, "border-style": "double" } },
+                        { selector: "node.w-room", style: { "border-width": 1.5, "border-style": "dotted" } },
+                        { selector: "node.w-earlier", style: { "border-width": 1.5 } },
+                        { selector: "edge", style: {
+                            "width": 1, "line-color": css("--edge"), "target-arrow-color": css("--edge"),
+                            "target-arrow-shape": "triangle", "arrow-scale": 0.8,
+                            "curve-style": "taxi", "taxi-direction": "rightward", "taxi-turn": "50%" } },
+                    ],
                 });
-            }
-
-            function describe(st) {
-                const parts = [];
-                const name = { c3100: "CSC 3100", r3100: "CSC 3100 retaken", c4160: "CSC 4160", c4161: "CSC 4161", r4161: "CSC 4161 retaken", c3001: "CSC 3001", r3001: "CSC 3001 retaken", std: "senior standing from" };
-                for (const id in st.at) {
-                    const failed = fail && id === "c" + CODE[fail];
-                    parts.push(`${name[id]}${failed ? " failed" : ""} ${id === "std" ? "" : "in "}${TERMS[st.at[id]]}`);
+                cy.layout({ name: "dagre", rankDir: "LR", nodeSep: 12, rankSep: 40, animate: false, fit: false }).run();
+                cy.nodes().forEach(n => { rank[n.id()] = n.position("y"); });
+                order = [...PLANNED].sort((a, b) => rank[a] - rank[b]);
+                cy.add({ data: { id: "__failed", label: "" }, classes: "failed" });
+                cy.zoom(1);
+                cy.pan({ x: 0, y: 0 });
+                // the sheet is as tall as the fullest column over every exported outcome
+                let most = DONE.length;
+                for (const o of [{ at: D.base.at, failedAt: null }, ...PLANNED.flatMap(c => [D.fails[c].off, D.fails[c].on])]) {
+                    const per = {};
+                    for (const c of PLANNED) per[o.at[c]] = (per[o.at[c]] || 0) + 1;
+                    if (o.failedAt !== null) per[o.failedAt] = (per[o.failedAt] || 0) + 1;
+                    most = Math.max(most, ...Object.values(per));
                 }
-                return parts.join(", ") + ".";
+                $("cy").style.height = (2 * PAD + most * ROW) + "px";
+                $("hit").style.height = $("cy").style.height;
+                cy.resize();
+                heads = ["Completed", ...D.terms].map(name => {
+                    const s = document.createElement("span");
+                    s.textContent = name;
+                    $("cols").append(s);
+                    return s;
+                });
+                rules = D.terms.map(() => { const r = document.createElement("i"); $("lines").append(r); return r; });
+                for (const c of PLANNED) {
+                    const b = document.createElement("button");
+                    b.type = "button";
+                    b.dataset.course = c;
+                    $("hit").append(b);
+                }
+                return true;
             }
 
-            function apply(animate) {
+            // Completed is a narrow column; the term columns share the rest, so a longer plan
+            // squeezes every column and the new ones push in from the right.
+            function columns(width, n) {
+                const u = width / (0.75 + n);
+                return { x: k => k === 0 ? 0.375 * u : 0.75 * u + (k - 0.5) * u, edge: k => 0.75 * u + (k - 1) * u };
+            }
+
+            // Lay the plan out; with a timeline, add the moves to it (columns in from the right,
+            // courses to their new columns), all starting at time 0.
+            function placeGraph(st, tlm) {
+                const W = $("cy").clientWidth, n = st.terms, geo = columns(W, n), off = W + 48;
+                let entering = 0;
+                const put = (el, x, on, wasOn) => {
+                    if (!tlm) return place(el, x, 0, on);
+                    if (on && !wasOn && Number(GS.getProperty(el, "opacity")) === 0) tlm.fromTo(el, { x: off, autoAlpha: 0 }, { x, autoAlpha: 1, duration: 0.48, ease: MOVE }, 0.06 * entering++);
+                    else if (!on && wasOn) tlm.to(el, { x: off, autoAlpha: 0, duration: 0.3, ease: OUT }, 0);
+                    else tlm.to(el, { x, autoAlpha: on ? 1 : 0, duration: 0.48, ease: MOVE }, 0);
+                };
+                heads.forEach((s, k) => {
+                    s.classList.toggle("last", k === n);
+                    put(s, k <= n ? geo.x(k) - s.offsetWidth / 2 : off, k <= n, k <= shown);
+                });
+                entering = 0;
+                rules.forEach((r, i) => put(r, i + 1 <= n ? geo.edge(i + 1) : off, i + 1 <= n, i + 1 <= shown));
+
+                // who sits in which column, in dagre order
+                const col = {};
+                const add = (id, k, key) => (col[k] = col[k] || []).push({ id, key });
+                DONE.forEach(c => add(c, 0, rank[c]));
+                PLANNED.forEach(c => add(c, st.at[c] + 1, rank[c]));
+                if (fail) add("__failed", st.failedAt + 1, rank[fail] - 0.5);
+                const pos = {};
+                for (const k in col) col[k].sort((a, b) => a.key - b.key).forEach((e, i) => { pos[e.id] = { x: geo.x(Number(k)), y: PAD + ROW / 2 + i * ROW }; });
+
+                const ghost = cy.getElementById("__failed");
+                const ghostWas = ghost.style("display") === "element";
+                for (const c of PLANNED) {
+                    const nd = cy.getElementById(c), lk = look(c, st);
+                    nd.classes(lk.cls + (ZERO.has(c) ? " crit" : ""));
+                    nd.data("label", lk.sub ? c + "\n" + lk.sub : c);
+                }
+                cy.nodes().stop(true);
+                if (fail) {
+                    ghost.data("label", fail + "\nfailed");
+                    ghost.style({ display: "element", opacity: 1 });
+                } else if (tlm && ghostWas) {
+                    // undo: the failed box fades out with its F
+                    ghost.animate({ style: { opacity: 0 } }, { duration: 120, easing: "cubic-bezier(0.23, 1, 0.32, 1)", complete: () => ghost.style("display", "none") });
+                } else ghost.style("display", "none");
+                for (const id in pos) {
+                    const nd = cy.getElementById(id);
+                    // the courses move in the same frame and on the same curve as the buttons riding on them;
+                    // the failed box glides only when it is the same failure (the toggle), a new one lands where it is
+                    const glide = tlm && (id !== "__failed" || (ghostWas && fail === lastFail));
+                    if (glide) nd.animate({ position: pos[id] }, { duration: 480, easing: "cubic-bezier(0.77, 0, 0.175, 1)" });
+                    else nd.position(pos[id]);
+                }
+                // the real buttons ride on the nodes
+                for (const b of $("hit").children) {
+                    const c = b.dataset.course, nd = cy.getElementById(c), p = pos[c];
+                    const w = nd.width() + 2, h = nd.height() + 2;
+                    b.style.width = w + "px";
+                    b.style.height = h + "px";
+                    if (tlm) tlm.to(b, { x: p.x - w / 2, y: p.y - h / 2, duration: 0.48, ease: MOVE }, 0);
+                    else place(b, p.x - w / 2, p.y - h / 2);
+                    const m = st.moved[c], lk = look(c, st);
+                    b.setAttribute("aria-pressed", String(c === fail));
+                    b.setAttribute("aria-label", `${c}${byId[c] && byId[c].title ? ", " + byId[c].title : ""}, ${T(st.at[c])}`
+                        + (m ? `, ${sign(m.by)} ${unit(m.by)}, ${WHY[m.why][1]}` : lk.sub ? ", " + lk.sub : "")
+                        + (ZERO.has(c) ? ", zero float" : ""));
+                }
+                return fail ? pos.__failed : null;
+            }
+
+            // ---- the numeral, in both printings ----
+            const nums = [...stage.querySelectorAll(".num")];
+            // tlm: the event's timeline, or null to set the end state. fade: reduced motion, opacity only.
+            function swapDigit(value, tlm, back, fade) {
+                for (const num of nums) {
+                    const spans = [...num.querySelectorAll(".d")];
+                    const cur = spans.pop();
+                    for (const s of spans) {                                // an interrupted swap's outgoing digit
+                        if (tlm) tlm.to(s, { autoAlpha: 0, duration: 0.12, ease: OUT, onComplete: () => s.remove() }, 0);
+                        else s.remove();
+                    }
+                    if (!tlm) {
+                        cur.textContent = value;
+                        if (GS) GS.set(cur, { yPercent: 0, scale: 1, autoAlpha: 1 });
+                        continue;
+                    }
+                    if (cur.textContent === String(value)) {              // interrupted on its way in: finish arriving
+                        tlm.to(cur, { yPercent: 0, scale: 1, autoAlpha: 1, duration: fade ? 0.15 : 0.38, ease: fade ? EASE : OUT }, 0);
+                        continue;
+                    }
+                    const next = Object.assign(document.createElement("span"), { className: "d", textContent: value });
+                    num.append(next);
+                    if (fade) {
+                        tlm.to(cur, { autoAlpha: 0, duration: 0.15, ease: EASE }, 0);
+                        tlm.fromTo(next, { yPercent: 0, scale: 1, autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15, ease: EASE }, 0);
+                        continue;
+                    }
+                    const dir = back ? -1 : 1;                              // undo runs the swap the other way
+                    tlm.to(cur, { yPercent: -16 * dir, autoAlpha: 0, duration: 0.18, ease: OUT }, 0);
+                    tlm.fromTo(next, { yPercent: 16 * dir, scale: 1.06, autoAlpha: 0 },
+                        { yPercent: 0, scale: 1, autoAlpha: 1, duration: 0.38, ease: OUT }, 0.1);
+                }
+            }
+
+            // the tint printing shows only on the sheet
+            function clipTint() {
+                const h = stage.getBoundingClientRect(), s = $("sheet").getBoundingClientRect();
+                $("tintLayer").style.clipPath = `inset(${s.top - h.top}px ${h.right - s.right}px ${h.bottom - s.bottom}px ${s.left - h.left}px)`;
+            }
+
+            // ---- one event, one timeline ----
+            function update(animate) {
                 const st = state();
-                for (const id in nodes) {
-                    const on = id in st.at;
-                    nodes[id].node.classList.toggle("gone", !on);
-                    nodes[id].node.classList.toggle("failed", Boolean(fail) && id === "c" + CODE[fail]);
-                    if (!on) continue;
-                    const p = place(id, st), [x, y] = geo.xy(p.t, p.v);
-                    nodes[id].node.style.transform = `translate(${x}px, ${y}px)`;
+                words(st);
+                list(st);
+                // interrupt: stop the last move where it is; every tween below starts from the current value
+                if (tl) tl.kill();
+                if (GS) GS.set($("sheet"), { y: 0 });                       // a jolt cut short would leave the sheet 1 to 2px down
+                const fade = Boolean(animate && GS && reduce.matches);      // reduced motion: the digit crossfades, nothing moves
+                tl = animate && GS ? GS.timeline() : null;
+                const mt = fade ? null : tl;                                // the timeline for movement
+                const stamp = $("stamp");
+                const ghost = wide.matches && initGraph() ? placeGraph(st, mt) : null;
+                if (ghost && GS) {
+                    const xy = { x: ghost.x - 24, y: ghost.y + HEAD - 44 };
+                    if (mt && fail !== lastFail) {
+                        // the stamp is the cause: it lands, and the sheet takes the hit
+                        mt.fromTo(stamp, { ...xy, scale: 1.4, rotation: -20, autoAlpha: 0 },
+                            { scale: 1, rotation: -12, autoAlpha: 1, duration: 0.16, ease: OUT }, 0);
+                        mt.fromTo($("sheet"), { y: 0 }, { y: 2, duration: 0.05, ease: "power1.out", yoyo: true, repeat: 1 }, 0.16);
+                    } else if (mt) {
+                        // same failure, columns re-spaced (the toggle): the F rides with its box
+                        mt.to(stamp, { ...xy, scale: 1, rotation: -12, autoAlpha: 1, duration: 0.48, ease: MOVE }, 0);
+                    } else GS.set(stamp, { ...xy, scale: 1, rotation: -12, autoAlpha: 1 });
+                } else if (GS) {
+                    if (mt) mt.to(stamp, { autoAlpha: 0, duration: 0.12, ease: OUT }, 0);
+                    else GS.set(stamp, { autoAlpha: 0 });
                 }
-                bar.style.transform = geo.across ? `scaleX(${st.left / 7})` : `scaleY(${st.left / 7})`;
-                labels.forEach((t, i) => t.classList.toggle("last", i === st.left - 1));
-                document.getElementById("demoLeft").textContent = st.left;
-                document.getElementById("demoDesc").textContent = describe(st);
-                document.getElementById("demoLive").textContent = st.live;
-                clearTimeout(timer);
-                if (animate && !still.matches) {
-                    edges.style.opacity = 0;
-                    timer = setTimeout(() => { drawEdges(st); edges.style.opacity = 1; }, 480);
-                } else {
-                    drawEdges(st);
-                    edges.style.opacity = 1;
-                }
+                // the numeral: out and in, and shoved left by each extra term column
+                const shove = -Math.max(0, st.terms - BASE) * 3.2 + "vw";
+                if (mt) mt.to(nums, { x: shove, duration: 0.48, ease: MOVE }, 0);
+                else if (GS) GS.set(nums, { x: shove });
+                swapDigit(st.terms, tl, st.terms < shown, fade);
+                shown = st.terms;
+                lastFail = fail;
+                clipTint();
             }
 
-            for (const r of document.querySelectorAll('input[name="fail"]')) {
-                r.addEventListener("change", () => { fail = r.value; apply(true); });
+            function choose(c) {
+                if (!c || !PLANNED.includes(c)) return;
+                fail = fail === c ? null : c;
+                update(true);
             }
-            keep.addEventListener("change", () => apply(true));
-            phone.addEventListener("change", build);
-            fail = (document.querySelector('input[name="fail"]:checked') || { value: "" }).value;   // a restored form keeps its choice
-            build();
+            stage.addEventListener("click", e => {
+                const b = e.target.closest("button[data-course]");
+                if (b) choose(b.dataset.course);
+            });
+            keep.addEventListener("change", () => update(true));
+            undo.addEventListener("click", () => { fail = null; keep.checked = false; update(true); });
+            wide.addEventListener("change", () => update(false));
+            // re-lay the graph only when the width changes; height changes (the moves list) only re-clip
+            // a new width re-lays everything at its end state; a new height (the moves list, the font swap)
+            // moves every opener below, so the scroll ranges are measured again
+            let lastW = 0, lastH = 0, refreshT = 0;
+            const remeasure = () => { if (window.ScrollTrigger) { clearTimeout(refreshT); refreshT = setTimeout(() => ScrollTrigger.refresh(), 200); } };
+            new ResizeObserver(() => {
+                const w = $("sheet").clientWidth, h = stage.offsetHeight;
+                if (w !== lastW) { lastW = w; if (wide.matches && cy) { if (tl) tl.kill(); tl = null; update(false); } }
+                if (h !== lastH) { lastH = h; remeasure(); }
+                clipTint();
+            }).observe(stage);
+            if (!window.cytoscape || !window.cytoscapeDagre) stage.classList.add("no-graph");   // offline: the term list at every width
+
+            update(false);
+            if (document.fonts) document.fonts.ready.then(() => { if (!tl || !tl.isActive()) update(false); remeasure(); });
+
+            // ---- once, on load: the numeral rises into its crop. On scroll: the openers drift. ----
+            const show = () => document.documentElement.classList.remove("numhide");
+            if (GS) {
+                const mm = GS.matchMedia();
+                mm.add("(prefers-reduced-motion: no-preference)", () => {
+                    // the wrappers rise (y), the shove moves them sideways (x), the swap animates the digits inside
+                    let rise = null;
+                    const face = document.fonts ? document.fonts.load('900 1em "Barlow Condensed"') : Promise.resolve();
+                    Promise.race([face, new Promise(r => setTimeout(r, 1500))]).catch(() => { }).then(() => {
+                        rise = GS.fromTo(nums, { yPercent: 10, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.7, ease: OUT });
+                        show();
+                    });
+                    if (window.ScrollTrigger) {
+                        GS.registerPlugin(ScrollTrigger);
+                        for (const code of document.querySelectorAll(".opener .code")) {
+                            GS.fromTo(code, { xPercent: 4 }, { xPercent: -4, ease: "none",
+                                scrollTrigger: { trigger: code.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
+                        }
+                    }
+                    return () => { if (rise) rise.kill(); GS.set(nums, { yPercent: 0, autoAlpha: 1 }); show(); };
+                });
+                mm.add("(prefers-reduced-motion: reduce)", show);
+            } else show();
         })();
     </script>
 </body>
