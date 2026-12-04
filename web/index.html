@@ -17,24 +17,30 @@
             font-style: normal;
             font-display: swap;
         }
+        /* Barlow Condensed: display type for the header and the sign-in / setup screens only, never the graph or panel. */
+        @font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+        @font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+        @font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-latin-900-normal.woff2") format("woff2"); font-weight: 900; font-display: swap; }
 
-        /* Course Planner: a department flowchart sheet. Quiet paper chrome, Poly Green as the
-           one accent, Cal Poly gold only for the critical path, course codes always in mono. */
+        /* Course Planner: a department flowchart sheet, printed in the about page's two inks. Quiet paper chrome, Poly Green as the
+           one accent, Cal Poly gold only for the critical path, course codes always in mono.
+           Poster treatment (display type, grain) is limited to the header and the sign-in screens;
+           the graph, the panel and every list stay plain paper. All text is 4.5:1 or better. */
         :root {
-            --page: #f7f6f2;      /* page background, paper */
-            --surface: #ffffff;   /* side panel, cards, inputs */
-            --raised: #efede8;    /* hover, code tags, callouts */
+            --page: #f2ebdb;      /* page background, cream paper */
+            --surface: #f2ebdb;   /* side panel, cards, inputs: the same paper */
+            --raised: #e6dcc4;    /* hover, chips, callouts: one pass of tint */
             --text: #1f1d1a;      /* primary text */
             --text-2: #55514a;    /* secondary text */
             --muted: #6b665d;     /* meta and captions */
-            --line: rgba(31, 29, 26, 0.10);
-            --line-strong: rgba(31, 29, 26, 0.18);
+            --line: rgba(21, 71, 52, 0.14);
+            --line-strong: rgba(21, 71, 52, 0.28);
 
             --green: #154734;     /* Poly Green: the accent */
             --green-hover: #0f3527;
             --green-tint: #e3eee8;
             --gold: #bd8b13;      /* critical path, lines only, never text */
-            --on-accent: #fdfcf9; /* text on Poly Green */
+            --on-accent: #f2ebdb; /* text on Poly Green, 8.9:1 */
             --green-underline: rgba(21, 71, 52, 0.35);
             --code-bg: rgba(21, 71, 52, 0.07);
             --code-bg-hover: rgba(21, 71, 52, 0.14);
@@ -46,9 +52,9 @@
             --check-fill: #f6e9c9;
             --check-line: #c9a048;
             --check-text: #6b4a00;
-            --locked-fill: #eeece7;
+            --locked-fill: #e6dcc4;
             --locked-line: #d6d2c9;
-            --locked-text: #8f8a80;
+            --locked-text: #55514a;   /* 5.8:1 on the locked fill */
             --edge: #c8c4bb;
 
             --ok: #154734;
@@ -58,6 +64,8 @@
             /* One family for everything; figures line up through tabular-nums, not a monospace face.
                Trebuchet MS is Cal Poly's listed fallback for Source Sans. */
             --sans: "Source Sans 3", "Trebuchet MS", system-ui, sans-serif;
+            --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+            --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.28 0 0 0 0 0.2 0 0 0 0.17 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
 
             --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
@@ -79,8 +87,8 @@
         a { color: var(--green); cursor: pointer; text-decoration: underline; text-decoration-color: var(--green-underline); text-underline-offset: 2px; }
         a:hover { text-decoration-color: currentColor; }
         h1 { font: 600 28px/36px var(--sans); margin: 0 0 24px; text-wrap: balance; }
-        h2 { font-size: 13px; font-weight: 500; color: var(--text-2); margin: 0 0 8px; }
-        h4 { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted); margin: 0 0 4px; }
+        h2 { font-size: 15px; font-weight: 600; color: var(--green); margin: 0 0 8px; }
+        h4 { font-size: 13px; line-height: 16px; font-weight: 500; color: var(--muted); margin: 0 0 4px; }
 
         .grey { color: var(--muted); }
         .ok { color: var(--ok); }
@@ -118,17 +126,15 @@
             min-width: 0;
             transition: border-color 140ms var(--ease);
         }
-        input::placeholder { color: var(--muted); opacity: 0.8; }
+        input::placeholder { color: var(--muted); opacity: 1; }
         select {
             appearance: none;
             padding-right: 28px;
-            /* a small caret drawn from two gradients, so it takes the muted token */
+            /* a small caret, drawn as an SVG in the muted colour */
             background-color: var(--surface);
-            background-image:
-                linear-gradient(45deg, transparent 50%, var(--muted) 50%),
-                linear-gradient(135deg, var(--muted) 50%, transparent 50%);
-            background-position: calc(100% - 16px) 50%, calc(100% - 12px) 50%;
-            background-size: 4px 4px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M.5.5l3.5 3.5 3.5-3.5' fill='none' stroke='%236b665d' stroke-width='1.2'/%3E%3C/svg%3E");
+            background-position: calc(100% - 12px) 50%;
+            background-size: 8px 5px;
             background-repeat: no-repeat;
             cursor: pointer;
         }
@@ -144,7 +150,7 @@
         /* ---- course codes: the signature, a stamped code tag ---- */
         a[data-go], .code {
             font-family: var(--sans);
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             line-height: 20px;
             font-variant-numeric: tabular-nums;
@@ -157,7 +163,7 @@
             transition: background-color 140ms var(--ease);
         }
         a[data-go]:hover { background: var(--code-bg-hover); }
-        .code.off { background: var(--raised); color: var(--muted); }
+        .code.off { background: var(--raised); color: var(--text-2); }
 
         /* ---- header ---- */
         #top {
@@ -167,14 +173,14 @@
             gap: 8px 16px;
             min-height: 56px;
             padding: 12px 20px;
-            background: var(--page);
-            border-bottom: 1px solid var(--line);
+            background: var(--page) var(--grain);
+            border-bottom: 3px solid var(--green);
         }
-        #top .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; color: var(--green); margin-right: 16px; }
+        #top .brand { display: inline-flex; align-items: center; gap: 8px; font: 800 22px/1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; color: var(--green); margin-right: 16px; }
         #top .brand svg { display: block; }
         #top .spacer { flex: 1; }
-        #top a.nav { color: var(--text-2); font-weight: 500; text-decoration: none; margin-right: 8px; }
-        #top a.nav:hover { color: var(--text); text-decoration: underline; }
+        #top a.nav { color: var(--green); font: 700 20px/1 var(--display); text-decoration: none; margin-right: 8px; }
+        #top a.nav:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
         #top label { display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); }
         #top .account { color: var(--text-2); white-space: nowrap; }
         #top .account #accountName { color: var(--text); font-weight: 500; }
@@ -211,19 +217,17 @@
             min-height: 0;
             /* graph paper, the flowchart sheet the graph is drawn on */
             background-color: var(--page);
-            background-image:
-                linear-gradient(var(--grid-line) 1px, transparent 1px),
-                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%231f1d1a' stroke-opacity='.06'/%3E%3C/svg%3E");
             background-size: 24px 24px;
             background-position: -1px -1px;
         }
         #cy { position: absolute; inset: 0; }
 
         /* ---- side panel ---- */
-        #side { overflow-y: auto; padding: 20px 20px 40px; background: var(--surface); border-left: 1px solid var(--line); }
+        #side { overflow-y: auto; padding: 20px 20px 40px; background: var(--surface); border-left: 1px solid var(--line-strong); }
         #mine { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 20px; }
         #mine .row { display: flex; gap: 8px; align-items: flex-end; margin-bottom: 12px; }
-        #mine .row label { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 16px; color: var(--muted); min-width: 0; }
+        #mine .row label { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 16px; color: var(--muted); min-width: 0; }
         #mine .row select { width: 100%; font-size: 14px; color: var(--text); }
         #addCourse { flex: 1; min-width: 120px; }
         #myList { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -238,7 +242,7 @@
             border-radius: 4px;
             background: var(--raised);
             font-family: var(--sans);
-            font-size: 12px;
+            font-size: 14px;
             font-variant-numeric: tabular-nums;
             color: var(--text);
         }
@@ -249,7 +253,7 @@
             border: 0;
             border-radius: 4px;
             background: none;
-            color: var(--muted);
+            color: var(--text-2);
             font-family: var(--sans);
             font-size: 14px;
             line-height: 1;
@@ -297,7 +301,7 @@
         ul.courses li { padding: 8px 0 8px 12px; border-left: 2px solid transparent; }
         ul.courses li + li { border-top: 1px solid var(--line); }
         ul.courses li.crit { border-left-color: var(--gold); }
-        ul.courses li .grey { display: block; margin-top: 4px; font-size: 12px; line-height: 16px; }
+        ul.courses li .grey { display: block; margin-top: 4px; font-size: 13px; line-height: 16px; }
 
         #panel ul:not([class]) { padding-left: 20px; }
 
@@ -305,8 +309,8 @@
         #panel ul.tree { list-style: none; margin: 4px 0 0; padding: 0 0 0 12px; border-left: 1px solid var(--line-strong); }
         #panel > ul.tree { border-left: 0; padding-left: 0; margin-bottom: 20px; }
         ul.tree li { margin: 4px 0; }
-        .op { font-size: 12px; font-weight: 500; color: var(--muted); }
-        .mark { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; font-size: 12px; }
+        .op { font-size: 13px; font-weight: 500; color: var(--muted); }
+        .mark { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; font-size: 13px; }
         .mark::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
         /* progress list */
@@ -316,7 +320,7 @@
 
         /* ---- plan: a term ledger ---- */
         .plan-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 8px 0 16px; }
-        .plan-controls label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 16px; color: var(--muted); }
+        .plan-controls label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 16px; color: var(--muted); }
         .plan-controls label.check { flex-direction: row; align-items: center; gap: 8px; height: 32px; font-size: 14px; color: var(--text); }
         .plan-controls select, .plan-controls input { color: var(--text); font-size: 14px; }
         #panel input#planCap { width: 64px; }
@@ -325,27 +329,41 @@
         .callout .reset { margin-left: 8px; }
         .term { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
         .term-head { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 12px; background: var(--page); font-weight: 500; }
-        .term-head .fig { font-size: 12px; font-weight: 400; color: var(--muted); }
+        .term-head .fig { font-size: 13px; font-weight: 400; color: var(--muted); }
         .term-bar { height: 2px; background: var(--line); }
         .term-bar i { display: block; height: 100%; background: var(--green); }
         ul.term-list { list-style: none; margin: 0; padding: 4px 12px; }
         ul.term-list li { display: flex; align-items: baseline; gap: 8px; min-height: 32px; padding: 8px 0; }
         ul.term-list li + li { border-top: 1px solid var(--line); }
-        ul.term-list .flags { font-size: 12px; color: var(--muted); }
-        ul.term-list .tail { margin-left: auto; display: inline-flex; gap: 8px; align-items: baseline; font-size: 12px; white-space: nowrap; }
+        ul.term-list .flags { font-size: 13px; color: var(--muted); }
+        ul.term-list .tail { margin-left: auto; display: inline-flex; gap: 8px; align-items: baseline; font-size: 13px; white-space: nowrap; }
         ul.term-list .u { font-family: var(--sans); color: var(--muted); min-width: 16px; text-align: right; font-variant-numeric: tabular-nums; }
-        .note { font-size: 12px; line-height: 16px; color: var(--muted); }
+        .note { font-size: 13px; line-height: 16px; color: var(--muted); }
 
         /* ---- sign in / setup ---- */
-        #gate { position: fixed; inset: 0; z-index: 10; background: var(--page); overflow-y: auto; padding: 64px 16px; }
-        #gate .brand { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 15px; color: var(--green); margin: 0 0 24px; }
+        #gate { position: fixed; inset: 0; z-index: 10; background: var(--page) var(--grain); overflow-y: auto; padding: 64px 16px; }
+        #gate .brand { display: flex; align-items: center; justify-content: center; gap: 8px; font: 800 22px/1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; color: var(--green); margin: 0 0 24px; }
         #gateCard {
             max-width: 420px;
             margin: 0 auto;
             padding: 32px;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 14px;
+            background: var(--surface);         /* a solid sheet: no grain under the form */
+            border: 0;
+            border-top: 3px solid var(--green);
+            border-radius: 0;
+            position: relative;
+        }
+        /* Sign in, and the account screen: the heading is the poster type */
+        #gateCard > h1:first-child { font: 900 clamp(56px, 9vw, 96px)/0.9 var(--display); text-transform: uppercase; color: var(--green); margin: 0 0 24px; overflow-wrap: anywhere; }
+        /* Wizard: step titles in display type, and the current step as a giant numeral (a CSS counter over
+           the step bars; hidden from screen readers, which read "Step n of 5") */
+        #gateCard .step-label + h1 { font: 800 40px/1 var(--display); text-transform: uppercase; color: var(--green); }
+        #gateCard .steps { counter-reset: step; }
+        #gateCard .steps i.on { counter-increment: step; }
+        #gateCard .steps::after {
+            content: counter(step); content: counter(step) / "";
+            position: absolute; right: calc(100% + 32px); top: 0;
+            font: 900 clamp(120px, 16vw, 220px)/0.8 var(--display); color: var(--green); pointer-events: none;
         }
         #gateCard label[for="email"] { display: block; font-size: 13px; color: var(--text-2); margin-bottom: 8px; }
         #gateCard #loginForm br { display: none; }
@@ -383,7 +401,7 @@
         .steps { display: flex; gap: 4px; margin: 0 0 8px; }
         .steps i { flex: 1; height: 2px; border-radius: 1px; background: var(--line-strong); }
         .steps i.on { background: var(--green); }
-        .step-label { font-size: 12px; line-height: 16px; color: var(--muted); margin: 0 0 16px; }
+        .step-label { font-size: 13px; line-height: 16px; color: var(--muted); margin: 0 0 16px; }
         .field { margin-bottom: 12px; }
         .field + p.no, #gateCard p.no { font-size: 13px; }
 
@@ -397,6 +415,11 @@
             #side { border-left: 0; border-top: 1px solid var(--line); padding: 20px 16px 40px; }
             #gate { padding: 32px 16px; }
             #gateCard { padding: 24px; }
+        }
+        /* where the card has no room beside it, the step numeral sits above the card */
+        @media (max-width: 1000px) {
+            #gateCard:has(> .steps) { margin-top: 104px; }
+            #gateCard .steps::after { right: auto; left: 0; top: auto; bottom: calc(100% + 12px); font-size: 96px; }
         }
 
         html, body { overflow-x: clip; }
@@ -414,6 +437,7 @@
     <div id="top">
         <span class="brand"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="10" height="6" rx="1.5" fill="currentColor"/><rect x="7.75" y="10.75" width="9.5" height="6.5" rx="1.5" style="fill: var(--green-tint)" stroke="currentColor" stroke-width="1.5"/><path d="M4 7v7h3.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Course Planner</span>
         <a class="nav" href="results.html">Results</a>
+        <a class="nav" href="about.html">About</a>
         <label>Find <input id="search" list="codes" size="11" placeholder="CSC 3449"></label>
         <label>Show <select id="major">
                 <option value="Degree">Your degree</option>
