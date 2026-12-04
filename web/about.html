@@ -27,6 +27,7 @@
         @font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-latin-900-normal.woff2") format("woff2"); font-weight: 900; font-display: swap; }
 
         :root {
+            color-scheme: light;   /* native popups (datalist, select menus) draw light even in macOS Dark Mode */
             --ink: #154734;                     /* Poly Green, the one printing ink */
             --tint: rgba(21, 71, 52, 0.14);     /* the same ink as a screen tint */
             --paper: #f2ebdb;                   /* cream stock */
@@ -218,6 +219,10 @@
             .undo, .actions a { transition: none; }
             .undo:active, .actions a:active { transform: none; }
         }
+        /* crossfade to and from the planner */
+        @media (prefers-reduced-motion: no-preference) {
+            @view-transition { navigation: auto; }
+        }
     </style>
 </head>
 
@@ -375,7 +380,6 @@
                 </blockquote>
                 <div class="actions">
                     <a class="solid" href="index.html" data-signin>Sign in</a>
-                    <a href="results.html">See the results</a>
                 </div>
             </div>
         </section>
