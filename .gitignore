@@ -6,3 +6,4 @@ __pycache__/
 data/processed/features_*.csv
 .DS_Store
 .taste-skill/
+.claude/settings.local.json
