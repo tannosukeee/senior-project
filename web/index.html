@@ -861,11 +861,10 @@
             return Math.max(...opt.map(stepsTo));                                        // (O)
         }
 
-        // A group is finished when its quickest option is finished.
+        // A group is finished when its chosen option is finished: the option the plan takes, so the
+        // minimum terms and every float agree with the plan.
         function stepsForGroup(g) {
-            const known = g.options.filter(isKnown);
-            const opts = known.length > 0 ? known : g.options;  // prefer options we can actually measure
-            return Math.min(...opts.map(stepsForOption));                                        // (P)
+            return stepsForOption(chosenOption(g));                                              // (P)
         }
 
         // Minimum terms to finish every required group that is not done yet.
@@ -875,11 +874,43 @@
             return Math.max(0, ...groups.map(stepsForGroup));
         }
 
-        // The option a student would actually take in a group: the quickest one we can measure.
+        // Courses required by every plan of the degree: an option's prerequisite among them adds nothing.
+        const degreeRequired = new Set(REQUIREMENTS.groups.filter(g => g.kind === "required").flatMap(g => g.options.flat()));
+
+        // Units of the prerequisites an option pulls in that the degree does not require and the student
+        // has not done (the option's own units are not counted). An either/or prerequisite costs nothing
+        // when a required or done course meets it; otherwise its cheapest branch counts.
+        function extraUnits(opt) {
+            const free = c => opt.includes(c) || degreeRequired.has(c) || me.courses.includes(c);
+            const pulled = (t, path) => {                    // the courses a tree pulls in, or null if none can be taken
+                if (t.leaf) {
+                    if (t.leaf !== "COURSE" || free(t.code)) return new Set();
+                    if (!isCatalog(t.code) || path.has(t.code)) return null;
+                    const n = byId[t.code], out = new Set([t.code]);
+                    if (n.tree) for (const c of pulled(n.tree, new Set([...path, t.code])) || []) out.add(c);
+                    return out;
+                }
+                const parts = usableArgs(t).map(a => pulled(a, path));
+                if (t.op === "AND") return new Set(parts.flatMap(p => [...(p || [])]));
+                const cost = p => [...p].reduce((sum, c) => sum + planUnits(c), 0);
+                const takeable = parts.filter(p => p !== null);
+                return takeable.length ? takeable.reduce((best, p) => cost(p) < cost(best) ? p : best) : null;
+            };
+            const all = new Set();
+            for (const code of opt) {
+                const n = byId[code];
+                if (n && n.tree) for (const c of pulled(n.tree, new Set([code])) || []) all.add(c);
+            }
+            return [...all].reduce((sum, c) => sum + planUnits(c), 0);
+        }
+
+        // The option a student would actually take in a group, among those we can measure: fewest extra
+        // prerequisite units, then fewest terms. Catalog order is the final tie-break (the first listed wins).
         function chosenOption(g) {
             const known = g.options.filter(isKnown);
             const opts = known.length > 0 ? known : g.options;
-            return opts.reduce((best, opt) => stepsForOption(opt) < stepsForOption(best) ? opt : best);
+            const keyed = opts.map(opt => ({ opt, units: extraUnits(opt), terms: stepsForOption(opt) }));
+            return keyed.reduce((best, k) => k.units < best.units || (k.units === best.units && k.terms < best.terms) ? k : best).opt;
         }
 
         // Required courses on the student's plan: the chosen option of every unfinished group.
