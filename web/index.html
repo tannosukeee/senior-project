@@ -470,6 +470,35 @@
             }
         }
 
+        /* ---- course suggestions: the enhancement script at the end of the page replaces the browser's
+           datalist popup with this list (no motion: it opens many times a session) ---- */
+        #suggest {
+            position: fixed;
+            z-index: 30;                            /* above the sign-in / setup screen */
+            margin: 0;
+            padding: 4px 0;
+            list-style: none;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            max-width: min(420px, calc(100vw - 16px));
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--line-strong);
+            border-top: 3px solid var(--green);
+            font: 15px/20px var(--sans);
+            font-variant-numeric: tabular-nums;
+        }
+        #suggest[hidden] { display: none; }
+        #suggest li { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; cursor: pointer; white-space: nowrap; }
+        #suggest li .sub { color: var(--text-2); }
+        @media (hover: hover) and (pointer: fine) {
+            #suggest li:hover { background: var(--raised); }
+        }
+        #suggest li[aria-selected="true"] { background: var(--green); color: var(--on-accent); }
+        #suggest li[aria-selected="true"] .sub { color: inherit; }
+        #suggest li.more { cursor: default; color: var(--text-2); border-top: 1px solid var(--line); }
+        #suggest li.more:hover { background: none; }
+
         html, body { overflow-x: clip; }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1768,6 +1797,144 @@
         // The graph is drawn on a canvas, so redraw the labels once the web font has loaded.
         if (document.fonts) document.fonts.ready.then(() => cy.style().update());
         window.__viewer = { cy, focus, statusOf, buildPlan, floatTable, delayCosts, passTerm, startAccount, showGate, get me() { return me; }, get store() { return store; } };
+    </script>
+    <script>
+        // Course suggestions, a progressive enhancement: every <input list> gets this popup in place of the
+        // browser's datalist list. Choosing a row sets the value and fires "input" and "change" as typing
+        // would, so the page's own handlers (Add, Enter, Find) run unchanged; no page function is called.
+        // If this script does not run, the list attributes stay and the native datalist still works.
+        (function () {
+            const LIMIT = 100;                           // rows drawn; filtering still searches every option
+            const pop = document.createElement("ul");
+            pop.id = "suggest";
+            pop.hidden = true;
+            pop.setAttribute("role", "listbox");
+            pop.setAttribute("aria-label", "Course suggestions");
+            document.body.appendChild(pop);
+            let input = null, rows = [], active = -1, choosing = false;
+
+            const isBox = el => !!(el && el.dataset && el.dataset.suggest !== undefined);
+            const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+            // Quarter options read "CSC 480 (CSC 4880)": the part in brackets in the secondary colour.
+            const label = v => { const i = v.indexOf(" ("); return i < 0 ? esc(v) : `${esc(v.slice(0, i))} <span class="sub">${esc(v.slice(i + 1))}</span>`; };
+
+            function enhance(root) {
+                for (const el of root.querySelectorAll("input[list]")) {
+                    el.dataset.suggest = el.getAttribute("list");
+                    el.removeAttribute("list");
+                    el.setAttribute("role", "combobox");
+                    el.setAttribute("aria-autocomplete", "list");
+                    el.setAttribute("aria-expanded", "false");
+                    el.setAttribute("aria-controls", "suggest");
+                    el.setAttribute("autocomplete", "off");
+                }
+            }
+            function options(el) {
+                const list = document.getElementById(el.dataset.suggest);
+                return list ? [...list.options].map(o => o.value).filter(Boolean) : [];
+            }
+            function place() {
+                if (!input) return;
+                if (!input.isConnected) return close();
+                const r = input.getBoundingClientRect(), below = innerHeight - r.bottom - 12, above = r.top - 12;
+                const up = below < 180 && above > below;
+                pop.style.maxHeight = Math.max(88, Math.min(innerHeight * 0.5, up ? above : below)) + "px";
+                pop.style.minWidth = r.width + "px";
+                pop.style.left = Math.max(8, Math.min(r.left, innerWidth - pop.offsetWidth - 8)) + "px";
+                pop.style.top = up ? "auto" : r.bottom + 4 + "px";
+                pop.style.bottom = up ? innerHeight - r.top + 4 + "px" : "auto";
+            }
+            function open(el) {
+                const q = el.value.trim().toLowerCase();
+                const hits = options(el).filter(v => v.toLowerCase().includes(q));
+                if (!hits.length) return close();
+                if (input && input !== el) close();
+                input = el;
+                rows = hits.slice(0, LIMIT);
+                active = -1;
+                pop.innerHTML = rows.map((v, i) => `<li role="option" id="suggest-${i}" data-i="${i}" aria-selected="false">${label(v)}</li>`).join("")
+                    + (hits.length > LIMIT ? `<li class="more" role="option" aria-disabled="true">Keep typing to narrow the list</li>` : "");
+                pop.hidden = false;
+                pop.scrollTop = 0;
+                el.setAttribute("aria-expanded", "true");
+                el.removeAttribute("aria-activedescendant");
+                place();
+            }
+            function close() {
+                if (input) { input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); }
+                pop.hidden = true;
+                pop.innerHTML = "";
+                input = null; rows = []; active = -1;
+            }
+            function setActive(i) {
+                const old = pop.querySelector('[aria-selected="true"]');
+                if (old) old.setAttribute("aria-selected", "false");
+                active = i;
+                const row = document.getElementById("suggest-" + i);
+                row.setAttribute("aria-selected", "true");
+                input.setAttribute("aria-activedescendant", row.id);
+                row.scrollIntoView({ block: "nearest" });
+            }
+            function choose(i) {
+                const el = input, value = rows[i];
+                close();
+                el.value = value;
+                choosing = true;                        // our own "input" must not reopen the list
+                try {
+                    el.dispatchEvent(new Event("input", { bubbles: true }));
+                    el.dispatchEvent(new Event("change", { bubbles: true }));
+                } finally { choosing = false; }
+            }
+
+            document.addEventListener("input", e => { if (!choosing && isBox(e.target)) open(e.target); });
+            // Capture on window, so a choosing Enter never reaches the page's own Enter handlers.
+            addEventListener("keydown", e => {
+                const el = e.target;
+                if (!isBox(el) || e.isComposing || e.keyCode === 229) return;   // leave input methods alone
+                const isOpen = input === el && !pop.hidden;
+                if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                    if (!isOpen) {
+                        if (e.key !== "ArrowDown") return;
+                        e.preventDefault();
+                        open(el);
+                        if (input === el) setActive(0);
+                        return;
+                    }
+                    e.preventDefault();
+                    const n = rows.length;
+                    setActive(e.key === "ArrowDown" ? (active + 1) % n : (active <= 0 ? n - 1 : active - 1));
+                } else if (!isOpen) {
+                    return;
+                } else if (e.key === "Enter") {
+                    if (active < 0) return close();         // nothing chosen: the page's Enter runs as before
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    choose(active);
+                } else if (e.key === "Escape") {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    close();
+                } else if (e.key === "Tab") {
+                    close();
+                }
+            }, true);
+            // Keep focus (and the phone keyboard) in the input while a row is pressed.
+            for (const t of ["pointerdown", "mousedown"]) pop.addEventListener(t, e => e.preventDefault());
+            pop.addEventListener("click", e => {
+                const row = e.target.closest("li[data-i]");
+                if (row && input) choose(+row.dataset.i);
+            });
+            document.addEventListener("pointerdown", e => { if (input && e.target !== input && !pop.contains(e.target)) close(); }, true);
+            document.addEventListener("focusout", e => { if (e.target === input && !pop.contains(e.relatedTarget)) close(); }, true);
+            addEventListener("resize", place);
+            addEventListener("scroll", e => { if (e.target !== pop) place(); }, true);
+
+            enhance(document);
+            // The wizard redraws its card on every step and every Add: enhance each new input.
+            const gate = document.getElementById("gate");
+            if (gate) new MutationObserver(() => { enhance(gate); if (input && !input.isConnected) close(); })
+                .observe(gate, { childList: true, subtree: true });
+        })();
     </script>
 </body>
 
