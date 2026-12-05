@@ -823,8 +823,18 @@
             return (t.op === "OR" && t.args.some(usable)) ? t.args.filter(usable) : t.args;
         }
 
-        // The courses the forward pass actually uses in a tree:
-        // every branch of an AND, but only the quickest branch of an OR.
+        // Courses already on the student's plan (required courses and the chosen option of every group)
+        // or done. Recomputed when the courses or standing change, and with stepsMemo in degreeTerms.
+        let onPlanMemo = null;
+        function onPlan() {
+            const key = me.standing + "|" + me.courses.join("|");
+            if (!onPlanMemo || onPlanMemo.key !== key) onPlanMemo = { key, set: new Set([...plannedCourses(), ...me.courses]) };
+            return onPlanMemo.set;
+        }
+
+        // The courses the forward pass actually uses in a tree: every branch of an AND, and one branch
+        // of an OR: the quickest branch whose courses are all on the plan or done, if there is one, else
+        // the quickest branch.
         function usedCourses(t, out = new Set()) {
             if (t.leaf) {
                 if (t.leaf === "COURSE") out.add(t.code);
@@ -835,7 +845,10 @@
                 for (const a of args) usedCourses(a, out);
                 return out;
             }
-            const best = args.reduce((b, a) => stepsTree(a) < stepsTree(b) ? a : b);                                      // (Y)
+            const have = onPlan();
+            const onIt = args.filter(a => [...usedCourses(a)].every(c => have.has(c)));   // a placement uses no course: met
+            const pool = onIt.length > 0 ? onIt : args;
+            const best = pool.reduce((b, a) => stepsTree(a) < stepsTree(b) ? a : b);                                      // (Y)
             return usedCourses(best, out);
         }
 
@@ -870,6 +883,7 @@
         // Minimum terms to finish every required group that is not done yet.
         function degreeTerms() {
             stepsMemo = {};
+            onPlanMemo = null;
             const groups = REQUIREMENTS.groups.filter(g => g.kind !== "note" && !groupDone(g) && !isElective(g));
             return Math.max(0, ...groups.map(stepsForGroup));
         }
