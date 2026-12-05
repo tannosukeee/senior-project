@@ -1226,7 +1226,7 @@
                 });
                 html += `<div class="term"><div class="term-head"><span>${t.label}</span><span class="fig">${t.units} / ${t.cap} units</span></div>`
                     + `<div class="term-bar"><i style="width:${Math.min(100, Math.round(100 * t.units / t.cap))}%"></i></div>`
-                    + `<ul class="term-list">${items.length ? items.join("") : '<li class="grey">Nothing can be taken this term</li>'}</ul></div>`;
+                    + `<ul class="term-list">${items.length ? items.join("") : '<li style="color: var(--text-2)">No major courses this term: room for GE and electives.</li>'}</ul></div>`;
             }
             if (r.unscheduled.length) {
                 html += `<p class="no">Could not schedule within ${r.terms.length} terms: ${r.unscheduled.join(", ")}</p>`;
