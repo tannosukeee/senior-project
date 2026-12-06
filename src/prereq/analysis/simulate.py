@@ -69,6 +69,7 @@ UNIT_CAP = 16
 SUMMERS = False
 SEED = 2026
 FEATURE_NAMES = ["remaining_float", "critical_done_frac", "dominator_depth", "blocked_downstream"]
+WEAK_AUC = 0.6                 # report text: a feature AUC below this counts as little signal
 # Non-structural columns, the kind a registrar's table already has (baselines for the model).
 TABULAR_NAMES = ["units_earned", "gpa", "courses_passed", "courses_failed", "failed_units",
                  "retakes_pending", "standing", "last_load"]
@@ -465,6 +466,21 @@ def write_report(res, sens, opts):
     best = Counter(max(FEATURE_NAMES, key=lambda f: r["feature_auc_term3"][f] or 0) for r in res.values())
     top_cost = [f"{r['name']} ({r['riskiest_failures'][0][0]}, +{r['riskiest_failures'][0][1]})"
                 for r in res.values() if r["riskiest_failures"]]
+    lead = best.most_common(1)[0][0]
+    lead_title = (f"{lead.replace('_', ' ').capitalize()} is the strongest early-warning feature."
+                  if best[lead] > len(res) / 2 else "No single structural feature is the strongest early warning.")
+
+    def auc_at(r, t):                       # by-term keys are ints in memory and strings in simulation.json
+        by = r["feature_auc_by_term"]
+        return (by.get(t) or by.get(str(t)) or {}).get(lead) or 0
+
+    last_t = max(int(t) for t in cs["feature_auc_by_term"])
+    grows = [r for r in res.values() if auc_at(r, last_t) > auc_at(r, 3)]
+    grows_list = f" ({', '.join(r['name'] for r in grows)})" if 0 < len(grows) < len(res) else ""
+    dom_strong = [r for r in res.values() if (r["feature_auc_term3"]["dominator_depth"] or 0) >= WEAK_AUC]
+    names = [f"{r['name']} ({r['feature_auc_term3']['dominator_depth']})" for r in dom_strong]
+    dom_list = ("; the exceptions are " + (", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1
+                                           else names[0])) if names else ""
     L += ["", "## Findings", "",
           f"1. **No slack means almost nobody finishes on time.** {', '.join(r['name'] for r in zero)} need "
           f"exactly {NOMINAL_TERMS} semesters even when every course is passed; at a {opts['base_pass']:.0%} pass "
@@ -475,10 +491,11 @@ def write_report(res, sens, opts):
           f"in each major: {'; '.join(top_cost)}. Senior project sequences are offered once a year and have "
           "nothing after them to overlap with, so a failure there costs a full year; an early failure can "
           "usually be absorbed by reordering.",
-          f"3. **Remaining float is the strongest early-warning feature.** It has the highest AUC at the start of "
-          f"the third semester in {best.get('remaining_float', 0)} of {len(res)} majors, and its signal grows "
-          "through the second and third year. Dominator depth carries little signal early on: after one year "
-          "most students have reached the same depth.",
+          f"3. **{lead_title}** It has the highest AUC at the start of the third semester in "
+          f"{best.get(lead, 0)} of {len(res)} majors. Its AUC is higher at the start of semester {last_t} than at "
+          f"the start of semester 3 in {len(grows)} of {len(res)} majors{grows_list}. Dominator depth has an AUC "
+          f"below {WEAK_AUC} at the start of the third semester in {len(res) - len(dom_strong)} of {len(res)} "
+          f"majors{dom_list}.",
           ]
     L += ["", "## Assumptions and limitations", "",
           "- **Pass rates are assumed, not measured.** There is no grade data in this project. Every course gets "

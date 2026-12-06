@@ -1,0 +1,325 @@
+{
+ "sim": {
+  "CS": {
+   "mean_terms": 8.54,
+   "on_time": 0.747,
+   "deterministic_terms": 8,
+   "not_finished": 0,
+   "critical_courses": [
+    "CSC 3300",
+    "CSC 3449",
+    "CSC 4161",
+    "MATH 1261",
+    "MATH 1262",
+    "MATH 2031"
+   ]
+  },
+  "SE": {
+   "mean_terms": 8.73,
+   "on_time": 0.694,
+   "deterministic_terms": 8,
+   "not_finished": 0,
+   "critical_courses": [
+    "CSC 3300",
+    "CSC 3449",
+    "CSC 4161",
+    "MATH 1261",
+    "MATH 1262",
+    "MATH 2031"
+   ]
+  },
+  "CPE": {
+   "mean_terms": 10.21,
+   "on_time": 0.079,
+   "deterministic_terms": 8,
+   "not_finished": 1,
+   "critical_courses": [
+    "CPE 3160",
+    "CPE 4460",
+    "CPE 4461",
+    "CSC 1001",
+    "CSC 2001",
+    "CSC 2050"
+   ]
+  },
+  "EE": {
+   "mean_terms": 9.47,
+   "on_time": 0.058,
+   "deterministic_terms": 8,
+   "not_finished": 1,
+   "critical_courses": [
+    "EE 2211",
+    "EE 2328",
+    "EE 3302",
+    "EE 4461",
+    "EE 4462",
+    "MATH 1261",
+    "MATH 1262"
+   ]
+  },
+  "ME": {
+   "mean_terms": 9.56,
+   "on_time": 0.057,
+   "deterministic_terms": 8,
+   "not_finished": 0,
+   "critical_courses": [
+    "ENGR 2211",
+    "MATH 1261",
+    "MATH 1262",
+    "ME 2212",
+    "ME 3341",
+    "ME 3343",
+    "ME 4440",
+    "ME 4460",
+    "ME 4461"
+   ]
+  },
+  "MATH": {
+   "mean_terms": 7.12,
+   "on_time": 0.893,
+   "deterministic_terms": 6,
+   "not_finished": 0,
+   "critical_courses": [
+    "MATH 1261",
+    "MATH 1262",
+    "MATH 2031",
+    "MATH 3152",
+    "MATH 4201",
+    "MATH 4202",
+    "MATH 4463"
+   ]
+  },
+  "STAT": {
+   "mean_terms": 5.74,
+   "on_time": 0.97,
+   "deterministic_terms": 5,
+   "not_finished": 0,
+   "critical_courses": [
+    "CSC 1001",
+    "MATH 1264",
+    "STAT 2610",
+    "STAT 4610",
+    "STAT 4620"
+   ]
+  },
+  "PHYS": {
+   "mean_terms": 8.61,
+   "on_time": 0.551,
+   "deterministic_terms": 7,
+   "not_finished": 2,
+   "critical_courses": [
+    "MATH 1261",
+    "MATH 1262",
+    "MATH 2263",
+    "PHYS 2211",
+    "PHYS 3340",
+    "PHYS 3341",
+    "PHYS 4461"
+   ]
+  }
+ },
+ "cross": {
+  "CS": {
+   "index": 0.445,
+   "components": {
+    "critical": 0.038,
+    "essential": 0.692,
+    "spof": 0.423,
+    "depth": 0.625
+   },
+   "min_terms_with_standing": 7,
+   "chain_terms": 5,
+   "plan_courses": 26,
+   "closure_courses": 26,
+   "critical_courses": [
+    "CSC 4161"
+   ],
+   "required_groups": 21,
+   "hidden_prerequisites": []
+  },
+  "SE": {
+   "index": 0.434,
+   "components": {
+    "critical": 0.037,
+    "essential": 0.704,
+    "spof": 0.37,
+    "depth": 0.625
+   },
+   "min_terms_with_standing": 7,
+   "chain_terms": 5,
+   "plan_courses": 27,
+   "closure_courses": 27,
+   "critical_courses": [
+    "CSC 4161"
+   ],
+   "required_groups": 23,
+   "hidden_prerequisites": []
+  },
+  "CPE": {
+   "index": 0.408,
+   "components": {
+    "critical": 0.067,
+    "essential": 0.733,
+    "spof": 0.333,
+    "depth": 0.5
+   },
+   "min_terms_with_standing": 8,
+   "chain_terms": 4,
+   "plan_courses": 30,
+   "closure_courses": 30,
+   "critical_courses": [
+    "CPE 4460",
+    "CPE 4461"
+   ],
+   "required_groups": 25,
+   "hidden_prerequisites": []
+  },
+  "EE": {
+   "index": 0.564,
+   "components": {
+    "critical": 0.056,
+    "essential": 0.919,
+    "spof": 0.405,
+    "depth": 0.875
+   },
+   "min_terms_with_standing": 8,
+   "chain_terms": 7,
+   "plan_courses": 36,
+   "closure_courses": 37,
+   "critical_courses": [
+    "EE 4461",
+    "EE 4462"
+   ],
+   "required_groups": 28,
+   "hidden_prerequisites": [
+    "EE 4465"
+   ]
+  },
+  "ME": {
+   "index": 0.59,
+   "components": {
+    "critical": 0.061,
+    "essential": 0.939,
+    "spof": 0.485,
+    "depth": 0.875
+   },
+   "min_terms_with_standing": 8,
+   "chain_terms": 7,
+   "plan_courses": 33,
+   "closure_courses": 33,
+   "critical_courses": [
+    "ME 4460",
+    "ME 4461"
+   ],
+   "required_groups": 30,
+   "hidden_prerequisites": []
+  },
+  "MATH": {
+   "index": 0.491,
+   "components": {
+    "critical": 0.263,
+    "essential": 0.7,
+    "spof": 0.25,
+    "depth": 0.75
+   },
+   "min_terms_with_standing": 6,
+   "chain_terms": 6,
+   "plan_courses": 19,
+   "closure_courses": 20,
+   "critical_courses": [
+    "MATH 2031",
+    "MATH 3152",
+    "MATH 4201",
+    "MATH 4202",
+    "MATH 4463"
+   ],
+   "required_groups": 17,
+   "hidden_prerequisites": [
+    "MATH 1262"
+   ]
+  },
+  "STAT": {
+   "index": 0.428,
+   "components": {
+    "critical": 0.263,
+    "essential": 0.895,
+    "spof": 0.053,
+    "depth": 0.5
+   },
+   "min_terms_with_standing": 4,
+   "chain_terms": 4,
+   "plan_courses": 19,
+   "closure_courses": 19,
+   "critical_courses": [
+    "CSC 1001",
+    "MATH 1264",
+    "STAT 2610",
+    "STAT 4610",
+    "STAT 4620"
+   ],
+   "required_groups": 18,
+   "hidden_prerequisites": []
+  },
+  "PHYS": {
+   "index": 0.562,
+   "components": {
+    "critical": 0.045,
+    "essential": 0.955,
+    "spof": 0.5,
+    "depth": 0.75
+   },
+   "min_terms_with_standing": 7,
+   "chain_terms": 6,
+   "plan_courses": 22,
+   "closure_courses": 22,
+   "critical_courses": [
+    "PHYS 4461"
+   ],
+   "required_groups": 21,
+   "hidden_prerequisites": []
+  }
+ },
+ "q2s": {
+  "semester": {
+   "depth_with_standing_terms": 7,
+   "depth_chain_terms": 5,
+   "critical_chain": [
+    "MATH 1261",
+    "MATH 1262",
+    "MATH 2031",
+    "CSC 3449",
+    "CSC 3300"
+   ],
+   "required_groups": 21,
+   "degree_driver": {
+    "label": "Senior Project",
+    "chosen": [
+     "CSC 4160",
+     "CSC 4161"
+    ],
+    "terms": 7
+   }
+  },
+  "quarter": {
+   "depth_with_standing_terms": 7,
+   "depth_chain_terms": 7,
+   "critical_chain": [
+    "CSC 101",
+    "CSC 202",
+    "CSC 203",
+    "CSC 248",
+    "CSC 307",
+    "CSC 491",
+    "CSC 492"
+   ],
+   "required_groups": 26,
+   "degree_driver": {
+    "label": "Professional Responsibilities",
+    "chosen": [
+     "CSC 300"
+    ],
+    "terms": 7
+   }
+  }
+ }
+}

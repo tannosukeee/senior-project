@@ -1,0 +1,630 @@
+{
+  "snapshot": 5,
+  "students": 7860,
+  "late_rate": 0.495,
+  "majors": [
+    "CS",
+    "SE",
+    "CPE",
+    "EE",
+    "ME",
+    "MATH",
+    "STAT",
+    "PHYS"
+  ],
+  "late_by_major": {
+    "CS": 0.156,
+    "SE": 0.309,
+    "CPE": 0.934,
+    "EE": 0.965,
+    "ME": 0.95,
+    "MATH": 0.057,
+    "STAT": 0.023,
+    "PHYS": 0.496
+  },
+  "results": {
+    "linear": {
+      "units only": {
+        "mae": [
+          0.695,
+          0.093
+        ],
+        "rmse": [
+          0.955,
+          0.128
+        ],
+        "r2": [
+          0.293,
+          0.098
+        ],
+        "auc": [
+          0.848,
+          0.103
+        ],
+        "brier": [
+          0.077,
+          0.065
+        ]
+      },
+      "GPA only": {
+        "mae": [
+          0.722,
+          0.097
+        ],
+        "rmse": [
+          0.979,
+          0.128
+        ],
+        "r2": [
+          0.258,
+          0.093
+        ],
+        "auc": [
+          0.822,
+          0.053
+        ],
+        "brier": [
+          0.082,
+          0.064
+        ]
+      },
+      "tabular": {
+        "mae": [
+          0.676,
+          0.082
+        ],
+        "rmse": [
+          0.932,
+          0.12
+        ],
+        "r2": [
+          0.327,
+          0.078
+        ],
+        "auc": [
+          0.861,
+          0.095
+        ],
+        "brier": [
+          0.075,
+          0.065
+        ]
+      },
+      "structure only": {
+        "mae": [
+          0.706,
+          0.088
+        ],
+        "rmse": [
+          0.951,
+          0.12
+        ],
+        "r2": [
+          0.295,
+          0.104
+        ],
+        "auc": [
+          0.83,
+          0.111
+        ],
+        "brier": [
+          0.08,
+          0.072
+        ]
+      },
+      "tabular + structure": {
+        "mae": [
+          0.642,
+          0.08
+        ],
+        "rmse": [
+          0.891,
+          0.117
+        ],
+        "r2": [
+          0.381,
+          0.095
+        ],
+        "auc": [
+          0.874,
+          0.085
+        ],
+        "brier": [
+          0.073,
+          0.064
+        ]
+      }
+    },
+    "boosted trees": {
+      "units only": {
+        "mae": [
+          0.7,
+          0.09
+        ],
+        "rmse": [
+          0.954,
+          0.124
+        ],
+        "r2": [
+          0.295,
+          0.085
+        ],
+        "auc": [
+          0.844,
+          0.108
+        ],
+        "brier": [
+          0.077,
+          0.067
+        ]
+      },
+      "GPA only": {
+        "mae": [
+          0.742,
+          0.106
+        ],
+        "rmse": [
+          1.016,
+          0.136
+        ],
+        "r2": [
+          0.199,
+          0.108
+        ],
+        "auc": [
+          0.783,
+          0.063
+        ],
+        "brier": [
+          0.091,
+          0.07
+        ]
+      },
+      "tabular": {
+        "mae": [
+          0.706,
+          0.09
+        ],
+        "rmse": [
+          0.991,
+          0.128
+        ],
+        "r2": [
+          0.236,
+          0.094
+        ],
+        "auc": [
+          0.851,
+          0.097
+        ],
+        "brier": [
+          0.088,
+          0.071
+        ]
+      },
+      "structure only": {
+        "mae": [
+          0.709,
+          0.084
+        ],
+        "rmse": [
+          0.953,
+          0.117
+        ],
+        "r2": [
+          0.29,
+          0.114
+        ],
+        "auc": [
+          0.83,
+          0.114
+        ],
+        "brier": [
+          0.081,
+          0.072
+        ]
+      },
+      "tabular + structure": {
+        "mae": [
+          0.673,
+          0.093
+        ],
+        "rmse": [
+          0.954,
+          0.134
+        ],
+        "r2": [
+          0.287,
+          0.126
+        ],
+        "auc": [
+          0.857,
+          0.095
+        ],
+        "brier": [
+          0.088,
+          0.072
+        ]
+      }
+    }
+  },
+  "ablation": {
+    "linear": {
+      "full - remaining_float": {
+        "auc_change": [
+          -0.001,
+          0.006,
+          8,
+          40
+        ],
+        "mae_change": [
+          0.006,
+          0.02,
+          29,
+          40
+        ]
+      },
+      "tabular + remaining_float": {
+        "auc_change": [
+          0.012,
+          0.023,
+          15,
+          40
+        ],
+        "mae_change": [
+          -0.029,
+          0.044,
+          20,
+          40
+        ]
+      },
+      "full - critical_done_frac": {
+        "auc_change": [
+          -0.0,
+          0.009,
+          11,
+          40
+        ],
+        "mae_change": [
+          0.004,
+          0.009,
+          14,
+          40
+        ]
+      },
+      "tabular + critical_done_frac": {
+        "auc_change": [
+          0.013,
+          0.022,
+          19,
+          40
+        ],
+        "mae_change": [
+          -0.027,
+          0.036,
+          30,
+          40
+        ]
+      },
+      "full - dominator_depth": {
+        "auc_change": [
+          -0.001,
+          0.01,
+          12,
+          40
+        ],
+        "mae_change": [
+          0.0,
+          0.004,
+          17,
+          40
+        ]
+      },
+      "tabular + dominator_depth": {
+        "auc_change": [
+          -0.0,
+          0.006,
+          14,
+          40
+        ],
+        "mae_change": [
+          -0.001,
+          0.003,
+          21,
+          40
+        ]
+      },
+      "full - blocked_downstream": {
+        "auc_change": [
+          0.001,
+          0.003,
+          13,
+          40
+        ],
+        "mae_change": [
+          0.0,
+          0.003,
+          17,
+          40
+        ]
+      },
+      "tabular + blocked_downstream": {
+        "auc_change": [
+          0.0,
+          0.007,
+          11,
+          40
+        ],
+        "mae_change": [
+          -0.002,
+          0.006,
+          30,
+          40
+        ]
+      }
+    },
+    "boosted trees": {
+      "full - remaining_float": {
+        "auc_change": [
+          -0.001,
+          0.008,
+          6,
+          40
+        ],
+        "mae_change": [
+          0.003,
+          0.008,
+          5,
+          40
+        ]
+      },
+      "tabular + remaining_float": {
+        "auc_change": [
+          0.005,
+          0.012,
+          13,
+          40
+        ],
+        "mae_change": [
+          -0.027,
+          0.041,
+          15,
+          40
+        ]
+      },
+      "full - critical_done_frac": {
+        "auc_change": [
+          -0.001,
+          0.009,
+          12,
+          40
+        ],
+        "mae_change": [
+          0.005,
+          0.017,
+          15,
+          40
+        ]
+      },
+      "tabular + critical_done_frac": {
+        "auc_change": [
+          0.006,
+          0.017,
+          19,
+          40
+        ],
+        "mae_change": [
+          -0.03,
+          0.04,
+          30,
+          40
+        ]
+      },
+      "full - dominator_depth": {
+        "auc_change": [
+          0.002,
+          0.007,
+          20,
+          40
+        ],
+        "mae_change": [
+          -0.001,
+          0.008,
+          21,
+          40
+        ]
+      },
+      "tabular + dominator_depth": {
+        "auc_change": [
+          -0.003,
+          0.011,
+          13,
+          40
+        ],
+        "mae_change": [
+          0.001,
+          0.009,
+          17,
+          40
+        ]
+      },
+      "full - blocked_downstream": {
+        "auc_change": [
+          -0.0,
+          0.012,
+          15,
+          40
+        ],
+        "mae_change": [
+          -0.001,
+          0.009,
+          21,
+          40
+        ]
+      },
+      "tabular + blocked_downstream": {
+        "auc_change": [
+          -0.001,
+          0.01,
+          13,
+          40
+        ],
+        "mae_change": [
+          -0.002,
+          0.015,
+          23,
+          40
+        ]
+      }
+    }
+  },
+  "structure_gain": {
+    "linear": {
+      "auc": [
+        0.014,
+        0.025,
+        19,
+        40
+      ],
+      "mae": [
+        -0.034,
+        0.044,
+        31,
+        40
+      ],
+      "r2": [
+        0.053,
+        0.068,
+        30,
+        40
+      ]
+    },
+    "boosted trees": {
+      "auc": [
+        0.007,
+        0.018,
+        22,
+        40
+      ],
+      "mae": [
+        -0.033,
+        0.046,
+        29,
+        40
+      ],
+      "r2": [
+        0.051,
+        0.076,
+        30,
+        40
+      ]
+    }
+  },
+  "per_major": {
+    "linear": {
+      "CS": {
+        "auc_tabular": 0.857,
+        "auc_full": 0.867,
+        "mae_tabular": 0.689,
+        "mae_full": 0.6
+      },
+      "SE": {
+        "auc_tabular": 0.832,
+        "auc_full": 0.831,
+        "mae_tabular": 0.711,
+        "mae_full": 0.711
+      },
+      "CPE": {
+        "auc_tabular": 0.968,
+        "auc_full": 0.968,
+        "mae_tabular": 0.663,
+        "mae_full": 0.663
+      },
+      "EE": {
+        "auc_tabular": 0.972,
+        "auc_full": 0.972,
+        "mae_tabular": 0.516,
+        "mae_full": 0.516
+      },
+      "ME": {
+        "auc_tabular": 0.972,
+        "auc_full": 0.972,
+        "mae_tabular": 0.598,
+        "mae_full": 0.594
+      },
+      "MATH": {
+        "auc_tabular": 0.816,
+        "auc_full": 0.845,
+        "mae_tabular": 0.729,
+        "mae_full": 0.618
+      },
+      "STAT": {
+        "auc_tabular": 0.753,
+        "auc_full": 0.819,
+        "mae_tabular": 0.687,
+        "mae_full": 0.634
+      },
+      "PHYS": {
+        "auc_tabular": 0.716,
+        "auc_full": 0.721,
+        "mae_tabular": 0.811,
+        "mae_full": 0.8
+      }
+    },
+    "boosted trees": {
+      "CS": {
+        "auc_tabular": 0.828,
+        "auc_full": 0.836,
+        "mae_tabular": 0.724,
+        "mae_full": 0.626
+      },
+      "SE": {
+        "auc_tabular": 0.795,
+        "auc_full": 0.792,
+        "mae_tabular": 0.72,
+        "mae_full": 0.739
+      },
+      "CPE": {
+        "auc_tabular": 0.971,
+        "auc_full": 0.971,
+        "mae_tabular": 0.693,
+        "mae_full": 0.692
+      },
+      "EE": {
+        "auc_tabular": 0.954,
+        "auc_full": 0.954,
+        "mae_tabular": 0.532,
+        "mae_full": 0.535
+      },
+      "ME": {
+        "auc_tabular": 0.968,
+        "auc_full": 0.968,
+        "mae_tabular": 0.655,
+        "mae_full": 0.635
+      },
+      "MATH": {
+        "auc_tabular": 0.797,
+        "auc_full": 0.839,
+        "mae_tabular": 0.731,
+        "mae_full": 0.633
+      },
+      "STAT": {
+        "auc_tabular": 0.81,
+        "auc_full": 0.818,
+        "mae_tabular": 0.715,
+        "mae_full": 0.652
+      },
+      "PHYS": {
+        "auc_tabular": 0.682,
+        "auc_full": 0.683,
+        "mae_tabular": 0.881,
+        "mae_full": 0.871
+      }
+    }
+  },
+  "pooled_context_auc": {
+    "major only": 0.923,
+    "tabular + major": 0.959,
+    "tabular, no major": 0.909
+  }
+}
