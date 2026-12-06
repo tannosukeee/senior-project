@@ -36,6 +36,24 @@ OUT_JS = Path("web/requirements_data.js")
 CODE_RE = re.compile(r"((?:[A-Z]{2,4}/)*[A-Z]{2,4}) (\d{3,4}[A-Z]?)")
 TABLES = {0: "core", 1: "general curriculum"}   # 2..6 are concentrations, 7 is GE
 
+def mark_electives(groups):
+    """Write "elective" into every group: true for an elective list, which the plan leaves to the student.
+
+    The rule is structural, from the catalog table: a choice group ("choose") that lists no fixed units
+    (the catalog gives the units in a "Select ..." row or a footnote, e.g. "Select 7 courses from List A",
+    "A minimum of 8 units from the EE Technical Electives list"), or whose label says "elective" and that
+    has more than five options. A senior project choice (seven options, no "elective") and a short support
+    elective (five options) stay requirements.
+
+    The analyses read this flag (prereq.analysis.choice.is_elective). The web app's isElective
+    (web/index.html) still matches two labels until after the Dec 7 user test, then reads this flag;
+    tests/test_requirements.py lists the groups where the two differ.
+    """
+    for g in groups:
+        g["elective"] = g["kind"] == "choose" and (
+            g["units"] is None or ("elective" in g["label"].lower() and len(g["options"]) > 5))
+    return groups
+
 
 def codes_in(text, catalog):
     return [resolve(m.group(1).split("/"), m.group(2), catalog) for m in CODE_RE.finditer(normalize(text))]
@@ -133,6 +151,7 @@ def main():
         groups += parse_table(tables[i], catalog, source)
     for k, g in enumerate(groups):
         g["id"] = f"g{k}"
+    mark_electives(groups)
 
     data = {"degree": "BS Computer Science", "catalog": "2026-28", "groups": groups}
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)

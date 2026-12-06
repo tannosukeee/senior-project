@@ -17,7 +17,8 @@
             "CSC 1000"
           ]
         ],
-        "id": "CS-g0"
+        "id": "CS-g0",
+        "elective": false
       },
       {
         "source": "core",
@@ -34,7 +35,8 @@
             "CSC 1001L"
           ]
         ],
-        "id": "CS-g1"
+        "id": "CS-g1",
+        "elective": false
       },
       {
         "source": "core",
@@ -50,7 +52,8 @@
             "CSC 1024"
           ]
         ],
-        "id": "CS-g2"
+        "id": "CS-g2",
+        "elective": false
       },
       {
         "source": "core",
@@ -67,7 +70,8 @@
             "CSC 2001L"
           ]
         ],
-        "id": "CS-g3"
+        "id": "CS-g3",
+        "elective": false
       },
       {
         "source": "core",
@@ -83,7 +87,8 @@
             "CSC 2050"
           ]
         ],
-        "id": "CS-g4"
+        "id": "CS-g4",
+        "elective": false
       },
       {
         "source": "core",
@@ -99,7 +104,8 @@
             "CPE 2300"
           ]
         ],
-        "id": "CS-g5"
+        "id": "CS-g5",
+        "elective": false
       },
       {
         "source": "core",
@@ -115,7 +121,8 @@
             "CSC 3001"
           ]
         ],
-        "id": "CS-g6"
+        "id": "CS-g6",
+        "elective": false
       },
       {
         "source": "core",
@@ -131,7 +138,8 @@
             "CSC 3100"
           ]
         ],
-        "id": "CS-g7"
+        "id": "CS-g7",
+        "elective": false
       },
       {
         "source": "core",
@@ -147,7 +155,8 @@
             "CSC 3201"
           ]
         ],
-        "id": "CS-g8"
+        "id": "CS-g8",
+        "elective": false
       },
       {
         "source": "core",
@@ -163,7 +172,8 @@
             "CSC 3300"
           ]
         ],
-        "id": "CS-g9"
+        "id": "CS-g9",
+        "elective": false
       },
       {
         "source": "core",
@@ -179,7 +189,8 @@
             "CSC 3449"
           ]
         ],
-        "id": "CS-g10"
+        "id": "CS-g10",
+        "elective": false
       },
       {
         "source": "core",
@@ -195,7 +206,8 @@
             "CSC 4553"
           ]
         ],
-        "id": "CS-g11"
+        "id": "CS-g11",
+        "elective": false
       },
       {
         "source": "core",
@@ -207,7 +219,8 @@
           23
         ],
         "options": [],
-        "id": "CS-g12"
+        "id": "CS-g12",
+        "elective": false
       },
       {
         "source": "core",
@@ -226,7 +239,8 @@
             "PHYS 1141"
           ]
         ],
-        "id": "CS-g13"
+        "id": "CS-g13",
+        "elective": false
       },
       {
         "source": "core",
@@ -242,7 +256,8 @@
             "MATH 1151"
           ]
         ],
-        "id": "CS-g14"
+        "id": "CS-g14",
+        "elective": false
       },
       {
         "source": "core",
@@ -263,7 +278,8 @@
             "MATH 1265"
           ]
         ],
-        "id": "CS-g15"
+        "id": "CS-g15",
+        "elective": false
       },
       {
         "source": "core",
@@ -279,7 +295,8 @@
             "MATH 2031"
           ]
         ],
-        "id": "CS-g16"
+        "id": "CS-g16",
+        "elective": false
       },
       {
         "source": "core",
@@ -295,7 +312,8 @@
             "PHIL 3323"
           ]
         ],
-        "id": "CS-g17"
+        "id": "CS-g17",
+        "elective": false
       },
       {
         "source": "core",
@@ -311,7 +329,8 @@
             "STAT 3210"
           ]
         ],
-        "id": "CS-g18"
+        "id": "CS-g18",
+        "elective": false
       },
       {
         "source": "core",
@@ -330,7 +349,8 @@
             "WGQS 3351"
           ]
         ],
-        "id": "CS-g19"
+        "id": "CS-g19",
+        "elective": false
       },
       {
         "source": "core",
@@ -359,7 +379,8 @@
             "MCRO 2221"
           ]
         ],
-        "id": "CS-g20"
+        "id": "CS-g20",
+        "elective": false
       },
       {
         "source": "core",
@@ -371,7 +392,8 @@
           27
         ],
         "options": [],
-        "id": "CS-g21"
+        "id": "CS-g21",
+        "elective": false
       },
       {
         "source": "core",
@@ -383,7 +405,8 @@
           0
         ],
         "options": [],
-        "id": "CS-g22"
+        "id": "CS-g22",
+        "elective": false
       },
       {
         "source": "general curriculum",
@@ -421,7 +444,8 @@
             "ENGR 4464"
           ]
         ],
-        "id": "CS-g23"
+        "id": "CS-g23",
+        "elective": false
       },
       {
         "source": "general curriculum",
@@ -828,7 +852,8 @@
             "ENGR 4995"
           ]
         ],
-        "id": "CS-g24"
+        "id": "CS-g24",
+        "elective": true
       },
       {
         "source": "general curriculum",
@@ -1246,7 +1271,8 @@
             "STAT 4790"
           ]
         ],
-        "id": "CS-g25"
+        "id": "CS-g25",
+        "elective": true
       }
     ]
   },
@@ -1268,7 +1294,8 @@
             "CSC 1000"
           ]
         ],
-        "id": "SE-g0"
+        "id": "SE-g0",
+        "elective": false
       },
       {
         "source": "core",
@@ -1285,7 +1312,8 @@
             "CSC 1001L"
           ]
         ],
-        "id": "SE-g1"
+        "id": "SE-g1",
+        "elective": false
       },
       {
         "source": "core",
@@ -1301,7 +1329,8 @@
             "CSC 1024"
           ]
         ],
-        "id": "SE-g2"
+        "id": "SE-g2",
+        "elective": false
       },
       {
         "source": "core",
@@ -1318,7 +1347,8 @@
             "CSC 2001L"
           ]
         ],
-        "id": "SE-g3"
+        "id": "SE-g3",
+        "elective": false
       },
       {
         "source": "core",
@@ -1334,7 +1364,8 @@
             "CSC 2050"
           ]
         ],
-        "id": "SE-g4"
+        "id": "SE-g4",
+        "elective": false
       },
       {
         "source": "core",
@@ -1350,7 +1381,8 @@
             "CSC 3001"
           ]
         ],
-        "id": "SE-g5"
+        "id": "SE-g5",
+        "elective": false
       },
       {
         "source": "core",
@@ -1366,7 +1398,8 @@
             "CSC 3100"
           ]
         ],
-        "id": "SE-g6"
+        "id": "SE-g6",
+        "elective": false
       },
       {
         "source": "core",
@@ -1382,7 +1415,8 @@
             "CSC 3201"
           ]
         ],
-        "id": "SE-g7"
+        "id": "SE-g7",
+        "elective": false
       },
       {
         "source": "core",
@@ -1398,7 +1432,8 @@
             "CSC 3300"
           ]
         ],
-        "id": "SE-g8"
+        "id": "SE-g8",
+        "elective": false
       },
       {
         "source": "core",
@@ -1414,7 +1449,8 @@
             "CSC 3449"
           ]
         ],
-        "id": "SE-g9"
+        "id": "SE-g9",
+        "elective": false
       },
       {
         "source": "core",
@@ -1433,7 +1469,8 @@
             "CSC 3665"
           ]
         ],
-        "id": "SE-g10"
+        "id": "SE-g10",
+        "elective": false
       },
       {
         "source": "core",
@@ -1449,7 +1486,8 @@
             "CSC 4160"
           ]
         ],
-        "id": "SE-g11"
+        "id": "SE-g11",
+        "elective": false
       },
       {
         "source": "core",
@@ -1465,7 +1503,8 @@
             "CSC 4161"
           ]
         ],
-        "id": "SE-g12"
+        "id": "SE-g12",
+        "elective": false
       },
       {
         "source": "core",
@@ -1520,7 +1559,8 @@
             "CSC 5572"
           ]
         ],
-        "id": "SE-g13"
+        "id": "SE-g13",
+        "elective": true
       },
       {
         "source": "core",
@@ -1532,7 +1572,8 @@
           7
         ],
         "options": [],
-        "id": "SE-g14"
+        "id": "SE-g14",
+        "elective": false
       },
       {
         "source": "core",
@@ -1551,7 +1592,8 @@
             "PHYS 1141"
           ]
         ],
-        "id": "SE-g15"
+        "id": "SE-g15",
+        "elective": false
       },
       {
         "source": "core",
@@ -1567,7 +1609,8 @@
             "MATH 1151"
           ]
         ],
-        "id": "SE-g16"
+        "id": "SE-g16",
+        "elective": false
       },
       {
         "source": "core",
@@ -1588,7 +1631,8 @@
             "MATH 1265"
           ]
         ],
-        "id": "SE-g17"
+        "id": "SE-g17",
+        "elective": false
       },
       {
         "source": "core",
@@ -1604,7 +1648,8 @@
             "MATH 2031"
           ]
         ],
-        "id": "SE-g18"
+        "id": "SE-g18",
+        "elective": false
       },
       {
         "source": "core",
@@ -1620,7 +1665,8 @@
             "PHIL 3323"
           ]
         ],
-        "id": "SE-g19"
+        "id": "SE-g19",
+        "elective": false
       },
       {
         "source": "core",
@@ -1636,7 +1682,8 @@
             "PSY 2201"
           ]
         ],
-        "id": "SE-g20"
+        "id": "SE-g20",
+        "elective": false
       },
       {
         "source": "core",
@@ -1655,7 +1702,8 @@
             "PSY 3350"
           ]
         ],
-        "id": "SE-g21"
+        "id": "SE-g21",
+        "elective": false
       },
       {
         "source": "core",
@@ -1671,7 +1719,8 @@
             "STAT 3210"
           ]
         ],
-        "id": "SE-g22"
+        "id": "SE-g22",
+        "elective": false
       },
       {
         "source": "core",
@@ -1690,7 +1739,8 @@
             "WGQS 3351"
           ]
         ],
-        "id": "SE-g23"
+        "id": "SE-g23",
+        "elective": false
       },
       {
         "source": "core",
@@ -1719,7 +1769,8 @@
             "MCRO 2221"
           ]
         ],
-        "id": "SE-g24"
+        "id": "SE-g24",
+        "elective": false
       },
       {
         "source": "core",
@@ -1731,7 +1782,8 @@
           6
         ],
         "options": [],
-        "id": "SE-g25"
+        "id": "SE-g25",
+        "elective": false
       },
       {
         "source": "core",
@@ -1743,7 +1795,8 @@
           24
         ],
         "options": [],
-        "id": "SE-g26"
+        "id": "SE-g26",
+        "elective": false
       },
       {
         "source": "core",
@@ -1755,7 +1808,8 @@
           0
         ],
         "options": [],
-        "id": "SE-g27"
+        "id": "SE-g27",
+        "elective": false
       }
     ]
   },
@@ -1777,7 +1831,8 @@
             "CSC 1000"
           ]
         ],
-        "id": "CPE-g0"
+        "id": "CPE-g0",
+        "elective": false
       },
       {
         "source": "core",
@@ -1794,7 +1849,8 @@
             "CSC 1001L"
           ]
         ],
-        "id": "CPE-g1"
+        "id": "CPE-g1",
+        "elective": false
       },
       {
         "source": "core",
@@ -1810,7 +1866,8 @@
             "CSC 1024"
           ]
         ],
-        "id": "CPE-g2"
+        "id": "CPE-g2",
+        "elective": false
       },
       {
         "source": "core",
@@ -1827,7 +1884,8 @@
             "CSC 2001L"
           ]
         ],
-        "id": "CPE-g3"
+        "id": "CPE-g3",
+        "elective": false
       },
       {
         "source": "core",
@@ -1843,7 +1901,8 @@
             "CSC 2050"
           ]
         ],
-        "id": "CPE-g4"
+        "id": "CPE-g4",
+        "elective": false
       },
       {
         "source": "core",
@@ -1859,7 +1918,8 @@
             "CPE 2300"
           ]
         ],
-        "id": "CPE-g5"
+        "id": "CPE-g5",
+        "elective": false
       },
       {
         "source": "core",
@@ -1875,7 +1935,8 @@
             "CPE 2301"
           ]
         ],
-        "id": "CPE-g6"
+        "id": "CPE-g6",
+        "elective": false
       },
       {
         "source": "core",
@@ -1891,7 +1952,8 @@
             "CPE 3160"
           ]
         ],
-        "id": "CPE-g7"
+        "id": "CPE-g7",
+        "elective": false
       },
       {
         "source": "core",
@@ -1907,7 +1969,8 @@
             "CSC 3201"
           ]
         ],
-        "id": "CPE-g8"
+        "id": "CPE-g8",
+        "elective": false
       },
       {
         "source": "core",
@@ -1923,7 +1986,8 @@
             "CPE 3300"
           ]
         ],
-        "id": "CPE-g9"
+        "id": "CPE-g9",
+        "elective": false
       },
       {
         "source": "core",
@@ -1939,7 +2003,8 @@
             "CPE 4464"
           ]
         ],
-        "id": "CPE-g10"
+        "id": "CPE-g10",
+        "elective": false
       },
       {
         "source": "core",
@@ -1955,7 +2020,8 @@
             "CSC 4553"
           ]
         ],
-        "id": "CPE-g11"
+        "id": "CPE-g11",
+        "elective": false
       },
       {
         "source": "core",
@@ -1972,7 +2038,8 @@
             "EE 2241"
           ]
         ],
-        "id": "CPE-g12"
+        "id": "CPE-g12",
+        "elective": false
       },
       {
         "source": "core",
@@ -1984,7 +2051,8 @@
           30
         ],
         "options": [],
-        "id": "CPE-g13"
+        "id": "CPE-g13",
+        "elective": false
       },
       {
         "source": "core",
@@ -2009,7 +2077,8 @@
             "MCRO 2221"
           ]
         ],
-        "id": "CPE-g14"
+        "id": "CPE-g14",
+        "elective": false
       },
       {
         "source": "core",
@@ -2025,7 +2094,8 @@
             "MATH 1261"
           ]
         ],
-        "id": "CPE-g15"
+        "id": "CPE-g15",
+        "elective": false
       },
       {
         "source": "core",
@@ -2041,7 +2111,8 @@
             "MATH 1262"
           ]
         ],
-        "id": "CPE-g16"
+        "id": "CPE-g16",
+        "elective": false
       },
       {
         "source": "core",
@@ -2057,7 +2128,8 @@
             "MATH 2031"
           ]
         ],
-        "id": "CPE-g17"
+        "id": "CPE-g17",
+        "elective": false
       },
       {
         "source": "core",
@@ -2073,7 +2145,8 @@
             "PHIL 3323"
           ]
         ],
-        "id": "CPE-g18"
+        "id": "CPE-g18",
+        "elective": false
       },
       {
         "source": "core",
@@ -2089,7 +2162,8 @@
             "PHYS 1141"
           ]
         ],
-        "id": "CPE-g19"
+        "id": "CPE-g19",
+        "elective": false
       },
       {
         "source": "core",
@@ -2105,7 +2179,8 @@
             "PHYS 1143"
           ]
         ],
-        "id": "CPE-g20"
+        "id": "CPE-g20",
+        "elective": false
       },
       {
         "source": "core",
@@ -2124,7 +2199,8 @@
             "STAT 3310"
           ]
         ],
-        "id": "CPE-g21"
+        "id": "CPE-g21",
+        "elective": false
       },
       {
         "source": "core",
@@ -2143,7 +2219,8 @@
             "WGQS 3351"
           ]
         ],
-        "id": "CPE-g22"
+        "id": "CPE-g22",
+        "elective": false
       },
       {
         "source": "core",
@@ -2155,7 +2232,8 @@
           27
         ],
         "options": [],
-        "id": "CPE-g23"
+        "id": "CPE-g23",
+        "elective": false
       },
       {
         "source": "core",
@@ -2167,7 +2245,8 @@
           0
         ],
         "options": [],
-        "id": "CPE-g24"
+        "id": "CPE-g24",
+        "elective": false
       },
       {
         "source": "general curriculum",
@@ -2186,7 +2265,8 @@
             "MATH 2341"
           ]
         ],
-        "id": "CPE-g25"
+        "id": "CPE-g25",
+        "elective": false
       },
       {
         "source": "general curriculum",
@@ -2206,7 +2286,8 @@
             "EE 2328"
           ]
         ],
-        "id": "CPE-g26"
+        "id": "CPE-g26",
+        "elective": false
       },
       {
         "source": "general curriculum",
@@ -2231,7 +2312,8 @@
             "ENGR 4461"
           ]
         ],
-        "id": "CPE-g27"
+        "id": "CPE-g27",
+        "elective": false
       }
     ]
   },
@@ -2254,7 +2336,8 @@
             "EE 1111L"
           ]
         ],
-        "id": "EE-g0"
+        "id": "EE-g0",
+        "elective": false
       },
       {
         "source": "core",
@@ -2270,7 +2353,8 @@
             "EE 2211"
           ]
         ],
-        "id": "EE-g1"
+        "id": "EE-g1",
+        "elective": false
       },
       {
         "source": "core",
@@ -2286,7 +2370,8 @@
             "EE 2241"
           ]
         ],
-        "id": "EE-g2"
+        "id": "EE-g2",
+        "elective": false
       },
       {
         "source": "core",
@@ -2302,7 +2387,8 @@
             "EE 2212"
           ]
         ],
-        "id": "EE-g3"
+        "id": "EE-g3",
+        "elective": false
       },
       {
         "source": "core",
@@ -2318,7 +2404,8 @@
             "EE 2328"
           ]
         ],
-        "id": "EE-g4"
+        "id": "EE-g4",
+        "elective": false
       },
       {
         "source": "core",
@@ -2335,7 +2422,8 @@
             "EE 3302L"
           ]
         ],
-        "id": "EE-g5"
+        "id": "EE-g5",
+        "elective": false
       },
       {
         "source": "core",
@@ -2352,7 +2440,8 @@
             "EE 3306L"
           ]
         ],
-        "id": "EE-g6"
+        "id": "EE-g6",
+        "elective": false
       },
       {
         "source": "core",
@@ -2369,7 +2458,8 @@
             "EE 3308L"
           ]
         ],
-        "id": "EE-g7"
+        "id": "EE-g7",
+        "elective": false
       },
       {
         "source": "core",
@@ -2386,7 +2476,8 @@
             "EE 3255L"
           ]
         ],
-        "id": "EE-g8"
+        "id": "EE-g8",
+        "elective": false
       },
       {
         "source": "core",
@@ -2403,7 +2494,8 @@
             "EE 3335L"
           ]
         ],
-        "id": "EE-g9"
+        "id": "EE-g9",
+        "elective": false
       },
       {
         "source": "core",
@@ -2419,7 +2511,8 @@
             "EE 3329"
           ]
         ],
-        "id": "EE-g10"
+        "id": "EE-g10",
+        "elective": false
       },
       {
         "source": "core",
@@ -2436,7 +2529,8 @@
             "EE 4314L"
           ]
         ],
-        "id": "EE-g11"
+        "id": "EE-g11",
+        "elective": false
       },
       {
         "source": "core",
@@ -2452,7 +2546,8 @@
             "EE 4461"
           ]
         ],
-        "id": "EE-g12"
+        "id": "EE-g12",
+        "elective": false
       },
       {
         "source": "core",
@@ -2468,7 +2563,8 @@
             "EE 4462"
           ]
         ],
-        "id": "EE-g13"
+        "id": "EE-g13",
+        "elective": false
       },
       {
         "source": "core",
@@ -2487,7 +2583,8 @@
             "EE 4465"
           ]
         ],
-        "id": "EE-g14"
+        "id": "EE-g14",
+        "elective": false
       },
       {
         "source": "core",
@@ -2506,7 +2603,8 @@
             "EE 4466"
           ]
         ],
-        "id": "EE-g15"
+        "id": "EE-g15",
+        "elective": false
       },
       {
         "source": "core",
@@ -2522,7 +2620,8 @@
             "EE 4459"
           ]
         ],
-        "id": "EE-g16"
+        "id": "EE-g16",
+        "elective": false
       },
       {
         "source": "core",
@@ -2534,7 +2633,8 @@
           15
         ],
         "options": [],
-        "id": "EE-g17"
+        "id": "EE-g17",
+        "elective": false
       },
       {
         "source": "core",
@@ -2550,7 +2650,8 @@
             "BIO 2213"
           ]
         ],
-        "id": "EE-g18"
+        "id": "EE-g18",
+        "elective": false
       },
       {
         "source": "core",
@@ -2567,7 +2668,8 @@
             "CSC 1001L"
           ]
         ],
-        "id": "EE-g19"
+        "id": "EE-g19",
+        "elective": false
       },
       {
         "source": "core",
@@ -2583,7 +2685,8 @@
             "CPE 2300"
           ]
         ],
-        "id": "EE-g20"
+        "id": "EE-g20",
+        "elective": false
       },
       {
         "source": "core",
@@ -2599,7 +2702,8 @@
             "CPE 2301"
           ]
         ],
-        "id": "EE-g21"
+        "id": "EE-g21",
+        "elective": false
       },
       {
         "source": "core",
@@ -2615,7 +2719,8 @@
             "MATH 1261"
           ]
         ],
-        "id": "EE-g22"
+        "id": "EE-g22",
+        "elective": false
       },
       {
         "source": "core",
@@ -2631,7 +2736,8 @@
             "MATH 1262"
           ]
         ],
-        "id": "EE-g23"
+        "id": "EE-g23",
+        "elective": false
       },
       {
         "source": "core",
@@ -2647,7 +2753,8 @@
             "MATH 2263"
           ]
         ],
-        "id": "EE-g24"
+        "id": "EE-g24",
+        "elective": false
       },
       {
         "source": "core",
@@ -2663,7 +2770,8 @@
             "MATH 2341"
           ]
         ],
-        "id": "EE-g25"
+        "id": "EE-g25",
+        "elective": false
       },
       {
         "source": "core",
@@ -2679,7 +2787,8 @@
             "PHYS 1141"
           ]
         ],
-        "id": "EE-g26"
+        "id": "EE-g26",
+        "elective": false
       },
       {
         "source": "core",
@@ -2695,7 +2804,8 @@
             "PHYS 1143"
           ]
         ],
-        "id": "EE-g27"
+        "id": "EE-g27",
+        "elective": false
       },
       {
         "source": "core",
@@ -2711,7 +2821,8 @@
             "STAT 3310"
           ]
         ],
-        "id": "EE-g28"
+        "id": "EE-g28",
+        "elective": false
       },
       {
         "source": "core",
@@ -2723,7 +2834,8 @@
           30
         ],
         "options": [],
-        "id": "EE-g29"
+        "id": "EE-g29",
+        "elective": false
       },
       {
         "source": "core",
@@ -2735,7 +2847,8 @@
           0
         ],
         "options": [],
-        "id": "EE-g30"
+        "id": "EE-g30",
+        "elective": false
       },
       {
         "source": "general curriculum",
@@ -2907,7 +3020,8 @@
             "EE 5594"
           ]
         ],
-        "id": "EE-g31"
+        "id": "EE-g31",
+        "elective": true
       },
       {
         "source": "general curriculum",
@@ -2947,7 +3061,8 @@
             "ME 4305"
           ]
         ],
-        "id": "EE-g32"
+        "id": "EE-g32",
+        "elective": true
       },
       {
         "source": "general curriculum",
@@ -2982,7 +3097,8 @@
             "PHYS 2211"
           ]
         ],
-        "id": "EE-g33"
+        "id": "EE-g33",
+        "elective": true
       }
     ]
   },
@@ -3004,7 +3120,8 @@
             "ME 1125"
           ]
         ],
-        "id": "ME-g0"
+        "id": "ME-g0",
+        "elective": false
       },
       {
         "source": "core",
@@ -3020,7 +3137,8 @@
             "ME 1148"
           ]
         ],
-        "id": "ME-g1"
+        "id": "ME-g1",
+        "elective": false
       },
       {
         "source": "core",
@@ -3036,7 +3154,8 @@
             "ME 2212"
           ]
         ],
-        "id": "ME-g2"
+        "id": "ME-g2",
+        "elective": false
       },
       {
         "source": "core",
@@ -3052,7 +3171,8 @@
             "ME 2240"
           ]
         ],
-        "id": "ME-g3"
+        "id": "ME-g3",
+        "elective": false
       },
       {
         "source": "core",
@@ -3068,7 +3188,8 @@
             "ME 2248"
           ]
         ],
-        "id": "ME-g4"
+        "id": "ME-g4",
+        "elective": false
       },
       {
         "source": "core",
@@ -3084,7 +3205,8 @@
             "ME 3234"
           ]
         ],
-        "id": "ME-g5"
+        "id": "ME-g5",
+        "elective": false
       },
       {
         "source": "core",
@@ -3100,7 +3222,8 @@
             "ME 3236"
           ]
         ],
-        "id": "ME-g6"
+        "id": "ME-g6",
+        "elective": false
       },
       {
         "source": "core",
@@ -3116,7 +3239,8 @@
             "ME 3302"
           ]
         ],
-        "id": "ME-g7"
+        "id": "ME-g7",
+        "elective": false
       },
       {
         "source": "core",
@@ -3132,7 +3256,8 @@
             "ME 3328"
           ]
         ],
-        "id": "ME-g8"
+        "id": "ME-g8",
+        "elective": false
       },
       {
         "source": "core",
@@ -3148,7 +3273,8 @@
             "ME 3329"
           ]
         ],
-        "id": "ME-g9"
+        "id": "ME-g9",
+        "elective": false
       },
       {
         "source": "core",
@@ -3165,7 +3291,8 @@
             "ME 3342"
           ]
         ],
-        "id": "ME-g10"
+        "id": "ME-g10",
+        "elective": false
       },
       {
         "source": "core",
@@ -3181,7 +3308,8 @@
             "ME 3343"
           ]
         ],
-        "id": "ME-g11"
+        "id": "ME-g11",
+        "elective": false
       },
       {
         "source": "core",
@@ -3197,7 +3325,8 @@
             "ME 4440"
           ]
         ],
-        "id": "ME-g12"
+        "id": "ME-g12",
+        "elective": false
       },
       {
         "source": "core",
@@ -3209,7 +3338,8 @@
           23
         ],
         "options": [],
-        "id": "ME-g13"
+        "id": "ME-g13",
+        "elective": false
       },
       {
         "source": "core",
@@ -3234,7 +3364,8 @@
             "BIO 2217"
           ]
         ],
-        "id": "ME-g14"
+        "id": "ME-g14",
+        "elective": false
       },
       {
         "source": "core",
@@ -3250,7 +3381,8 @@
             "CHEM 1120"
           ]
         ],
-        "id": "ME-g15"
+        "id": "ME-g15",
+        "elective": false
       },
       {
         "source": "core",
@@ -3267,7 +3399,8 @@
             "EE 2115L"
           ]
         ],
-        "id": "ME-g16"
+        "id": "ME-g16",
+        "elective": false
       },
       {
         "source": "core",
@@ -3283,7 +3416,8 @@
             "ENGR 2211"
           ]
         ],
-        "id": "ME-g17"
+        "id": "ME-g17",
+        "elective": false
       },
       {
         "source": "core",
@@ -3305,7 +3439,8 @@
             "IME 1149"
           ]
         ],
-        "id": "ME-g18"
+        "id": "ME-g18",
+        "elective": false
       },
       {
         "source": "core",
@@ -3321,7 +3456,8 @@
             "IME 1143"
           ]
         ],
-        "id": "ME-g19"
+        "id": "ME-g19",
+        "elective": false
       },
       {
         "source": "core",
@@ -3338,7 +3474,8 @@
             "MATE 1215"
           ]
         ],
-        "id": "ME-g20"
+        "id": "ME-g20",
+        "elective": false
       },
       {
         "source": "core",
@@ -3354,7 +3491,8 @@
             "MATH 1261"
           ]
         ],
-        "id": "ME-g21"
+        "id": "ME-g21",
+        "elective": false
       },
       {
         "source": "core",
@@ -3370,7 +3508,8 @@
             "MATH 1262"
           ]
         ],
-        "id": "ME-g22"
+        "id": "ME-g22",
+        "elective": false
       },
       {
         "source": "core",
@@ -3386,7 +3525,8 @@
             "MATH 2263"
           ]
         ],
-        "id": "ME-g23"
+        "id": "ME-g23",
+        "elective": false
       },
       {
         "source": "core",
@@ -3402,7 +3542,8 @@
             "MATH 2341"
           ]
         ],
-        "id": "ME-g24"
+        "id": "ME-g24",
+        "elective": false
       },
       {
         "source": "core",
@@ -3418,7 +3559,8 @@
             "PHYS 1141"
           ]
         ],
-        "id": "ME-g25"
+        "id": "ME-g25",
+        "elective": false
       },
       {
         "source": "core",
@@ -3434,7 +3576,8 @@
             "PHYS 1143"
           ]
         ],
-        "id": "ME-g26"
+        "id": "ME-g26",
+        "elective": false
       },
       {
         "source": "core",
@@ -3446,7 +3589,8 @@
           27
         ],
         "options": [],
-        "id": "ME-g27"
+        "id": "ME-g27",
+        "elective": false
       },
       {
         "source": "core",
@@ -3458,7 +3602,8 @@
           0
         ],
         "options": [],
-        "id": "ME-g28"
+        "id": "ME-g28",
+        "elective": false
       },
       {
         "source": "general curriculum",
@@ -3474,7 +3619,8 @@
             "ME 3317"
           ]
         ],
-        "id": "ME-g29"
+        "id": "ME-g29",
+        "elective": false
       },
       {
         "source": "general curriculum",
@@ -3490,7 +3636,8 @@
             "ME 4417"
           ]
         ],
-        "id": "ME-g30"
+        "id": "ME-g30",
+        "elective": false
       },
       {
         "source": "general curriculum",
@@ -3506,7 +3653,8 @@
             "ME 4460"
           ]
         ],
-        "id": "ME-g31"
+        "id": "ME-g31",
+        "elective": false
       },
       {
         "source": "general curriculum",
@@ -3522,7 +3670,8 @@
             "ME 4461"
           ]
         ],
-        "id": "ME-g32"
+        "id": "ME-g32",
+        "elective": false
       },
       {
         "source": "general curriculum",
@@ -3544,7 +3693,8 @@
             "ME 3355"
           ]
         ],
-        "id": "ME-g33"
+        "id": "ME-g33",
+        "elective": true
       }
     ]
   },
@@ -3566,7 +3716,8 @@
             "MATH 1151"
           ]
         ],
-        "id": "MATH-g0"
+        "id": "MATH-g0",
+        "elective": false
       },
       {
         "source": "core",
@@ -3582,7 +3733,8 @@
             "MATH 1261"
           ]
         ],
-        "id": "MATH-g1"
+        "id": "MATH-g1",
+        "elective": false
       },
       {
         "source": "core",
@@ -3601,7 +3753,8 @@
             "MATH 1263"
           ]
         ],
-        "id": "MATH-g2"
+        "id": "MATH-g2",
+        "elective": false
       },
       {
         "source": "core",
@@ -3617,7 +3770,8 @@
             "MATH 2001"
           ]
         ],
-        "id": "MATH-g3"
+        "id": "MATH-g3",
+        "elective": false
       },
       {
         "source": "core",
@@ -3633,7 +3787,8 @@
             "MATH 2031"
           ]
         ],
-        "id": "MATH-g4"
+        "id": "MATH-g4",
+        "elective": false
       },
       {
         "source": "core",
@@ -3649,7 +3804,8 @@
             "MATH 2263"
           ]
         ],
-        "id": "MATH-g5"
+        "id": "MATH-g5",
+        "elective": false
       },
       {
         "source": "core",
@@ -3665,7 +3821,8 @@
             "MATH 2343"
           ]
         ],
-        "id": "MATH-g6"
+        "id": "MATH-g6",
+        "elective": false
       },
       {
         "source": "core",
@@ -3687,7 +3844,8 @@
             "MATH 3301"
           ]
         ],
-        "id": "MATH-g7"
+        "id": "MATH-g7",
+        "elective": false
       },
       {
         "source": "core",
@@ -3703,7 +3861,8 @@
             "MATH 3152"
           ]
         ],
-        "id": "MATH-g8"
+        "id": "MATH-g8",
+        "elective": false
       },
       {
         "source": "core",
@@ -3719,7 +3878,8 @@
             "MATH 4201"
           ]
         ],
-        "id": "MATH-g9"
+        "id": "MATH-g9",
+        "elective": false
       },
       {
         "source": "core",
@@ -3735,7 +3895,8 @@
             "MATH 4264"
           ]
         ],
-        "id": "MATH-g10"
+        "id": "MATH-g10",
+        "elective": false
       },
       {
         "source": "core",
@@ -3754,7 +3915,8 @@
             "MATH 4265"
           ]
         ],
-        "id": "MATH-g11"
+        "id": "MATH-g11",
+        "elective": false
       },
       {
         "source": "core",
@@ -3777,7 +3939,8 @@
             "MATH 4464"
           ]
         ],
-        "id": "MATH-g12"
+        "id": "MATH-g12",
+        "elective": false
       },
       {
         "source": "core",
@@ -3794,7 +3957,8 @@
             "CSC 1001L"
           ]
         ],
-        "id": "MATH-g13"
+        "id": "MATH-g13",
+        "elective": false
       },
       {
         "source": "core",
@@ -3810,7 +3974,8 @@
             "PHYS 1141"
           ]
         ],
-        "id": "MATH-g14"
+        "id": "MATH-g14",
+        "elective": false
       },
       {
         "source": "core",
@@ -3826,7 +3991,8 @@
             "STAT 1510"
           ]
         ],
-        "id": "MATH-g15"
+        "id": "MATH-g15",
+        "elective": false
       },
       {
         "source": "core",
@@ -3855,7 +4021,8 @@
             "STAT 2610"
           ]
         ],
-        "id": "MATH-g16"
+        "id": "MATH-g16",
+        "elective": false
       },
       {
         "source": "core",
@@ -3998,7 +4165,8 @@
             "STAT 4790"
           ]
         ],
-        "id": "MATH-g17"
+        "id": "MATH-g17",
+        "elective": true
       },
       {
         "source": "core",
@@ -4026,7 +4194,8 @@
             "MATH 4911"
           ]
         ],
-        "id": "MATH-g18"
+        "id": "MATH-g18",
+        "elective": true
       },
       {
         "source": "core",
@@ -4048,7 +4217,8 @@
             "MATH 4972"
           ]
         ],
-        "id": "MATH-g19"
+        "id": "MATH-g19",
+        "elective": true
       },
       {
         "source": "core",
@@ -4060,7 +4230,8 @@
           33
         ],
         "options": [],
-        "id": "MATH-g20"
+        "id": "MATH-g20",
+        "elective": false
       },
       {
         "source": "core",
@@ -4072,7 +4243,8 @@
           12
         ],
         "options": [],
-        "id": "MATH-g21"
+        "id": "MATH-g21",
+        "elective": false
       }
     ]
   },
@@ -4094,7 +4266,8 @@
             "STAT 1000"
           ]
         ],
-        "id": "STAT-g0"
+        "id": "STAT-g0",
+        "elective": false
       },
       {
         "source": "core",
@@ -4110,7 +4283,8 @@
             "STAT 1810"
           ]
         ],
-        "id": "STAT-g1"
+        "id": "STAT-g1",
+        "elective": false
       },
       {
         "source": "core",
@@ -4126,7 +4300,8 @@
             "STAT 3820"
           ]
         ],
-        "id": "STAT-g2"
+        "id": "STAT-g2",
+        "elective": false
       },
       {
         "source": "core",
@@ -4142,7 +4317,8 @@
             "STAT 1510"
           ]
         ],
-        "id": "STAT-g3"
+        "id": "STAT-g3",
+        "elective": false
       },
       {
         "source": "core",
@@ -4158,7 +4334,8 @@
             "STAT 2610"
           ]
         ],
-        "id": "STAT-g4"
+        "id": "STAT-g4",
+        "elective": false
       },
       {
         "source": "core",
@@ -4174,7 +4351,8 @@
             "STAT 3520"
           ]
         ],
-        "id": "STAT-g5"
+        "id": "STAT-g5",
+        "elective": false
       },
       {
         "source": "core",
@@ -4190,7 +4368,8 @@
             "STAT 3530"
           ]
         ],
-        "id": "STAT-g6"
+        "id": "STAT-g6",
+        "elective": false
       },
       {
         "source": "core",
@@ -4206,7 +4385,8 @@
             "STAT 3540"
           ]
         ],
-        "id": "STAT-g7"
+        "id": "STAT-g7",
+        "elective": false
       },
       {
         "source": "core",
@@ -4225,7 +4405,8 @@
             "DATA 3301"
           ]
         ],
-        "id": "STAT-g8"
+        "id": "STAT-g8",
+        "elective": false
       },
       {
         "source": "core",
@@ -4241,7 +4422,8 @@
             "STAT 4610"
           ]
         ],
-        "id": "STAT-g9"
+        "id": "STAT-g9",
+        "elective": false
       },
       {
         "source": "core",
@@ -4257,7 +4439,8 @@
             "STAT 4620"
           ]
         ],
-        "id": "STAT-g10"
+        "id": "STAT-g10",
+        "elective": false
       },
       {
         "source": "core",
@@ -4273,7 +4456,8 @@
             "STAT 4366"
           ]
         ],
-        "id": "STAT-g11"
+        "id": "STAT-g11",
+        "elective": false
       },
       {
         "source": "core",
@@ -4289,7 +4473,8 @@
             "STAT 4460"
           ]
         ],
-        "id": "STAT-g12"
+        "id": "STAT-g12",
+        "elective": false
       },
       {
         "source": "core",
@@ -4332,7 +4517,8 @@
             "STAT 5550"
           ]
         ],
-        "id": "STAT-g13"
+        "id": "STAT-g13",
+        "elective": false
       },
       {
         "source": "core",
@@ -4412,7 +4598,8 @@
             "ITP 3303"
           ]
         ],
-        "id": "STAT-g14"
+        "id": "STAT-g14",
+        "elective": true
       },
       {
         "source": "core",
@@ -4429,7 +4616,8 @@
             "CSC 1001L"
           ]
         ],
-        "id": "STAT-g15"
+        "id": "STAT-g15",
+        "elective": false
       },
       {
         "source": "core",
@@ -4445,7 +4633,8 @@
             "MATH 1151"
           ]
         ],
-        "id": "STAT-g16"
+        "id": "STAT-g16",
+        "elective": false
       },
       {
         "source": "core",
@@ -4461,7 +4650,8 @@
             "MATH 1264"
           ]
         ],
-        "id": "STAT-g17"
+        "id": "STAT-g17",
+        "elective": false
       },
       {
         "source": "core",
@@ -4477,7 +4667,8 @@
             "MATH 1265"
           ]
         ],
-        "id": "STAT-g18"
+        "id": "STAT-g18",
+        "elective": false
       },
       {
         "source": "core",
@@ -4489,7 +4680,8 @@
           40
         ],
         "options": [],
-        "id": "STAT-g19"
+        "id": "STAT-g19",
+        "elective": false
       },
       {
         "source": "core",
@@ -4501,7 +4693,8 @@
           5
         ],
         "options": [],
-        "id": "STAT-g20"
+        "id": "STAT-g20",
+        "elective": false
       }
     ]
   },
@@ -4523,7 +4716,8 @@
             "PHYS 1100"
           ]
         ],
-        "id": "PHYS-g0"
+        "id": "PHYS-g0",
+        "elective": false
       },
       {
         "source": "core",
@@ -4539,7 +4733,8 @@
             "PHYS 1141"
           ]
         ],
-        "id": "PHYS-g1"
+        "id": "PHYS-g1",
+        "elective": false
       },
       {
         "source": "core",
@@ -4555,7 +4750,8 @@
             "PHYS 1143"
           ]
         ],
-        "id": "PHYS-g2"
+        "id": "PHYS-g2",
+        "elective": false
       },
       {
         "source": "core",
@@ -4571,7 +4767,8 @@
             "PHYS 2211"
           ]
         ],
-        "id": "PHYS-g3"
+        "id": "PHYS-g3",
+        "elective": false
       },
       {
         "source": "core",
@@ -4587,7 +4784,8 @@
             "PHYS 3301"
           ]
         ],
-        "id": "PHYS-g4"
+        "id": "PHYS-g4",
+        "elective": false
       },
       {
         "source": "core",
@@ -4603,7 +4801,8 @@
             "PHYS 3305"
           ]
         ],
-        "id": "PHYS-g5"
+        "id": "PHYS-g5",
+        "elective": false
       },
       {
         "source": "core",
@@ -4619,7 +4818,8 @@
             "PHYS 3316"
           ]
         ],
-        "id": "PHYS-g6"
+        "id": "PHYS-g6",
+        "elective": false
       },
       {
         "source": "core",
@@ -4635,7 +4835,8 @@
             "PHYS 3320"
           ]
         ],
-        "id": "PHYS-g7"
+        "id": "PHYS-g7",
+        "elective": false
       },
       {
         "source": "core",
@@ -4651,7 +4852,8 @@
             "PHYS 3339"
           ]
         ],
-        "id": "PHYS-g8"
+        "id": "PHYS-g8",
+        "elective": false
       },
       {
         "source": "core",
@@ -4667,7 +4869,8 @@
             "PHYS 3340"
           ]
         ],
-        "id": "PHYS-g9"
+        "id": "PHYS-g9",
+        "elective": false
       },
       {
         "source": "core",
@@ -4683,7 +4886,8 @@
             "PHYS 3341"
           ]
         ],
-        "id": "PHYS-g10"
+        "id": "PHYS-g10",
+        "elective": false
       },
       {
         "source": "core",
@@ -4699,7 +4903,8 @@
             "PHYS 4405"
           ]
         ],
-        "id": "PHYS-g11"
+        "id": "PHYS-g11",
+        "elective": false
       },
       {
         "source": "core",
@@ -4715,7 +4920,8 @@
             "PHYS 4408"
           ]
         ],
-        "id": "PHYS-g12"
+        "id": "PHYS-g12",
+        "elective": false
       },
       {
         "source": "core",
@@ -4735,7 +4941,8 @@
             "PHYS 4462"
           ]
         ],
-        "id": "PHYS-g13"
+        "id": "PHYS-g13",
+        "elective": false
       },
       {
         "source": "core",
@@ -4751,7 +4958,8 @@
             "CHEM 1122"
           ]
         ],
-        "id": "PHYS-g14"
+        "id": "PHYS-g14",
+        "elective": true
       },
       {
         "source": "core",
@@ -4776,7 +4984,8 @@
             "PHYS 4428"
           ]
         ],
-        "id": "PHYS-g15"
+        "id": "PHYS-g15",
+        "elective": false
       },
       {
         "source": "core",
@@ -4793,7 +5002,8 @@
             "CSC 1001L"
           ]
         ],
-        "id": "PHYS-g16"
+        "id": "PHYS-g16",
+        "elective": false
       },
       {
         "source": "core",
@@ -4809,7 +5019,8 @@
             "CHEM 1120"
           ]
         ],
-        "id": "PHYS-g17"
+        "id": "PHYS-g17",
+        "elective": false
       },
       {
         "source": "core",
@@ -4825,7 +5036,8 @@
             "MATH 1261"
           ]
         ],
-        "id": "PHYS-g18"
+        "id": "PHYS-g18",
+        "elective": false
       },
       {
         "source": "core",
@@ -4841,7 +5053,8 @@
             "MATH 1262"
           ]
         ],
-        "id": "PHYS-g19"
+        "id": "PHYS-g19",
+        "elective": false
       },
       {
         "source": "core",
@@ -4857,7 +5070,8 @@
             "MATH 2263"
           ]
         ],
-        "id": "PHYS-g20"
+        "id": "PHYS-g20",
+        "elective": false
       },
       {
         "source": "core",
@@ -4873,7 +5087,8 @@
             "MATH 2341"
           ]
         ],
-        "id": "PHYS-g21"
+        "id": "PHYS-g21",
+        "elective": false
       },
       {
         "source": "core",
@@ -4885,7 +5100,8 @@
           33
         ],
         "options": [],
-        "id": "PHYS-g22"
+        "id": "PHYS-g22",
+        "elective": false
       },
       {
         "source": "core",
@@ -4897,7 +5113,8 @@
           3
         ],
         "options": [],
-        "id": "PHYS-g23"
+        "id": "PHYS-g23",
+        "elective": false
       }
     ]
   }

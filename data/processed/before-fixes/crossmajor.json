@@ -1,0 +1,577 @@
+{
+  "results": {
+    "CS": {
+      "name": "Computer Science",
+      "components": {
+        "critical": 0.04,
+        "essential": 0.621,
+        "spof": 0.345,
+        "depth": 0.625
+      },
+      "index": 0.408,
+      "plan_courses": 25,
+      "closure_courses": 29,
+      "hidden_prerequisites": [
+        "CSC 4610",
+        "DATA 3301",
+        "DATA 4401",
+        "STAT 1110"
+      ],
+      "essential": [
+        "CPE 2300",
+        "CSC 1000",
+        "CSC 1001",
+        "CSC 1001L",
+        "CSC 1024",
+        "CSC 2001",
+        "CSC 2001L",
+        "CSC 2050",
+        "CSC 3001",
+        "CSC 3100",
+        "CSC 3201",
+        "CSC 3300",
+        "CSC 3449",
+        "CSC 4553",
+        "MATH 1151",
+        "MATH 2031",
+        "PHIL 3323",
+        "STAT 3210"
+      ],
+      "critical_courses": [
+        "DATA 4460"
+      ],
+      "min_terms_with_standing": 6,
+      "chain_terms": 5,
+      "critical_chain": [
+        "MATH 1261",
+        "MATH 1262",
+        "MATH 2031",
+        "CSC 3449",
+        "CSC 3300"
+      ],
+      "top_bottleneck": [
+        "CSC 1001",
+        10
+      ],
+      "required_groups": 21,
+      "elective_groups": 2,
+      "unscraped_in_plan": [
+        "BIO 1111",
+        "BIO 1112",
+        "PHIL 3323",
+        "WGQS 3350"
+      ]
+    },
+    "SE": {
+      "name": "Software Engineering",
+      "components": {
+        "critical": 0.037,
+        "essential": 0.704,
+        "spof": 0.37,
+        "depth": 0.625
+      },
+      "index": 0.434,
+      "plan_courses": 27,
+      "closure_courses": 27,
+      "hidden_prerequisites": [],
+      "essential": [
+        "CSC 1000",
+        "CSC 1001",
+        "CSC 1001L",
+        "CSC 1024",
+        "CSC 2001",
+        "CSC 2001L",
+        "CSC 2050",
+        "CSC 3001",
+        "CSC 3100",
+        "CSC 3201",
+        "CSC 3300",
+        "CSC 3449",
+        "CSC 4160",
+        "CSC 4161",
+        "MATH 1151",
+        "MATH 2031",
+        "PHIL 3323",
+        "PSY 2201",
+        "STAT 3210"
+      ],
+      "critical_courses": [
+        "CSC 4161"
+      ],
+      "min_terms_with_standing": 7,
+      "chain_terms": 5,
+      "critical_chain": [
+        "MATH 1261",
+        "MATH 1262",
+        "MATH 2031",
+        "CSC 3449",
+        "CSC 3300"
+      ],
+      "top_bottleneck": [
+        "CSC 1001",
+        10
+      ],
+      "required_groups": 23,
+      "elective_groups": 1,
+      "unscraped_in_plan": [
+        "BIO 1111",
+        "BIO 1112",
+        "COMS 2217",
+        "PHIL 3323",
+        "PSY 2201",
+        "WGQS 3350"
+      ]
+    },
+    "CPE": {
+      "name": "Computer Engineering",
+      "components": {
+        "critical": 0.067,
+        "essential": 0.733,
+        "spof": 0.333,
+        "depth": 0.5
+      },
+      "index": 0.408,
+      "plan_courses": 30,
+      "closure_courses": 30,
+      "hidden_prerequisites": [],
+      "essential": [
+        "CPE 2300",
+        "CPE 2301",
+        "CPE 3160",
+        "CPE 3300",
+        "CPE 4464",
+        "CSC 1000",
+        "CSC 1001",
+        "CSC 1001L",
+        "CSC 1024",
+        "CSC 2001",
+        "CSC 2001L",
+        "CSC 2050",
+        "CSC 3201",
+        "CSC 4553",
+        "EE 2211",
+        "EE 2241",
+        "MATH 1261",
+        "MATH 1262",
+        "MATH 2031",
+        "PHIL 3323",
+        "PHYS 1141",
+        "PHYS 1143"
+      ],
+      "critical_courses": [
+        "CPE 4460",
+        "CPE 4461"
+      ],
+      "min_terms_with_standing": 8,
+      "chain_terms": 4,
+      "critical_chain": [
+        "CSC 1001",
+        "CSC 2001",
+        "CSC 2050",
+        "CPE 3160"
+      ],
+      "top_bottleneck": [
+        "CSC 1001",
+        10
+      ],
+      "required_groups": 25,
+      "elective_groups": 0,
+      "unscraped_in_plan": [
+        "BIO 1111",
+        "PHIL 3323",
+        "WGQS 3350"
+      ]
+    },
+    "EE": {
+      "name": "Electrical Engineering",
+      "components": {
+        "critical": 0.056,
+        "essential": 0.829,
+        "spof": 0.39,
+        "depth": 0.875
+      },
+      "index": 0.538,
+      "plan_courses": 36,
+      "closure_courses": 41,
+      "hidden_prerequisites": [
+        "EE 2115L",
+        "EE 2201",
+        "EE 4465",
+        "MATH 1264",
+        "MATH 1265"
+      ],
+      "essential": [
+        "BIO 2213",
+        "CPE 2300",
+        "CPE 2301",
+        "CSC 1001",
+        "CSC 1001L",
+        "EE 1111",
+        "EE 1111L",
+        "EE 2211",
+        "EE 2212",
+        "EE 2241",
+        "EE 2328",
+        "EE 3255",
+        "EE 3255L",
+        "EE 3302",
+        "EE 3302L",
+        "EE 3306",
+        "EE 3306L",
+        "EE 3308",
+        "EE 3308L",
+        "EE 3329",
+        "EE 3335",
+        "EE 3335L",
+        "EE 4314",
+        "EE 4314L",
+        "EE 4459",
+        "EE 4461",
+        "EE 4462",
+        "MATH 1261",
+        "MATH 1262",
+        "MATH 2263",
+        "MATH 2341",
+        "PHYS 1141",
+        "PHYS 1143",
+        "STAT 3310"
+      ],
+      "critical_courses": [
+        "EE 4461",
+        "EE 4462"
+      ],
+      "min_terms_with_standing": 8,
+      "chain_terms": 7,
+      "critical_chain": [
+        "MATH 1261",
+        "MATH 1262",
+        "EE 2201",
+        "EE 2328",
+        "EE 3302",
+        "EE 4461",
+        "EE 4462"
+      ],
+      "top_bottleneck": [
+        "MATH 1261",
+        16
+      ],
+      "required_groups": 28,
+      "elective_groups": 3,
+      "unscraped_in_plan": [
+        "BIO 2213"
+      ]
+    },
+    "ME": {
+      "name": "Mechanical Engineering",
+      "components": {
+        "critical": 0.061,
+        "essential": 0.795,
+        "spof": 0.436,
+        "depth": 0.875
+      },
+      "index": 0.542,
+      "plan_courses": 33,
+      "closure_courses": 39,
+      "hidden_prerequisites": [
+        "CSC 1001",
+        "CSC 1001L",
+        "ENGR 2212",
+        "IME 1140",
+        "ME 2204",
+        "ME 2210"
+      ],
+      "essential": [
+        "CHEM 1120",
+        "EE 2115",
+        "EE 2115L",
+        "ENGR 2211",
+        "IME 1143",
+        "MATE 1215",
+        "MATE 1220",
+        "MATH 1261",
+        "MATH 1262",
+        "MATH 2263",
+        "MATH 2341",
+        "ME 1125",
+        "ME 1148",
+        "ME 2212",
+        "ME 2240",
+        "ME 2248",
+        "ME 3234",
+        "ME 3236",
+        "ME 3302",
+        "ME 3317",
+        "ME 3328",
+        "ME 3329",
+        "ME 3341",
+        "ME 3342",
+        "ME 3343",
+        "ME 4417",
+        "ME 4440",
+        "ME 4460",
+        "ME 4461",
+        "PHYS 1141",
+        "PHYS 1143"
+      ],
+      "critical_courses": [
+        "ME 4460",
+        "ME 4461"
+      ],
+      "min_terms_with_standing": 8,
+      "chain_terms": 7,
+      "critical_chain": [
+        "MATH 1261",
+        "MATH 1262",
+        "ENGR 2211",
+        "ENGR 2212",
+        "ME 3341",
+        "ME 3343",
+        "ME 4440"
+      ],
+      "top_bottleneck": [
+        "MATH 1261",
+        17
+      ],
+      "required_groups": 30,
+      "elective_groups": 1,
+      "unscraped_in_plan": [
+        "BIO 1111"
+      ]
+    },
+    "MATH": {
+      "name": "Mathematics",
+      "components": {
+        "critical": 0.105,
+        "essential": 0.56,
+        "spof": 0.24,
+        "depth": 0.75
+      },
+      "index": 0.414,
+      "plan_courses": 19,
+      "closure_courses": 25,
+      "hidden_prerequisites": [
+        "MATH 1262",
+        "MATH 1264",
+        "MATH 1265",
+        "MATH 2341",
+        "MATH 3111",
+        "MATH 3351"
+      ],
+      "essential": [
+        "CSC 1001",
+        "CSC 1001L",
+        "MATH 1151",
+        "MATH 1261",
+        "MATH 1262",
+        "MATH 2001",
+        "MATH 2031",
+        "MATH 2263",
+        "MATH 2343",
+        "MATH 3152",
+        "MATH 4201",
+        "MATH 4264",
+        "PHYS 1141",
+        "STAT 1510"
+      ],
+      "critical_courses": [
+        "MATH 4201",
+        "MATH 4202"
+      ],
+      "min_terms_with_standing": 6,
+      "chain_terms": 6,
+      "critical_chain": [
+        "MATH 1261",
+        "MATH 1262",
+        "MATH 2031",
+        "MATH 3111",
+        "MATH 4201",
+        "MATH 4202"
+      ],
+      "top_bottleneck": [
+        "MATH 2031",
+        6
+      ],
+      "required_groups": 17,
+      "elective_groups": 3,
+      "unscraped_in_plan": []
+    },
+    "STAT": {
+      "name": "Statistics",
+      "components": {
+        "critical": 0.211,
+        "essential": 0.85,
+        "spof": 0.05,
+        "depth": 0.5
+      },
+      "index": 0.403,
+      "plan_courses": 19,
+      "closure_courses": 20,
+      "hidden_prerequisites": [
+        "MATH 1261"
+      ],
+      "essential": [
+        "CSC 1001",
+        "CSC 1001L",
+        "MATH 1151",
+        "MATH 1264",
+        "MATH 1265",
+        "STAT 1000",
+        "STAT 1510",
+        "STAT 1810",
+        "STAT 2610",
+        "STAT 3520",
+        "STAT 3530",
+        "STAT 3540",
+        "STAT 3820",
+        "STAT 4366",
+        "STAT 4460",
+        "STAT 4610",
+        "STAT 4620"
+      ],
+      "critical_courses": [
+        "CSC 1001",
+        "STAT 2610",
+        "STAT 4610",
+        "STAT 4620"
+      ],
+      "min_terms_with_standing": 4,
+      "chain_terms": 4,
+      "critical_chain": [
+        "CSC 1001",
+        "STAT 2610",
+        "STAT 4610",
+        "STAT 4620"
+      ],
+      "top_bottleneck": [
+        "STAT 4610",
+        1
+      ],
+      "required_groups": 18,
+      "elective_groups": 1,
+      "unscraped_in_plan": []
+    },
+    "PHYS": {
+      "name": "Physics",
+      "components": {
+        "critical": 0.045,
+        "essential": 0.875,
+        "spof": 0.417,
+        "depth": 0.75
+      },
+      "index": 0.522,
+      "plan_courses": 22,
+      "closure_courses": 24,
+      "hidden_prerequisites": [
+        "ASTR 3301",
+        "PHYS 1121"
+      ],
+      "essential": [
+        "CHEM 1120",
+        "CSC 1001",
+        "CSC 1001L",
+        "MATH 1261",
+        "MATH 1262",
+        "MATH 2263",
+        "MATH 2341",
+        "PHYS 1100",
+        "PHYS 1141",
+        "PHYS 1143",
+        "PHYS 2211",
+        "PHYS 3301",
+        "PHYS 3305",
+        "PHYS 3316",
+        "PHYS 3320",
+        "PHYS 3339",
+        "PHYS 3340",
+        "PHYS 3341",
+        "PHYS 4405",
+        "PHYS 4408",
+        "PHYS 4461"
+      ],
+      "critical_courses": [
+        "PHYS 4461"
+      ],
+      "min_terms_with_standing": 7,
+      "chain_terms": 6,
+      "critical_chain": [
+        "MATH 1261",
+        "MATH 1262",
+        "MATH 2263",
+        "PHYS 2211",
+        "PHYS 3340",
+        "PHYS 3341"
+      ],
+      "top_bottleneck": [
+        "PHYS 1141",
+        10
+      ],
+      "required_groups": 21,
+      "elective_groups": 1,
+      "unscraped_in_plan": []
+    }
+  },
+  "ranking": [
+    "ME",
+    "EE",
+    "PHYS",
+    "SE",
+    "MATH",
+    "CPE",
+    "CS",
+    "STAT"
+  ],
+  "robustness": {
+    "critical": {
+      "ranking": [
+        "ME",
+        "EE",
+        "PHYS",
+        "SE",
+        "CS",
+        "CPE",
+        "MATH",
+        "STAT"
+      ],
+      "kendall_tau": 0.786
+    },
+    "essential": {
+      "ranking": [
+        "ME",
+        "EE",
+        "PHYS",
+        "MATH",
+        "SE",
+        "CS",
+        "CPE",
+        "STAT"
+      ],
+      "kendall_tau": 0.857
+    },
+    "spof": {
+      "ranking": [
+        "EE",
+        "ME",
+        "PHYS",
+        "STAT",
+        "MATH",
+        "SE",
+        "CPE",
+        "CS"
+      ],
+      "kendall_tau": 0.571
+    },
+    "depth": {
+      "ranking": [
+        "PHYS",
+        "ME",
+        "EE",
+        "CPE",
+        "SE",
+        "STAT",
+        "CS",
+        "MATH"
+      ],
+      "kendall_tau": 0.5
+    }
+  }
+}

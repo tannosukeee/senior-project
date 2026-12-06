@@ -1,15 +1,7 @@
-"""Tests for the cross-major pipeline: elective detection, ranking robustness, cross-listing."""
-from prereq.analysis.crossmajor import is_elective, kendall_tau, ranking
+"""Tests for the cross-major pipeline: ranking robustness, cross-listing. (Elective groups: test_choice.py
+and test_requirements.py.)"""
+from prereq.analysis.crossmajor import kendall_tau, ranking
 from prereq.graph.build import crosslist_aliases
-
-
-def test_is_elective():
-    assert is_elective({"kind": "choose", "units": None, "label": "List A", "options": [["A 1"], ["B 1"]]})
-    assert is_elective({"kind": "choose", "units": [9, 16], "label": "Technical Electives", "options": [["X"]] * 40})
-    senior = {"kind": "choose", "units": [2, 8], "label": "Senior Project", "options": [["X"]] * 7}
-    life = {"kind": "choose", "units": [4, 4], "label": "Life Science Support Elective", "options": [["X"]] * 5}
-    assert not is_elective(senior) and not is_elective(life)
-    assert not is_elective({"kind": "required", "units": None, "label": "x", "options": [["A 1"]]})
 
 
 def test_kendall_tau():

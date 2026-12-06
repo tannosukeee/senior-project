@@ -1,0 +1,2902 @@
+{
+  "alignment": {
+    "quarter_courses": 217,
+    "coverage": {
+      "official": 72,
+      "formerly": 167,
+      "req-text": 53
+    },
+    "covered_by_any": 182,
+    "pairwise": {
+      "official vs formerly": {
+        "shared": 60,
+        "exact": 48,
+        "partial": 7,
+        "conflict": [
+          "CSC 323",
+          "CSC 325",
+          "MATH 244",
+          "MATH 413",
+          "MATH 482"
+        ],
+        "partial_codes": [
+          "CSC 101",
+          "CSC 123",
+          "CSC 202",
+          "MATH 412",
+          "MATH 414",
+          "MATH 481",
+          "MATH 483"
+        ],
+        "agree_rate": 0.917,
+        "exact_rate": 0.8
+      },
+      "official vs req-text": {
+        "shared": 37,
+        "exact": 29,
+        "partial": 5,
+        "conflict": [
+          "MATH 244",
+          "MATH 413",
+          "MATH 482"
+        ],
+        "partial_codes": [
+          "CSC 101",
+          "CSC 202",
+          "MATH 141",
+          "MATH 142",
+          "MATH 143"
+        ],
+        "agree_rate": 0.919,
+        "exact_rate": 0.784
+      },
+      "formerly vs req-text": {
+        "shared": 47,
+        "exact": 38,
+        "partial": 9,
+        "conflict": [],
+        "partial_codes": [
+          "CSC 487",
+          "MATH 118",
+          "MATH 141",
+          "MATH 142",
+          "MATH 143",
+          "MATH 412",
+          "MATH 413",
+          "MATH 481",
+          "MATH 482"
+        ],
+        "agree_rate": 1.0,
+        "exact_rate": 0.809
+      }
+    },
+    "three_way": {
+      "in_all": 34,
+      "all_agree": 24,
+      "rate": 0.706,
+      "disagree": [
+        "CSC 101",
+        "CSC 202",
+        "MATH 141",
+        "MATH 142",
+        "MATH 143",
+        "MATH 244",
+        "MATH 412",
+        "MATH 413",
+        "MATH 481",
+        "MATH 482"
+      ]
+    },
+    "req_text_ambiguous_lists": 97,
+    "official_csc_vs_math": {
+      "shared": 14,
+      "exact": 8,
+      "partial": 4,
+      "conflict": [
+        "MATH 142",
+        "PHYS 143"
+      ],
+      "partial_codes": [
+        "CSC 101",
+        "CSC 202",
+        "MATH 141",
+        "MATH 143"
+      ],
+      "agree_rate": 0.857,
+      "exact_rate": 0.571,
+      "csc_only": 32,
+      "math_only": 91
+    },
+    "official_csc": {
+      "BIO 111": [],
+      "BIO 161": [],
+      "BIO 213": [],
+      "BMED 213": [],
+      "BOT 121": [],
+      "CHEM 124": [
+        "CHEM 1120"
+      ],
+      "CHEM 125": [],
+      "CHEM 126": [],
+      "CSC 101": [
+        "CSC 1001",
+        "CSC 1001L"
+      ],
+      "CSC 123": [
+        "CSC 1000",
+        "CSC 1024"
+      ],
+      "CSC 202": [
+        "CSC 2001",
+        "CSC 2001L"
+      ],
+      "CSC 203": [],
+      "CSC 225": [
+        "CPE 2300"
+      ],
+      "CSC 248": [
+        "MATH 2031"
+      ],
+      "CSC 300": [
+        "PHIL 3323"
+      ],
+      "CSC 307": [
+        "CSC 3100"
+      ],
+      "CSC 308": [
+        "CSC 3100"
+      ],
+      "CSC 309": [
+        "CSC 3100"
+      ],
+      "CSC 321": [
+        "CSC 3201"
+      ],
+      "CSC 323": [
+        "CSC 3201"
+      ],
+      "CSC 325": [
+        "CSC 3201"
+      ],
+      "CSC 349": [
+        "CSC 3449"
+      ],
+      "CSC 357": [
+        "CSC 2050"
+      ],
+      "CSC 364": [
+        "CSC 3001"
+      ],
+      "CSC 365": [
+        "CSC 3665"
+      ],
+      "CSC 430": [
+        "CSC 3300"
+      ],
+      "CSC 445": [
+        "CSC 3445"
+      ],
+      "CSC 453": [
+        "CSC 4553"
+      ],
+      "CSC 464": [
+        "CSC 3001"
+      ],
+      "CSC 469": [
+        "CSC 4669"
+      ],
+      "CSC 491": [
+        "CSC 4460"
+      ],
+      "CSC 492": [
+        "CSC 4460"
+      ],
+      "MATH 141": [
+        "MATH 1261",
+        "MATH 1262"
+      ],
+      "MATH 141B": [
+        "MATH 1261",
+        "MATH 1262"
+      ],
+      "MATH 142": [
+        "MATH 1261",
+        "MATH 1262"
+      ],
+      "MATH 143": [
+        "MATH 1261",
+        "MATH 1262"
+      ],
+      "MATH 206": [
+        "MATH 1151"
+      ],
+      "MATH 244": [
+        "MATH 1151"
+      ],
+      "MCRO 221": [],
+      "PHIL 323": [
+        "PHIL 3323"
+      ],
+      "PHYS 141": [
+        "PHYS 1141"
+      ],
+      "PHYS 142": [],
+      "PHYS 143": [],
+      "STAT 312": [
+        "STAT 3210"
+      ],
+      "WGQS 350": [
+        "WGQS 3350"
+      ],
+      "WGQS 351": [
+        "MATH 3351"
+      ]
+    },
+    "official_math": {
+      "ASTR 301": [
+        "ASTR 3301"
+      ],
+      "ASTR 302": [],
+      "ASTR 326": [
+        "ASTR 3302"
+      ],
+      "CPE 345": [
+        "CPE 3345"
+      ],
+      "CSC 101": [
+        "CSC 1001"
+      ],
+      "CSC 202": [
+        "CSC 2001"
+      ],
+      "CSC 203": [],
+      "CSC 225": [
+        "CPE 2300"
+      ],
+      "CSC 349": [
+        "CSC 3449"
+      ],
+      "CSC 357": [
+        "CSC 2050"
+      ],
+      "CSC 365": [
+        "CSC 3665"
+      ],
+      "CSC 448": [
+        "CSC 4448"
+      ],
+      "DATA 301": [
+        "DATA 3301"
+      ],
+      "DATA 401": [
+        "DATA 4401"
+      ],
+      "DATA 403": [],
+      "ECON 311": [
+        "ECON 3030"
+      ],
+      "ECON 312": [
+        "ECON 3050"
+      ],
+      "ECON 313": [
+        "ECON 3040"
+      ],
+      "ECON 403": [
+        "ECON 4031"
+      ],
+      "MATH 141": [
+        "MATH 1261"
+      ],
+      "MATH 142": [],
+      "MATH 143": [
+        "MATH 1262"
+      ],
+      "MATH 202": [
+        "MATH 2001"
+      ],
+      "MATH 206": [
+        "MATH 1151"
+      ],
+      "MATH 241": [
+        "MATH 2263"
+      ],
+      "MATH 242": [
+        "MATH 2343"
+      ],
+      "MATH 248": [
+        "MATH 2031"
+      ],
+      "MATH 300": [
+        "MATH 3971"
+      ],
+      "MATH 304": [],
+      "MATH 306": [
+        "MATH 3152"
+      ],
+      "MATH 334": [
+        "MATH 3051"
+      ],
+      "MATH 335": [
+        "MATH 3055"
+      ],
+      "MATH 341": [
+        "MATH 3111"
+      ],
+      "MATH 344": [
+        "MATH 3351"
+      ],
+      "MATH 350": [
+        "MATH 3681"
+      ],
+      "MATH 404": [
+        "MATH 4531"
+      ],
+      "MATH 406": [],
+      "MATH 410": [
+        "MATH 3301"
+      ],
+      "MATH 411": [],
+      "MATH 412": [
+        "MATH 4264"
+      ],
+      "MATH 413": [],
+      "MATH 414": [
+        "MATH 4265"
+      ],
+      "MATH 416": [
+        "MATH 4342"
+      ],
+      "MATH 418": [
+        "MATH 4352"
+      ],
+      "MATH 419": [
+        "MATH 3011"
+      ],
+      "MATH 423": [
+        "MATH 4972"
+      ],
+      "MATH 435": [
+        "MATH 4052"
+      ],
+      "MATH 437": [
+        "MATH 4911"
+      ],
+      "MATH 440": [
+        "MATH 4541"
+      ],
+      "MATH 442": [
+        "MATH 3511"
+      ],
+      "MATH 443": [
+        "MATH 4512"
+      ],
+      "MATH 451": [
+        "MATH 3651"
+      ],
+      "MATH 452": [
+        "MATH 4652"
+      ],
+      "MATH 453": [
+        "MATH 4653"
+      ],
+      "MATH 459": [
+        "MATH 4463"
+      ],
+      "MATH 460": [
+        "MATH 4464"
+      ],
+      "MATH 461": [
+        "MATH 4461"
+      ],
+      "MATH 462": [
+        "MATH 4462"
+      ],
+      "MATH 470": [
+        "MATH 4470"
+      ],
+      "MATH 475": [
+        "MATH 4981"
+      ],
+      "MATH 476": [
+        "MATH 4982"
+      ],
+      "MATH 481": [
+        "MATH 4201"
+      ],
+      "MATH 482": [],
+      "MATH 483": [
+        "MATH 4202"
+      ],
+      "MATH 531": [],
+      "MATH 541": [
+        "MATH 5542"
+      ],
+      "ME 211": [
+        "ME 2210"
+      ],
+      "ME 212": [
+        "ME 2212"
+      ],
+      "ME 302": [],
+      "ME 326": [
+        "ME 3313"
+      ],
+      "ME 341": [
+        "ME 3341"
+      ],
+      "OR 481": [
+        "MATH 4201"
+      ],
+      "PHYS 141": [
+        "PHYS 1141"
+      ],
+      "PHYS 142": [],
+      "PHYS 143": [
+        "PHYS 1143"
+      ],
+      "PHYS 211": [
+        "PHYS 2211"
+      ],
+      "PHYS 301": [
+        "PHYS 3301"
+      ],
+      "PHYS 305": [
+        "PHYS 3305"
+      ],
+      "PHYS 306": [
+        "PHYS 3306"
+      ],
+      "PHYS 313": [],
+      "PHYS 314": [
+        "PHYS 3314"
+      ],
+      "PHYS 318": [],
+      "PHYS 323": [
+        "PHYS 3323"
+      ],
+      "PHYS 345": [
+        "CPE 3345"
+      ],
+      "PHYS 405": [
+        "PHYS 4405"
+      ],
+      "PHYS 408": [
+        "PHYS 4408"
+      ],
+      "PHYS 425": [
+        "PHYS 4425"
+      ],
+      "PHYS 428": [
+        "PHYS 4428"
+      ],
+      "SCM 300": [
+        "SCM 3300"
+      ],
+      "STAT 301": [
+        "STAT 1510"
+      ],
+      "STAT 302": [
+        "STAT 3520"
+      ],
+      "STAT 305": [
+        "STAT 2610"
+      ],
+      "STAT 323": [
+        "STAT 3540"
+      ],
+      "STAT 330": [
+        "STAT 3800"
+      ],
+      "STAT 331": [
+        "STAT 1810"
+      ],
+      "STAT 334": [
+        "STAT 3530"
+      ],
+      "STAT 416": [
+        "STAT 4760"
+      ],
+      "STAT 417": [
+        "STAT 4770"
+      ],
+      "STAT 418": [
+        "STAT 4780"
+      ],
+      "STAT 419": [
+        "STAT 4790"
+      ],
+      "STAT 421": [],
+      "STAT 423": [],
+      "STAT 425": [
+        "STAT 4610"
+      ],
+      "STAT 426": [
+        "STAT 4620"
+      ],
+      "STAT 427": []
+    },
+    "sources": {
+      "official": {
+        "CSC 101": [
+          "CSC 1001",
+          "CSC 1001L"
+        ],
+        "CSC 202": [
+          "CSC 2001",
+          "CSC 2001L"
+        ],
+        "CSC 203": [],
+        "CSC 225": [
+          "CPE 2300"
+        ],
+        "CSC 349": [
+          "CSC 3449"
+        ],
+        "CSC 357": [
+          "CSC 2050"
+        ],
+        "CSC 365": [
+          "CSC 3665"
+        ],
+        "CSC 448": [
+          "CSC 4448"
+        ],
+        "MATH 141": [
+          "MATH 1261",
+          "MATH 1262"
+        ],
+        "MATH 142": [
+          "MATH 1261",
+          "MATH 1262"
+        ],
+        "MATH 143": [
+          "MATH 1261",
+          "MATH 1262"
+        ],
+        "MATH 202": [
+          "MATH 2001"
+        ],
+        "MATH 206": [
+          "MATH 1151"
+        ],
+        "MATH 241": [
+          "MATH 2263"
+        ],
+        "MATH 242": [
+          "MATH 2343"
+        ],
+        "MATH 248": [
+          "MATH 2031"
+        ],
+        "MATH 300": [
+          "MATH 3971"
+        ],
+        "MATH 304": [],
+        "MATH 306": [
+          "MATH 3152"
+        ],
+        "MATH 334": [
+          "MATH 3051"
+        ],
+        "MATH 335": [
+          "MATH 3055"
+        ],
+        "MATH 341": [
+          "MATH 3111"
+        ],
+        "MATH 344": [
+          "MATH 3351"
+        ],
+        "MATH 350": [
+          "MATH 3681"
+        ],
+        "MATH 404": [
+          "MATH 4531"
+        ],
+        "MATH 406": [],
+        "MATH 410": [
+          "MATH 3301"
+        ],
+        "MATH 411": [],
+        "MATH 412": [
+          "MATH 4264"
+        ],
+        "MATH 413": [],
+        "MATH 414": [
+          "MATH 4265"
+        ],
+        "MATH 416": [
+          "MATH 4342"
+        ],
+        "MATH 418": [
+          "MATH 4352"
+        ],
+        "MATH 419": [
+          "MATH 3011"
+        ],
+        "MATH 423": [
+          "MATH 4972"
+        ],
+        "MATH 435": [
+          "MATH 4052"
+        ],
+        "MATH 437": [
+          "MATH 4911"
+        ],
+        "MATH 440": [
+          "MATH 4541"
+        ],
+        "MATH 442": [
+          "MATH 3511"
+        ],
+        "MATH 443": [
+          "MATH 4512"
+        ],
+        "MATH 451": [
+          "MATH 3651"
+        ],
+        "MATH 452": [
+          "MATH 4652"
+        ],
+        "MATH 453": [
+          "MATH 4653"
+        ],
+        "MATH 459": [
+          "MATH 4463"
+        ],
+        "MATH 460": [
+          "MATH 4464"
+        ],
+        "MATH 461": [
+          "MATH 4461"
+        ],
+        "MATH 462": [
+          "MATH 4462"
+        ],
+        "MATH 470": [
+          "MATH 4470"
+        ],
+        "MATH 475": [
+          "MATH 4981"
+        ],
+        "MATH 476": [
+          "MATH 4982"
+        ],
+        "MATH 481": [
+          "MATH 4201"
+        ],
+        "MATH 482": [],
+        "MATH 483": [
+          "MATH 4202"
+        ],
+        "MATH 531": [],
+        "MATH 541": [
+          "MATH 5542"
+        ],
+        "CSC 123": [
+          "CSC 1000",
+          "CSC 1024"
+        ],
+        "CSC 248": [
+          "MATH 2031"
+        ],
+        "CSC 300": [
+          "PHIL 3323"
+        ],
+        "CSC 307": [
+          "CSC 3100"
+        ],
+        "CSC 308": [
+          "CSC 3100"
+        ],
+        "CSC 309": [
+          "CSC 3100"
+        ],
+        "CSC 321": [
+          "CSC 3201"
+        ],
+        "CSC 323": [
+          "CSC 3201"
+        ],
+        "CSC 325": [
+          "CSC 3201"
+        ],
+        "CSC 364": [
+          "CSC 3001"
+        ],
+        "CSC 430": [
+          "CSC 3300"
+        ],
+        "CSC 445": [
+          "CSC 3445"
+        ],
+        "CSC 453": [
+          "CSC 4553"
+        ],
+        "CSC 469": [
+          "CSC 4669"
+        ],
+        "CSC 491": [
+          "CSC 4460"
+        ],
+        "CSC 492": [
+          "CSC 4460"
+        ],
+        "MATH 244": [
+          "MATH 1151"
+        ]
+      },
+      "formerly": {
+        "CSC 101": [
+          "CSC 1001"
+        ],
+        "CSC 123": [
+          "CSC 1024",
+          "CSC 1024"
+        ],
+        "CSC 231": [
+          "CSC 1031"
+        ],
+        "CSC 232": [
+          "CSC 1032"
+        ],
+        "CSC 202": [
+          "CSC 2001"
+        ],
+        "CSC 357": [
+          "CSC 2050",
+          "CSC 2050"
+        ],
+        "CSC 200": [
+          "CSC 2200"
+        ],
+        "CSC 290": [
+          "CSC 2270"
+        ],
+        "CSC 364": [
+          "CSC 3001"
+        ],
+        "CSC 308": [
+          "CSC 3100"
+        ],
+        "CSC 304": [
+          "CSC 3104"
+        ],
+        "CSC 312": [
+          "CSC 3111"
+        ],
+        "CSC 314": [
+          "CSC 3112"
+        ],
+        "CSC 313": [
+          "CSC 3113"
+        ],
+        "CSC 320": [
+          "CSC 3200"
+        ],
+        "CSC 321": [
+          "CSC 3201",
+          "CSC 3201"
+        ],
+        "CSC 323": [
+          "CSC 3203"
+        ],
+        "CSC 325": [
+          "CSC 3250"
+        ],
+        "CSC 430": [
+          "CSC 3300"
+        ],
+        "CSC 445": [
+          "CSC 3445"
+        ],
+        "CSC 349": [
+          "CSC 3449"
+        ],
+        "CSC 365": [
+          "CSC 3665"
+        ],
+        "CSC 371": [
+          "CSC 3710"
+        ],
+        "CSC 377": [
+          "CSC 3760"
+        ],
+        "CSC 378": [
+          "CSC 3780"
+        ],
+        "CSC 436": [
+          "CSC 4036"
+        ],
+        "CSC 437": [
+          "CSC 4037"
+        ],
+        "CSC 410": [
+          "CSC 4100"
+        ],
+        "CSC 402": [
+          "CSC 4160"
+        ],
+        "CSC 406": [
+          "CSC 4161"
+        ],
+        "CSC 409": [
+          "CSC 4170"
+        ],
+        "CSC 484": [
+          "CSC 4184"
+        ],
+        "CSC 486": [
+          "CSC 4186"
+        ],
+        "CSC 424": [
+          "CSC 4210"
+        ],
+        "CSC 421": [
+          "CSC 4214"
+        ],
+        "CSC 429": [
+          "CSC 4270"
+        ],
+        "CSC 431": [
+          "CSC 4310",
+          "CSC 4310"
+        ],
+        "CSC 400": [
+          "CSC 4400"
+        ],
+        "CSC 350": [
+          "CSC 4431"
+        ],
+        "CSC 450": [
+          "CSC 4432"
+        ],
+        "CSC 448": [
+          "CSC 4448"
+        ],
+        "CSC 491": [
+          "CSC 4460"
+        ],
+        "CSC 497": [
+          "CSC 4461"
+        ],
+        "CSC 490": [
+          "CSC 4470"
+        ],
+        "CSC 496": [
+          "CSC 4471"
+        ],
+        "CSC 493": [
+          "CSC 4495"
+        ],
+        "CSC 453": [
+          "CSC 4553",
+          "CSC 4553"
+        ],
+        "CSC 454": [
+          "CSC 4554"
+        ],
+        "CSC 458": [
+          "CSC 4570",
+          "CSC 4570"
+        ],
+        "CSC 468": [
+          "CSC 4665"
+        ],
+        "CSC 487": [
+          "CSC 4667"
+        ],
+        "CSC 469": [
+          "CSC 4669",
+          "CSC 4669"
+        ],
+        "CSC 471": [
+          "CSC 4710"
+        ],
+        "CSC 473": [
+          "CSC 4730"
+        ],
+        "CSC 474": [
+          "CSC 4740"
+        ],
+        "CSC 476": [
+          "CSC 4760"
+        ],
+        "CSC 478": [
+          "CSC 4770"
+        ],
+        "CSC 482": [
+          "CSC 4820"
+        ],
+        "CSC 480": [
+          "CSC 4880"
+        ],
+        "CSC 508": [
+          "CSC 5100"
+        ],
+        "CSC 513": [
+          "CSC 5113"
+        ],
+        "CSC 521": [
+          "CSC 5201"
+        ],
+        "CSC 522": [
+          "CSC 5220"
+        ],
+        "CSC 524": [
+          "CSC 5281"
+        ],
+        "CSC 540": [
+          "CSC 5445"
+        ],
+        "CSC 549": [
+          "CSC 5449"
+        ],
+        "CSC 500": [
+          "CSC 5500"
+        ],
+        "CSC 550": [
+          "CSC 5550"
+        ],
+        "CSC 570": [
+          "CSC 5570"
+        ],
+        "CSC 590": [
+          "CSC 5590"
+        ],
+        "CSC 596": [
+          "CSC 5591"
+        ],
+        "CSC 595": [
+          "CSC 5595"
+        ],
+        "CSC 599": [
+          "CSC 5599"
+        ],
+        "CSC 560": [
+          "CSC 5660"
+        ],
+        "CSC 566": [
+          "CSC 5666"
+        ],
+        "CSC 569": [
+          "CSC 5669",
+          "CSC 5669"
+        ],
+        "CSC 572": [
+          "CSC 5710"
+        ],
+        "CSC 574": [
+          "CSC 5740"
+        ],
+        "CSC 582": [
+          "CSC 5820"
+        ],
+        "CSC 580": [
+          "CSC 5880"
+        ],
+        "CSC 587": [
+          "CSC 5887"
+        ],
+        "MATH 112": [
+          "MATH 1001"
+        ],
+        "MATH 118": [
+          "MATH 1006"
+        ],
+        "MATH 128": [
+          "MATH 1016"
+        ],
+        "MATH 129": [
+          "MATH 1017"
+        ],
+        "MATH 206": [
+          "MATH 1151"
+        ],
+        "MATH 141": [
+          "MATH 1261",
+          "MATH 1262"
+        ],
+        "MATH 142": [
+          "MATH 1261",
+          "MATH 1262"
+        ],
+        "MATH 143": [
+          "MATH 1261",
+          "MATH 1262"
+        ],
+        "MATH 126": [
+          "MATH 1261",
+          "MATH 1262"
+        ],
+        "MATH 221": [
+          "MATH 1267"
+        ],
+        "MATH 151": [
+          "MATH 1271"
+        ],
+        "MATH 152": [
+          "MATH 1272"
+        ],
+        "MATH 231": [
+          "MATH 1277"
+        ],
+        "MATH 202": [
+          "MATH 2001"
+        ],
+        "MATH 248": [
+          "MATH 2031"
+        ],
+        "MATH 258": [
+          "MATH 2041"
+        ],
+        "MATH 241": [
+          "MATH 2263"
+        ],
+        "MATH 270": [
+          "MATH 2270"
+        ],
+        "MATH 251": [
+          "MATH 2273"
+        ],
+        "MATH 244": [
+          "MATH 2341"
+        ],
+        "MATH 242": [
+          "MATH 2343"
+        ],
+        "MATH 254": [
+          "MATH 2351"
+        ],
+        "MATH 253": [
+          "MATH 2621",
+          "MATH 2621"
+        ],
+        "MATH 419": [
+          "MATH 3011"
+        ],
+        "MATH 334": [
+          "MATH 3051"
+        ],
+        "MATH 335": [
+          "MATH 3055"
+        ],
+        "MATH 306": [
+          "MATH 3152"
+        ],
+        "MATH 316": [
+          "MATH 3162"
+        ],
+        "MATH 344": [
+          "MATH 3351"
+        ],
+        "MATH 370": [
+          "MATH 3370"
+        ],
+        "MATH 371": [
+          "MATH 3371"
+        ],
+        "MATH 442": [
+          "MATH 3511"
+        ],
+        "MATH 451": [
+          "MATH 3651"
+        ],
+        "MATH 351": [
+          "MATH 3680"
+        ],
+        "MATH 350": [
+          "MATH 3681"
+        ],
+        "MATH 300": [
+          "MATH 3971"
+        ],
+        "MATH 435": [
+          "MATH 4052"
+        ],
+        "MATH 481": [
+          "MATH 4201",
+          "MATH 4202"
+        ],
+        "MATH 482": [
+          "MATH 4201",
+          "MATH 4202"
+        ],
+        "MATH 483": [
+          "MATH 4201",
+          "MATH 4202"
+        ],
+        "MATH 491": [
+          "MATH 4211"
+        ],
+        "MATH 412": [
+          "MATH 4264",
+          "MATH 4265"
+        ],
+        "MATH 413": [
+          "MATH 4264",
+          "MATH 4265"
+        ],
+        "MATH 414": [
+          "MATH 4264",
+          "MATH 4265"
+        ],
+        "MATH 422": [
+          "MATH 4274"
+        ],
+        "MATH 416": [
+          "MATH 4342"
+        ],
+        "MATH 418": [
+          "MATH 4352"
+        ],
+        "MATH 400": [
+          "MATH 4400"
+        ],
+        "MATH 424": [
+          "MATH 4424"
+        ],
+        "MATH 425": [
+          "MATH 4425"
+        ],
+        "MATH 461": [
+          "MATH 4461"
+        ],
+        "MATH 462": [
+          "MATH 4462"
+        ],
+        "MATH 459": [
+          "MATH 4463"
+        ],
+        "MATH 460": [
+          "MATH 4464"
+        ],
+        "MATH 470": [
+          "MATH 4470"
+        ],
+        "MATH 474": [
+          "MATH 4480"
+        ],
+        "MATH 485": [
+          "MATH 4485"
+        ],
+        "MATH 495": [
+          "MATH 4495"
+        ],
+        "MATH 443": [
+          "MATH 4512"
+        ],
+        "MATH 404": [
+          "MATH 4531"
+        ],
+        "MATH 440": [
+          "MATH 4541"
+        ],
+        "MATH 452": [
+          "MATH 4652"
+        ],
+        "MATH 453": [
+          "MATH 4653"
+        ],
+        "MATH 437": [
+          "MATH 4911"
+        ],
+        "MATH 423": [
+          "MATH 4972"
+        ],
+        "MATH 475": [
+          "MATH 4981"
+        ],
+        "MATH 476": [
+          "MATH 4982"
+        ],
+        "MATH 548": [
+          "MATH 5041"
+        ],
+        "MATH 530": [
+          "MATH 5053"
+        ],
+        "MATH 560": [
+          "MATH 5203"
+        ],
+        "MATH 550": [
+          "MATH 5266"
+        ],
+        "MATH 520": [
+          "MATH 5302"
+        ],
+        "MATH 521": [
+          "MATH 5371"
+        ],
+        "MATH 500": [
+          "MATH 5500"
+        ],
+        "MATH 541": [
+          "MATH 5542"
+        ],
+        "MATH 570": [
+          "MATH 5570"
+        ],
+        "MATH 580": [
+          "MATH 5580"
+        ],
+        "MATH 599": [
+          "MATH 5599"
+        ],
+        "MATH 502": [
+          "MATH 5651"
+        ],
+        "MATH 501": [
+          "MATH 5691"
+        ],
+        "MATH 505": [
+          "MATH 5971"
+        ],
+        "CSC 225": [
+          "CPE 2300"
+        ],
+        "CSC 422": [
+          "CPE 4220"
+        ],
+        "CSC 425": [
+          "CPE 4250"
+        ],
+        "CSC 515": [
+          "CPE 5300"
+        ],
+        "CSC 564": [
+          "CPE 5564"
+        ]
+      },
+      "req-text": {
+        "CSC 101": [
+          "CSC 1001"
+        ],
+        "CSC 202": [
+          "CSC 2001"
+        ],
+        "CSC 312": [
+          "CSC 3111"
+        ],
+        "CSC 357": [
+          "CSC 2050"
+        ],
+        "CSC 364": [
+          "CSC 3001"
+        ],
+        "CSC 349": [
+          "CSC 3449"
+        ],
+        "CSC 248": [
+          "MATH 2031"
+        ],
+        "MATH 248": [
+          "MATH 2031"
+        ],
+        "CSC 371": [
+          "CSC 3710"
+        ],
+        "CSC 307": [
+          "CSC 3100"
+        ],
+        "CSC 308": [
+          "CSC 3100"
+        ],
+        "CSC 365": [
+          "CSC 3665"
+        ],
+        "CSC 402": [
+          "CSC 4160"
+        ],
+        "CSC 321": [
+          "CSC 3201"
+        ],
+        "CSC 225": [
+          "CPE 2300"
+        ],
+        "CSC 350": [
+          "CSC 4431"
+        ],
+        "CSC 453": [
+          "CSC 4553"
+        ],
+        "MATH 253": [
+          "MATH 2621"
+        ],
+        "CSC 471": [
+          "CSC 4710"
+        ],
+        "CSC 480": [
+          "CSC 4880"
+        ],
+        "CSC 430": [
+          "CSC 3300"
+        ],
+        "CSC 445": [
+          "CSC 3445"
+        ],
+        "CSC 590": [
+          "CSC 5590"
+        ],
+        "CSC 487": [
+          "CSC 4610",
+          "CSC 4667"
+        ],
+        "CSC 482": [
+          "CSC 4820"
+        ],
+        "MATH 141": [
+          "MATH 1261"
+        ],
+        "MATH 142": [
+          "MATH 1261"
+        ],
+        "MATH 143": [
+          "MATH 1262"
+        ],
+        "MATH 206": [
+          "MATH 1151"
+        ],
+        "MATH 241": [
+          "MATH 2263"
+        ],
+        "MATH 334": [
+          "MATH 3051"
+        ],
+        "MATH 482": [
+          "MATH 4201"
+        ],
+        "MATH 306": [
+          "MATH 3152"
+        ],
+        "MATH 413": [
+          "MATH 4264"
+        ],
+        "MATH 461": [
+          "MATH 4461"
+        ],
+        "MATH 350": [
+          "MATH 3681"
+        ],
+        "MATH 344": [
+          "MATH 3351"
+        ],
+        "MATH 442": [
+          "MATH 3511"
+        ],
+        "MATH 412": [
+          "MATH 4264"
+        ],
+        "MATH 451": [
+          "MATH 3651"
+        ],
+        "MATH 481": [
+          "MATH 4201"
+        ],
+        "MATH 435": [
+          "MATH 4052"
+        ],
+        "MATH 410": [
+          "MATH 3301"
+        ],
+        "MATH 440": [
+          "MATH 4541"
+        ],
+        "MATH 244": [
+          "MATH 2341"
+        ],
+        "MATH 115": [
+          "MATH 1000"
+        ],
+        "CSC 231": [
+          "CSC 1031"
+        ],
+        "CSC 232": [
+          "CSC 1032"
+        ],
+        "CSC 234": [
+          "ME 2240"
+        ],
+        "MATH 118": [
+          "MATH 1004",
+          "MATH 1006",
+          "MATH 1007"
+        ],
+        "MATH 119": [
+          "MATH 1007"
+        ],
+        "MATH 242": [
+          "MATH 2343"
+        ],
+        "CSC 448": [
+          "CSC 4448"
+        ]
+      }
+    },
+    "aligned": {
+      "CSC 101": [
+        "CSC 1001",
+        "CSC 1001L"
+      ],
+      "CSC 123": [
+        "CSC 1000",
+        "CSC 1024"
+      ],
+      "CSC 200": [
+        "CSC 2200"
+      ],
+      "CSC 202": [
+        "CSC 2001",
+        "CSC 2001L"
+      ],
+      "CSC 203": [],
+      "CSC 225": [
+        "CPE 2300"
+      ],
+      "CSC 231": [
+        "CSC 1031"
+      ],
+      "CSC 232": [
+        "CSC 1032"
+      ],
+      "CSC 234": [
+        "ME 2240"
+      ],
+      "CSC 248": [
+        "MATH 2031"
+      ],
+      "CSC 290": [
+        "CSC 2270"
+      ],
+      "CSC 300": [
+        "PHIL 3323"
+      ],
+      "CSC 304": [
+        "CSC 3104"
+      ],
+      "CSC 307": [
+        "CSC 3100"
+      ],
+      "CSC 308": [
+        "CSC 3100"
+      ],
+      "CSC 309": [
+        "CSC 3100"
+      ],
+      "CSC 312": [
+        "CSC 3111"
+      ],
+      "CSC 313": [
+        "CSC 3113"
+      ],
+      "CSC 314": [
+        "CSC 3112"
+      ],
+      "CSC 320": [
+        "CSC 3200"
+      ],
+      "CSC 321": [
+        "CSC 3201"
+      ],
+      "CSC 323": [
+        "CSC 3201"
+      ],
+      "CSC 325": [
+        "CSC 3201"
+      ],
+      "CSC 349": [
+        "CSC 3449"
+      ],
+      "CSC 350": [
+        "CSC 4431"
+      ],
+      "CSC 357": [
+        "CSC 2050"
+      ],
+      "CSC 364": [
+        "CSC 3001"
+      ],
+      "CSC 365": [
+        "CSC 3665"
+      ],
+      "CSC 371": [
+        "CSC 3710"
+      ],
+      "CSC 377": [
+        "CSC 3760"
+      ],
+      "CSC 378": [
+        "CSC 3780"
+      ],
+      "CSC 400": [
+        "CSC 4400"
+      ],
+      "CSC 402": [
+        "CSC 4160"
+      ],
+      "CSC 406": [
+        "CSC 4161"
+      ],
+      "CSC 409": [
+        "CSC 4170"
+      ],
+      "CSC 410": [
+        "CSC 4100"
+      ],
+      "CSC 421": [
+        "CSC 4214"
+      ],
+      "CSC 422": [
+        "CPE 4220"
+      ],
+      "CSC 424": [
+        "CSC 4210"
+      ],
+      "CSC 425": [
+        "CPE 4250"
+      ],
+      "CSC 429": [
+        "CSC 4270"
+      ],
+      "CSC 430": [
+        "CSC 3300"
+      ],
+      "CSC 431": [
+        "CSC 4310",
+        "CSC 4310"
+      ],
+      "CSC 436": [
+        "CSC 4036"
+      ],
+      "CSC 437": [
+        "CSC 4037"
+      ],
+      "CSC 445": [
+        "CSC 3445"
+      ],
+      "CSC 448": [
+        "CSC 4448"
+      ],
+      "CSC 450": [
+        "CSC 4432"
+      ],
+      "CSC 453": [
+        "CSC 4553"
+      ],
+      "CSC 454": [
+        "CSC 4554"
+      ],
+      "CSC 458": [
+        "CSC 4570",
+        "CSC 4570"
+      ],
+      "CSC 468": [
+        "CSC 4665"
+      ],
+      "CSC 469": [
+        "CSC 4669"
+      ],
+      "CSC 471": [
+        "CSC 4710"
+      ],
+      "CSC 473": [
+        "CSC 4730"
+      ],
+      "CSC 474": [
+        "CSC 4740"
+      ],
+      "CSC 476": [
+        "CSC 4760"
+      ],
+      "CSC 478": [
+        "CSC 4770"
+      ],
+      "CSC 480": [
+        "CSC 4880"
+      ],
+      "CSC 482": [
+        "CSC 4820"
+      ],
+      "CSC 484": [
+        "CSC 4184"
+      ],
+      "CSC 486": [
+        "CSC 4186"
+      ],
+      "CSC 487": [
+        "CSC 4667"
+      ],
+      "CSC 490": [
+        "CSC 4470"
+      ],
+      "CSC 491": [
+        "CSC 4460"
+      ],
+      "CSC 492": [
+        "CSC 4460"
+      ],
+      "CSC 493": [
+        "CSC 4495"
+      ],
+      "CSC 496": [
+        "CSC 4471"
+      ],
+      "CSC 497": [
+        "CSC 4461"
+      ],
+      "CSC 500": [
+        "CSC 5500"
+      ],
+      "CSC 508": [
+        "CSC 5100"
+      ],
+      "CSC 513": [
+        "CSC 5113"
+      ],
+      "CSC 515": [
+        "CPE 5300"
+      ],
+      "CSC 521": [
+        "CSC 5201"
+      ],
+      "CSC 522": [
+        "CSC 5220"
+      ],
+      "CSC 524": [
+        "CSC 5281"
+      ],
+      "CSC 540": [
+        "CSC 5445"
+      ],
+      "CSC 549": [
+        "CSC 5449"
+      ],
+      "CSC 550": [
+        "CSC 5550"
+      ],
+      "CSC 560": [
+        "CSC 5660"
+      ],
+      "CSC 564": [
+        "CPE 5564"
+      ],
+      "CSC 566": [
+        "CSC 5666"
+      ],
+      "CSC 569": [
+        "CSC 5669",
+        "CSC 5669"
+      ],
+      "CSC 570": [
+        "CSC 5570"
+      ],
+      "CSC 572": [
+        "CSC 5710"
+      ],
+      "CSC 574": [
+        "CSC 5740"
+      ],
+      "CSC 580": [
+        "CSC 5880"
+      ],
+      "CSC 582": [
+        "CSC 5820"
+      ],
+      "CSC 587": [
+        "CSC 5887"
+      ],
+      "CSC 590": [
+        "CSC 5590"
+      ],
+      "CSC 595": [
+        "CSC 5595"
+      ],
+      "CSC 596": [
+        "CSC 5591"
+      ],
+      "CSC 599": [
+        "CSC 5599"
+      ],
+      "MATH 112": [
+        "MATH 1001"
+      ],
+      "MATH 115": [
+        "MATH 1000"
+      ],
+      "MATH 118": [
+        "MATH 1006"
+      ],
+      "MATH 119": [
+        "MATH 1007"
+      ],
+      "MATH 126": [
+        "MATH 1261",
+        "MATH 1262"
+      ],
+      "MATH 128": [
+        "MATH 1016"
+      ],
+      "MATH 129": [
+        "MATH 1017"
+      ],
+      "MATH 141": [
+        "MATH 1261",
+        "MATH 1262"
+      ],
+      "MATH 142": [
+        "MATH 1261",
+        "MATH 1262"
+      ],
+      "MATH 143": [
+        "MATH 1261",
+        "MATH 1262"
+      ],
+      "MATH 151": [
+        "MATH 1271"
+      ],
+      "MATH 152": [
+        "MATH 1272"
+      ],
+      "MATH 202": [
+        "MATH 2001"
+      ],
+      "MATH 206": [
+        "MATH 1151"
+      ],
+      "MATH 221": [
+        "MATH 1267"
+      ],
+      "MATH 231": [
+        "MATH 1277"
+      ],
+      "MATH 241": [
+        "MATH 2263"
+      ],
+      "MATH 242": [
+        "MATH 2343"
+      ],
+      "MATH 244": [
+        "MATH 1151"
+      ],
+      "MATH 248": [
+        "MATH 2031"
+      ],
+      "MATH 251": [
+        "MATH 2273"
+      ],
+      "MATH 253": [
+        "MATH 2621",
+        "MATH 2621"
+      ],
+      "MATH 254": [
+        "MATH 2351"
+      ],
+      "MATH 258": [
+        "MATH 2041"
+      ],
+      "MATH 270": [
+        "MATH 2270"
+      ],
+      "MATH 300": [
+        "MATH 3971"
+      ],
+      "MATH 304": [],
+      "MATH 306": [
+        "MATH 3152"
+      ],
+      "MATH 316": [
+        "MATH 3162"
+      ],
+      "MATH 334": [
+        "MATH 3051"
+      ],
+      "MATH 335": [
+        "MATH 3055"
+      ],
+      "MATH 341": [
+        "MATH 3111"
+      ],
+      "MATH 344": [
+        "MATH 3351"
+      ],
+      "MATH 350": [
+        "MATH 3681"
+      ],
+      "MATH 351": [
+        "MATH 3680"
+      ],
+      "MATH 370": [
+        "MATH 3370"
+      ],
+      "MATH 371": [
+        "MATH 3371"
+      ],
+      "MATH 400": [
+        "MATH 4400"
+      ],
+      "MATH 404": [
+        "MATH 4531"
+      ],
+      "MATH 406": [],
+      "MATH 410": [
+        "MATH 3301"
+      ],
+      "MATH 411": [],
+      "MATH 412": [
+        "MATH 4264"
+      ],
+      "MATH 413": [],
+      "MATH 414": [
+        "MATH 4265"
+      ],
+      "MATH 416": [
+        "MATH 4342"
+      ],
+      "MATH 418": [
+        "MATH 4352"
+      ],
+      "MATH 419": [
+        "MATH 3011"
+      ],
+      "MATH 422": [
+        "MATH 4274"
+      ],
+      "MATH 423": [
+        "MATH 4972"
+      ],
+      "MATH 424": [
+        "MATH 4424"
+      ],
+      "MATH 425": [
+        "MATH 4425"
+      ],
+      "MATH 435": [
+        "MATH 4052"
+      ],
+      "MATH 437": [
+        "MATH 4911"
+      ],
+      "MATH 440": [
+        "MATH 4541"
+      ],
+      "MATH 442": [
+        "MATH 3511"
+      ],
+      "MATH 443": [
+        "MATH 4512"
+      ],
+      "MATH 451": [
+        "MATH 3651"
+      ],
+      "MATH 452": [
+        "MATH 4652"
+      ],
+      "MATH 453": [
+        "MATH 4653"
+      ],
+      "MATH 459": [
+        "MATH 4463"
+      ],
+      "MATH 460": [
+        "MATH 4464"
+      ],
+      "MATH 461": [
+        "MATH 4461"
+      ],
+      "MATH 462": [
+        "MATH 4462"
+      ],
+      "MATH 470": [
+        "MATH 4470"
+      ],
+      "MATH 474": [
+        "MATH 4480"
+      ],
+      "MATH 475": [
+        "MATH 4981"
+      ],
+      "MATH 476": [
+        "MATH 4982"
+      ],
+      "MATH 481": [
+        "MATH 4201"
+      ],
+      "MATH 482": [],
+      "MATH 483": [
+        "MATH 4202"
+      ],
+      "MATH 485": [
+        "MATH 4485"
+      ],
+      "MATH 491": [
+        "MATH 4211"
+      ],
+      "MATH 495": [
+        "MATH 4495"
+      ],
+      "MATH 500": [
+        "MATH 5500"
+      ],
+      "MATH 501": [
+        "MATH 5691"
+      ],
+      "MATH 502": [
+        "MATH 5651"
+      ],
+      "MATH 505": [
+        "MATH 5971"
+      ],
+      "MATH 520": [
+        "MATH 5302"
+      ],
+      "MATH 521": [
+        "MATH 5371"
+      ],
+      "MATH 530": [
+        "MATH 5053"
+      ],
+      "MATH 531": [],
+      "MATH 541": [
+        "MATH 5542"
+      ],
+      "MATH 548": [
+        "MATH 5041"
+      ],
+      "MATH 550": [
+        "MATH 5266"
+      ],
+      "MATH 560": [
+        "MATH 5203"
+      ],
+      "MATH 570": [
+        "MATH 5570"
+      ],
+      "MATH 580": [
+        "MATH 5580"
+      ],
+      "MATH 599": [
+        "MATH 5599"
+      ]
+    },
+    "primary": {
+      "CSC 101": "CSC 1001",
+      "CSC 200": "CSC 2200",
+      "CSC 202": "CSC 2001",
+      "CSC 225": "CPE 2300",
+      "CSC 231": "CSC 1031",
+      "CSC 232": "CSC 1032",
+      "CSC 234": "ME 2240",
+      "CSC 248": "MATH 2031",
+      "CSC 290": "CSC 2270",
+      "CSC 300": "PHIL 3323",
+      "CSC 304": "CSC 3104",
+      "CSC 307": "CSC 3100",
+      "CSC 308": "CSC 3100",
+      "CSC 309": "CSC 3100",
+      "CSC 312": "CSC 3111",
+      "CSC 313": "CSC 3113",
+      "CSC 314": "CSC 3112",
+      "CSC 320": "CSC 3200",
+      "CSC 321": "CSC 3201",
+      "CSC 323": "CSC 3201",
+      "CSC 325": "CSC 3201",
+      "CSC 349": "CSC 3449",
+      "CSC 350": "CSC 4431",
+      "CSC 357": "CSC 2050",
+      "CSC 364": "CSC 3001",
+      "CSC 365": "CSC 3665",
+      "CSC 371": "CSC 3710",
+      "CSC 377": "CSC 3760",
+      "CSC 378": "CSC 3780",
+      "CSC 400": "CSC 4400",
+      "CSC 402": "CSC 4160",
+      "CSC 406": "CSC 4161",
+      "CSC 409": "CSC 4170",
+      "CSC 410": "CSC 4100",
+      "CSC 421": "CSC 4214",
+      "CSC 422": "CPE 4220",
+      "CSC 424": "CSC 4210",
+      "CSC 425": "CPE 4250",
+      "CSC 429": "CSC 4270",
+      "CSC 430": "CSC 3300",
+      "CSC 436": "CSC 4036",
+      "CSC 437": "CSC 4037",
+      "CSC 445": "CSC 3445",
+      "CSC 448": "CSC 4448",
+      "CSC 450": "CSC 4432",
+      "CSC 453": "CSC 4553",
+      "CSC 454": "CSC 4554",
+      "CSC 468": "CSC 4665",
+      "CSC 469": "CSC 4669",
+      "CSC 471": "CSC 4710",
+      "CSC 473": "CSC 4730",
+      "CSC 474": "CSC 4740",
+      "CSC 476": "CSC 4760",
+      "CSC 478": "CSC 4770",
+      "CSC 480": "CSC 4880",
+      "CSC 482": "CSC 4820",
+      "CSC 484": "CSC 4184",
+      "CSC 486": "CSC 4186",
+      "CSC 487": "CSC 4667",
+      "CSC 490": "CSC 4470",
+      "CSC 491": "CSC 4460",
+      "CSC 492": "CSC 4460",
+      "CSC 493": "CSC 4495",
+      "CSC 496": "CSC 4471",
+      "CSC 497": "CSC 4461",
+      "CSC 500": "CSC 5500",
+      "CSC 508": "CSC 5100",
+      "CSC 513": "CSC 5113",
+      "CSC 515": "CPE 5300",
+      "CSC 521": "CSC 5201",
+      "CSC 522": "CSC 5220",
+      "CSC 524": "CSC 5281",
+      "CSC 540": "CSC 5445",
+      "CSC 549": "CSC 5449",
+      "CSC 550": "CSC 5550",
+      "CSC 560": "CSC 5660",
+      "CSC 564": "CPE 5564",
+      "CSC 566": "CSC 5666",
+      "CSC 570": "CSC 5570",
+      "CSC 572": "CSC 5710",
+      "CSC 574": "CSC 5740",
+      "CSC 580": "CSC 5880",
+      "CSC 582": "CSC 5820",
+      "CSC 587": "CSC 5887",
+      "CSC 590": "CSC 5590",
+      "CSC 595": "CSC 5595",
+      "CSC 596": "CSC 5591",
+      "CSC 599": "CSC 5599",
+      "MATH 112": "MATH 1001",
+      "MATH 115": "MATH 1000",
+      "MATH 118": "MATH 1006",
+      "MATH 119": "MATH 1007",
+      "MATH 128": "MATH 1016",
+      "MATH 129": "MATH 1017",
+      "MATH 141": "MATH 1261",
+      "MATH 142": "MATH 1261",
+      "MATH 143": "MATH 1262",
+      "MATH 151": "MATH 1271",
+      "MATH 152": "MATH 1272",
+      "MATH 202": "MATH 2001",
+      "MATH 206": "MATH 1151",
+      "MATH 221": "MATH 1267",
+      "MATH 231": "MATH 1277",
+      "MATH 241": "MATH 2263",
+      "MATH 242": "MATH 2343",
+      "MATH 244": "MATH 1151",
+      "MATH 248": "MATH 2031",
+      "MATH 251": "MATH 2273",
+      "MATH 253": "MATH 2621",
+      "MATH 254": "MATH 2351",
+      "MATH 258": "MATH 2041",
+      "MATH 270": "MATH 2270",
+      "MATH 300": "MATH 3971",
+      "MATH 306": "MATH 3152",
+      "MATH 316": "MATH 3162",
+      "MATH 334": "MATH 3051",
+      "MATH 335": "MATH 3055",
+      "MATH 341": "MATH 3111",
+      "MATH 344": "MATH 3351",
+      "MATH 350": "MATH 3681",
+      "MATH 351": "MATH 3680",
+      "MATH 370": "MATH 3370",
+      "MATH 371": "MATH 3371",
+      "MATH 400": "MATH 4400",
+      "MATH 404": "MATH 4531",
+      "MATH 410": "MATH 3301",
+      "MATH 412": "MATH 4264",
+      "MATH 413": "MATH 4264",
+      "MATH 414": "MATH 4265",
+      "MATH 416": "MATH 4342",
+      "MATH 418": "MATH 4352",
+      "MATH 419": "MATH 3011",
+      "MATH 422": "MATH 4274",
+      "MATH 423": "MATH 4972",
+      "MATH 424": "MATH 4424",
+      "MATH 425": "MATH 4425",
+      "MATH 435": "MATH 4052",
+      "MATH 437": "MATH 4911",
+      "MATH 440": "MATH 4541",
+      "MATH 442": "MATH 3511",
+      "MATH 443": "MATH 4512",
+      "MATH 451": "MATH 3651",
+      "MATH 452": "MATH 4652",
+      "MATH 453": "MATH 4653",
+      "MATH 459": "MATH 4463",
+      "MATH 460": "MATH 4464",
+      "MATH 461": "MATH 4461",
+      "MATH 462": "MATH 4462",
+      "MATH 470": "MATH 4470",
+      "MATH 474": "MATH 4480",
+      "MATH 475": "MATH 4981",
+      "MATH 476": "MATH 4982",
+      "MATH 481": "MATH 4201",
+      "MATH 482": "MATH 4201",
+      "MATH 483": "MATH 4202",
+      "MATH 485": "MATH 4485",
+      "MATH 491": "MATH 4211",
+      "MATH 495": "MATH 4495",
+      "MATH 500": "MATH 5500",
+      "MATH 501": "MATH 5691",
+      "MATH 502": "MATH 5651",
+      "MATH 505": "MATH 5971",
+      "MATH 520": "MATH 5302",
+      "MATH 521": "MATH 5371",
+      "MATH 530": "MATH 5053",
+      "MATH 541": "MATH 5542",
+      "MATH 548": "MATH 5041",
+      "MATH 550": "MATH 5266",
+      "MATH 560": "MATH 5203",
+      "MATH 570": "MATH 5570",
+      "MATH 580": "MATH 5580",
+      "MATH 599": "MATH 5599"
+    },
+    "provenance": {
+      "CSC 101": "official",
+      "CSC 123": "official",
+      "CSC 200": "formerly",
+      "CSC 202": "official",
+      "CSC 203": "official",
+      "CSC 225": "official",
+      "CSC 231": "formerly",
+      "CSC 232": "formerly",
+      "CSC 234": "req-text",
+      "CSC 248": "official",
+      "CSC 290": "formerly",
+      "CSC 300": "official",
+      "CSC 304": "formerly",
+      "CSC 307": "official",
+      "CSC 308": "official",
+      "CSC 309": "official",
+      "CSC 312": "formerly",
+      "CSC 313": "formerly",
+      "CSC 314": "formerly",
+      "CSC 320": "formerly",
+      "CSC 321": "official",
+      "CSC 323": "official",
+      "CSC 325": "official",
+      "CSC 349": "official",
+      "CSC 350": "formerly",
+      "CSC 357": "official",
+      "CSC 364": "official",
+      "CSC 365": "official",
+      "CSC 371": "formerly",
+      "CSC 377": "formerly",
+      "CSC 378": "formerly",
+      "CSC 400": "formerly",
+      "CSC 402": "formerly",
+      "CSC 406": "formerly",
+      "CSC 409": "formerly",
+      "CSC 410": "formerly",
+      "CSC 421": "formerly",
+      "CSC 422": "formerly",
+      "CSC 424": "formerly",
+      "CSC 425": "formerly",
+      "CSC 429": "formerly",
+      "CSC 430": "official",
+      "CSC 431": "formerly",
+      "CSC 436": "formerly",
+      "CSC 437": "formerly",
+      "CSC 445": "official",
+      "CSC 448": "official",
+      "CSC 450": "formerly",
+      "CSC 453": "official",
+      "CSC 454": "formerly",
+      "CSC 458": "formerly",
+      "CSC 468": "formerly",
+      "CSC 469": "official",
+      "CSC 471": "formerly",
+      "CSC 473": "formerly",
+      "CSC 474": "formerly",
+      "CSC 476": "formerly",
+      "CSC 478": "formerly",
+      "CSC 480": "formerly",
+      "CSC 482": "formerly",
+      "CSC 484": "formerly",
+      "CSC 486": "formerly",
+      "CSC 487": "formerly",
+      "CSC 490": "formerly",
+      "CSC 491": "official",
+      "CSC 492": "official",
+      "CSC 493": "formerly",
+      "CSC 496": "formerly",
+      "CSC 497": "formerly",
+      "CSC 500": "formerly",
+      "CSC 508": "formerly",
+      "CSC 513": "formerly",
+      "CSC 515": "formerly",
+      "CSC 521": "formerly",
+      "CSC 522": "formerly",
+      "CSC 524": "formerly",
+      "CSC 540": "formerly",
+      "CSC 549": "formerly",
+      "CSC 550": "formerly",
+      "CSC 560": "formerly",
+      "CSC 564": "formerly",
+      "CSC 566": "formerly",
+      "CSC 569": "formerly",
+      "CSC 570": "formerly",
+      "CSC 572": "formerly",
+      "CSC 574": "formerly",
+      "CSC 580": "formerly",
+      "CSC 582": "formerly",
+      "CSC 587": "formerly",
+      "CSC 590": "formerly",
+      "CSC 595": "formerly",
+      "CSC 596": "formerly",
+      "CSC 599": "formerly",
+      "MATH 112": "formerly",
+      "MATH 115": "req-text",
+      "MATH 118": "formerly",
+      "MATH 119": "req-text",
+      "MATH 126": "formerly",
+      "MATH 128": "formerly",
+      "MATH 129": "formerly",
+      "MATH 141": "official",
+      "MATH 142": "official",
+      "MATH 143": "official",
+      "MATH 151": "formerly",
+      "MATH 152": "formerly",
+      "MATH 202": "official",
+      "MATH 206": "official",
+      "MATH 221": "formerly",
+      "MATH 231": "formerly",
+      "MATH 241": "official",
+      "MATH 242": "official",
+      "MATH 244": "official",
+      "MATH 248": "official",
+      "MATH 251": "formerly",
+      "MATH 253": "formerly",
+      "MATH 254": "formerly",
+      "MATH 258": "formerly",
+      "MATH 270": "formerly",
+      "MATH 300": "official",
+      "MATH 304": "official",
+      "MATH 306": "official",
+      "MATH 316": "formerly",
+      "MATH 334": "official",
+      "MATH 335": "official",
+      "MATH 341": "official",
+      "MATH 344": "official",
+      "MATH 350": "official",
+      "MATH 351": "formerly",
+      "MATH 370": "formerly",
+      "MATH 371": "formerly",
+      "MATH 400": "formerly",
+      "MATH 404": "official",
+      "MATH 406": "official",
+      "MATH 410": "official",
+      "MATH 411": "official",
+      "MATH 412": "official",
+      "MATH 413": "official",
+      "MATH 414": "official",
+      "MATH 416": "official",
+      "MATH 418": "official",
+      "MATH 419": "official",
+      "MATH 422": "formerly",
+      "MATH 423": "official",
+      "MATH 424": "formerly",
+      "MATH 425": "formerly",
+      "MATH 435": "official",
+      "MATH 437": "official",
+      "MATH 440": "official",
+      "MATH 442": "official",
+      "MATH 443": "official",
+      "MATH 451": "official",
+      "MATH 452": "official",
+      "MATH 453": "official",
+      "MATH 459": "official",
+      "MATH 460": "official",
+      "MATH 461": "official",
+      "MATH 462": "official",
+      "MATH 470": "official",
+      "MATH 474": "formerly",
+      "MATH 475": "official",
+      "MATH 476": "official",
+      "MATH 481": "official",
+      "MATH 482": "official",
+      "MATH 483": "official",
+      "MATH 485": "formerly",
+      "MATH 491": "formerly",
+      "MATH 495": "formerly",
+      "MATH 500": "formerly",
+      "MATH 501": "formerly",
+      "MATH 502": "formerly",
+      "MATH 505": "formerly",
+      "MATH 520": "formerly",
+      "MATH 521": "formerly",
+      "MATH 530": "formerly",
+      "MATH 531": "official",
+      "MATH 541": "official",
+      "MATH 548": "formerly",
+      "MATH 550": "formerly",
+      "MATH 560": "formerly",
+      "MATH 570": "formerly",
+      "MATH 580": "formerly",
+      "MATH 599": "formerly"
+    },
+    "s3_votes": {
+      "CSC 101": {
+        "CSC 1001": 19,
+        "CSC 1001L": 2
+      },
+      "CSC 202": {
+        "CSC 2001": 12
+      },
+      "CSC 312": {
+        "CSC 3111": 1
+      },
+      "CSC 357": {
+        "CSC 2050": 12,
+        "CSC 3001": 2
+      },
+      "CSC 364": {
+        "CSC 3001": 9
+      },
+      "CSC 349": {
+        "CSC 3449": 7
+      },
+      "CSC 248": {
+        "MATH 2031": 4
+      },
+      "MATH 248": {
+        "MATH 2031": 12
+      },
+      "CSC 371": {
+        "CSC 3710": 1
+      },
+      "CSC 307": {
+        "CSC 3100": 14
+      },
+      "CSC 308": {
+        "CSC 3100": 15
+      },
+      "CSC 365": {
+        "CSC 3665": 6,
+        "CSC 3660": 4
+      },
+      "CSC 402": {
+        "CSC 4160": 1
+      },
+      "CSC 321": {
+        "CSC 3201": 16
+      },
+      "CSC 225": {
+        "CPE 2300": 5
+      },
+      "CSC 350": {
+        "CSC 4431": 1
+      },
+      "CSC 453": {
+        "CSC 4553": 4
+      },
+      "MATH 253": {
+        "MATH 2621": 1
+      },
+      "CSC 471": {
+        "CSC 4710": 10
+      },
+      "CSC 480": {
+        "CSC 4880": 7,
+        "CSC 4610": 3
+      },
+      "CSC 430": {
+        "CSC 3300": 1
+      },
+      "CSC 445": {
+        "CSC 3445": 1
+      },
+      "CSC 590": {
+        "CSC 5590": 1
+      },
+      "CSC 487": {
+        "CSC 4667": 2,
+        "CSC 4610": 2
+      },
+      "CSC 482": {
+        "CSC 4820": 1
+      },
+      "MATH 141": {
+        "MATH 1261": 3,
+        "MATH 1264": 1
+      },
+      "MATH 142": {
+        "MATH 1261": 2,
+        "MATH 1264": 1
+      },
+      "MATH 143": {
+        "MATH 1262": 16,
+        "MATH 1263": 5,
+        "MATH 1265": 3
+      },
+      "MATH 206": {
+        "MATH 1151": 4
+      },
+      "MATH 241": {
+        "MATH 1265": 6,
+        "MATH 2263": 18
+      },
+      "MATH 334": {
+        "MATH 3051": 1
+      },
+      "MATH 482": {
+        "MATH 4201": 1
+      },
+      "MATH 306": {
+        "MATH 3152": 5
+      },
+      "MATH 413": {
+        "MATH 4264": 1
+      },
+      "MATH 461": {
+        "MATH 4461": 1
+      },
+      "MATH 350": {
+        "MATH 3681": 1
+      },
+      "MATH 344": {
+        "MATH 3351": 3
+      },
+      "MATH 442": {
+        "MATH 3511": 2
+      },
+      "MATH 412": {
+        "MATH 4264": 1
+      },
+      "MATH 451": {
+        "MATH 3651": 2
+      },
+      "MATH 481": {
+        "MATH 4201": 1
+      },
+      "MATH 435": {
+        "MATH 4052": 1
+      },
+      "MATH 410": {
+        "MATH 3301": 1
+      },
+      "MATH 440": {
+        "MATH 4541": 1
+      },
+      "MATH 244": {
+        "MATH 2341": 11,
+        "MATH 1151": 1
+      },
+      "MATH 115": {
+        "MATH 1000": 3
+      },
+      "CSC 231": {
+        "CSC 1031": 4,
+        "ME 2240": 1
+      },
+      "CSC 232": {
+        "CSC 1032": 5
+      },
+      "CSC 234": {
+        "ME 2240": 5
+      },
+      "MATH 118": {
+        "MATH 1007": 1,
+        "MATH 1004": 1,
+        "MATH 1006": 1
+      },
+      "MATH 119": {
+        "MATH 1007": 1
+      },
+      "MATH 242": {
+        "MATH 2343": 1
+      },
+      "CSC 448": {
+        "CSC 4448": 1
+      }
+    }
+  },
+  "structure": {
+    "semester": {
+      "terms_per_year": 2,
+      "depth_with_standing_terms": 6,
+      "depth_with_standing_years": 3.0,
+      "depth_chain_terms": 5,
+      "depth_chain_years": 2.5,
+      "critical_chain": [
+        "MATH 1261",
+        "MATH 1262",
+        "MATH 2031",
+        "CSC 3449",
+        "CSC 3300"
+      ],
+      "required_groups": 21,
+      "float": {
+        "courses": 25,
+        "critical": 1,
+        "critical_share": 0.04,
+        "median_terms": 3,
+        "median_years": 1.5,
+        "histogram_terms": {
+          "0": 1,
+          "1": 5,
+          "2": 5,
+          "3": 3,
+          "4": 2,
+          "5": 9
+        }
+      },
+      "floats": {
+        "CSC 3100": 3,
+        "CPE 2300": 3,
+        "BIO 1112": 5,
+        "MATH 1262": 1,
+        "CSC 2050": 2,
+        "CSC 1024": 5,
+        "PHIL 3323": 5,
+        "DATA 4460": 0,
+        "CSC 3001": 3,
+        "CSC 3449": 1,
+        "CSC 1000": 5,
+        "STAT 3210": 4,
+        "CSC 1001L": 5,
+        "MATH 2031": 1,
+        "MATH 1261": 1,
+        "CSC 4553": 2,
+        "MATH 1151": 4,
+        "CSC 2001": 2,
+        "CSC 3300": 1,
+        "BIO 1111": 5,
+        "CSC 2001L": 5,
+        "CSC 3201": 2,
+        "CSC 1001": 2,
+        "CHEM 1120": 5,
+        "WGQS 3350": 5
+      },
+      "degree_driver": {
+        "label": "Senior Project",
+        "chosen": [
+          "DATA 4460"
+        ],
+        "terms": 6
+      },
+      "senior_project_options": {
+        "CSC 4160 & CSC 4161": 7,
+        "CSC 4260 & CSC 4261": 8,
+        "CSC 4460": 7,
+        "CSC 4461": 7,
+        "DATA 4460": 6,
+        "ENGR 4460 & ENGR 4461": 8,
+        "ENGR 4463 & ENGR 4464": 8
+      }
+    },
+    "quarter": {
+      "terms_per_year": 3,
+      "depth_with_standing_terms": 7,
+      "depth_with_standing_years": 2.33,
+      "depth_chain_terms": 7,
+      "depth_chain_years": 2.33,
+      "critical_chain": [
+        "CSC 101",
+        "CSC 202",
+        "CSC 203",
+        "CSC 248",
+        "CSC 307",
+        "CSC 491",
+        "CSC 492"
+      ],
+      "required_groups": 26,
+      "float": {
+        "courses": 30,
+        "critical": 10,
+        "critical_share": 0.333,
+        "median_terms": 2.0,
+        "median_years": 0.67,
+        "histogram_terms": {
+          "0": 10,
+          "1": 2,
+          "2": 4,
+          "3": 5,
+          "6": 9
+        }
+      },
+      "floats": {
+        "CSC 300": 0,
+        "CSC 491": 0,
+        "CSC 492": 0,
+        "CSC 430": 1,
+        "CHEM 126": 6,
+        "CSC 321": 2,
+        "CSC 365": 2,
+        "CSC 445": 2,
+        "STAT 312": 6,
+        "CHEM 124": 6,
+        "CSC 123": 6,
+        "CSC 248": 0,
+        "CSC 203": 0,
+        "CSC 357": 0,
+        "CSC 307": 0,
+        "CSC 364": 3,
+        "CSC 101": 0,
+        "CSC 453": 2,
+        "MATH 142": 3,
+        "CSC 225": 0,
+        "MATH 143": 3,
+        "MATH 334": 6,
+        "MATH 141": 3,
+        "CHEM 125": 6,
+        "CSC 349": 1,
+        "CSC 202": 0,
+        "WGQS 350": 6,
+        "PHIL 230": 6,
+        "BIO 111": 6,
+        "MATH 206": 3
+      },
+      "degree_driver": {
+        "label": "Professional Responsibilities",
+        "chosen": [
+          "CSC 300"
+        ],
+        "terms": 7
+      },
+      "senior_project_options": {
+        "CSC 491 & CSC 492": 7,
+        "CSC 497 & CSC 498": 7
+      }
+    },
+    "bottlenecks": {
+      "aligned_pairs": 171,
+      "spearman": 0.781,
+      "quarter_top": [
+        [
+          "CSC 101",
+          69,
+          [
+            "CSC 1001",
+            "CSC 1001L"
+          ],
+          "CSC 1001"
+        ],
+        [
+          "CSC 202",
+          68,
+          [
+            "CSC 2001",
+            "CSC 2001L"
+          ],
+          "CSC 2001"
+        ],
+        [
+          "MATH 141",
+          63,
+          [
+            "MATH 1261",
+            "MATH 1262"
+          ],
+          "MATH 1261"
+        ],
+        [
+          "CSC 203",
+          61,
+          [],
+          null
+        ],
+        [
+          "MATH 142",
+          61,
+          [
+            "MATH 1261",
+            "MATH 1262"
+          ],
+          "MATH 1261"
+        ],
+        [
+          "MATH 143",
+          49,
+          [
+            "MATH 1261",
+            "MATH 1262"
+          ],
+          "MATH 1262"
+        ],
+        [
+          "CSC 357",
+          33,
+          [
+            "CSC 2050"
+          ],
+          "CSC 2050"
+        ],
+        [
+          "MATH 248",
+          31,
+          [
+            "MATH 2031"
+          ],
+          "MATH 2031"
+        ],
+        [
+          "CSC 248",
+          19,
+          [
+            "MATH 2031"
+          ],
+          "MATH 2031"
+        ],
+        [
+          "MATH 241",
+          15,
+          [
+            "MATH 2263"
+          ],
+          "MATH 2263"
+        ]
+      ],
+      "semester_top": [
+        [
+          "CSC 1001",
+          124
+        ],
+        [
+          "MATH 1261",
+          119
+        ],
+        [
+          "MATH 1262",
+          110
+        ],
+        [
+          "CSC 2001",
+          89
+        ],
+        [
+          "PHYS 1141",
+          89
+        ],
+        [
+          "CHEM 1120",
+          85
+        ],
+        [
+          "MATH 2263",
+          50
+        ],
+        [
+          "PHYS 1143",
+          48
+        ],
+        [
+          "CHEM 1122",
+          39
+        ],
+        [
+          "CSC 2050",
+          37
+        ]
+      ],
+      "top_overlap": 6,
+      "movers": [
+        [
+          "MATH 143",
+          "MATH 1262",
+          49,
+          110
+        ],
+        [
+          "MATH 142",
+          "MATH 1261",
+          61,
+          119
+        ],
+        [
+          "MATH 141",
+          "MATH 1261",
+          63,
+          119
+        ],
+        [
+          "CSC 101",
+          "CSC 1001",
+          69,
+          124
+        ],
+        [
+          "MATH 241",
+          "MATH 2263",
+          15,
+          50
+        ],
+        [
+          "CSC 225",
+          "CPE 2300",
+          0,
+          22
+        ],
+        [
+          "CSC 202",
+          "CSC 2001",
+          68,
+          89
+        ],
+        [
+          "CSC 248",
+          "MATH 2031",
+          19,
+          36
+        ],
+        [
+          "CSC 307",
+          "CSC 3100",
+          0,
+          14
+        ],
+        [
+          "CSC 309",
+          "CSC 3100",
+          0,
+          14
+        ],
+        [
+          "CSC 323",
+          "CSC 3201",
+          0,
+          14
+        ],
+        [
+          "CSC 325",
+          "CSC 3201",
+          0,
+          14
+        ]
+      ],
+      "essential_quarter": [
+        "CSC 101",
+        "CSC 123",
+        "CSC 202",
+        "CSC 203",
+        "CSC 225",
+        "CSC 248",
+        "CSC 349",
+        "CSC 357",
+        "CSC 365",
+        "CSC 430",
+        "CSC 445",
+        "CSC 453",
+        "MATH 141",
+        "MATH 142",
+        "MATH 143",
+        "STAT 312"
+      ],
+      "essential_semester": [
+        "CPE 2300",
+        "CSC 1000",
+        "CSC 1001",
+        "CSC 1001L",
+        "CSC 1024",
+        "CSC 2001",
+        "CSC 2001L",
+        "CSC 2050",
+        "CSC 3001",
+        "CSC 3100",
+        "CSC 3201",
+        "CSC 3300",
+        "CSC 3449",
+        "CSC 4553",
+        "MATH 1151",
+        "MATH 2031",
+        "PHIL 3323",
+        "STAT 3210"
+      ],
+      "essential_quarter_mapped": [
+        "CPE 2300",
+        "CSC 1001",
+        "CSC 2001",
+        "CSC 2050",
+        "CSC 3300",
+        "CSC 3445",
+        "CSC 3449",
+        "CSC 3665",
+        "CSC 4553",
+        "MATH 1261",
+        "MATH 1262",
+        "MATH 2031"
+      ]
+    }
+  }
+}

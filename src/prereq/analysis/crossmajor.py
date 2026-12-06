@@ -26,6 +26,7 @@ import json
 from itertools import combinations
 from pathlib import Path
 
+from prereq.analysis.choice import is_elective
 from prereq.analysis.dominance import DEGREE, UNSAT, Model, is_retired
 from prereq.analysis.q2s import CPM, transition_only
 
@@ -37,15 +38,6 @@ OUT_PNG = Path("docs/analysis/crossmajor.png")
 
 NOMINAL_TERMS = 8                 # four years of semesters
 COMPONENTS = ["critical", "essential", "spof", "depth"]
-
-
-def is_elective(g):
-    """An elective list: no fixed units, or an "...Elective(s)" group with more than five options.
-    The senior project choice (seven options) and the CS life-science choice (five) stay
-    requirements, as in the web app."""
-    if g["kind"] != "choose":
-        return False
-    return g["units"] is None or ("elective" in g["label"].lower() and len(g["options"]) > 5)
 
 
 def closure(cpm, plan):
@@ -190,7 +182,7 @@ def write_report(results, full, robust):
         r = results[m]
         L.append(f"| {r['name']} | {r['plan_courses']} / {r['closure_courses']} | {r['min_terms_with_standing']} | "
                  f"{r['chain_terms']} | {' -> '.join(r['critical_chain'])} |")
-    L += ["", "Prerequisites outside each degree list that the fastest plan needs (hidden prerequisites):", ""]
+    L += ["", "Prerequisites outside each degree list that the plan needs (hidden prerequisites):", ""]
     for m in full:
         h = results[m]["hidden_prerequisites"]
         L.append(f"- {results[m]['name']}: {', '.join(h) if h else 'none'}")
@@ -203,8 +195,11 @@ def write_report(results, full, robust):
           "count as available immediately: " + "; ".join(
               f"{results[m]['name']}: {', '.join(results[m]['unscraped_in_plan'])}"
               for m in full if results[m]["unscraped_in_plan"]) + ".",
-          "- Elective lists (no fixed units, or an elective group with more than five options) are left out of "
-          "the CPM, as in the web app; "
+          "- Elective lists are left out of the CPM: the groups flagged \"elective\" in the requirement data, "
+          "i.e. choice groups that list no fixed units (the catalog states them in a \"Select ...\" row or a "
+          "footnote) or whose label says \"elective\" and that have more than five options. Every other "
+          "choose-one group counts, with the web app's option rule (fewest extra prerequisite units, then "
+          "fewest terms, then catalog order); "
           "they never contain an essential course.",
           "- The index weights its four components equally; the robustness table shows how much the ranking "
           "depends on that choice."]

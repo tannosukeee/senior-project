@@ -17,7 +17,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from prereq.graph import build
-from prereq.graph.requirements import parse_table
+from prereq.graph.requirements import mark_electives, parse_table
 
 PROGRAMS = {
     "CS": ("bs-cs.html", "Computer Science"),
@@ -61,6 +61,7 @@ def main():
             groups += parse_table(table, catalog, source)
         for k, g in enumerate(groups):
             g["id"] = f"{key}-g{k}"
+        mark_electives(groups)
         out[key] = {"name": name, "page": page, "groups": groups}
         codes = {c for g in groups if g["kind"] != "note" for o in g["options"] for c in o}
         for c in codes:

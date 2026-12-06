@@ -1,0 +1,1374 @@
+{
+  "options": {
+    "cohort": 1000,
+    "base_pass": 0.9,
+    "ability_sd": 0.5,
+    "cap": 16,
+    "summers": false,
+    "seed": 2026
+  },
+  "results": {
+    "CS": {
+      "name": "Computer Science",
+      "cohort": 1000,
+      "deterministic_terms": 6,
+      "mean_terms": 7.63,
+      "on_time": 0.844,
+      "within_10": 0.977,
+      "not_finished": 0,
+      "distribution": {
+        "6": 199,
+        "7": 252,
+        "8": 393,
+        "9": 81,
+        "10": 52,
+        "11": 6,
+        "12": 11,
+        "14": 6
+      },
+      "critical_courses": [
+        "CSC 4610",
+        "DATA 3301",
+        "DATA 4401",
+        "DATA 4460",
+        "MATH 1151",
+        "MATH 1261"
+      ],
+      "riskiest_failures": [
+        [
+          "CSC 4161",
+          4.44,
+          16
+        ],
+        [
+          "CSC 4160",
+          2.21,
+          11
+        ],
+        [
+          "CSC 4460",
+          1.98,
+          23
+        ],
+        [
+          "MATH 1261",
+          1.6,
+          110
+        ],
+        [
+          "MATH 1151",
+          1.3,
+          100
+        ],
+        [
+          "DATA 3301",
+          1.29,
+          118
+        ],
+        [
+          "CSC 4610",
+          1.18,
+          119
+        ],
+        [
+          "DATA 4460",
+          1.05,
+          60
+        ]
+      ],
+      "feature_auc_term3": {
+        "remaining_float": 0.699,
+        "critical_done_frac": 0.68,
+        "dominator_depth": 0.531,
+        "blocked_downstream": 0.634
+      },
+      "feature_auc_by_term": {
+        "2": {
+          "remaining_float": 0.625,
+          "critical_done_frac": 0.625,
+          "dominator_depth": 0.5,
+          "blocked_downstream": 0.63
+        },
+        "3": {
+          "remaining_float": 0.699,
+          "critical_done_frac": 0.68,
+          "dominator_depth": 0.531,
+          "blocked_downstream": 0.634
+        },
+        "4": {
+          "remaining_float": 0.743,
+          "critical_done_frac": 0.732,
+          "dominator_depth": 0.601,
+          "blocked_downstream": 0.567
+        },
+        "5": {
+          "remaining_float": 0.789,
+          "critical_done_frac": 0.773,
+          "dominator_depth": 0.602,
+          "blocked_downstream": 0.592
+        },
+        "6": {
+          "remaining_float": 0.822,
+          "critical_done_frac": 0.798,
+          "dominator_depth": 0.635,
+          "blocked_downstream": 0.58
+        },
+        "7": {
+          "remaining_float": 0.757,
+          "critical_done_frac": 0.757,
+          "dominator_depth": 0.544,
+          "blocked_downstream": 0.531
+        }
+      }
+    },
+    "SE": {
+      "name": "Software Engineering",
+      "cohort": 1000,
+      "deterministic_terms": 8,
+      "mean_terms": 8.74,
+      "on_time": 0.691,
+      "within_10": 0.945,
+      "not_finished": 0,
+      "distribution": {
+        "8": 691,
+        "9": 2,
+        "10": 252,
+        "11": 1,
+        "12": 46,
+        "14": 6,
+        "16": 2
+      },
+      "critical_courses": [
+        "CSC 3300",
+        "CSC 3449",
+        "CSC 4161",
+        "MATH 1261",
+        "MATH 1262",
+        "MATH 2031"
+      ],
+      "riskiest_failures": [
+        [
+          "CSC 4161",
+          2.43,
+          130
+        ],
+        [
+          "CSC 3665",
+          1.03,
+          24
+        ],
+        [
+          "CSC 3100",
+          0.93,
+          111
+        ],
+        [
+          "CSC 4160",
+          0.83,
+          127
+        ],
+        [
+          "MATH 1151",
+          0.81,
+          107
+        ],
+        [
+          "CSC 3449",
+          0.76,
+          103
+        ],
+        [
+          "BIO 1111",
+          0.7,
+          109
+        ],
+        [
+          "MATH 1261",
+          0.67,
+          113
+        ]
+      ],
+      "feature_auc_term3": {
+        "remaining_float": 0.633,
+        "critical_done_frac": 0.602,
+        "dominator_depth": 0.548,
+        "blocked_downstream": 0.57
+      },
+      "feature_auc_by_term": {
+        "2": {
+          "remaining_float": 0.5,
+          "critical_done_frac": 0.561,
+          "dominator_depth": 0.5,
+          "blocked_downstream": 0.574
+        },
+        "3": {
+          "remaining_float": 0.633,
+          "critical_done_frac": 0.602,
+          "dominator_depth": 0.548,
+          "blocked_downstream": 0.57
+        },
+        "4": {
+          "remaining_float": 0.542,
+          "critical_done_frac": 0.639,
+          "dominator_depth": 0.575,
+          "blocked_downstream": 0.605
+        },
+        "5": {
+          "remaining_float": 0.588,
+          "critical_done_frac": 0.682,
+          "dominator_depth": 0.623,
+          "blocked_downstream": 0.617
+        },
+        "6": {
+          "remaining_float": 0.707,
+          "critical_done_frac": 0.7,
+          "dominator_depth": 0.685,
+          "blocked_downstream": 0.613
+        },
+        "7": {
+          "remaining_float": 0.586,
+          "critical_done_frac": 0.624,
+          "dominator_depth": 0.622,
+          "blocked_downstream": 0.582
+        }
+      }
+    },
+    "CPE": {
+      "name": "Computer Engineering",
+      "cohort": 1000,
+      "deterministic_terms": 8,
+      "mean_terms": 10.26,
+      "on_time": 0.066,
+      "within_10": 0.801,
+      "not_finished": 0,
+      "distribution": {
+        "8": 66,
+        "9": 9,
+        "10": 726,
+        "11": 60,
+        "12": 103,
+        "13": 18,
+        "14": 13,
+        "15": 3,
+        "16": 2
+      },
+      "critical_courses": [
+        "CPE 3160",
+        "CPE 4460",
+        "CPE 4461",
+        "CSC 1001",
+        "CSC 2001",
+        "CSC 2050"
+      ],
+      "riskiest_failures": [
+        [
+          "CPE 4460",
+          2.38,
+          112
+        ],
+        [
+          "CPE 4461",
+          1.26,
+          97
+        ],
+        [
+          "EE 2201",
+          0.9,
+          21
+        ],
+        [
+          "CPE 2300",
+          0.66,
+          104
+        ],
+        [
+          "EE 2328",
+          0.64,
+          17
+        ],
+        [
+          "PHYS 1143",
+          0.64,
+          130
+        ],
+        [
+          "EE 2211",
+          0.55,
+          104
+        ],
+        [
+          "MATH 2031",
+          0.51,
+          114
+        ]
+      ],
+      "feature_auc_term3": {
+        "remaining_float": 0.883,
+        "critical_done_frac": 0.611,
+        "dominator_depth": 0.509,
+        "blocked_downstream": 0.721
+      },
+      "feature_auc_by_term": {
+        "2": {
+          "remaining_float": 0.5,
+          "critical_done_frac": 0.562,
+          "dominator_depth": 0.5,
+          "blocked_downstream": 0.651
+        },
+        "3": {
+          "remaining_float": 0.883,
+          "critical_done_frac": 0.611,
+          "dominator_depth": 0.509,
+          "blocked_downstream": 0.721
+        },
+        "4": {
+          "remaining_float": 0.52,
+          "critical_done_frac": 0.646,
+          "dominator_depth": 0.694,
+          "blocked_downstream": 0.622
+        },
+        "5": {
+          "remaining_float": 0.973,
+          "critical_done_frac": 0.688,
+          "dominator_depth": 0.754,
+          "blocked_downstream": 0.542
+        },
+        "6": {
+          "remaining_float": 0.572,
+          "critical_done_frac": 0.561,
+          "dominator_depth": 0.63,
+          "blocked_downstream": 0.512
+        },
+        "7": {
+          "remaining_float": 0.993,
+          "critical_done_frac": 0.522,
+          "dominator_depth": 0.595,
+          "blocked_downstream": 0.507
+        }
+      }
+    },
+    "EE": {
+      "name": "Electrical Engineering",
+      "cohort": 1000,
+      "deterministic_terms": 8,
+      "mean_terms": 9.52,
+      "on_time": 0.035,
+      "within_10": 0.877,
+      "not_finished": 1,
+      "distribution": {
+        "8": 35,
+        "9": 577,
+        "10": 265,
+        "11": 83,
+        "12": 32,
+        "13": 3,
+        "14": 4,
+        ">16": 1
+      },
+      "critical_courses": [
+        "EE 2201",
+        "EE 2328",
+        "EE 3302",
+        "EE 4461",
+        "EE 4462",
+        "MATH 1261",
+        "MATH 1262"
+      ],
+      "riskiest_failures": [
+        [
+          "EE 4462",
+          1.5,
+          98
+        ],
+        [
+          "EE 4461",
+          1.36,
+          119
+        ],
+        [
+          "MATH 1261",
+          0.74,
+          111
+        ],
+        [
+          "MATH 1262",
+          0.71,
+          114
+        ],
+        [
+          "MATH 1265",
+          0.62,
+          70
+        ],
+        [
+          "MATH 2341",
+          0.6,
+          95
+        ],
+        [
+          "EE 2328",
+          0.57,
+          103
+        ],
+        [
+          "CPE 2300",
+          0.56,
+          102
+        ]
+      ],
+      "feature_auc_term3": {
+        "remaining_float": 0.889,
+        "critical_done_frac": 0.607,
+        "dominator_depth": 0.506,
+        "blocked_downstream": 0.74
+      },
+      "feature_auc_by_term": {
+        "2": {
+          "remaining_float": 0.5,
+          "critical_done_frac": 0.558,
+          "dominator_depth": 0.5,
+          "blocked_downstream": 0.684
+        },
+        "3": {
+          "remaining_float": 0.889,
+          "critical_done_frac": 0.607,
+          "dominator_depth": 0.506,
+          "blocked_downstream": 0.74
+        },
+        "4": {
+          "remaining_float": 0.519,
+          "critical_done_frac": 0.646,
+          "dominator_depth": 0.714,
+          "blocked_downstream": 0.646
+        },
+        "5": {
+          "remaining_float": 0.96,
+          "critical_done_frac": 0.664,
+          "dominator_depth": 0.774,
+          "blocked_downstream": 0.61
+        },
+        "6": {
+          "remaining_float": 0.574,
+          "critical_done_frac": 0.697,
+          "dominator_depth": 0.777,
+          "blocked_downstream": 0.596
+        },
+        "7": {
+          "remaining_float": 0.999,
+          "critical_done_frac": 0.562,
+          "dominator_depth": 0.608,
+          "blocked_downstream": 0.534
+        }
+      }
+    },
+    "ME": {
+      "name": "Mechanical Engineering",
+      "cohort": 1000,
+      "deterministic_terms": 8,
+      "mean_terms": 9.6,
+      "on_time": 0.05,
+      "within_10": 0.847,
+      "not_finished": 1,
+      "distribution": {
+        "8": 50,
+        "9": 522,
+        "10": 275,
+        "11": 99,
+        "12": 35,
+        "13": 14,
+        "14": 4,
+        ">16": 1
+      },
+      "critical_courses": [
+        "ENGR 2211",
+        "ENGR 2212",
+        "MATH 1261",
+        "MATH 1262",
+        "ME 3341",
+        "ME 3343",
+        "ME 4440",
+        "ME 4460",
+        "ME 4461"
+      ],
+      "riskiest_failures": [
+        [
+          "ME 4461",
+          1.44,
+          99
+        ],
+        [
+          "ME 4460",
+          1.22,
+          128
+        ],
+        [
+          "IME 1143",
+          0.8,
+          111
+        ],
+        [
+          "MATH 1261",
+          0.78,
+          109
+        ],
+        [
+          "ME 3341",
+          0.75,
+          118
+        ],
+        [
+          "MATH 1262",
+          0.73,
+          100
+        ],
+        [
+          "CHEM 1120",
+          0.72,
+          115
+        ],
+        [
+          "ENGR 2211",
+          0.71,
+          88
+        ]
+      ],
+      "feature_auc_term3": {
+        "remaining_float": 0.878,
+        "critical_done_frac": 0.599,
+        "dominator_depth": 0.525,
+        "blocked_downstream": 0.605
+      },
+      "feature_auc_by_term": {
+        "2": {
+          "remaining_float": 0.5,
+          "critical_done_frac": 0.558,
+          "dominator_depth": 0.5,
+          "blocked_downstream": 0.658
+        },
+        "3": {
+          "remaining_float": 0.878,
+          "critical_done_frac": 0.599,
+          "dominator_depth": 0.525,
+          "blocked_downstream": 0.605
+        },
+        "4": {
+          "remaining_float": 0.52,
+          "critical_done_frac": 0.639,
+          "dominator_depth": 0.525,
+          "blocked_downstream": 0.693
+        },
+        "5": {
+          "remaining_float": 0.971,
+          "critical_done_frac": 0.68,
+          "dominator_depth": 0.746,
+          "blocked_downstream": 0.721
+        },
+        "6": {
+          "remaining_float": 0.568,
+          "critical_done_frac": 0.725,
+          "dominator_depth": 0.597,
+          "blocked_downstream": 0.706
+        },
+        "7": {
+          "remaining_float": 0.998,
+          "critical_done_frac": 0.757,
+          "dominator_depth": 0.731,
+          "blocked_downstream": 0.658
+        }
+      }
+    },
+    "MATH": {
+      "name": "Mathematics",
+      "cohort": 1000,
+      "deterministic_terms": 6,
+      "mean_terms": 6.77,
+      "on_time": 0.943,
+      "within_10": 0.994,
+      "not_finished": 0,
+      "distribution": {
+        "6": 633,
+        "7": 84,
+        "8": 226,
+        "9": 7,
+        "10": 44,
+        "11": 2,
+        "12": 2,
+        "14": 2
+      },
+      "critical_courses": [
+        "MATH 1261",
+        "MATH 1262",
+        "MATH 2031",
+        "MATH 3111",
+        "MATH 4201",
+        "MATH 4202"
+      ],
+      "riskiest_failures": [
+        [
+          "MATH 4202",
+          2.37,
+          104
+        ],
+        [
+          "MATH 3351",
+          2.27,
+          20
+        ],
+        [
+          "MATH 2031",
+          1.96,
+          113
+        ],
+        [
+          "MATH 4463",
+          1.14,
+          100
+        ],
+        [
+          "MATH 3152",
+          0.72,
+          121
+        ],
+        [
+          "MATH 1264",
+          0.64,
+          110
+        ],
+        [
+          "MATH 4201",
+          0.64,
+          98
+        ],
+        [
+          "MATH 2341",
+          0.57,
+          112
+        ]
+      ],
+      "feature_auc_term3": {
+        "remaining_float": 0.593,
+        "critical_done_frac": 0.612,
+        "dominator_depth": 0.53,
+        "blocked_downstream": 0.556
+      },
+      "feature_auc_by_term": {
+        "2": {
+          "remaining_float": 0.531,
+          "critical_done_frac": 0.56,
+          "dominator_depth": 0.5,
+          "blocked_downstream": 0.651
+        },
+        "3": {
+          "remaining_float": 0.593,
+          "critical_done_frac": 0.612,
+          "dominator_depth": 0.53,
+          "blocked_downstream": 0.556
+        },
+        "4": {
+          "remaining_float": 0.742,
+          "critical_done_frac": 0.749,
+          "dominator_depth": 0.586,
+          "blocked_downstream": 0.669
+        },
+        "5": {
+          "remaining_float": 0.763,
+          "critical_done_frac": 0.748,
+          "dominator_depth": 0.547,
+          "blocked_downstream": 0.635
+        },
+        "6": {
+          "remaining_float": 0.821,
+          "critical_done_frac": 0.797,
+          "dominator_depth": 0.516,
+          "blocked_downstream": 0.662
+        },
+        "7": {
+          "remaining_float": 0.639,
+          "critical_done_frac": 0.665,
+          "dominator_depth": 0.511,
+          "blocked_downstream": 0.583
+        }
+      }
+    },
+    "STAT": {
+      "name": "Statistics",
+      "cohort": 1000,
+      "deterministic_terms": 4,
+      "mean_terms": 5.74,
+      "on_time": 0.98,
+      "within_10": 0.999,
+      "not_finished": 0,
+      "distribution": {
+        "4": 140,
+        "5": 311,
+        "6": 371,
+        "7": 63,
+        "8": 95,
+        "9": 5,
+        "10": 14,
+        "12": 1
+      },
+      "critical_courses": [
+        "CSC 1001",
+        "MATH 1261",
+        "STAT 2610",
+        "STAT 4610",
+        "STAT 4620"
+      ],
+      "riskiest_failures": [
+        [
+          "STAT 4610",
+          1.82,
+          116
+        ],
+        [
+          "STAT 4740",
+          1.78,
+          12
+        ],
+        [
+          "STAT 4620",
+          1.65,
+          112
+        ],
+        [
+          "STAT 2610",
+          1.22,
+          114
+        ],
+        [
+          "CSC 1001",
+          1.1,
+          118
+        ],
+        [
+          "MATH 1261",
+          1.04,
+          104
+        ],
+        [
+          "STAT 3540",
+          0.71,
+          116
+        ],
+        [
+          "STAT 4750",
+          0.68,
+          89
+        ]
+      ],
+      "feature_auc_term3": {
+        "remaining_float": 0.758,
+        "critical_done_frac": 0.769,
+        "dominator_depth": 0.5,
+        "blocked_downstream": 0.501
+      },
+      "feature_auc_by_term": {
+        "2": {
+          "remaining_float": 0.702,
+          "critical_done_frac": 0.696,
+          "dominator_depth": 0.5,
+          "blocked_downstream": 0.5
+        },
+        "3": {
+          "remaining_float": 0.758,
+          "critical_done_frac": 0.769,
+          "dominator_depth": 0.5,
+          "blocked_downstream": 0.501
+        },
+        "4": {
+          "remaining_float": 0.735,
+          "critical_done_frac": 0.792,
+          "dominator_depth": 0.561,
+          "blocked_downstream": 0.539
+        },
+        "5": {
+          "remaining_float": 0.729,
+          "critical_done_frac": 0.761,
+          "dominator_depth": 0.579,
+          "blocked_downstream": 0.548
+        },
+        "6": {
+          "remaining_float": 0.771,
+          "critical_done_frac": 0.748,
+          "dominator_depth": 0.497,
+          "blocked_downstream": 0.754
+        },
+        "7": {
+          "remaining_float": 0.658,
+          "critical_done_frac": 0.657,
+          "dominator_depth": 0.5,
+          "blocked_downstream": 0.677
+        }
+      }
+    },
+    "PHYS": {
+      "name": "Physics",
+      "cohort": 1000,
+      "deterministic_terms": 7,
+      "mean_terms": 8.69,
+      "on_time": 0.504,
+      "within_10": 0.899,
+      "not_finished": 1,
+      "distribution": {
+        "7": 112,
+        "8": 392,
+        "9": 357,
+        "10": 38,
+        "11": 70,
+        "12": 4,
+        "13": 21,
+        "14": 1,
+        "15": 4,
+        ">16": 1
+      },
+      "critical_courses": [
+        "MATH 1261",
+        "MATH 1262",
+        "MATH 2263",
+        "PHYS 2211",
+        "PHYS 3340",
+        "PHYS 3341",
+        "PHYS 4461"
+      ],
+      "riskiest_failures": [
+        [
+          "PHYS 3341",
+          1.63,
+          107
+        ],
+        [
+          "PHYS 3340",
+          1.49,
+          115
+        ],
+        [
+          "PHYS 3339",
+          1.15,
+          98
+        ],
+        [
+          "MATH 2263",
+          1.1,
+          129
+        ],
+        [
+          "PHYS 4461",
+          1.02,
+          125
+        ],
+        [
+          "MATH 1262",
+          0.85,
+          81
+        ],
+        [
+          "MATH 1261",
+          0.78,
+          98
+        ],
+        [
+          "PHYS 4408",
+          0.77,
+          93
+        ]
+      ],
+      "feature_auc_term3": {
+        "remaining_float": 0.612,
+        "critical_done_frac": 0.575,
+        "dominator_depth": 0.522,
+        "blocked_downstream": 0.569
+      },
+      "feature_auc_by_term": {
+        "2": {
+          "remaining_float": 0.5,
+          "critical_done_frac": 0.553,
+          "dominator_depth": 0.5,
+          "blocked_downstream": 0.584
+        },
+        "3": {
+          "remaining_float": 0.612,
+          "critical_done_frac": 0.575,
+          "dominator_depth": 0.522,
+          "blocked_downstream": 0.569
+        },
+        "4": {
+          "remaining_float": 0.519,
+          "critical_done_frac": 0.623,
+          "dominator_depth": 0.576,
+          "blocked_downstream": 0.587
+        },
+        "5": {
+          "remaining_float": 0.599,
+          "critical_done_frac": 0.67,
+          "dominator_depth": 0.66,
+          "blocked_downstream": 0.6
+        },
+        "6": {
+          "remaining_float": 0.584,
+          "critical_done_frac": 0.62,
+          "dominator_depth": 0.679,
+          "blocked_downstream": 0.593
+        },
+        "7": {
+          "remaining_float": 0.617,
+          "critical_done_frac": 0.746,
+          "dominator_depth": 0.73,
+          "blocked_downstream": 0.738
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "0.85": {
+      "name": "Computer Science",
+      "cohort": 1000,
+      "deterministic_terms": 6,
+      "mean_terms": 8.3,
+      "on_time": 0.66,
+      "within_10": 0.942,
+      "not_finished": 1,
+      "distribution": {
+        "6": 69,
+        "7": 187,
+        "8": 404,
+        "9": 166,
+        "10": 116,
+        "11": 23,
+        "12": 25,
+        "13": 2,
+        "14": 5,
+        "16": 2,
+        ">16": 1
+      },
+      "critical_courses": [
+        "CSC 4610",
+        "DATA 3301",
+        "DATA 4401",
+        "DATA 4460",
+        "MATH 1151",
+        "MATH 1261"
+      ],
+      "riskiest_failures": [
+        [
+          "CSC 4161",
+          4.1,
+          28
+        ],
+        [
+          "CSC 4160",
+          1.63,
+          26
+        ],
+        [
+          "CSC 4460",
+          1.45,
+          42
+        ],
+        [
+          "MATH 1261",
+          1.33,
+          153
+        ],
+        [
+          "CHEM 1120",
+          1.04,
+          162
+        ],
+        [
+          "MATH 1151",
+          1.04,
+          149
+        ],
+        [
+          "DATA 3301",
+          0.93,
+          144
+        ],
+        [
+          "CSC 4610",
+          0.86,
+          141
+        ]
+      ],
+      "feature_auc_term3": {
+        "remaining_float": 0.685,
+        "critical_done_frac": 0.659,
+        "dominator_depth": 0.547,
+        "blocked_downstream": 0.65
+      },
+      "feature_auc_by_term": {
+        "2": {
+          "remaining_float": 0.599,
+          "critical_done_frac": 0.599,
+          "dominator_depth": 0.5,
+          "blocked_downstream": 0.628
+        },
+        "3": {
+          "remaining_float": 0.685,
+          "critical_done_frac": 0.659,
+          "dominator_depth": 0.547,
+          "blocked_downstream": 0.65
+        },
+        "4": {
+          "remaining_float": 0.723,
+          "critical_done_frac": 0.713,
+          "dominator_depth": 0.613,
+          "blocked_downstream": 0.602
+        },
+        "5": {
+          "remaining_float": 0.769,
+          "critical_done_frac": 0.751,
+          "dominator_depth": 0.612,
+          "blocked_downstream": 0.572
+        },
+        "6": {
+          "remaining_float": 0.808,
+          "critical_done_frac": 0.79,
+          "dominator_depth": 0.643,
+          "blocked_downstream": 0.606
+        },
+        "7": {
+          "remaining_float": 0.76,
+          "critical_done_frac": 0.757,
+          "dominator_depth": 0.572,
+          "blocked_downstream": 0.587
+        }
+      }
+    },
+    "0.9": {
+      "name": "Computer Science",
+      "cohort": 1000,
+      "deterministic_terms": 6,
+      "mean_terms": 7.63,
+      "on_time": 0.844,
+      "within_10": 0.977,
+      "not_finished": 0,
+      "distribution": {
+        "6": 199,
+        "7": 252,
+        "8": 393,
+        "9": 81,
+        "10": 52,
+        "11": 6,
+        "12": 11,
+        "14": 6
+      },
+      "critical_courses": [
+        "CSC 4610",
+        "DATA 3301",
+        "DATA 4401",
+        "DATA 4460",
+        "MATH 1151",
+        "MATH 1261"
+      ],
+      "riskiest_failures": [
+        [
+          "CSC 4161",
+          4.44,
+          16
+        ],
+        [
+          "CSC 4160",
+          2.21,
+          11
+        ],
+        [
+          "CSC 4460",
+          1.98,
+          23
+        ],
+        [
+          "MATH 1261",
+          1.6,
+          110
+        ],
+        [
+          "MATH 1151",
+          1.3,
+          100
+        ],
+        [
+          "DATA 3301",
+          1.29,
+          118
+        ],
+        [
+          "CSC 4610",
+          1.18,
+          119
+        ],
+        [
+          "DATA 4460",
+          1.05,
+          60
+        ]
+      ],
+      "feature_auc_term3": {
+        "remaining_float": 0.699,
+        "critical_done_frac": 0.68,
+        "dominator_depth": 0.531,
+        "blocked_downstream": 0.634
+      },
+      "feature_auc_by_term": {
+        "2": {
+          "remaining_float": 0.625,
+          "critical_done_frac": 0.625,
+          "dominator_depth": 0.5,
+          "blocked_downstream": 0.63
+        },
+        "3": {
+          "remaining_float": 0.699,
+          "critical_done_frac": 0.68,
+          "dominator_depth": 0.531,
+          "blocked_downstream": 0.634
+        },
+        "4": {
+          "remaining_float": 0.743,
+          "critical_done_frac": 0.732,
+          "dominator_depth": 0.601,
+          "blocked_downstream": 0.567
+        },
+        "5": {
+          "remaining_float": 0.789,
+          "critical_done_frac": 0.773,
+          "dominator_depth": 0.602,
+          "blocked_downstream": 0.592
+        },
+        "6": {
+          "remaining_float": 0.822,
+          "critical_done_frac": 0.798,
+          "dominator_depth": 0.635,
+          "blocked_downstream": 0.58
+        },
+        "7": {
+          "remaining_float": 0.757,
+          "critical_done_frac": 0.757,
+          "dominator_depth": 0.544,
+          "blocked_downstream": 0.531
+        }
+      }
+    },
+    "0.95": {
+      "name": "Computer Science",
+      "cohort": 1000,
+      "deterministic_terms": 6,
+      "mean_terms": 6.98,
+      "on_time": 0.964,
+      "within_10": 0.999,
+      "not_finished": 0,
+      "distribution": {
+        "6": 404,
+        "7": 261,
+        "8": 299,
+        "9": 27,
+        "10": 8,
+        "12": 1
+      },
+      "critical_courses": [
+        "CSC 4610",
+        "DATA 3301",
+        "DATA 4401",
+        "DATA 4460",
+        "MATH 1151",
+        "MATH 1261"
+      ],
+      "riskiest_failures": [
+        [
+          "CSC 4460",
+          2.12,
+          15
+        ],
+        [
+          "DATA 3301",
+          1.34,
+          53
+        ],
+        [
+          "DATA 4401",
+          1.32,
+          54
+        ],
+        [
+          "MATH 1261",
+          1.32,
+          51
+        ],
+        [
+          "MATH 1151",
+          1.28,
+          62
+        ],
+        [
+          "CSC 4610",
+          1.18,
+          54
+        ],
+        [
+          "DATA 4460",
+          1.14,
+          41
+        ],
+        [
+          "CHEM 1120",
+          0.86,
+          60
+        ]
+      ],
+      "feature_auc_term3": {
+        "remaining_float": 0.628,
+        "critical_done_frac": 0.618,
+        "dominator_depth": 0.511,
+        "blocked_downstream": 0.603
+      },
+      "feature_auc_by_term": {
+        "2": {
+          "remaining_float": 0.56,
+          "critical_done_frac": 0.56,
+          "dominator_depth": 0.5,
+          "blocked_downstream": 0.557
+        },
+        "3": {
+          "remaining_float": 0.628,
+          "critical_done_frac": 0.618,
+          "dominator_depth": 0.511,
+          "blocked_downstream": 0.603
+        },
+        "4": {
+          "remaining_float": 0.781,
+          "critical_done_frac": 0.768,
+          "dominator_depth": 0.53,
+          "blocked_downstream": 0.525
+        },
+        "5": {
+          "remaining_float": 0.802,
+          "critical_done_frac": 0.789,
+          "dominator_depth": 0.496,
+          "blocked_downstream": 0.525
+        },
+        "6": {
+          "remaining_float": 0.837,
+          "critical_done_frac": 0.829,
+          "dominator_depth": 0.522,
+          "blocked_downstream": 0.543
+        },
+        "7": {
+          "remaining_float": 0.766,
+          "critical_done_frac": 0.768,
+          "dominator_depth": 0.499,
+          "blocked_downstream": 0.549
+        }
+      }
+    },
+    "0.98": {
+      "name": "Computer Science",
+      "cohort": 1000,
+      "deterministic_terms": 6,
+      "mean_terms": 6.42,
+      "on_time": 0.996,
+      "within_10": 1.0,
+      "not_finished": 0,
+      "distribution": {
+        "6": 717,
+        "7": 154,
+        "8": 125,
+        "9": 3,
+        "10": 1
+      },
+      "critical_courses": [
+        "CSC 4610",
+        "DATA 3301",
+        "DATA 4401",
+        "DATA 4460",
+        "MATH 1151",
+        "MATH 1261"
+      ],
+      "riskiest_failures": [
+        [
+          "DATA 4401",
+          1.76,
+          21
+        ],
+        [
+          "DATA 3301",
+          1.7,
+          27
+        ],
+        [
+          "MATH 1261",
+          1.7,
+          31
+        ],
+        [
+          "CSC 4610",
+          1.61,
+          17
+        ],
+        [
+          "DATA 4460",
+          1.61,
+          16
+        ],
+        [
+          "MATH 1151",
+          1.61,
+          18
+        ],
+        [
+          "CHEM 1120",
+          1.08,
+          19
+        ],
+        [
+          "CSC 3449",
+          0.94,
+          24
+        ]
+      ],
+      "feature_auc_term3": {
+        "remaining_float": 0.725,
+        "critical_done_frac": 0.726,
+        "dominator_depth": 0.5,
+        "blocked_downstream": 0.466
+      },
+      "feature_auc_by_term": {
+        "2": {
+          "remaining_float": 0.735,
+          "critical_done_frac": 0.735,
+          "dominator_depth": 0.5,
+          "blocked_downstream": 0.715
+        },
+        "3": {
+          "remaining_float": 0.725,
+          "critical_done_frac": 0.726,
+          "dominator_depth": 0.5,
+          "blocked_downstream": 0.466
+        },
+        "4": {
+          "remaining_float": 0.838,
+          "critical_done_frac": 0.838,
+          "dominator_depth": 0.497,
+          "blocked_downstream": 0.473
+        },
+        "5": {
+          "remaining_float": 0.829,
+          "critical_done_frac": 0.829,
+          "dominator_depth": 0.494,
+          "blocked_downstream": 0.479
+        },
+        "6": {
+          "remaining_float": 0.945,
+          "critical_done_frac": 0.946,
+          "dominator_depth": 0.493,
+          "blocked_downstream": 0.741
+        },
+        "7": {
+          "remaining_float": 0.808,
+          "critical_done_frac": 0.808,
+          "dominator_depth": 0.5,
+          "blocked_downstream": 0.6
+        }
+      }
+    }
+  }
+}
