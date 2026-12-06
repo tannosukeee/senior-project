@@ -25,6 +25,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
 
+from prereq.analysis.choice import choose_option, extra_units, is_elective, pick_branch, required_courses, units_of
 from prereq.analysis.dominance import DEGREE, UNSAT, Model, spearman
 from prereq.graph.quarter import build_mapping
 
@@ -40,7 +41,6 @@ OUT_JS = Path("web/q2s_data.js")
 
 SUBJECTS = ("CSC", "MATH")          # the two catalogs we scraped in both systems
 LEVELS = ["freshman", "sophomore", "junior", "senior", "graduate"]
-ELECTIVE_LABELS = {"Technical Electives", "Approved External Electives"}
 
 
 def load_js(path):
@@ -213,11 +213,14 @@ class CPM:
             if e["type"] == "prereq":
                 self.out[e["source"]].append(e["target"])
         self.groups = [g for g in requirements["groups"]
-                       if g["kind"] != "note" and g["options"] and g["label"] not in ELECTIVE_LABELS]
+                       if g["kind"] != "note" and g["options"] and not is_elective(g)]
+        self.required = required_courses(requirements["groups"])
         self.tpl = terms_per_level
         self.retired = retired
         self.excluded = set(excluded)      # courses a new student cannot use (bridge courses)
         self.memo = {}
+        self.chosen_memo = {}
+        self._have = None
 
     def is_catalog(self, c):
         return c in self.byid and self.byid[c]["kind"] == "catalog"
@@ -266,18 +269,30 @@ class CPM:
     def opt_steps(self, opt, standing=True):
         return max(self.steps(c, standing) for c in opt)
 
-    def chosen(self, g, standing=True):
-        best = None
-        for o in self.options(g):
-            if best is None or self.opt_steps(o, standing) < self.opt_steps(best, standing):
-                best = o
-        return best
+    def chosen(self, g):
+        """The web planner's rule: fewest extra prerequisite units, then fewest terms (with standing),
+        then catalog order. The plan takes this option whether or not standing is counted."""
+        key = id(g)
+        if key not in self.chosen_memo:
+            self.chosen_memo[key] = choose_option(
+                self.options(g),
+                extra=lambda o: extra_units(o, tree=lambda c: self.byid.get(c, {}).get("tree"), args=self.usable_args,
+                                            catalog=self.is_catalog, units=lambda c: units_of(self.byid.get(c)),
+                                            free=lambda c: c in self.required),
+                terms=self.opt_steps)
+        return self.chosen_memo[key]
 
     def degree_terms(self, standing=True):
-        return max(min(self.opt_steps(o, standing) for o in self.options(g)) for g in self.groups)
+        """Terms until every group's chosen option is finished: the plan's own minimum, as degreeTerms."""
+        return max(self.opt_steps(self.chosen(g), standing) for g in self.groups)
 
     def plan(self):
         return {c for g in self.groups for c in self.chosen(g)}
+
+    def have(self):
+        if self._have is None:
+            self._have = self.plan()
+        return self._have
 
     def used(self, t, out):
         if "leaf" in t:
@@ -289,7 +304,7 @@ class CPM:
             for a in args:
                 self.used(a, out)
             return out
-        best = min(args, key=lambda a: self.steps_tree(a))
+        best = pick_branch(args, used=lambda a: self.used(a, set()), steps=self.steps_tree, have=self.have())
         return self.used(best, out)
 
     def floats(self):
@@ -311,8 +326,8 @@ class CPM:
     def critical_chain(self):
         """One longest prerequisite chain to the degree, ignoring standing."""
         total = self.degree_terms(standing=False)
-        g = max(self.groups, key=lambda g: min(self.opt_steps(o, False) for o in self.options(g)))
-        cur = max(self.chosen(g, False), key=lambda c: self.steps(c, False))
+        g = max(self.groups, key=lambda g: self.opt_steps(self.chosen(g), False))
+        cur = max(self.chosen(g), key=lambda c: self.steps(c, False))
         chain = [cur]
         while True:
             tree = self.byid.get(cur, {}).get("tree")
@@ -374,9 +389,9 @@ def structure(sem_graph, sem_req, q_graph, q_req, aligned, primary):
             "floats": floats,
         }
         # Which requirement sets the minimum, and what the senior project options cost.
-        driver = max(cpm.groups, key=lambda g: min(cpm.opt_steps(o) for o in cpm.options(g)))
+        driver = max(cpm.groups, key=lambda g: cpm.opt_steps(cpm.chosen(g)))
         out[name]["degree_driver"] = {"label": driver["label"], "chosen": cpm.chosen(driver),
-                                      "terms": min(cpm.opt_steps(o) for o in cpm.options(driver))}
+                                      "terms": cpm.opt_steps(cpm.chosen(driver))}
         sp = [g for g in cpm.groups if g["label"].lower().startswith("senior project")]
         if sp:
             out[name]["senior_project_options"] = {" & ".join(o): cpm.opt_steps(o) for o in cpm.options(sp[0])}

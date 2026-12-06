@@ -16,7 +16,8 @@
           "CSC 1000"
         ]
       ],
-      "id": "g0"
+      "id": "g0",
+      "elective": false
     },
     {
       "source": "core",
@@ -33,7 +34,8 @@
           "CSC 1001L"
         ]
       ],
-      "id": "g1"
+      "id": "g1",
+      "elective": false
     },
     {
       "source": "core",
@@ -49,7 +51,8 @@
           "CSC 1024"
         ]
       ],
-      "id": "g2"
+      "id": "g2",
+      "elective": false
     },
     {
       "source": "core",
@@ -66,7 +69,8 @@
           "CSC 2001L"
         ]
       ],
-      "id": "g3"
+      "id": "g3",
+      "elective": false
     },
     {
       "source": "core",
@@ -82,7 +86,8 @@
           "CSC 2050"
         ]
       ],
-      "id": "g4"
+      "id": "g4",
+      "elective": false
     },
     {
       "source": "core",
@@ -98,7 +103,8 @@
           "CPE 2300"
         ]
       ],
-      "id": "g5"
+      "id": "g5",
+      "elective": false
     },
     {
       "source": "core",
@@ -114,7 +120,8 @@
           "CSC 3001"
         ]
       ],
-      "id": "g6"
+      "id": "g6",
+      "elective": false
     },
     {
       "source": "core",
@@ -130,7 +137,8 @@
           "CSC 3100"
         ]
       ],
-      "id": "g7"
+      "id": "g7",
+      "elective": false
     },
     {
       "source": "core",
@@ -146,7 +154,8 @@
           "CSC 3201"
         ]
       ],
-      "id": "g8"
+      "id": "g8",
+      "elective": false
     },
     {
       "source": "core",
@@ -162,7 +171,8 @@
           "CSC 3300"
         ]
       ],
-      "id": "g9"
+      "id": "g9",
+      "elective": false
     },
     {
       "source": "core",
@@ -178,7 +188,8 @@
           "CSC 3449"
         ]
       ],
-      "id": "g10"
+      "id": "g10",
+      "elective": false
     },
     {
       "source": "core",
@@ -194,7 +205,8 @@
           "CSC 4553"
         ]
       ],
-      "id": "g11"
+      "id": "g11",
+      "elective": false
     },
     {
       "source": "core",
@@ -206,7 +218,8 @@
         23
       ],
       "options": [],
-      "id": "g12"
+      "id": "g12",
+      "elective": false
     },
     {
       "source": "core",
@@ -225,7 +238,8 @@
           "PHYS 1141"
         ]
       ],
-      "id": "g13"
+      "id": "g13",
+      "elective": false
     },
     {
       "source": "core",
@@ -241,7 +255,8 @@
           "MATH 1151"
         ]
       ],
-      "id": "g14"
+      "id": "g14",
+      "elective": false
     },
     {
       "source": "core",
@@ -262,7 +277,8 @@
           "MATH 1265"
         ]
       ],
-      "id": "g15"
+      "id": "g15",
+      "elective": false
     },
     {
       "source": "core",
@@ -278,7 +294,8 @@
           "MATH 2031"
         ]
       ],
-      "id": "g16"
+      "id": "g16",
+      "elective": false
     },
     {
       "source": "core",
@@ -294,7 +311,8 @@
           "PHIL 3323"
         ]
       ],
-      "id": "g17"
+      "id": "g17",
+      "elective": false
     },
     {
       "source": "core",
@@ -310,7 +328,8 @@
           "STAT 3210"
         ]
       ],
-      "id": "g18"
+      "id": "g18",
+      "elective": false
     },
     {
       "source": "core",
@@ -329,7 +348,8 @@
           "WGQS 3351"
         ]
       ],
-      "id": "g19"
+      "id": "g19",
+      "elective": false
     },
     {
       "source": "core",
@@ -358,7 +378,8 @@
           "MCRO 2221"
         ]
       ],
-      "id": "g20"
+      "id": "g20",
+      "elective": false
     },
     {
       "source": "core",
@@ -370,7 +391,8 @@
         27
       ],
       "options": [],
-      "id": "g21"
+      "id": "g21",
+      "elective": false
     },
     {
       "source": "core",
@@ -382,7 +404,8 @@
         0
       ],
       "options": [],
-      "id": "g22"
+      "id": "g22",
+      "elective": false
     },
     {
       "source": "general curriculum",
@@ -420,7 +443,8 @@
           "ENGR 4464"
         ]
       ],
-      "id": "g23"
+      "id": "g23",
+      "elective": false
     },
     {
       "source": "general curriculum",
@@ -827,7 +851,8 @@
           "ENGR 4995"
         ]
       ],
-      "id": "g24"
+      "id": "g24",
+      "elective": true
     },
     {
       "source": "general curriculum",
@@ -1245,7 +1270,8 @@
           "STAT 4790"
         ]
       ],
-      "id": "g25"
+      "id": "g25",
+      "elective": true
     }
   ]
 }

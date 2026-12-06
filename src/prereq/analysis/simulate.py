@@ -41,13 +41,12 @@ import csv
 import json
 import math
 import random
-import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
 
-from prereq.analysis.crossmajor import is_elective
+from prereq.analysis.choice import choose_option, extra_units, is_elective, pick_branch, required_courses, units_of
 from prereq.analysis.dominance import UNSAT, Model, is_retired
 from prereq.analysis.q2s import transition_only
 
@@ -75,11 +74,6 @@ TABULAR_NAMES = ["units_earned", "gpa", "courses_passed", "courses_failed", "fai
                  "retakes_pending", "standing", "last_load"]
 
 
-def units_of(node):
-    m = re.search(r"(\d+)", (node or {}).get("units") or "")
-    return int(m.group(1)) if m else 3
-
-
 def seasons_of(node):
     term = (node or {}).get("term") or ""
     s = [x.strip() for x in term.split(",") if x.strip() in ("F", "SP", "SU")]
@@ -97,6 +91,7 @@ class Curriculum:
                 self.out[e["source"]].append(e["target"])
         groups = [g for g in program["groups"] if g["kind"] != "note" and g["options"]]
         self.groups = [g for g in groups if not is_elective(g)]
+        self.required = required_courses(groups)
         self.excluded = excluded
         self.name = program["name"]
 
@@ -133,6 +128,7 @@ class State:
     def __init__(self, cur, done, level):
         self.cur, self.done, self.level = cur, done, level
         self.memo = {}
+        self._have = None
 
     def steps(self, c):
         if c in self.done:
@@ -174,11 +170,28 @@ class State:
             for x in a:
                 self.used(x, out)
             return out
-        return self.used(min(a, key=self.steps_tree), out)
+        best = pick_branch(a, used=lambda x: self.used(x, set()), steps=self.steps_tree, have=self.have())
+        return self.used(best, out)
+
+    def have(self):
+        """Courses on the plan (the chosen option of every open group) or done."""
+        if self._have is None:
+            self._have = set(self.done) | {c for g in self.open_groups() for c in self.chosen(g)}
+        return self._have
 
     def options(self, g):
         known = [o for o in g["options"] if all(self.cur.catalog(c) or c in self.done for c in o)]
         return known or g["options"]
+
+    def chosen(self, g):
+        """The web planner's rule: fewest extra prerequisite units, then fewest terms, then catalog order."""
+        cur = self.cur
+        return choose_option(
+            self.options(g),
+            extra=lambda o: extra_units(o, tree=cur.tree, args=cur.args, catalog=cur.catalog,
+                                        units=lambda c: units_of(cur.byid.get(c)),
+                                        free=lambda c: c in cur.required or c in self.done),
+            terms=lambda o: max(self.steps(c) for c in o))
 
     def open_groups(self):
         return [g for g in self.cur.groups if not any(all(c in self.done for c in o) for o in g["options"])]
@@ -187,8 +200,7 @@ class State:
         """Chosen option of every open group, plus prerequisites they still need."""
         plan = set()
         for g in self.open_groups():
-            best = min(self.options(g), key=lambda o: max(self.steps(c) for c in o))
-            plan |= {c for c in best if c not in self.done}
+            plan |= {c for c in self.chosen(g) if c not in self.done}
         stack = list(plan)
         while stack:
             t = self.cur.tree(stack.pop())
