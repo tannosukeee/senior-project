@@ -1,0 +1,344 @@
+{
+  "options": {
+    "cohort": 1000,
+    "base_pass": 0.9,
+    "ability_sd": 0.5,
+    "cap": 16,
+    "summers": false,
+    "seed": 2026
+  },
+  "simulator_sha256": "948c8a9bf03b",
+  "check": {
+    "against": "data/processed/simulation.json",
+    "majors": 8,
+    "distributions_match": 8
+  },
+  "results": {
+    "CS": {
+      "name": "Computer Science",
+      "cohort": 1000,
+      "distribution": {
+        "8": 747,
+        "9": 17,
+        "10": 214,
+        "12": 20,
+        "13": 1,
+        "14": 1
+      },
+      "groups": {
+        "CS-g13": {
+          "label": "Support Courses",
+          "counts": {
+            "CHEM 1120": 1000
+          }
+        },
+        "CS-g15": {
+          "label": "Support Courses",
+          "counts": {
+            "MATH 1261 + MATH 1262": 1000
+          }
+        },
+        "CS-g19": {
+          "label": "Gender, Race, Culture, Science, and Technology",
+          "counts": {
+            "WGQS 3350": 1000
+          }
+        },
+        "CS-g20": {
+          "label": "Life Science Support Elective",
+          "counts": {
+            "BIO 1111 + BIO 1112": 1000
+          }
+        },
+        "CS-g23": {
+          "label": "Senior Project",
+          "counts": {
+            "CSC 4160 + CSC 4161": 976,
+            "CSC 4460": 24
+          }
+        }
+      }
+    },
+    "SE": {
+      "name": "Software Engineering",
+      "cohort": 1000,
+      "distribution": {
+        "8": 694,
+        "9": 1,
+        "10": 251,
+        "11": 1,
+        "12": 46,
+        "14": 6,
+        "16": 1
+      },
+      "groups": {
+        "SE-g10": {
+          "label": "Introduction to Databases 1",
+          "counts": {
+            "CSC 3660": 1000
+          }
+        },
+        "SE-g15": {
+          "label": "Support Courses",
+          "counts": {
+            "CHEM 1120": 1000
+          }
+        },
+        "SE-g17": {
+          "label": "Support Courses",
+          "counts": {
+            "MATH 1261 + MATH 1262": 1000
+          }
+        },
+        "SE-g21": {
+          "label": "Support Courses",
+          "counts": {
+            "COMS 2217": 1000
+          }
+        },
+        "SE-g23": {
+          "label": "Gender, Race, Culture, Science, and Technology",
+          "counts": {
+            "WGQS 3350": 1000
+          }
+        },
+        "SE-g24": {
+          "label": "Life Science Support Electives",
+          "counts": {
+            "BIO 1111 + BIO 1112": 1000
+          }
+        }
+      }
+    },
+    "CPE": {
+      "name": "Computer Engineering",
+      "cohort": 1000,
+      "distribution": {
+        "8": 79,
+        "9": 8,
+        "10": 712,
+        "11": 80,
+        "12": 90,
+        "13": 14,
+        "14": 12,
+        "15": 2,
+        "16": 2,
+        ">16": 1
+      },
+      "groups": {
+        "CPE-g14": {
+          "label": "Support Courses",
+          "counts": {
+            "BIO 1111": 1000
+          }
+        },
+        "CPE-g21": {
+          "label": "Support Courses",
+          "counts": {
+            "STAT 3210": 1000
+          }
+        },
+        "CPE-g22": {
+          "label": "Gender, Race, Culture, Science, and Technology",
+          "counts": {
+            "WGQS 3350": 1000
+          }
+        },
+        "CPE-g25": {
+          "label": "Required Courses",
+          "counts": {
+            "MATH 1151": 1000
+          }
+        },
+        "CPE-g26": {
+          "label": "Electronics I and Electronics Laboratory I",
+          "counts": {
+            "EE 3306 + EE 3306L": 1000
+          }
+        },
+        "CPE-g27": {
+          "label": "Senior Project",
+          "counts": {
+            "CPE 4460 + CPE 4461": 999,
+            "none completed": 1
+          }
+        }
+      }
+    },
+    "EE": {
+      "name": "Electrical Engineering",
+      "cohort": 1000,
+      "distribution": {
+        "8": 58,
+        "9": 584,
+        "10": 247,
+        "11": 73,
+        "12": 22,
+        "13": 6,
+        "14": 6,
+        "15": 2,
+        "16": 1,
+        ">16": 1
+      },
+      "groups": {
+        "EE-g14": {
+          "label": "Senior Project Design Laboratory I",
+          "counts": {
+            "EE 4465": 993,
+            "EE 4463 | EE 4465": 6,
+            "EE 4463": 1
+          }
+        },
+        "EE-g15": {
+          "label": "Senior Project Design Laboratory II",
+          "counts": {
+            "EE 4466": 999,
+            "EE 4464": 1
+          }
+        }
+      }
+    },
+    "ME": {
+      "name": "Mechanical Engineering",
+      "cohort": 1000,
+      "distribution": {
+        "8": 57,
+        "9": 548,
+        "10": 252,
+        "11": 96,
+        "12": 30,
+        "13": 9,
+        "14": 3,
+        "15": 2,
+        "16": 3
+      },
+      "groups": {
+        "ME-g14": {
+          "label": "Support Courses",
+          "counts": {
+            "BIO 1111": 1000
+          }
+        },
+        "ME-g18": {
+          "label": "Introduction to Metal Casting and Prototyping",
+          "counts": {
+            "IME 1141": 1000
+          }
+        }
+      }
+    },
+    "MATH": {
+      "name": "Mathematics",
+      "cohort": 1000,
+      "distribution": {
+        "6": 514,
+        "7": 65,
+        "8": 314,
+        "9": 28,
+        "10": 63,
+        "11": 4,
+        "12": 10,
+        "14": 2
+      },
+      "groups": {
+        "MATH-g2": {
+          "label": "Calculus II",
+          "counts": {
+            "MATH 1262 | MATH 1263": 902,
+            "MATH 1262": 98
+          }
+        },
+        "MATH-g7": {
+          "label": "Required Courses",
+          "counts": {
+            "MATH 3051": 1000
+          }
+        },
+        "MATH-g11": {
+          "label": "Abstract Algebra II",
+          "counts": {
+            "MATH 4202": 933,
+            "MATH 4265": 67
+          }
+        },
+        "MATH-g12": {
+          "label": "Required Courses",
+          "counts": {
+            "MATH 4463": 988,
+            "MATH 4461 + MATH 4462": 12
+          }
+        },
+        "MATH-g16": {
+          "label": "Required Courses",
+          "counts": {
+            "CSC 2001 + CSC 2001L": 1000
+          }
+        }
+      }
+    },
+    "STAT": {
+      "name": "Statistics",
+      "cohort": 1000,
+      "distribution": {
+        "4": 37,
+        "5": 498,
+        "6": 303,
+        "7": 73,
+        "8": 59,
+        "9": 9,
+        "10": 16,
+        "12": 3,
+        "13": 1,
+        "14": 1
+      },
+      "groups": {
+        "STAT-g8": {
+          "label": "Introduction to Statistical Computing with SAS and SQL",
+          "counts": {
+            "STAT 3800": 999,
+            "DATA 3301": 1
+          }
+        },
+        "STAT-g13": {
+          "label": "List A",
+          "counts": {
+            "STAT 4740": 615,
+            "STAT 4750": 369,
+            "STAT 4770": 16
+          }
+        }
+      }
+    },
+    "PHYS": {
+      "name": "Physics",
+      "cohort": 1000,
+      "distribution": {
+        "7": 117,
+        "8": 434,
+        "9": 322,
+        "10": 22,
+        "11": 78,
+        "12": 8,
+        "13": 15,
+        "15": 2,
+        ">16": 2
+      },
+      "groups": {
+        "PHYS-g13": {
+          "label": "Senior Project I",
+          "counts": {
+            "PHYS 4461": 1000
+          }
+        },
+        "PHYS-g15": {
+          "label": "Lab Elective",
+          "counts": {
+            "PHYS 3323": 614,
+            "PHYS 4428": 275,
+            "PHYS 4425": 111
+          }
+        }
+      }
+    }
+  }
+}
