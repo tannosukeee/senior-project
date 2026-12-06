@@ -28,7 +28,7 @@ function load(major) {
     vm.runInContext(majorBlock, ctx);
     vm.runInContext(pure + `
 ;globalThis.__p = { buildPlan, ruleOption, chosenOption, settleChoices, usableOptions, groupDone, isElective, termSequence,
-    finishOfOption, passTerm, byId, SWITCH_TERMS, REQUIREMENTS, LEVELS, set me(v) { me = v; }, get me() { return me; } };`, ctx);
+    finishOfOption, passTerm, byId, SWITCH_TERMS, isBridge, statusOf, scheduleSet, REQUIREMENTS, LEVELS, set me(v) { me = v; }, get me() { return me; } };`, ctx);
     return ctx.__p;
 }
 
@@ -109,5 +109,24 @@ const out = { replan: { STAT: replan("STAT", "F 2027"), CS: replan("CS", "F 2027
     out.cases.stat_g8_done = P.groupDone(g8);
     out.cases.stat_g14_usable_with_3800 = P.usableOptions(g14).map(o => o.join("+"));
     out.cases.stat_g14_units_done = P.groupDone(g14);
+}
+{   // Bridge courses: the planner's set, and MATH-g2 "Calculus II" (MATH 1262 or MATH 1263 Bridge Calculus II).
+    const P = load("MATH");
+    out.bridge = { set: Object.keys(P.byId).filter(P.isBridge).sort() };
+    const g2 = P.REQUIREMENTS.groups.find(x => x.id === "MATH-g2");
+    P.me = { courses: [], standing: "freshman", from: {}, major: "MATH", plan: { start: "F 2027", cap: 16, summer: false, failed: [] } };
+    out.bridge.new_choice = P.chosenOption(g2).join("+");
+    out.bridge.new_plan_has_1263 = P.scheduleSet().has("MATH 1263");
+    P.me = { courses: ["MATH 1261", "MATH 1263"], standing: "freshman", from: {}, major: "MATH", plan: { start: "SP 2028", cap: 16, summer: false, failed: [] } };
+    out.bridge.done_group = P.groupDone(g2);
+    out.bridge.done_2263_status = P.statusOf("MATH 2263");
+    out.bridge.done_plan_has_1262 = P.scheduleSet().has("MATH 1262");
+}
+// Every major: a freshman's choice in every open choose-one group, for the comparison with the simulation.
+out.freshman = {};
+for (const major of ["CS", "SE", "CPE", "EE", "ME", "MATH", "STAT", "PHYS"]) {
+    const P = load(major);
+    P.me = { courses: [], standing: "freshman", from: {}, major, plan: { start: "F 2027", cap: 16, summer: false, failed: [] } };
+    out.freshman[major] = choices(P);
 }
 console.log(JSON.stringify(out));

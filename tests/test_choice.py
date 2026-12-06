@@ -238,3 +238,19 @@ def test_no_simulated_student_changes_a_choice_more_than_once():
     assert len(sim) == 8 and all("option_switches" in r for r in sim.values())
     worst = {(m, g): v["max"] for m, r in sim.items() for g, v in r["option_switches"].items()}
     assert all(v <= 1 for v in worst.values()), {k: v for k, v in worst.items() if v > 1}
+
+
+def test_bridge_course_rule_in_the_simulation():
+    # B 1 is a bridge course: an option of the group and one way to meet N 2's prerequisite.
+    nodes = [dict(node("B 1"), title="Bridge Calculus"), node("A 1"), node("N 2", OR(C("A 1"), C("B 1")))]
+    g = {"id": "g", "kind": "choose", "units": [4, 4], "label": "Calculus", "elective": False,
+         "options": [["B 1"], ["A 1"]]}
+    req = {"id": "r", "kind": "required", "units": [4, 4], "label": "N", "elective": False, "options": [["N 2"]]}
+    graph = {"nodes": nodes, "edges": [{"source": "A 1", "target": "N 2", "type": "prereq"},
+                                       {"source": "B 1", "target": "N 2", "type": "prereq"}]}
+    from prereq.analysis.q2s import transition_only
+    cur = Curriculum(graph, {"name": "T", "groups": [g, req]}, transition_only(graph))
+    new = State(cur, set(), 0, "F")
+    assert new.chosen(g) == ["A 1"] and "B 1" not in new.plan()          # not an option, never pulled in
+    taken = State(cur, {"B 1"}, 0, "F")                                   # a transfer student took it
+    assert taken.open_groups() == [req] and taken.satisfied(nodes[2]["tree"])

@@ -324,17 +324,15 @@
     "MATH": {
       "name": "Mathematics",
       "components": {
-        "critical": 0.263,
-        "essential": 0.7,
-        "spof": 0.25,
+        "critical": 0.368,
+        "essential": 0.737,
+        "spof": 0.263,
         "depth": 0.75
       },
-      "index": 0.491,
+      "index": 0.53,
       "plan_courses": 19,
-      "closure_courses": 20,
-      "hidden_prerequisites": [
-        "MATH 1262"
-      ],
+      "closure_courses": 19,
+      "hidden_prerequisites": [],
       "essential": [
         "CSC 1001",
         "CSC 1001L",
@@ -352,6 +350,8 @@
         "STAT 1510"
       ],
       "critical_courses": [
+        "MATH 1261",
+        "MATH 1262",
         "MATH 2031",
         "MATH 3152",
         "MATH 4201",
@@ -503,19 +503,6 @@
         "ME",
         "EE",
         "PHYS",
-        "CS",
-        "MATH",
-        "SE",
-        "CPE",
-        "STAT"
-      ],
-      "kendall_tau": 0.857
-    },
-    "essential": {
-      "ranking": [
-        "ME",
-        "EE",
-        "PHYS",
         "MATH",
         "CS",
         "SE",
@@ -524,18 +511,31 @@
       ],
       "kendall_tau": 0.929
     },
+    "essential": {
+      "ranking": [
+        "ME",
+        "EE",
+        "MATH",
+        "PHYS",
+        "CS",
+        "SE",
+        "CPE",
+        "STAT"
+      ],
+      "kendall_tau": 0.857
+    },
     "spof": {
       "ranking": [
         "EE",
         "ME",
-        "PHYS",
         "MATH",
+        "PHYS",
         "STAT",
         "CS",
         "SE",
         "CPE"
       ],
-      "kendall_tau": 0.786
+      "kendall_tau": 0.714
     },
     "depth": {
       "ranking": [

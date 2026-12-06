@@ -51,9 +51,9 @@
           "units": 14,
           "room": 2,
           "courses": [
+            "MATH 2031",
             "CSC 2050",
             "CSC 3100",
-            "MATH 2031",
             "CSC 3001"
           ]
         },
@@ -149,9 +149,9 @@
           "room": 2,
           "courses": [
             "CSC 3100",
+            "MATH 2031",
             "CSC 2050",
-            "CSC 3001",
-            "MATH 2031"
+            "CSC 3001"
           ]
         },
         {
@@ -261,7 +261,7 @@
             "CPE 3300",
             "EE 2211",
             "EE 2241",
-            "MATH 1151"
+            "MATH 2031"
           ]
         },
         {
@@ -281,7 +281,7 @@
           "units": 16,
           "room": 0,
           "courses": [
-            "MATH 2031",
+            "MATH 1151",
             "STAT 3210",
             "BIO 1111",
             "PHIL 3323",
@@ -370,9 +370,9 @@
           "room": 3,
           "courses": [
             "EE 2211",
-            "EE 2241",
             "MATH 2263",
             "MATH 2341",
+            "EE 2241",
             "EE 3335L",
             "EE 4314L"
           ]
@@ -482,10 +482,10 @@
           "room": 0,
           "courses": [
             "ENGR 2211",
-            "EE 2115",
-            "EE 2115L",
             "MATH 2341",
             "MATH 2263",
+            "EE 2115",
+            "EE 2115L",
             "ME 3342"
           ]
         },
@@ -553,7 +553,7 @@
       "name": "Mathematics",
       "terms": 6,
       "courses": 19,
-      "units_scheduled": 55,
+      "units_scheduled": 57,
       "catalog_total": {
         "text": "Total Units 120",
         "min": 120,
@@ -563,42 +563,49 @@
       "per_term": [
         {
           "term": "Fall 2027",
-          "units": 13,
-          "room": 3,
+          "units": 15,
+          "room": 1,
           "courses": [
-            "MATH 1263",
             "MATH 1261",
             "CSC 1001",
             "CSC 1001L",
-            "STAT 1510"
-          ]
-        },
-        {
-          "term": "Spring 2028",
-          "units": 14,
-          "room": 2,
-          "courses": [
-            "MATH 1151",
-            "MATH 2031",
-            "CSC 2001",
-            "CSC 2001L",
-            "MATH 2001",
-            "MATH 2263"
-          ]
-        },
-        {
-          "term": "Fall 2028",
-          "units": 14,
-          "room": 2,
-          "courses": [
-            "MATH 3152",
-            "MATH 3051",
-            "MATH 2343",
+            "STAT 1510",
             "PHYS 1141"
           ]
         },
         {
+          "term": "Spring 2028",
+          "units": 11,
+          "room": 5,
+          "courses": [
+            "MATH 1262",
+            "MATH 1151",
+            "CSC 2001",
+            "CSC 2001L"
+          ]
+        },
+        {
+          "term": "Fall 2028",
+          "units": 13,
+          "room": 3,
+          "courses": [
+            "MATH 2031",
+            "MATH 3051",
+            "MATH 2001",
+            "MATH 2343",
+            "MATH 2263"
+          ]
+        },
+        {
           "term": "Spring 2029",
+          "units": 4,
+          "room": 12,
+          "courses": [
+            "MATH 3152"
+          ]
+        },
+        {
+          "term": "Fall 2029",
           "units": 8,
           "room": 8,
           "courses": [
@@ -607,32 +614,25 @@
           ]
         },
         {
-          "term": "Fall 2029",
-          "units": 3,
-          "room": 13,
-          "courses": [
-            "MATH 4463"
-          ]
-        },
-        {
           "term": "Spring 2030",
-          "units": 3,
-          "room": 13,
+          "units": 6,
+          "room": 10,
           "courses": [
-            "MATH 4202"
+            "MATH 4202",
+            "MATH 4463"
           ]
         }
       ],
       "choices": {
-        "MATH-g2": "MATH 1263",
+        "MATH-g2": "MATH 1262",
         "MATH-g7": "MATH 3051",
         "MATH-g11": "MATH 4202",
         "MATH-g12": "MATH 4463",
         "MATH-g16": "CSC 2001+CSC 2001L"
       },
       "share": {
-        "of_min": 0.458,
-        "of_max": 0.458
+        "of_min": 0.475,
+        "of_max": 0.475
       }
     },
     "STAT": {
@@ -743,8 +743,8 @@
           "units": 11,
           "room": 5,
           "courses": [
-            "PHYS 3316",
             "MATH 2263",
+            "PHYS 3316",
             "MATH 2341"
           ]
         },
@@ -758,24 +758,24 @@
         },
         {
           "term": "Fall 2029",
-          "units": 14,
-          "room": 2,
+          "units": 10,
+          "room": 6,
           "courses": [
-            "PHYS 3305",
             "PHYS 3320",
-            "PHYS 3301",
-            "PHYS 4428"
+            "PHYS 3305",
+            "PHYS 3301"
           ]
         },
         {
           "term": "Spring 2030",
-          "units": 8,
-          "room": 8,
+          "units": 12,
+          "room": 4,
           "courses": [
             "PHYS 3339",
             "PHYS 3340",
             "PHYS 4405",
-            "PHYS 4408"
+            "PHYS 4408",
+            "PHYS 3323"
           ]
         },
         {
@@ -790,7 +790,7 @@
       ],
       "choices": {
         "PHYS-g13": "PHYS 4461",
-        "PHYS-g15": "PHYS 4428"
+        "PHYS-g15": "PHYS 3323"
       },
       "share": {
         "of_min": 0.533,

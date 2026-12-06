@@ -608,6 +608,13 @@
                 n.tree = { op: "AND", args: [n.tree, { leaf: "STANDING", level: "senior",
                     text: "senior standing (our assumption for a 4000-level course whose only prerequisite is consent)" }] };
 
+        // Bridge courses: a catalog title containing "bridge" (MATH 1263 Bridge Calculus II is for students moving
+        // from the quarter catalog). Same definition as transition_only in src/prereq/analysis/q2s.py
+        // (tests/test_web_planner.py checks that the two agree). For a student who has not taken one it cannot
+        // meet another course's prerequisite (usable), is never pulled in as one (scheduleSet), and is not an
+        // option of a requirement group (isKnown). A student who has taken one gets credit for it as done.
+        const isBridge = id => /bridge/i.test((byId[id] && byId[id].title) || "");
+
         // Only current-catalog courses are drawn. Retired/outside codes still appear
         // inside the requirement logic text, just not as nodes.
         const isCatalog = id => byId[id] && byId[id].kind === "catalog";
@@ -834,7 +841,8 @@
         // An OR option a student can really take: not consent, and not a retired
         // course we have no data for (unless the student already has it).
         const usable = a => a.leaf !== "CONSENT"
-            && !(a.leaf === "COURSE" && !isCatalog(a.code) && !me.courses.includes(a.code));                                  // (X)
+            && !(a.leaf === "COURSE" && !isCatalog(a.code) && !me.courses.includes(a.code))
+            && !(a.leaf === "COURSE" && isBridge(a.code) && !me.courses.includes(a.code));                                  // (X)
 
         // ADR 0001: in an OR, ignore unusable options whenever a usable one exists.
         function usableArgs(t) {
@@ -884,8 +892,9 @@
             return t.op === "AND" ? Math.max(...vals) : Math.min(...vals);                // (N)
         }
 
-        // Do we have prerequisite data for every course in this option (or is it already done)?
-        const isKnown = opt => opt.every(code => isCatalog(code) || me.courses.includes(code));
+        // Can a student plan this option: every course done, or a catalog course with prerequisite data that is
+        // not a bridge course?
+        const isKnown = opt => opt.every(code => me.courses.includes(code) || (isCatalog(code) && !isBridge(code)));
 
         // An option like ["MATH 1261", "MATH 1262"] is finished when ALL its courses are finished.
         function stepsForOption(opt) {
@@ -1162,7 +1171,7 @@
                 const n = byId[code];
                 if (!n || !n.tree) continue;
                 for (const pre of usedCourses(n.tree)) {
-                    if (!plan.has(pre) && !me.courses.includes(pre) && isCatalog(pre)) {
+                    if (!plan.has(pre) && !me.courses.includes(pre) && isCatalog(pre) && !isBridge(pre)) {
                         plan.add(pre);
                         queue.push(pre);
                     }

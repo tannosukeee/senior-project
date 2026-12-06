@@ -7,7 +7,7 @@
     "summers": false,
     "seed": 2026
   },
-  "simulator_sha256": "8f958ae8d0f5",
+  "simulator_sha256": "cd881c3f7d9f",
   "check": {
     "against": "data/processed/simulation.json",
     "majors": 8,
@@ -225,22 +225,21 @@
       "name": "Mathematics",
       "cohort": 1000,
       "distribution": {
-        "6": 510,
-        "7": 65,
-        "8": 319,
-        "9": 22,
-        "10": 67,
-        "11": 2,
-        "12": 12,
-        "14": 2,
-        "16": 1
+        "6": 512,
+        "7": 67,
+        "8": 335,
+        "9": 13,
+        "10": 54,
+        "12": 15,
+        "13": 1,
+        "16": 2,
+        ">16": 1
       },
       "groups": {
         "MATH-g2": {
           "label": "Calculus II",
           "counts": {
-            "MATH 1262 | MATH 1263": 922,
-            "MATH 1262": 78
+            "MATH 1262": 1000
           }
         },
         "MATH-g7": {
@@ -252,8 +251,9 @@
         "MATH-g11": {
           "label": "Abstract Algebra II",
           "counts": {
-            "MATH 4202": 937,
-            "MATH 4265": 63
+            "MATH 4202": 931,
+            "MATH 4265": 68,
+            "none completed": 1
           }
         },
         "MATH-g12": {

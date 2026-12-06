@@ -203,6 +203,14 @@ def footnote_line():
     return V(n, "data/raw/programs/bs-cs.html (line of the footnote)")
 
 
+def bridge_in_groups(programs):
+    """Bridge courses (q2s.transition_only on graph.json) that are an option of some requirement group."""
+    bridge = Q.transition_only(load_graph(Q.SEM_GRAPH))
+    listed = {c for p in programs.values() for g in p["groups"] for o in g["options"] for c in o}
+    return [J(c, "prereq.analysis.q2s.transition_only(graph.json) in programs.json options")
+            for c in sorted(bridge & listed)]
+
+
 def web_reads_flag():
     """Whether web/index.html's isElective reads the elective flag."""
     return bool(re.search(r"const isElective = g => Boolean\(g\.elective\);",
@@ -296,6 +304,11 @@ def what_changed(d, B, A, programs):
           "alternated every term until the student took one); catalog order still breaks the last tie. The "
           "planner stores the rule's choice with the student's plan settings, the simulation in the student's "
           "state.",
+          f"- **Bridge courses (after the user test).** A bridge course ({d.ts(bridge_in_groups(programs))}) cannot "
+          "meet another course's prerequisite, is never pulled in as one, and is not an option of a requirement "
+          "group for a student who has not taken it, in the planner and the analyses. Before, the analyses "
+          "already kept it out of prerequisites but still took it as an option of a group, and the planner had "
+          "no bridge rule.",
           f"- **Consent of instructor (after the user test).** A {d.n(LEVEL_4000)}-level course whose only prerequisite is "
           "consent of instructor is treated as needing senior standing as well, in the planner and the "
           "analyses. This is our assumption, not catalog data (`prereq.analysis.choice.consent_needs_senior`).",

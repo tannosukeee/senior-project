@@ -587,20 +587,20 @@
       "name": "Mathematics",
       "cohort": 1000,
       "deterministic_terms": 6,
-      "mean_terms": 7.14,
-      "on_time": 0.894,
-      "within_10": 0.983,
-      "not_finished": 0,
+      "mean_terms": 7.11,
+      "on_time": 0.914,
+      "within_10": 0.981,
+      "not_finished": 1,
       "distribution": {
-        "6": 510,
-        "7": 65,
-        "8": 319,
-        "9": 22,
-        "10": 67,
-        "11": 2,
-        "12": 12,
-        "14": 2,
-        "16": 1
+        "6": 512,
+        "7": 67,
+        "8": 335,
+        "9": 13,
+        "10": 54,
+        "12": 15,
+        "13": 1,
+        "16": 2,
+        ">16": 1
       },
       "critical_courses": [
         "MATH 1261",
@@ -615,92 +615,92 @@
         [
           "MATH 4202",
           2.46,
-          95
-        ],
-        [
-          "MATH 1261",
-          1.89,
-          109
-        ],
-        [
-          "MATH 1262",
-          1.82,
-          116
-        ],
-        [
-          "MATH 2031",
-          1.82,
-          87
+          96
         ],
         [
           "MATH 3152",
+          1.88,
+          99
+        ],
+        [
+          "MATH 1262",
+          1.85,
+          101
+        ],
+        [
+          "MATH 2031",
           1.78,
-          108
+          100
+        ],
+        [
+          "MATH 1261",
+          1.74,
+          109
         ],
         [
           "MATH 4463",
-          1.17,
-          115
+          0.92,
+          112
+        ],
+        [
+          "MATH 2001",
+          0.62,
+          114
         ],
         [
           "MATH 4201",
-          0.51,
-          103
-        ],
-        [
-          "MATH 3051",
-          0.5,
-          120
+          0.62,
+          106
         ]
       ],
       "option_switches": {
         "MATH-g11": {
-          "students": 63,
+          "students": 68,
           "max": 1
         }
       },
       "feature_auc_term3": {
-        "remaining_float": 0.743,
-        "critical_done_frac": 0.743,
-        "dominator_depth": 0.601,
-        "blocked_downstream": 0.621
+        "remaining_float": 0.752,
+        "critical_done_frac": 0.752,
+        "dominator_depth": 0.575,
+        "blocked_downstream": 0.663
       },
       "feature_auc_by_term": {
         "2": {
-          "remaining_float": 0.65,
-          "critical_done_frac": 0.65,
+          "remaining_float": 0.631,
+          "critical_done_frac": 0.631,
           "dominator_depth": 0.5,
-          "blocked_downstream": 0.683
+          "blocked_downstream": 0.637
         },
         "3": {
-          "remaining_float": 0.743,
-          "critical_done_frac": 0.743,
-          "dominator_depth": 0.601,
-          "blocked_downstream": 0.621
+          "remaining_float": 0.752,
+          "critical_done_frac": 0.752,
+          "dominator_depth": 0.575,
+          "blocked_downstream": 0.663
         },
         "4": {
-          "remaining_float": 0.775,
-          "critical_done_frac": 0.775,
-          "dominator_depth": 0.74,
-          "blocked_downstream": 0.615
-        },
-        "5": {
-          "remaining_float": 0.824,
-          "critical_done_frac": 0.824,
-          "dominator_depth": 0.617,
+          "remaining_float": 0.811,
+          "critical_done_frac": 0.811,
+          "dominator_depth": 0.755,
           "blocked_downstream": 0.655
         },
+        "5": {
+          "remaining_float": 0.863,
+          "critical_done_frac": 0.863,
+          "dominator_depth": 0.614,
+          "blocked_downstream": 0.658
+        },
         "6": {
-          "remaining_float": 0.832,
-          "critical_done_frac": 0.828,
-          "dominator_depth": 0.542,
-          "blocked_downstream": 0.593
+          "remaining_float": 0.878,
+          "critical_done_frac": 0.87,
+          "dominator_depth": 0.552,
+          "blocked_downstream": 0.615
         },
         "7": {
-          "remaining_float": 0.705,
-          "critical_done_frac": 0.716,
+          "remaining_float": 0.714,
+          "critical_done_frac": 0.752,
           "dominator_depth": 0.519,
-          "blocked_downstream": 0.548
+          "blocked_downstream": 0.556
         }
       }
     },

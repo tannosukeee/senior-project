@@ -188,7 +188,8 @@ def write_report(results, full, robust):
         L.append(f"- {results[m]['name']}: {', '.join(h) if h else 'none'}")
     L += ["", "## Limitations", "",
           "- Bridge courses (MATH 1263 Bridge Calculus II) are for quarter-to-semester transition students; they need "
-          "only a placement, so they are excluded for a student starting from zero.",
+          "only a placement, so for a student starting from zero they meet no prerequisite, are never pulled in "
+          "and are not an option of a requirement group, as in the web planner.",
           "- 'Or graduate standing' alternatives are ignored, like consent (ADR 0001).",
           "- General curriculum only; concentrations change the plan, especially for CPE, EE and ME.",
           "- Courses from departments that were not scraped (BIO, PHIL, PSY, ...) have no prerequisite data and "

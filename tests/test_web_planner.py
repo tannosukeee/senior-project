@@ -68,3 +68,28 @@ def test_consent_only_course_needs_senior_standing_in_the_planner(out):
     assert t["args"][1] == {"leaf": "STANDING", "level": "senior", "text": t["args"][1]["text"]}
     assert out["cases"]["ee_choices"]["EE-g15"] == "EE 4464"
     assert not out["cases"]["ee_plan"]["unscheduled"]
+
+
+def test_bridge_definition_matches_transition_only(out):
+    from prereq.analysis.choice import load_graph
+    from prereq.analysis.q2s import transition_only
+    assert out["bridge"]["set"] == sorted(transition_only(load_graph("data/processed/graph.json")))
+
+
+def test_bridge_course_rule_in_the_planner(out):
+    b = out["bridge"]
+    assert b["new_choice"] == "MATH 1262" and not b["new_plan_has_1263"]      # not an option, never pulled in
+    assert b["done_group"] and b["done_2263_status"] == "open"                # taken: credit as done
+    assert not b["done_plan_has_1262"]
+
+
+def test_planner_and_simulation_choose_the_same_options_for_a_freshman(out):
+    from prereq.analysis import simulate as S
+    graph = S.load_graph(S.GRAPH)
+    programs = json.loads(S.PROGRAMS.read_text(encoding="utf-8"))
+    assert set(out["freshman"]) == set(programs)
+    for m, p in programs.items():
+        cur = S.Curriculum(graph, p, S.transition_only(graph))
+        s = S.State(cur, set(), 0, "F")
+        sim = {g["id"]: "+".join(s.chosen(g)) for g in cur.groups if g["kind"] == "choose"}
+        assert out["freshman"][m] == sim, m

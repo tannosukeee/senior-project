@@ -197,9 +197,12 @@ def alignment(sem_graph, sem_rows, q_graph, official):
 # ======================= Part 2: structure =======================
 
 def transition_only(graph):
-    """Bridge courses (e.g. MATH 1263 Bridge Calculus II) exist for students moving from the
-    quarter catalog and need only a placement. For a student starting from zero they would be a
-    one-term shortcut to Calculus III, so the CPM does not use them."""
+    """Bridge courses: a catalog title containing "bridge" (e.g. MATH 1263 Bridge Calculus II, for students
+    moving from the quarter catalog; it needs only a placement). For a student who has not taken one it is
+    a shortcut the plan does not use: it cannot meet another course's prerequisite, is never pulled in as
+    one, and is not an option of a requirement group. A student who has taken one gets credit for it as
+    done. The web planner uses the same definition (isBridge in web/index.html; tests/test_web_planner.py
+    checks that the two agree)."""
     return {n["id"] for n in graph["nodes"] if "bridge" in (n.get("title") or "").lower()}
 
 
@@ -280,7 +283,8 @@ class CPM:
         return all(self.is_catalog(c) for c in opt)
 
     def options(self, g):
-        known = [o for o in g["options"] if self.known(o)]
+        """Options a new student can take: catalog courses and no bridge course (excluded)."""
+        known = [o for o in g["options"] if self.known(o) and not set(o) & self.excluded]
         return known or g["options"]
 
     def opt_steps(self, opt, standing=True):

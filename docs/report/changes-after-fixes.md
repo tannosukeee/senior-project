@@ -17,6 +17,7 @@ The web planner and the analyses described different plans. The analyses now app
 - **Elective lists** (groups left to the student, not planned). Before the fixes the simulation and the cross-major comparison used a structural rule: a choice group with no fixed units, or with "elective" in its label and more than five options. q2s used two labels instead (Technical Electives and Approved External Electives). The requirement data now carries an `elective` flag, written from the catalog by `prereq.graph.requirements.mark_electives` with that structural rule, and every analysis reads it; 12 groups carry it. After the user test the web planner reads the same flag (`isElective` in `web/index.html`), so it no longer plans the multi-course elective lists that the analyses leave out.
 - **One course, one requirement (after the user test).** A course counts toward one requirement group only: groups are visited in catalog order, each claims the courses it counts, and a later group can use only options with no claimed course. The catalog states it for the elective lists: "Courses used to satisfy any other Major or Support requirement are not allowed to count toward this electives requirement." (`data/raw/programs/bs-cs.html:597`). Planned groups share no course, so this changes which courses count toward the elective lists, not the plans.
 - **Sticky choices (after the user test).** The option rule is applied again every term, and with the season-aware finish term its answer could change from term to term. Now an option with a course done or in progress wins, and otherwise the option chosen before is kept unless the rule's pick finishes at least two terms earlier (with one term, two options offered in different seasons alternated every term until the student took one); catalog order still breaks the last tie. The planner stores the rule's choice with the student's plan settings, the simulation in the student's state.
+- **Bridge courses (after the user test).** A bridge course (MATH 1263) cannot meet another course's prerequisite, is never pulled in as one, and is not an option of a requirement group for a student who has not taken it, in the planner and the analyses. Before, the analyses already kept it out of prerequisites but still took it as an option of a group, and the planner had no bridge rule.
 - **Consent of instructor (after the user test).** A 4000-level course whose only prerequisite is consent of instructor is treated as needing senior standing as well, in the planner and the analyses. This is our assumption, not catalog data (`prereq.analysis.choice.consent_needs_senior`).
 
 ## Time to degree (simulation)
@@ -30,7 +31,7 @@ Everyone passes: semesters for a student who passes every course. On time: share
 | Computer Engineering | 8 | 10.26 → 10.21 | 6.6% → 7.9% | 0 → 1 |
 | Electrical Engineering | 8 | 9.52 → 9.56 | 3.5% → 5.5% | 1 → 0 |
 | Mechanical Engineering | 8 | 9.60 → 9.56 | 5.0% → 5.7% | 1 → 0 |
-| Mathematics | 6 | 6.77 → 7.14 | 94.3% → 89.4% | 0 |
+| Mathematics | 6 | 6.77 → 7.11 | 94.3% → 91.4% | 0 → 1 |
 | Statistics | 4 | 5.74 → 5.39 | 98.0% → 97.5% | 0 |
 | Physics | 7 | 8.69 → 8.62 | 50.4% → 55.8% | 1 → 2 |
 
@@ -80,7 +81,7 @@ Courses with zero float in the plan of a student who passes everything.
 | Computer Engineering | 0.408 | none |
 | Electrical Engineering | 0.538 → 0.587 | EE 2115L, EE 2201, EE 4465, MATH 1264, MATH 1265 → none |
 | Mechanical Engineering | 0.542 → 0.590 | CSC 1001, CSC 1001L, ENGR 2212, IME 1140, ME 2204, ME 2210 → none |
-| Mathematics | 0.414 → 0.491 | MATH 1262, MATH 1264, MATH 1265, MATH 2341, MATH 3111, MATH 3351 → MATH 1262 |
+| Mathematics | 0.414 → 0.530 | MATH 1262, MATH 1264, MATH 1265, MATH 2341, MATH 3111, MATH 3351 → none |
 | Statistics | 0.403 → 0.428 | MATH 1261 → none |
 | Physics | 0.522 → 0.562 | ASTR 3301, PHYS 1121 → none |
 
@@ -112,19 +113,19 @@ Before the fixes the CPM took the quickest option, DATA 4460; the planner's rule
 
 ## Prediction of a late finish
 
-**Snapshot at the start of semester 3.** Students 8000, share finishing late 48.6% → 49.3%, pooled AUC of the major alone 0.925 → 0.901.
+**Snapshot at the start of semester 3.** Students 8000, share finishing late 48.6% → 49.1%, pooled AUC of the major alone 0.925 → 0.904.
 
 | Model | AUC, tabular + structure | AUC gain from structure (wins) | MAE change from structure |
 |---|---|---|---|
-| linear | 0.813 → 0.808 | +0.008 (15/40) → +0.002 (13/40) | −0.004 → −0.012 |
-| boosted trees | 0.767 → 0.759 | +0.009 (15/40) → +0.005 (22/40) | −0.007 → −0.010 |
+| linear | 0.813 → 0.807 | +0.008 (15/40) → +0.000 (11/40) | −0.004 → −0.006 |
+| boosted trees | 0.767 | +0.009 (15/40) → +0.006 (22/40) | −0.007 → −0.006 |
 
-**Snapshot at the start of semester 5.** Students 7860 → 7708, share finishing late 49.5% → 51.2%, pooled AUC of the major alone 0.923 → 0.893.
+**Snapshot at the start of semester 5.** Students 7860 → 7708, share finishing late 49.5% → 51.0%, pooled AUC of the major alone 0.923 → 0.897.
 
 | Model | AUC, tabular + structure | AUC gain from structure (wins) | MAE change from structure |
 |---|---|---|---|
-| linear | 0.874 → 0.87 | +0.014 (19/40) → +0.006 (14/40) | −0.034 → −0.030 |
-| boosted trees | 0.857 → 0.829 | +0.007 (22/40) → +0.003 (12/40) | −0.033 → −0.025 |
+| linear | 0.874 | +0.014 (19/40) → +0.007 (14/40) | −0.034 → −0.029 |
+| boosted trees | 0.857 → 0.836 | +0.007 (22/40) → +0.003 (13/40) | −0.033 → −0.020 |
 
 ## Graph neural network
 
@@ -132,29 +133,29 @@ Before the fixes the CPM took the quickest option, DATA 4460; the planner's rule
 
 | Model | AUC | Brier | MAE (semesters) |
 |---|---|---|---|
-| A: boosted trees, tabular | 0.758 → 0.754 | 0.1031 → 0.1168 | 0.806 |
-| B: boosted trees, tabular + hand-crafted structure | 0.767 → 0.759 | 0.1034 → 0.1169 | 0.800 → 0.796 |
-| C: boosted trees, tabular + course status | 0.773 → 0.753 | 0.1041 → 0.1179 | 0.803 |
-| D: GNN + tabular | 0.811 → 0.816 | 0.0874 → 0.0992 | 0.747 → 0.727 |
-| E: GNN without edges + tabular | 0.808 → 0.809 | 0.0877 → 0.0991 | 0.754 → 0.734 |
-| F: logistic / ridge, tabular + hand-crafted structure | 0.813 → 0.808 | 0.0873 → 0.0995 | 0.757 → 0.751 |
+| A: boosted trees, tabular | 0.758 → 0.761 | 0.1031 → 0.1147 | 0.806 → 0.803 |
+| B: boosted trees, tabular + hand-crafted structure | 0.767 | 0.1034 → 0.1145 | 0.800 → 0.797 |
+| C: boosted trees, tabular + course status | 0.773 → 0.758 | 0.1041 → 0.1154 | 0.803 |
+| D: GNN + tabular | 0.811 → 0.817 | 0.0874 → 0.0977 | 0.747 → 0.725 |
+| E: GNN without edges + tabular | 0.808 → 0.809 | 0.0877 → 0.0978 | 0.754 → 0.739 |
+| F: logistic / ridge, tabular + hand-crafted structure | 0.813 → 0.807 | 0.0873 → 0.0981 | 0.757 → 0.752 |
 
-Brier rose for every model. In 7 of 8 majors the share finishing late moved toward one half (Computer Science 15.6% → 21.5%; Software Engineering 30.9% → 35.1%; Computer Engineering 93.4% → 92.1%; Electrical Engineering 96.5% → 94.5%; Mechanical Engineering 95.0% → 94.3%; Mathematics 5.7% → 10.6%; Statistics 2.0% → 2.5%), which makes the outcome harder to predict for any model: the Brier score of always predicting each major's own late share, averaged over majors, rose from 0.1014 to 0.1176, more than any model's Brier rose (0.0138 at most). So the rise comes from the outcomes, not from worse models; AUC, which does not depend on the late share, moved by 0.0202 at most.
+Brier rose for every model. In 7 of 8 majors the share finishing late moved toward one half (Computer Science 15.6% → 21.5%; Software Engineering 30.9% → 35.1%; Computer Engineering 93.4% → 92.1%; Electrical Engineering 96.5% → 94.5%; Mechanical Engineering 95.0% → 94.3%; Mathematics 5.7% → 8.6%; Statistics 2.0% → 2.5%), which makes the outcome harder to predict for any model: the Brier score of always predicting each major's own late share, averaged over majors, rose from 0.1014 to 0.1156, more than any model's Brier rose (0.0116 at most). So the rise comes from the outcomes, not from worse models; AUC, which does not depend on the late share, moved by 0.0146 at most.
 
 | Comparison | AUC difference | Wins | p |
 |---|---|---|---|
-| D - B | +0.0440 → +0.0570 | 32/40 → 36/40 | 0.0000 |
-| D - F | −0.0025 → +0.0087 | 12/40 → 13/40 | 0.3870 → 0.7934 |
-| D - E | +0.0030 → +0.0074 | 14/40 → 15/40 | 0.4188 → 0.0795 |
-| F - B | +0.0465 → +0.0483 | 35/40 → 34/40 | 0.0000 |
-| B - A | +0.0088 → +0.0053 | 15/40 → 22/40 | 0.2297 → 0.0739 |
-| C - A | +0.0153 → −0.0011 | 21/40 → 15/40 | 0.0261 → 0.9107 |
+| D - B | +0.0440 → +0.0505 | 32/40 → 35/40 | 0.0000 |
+| D - F | −0.0025 → +0.0103 | 12/40 → 16/40 | 0.3870 → 0.2231 |
+| D - E | +0.0030 → +0.0078 | 14/40 → 15/40 | 0.4188 → 0.0974 |
+| F - B | +0.0465 → +0.0401 | 35/40 → 32/40 | 0.0000 |
+| B - A | +0.0088 → +0.0060 | 15/40 → 22/40 | 0.2297 → 0.0766 |
+| C - A | +0.0153 → −0.0021 | 21/40 → 14/40 | 0.0261 → 0.7364 |
 
 - Rule against boosted trees: the GNN passes the rule against boosted trees.
 - Conclusion: negative result: the graph does not earn its place.
 - Controls: removing the edges does not hurt the network, and logistic regression on the four hand-crafted features does as well as the GNN: any gain over boosted trees comes from the model class, not the graph.
 
-**Outside the rule: terms to degree.** The difference in mean absolute error between the GNN and logistic / ridge regression (D − F) changed from −0.0096 to −0.0241 semesters (D better in 35/40 → 37/40 pairs, p 0.0000 → 0.0000): significant at the rule's p after the fixes. Against the same network without edges (D − E) it changed from −0.0063 to −0.0072 (p 0.0278 → 0.0793): significant before the fixes, not after. Because the rule uses AUC only, neither result changes the verdict; as D − E is not significant, the smaller error does not come from the edges.
+**Outside the rule: terms to degree.** The difference in mean absolute error between the GNN and logistic / ridge regression (D − F) changed from −0.0096 to −0.0273 semesters (D better in 35/40 → 38/40 pairs, p 0.0000 → 0.0000): significant at the rule's p after the fixes. Against the same network without edges (D − E) it changed from −0.0063 to −0.0141 (p 0.0278 → 0.0005): significant after the fixes. Because the rule uses AUC only, neither result changes the verdict.
 
 ## Two report sentences that were fixed text
 
@@ -162,4 +163,4 @@ Both sentences were typed into the report generators. They are now computed from
 
 **q2s report, finding 2.** The old sentence ended: the option that sets the semester minimum "has no standing requirement, only a prerequisite chain". Before the fixes that option was DATA 4460: no course in it has a standing requirement, so the sentence held. After them it is CSC 4460: CSC 4460 requires senior standing, so the same text would have been false. The generator now reads the standing requirement from the catalog prerequisites of the option the plan takes.
 
-**Simulation report, finding 3.** The old sentence said the signal of remaining float "grows through the second and third year" and that dominator depth "carries little signal early on", for every major. In the data before the fixes, remaining float's AUC was higher at the start of semester 7 than at semester three in 6 of 8 majors, and dominator depth had an AUC below 0.6 (the threshold in `simulate.WEAK_AUC`) in 8 of 8. After the fixes: 3 of 8, and 6 of 8 (Mechanical Engineering and Mathematics reach it). So the first claim did not hold for every major before or after the fixes, and the second held before the fixes and became false. The generator now states the counts.
+**Simulation report, finding 3.** The old sentence said the signal of remaining float "grows through the second and third year" and that dominator depth "carries little signal early on", for every major. In the data before the fixes, remaining float's AUC was higher at the start of semester 7 than at semester three in 6 of 8 majors, and dominator depth had an AUC below 0.6 (the threshold in `simulate.WEAK_AUC`) in 8 of 8. After the fixes: 3 of 8, and 7 of 8 (Mechanical Engineering reach it). So the first claim did not hold for every major before or after the fixes, and the second held before the fixes and became false. The generator now states the counts.

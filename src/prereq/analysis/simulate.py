@@ -165,7 +165,7 @@ class State:
 
     def finish_fn(self, not_before=None):
         cur = self.cur
-        return finish_terms(tree=cur.tree, args=cur.args, done=self.done, not_before=not_before,
+        return finish_terms(tree=cur.tree, args=self.args, done=self.done, not_before=not_before,
                             offered=lambda c, k: self.season_at(k) in seasons_of(cur.byid.get(c)),
                             standing_term=self.standing_term)
 
@@ -174,6 +174,15 @@ class State:
         if self._finish is None:
             self._finish = self.finish_fn()
         return self._finish(c)
+
+    def args(self, t):
+        """cur.args for this student: a course the student has done always counts, so a bridge course
+        taken before (a transfer student) meets a prerequisite that lists it."""
+        if t["op"] == "OR":
+            ok = [a for a in t["args"] if self.cur.usable(a) or (a.get("leaf") == "COURSE" and a["code"] in self.done)]
+            if ok:
+                return ok
+        return t["args"]
 
     def steps(self, c):
         if c in self.done:
@@ -192,7 +201,7 @@ class State:
             if t["leaf"] == "STANDING":
                 return max(0, LEVELS.index(t["level"]) - self.level) * 2
             return 0
-        vals = [self.steps_tree(a) for a in self.cur.args(t)]
+        vals = [self.steps_tree(a) for a in self.args(t)]
         return max(vals) if t["op"] == "AND" else min(vals)
 
     def satisfied(self, t):
@@ -202,7 +211,7 @@ class State:
             if t["leaf"] == "STANDING":
                 return self.level >= LEVELS.index(t["level"])
             return True
-        a = self.cur.args(t)
+        a = self.args(t)
         return all(map(self.satisfied, a)) if t["op"] == "AND" else any(map(self.satisfied, a))
 
     def used(self, t, out):
@@ -210,7 +219,7 @@ class State:
             if t["leaf"] == "COURSE":
                 out.add(t["code"])
             return out
-        a = self.cur.args(t)
+        a = self.args(t)
         if t["op"] == "AND":
             for x in a:
                 self.used(x, out)
@@ -233,8 +242,11 @@ class State:
         return self._usable.get(id(g)) or g["options"]
 
     def options(self, g, ok=None):
+        """Options the student can take: catalog courses, and no bridge course (cur.excluded) unless the
+        student has done it; all options if none qualifies."""
         ok = ok if ok is not None else self.usable_options(g)
-        known = [o for o in ok if all(self.cur.catalog(c) or c in self.done for c in o)]
+        known = [o for o in ok if all(c in self.done or (self.cur.catalog(c) and c not in self.cur.excluded)
+                                      for c in o)]
         return known or ok
 
     def _pick(self, g, ok):
@@ -246,7 +258,7 @@ class State:
             else:
                 self._chosen[key] = sticky_option(
                     self.options(g, ok),
-                    extra=lambda o: extra_units(o, tree=cur.tree, args=cur.args, catalog=cur.catalog,
+                    extra=lambda o: extra_units(o, tree=cur.tree, args=self.args, catalog=cur.catalog,
                                                 units=lambda c: units_of(cur.byid.get(c)),
                                                 free=lambda c: c in cur.required or c in self.done),
                     finish=lambda o: max(self.finish(c) for c in o),
@@ -665,6 +677,9 @@ def write_report(res, sens, opts, sp=None):
           "that would finish earliest given offerings and standing (no unit cap), then the first listed. The choice "
           "is sticky: an option with a course passed or failed (to retake) wins, and otherwise the option chosen "
           "the term before is kept unless the rule's pick finishes at least two terms earlier.",
+          "- A bridge course (a title containing \"bridge\", as `prereq.analysis.q2s.transition_only`) meets no "
+          "prerequisite, is never pulled in and is not an option of a requirement group for a student who has "
+          "not taken it; the simulated students start from zero, so none takes one.",
           "- A 4000-level course whose only prerequisite is consent of instructor also needs senior standing "
           "(our assumption; `prereq.analysis.choice.consent_needs_senior`).",
           "- A course counts toward one requirement group only (the catalog's footnote on the elective lists, "
