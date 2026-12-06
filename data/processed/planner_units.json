@@ -1,0 +1,139 @@
+{
+  "settings": {
+    "standing": "freshman",
+    "courses": [],
+    "start": "F 2027",
+    "cap": 16,
+    "summer": false
+  },
+  "majors": {
+    "CS": {
+      "name": "Computer Science",
+      "terms": 8,
+      "courses": 26,
+      "units_scheduled": 78,
+      "catalog_total": {
+        "text": "Total Units 120",
+        "min": 120,
+        "max": 120,
+        "source": "data/raw/programs/bs-cs.html:593"
+      },
+      "share": {
+        "of_min": 0.65,
+        "of_max": 0.65
+      }
+    },
+    "SE": {
+      "name": "Software Engineering",
+      "terms": 8,
+      "courses": 28,
+      "units_scheduled": 81,
+      "catalog_total": {
+        "text": "Total Units 120",
+        "min": 120,
+        "max": 120,
+        "source": "data/raw/programs/bs-se.html:569"
+      },
+      "share": {
+        "of_min": 0.675,
+        "of_max": 0.675
+      }
+    },
+    "CPE": {
+      "name": "Computer Engineering",
+      "terms": 8,
+      "courses": 30,
+      "units_scheduled": 83,
+      "catalog_total": {
+        "text": "Total Units 124-128",
+        "min": 124,
+        "max": 128,
+        "source": "data/raw/programs/bs-cpe.html:590"
+      },
+      "share": {
+        "of_min": 0.669,
+        "of_max": 0.648
+      }
+    },
+    "EE": {
+      "name": "Electrical Engineering",
+      "terms": 8,
+      "courses": 40,
+      "units_scheduled": 93,
+      "catalog_total": {
+        "text": "Total Units 128",
+        "min": 128,
+        "max": 128,
+        "source": "data/raw/programs/bs-ee.html:576"
+      },
+      "share": {
+        "of_min": 0.727,
+        "of_max": 0.727
+      }
+    },
+    "ME": {
+      "name": "Mechanical Engineering",
+      "terms": 8,
+      "courses": 33,
+      "units_scheduled": 90,
+      "catalog_total": {
+        "text": "Total Units 128-129",
+        "min": 128,
+        "max": 129,
+        "source": "data/raw/programs/bs-me.html:580"
+      },
+      "share": {
+        "of_min": 0.703,
+        "of_max": 0.698
+      }
+    },
+    "MATH": {
+      "name": "Mathematics",
+      "terms": 6,
+      "courses": 22,
+      "units_scheduled": 64,
+      "catalog_total": {
+        "text": "Total Units 120",
+        "min": 120,
+        "max": 120,
+        "source": "data/raw/programs/bs-math.html:569"
+      },
+      "share": {
+        "of_min": 0.533,
+        "of_max": 0.533
+      }
+    },
+    "STAT": {
+      "name": "Statistics",
+      "terms": 5,
+      "courses": 20,
+      "units_scheduled": 63,
+      "catalog_total": {
+        "text": "Total Units 120",
+        "min": 120,
+        "max": 120,
+        "source": "data/raw/programs/bs-stat.html:569"
+      },
+      "share": {
+        "of_min": 0.525,
+        "of_max": 0.525
+      }
+    },
+    "PHYS": {
+      "name": "Physics",
+      "terms": 7,
+      "courses": 23,
+      "units_scheduled": 68,
+      "catalog_total": {
+        "text": "Total Units 120",
+        "min": 120,
+        "max": 120,
+        "source": "data/raw/programs/bs-phys.html:569"
+      },
+      "share": {
+        "of_min": 0.567,
+        "of_max": 0.567
+      }
+    }
+  }
+}
