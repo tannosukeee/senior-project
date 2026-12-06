@@ -25,7 +25,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
 
-from prereq.analysis.choice import choose_option, extra_units, is_elective, pick_branch, required_courses, units_of
+from prereq.analysis.choice import (choose_option, extra_units, finish_terms, is_elective, pick_branch,
+                                    required_courses, units_of)
 from prereq.analysis.dominance import DEGREE, UNSAT, Model, spearman
 from prereq.graph.quarter import build_mapping
 
@@ -206,7 +207,7 @@ class CPM:
     """The CPM of web/index.html (stepsTo, degreeTerms, plannedCourses, latestFinish), in Python,
     for a student starting from zero."""
 
-    def __init__(self, graph, requirements, terms_per_level, retired, excluded=frozenset()):
+    def __init__(self, graph, requirements, terms_per_level, retired, excluded=frozenset(), seasons=("F", "SP")):
         self.byid = {n["id"]: n for n in graph["nodes"]}
         self.out = defaultdict(list)
         for e in graph["edges"]:
@@ -218,9 +219,25 @@ class CPM:
         self.tpl = terms_per_level
         self.retired = retired
         self.excluded = set(excluded)      # courses a new student cannot use (bridge courses)
+        self.seasons = list(seasons)       # the regular terms in order, from the student's first (fall) term
         self.memo = {}
         self.chosen_memo = {}
         self._have = None
+        self._finish = None
+
+    def offered(self, code, k):
+        """Is the course offered in term k (0 = the first fall)? TBD or unlisted: every regular term."""
+        term = (self.byid.get(code) or {}).get("term") or ""
+        s = {x.strip() for x in term.split(",")} & set(self.seasons)
+        return self.seasons[k % len(self.seasons)] in (s or set(self.seasons))
+
+    def finish(self, code):
+        """Term index in which a new student would finish the course: offerings and standing, no unit cap."""
+        if self._finish is None:
+            self._finish = finish_terms(
+                tree=lambda c: self.byid.get(c, {}).get("tree"), args=self.usable_args, offered=self.offered,
+                standing_term=lambda lv: LEVELS.index(lv) * self.tpl)
+        return self._finish(code)
 
     def is_catalog(self, c):
         return c in self.byid and self.byid[c]["kind"] == "catalog"
@@ -270,8 +287,9 @@ class CPM:
         return max(self.steps(c, standing) for c in opt)
 
     def chosen(self, g):
-        """The web planner's rule: fewest extra prerequisite units, then fewest terms (with standing),
-        then catalog order. The plan takes this option whether or not standing is counted."""
+        """The web planner's rule: fewest extra prerequisite units, then the earliest finishing term
+        (offerings and standing), then catalog order. The plan takes this option whether or not standing
+        is counted."""
         key = id(g)
         if key not in self.chosen_memo:
             self.chosen_memo[key] = choose_option(
@@ -279,7 +297,7 @@ class CPM:
                 extra=lambda o: extra_units(o, tree=lambda c: self.byid.get(c, {}).get("tree"), args=self.usable_args,
                                             catalog=self.is_catalog, units=lambda c: units_of(self.byid.get(c)),
                                             free=lambda c: c in self.required),
-                terms=self.opt_steps)
+                finish=lambda o: max(self.finish(c) for c in o))
         return self.chosen_memo[key]
 
     def degree_terms(self, standing=True):
@@ -371,7 +389,7 @@ def structure(sem_graph, sem_req, q_graph, q_req, aligned, primary):
     q_retired = lambda c: q_kind.get(c) == "legacy"
 
     sem = CPM(sem_graph, sem_req, terms_per_level=2, retired=sem_retired, excluded=transition_only(sem_graph))
-    qtr = CPM(q_graph, q_req, terms_per_level=3, retired=q_retired)
+    qtr = CPM(q_graph, q_req, terms_per_level=3, retired=q_retired, seasons=("F", "W", "SP"))
 
     out = {}
     for name, cpm, per_year in [("semester", sem, 2), ("quarter", qtr, 3)]:

@@ -66,7 +66,7 @@ vm.createContext(ctx);
 for (const f of DATA) vm.runInContext(fs.readFileSync(path.join(WEB, f), "utf8"), ctx, { filename: f });
 vm.runInContext(majorBlock, ctx, { filename: "index.html (major)" });
 vm.runInContext(pure + `
-;me = { courses: [...SAMPLE_COURSES], standing: ${JSON.stringify(standing)}, from: {}, major: ${JSON.stringify(major)} };
+;me = { courses: [...SAMPLE_COURSES], standing: ${JSON.stringify(standing)}, from: {}, major: ${JSON.stringify(major)}, plan: ${JSON.stringify({ ...opts, failed: [] })} };
 globalThis.__planner = { buildPlan, floatTable, passTerm, usedCourses, reach, seasonsOf, planUnits, termSequence, prereqOut, byId, SAMPLE_COURSES, LEVELS };
 `, ctx, { filename: "index.html (planner)" });
 const P = ctx.__planner;

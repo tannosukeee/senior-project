@@ -46,8 +46,8 @@ def run(key, program, graph, rates, opts):
     base = S.State
 
     class Recording(base):                       # the simulator builds a State from the final course set last
-        def __init__(self, c, done, level):
-            super().__init__(c, done, level)
+        def __init__(self, c, done, level, *args, **kw):
+            super().__init__(c, done, level, *args, **kw)
             last["done"] = set(done)
 
     S.State = Recording

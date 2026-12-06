@@ -3,14 +3,14 @@
     "CS": {
       "name": "Computer Science",
       "components": {
-        "critical": 0.038,
-        "essential": 0.692,
-        "spof": 0.423,
+        "critical": 0.04,
+        "essential": 0.72,
+        "spof": 0.4,
         "depth": 0.625
       },
-      "index": 0.445,
-      "plan_courses": 26,
-      "closure_courses": 26,
+      "index": 0.446,
+      "plan_courses": 25,
+      "closure_courses": 25,
       "hidden_prerequisites": [],
       "essential": [
         "CPE 2300",
@@ -33,7 +33,7 @@
         "STAT 3210"
       ],
       "critical_courses": [
-        "CSC 4161"
+        "CSC 4460"
       ],
       "min_terms_with_standing": 7,
       "chain_terms": 5,
@@ -46,7 +46,7 @@
       ],
       "top_bottleneck": [
         "CSC 1001",
-        11
+        10
       ],
       "required_groups": 21,
       "elective_groups": 2,
@@ -532,11 +532,11 @@
         "PHYS",
         "MATH",
         "STAT",
-        "SE",
         "CS",
+        "SE",
         "CPE"
       ],
-      "kendall_tau": 0.786
+      "kendall_tau": 0.857
     },
     "depth": {
       "ranking": [

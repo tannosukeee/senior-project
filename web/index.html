@@ -326,6 +326,7 @@
         .plan-controls select, .plan-controls input { color: var(--text); font-size: 14px; }
         #panel input#planCap { width: 64px; }
         .plan-sum { color: var(--text-2); }
+        .room { margin: 0; padding: 0 12px 8px; font-size: 13px; line-height: 16px; color: var(--text-2); }
         .callout { background: var(--raised); border-radius: 8px; padding: 12px; }
         .callout .reset { margin-left: 8px; }
         .term { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
@@ -587,7 +588,8 @@
             window.MAJOR = "CS";
             if (window.PROGRAMS && PROGRAMS[code]) {
                 window.MAJOR = code;
-                window.REQUIREMENTS = { degree: "BS " + PROGRAMS[code].name, catalog: "2026-28", groups: PROGRAMS[code].groups };
+                window.REQUIREMENTS = { degree: "BS " + PROGRAMS[code].name, catalog: "2026-28", groups: PROGRAMS[code].groups,
+                    catalogTotal: PROGRAMS[code].catalog_total };
                 window.DOMINANCE = PROGRAMS[code].dominance;
             }
         })();
@@ -613,7 +615,7 @@
         // plus the ones you finished, about 40 instead of the whole catalog of about 1000.
         let degreeCache = { key: null, set: null };
         function degreeSet() {
-            const key = me.courses.join() + "|" + me.standing;
+            const key = me.courses.join() + "|" + me.standing + "|" + planKey();
             if (degreeCache.key !== key) degreeCache = { key, set: new Set([...plannedCourses(), ...me.courses]) };
             return degreeCache.set;
         }
@@ -827,7 +829,7 @@
         // or done. Recomputed when the courses or standing change, and with stepsMemo in degreeTerms.
         let onPlanMemo = null;
         function onPlan() {
-            const key = me.standing + "|" + me.courses.join("|");
+            const key = me.standing + "|" + me.courses.join("|") + "|" + planKey();
             if (!onPlanMemo || onPlanMemo.key !== key) onPlanMemo = { key, set: new Set([...plannedCourses(), ...me.courses]) };
             return onPlanMemo.set;
         }
@@ -918,13 +920,81 @@
             return [...all].reduce((sum, c) => sum + planUnits(c), 0);
         }
 
-        // The option a student would actually take in a group, among those we can measure: fewest extra
-        // prerequisite units, then fewest terms. Catalog order is the final tie-break (the first listed wins).
-        function chosenOption(g) {
+        // ---------------- when would a course really finish? ----------------
+        // The plan's start term and summers. buildPlan sets them while it runs (finishCtx); otherwise they
+        // come from the student's saved plan settings.
+        let finishCtx = null;
+        function planWindow() {
+            if (finishCtx) return finishCtx;
+            const p = me.plan || {};
+            return { start: p.start || "SP 2027", summer: Boolean(p.summer) };
+        }
+        // Everything the planned courses depend on besides the courses and standing: start, summers, choices.
+        const planKey = () => { const w = planWindow(); return `${w.start}|${w.summer}|${JSON.stringify((me.plan && me.plan.choice) || {})}`; };
+
+        // Term (0 = the plan's start term) at the end of which a course would be finished: its prerequisites
+        // finished a term earlier, the class standing reached (two fall/spring terms per level, as
+        // termsToStanding) and a term in which the course is offered (TBD counts as fall and spring). No unit
+        // limit. notBefore: { code: earliest term index }. Same rule as finish_terms in
+        // src/prereq/analysis/choice.py, which the simulation and the CPM analyses use.
+        function makeFinish(notBefore = {}) {
+            const w = planWindow();
+            const seq = termSequence(w.start, 80, w.summer).map(t => t.season);
+            const regularBefore = [0];
+            seq.forEach((s, k) => regularBefore.push(regularBefore[k] + (s === "SU" ? 0 : 1)));
+            const standingTerm = level => {
+                const need = (LEVELS.indexOf(level) - LEVELS.indexOf(me.standing)) * TERMS_PER_LEVEL;
+                if (need <= 0) return 0;
+                const k = regularBefore.findIndex(n => n >= need);
+                return k < 0 ? Infinity : k;
+            };
+            const memo = {};
+            const ready = t => {
+                if (t.leaf) {
+                    if (t.leaf === "COURSE") return finish(t.code) + 1;
+                    if (t.leaf === "STANDING") return standingTerm(t.level);
+                    return 0;                                      // placement, consent, GE...: not modelled
+                }
+                const vals = usableArgs(t).map(ready);
+                return t.op === "AND" ? Math.max(...vals) : Math.min(...vals);
+            };
+            function finish(code) {
+                if (me.courses.includes(code)) return -1;
+                if (code in memo) return memo[code];
+                memo[code] = Infinity;                             // guard against a cycle
+                const n = byId[code];
+                const r = Math.max(n && n.tree ? ready(n.tree) : 0, notBefore[code] || 0);
+                let out = Infinity;
+                if (Number.isFinite(r)) for (let k = r; k < seq.length; k++) if (seasonsOf(code).includes(seq[k])) { out = k; break; }
+                memo[code] = out;
+                return out;
+            }
+            return finish;
+        }
+        let finishMemo = { key: null, fn: null };
+        function finishTerm(code) {
+            const key = me.standing + "|" + me.courses.join("|") + "|" + planKey();
+            if (finishMemo.key !== key) finishMemo = { key, fn: makeFinish() };
+            return finishMemo.fn(code);
+        }
+        const finishOfOption = opt => Math.max(...opt.map(finishTerm));
+
+        // The option the rule picks in a group, among those we can measure: fewest extra prerequisite
+        // units, then the earliest term in which the option would be finished (offerings and standing,
+        // from the plan's start). Catalog order is the final tie-break (the first listed wins).
+        function ruleOption(g) {
             const known = g.options.filter(isKnown);
             const opts = known.length > 0 ? known : g.options;
-            const keyed = opts.map(opt => ({ opt, units: extraUnits(opt), terms: stepsForOption(opt) }));
-            return keyed.reduce((best, k) => k.units < best.units || (k.units === best.units && k.terms < best.terms) ? k : best).opt;
+            const keyed = opts.map(opt => ({ opt, units: extraUnits(opt), finish: finishOfOption(opt) }));
+            return keyed.reduce((best, k) => k.units < best.units || (k.units === best.units && k.finish < best.finish) ? k : best).opt;
+        }
+
+        // The option the plan takes: the student's own choice for the group if they made one (the
+        // senior-project control), else the rule's.
+        function chosenOption(g) {
+            const pick = me.plan && me.plan.choice && me.plan.choice[g.id];
+            const own = pick && g.options.find(o => o.join("+") === pick);
+            return own || ruleOption(g);
         }
 
         // Required courses on the student's plan: the chosen option of every unfinished group.
@@ -1068,7 +1138,41 @@
         // This greedy "list scheduling" is not guaranteed optimal (the exact problem is NP-hard).
         // opts.failed: courses the student fails on the first attempt (what-if). A failed attempt
         // still uses its units that term, but the course is not finished and must be retaken.
+        // Two-course senior projects kept in consecutive terms when that does not delay graduation: our
+        // planning preference, not a catalog rule (same list as CAPSTONE_PAIRS in choice.py).
+        const CAPSTONE_PAIRS = [["CSC 4160", "CSC 4161"], ["CSC 4260", "CSC 4261"], ["CPE 4460", "CPE 4461"],
+            ["ENGR 4460", "ENGR 4461"], ["ENGR 4463", "ENGR 4464"], ["EE 4461", "EE 4462"], ["ME 4460", "ME 4461"],
+            ["MATH 4461", "MATH 4462"], ["PHYS 4461", "PHYS 4462"]];
+
+        // The plan, with each capstone pair brought together: the first course moves to the latest term it is
+        // offered before the second, if the plan still ends as early and the second course does not move.
         function buildPlan(opts) {
+            const saved = finishCtx;
+            finishCtx = { start: opts.start, summer: Boolean(opts.summer) };
+            try {
+                let r = schedulePlan(opts), notBefore = { ...(opts.notBefore || {}) };
+                const at = res => { const o = {}; res.terms.forEach(t => t.courses.forEach(c => { if (!t.failed.includes(c)) o[c] = t.seq; })); return o; };
+                const seasonAt = k => termSequence(opts.start, k + 1, opts.summer)[k].season;
+                for (const [a, b] of CAPSTONE_PAIRS) {
+                    const pass = at(r);
+                    if (pass[a] === undefined || pass[b] === undefined || pass[b] - pass[a] <= 1) continue;
+                    let k = pass[b] - 1;
+                    while (k > pass[a] && !seasonsOf(a).includes(seasonAt(k))) k--;
+                    if (k <= pass[a]) continue;
+                    const r2 = schedulePlan({ ...opts, notBefore: { ...notBefore, [a]: k } });
+                    const last = res => res.terms.length ? res.terms[res.terms.length - 1].seq : -1;
+                    if (r2.unscheduled.length <= r.unscheduled.length && last(r2) <= last(r) && at(r2)[b] <= pass[b]) {
+                        r = r2;
+                        notBefore[a] = k;
+                    }
+                }
+                return r;
+            } finally {
+                finishCtx = saved;
+            }
+        }
+
+        function schedulePlan(opts) {
             const total = degreeTerms();                 // also resets stepsMemo
             const toFail = new Set(opts.failed || []);
             const plan = scheduleSet();
@@ -1093,14 +1197,15 @@
             const terms = [];
             const MAX_TERMS = 20;
 
-            for (const term of termSequence(opts.start, MAX_TERMS, opts.summer)) {
+            const notBefore = opts.notBefore || {};
+            for (const [seq, term] of termSequence(opts.start, MAX_TERMS, opts.summer).entries()) {
                 if (pending.length === 0) break;
                 const cap = term.season === "SU" ? Math.floor(opts.cap / 2) : opts.cap;
                 const taken = [];
                 let units = 0;
                 for (const group of [...pending]) {
                     const ready = group.every(c => !byId[c] || !byId[c].tree || satisfied(byId[c].tree, done, level));
-                    const offered = group.every(c => seasonsOf(c).includes(term.season));
+                    const offered = group.every(c => seasonsOf(c).includes(term.season) && !(notBefore[c] > seq));
                     const u = group.reduce((sum, c) => sum + planUnits(c), 0);
                     const fits = units + u <= cap || taken.length === 0;   // always allow one course
                     if (ready && offered && fits) {
@@ -1129,7 +1234,7 @@
                     level++;
                 }
                 // An empty summer is just a summer off, not a delay: leave it out of the plan.
-                if (term.season !== "SU" || taken.length > 0) terms.push({ ...term, courses: taken, failed: failedHere, units, cap });
+                if (term.season !== "SU" || taken.length > 0) terms.push({ ...term, seq, courses: taken, failed: failedHere, units, cap });
             }
             while (terms.length > 0 && terms[terms.length - 1].courses.length === 0) terms.pop();
             return { total, terms, unscheduled: pending.flat(), floats: Object.fromEntries([...plan].map(c => [c, float(c)])) };
@@ -1162,6 +1267,14 @@
             return cost;
         }
 
+        // Choose-one senior-project groups the student can pick an option in (any option is a senior
+        // project or capstone course by its catalog title).
+        function seniorGroups() {
+            const senior = c => /senior project|senior design|capstone/i.test((byId[c] && byId[c].title) || "");
+            return REQUIREMENTS.groups.filter(g => g.kind === "choose" && !isElective(g) && g.options.length > 1
+                && !groupDone(g) && g.options.some(o => o.some(senior)));
+        }
+
         // Settings for the plan, saved with the student.
         function planOpts() {
             me.plan = me.plan || { start: "SP 2027", cap: 16, summer: false };
@@ -1177,7 +1290,15 @@
             let html = `<div class="plan-controls">
                 <label>Start <select id="planStart">${starts.map(s => `<option value="${s}" ${s === opts.start ? "selected" : ""}>${SEASON_NAME[s.split(" ")[0]]} ${s.split(" ")[1]}</option>`).join("")}</select></label>
                 <label>Units per term <input id="planCap" type="number" min="4" max="24" value="${opts.cap}"></label>
-                <label class="check"><input type="checkbox" id="planSummer" ${opts.summer ? "checked" : ""}> Summers</label></div>`;
+                <label class="check"><input type="checkbox" id="planSummer" ${opts.summer ? "checked" : ""}> Summers</label>` +
+                seniorGroups().map(g => {
+                    const rule = ruleOption(g).join("+"), pick = chosenOption(g).join("+");
+                    const name = /senior|capstone/i.test(g.label) ? g.label : "Senior project";
+                    return `<label>${name} <select data-choice="${g.id}">` + g.options.map(o => {
+                        const v = o.join("+");
+                        return `<option value="${v}" ${v === pick ? "selected" : ""}>${o.join(" + ")}${v === rule ? " (suggested)" : ""}</option>`;
+                    }).join("") + `</select></label>`;
+                }).join("") + `</div>`;
             if (r.terms.length === 0 && r.unscheduled.length === 0) return html + `<p class="grey">Nothing left to schedule</p>`;
 
             // What-if: compare with the same plan without any failure.
@@ -1207,7 +1328,16 @@
             html += `<p class="plan-sum"><span class="fig">${r.terms.length}</span> term${r.terms.length === 1 ? "" : "s"}` +
                 (opts.summer ? `, ${regularTerms} fall or spring` : "") + `<br>
                 Lower bound <span class="fig">${bound}</span> <span class="grey">(prerequisite chain ${r.total}` + (opts.summer ? "" : `, units ${allUnits} / ${opts.cap} = ${unitBound}`) + `)</span><br>` +
-                (gap > 0 ? `<span class="no">${gap} term${gap === 1 ? "" : "s"} lost to ${opts.summer ? "course offerings and the unit cap" : "course offerings"}</span>` : `<span class="ok">Meets the lower bound</span>`) + `</p>`;
+                (gap > 0 ? `<span class="no">${gap} term${gap === 1 ? "" : "s"} lost to ${opts.summer ? "course offerings and the unit cap" : "course offerings"}</span>` : `<span class="ok">Meets the lower bound</span>`);
+            // The degree's total from the catalog page (programs.json catalog_total, as planner_units.json).
+            const tot = REQUIREMENTS.catalogTotal;
+            if (tot) {
+                const range = (a, b) => a === b ? `${a}` : `${a}–${b}`;
+                html += `<br>Catalog total ${range(tot.min, tot.max)} units: ${allUnits} scheduled here, ` +
+                    `${range(Math.max(0, tot.min - allUnits), Math.max(0, tot.max - allUnits))} not scheduled ` +
+                    `(GE and electives${me.courses.length ? ", and courses you have done" : ""})`;
+            }
+            html += `</p>`;
             for (const t of r.terms) {
                 const items = t.courses.map(c => {
                     if (t.failed.includes(c)) {
@@ -1226,7 +1356,9 @@
                 });
                 html += `<div class="term"><div class="term-head"><span>${t.label}</span><span class="fig">${t.units} / ${t.cap} units</span></div>`
                     + `<div class="term-bar"><i style="width:${Math.min(100, Math.round(100 * t.units / t.cap))}%"></i></div>`
-                    + `<ul class="term-list">${items.length ? items.join("") : '<li style="color: var(--text-2)">No major courses this term: room for GE and electives.</li>'}</ul></div>`;
+                    + `<ul class="term-list">${items.length ? items.join("") : '<li style="color: var(--text-2)">No major courses this term.</li>'}</ul>`
+                    + (t.cap > t.units ? `<p class="room">Room for ${t.cap - t.units} more unit${t.cap - t.units === 1 ? "" : "s"}: GE and electives</p>` : "")
+                    + `</div>`;
             }
             if (r.unscheduled.length) {
                 html += `<p class="no">Could not schedule within ${r.terms.length} terms: ${r.unscheduled.join(", ")}</p>`;
@@ -1809,6 +1941,12 @@
             if (t.id === "planStart") opts.start = t.value;
             else if (t.id === "planCap") opts.cap = Math.max(4, Math.min(24, Number(t.value) || 16));
             else if (t.id === "planSummer") opts.summer = t.checked;
+            else if (t.dataset.choice) {
+                // The rule's option is the default: choosing it again removes the student's own pick.
+                const g = REQUIREMENTS.groups.find(x => x.id === t.dataset.choice);
+                opts.choice = { ...(opts.choice || {}) };
+                if (g && t.value === ruleOption(g).join("+")) delete opts.choice[g.id]; else opts.choice[t.dataset.choice] = t.value;
+            }
             else return;
             refresh();
         });

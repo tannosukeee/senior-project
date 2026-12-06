@@ -1,5 +1,7 @@
 """The web planner's option and branch rules, as the simulation and the CPM use them."""
-from prereq.analysis.choice import choose_option, extra_units, is_elective, pick_branch
+import json
+
+from prereq.analysis.choice import CAPSTONE_PAIRS, choose_option, extra_units, finish_terms, is_elective, pick_branch
 from prereq.analysis.q2s import CPM
 from prereq.analysis.simulate import Curriculum, State
 
@@ -44,11 +46,42 @@ def test_is_elective_reads_the_flag():
     assert not is_elective({"label": "Technical Electives"})        # no flag: a requirement
 
 
-def test_choose_option_units_then_terms_then_catalog_order():
+def test_choose_option_units_then_finish_then_catalog_order():
     extra = {"a": 4, "b": 0, "c": 0, "d": 0}
-    terms = {"a": 1, "b": 3, "c": 2, "d": 2}
-    assert choose_option(["a", "b", "c", "d"], extra=extra.get, terms=terms.get) == "c"   # c and d tie: c is listed first
-    assert choose_option(["a", "b"], extra=extra.get, terms=terms.get) == "b"             # fewer units beats fewer terms
+    finish = {"a": 1, "b": 3, "c": 2, "d": 2}
+    assert choose_option(["a", "b", "c", "d"], extra=extra.get, finish=finish.get) == "c"   # c and d tie: c is listed first
+    assert choose_option(["a", "b"], extra=extra.get, finish=finish.get) == "b"             # fewer units beats an earlier finish
+
+
+def test_finish_terms_counts_offerings_and_standing():
+    # Term 0 is a fall. FA is offered in fall only, B both terms, S needs senior standing (term 6).
+    trees = {"FA": None, "B": None, "X": C("FA"), "Y": C("B"), "S": {"leaf": "STANDING", "level": "senior"}}
+    season = lambda k: "F" if k % 2 == 0 else "SP"
+    offered = lambda c, k: c == "FA" and season(k) == "F" or c != "FA"
+    f = finish_terms(tree=trees.get, args=lambda t: t["args"], offered=offered,
+                     standing_term=lambda lv: ["freshman", "sophomore", "junior", "senior"].index(lv) * 2)
+    assert f("FA") == 0 and f("X") == 1 and f("S") == 6
+    g = finish_terms(tree=trees.get, args=lambda t: t["args"], offered=offered, standing_term=lambda lv: 0,
+                     not_before={"FA": 1})
+    assert g("FA") == 2 and g("X") == 3                      # fall only: the next chance after term 1 is term 2
+    # Same number of prerequisite steps, but X waits a year for fall-only FA when started in spring.
+    sp = finish_terms(tree=trees.get, args=lambda t: t["args"], standing_term=lambda lv: 0,
+                      offered=lambda c, k: c != "FA" or season(k + 1) == "F")
+    assert sp("X") == 2 and sp("Y") == 1
+
+
+def test_capstone_pairs_second_requires_first():
+    nodes = {n["id"]: n for n in json.loads(open("data/processed/graph.json", encoding="utf-8").read())["nodes"]}
+
+    def codes(t):
+        if not t:
+            return set()
+        if "leaf" in t:
+            return {t.get("code")}
+        return set().union(*(codes(a) for a in t["args"]))
+
+    for a, b in CAPSTONE_PAIRS:
+        assert a in codes(nodes[b]["tree"]), (a, b)
 
 
 def test_extra_units_counts_only_pulled_in_prerequisites():
@@ -87,3 +120,29 @@ def test_cpm_uses_the_rule():
     total, floats = cpm.floats()
     assert total == 3 and min(floats.values()) >= 0
     assert "K 1" not in cpm.used(cpm.byid["Q 2"]["tree"], set())
+
+
+def test_simulation_prefers_the_option_that_finishes_first():
+    # Two options with the same prerequisite steps: F 4 is offered in fall only, S 4 in spring and fall.
+    nodes = [dict(node("F 4"), term="F"), node("S 4")]
+    g = {"id": "s", "kind": "choose", "units": [4, 4], "label": "Senior Project", "elective": False,
+         "options": [["F 4"], ["S 4"]]}
+    cur = Curriculum({"nodes": nodes, "edges": []}, {"name": "T", "groups": [g]}, set())
+    assert State(cur, set(), 0, "F").chosen(g) == ["F 4"]     # both finish in term 0: catalog order
+    assert State(cur, set(), 0, "SP").chosen(g) == ["S 4"]    # in spring, F 4 waits until the fall
+
+
+def test_simulation_keeps_a_capstone_pair_together():
+    # CSC 4160 (fall) has no prerequisite; CSC 4161 (spring) needs it and senior standing.
+    nodes = [dict(node("CSC 4160"), term="F"),
+             dict(node("CSC 4161", {"op": "AND", "args": [{"leaf": "STANDING", "level": "senior"}, C("CSC 4160")]}),
+                  term="SP")]
+    g = {"id": "s", "kind": "required", "units": [8, 8], "label": "Capstone", "elective": False,
+         "options": [["CSC 4160", "CSC 4161"]]}
+    cur = Curriculum({"nodes": nodes, "edges": [{"source": "CSC 4160", "target": "CSC 4161", "type": "prereq"}]},
+                     {"name": "T", "groups": [g]}, set())
+    s = State(cur, set(), 0, "F")                     # a freshman in fall: CSC 4161 can come in term 7 at the earliest
+    assert s.finish("CSC 4161") == 7
+    assert s.hold_back(s.plan()) == {"CSC 4160"}      # wait for the fall of senior year
+    s = State(cur, set(), 2, "F", False, 15)          # senior from spring: CSC 4160 now, CSC 4161 next spring
+    assert s.hold_back(s.plan()) == set()

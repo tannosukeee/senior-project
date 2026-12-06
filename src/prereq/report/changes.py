@@ -245,6 +245,15 @@ def what_changed(d, B, A, programs):
           "option with the fewest terms of prerequisites. The planner takes the option that adds the fewest "
           "prerequisite units the degree does not already require, then the fewest terms, then the first listed. "
           "The old rule could pick an option whose prerequisites no student of the major would otherwise take.",
+          "- **Season-aware option rule (after the user test).** \"Fewest terms\" counted prerequisite steps as if "
+          "every course were offered every term. The planner and the analyses now compare the term in which "
+          "each option would actually finish from the student's start term, counting the seasons each course "
+          "is offered (TBD as fall and spring) and the class standing it needs; catalog order still breaks "
+          "the last tie. The numbers after the fixes below include this change.",
+          "- **Two-course capstones kept together (after the user test).** When the plan takes a capstone pair "
+          "whose second course requires the first, the first course waits until the term before the second if "
+          "that does not delay graduation, in the planner and the simulation alike. This is our planning "
+          "preference, not a catalog rule (see `docs/report/limitations.md`).",
           "- **Either/or prerequisites.** When a prerequisite can be met by one of several courses, the "
           "analyses took the quickest one. The planner uses a course already on the plan or already done, if "
           "one meets it, and only otherwise the quickest. The old rule added courses the degree does not need.",

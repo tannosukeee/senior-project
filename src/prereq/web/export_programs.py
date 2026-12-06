@@ -1,6 +1,6 @@
 """Export every major's requirements and dominance results for the web app.
 
-Writes web/programs_data.js as window.PROGRAMS = { CODE: { name, groups, dominance } }.
+Writes web/programs_data.js as window.PROGRAMS = { CODE: { name, catalog_total, groups, dominance } }.
 The web app picks the student's major from this file; requirements_data.js and
 dominance_data.js stay as the Computer Science fallback.
 
@@ -26,6 +26,7 @@ def main():
         res = analyse(graph, {"degree": f"BS {prog['name']}", "groups": prog["groups"]})
         out[code] = {
             "name": prog["name"],
+            "catalog_total": prog.get("catalog_total"),
             "groups": prog["groups"],
             "dominance": {
                 "essential": res["essential"],

@@ -199,7 +199,7 @@ def write_report(results, full, robust):
           "i.e. choice groups that list no fixed units (the catalog states them in a \"Select ...\" row or a "
           "footnote) or whose label says \"elective\" and that have more than five options. Every other "
           "choose-one group counts, with the web app's option rule (fewest extra prerequisite units, then "
-          "fewest terms, then catalog order); "
+          "the earliest finishing term given offerings and standing, then catalog order); "
           "they never contain an essential course.",
           "- The index weights its four components equally; the robustness table shows how much the ranking "
           "depends on that choice."]

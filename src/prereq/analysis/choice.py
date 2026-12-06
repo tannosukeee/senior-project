@@ -6,8 +6,15 @@
                    and the student has not done (the option's own units are not counted); an either/or
                    prerequisite costs nothing when a required or done course meets it, else its
                    cheapest branch counts. As extraUnits.
-  choose_option    the option a student takes in a choose-one group: fewest extra units, then fewest
-                   terms; catalog order is the final tie-break (the first listed wins). As chosenOption.
+  choose_option    the option a student takes in a choose-one group: fewest extra units, then the earliest
+                   term in which the option is finished; catalog order is the final tie-break (the first
+                   listed wins). As chosenOption.
+  finish_terms     the term in which each course would be finished, counted from the student's next term:
+                   prerequisites one term earlier, the class standing reached, and a term in which the
+                   course is offered (the caller says which seasons; TBD counts as F and SP). No unit cap.
+                   As finishTerm.
+  CAPSTONE_PAIRS   two-course senior projects kept in consecutive terms when that does not delay
+                   graduation. Our planning preference, not a catalog rule. As CAPSTONE_PAIRS.
   pick_branch      the branch of an either/or prerequisite the plan uses: the quickest branch whose
                    courses are all on the plan or done, if there is one, else the quickest. As usedCourses.
 
@@ -61,9 +68,59 @@ def extra_units(opt, *, tree, args, catalog, units, free):
     return sum(units(c) for c in every)
 
 
-def choose_option(options, *, extra, terms):
-    """min() keeps the first of equal keys, so catalog order breaks the last tie."""
-    return min(options, key=lambda o: (extra(o), terms(o)))
+def choose_option(options, *, extra, finish):
+    """finish(o) -> the term index in which option o would be finished. min() keeps the first of equal
+    keys, so catalog order breaks the last tie."""
+    return min(options, key=lambda o: (extra(o), finish(o)))
+
+
+# (first, second): the second course's prerequisite names the first (tests/test_choice.py checks graph.json).
+CAPSTONE_PAIRS = [("CSC 4160", "CSC 4161"), ("CSC 4260", "CSC 4261"), ("CPE 4460", "CPE 4461"),
+                  ("ENGR 4460", "ENGR 4461"), ("ENGR 4463", "ENGR 4464"), ("EE 4461", "EE 4462"),
+                  ("ME 4460", "ME 4461"), ("MATH 4461", "MATH 4462"), ("PHYS 4461", "PHYS 4462")]
+
+INF = float("inf")
+
+
+def finish_terms(*, tree, args, offered, standing_term, done=frozenset(), not_before=None, horizon=40):
+    """Returns finish(code): the index of the term (0 = the student's next term) at the end of which the
+    course is finished, -1 if done, inf if it cannot be. tree(code) -> prerequisite tree or None;
+    args(t) -> the usable arguments of an AND/OR node; offered(code, k) -> is it offered in term k;
+    standing_term(level) -> first term index in which that standing is held (inf if never);
+    not_before: {code: earliest term index the course may be taken}. Leaves other than COURSE and
+    STANDING (placement, consent, GE) count as met, as in the planner. No unit limit."""
+    not_before = not_before or {}
+    memo = {}
+
+    def ready(t):
+        if "leaf" in t:
+            if t["leaf"] == "COURSE":
+                f = finish(t["code"])
+                return f + 1
+            if t["leaf"] == "STANDING":
+                return standing_term(t["level"])
+            return 0
+        vals = [ready(a) for a in args(t)]
+        return max(vals) if t["op"] == "AND" else min(vals)
+
+    def finish(code):
+        if code in done:
+            return -1
+        if code in memo:
+            return memo[code]
+        memo[code] = INF                     # guard: a cycle would otherwise recurse forever
+        t = tree(code)
+        r = max(ready(t) if t else 0, not_before.get(code, 0))
+        out = INF
+        if r != INF:
+            for k in range(int(r), int(r) + horizon):
+                if offered(code, k):
+                    out = k
+                    break
+        memo[code] = out
+        return out
+
+    return finish
 
 
 def pick_branch(args, *, used, steps, have):

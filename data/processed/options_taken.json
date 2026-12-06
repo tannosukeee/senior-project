@@ -7,7 +7,7 @@
     "summers": false,
     "seed": 2026
   },
-  "simulator_sha256": "948c8a9bf03b",
+  "simulator_sha256": "f67c680ff006",
   "check": {
     "against": "data/processed/simulation.json",
     "majors": 8,
@@ -18,12 +18,11 @@
       "name": "Computer Science",
       "cohort": 1000,
       "distribution": {
-        "8": 747,
-        "9": 17,
-        "10": 214,
-        "12": 20,
-        "13": 1,
-        "14": 1
+        "7": 109,
+        "8": 642,
+        "9": 217,
+        "10": 25,
+        "11": 7
       },
       "groups": {
         "CS-g13": {
@@ -53,8 +52,8 @@
         "CS-g23": {
           "label": "Senior Project",
           "counts": {
-            "CSC 4160 + CSC 4161": 976,
-            "CSC 4460": 24
+            "CSC 4160 + CSC 4161": 589,
+            "CSC 4460": 411
           }
         }
       }
@@ -63,13 +62,13 @@
       "name": "Software Engineering",
       "cohort": 1000,
       "distribution": {
-        "8": 694,
+        "8": 649,
         "9": 1,
-        "10": 251,
+        "10": 258,
         "11": 1,
-        "12": 46,
-        "14": 6,
-        "16": 1
+        "12": 76,
+        "14": 11,
+        "16": 4
       },
       "groups": {
         "SE-g10": {
@@ -231,41 +230,43 @@
       "name": "Mathematics",
       "cohort": 1000,
       "distribution": {
-        "6": 514,
+        "6": 531,
         "7": 65,
-        "8": 314,
-        "9": 28,
-        "10": 63,
+        "8": 308,
+        "9": 24,
+        "10": 57,
         "11": 4,
-        "12": 10,
+        "12": 9,
         "14": 2
       },
       "groups": {
         "MATH-g2": {
           "label": "Calculus II",
           "counts": {
-            "MATH 1262 | MATH 1263": 902,
-            "MATH 1262": 98
+            "MATH 1262 | MATH 1263": 903,
+            "MATH 1262": 97
           }
         },
         "MATH-g7": {
           "label": "Required Courses",
           "counts": {
-            "MATH 3051": 1000
+            "MATH 3051": 866,
+            "MATH 3111": 129,
+            "MATH 3301": 5
           }
         },
         "MATH-g11": {
           "label": "Abstract Algebra II",
           "counts": {
-            "MATH 4202": 933,
-            "MATH 4265": 67
+            "MATH 4202": 931,
+            "MATH 4265": 69
           }
         },
         "MATH-g12": {
           "label": "Required Courses",
           "counts": {
-            "MATH 4463": 988,
-            "MATH 4461 + MATH 4462": 12
+            "MATH 4463": 987,
+            "MATH 4461 + MATH 4462": 13
           }
         },
         "MATH-g16": {
@@ -280,31 +281,31 @@
       "name": "Statistics",
       "cohort": 1000,
       "distribution": {
-        "4": 37,
-        "5": 498,
-        "6": 303,
-        "7": 73,
-        "8": 59,
-        "9": 9,
-        "10": 16,
+        "4": 291,
+        "5": 263,
+        "6": 345,
+        "7": 23,
+        "8": 52,
+        "9": 2,
+        "10": 17,
+        "11": 1,
         "12": 3,
-        "13": 1,
-        "14": 1
+        "14": 3
       },
       "groups": {
         "STAT-g8": {
           "label": "Introduction to Statistical Computing with SAS and SQL",
           "counts": {
-            "STAT 3800": 999,
-            "DATA 3301": 1
+            "STAT 3800": 998,
+            "DATA 3301": 2
           }
         },
         "STAT-g13": {
           "label": "List A",
           "counts": {
-            "STAT 4740": 615,
-            "STAT 4750": 369,
-            "STAT 4770": 16
+            "STAT 4770": 837,
+            "STAT 4750": 156,
+            "STAT 4740": 7
           }
         }
       }
@@ -313,15 +314,16 @@
       "name": "Physics",
       "cohort": 1000,
       "distribution": {
-        "7": 117,
-        "8": 434,
-        "9": 322,
+        "7": 125,
+        "8": 413,
+        "9": 341,
         "10": 22,
-        "11": 78,
-        "12": 8,
-        "13": 15,
+        "11": 81,
+        "12": 3,
+        "13": 11,
+        "14": 1,
         "15": 2,
-        ">16": 2
+        ">16": 1
       },
       "groups": {
         "PHYS-g13": {
@@ -333,9 +335,9 @@
         "PHYS-g15": {
           "label": "Lab Elective",
           "counts": {
-            "PHYS 3323": 614,
-            "PHYS 4428": 275,
-            "PHYS 4425": 111
+            "PHYS 4428": 874,
+            "PHYS 3323": 74,
+            "PHYS 4425": 52
           }
         }
       }
