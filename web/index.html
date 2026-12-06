@@ -726,18 +726,23 @@
             return m ? Number(m[1]) : 0;
         }
 
-        // Has the student satisfied this degree requirement group?
+        // Has the student satisfied this degree requirement group? Only courses no earlier group counts
+        // (usableOptions) count toward it.
         function groupDone(g) {
             if (g.kind === "note") return null;           // not a course requirement
+            return doneWith(g, usableOptions(g));
+        }
+
+        function doneWith(g, options) {
             if (g.kind === "required") return optionDone(g.options[0]);
 
             const [minUnits, maxUnits] = g.units || [0, 0];
             if (minUnits === maxUnits) {
-                return g.options.some(opt => optionDone(opt));
+                return options.some(opt => optionDone(opt));
             }
             // choose options until at least minUnits are done
             let total = 0;
-            for (const opt of g.options) {
+            for (const opt of options) {
                 if (optionDone(opt)) {
                     for (const code of opt) {
                         total += unitsOf(code);
@@ -777,7 +782,9 @@
         // Every course code that appears anywhere in the degree requirements
         const reqCodes = new Set(REQUIREMENTS.groups.flatMap(g => g.options.flat()));
 
-        const isElective = g => g.label === "Technical Electives" || g.label === "Approved External Electives";
+        // A group the plan leaves to the student: the "elective" flag that prereq.graph.requirements.mark_electives
+        // writes into the requirement data, the same flag every analysis reads (choice.is_elective).
+        const isElective = g => Boolean(g.elective);
 
         // Courses that would still help: every course in a requirement group that is not done yet.
         // Returns a Map: course code -> the group it belongs to.
@@ -930,7 +937,10 @@
             return { start: p.start || "SP 2027", summer: Boolean(p.summer) };
         }
         // Everything the planned courses depend on besides the courses and standing: start, summers, choices.
-        const planKey = () => { const w = planWindow(); return `${w.start}|${w.summer}|${JSON.stringify((me.plan && me.plan.choice) || {})}`; };
+        const planKey = () => {
+            const w = planWindow(), p = me.plan || {};
+            return `${w.start}|${w.summer}|${JSON.stringify(p.choice || {})}|${JSON.stringify(p.rule || {})}`;
+        };
 
         // Term (0 = the plan's start term) at the end of which a course would be finished: its prerequisites
         // finished a term earlier, the class standing reached (two fall/spring terms per level, as
@@ -979,22 +989,71 @@
         }
         const finishOfOption = opt => Math.max(...opt.map(finishTerm));
 
-        // The option the rule picks in a group, among those we can measure: fewest extra prerequisite
-        // units, then the earliest term in which the option would be finished (offerings and standing,
-        // from the plan's start). Catalog order is the final tie-break (the first listed wins).
+        // The option the rule picks in a group, among those we can measure and no earlier group counts:
+        // fewest extra prerequisite units, then the earliest term in which the option would be finished
+        // (offerings and standing, from the plan's start). Catalog order is the final tie-break (the first
+        // listed wins). The choice is sticky, so the advice does not change from term to term:
+        //   1. an option with a course done wins over options with none (the planner records no courses
+        //      in progress; a course counts once it is added as done);
+        //   2. otherwise the option chosen before (me.plan.rule, stored by settleChoices) is kept unless
+        //      the rule's pick finishes at least one term earlier.
+        // Same rule as sticky_option in src/prereq/analysis/choice.py.
         function ruleOption(g) {
-            const known = g.options.filter(isKnown);
-            const opts = known.length > 0 ? known : g.options;
+            const usable = usableOptions(g);
+            const known = usable.filter(isKnown);
+            let opts = known.length > 0 ? known : usable;
+            const started = opts.filter(o => o.some(c => me.courses.includes(c)));
+            if (started.length > 0) opts = started;
             const keyed = opts.map(opt => ({ opt, units: extraUnits(opt), finish: finishOfOption(opt) }));
-            return keyed.reduce((best, k) => k.units < best.units || (k.units === best.units && k.finish < best.finish) ? k : best).opt;
+            const best = keyed.reduce((best, k) => k.units < best.units || (k.units === best.units && k.finish < best.finish) ? k : best);
+            const before = me.plan && me.plan.rule && me.plan.rule[g.id];
+            const prev = before && keyed.find(k => k.opt.join("+") === before);
+            return prev && !(best.finish < prev.finish) ? prev.opt : best.opt;
         }
 
         // The option the plan takes: the student's own choice for the group if they made one (the
         // senior-project control), else the rule's.
         function chosenOption(g) {
             const pick = me.plan && me.plan.choice && me.plan.choice[g.id];
-            const own = pick && g.options.find(o => o.join("+") === pick);
+            const own = pick && usableOptions(g).find(o => o.join("+") === pick);
             return own || ruleOption(g);
+        }
+
+        // Store the rule's current choice of every open choose-one group in the plan settings (p.rule, next
+        // to the student's own picks in p.choice), so the next visit, a term later, keeps it (ruleOption).
+        // refresh() calls it with the student's plan settings.
+        function settleChoices(p) {
+            const rule = {};
+            for (const g of REQUIREMENTS.groups)
+                if (g.kind === "choose" && !isElective(g) && !groupDone(g)) rule[g.id] = ruleOption(g).join("+");
+            p.rule = { ...(p.rule || {}), ...rule };
+        }
+
+        // No course counts for two requirement groups. The catalog states it for the elective lists:
+        // "Courses used to satisfy any other Major or Support requirement are not allowed to count toward this
+        // electives requirement." (data/raw/programs/bs-cs.html:597, footnote 3; the same rule in
+        // bs-se.html:569). Groups are visited in catalog order; each claims the courses it counts (its
+        // finished options, or else the option planned for it) and a later group can use only options with
+        // no claimed course (all options if every one is claimed). Same rule as claim_options in choice.py.
+        let claimMemo = { key: null, usable: null };
+        function usableOptions(g) {
+            const key = me.standing + "|" + me.courses.join("|") + "|" + planKey();
+            if (claimMemo.key !== key) {
+                const usable = new Map(), claimed = new Set();
+                claimMemo = { key, usable };
+                for (const h of REQUIREMENTS.groups) {
+                    if (h.kind === "note") continue;
+                    const free = h.options.filter(o => !o.some(c => claimed.has(c)));
+                    const ok = free.length ? free : h.options;
+                    usable.set(h.id, ok);
+                    const done = ok.filter(optionDone);
+                    const [minUnits, maxUnits] = h.units || [0, 0];
+                    const counts = h.kind === "choose" && minUnits !== maxUnits ? done : done.slice(0, 1);
+                    if (!doneWith(h, ok) && !isElective(h)) counts.push(chosenOption(h));
+                    for (const o of counts) for (const c of o) claimed.add(c);
+                }
+            }
+            return claimMemo.usable.get(g.id) || g.options;
         }
 
         // Required courses on the student's plan: the chosen option of every unfinished group.
@@ -1151,6 +1210,7 @@
             finishCtx = { start: opts.start, summer: Boolean(opts.summer) };
             try {
                 let r = schedulePlan(opts), notBefore = { ...(opts.notBefore || {}) };
+                const held = {};                         // first courses the pairing moved: { code: term index }
                 const at = res => { const o = {}; res.terms.forEach(t => t.courses.forEach(c => { if (!t.failed.includes(c)) o[c] = t.seq; })); return o; };
                 const seasonAt = k => termSequence(opts.start, k + 1, opts.summer)[k].season;
                 for (const [a, b] of CAPSTONE_PAIRS) {
@@ -1164,8 +1224,10 @@
                     if (r2.unscheduled.length <= r.unscheduled.length && last(r2) <= last(r) && at(r2)[b] <= pass[b]) {
                         r = r2;
                         notBefore[a] = k;
+                        held[a] = k;
                     }
                 }
+                r.paired = held;
                 return r;
             } finally {
                 finishCtx = saved;
@@ -1607,6 +1669,7 @@
             me.catalog = catalogMode();
             fillAddList();
             document.getElementById("standing").value = me.standing;
+            settleChoices(planOpts());
             save();
             computeBehind();
             recolor();

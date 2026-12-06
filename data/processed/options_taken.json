@@ -7,7 +7,7 @@
     "summers": false,
     "seed": 2026
   },
-  "simulator_sha256": "f67c680ff006",
+  "simulator_sha256": "9447f6278226",
   "check": {
     "against": "data/processed/simulation.json",
     "majors": 8,
@@ -18,11 +18,12 @@
       "name": "Computer Science",
       "cohort": 1000,
       "distribution": {
-        "7": 109,
-        "8": 642,
-        "9": 217,
-        "10": 25,
-        "11": 7
+        "7": 111,
+        "8": 674,
+        "9": 185,
+        "10": 23,
+        "11": 6,
+        "12": 1
       },
       "groups": {
         "CS-g13": {
@@ -52,8 +53,7 @@
         "CS-g23": {
           "label": "Senior Project",
           "counts": {
-            "CSC 4160 + CSC 4161": 589,
-            "CSC 4460": 411
+            "CSC 4460": 1000
           }
         }
       }
@@ -113,15 +113,15 @@
       "name": "Computer Engineering",
       "cohort": 1000,
       "distribution": {
-        "8": 79,
-        "9": 8,
-        "10": 712,
-        "11": 80,
-        "12": 90,
-        "13": 14,
-        "14": 12,
-        "15": 2,
-        "16": 2,
+        "8": 68,
+        "9": 4,
+        "10": 725,
+        "11": 81,
+        "12": 84,
+        "13": 16,
+        "14": 15,
+        "15": 3,
+        "16": 3,
         ">16": 1
       },
       "groups": {
@@ -152,7 +152,8 @@
         "CPE-g26": {
           "label": "Electronics I and Electronics Laboratory I",
           "counts": {
-            "EE 3306 + EE 3306L": 1000
+            "EE 3306 + EE 3306L": 905,
+            "EE 2328": 95
           }
         },
         "CPE-g27": {
@@ -168,31 +169,27 @@
       "name": "Electrical Engineering",
       "cohort": 1000,
       "distribution": {
-        "8": 58,
-        "9": 584,
-        "10": 247,
-        "11": 73,
-        "12": 22,
-        "13": 6,
-        "14": 6,
+        "8": 55,
+        "9": 583,
+        "10": 252,
+        "11": 77,
+        "12": 20,
+        "13": 5,
+        "14": 5,
         "15": 2,
-        "16": 1,
         ">16": 1
       },
       "groups": {
         "EE-g14": {
           "label": "Senior Project Design Laboratory I",
           "counts": {
-            "EE 4465": 993,
-            "EE 4463 | EE 4465": 6,
-            "EE 4463": 1
+            "EE 4465": 1000
           }
         },
         "EE-g15": {
           "label": "Senior Project Design Laboratory II",
           "counts": {
-            "EE 4466": 999,
-            "EE 4464": 1
+            "EE 4466": 1000
           }
         }
       }
@@ -230,43 +227,43 @@
       "name": "Mathematics",
       "cohort": 1000,
       "distribution": {
-        "6": 531,
-        "7": 65,
-        "8": 308,
-        "9": 24,
-        "10": 57,
-        "11": 4,
-        "12": 9,
-        "14": 2
+        "6": 518,
+        "7": 68,
+        "8": 307,
+        "9": 21,
+        "10": 67,
+        "11": 3,
+        "12": 13,
+        "14": 1,
+        "16": 2
       },
       "groups": {
         "MATH-g2": {
           "label": "Calculus II",
           "counts": {
-            "MATH 1262 | MATH 1263": 903,
-            "MATH 1262": 97
+            "MATH 1262 | MATH 1263": 921,
+            "MATH 1262": 79
           }
         },
         "MATH-g7": {
           "label": "Required Courses",
           "counts": {
-            "MATH 3051": 866,
-            "MATH 3111": 129,
-            "MATH 3301": 5
+            "MATH 3051": 915,
+            "MATH 3111": 85
           }
         },
         "MATH-g11": {
           "label": "Abstract Algebra II",
           "counts": {
-            "MATH 4202": 931,
-            "MATH 4265": 69
+            "MATH 4202": 937,
+            "MATH 4265": 63
           }
         },
         "MATH-g12": {
           "label": "Required Courses",
           "counts": {
-            "MATH 4463": 987,
-            "MATH 4461 + MATH 4462": 13
+            "MATH 4463": 998,
+            "MATH 4461 + MATH 4462": 2
           }
         },
         "MATH-g16": {
@@ -281,16 +278,15 @@
       "name": "Statistics",
       "cohort": 1000,
       "distribution": {
-        "4": 291,
+        "4": 292,
         "5": 263,
-        "6": 345,
-        "7": 23,
-        "8": 52,
-        "9": 2,
+        "6": 343,
+        "7": 22,
+        "8": 55,
+        "9": 4,
         "10": 17,
-        "11": 1,
         "12": 3,
-        "14": 3
+        "14": 1
       },
       "groups": {
         "STAT-g8": {
@@ -303,9 +299,7 @@
         "STAT-g13": {
           "label": "List A",
           "counts": {
-            "STAT 4770": 837,
-            "STAT 4750": 156,
-            "STAT 4740": 7
+            "STAT 4790": 1000
           }
         }
       }
@@ -315,14 +309,13 @@
       "cohort": 1000,
       "distribution": {
         "7": 125,
-        "8": 413,
-        "9": 341,
+        "8": 408,
+        "9": 344,
         "10": 22,
-        "11": 81,
+        "11": 83,
         "12": 3,
         "13": 11,
-        "14": 1,
-        "15": 2,
+        "15": 3,
         ">16": 1
       },
       "groups": {
@@ -335,12 +328,50 @@
         "PHYS-g15": {
           "label": "Lab Elective",
           "counts": {
-            "PHYS 4428": 874,
-            "PHYS 3323": 74,
-            "PHYS 4425": 52
+            "PHYS 4428": 979,
+            "PHYS 4425": 21
           }
         }
       }
     }
+  },
+  "senior_project_sensitivity": {
+    "major": "CS",
+    "group": "CS-g23",
+    "label": "Senior Project",
+    "runs": [
+      {
+        "forced": [
+          "CSC 4160",
+          "CSC 4161"
+        ],
+        "mean_terms": 8.78,
+        "counts": {
+          "CSC 4160 + CSC 4161": 999,
+          "none completed": 1
+        },
+        "mean_matches_simulation": true
+      },
+      {
+        "forced": [
+          "CSC 4460"
+        ],
+        "mean_terms": 8.14,
+        "counts": {
+          "CSC 4460": 1000
+        },
+        "mean_matches_simulation": true
+      },
+      {
+        "forced": [
+          "CSC 4461"
+        ],
+        "mean_terms": 8.14,
+        "counts": {
+          "CSC 4461": 1000
+        },
+        "mean_matches_simulation": true
+      }
+    ]
   }
 }

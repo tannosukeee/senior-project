@@ -1,7 +1,8 @@
 """The web planner's option and branch rules, as the simulation and the CPM use them."""
 import json
 
-from prereq.analysis.choice import CAPSTONE_PAIRS, choose_option, extra_units, finish_terms, is_elective, pick_branch
+from prereq.analysis.choice import (CAPSTONE_PAIRS, choose_option, claim_options, extra_units, finish_terms,
+                                    is_elective, pick_branch, sticky_option)
 from prereq.analysis.q2s import CPM
 from prereq.analysis.simulate import Curriculum, State
 
@@ -146,3 +147,50 @@ def test_simulation_keeps_a_capstone_pair_together():
     assert s.hold_back(s.plan()) == {"CSC 4160"}      # wait for the fall of senior year
     s = State(cur, set(), 2, "F", False, 15)          # senior from spring: CSC 4160 now, CSC 4161 next spring
     assert s.hold_back(s.plan()) == set()
+
+
+def test_sticky_option_started_then_previous_then_earlier_finish():
+    fin = {"A": 2, "B": 2, "C": 1}
+    kw = dict(extra=lambda o: 0, finish=lambda o: fin[o[0]])
+    opts = [["A"], ["B"], ["C"]]
+    assert sticky_option(opts, started=lambda o: False, **kw) == ["C"]                    # the rule
+    assert sticky_option(opts, started=lambda o: o == ["B"], **kw) == ["B"]               # started wins
+    assert sticky_option(opts, started=lambda o: o != ["C"], **kw) == ["A"]               # catalog order among started
+    fin["C"] = 2
+    assert sticky_option(opts, started=lambda o: False, previous=["B"], **kw) == ["B"]    # a tie keeps the old choice
+    fin["C"] = 1
+    assert sticky_option(opts, started=lambda o: False, previous=["B"], **kw) == ["C"]    # one term earlier: switch
+    assert sticky_option(opts, started=lambda o: o == ["A"], previous=["B"], **kw) == ["A"]   # started beats previous
+
+
+def test_claim_options_one_course_counts_once():
+    g1 = {"options": [["M"], ["N"]]}
+    g2 = {"options": [["M"], ["P"]]}
+    usable = claim_options([g1, g2], done=set(), chosen=lambda g, ok: ok[0])
+    assert usable[id(g1)] == [["M"], ["N"]] and usable[id(g2)] == [["P"]]
+    usable = claim_options([g1, g2], done={"M", "N"}, chosen=lambda g, ok: ok[0])   # g1 counts M, its first done option
+    assert usable[id(g2)] == [["P"]]
+
+
+def test_simulation_choice_is_sticky_from_term_to_term():
+    # S 4 is offered in spring only, B 4 in fall and spring. In fall B 4 finishes first; next spring both
+    # finish in term 0 and catalog order alone would switch to S 4. The student keeps B 4.
+    nodes = [dict(node("S 4"), term="SP"), node("B 4")]
+    g = {"id": "s", "kind": "choose", "units": [4, 4], "label": "Senior Project", "elective": False,
+         "options": [["S 4"], ["B 4"]]}
+    cur = Curriculum({"nodes": nodes, "edges": []}, {"name": "T", "groups": [g]}, set())
+    fall = State(cur, set(), 0, "F")
+    assert fall.chosen(g) == ["B 4"]
+    assert State(cur, set(), 0, "SP").chosen(g) == ["S 4"]                         # no memory: the advice flips
+    assert State(cur, set(), 0, "SP", prev=fall.choices()).chosen(g) == ["B 4"]    # sticky
+    assert State(cur, set(), 0, "SP", prev=fall.choices(), started={"S 4"}).chosen(g) == ["S 4"]   # S 4 attempted
+
+
+def test_simulation_course_counts_for_one_group_only():
+    nodes = [node("M 1"), node("N 1"), node("P 1")]
+    g1 = {"id": "a", "kind": "choose", "units": [4, 4], "label": "A", "elective": False, "options": [["M 1"], ["N 1"]]}
+    g2 = {"id": "b", "kind": "choose", "units": [4, 4], "label": "B", "elective": False, "options": [["M 1"], ["P 1"]]}
+    cur = Curriculum({"nodes": nodes, "edges": []}, {"name": "T", "groups": [g1, g2]}, set())
+    s = State(cur, set(), 0, "F")
+    assert s.chosen(g1) == ["M 1"] and s.chosen(g2) == ["P 1"]
+    assert State(cur, {"M 1"}, 0, "F").open_groups() == [g2]     # M 1 done counts for g1 only

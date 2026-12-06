@@ -8,7 +8,12 @@
                    cheapest branch counts. As extraUnits.
   choose_option    the option a student takes in a choose-one group: fewest extra units, then the earliest
                    term in which the option is finished; catalog order is the final tie-break (the first
-                   listed wins). As chosenOption.
+                   listed wins). As ruleOption without a stored choice.
+  sticky_option    choose_option made stable from term to term: a started option wins, else the option
+                   chosen before is kept unless the rule's pick finishes at least a term earlier. As
+                   ruleOption.
+  claim_options    no course counts for two requirement groups (catalog footnote, see the function). As
+                   claimedBefore.
   finish_terms     the term in which each course would be finished, counted from the student's next term:
                    prerequisites one term earlier, the class standing reached, and a term in which the
                    course is offered (the caller says which seasons; TBD counts as F and SP). No unit cap.
@@ -72,6 +77,36 @@ def choose_option(options, *, extra, finish):
     """finish(o) -> the term index in which option o would be finished. min() keeps the first of equal
     keys, so catalog order breaks the last tie."""
     return min(options, key=lambda o: (extra(o), finish(o)))
+
+
+def sticky_option(options, *, extra, finish, started, previous=None):
+    """The option a student keeps in a choose-one group, so advice does not flip from term to term.
+    1. An option with a course done or in progress (started(o)) wins over options with none: the rule
+       picks among the started options only, if there are any.
+    2. Otherwise the option chosen before (previous) is kept unless the rule's pick (choose_option)
+       finishes at least one term earlier.
+    3. Catalog order stays the last tie-break (inside choose_option). As ruleOption in web/index.html."""
+    cands = [o for o in options if started(o)] or list(options)
+    pick = choose_option(cands, extra=extra, finish=finish)
+    if previous is not None and previous != pick and previous in cands and not finish(pick) < finish(previous):
+        return previous
+    return pick
+
+
+def claim_options(groups, *, done, chosen):
+    """No course counts for two requirement groups. Groups are visited in catalog order; each claims the
+    courses of its first finished option, or else of the option chosen for it (chosen(g, usable)), and a
+    later group can use only options with no claimed course. Source: "Courses used to satisfy any other
+    Major or Support requirement are not allowed to count toward this electives requirement."
+    (data/raw/programs/bs-cs.html:597, footnote 3; the same rule in bs-se.html:569).
+    Returns {id(g): the options g may use}."""
+    claimed, usable = set(), {}
+    for g in groups:
+        ok = [o for o in g["options"] if not claimed & set(o)]
+        usable[id(g)] = ok
+        fin = [o for o in ok if all(c in done for c in o)]
+        claimed |= set(fin[0] if fin else (chosen(g, ok) if ok else ()))
+    return usable
 
 
 # (first, second): the second course's prerequisite names the first (tests/test_choice.py checks graph.json).

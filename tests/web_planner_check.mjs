@@ -1,0 +1,89 @@
+// Runs web/index.html's planner functions in a Node sandbox (as scripts/planner_units.mjs does) and prints
+// JSON for tests/test_web_planner.py:
+//   replan:  a freshman who replans every term (the courses of the term just planned become done, the start
+//            moves on a term, settleChoices stores the rule's choice) and the choice of every open group
+//            each term, for STAT and CS;
+//   cases:   single checks of the sticky rule, the elective flag and the one-group-per-course rule.
+//   node tests/web_planner_check.mjs
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const WEB = path.join(ROOT, "web");
+const DATA = ["graph_data.js", "quarter_data.js", "requirements_data.js", "dominance_data.js", "programs_data.js"];
+const html = fs.readFileSync(path.join(WEB, "index.html"), "utf8");
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+const planner = scripts.find(s => /\bfunction buildPlan\(/.test(s));
+const pure = planner.slice(0, planner.search(/\bfunction planOpts\(/));
+const majorBlock = scripts.find(s => /window\.MAJOR\s*=/.test(s) && /window\.REQUIREMENTS\s*=/.test(s));
+
+function load(major) {
+    const acct = JSON.stringify({ active: "x", accounts: { x: { me: { major } } } });
+    const ctx = { console, localStorage: { getItem: () => acct, setItem() { } } };
+    ctx.window = ctx;
+    vm.createContext(ctx);
+    for (const f of DATA) vm.runInContext(fs.readFileSync(path.join(WEB, f), "utf8"), ctx, { filename: f });
+    vm.runInContext(majorBlock, ctx);
+    vm.runInContext(pure + `
+;globalThis.__p = { buildPlan, ruleOption, chosenOption, settleChoices, usableOptions, groupDone, isElective, termSequence,
+    REQUIREMENTS, LEVELS, set me(v) { me = v; }, get me() { return me; } };`, ctx);
+    return ctx.__p;
+}
+
+const choose = P => P.REQUIREMENTS.groups.filter(g => g.kind === "choose" && !P.isElective(g) && !P.groupDone(g));
+const choices = P => Object.fromEntries(choose(P).map(g => [g.id, P.chosenOption(g).join("+")]));
+
+function replan(major, start) {
+    const P = load(major);
+    P.me = { courses: [], standing: "freshman", from: {}, major, plan: { start, cap: 16, summer: false, failed: [] } };
+    const terms = [];
+    for (let k = 0; k < 12; k++) {
+        const me = P.me;
+        P.settleChoices(me.plan);
+        const r = P.buildPlan(me.plan);
+        if (!r.terms.length) break;
+        terms.push({ start: me.plan.start, standing: me.standing, choices: choices(P), plain: plainChoices(P) });
+        me.courses = [...me.courses, ...r.terms[0].courses];
+        me.plan = { ...me.plan, start: (() => { const s = P.termSequence(me.plan.start, 2, false); return s[1].season + " " + s[1].year; })() };
+        me.standing = P.LEVELS[Math.min(3, Math.floor((k + 1) / 2))];
+    }
+    return terms;
+}
+
+// The rule with no stored choice: what the advice would be without stickiness.
+function plainChoices(P) {
+    const saved = P.me.plan.rule;
+    P.me.plan.rule = {};
+    const out = choices(P);
+    P.me.plan.rule = saved;
+    return out;
+}
+
+const out = { replan: { STAT: replan("STAT", "F 2027"), CS: replan("CS", "F 2027") }, cases: {} };
+
+{   // CS-g23: CSC 4460 and CSC 4461 finish in the same term; CSC 4160 + CSC 4161 a term later.
+    const P = load("CS");
+    const g = P.REQUIREMENTS.groups.find(x => x.id === "CS-g23");
+    const fresh = rule => { P.me = { courses: [], standing: "freshman", from: {}, major: "CS", plan: { start: "F 2027", cap: 16, summer: false, failed: [], rule } }; return P.ruleOption(g).join("+"); };
+    out.cases.cs_rule = fresh({});
+    out.cases.cs_tie_keeps_previous = fresh({ "CS-g23": "CSC 4461" });
+    out.cases.cs_later_previous_switches = fresh({ "CS-g23": "CSC 4160+CSC 4161" });
+    P.me = { courses: ["CSC 4160"], standing: "senior", from: {}, major: "CS", plan: { start: "F 2027", cap: 16, summer: false, failed: [], rule: { "CS-g23": "CSC 4460" } } };
+    out.cases.cs_started_wins = P.ruleOption(g).join("+");
+    out.cases.elective_flag = Object.fromEntries(P.REQUIREMENTS.groups.map(x => [x.id, [P.isElective(x), Boolean(x.elective)]]));
+}
+{   // STAT-g8 and STAT-g14 both list STAT 3800.
+    const P = load("STAT");
+    const g8 = P.REQUIREMENTS.groups.find(x => x.id === "STAT-g8"), g14 = P.REQUIREMENTS.groups.find(x => x.id === "STAT-g14");
+    P.me = { courses: [], standing: "freshman", from: {}, major: "STAT", plan: { start: "F 2027", cap: 16, summer: false, failed: [] } };
+    out.cases.stat_g8 = P.chosenOption(g8).join("+");
+    out.cases.stat_g14_usable_new = P.usableOptions(g14).map(o => o.join("+"));
+    out.cases.stat_g14_elective = P.isElective(g14);
+    P.me = { courses: ["STAT 3800"], standing: "junior", from: {}, major: "STAT", plan: { start: "F 2027", cap: 16, summer: false, failed: [] } };
+    out.cases.stat_g8_done = P.groupDone(g8);
+    out.cases.stat_g14_usable_with_3800 = P.usableOptions(g14).map(o => o.join("+"));
+    out.cases.stat_g14_units_done = P.groupDone(g14);
+}
+console.log(JSON.stringify(out));

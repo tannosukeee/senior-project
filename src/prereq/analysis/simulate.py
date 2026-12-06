@@ -46,7 +46,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
 
-from prereq.analysis.choice import (CAPSTONE_PAIRS, INF, choose_option, extra_units, finish_terms, is_elective,
+from prereq.analysis.choice import (CAPSTONE_PAIRS, INF, choose_option, claim_options, sticky_option, extra_units, finish_terms, is_elective,
                                     pick_branch, required_courses, units_of)
 from prereq.analysis.dominance import UNSAT, Model, is_retired
 from prereq.analysis.q2s import transition_only
@@ -127,10 +127,14 @@ class Curriculum:
 
 class State:
     """CPM for one student at one moment: what is passed, the current standing level, the season of the
-    next term and the units already earned toward the next standing level."""
+    next term and the units already earned toward the next standing level. prev: {group key: option}
+    chosen in the student's earlier terms; started: courses attempted but not passed (failed, to retake).
+    Both feed the sticky option rule (choice.sticky_option)."""
 
-    def __init__(self, cur, done, level, season="F", summers=False, earned=0):
+    def __init__(self, cur, done, level, season="F", summers=False, earned=0, prev=None, started=frozenset()):
         self.cur, self.done, self.level = cur, done, level
+        self.prev, self.started = dict(prev or {}), set(started)
+        self._chosen, self._usable = {}, None
         self.order = ["SP", "SU", "F"] if summers else ["SP", "F"]
         self.i0 = self.order.index(season)
         self.earned = earned
@@ -219,25 +223,49 @@ class State:
             self._have = set(self.done) | {c for g in self.open_groups() for c in self.chosen(g)}
         return self._have
 
-    def options(self, g):
-        known = [o for o in g["options"] if all(self.cur.catalog(c) or c in self.done for c in o)]
-        return known or g["options"]
+    def usable_options(self, g):
+        """Options of g with no course claimed by an earlier group (choice.claim_options); all options if
+        every one is claimed."""
+        if self._usable is None:
+            self._usable = {}
+            self._usable = claim_options(self.cur.groups, done=self.done, chosen=self._pick)
+        return self._usable.get(id(g)) or g["options"]
+
+    def options(self, g, ok=None):
+        ok = ok if ok is not None else self.usable_options(g)
+        known = [o for o in ok if all(self.cur.catalog(c) or c in self.done for c in o)]
+        return known or ok
+
+    def _pick(self, g, ok):
+        key = group_key(g)
+        if key not in self._chosen:
+            cur = self.cur
+            if g.get("id") in cur.forced:
+                self._chosen[key] = cur.forced[g["id"]]
+            else:
+                self._chosen[key] = sticky_option(
+                    self.options(g, ok),
+                    extra=lambda o: extra_units(o, tree=cur.tree, args=cur.args, catalog=cur.catalog,
+                                                units=lambda c: units_of(cur.byid.get(c)),
+                                                free=lambda c: c in cur.required or c in self.done),
+                    finish=lambda o: max(self.finish(c) for c in o),
+                    started=lambda o: any(c in self.done or c in self.started for c in o),
+                    previous=self.prev.get(key))
+        return self._chosen[key]
 
     def chosen(self, g):
-        """The web planner's rule: fewest extra prerequisite units, then the earliest finishing term
-        (offerings and standing), then catalog order. A forced option (sensitivity runs) wins."""
-        cur = self.cur
-        if g.get("id") in cur.forced:
-            return cur.forced[g["id"]]
-        return choose_option(
-            self.options(g),
-            extra=lambda o: extra_units(o, tree=cur.tree, args=cur.args, catalog=cur.catalog,
-                                        units=lambda c: units_of(cur.byid.get(c)),
-                                        free=lambda c: c in cur.required or c in self.done),
-            finish=lambda o: max(self.finish(c) for c in o))
+        """The web planner's rule (ruleOption): fewest extra prerequisite units, then the earliest
+        finishing term (offerings and standing), then catalog order; made sticky by choice.sticky_option.
+        A forced option (sensitivity runs) wins."""
+        return self._pick(g, self.usable_options(g))
+
+    def choices(self):
+        """{group key: option} for every open group: what the student keeps for the next term."""
+        return {group_key(g): self.chosen(g) for g in self.open_groups()}
 
     def open_groups(self):
-        return [g for g in self.cur.groups if not any(all(c in self.done for c in o) for o in g["options"])]
+        return [g for g in self.cur.groups
+                if not any(all(c in self.done for c in o) for o in self.usable_options(g))]
 
     def plan(self):
         """Chosen option of every open group, plus prerequisites they still need."""
@@ -292,6 +320,10 @@ class State:
         return total, {c: latest(c) - self.steps(c) for c in plan}
 
 
+def group_key(g):
+    return g.get("id") or g["label"]
+
+
 def critical_set(cur):
     """Critical courses of a new student: float 0, plus one longest chain ignoring standing."""
     s = State(cur, set(), 0)
@@ -318,7 +350,7 @@ def simulate_student(cur, crit, rates, rng, opts, writer, sid, states=None):
     term (courses passed, failed and not yet retaken, standing level) is appended to it; the random
     draws are the same either way."""
     ability = rng.gauss(0, opts["ability_sd"])
-    done, failed_open, attempts = set(), set(), Counter()
+    done, failed_open, attempts, prev = set(), set(), Counter(), {}
     level, earned, used_terms = 0, 0, 0
     seasons = ["SP", "SU", "F"] if opts["summers"] else ["SP", "F"]
     season_i = seasons.index("F") if "F" in seasons else 0
@@ -326,12 +358,13 @@ def simulate_student(cur, crit, rates, rng, opts, writer, sid, states=None):
     total_units, gp_sum, gp_units, n_pass, n_fail, failed_units, last_load = 0, 0.0, 0, 0, 0, 0, 0
     while used_terms < MAX_TERMS:
         season = seasons[season_i]
-        state = State(cur, done, level, season, opts["summers"], earned)
+        state = State(cur, done, level, season, opts["summers"], earned, prev, failed_open)
         if not state.open_groups():
             break
+        prev = {**prev, **state.choices()}          # the choice sticks (choice.sticky_option)
         if states is not None:
             states.append({"done": set(done), "failed_open": set(failed_open), "level": level,
-                           "season": season, "earned": earned})
+                           "season": season, "earned": earned, "prev": dict(prev)})
         season_i = (season_i + 1) % len(seasons)
         plan = state.plan()
         total, fl = state.floats(plan)
@@ -615,7 +648,11 @@ def write_report(res, sens, opts, sp=None):
           "up to 15 units toward standing; a failed course earns nothing).",
           "- Students follow the advice of the tool (lowest float first) and never change major or take a term off.",
           "- In a choose-one group a student takes the option with the fewest extra prerequisite units, then the one "
-          "that would finish earliest given offerings and standing (no unit cap), then the first listed.",
+          "that would finish earliest given offerings and standing (no unit cap), then the first listed. The choice "
+          "is sticky: an option with a course passed or failed (to retake) wins, and otherwise the option chosen "
+          "the term before is kept unless the rule's pick finishes at least one term earlier.",
+          "- A course counts toward one requirement group only (the catalog's footnote on the elective lists, "
+          "`data/raw/programs/bs-cs.html:597`).",
           "- The first course of a two-course capstone waits until the term before the second when that does not "
           "delay the second course or the end of the plan (our planning preference, not a catalog rule).",
           "- Course offerings follow the catalog's 'Term Typically Offered'; TBD means fall and spring.",

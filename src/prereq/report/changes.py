@@ -20,7 +20,6 @@ from pathlib import Path
 
 from prereq.analysis import q2s as Q
 from prereq.analysis.simulate import WEAK_AUC, early_warning
-from prereq.graph.requirements import mark_electives
 
 REPO = Path(__file__).resolve().parents[3]
 
@@ -182,11 +181,28 @@ def rule_history():
     return {"json": first_json, "py": first_py, "same": same}
 
 
-def web_elective_labels():
-    """The labels the web planner's isElective matches (web/index.html)."""
-    line = next((l for l in (REPO / "web/index.html").read_text(encoding="utf-8").splitlines()
-                 if "const isElective" in l), "")
-    return [J(x, "web/index.html isElective") for x in re.findall(r'g\.label === "([^"]+)"', line)]
+def old_q2s_labels(commit):
+    """The labels q2s matched before the fixes: ELECTIVE_LABELS in that commit's src/prereq/analysis/q2s.py."""
+    src = git("show", f"{commit}:src/prereq/analysis/q2s.py") or ""
+    m = re.search(r"ELECTIVE_LABELS = \{([^}]*)\}", src)
+    return [J(x, f"{commit}:src/prereq/analysis/q2s.py ELECTIVE_LABELS") for x in re.findall(r'"([^"]+)"', m.group(1))] if m else []
+
+
+FOOTNOTE = ("Courses used to satisfy any other Major or Support requirement are not allowed to count toward this "
+            "electives requirement.")
+
+
+def footnote_line():
+    """Line of data/raw/programs/bs-cs.html that states FOOTNOTE (the first one, Technical Electives)."""
+    lines = (REPO / "data/raw/programs/bs-cs.html").read_text(encoding="utf-8").splitlines()
+    n = next(i for i, l in enumerate(lines, 1) if FOOTNOTE in re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", l)))
+    return V(n, "data/raw/programs/bs-cs.html (line of the footnote)")
+
+
+def web_reads_flag():
+    """Whether web/index.html's isElective reads the elective flag."""
+    return bool(re.search(r"const isElective = g => Boolean\(g\.elective\);",
+                          (REPO / "web/index.html").read_text(encoding="utf-8")))
 
 
 def arrow(a, b):
@@ -232,10 +248,9 @@ def what_changed(d, B, A, programs):
     gb = {g: (m, r["groups"][g]["label"]) for m, r in B["options_taken"]["results"].items() for g in r["groups"]}
     ga = {g: (m, r["groups"][g]["label"]) for m, r in A["options_taken"]["results"].items() for g in r["groups"]}
     flagged = [g for p in programs.values() for g in p["groups"] if g.get("elective")]
-    labels = web_elective_labels()
-    web_differ = [g for g in flagged if g["label"] not in labels]
-    day = re.search(r"after the (\w+ \d+) user test", mark_electives.__doc__ or "")
-    test_day = J(day.group(1) if day else "planned", "prereq.graph.requirements.mark_electives docstring")
+    labels = old_q2s_labels(B["options_taken"].get("source_commit", "4b2b83d"))
+    if not web_reads_flag():
+        raise SystemExit("web/index.html isElective does not read the elective flag; update this paragraph")
     d.add("## What was fixed and why", "",
           "The web planner and the analyses described different plans. The analyses now apply the planner's "
           "option and prerequisite rules, written once in `src/prereq/analysis/choice.py` and used by the "
@@ -262,10 +277,19 @@ def what_changed(d, B, A, programs):
           f"\"elective\" in its label and more than five options. q2s used two labels instead "
           f"({d.ts(labels, ' and ')}). The requirement data now carries an `elective` flag, written from the "
           f"catalog by `prereq.graph.requirements.mark_electives` with that structural rule, and every analysis "
-          f"reads it; {d.n(count(flagged, 'programs.json elective'))} groups carry it. The web planner still "
-          f"matches the two labels until after the {d.t(test_day)} user test, so it plans "
-          f"{d.n(count(web_differ, 'flagged groups without a web label'))} flagged groups that the analyses "
-          f"leave out ({d.ts(g['id'] for g in web_differ)}; listed in `tests/test_requirements.py`).", "")
+          f"reads it; {d.n(count(flagged, 'programs.json elective'))} groups carry it. After the user test the "
+          f"web planner reads the same flag (`isElective` in `web/index.html`), so it no longer plans the "
+          f"multi-course elective lists that the analyses leave out.",
+          f"- **One course, one requirement (after the user test).** A course counts toward one requirement "
+          "group only: groups are visited in catalog order, each claims the courses it counts, and a later "
+          "group can use only options with no claimed course. The catalog states it for the elective lists: "
+          f"\"{FOOTNOTE}\" (`data/raw/programs/bs-cs.html:{d.n(footnote_line())}`). Planned groups share no "
+          "course, so this changes which courses count toward the elective lists, not the plans.",
+          "- **Sticky choices (after the user test).** The option rule is applied again every term, and with "
+          "the season-aware finish term its answer could change from term to term. Now an option with a course "
+          "done or in progress wins, and otherwise the option chosen before is kept unless the rule's pick "
+          "finishes at least one term earlier; catalog order still breaks the last tie. The planner stores the "
+          "rule's choice with the student's plan settings, the simulation in the student's state.", "")
     lost = [g for g in gb if g not in ga]
     new = [g for g in ga if g not in gb]
     if lost or new:

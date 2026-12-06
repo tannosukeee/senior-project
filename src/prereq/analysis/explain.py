@@ -181,7 +181,8 @@ class Student:
 def features(cur, crit, st, season="F"):
     """The same features the simulator records at the start of a term (see simulate_student).
     season: the season of the term about to start (the option rule counts offerings from it)."""
-    s = State(cur, st.done, st.level, season, False, max(0, st.units - UNITS_PER_LEVEL * st.level))
+    s = State(cur, st.done, st.level, season, False, max(0, st.units - UNITS_PER_LEVEL * st.level),
+              started=st.failed_open)      # no earlier choices known: a started option still wins
     plan = s.plan()
     total, fl = s.floats(plan)
     row = {
