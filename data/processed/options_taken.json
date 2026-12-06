@@ -7,7 +7,7 @@
     "summers": false,
     "seed": 2026
   },
-  "simulator_sha256": "9447f6278226",
+  "simulator_sha256": "8f958ae8d0f5",
   "check": {
     "against": "data/processed/simulation.json",
     "majors": 8,
@@ -113,15 +113,15 @@
       "name": "Computer Engineering",
       "cohort": 1000,
       "distribution": {
-        "8": 68,
-        "9": 4,
-        "10": 725,
-        "11": 81,
-        "12": 84,
-        "13": 16,
-        "14": 15,
-        "15": 3,
-        "16": 3,
+        "8": 79,
+        "9": 8,
+        "10": 711,
+        "11": 80,
+        "12": 90,
+        "13": 14,
+        "14": 13,
+        "15": 2,
+        "16": 2,
         ">16": 1
       },
       "groups": {
@@ -152,8 +152,7 @@
         "CPE-g26": {
           "label": "Electronics I and Electronics Laboratory I",
           "counts": {
-            "EE 3306 + EE 3306L": 905,
-            "EE 2328": 95
+            "EE 3306 + EE 3306L": 1000
           }
         },
         "CPE-g27": {
@@ -170,26 +169,25 @@
       "cohort": 1000,
       "distribution": {
         "8": 55,
-        "9": 583,
+        "9": 542,
         "10": 252,
-        "11": 77,
-        "12": 20,
-        "13": 5,
-        "14": 5,
-        "15": 2,
-        ">16": 1
+        "11": 109,
+        "12": 24,
+        "13": 14,
+        "14": 2,
+        "15": 2
       },
       "groups": {
         "EE-g14": {
           "label": "Senior Project Design Laboratory I",
           "counts": {
-            "EE 4465": 1000
+            "EE 4463": 1000
           }
         },
         "EE-g15": {
           "label": "Senior Project Design Laboratory II",
           "counts": {
-            "EE 4466": 1000
+            "EE 4464": 1000
           }
         }
       }
@@ -227,29 +225,28 @@
       "name": "Mathematics",
       "cohort": 1000,
       "distribution": {
-        "6": 518,
-        "7": 68,
-        "8": 307,
-        "9": 21,
+        "6": 510,
+        "7": 65,
+        "8": 319,
+        "9": 22,
         "10": 67,
-        "11": 3,
-        "12": 13,
-        "14": 1,
-        "16": 2
+        "11": 2,
+        "12": 12,
+        "14": 2,
+        "16": 1
       },
       "groups": {
         "MATH-g2": {
           "label": "Calculus II",
           "counts": {
-            "MATH 1262 | MATH 1263": 921,
-            "MATH 1262": 79
+            "MATH 1262 | MATH 1263": 922,
+            "MATH 1262": 78
           }
         },
         "MATH-g7": {
           "label": "Required Courses",
           "counts": {
-            "MATH 3051": 915,
-            "MATH 3111": 85
+            "MATH 3051": 1000
           }
         },
         "MATH-g11": {
@@ -262,8 +259,7 @@
         "MATH-g12": {
           "label": "Required Courses",
           "counts": {
-            "MATH 4463": 998,
-            "MATH 4461 + MATH 4462": 2
+            "MATH 4463": 1000
           }
         },
         "MATH-g16": {
@@ -292,8 +288,7 @@
         "STAT-g8": {
           "label": "Introduction to Statistical Computing with SAS and SQL",
           "counts": {
-            "STAT 3800": 998,
-            "DATA 3301": 2
+            "STAT 3800": 1000
           }
         },
         "STAT-g13": {
@@ -308,15 +303,16 @@
       "name": "Physics",
       "cohort": 1000,
       "distribution": {
-        "7": 125,
-        "8": 408,
-        "9": 344,
-        "10": 22,
-        "11": 83,
-        "12": 3,
-        "13": 11,
-        "15": 3,
-        ">16": 1
+        "7": 117,
+        "8": 441,
+        "9": 304,
+        "10": 30,
+        "11": 79,
+        "12": 10,
+        "13": 14,
+        "14": 1,
+        "15": 2,
+        ">16": 2
       },
       "groups": {
         "PHYS-g13": {
@@ -328,8 +324,8 @@
         "PHYS-g15": {
           "label": "Lab Elective",
           "counts": {
-            "PHYS 4428": 979,
-            "PHYS 4425": 21
+            "PHYS 3323": 626,
+            "PHYS 4425": 374
           }
         }
       }

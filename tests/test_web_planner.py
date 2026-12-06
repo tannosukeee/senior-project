@@ -35,7 +35,7 @@ def test_sticky_rule_cases(out):
     c = out["cases"]
     assert c["cs_rule"] == "CSC 4460"
     assert c["cs_tie_keeps_previous"] == "CSC 4461"                  # same finish term: keep the old choice
-    assert c["cs_later_previous_switches"] == "CSC 4460"             # the rule's pick finishes a term earlier
+    assert c["cs_one_term_later_keeps"] == "CSC 4160+CSC 4161"    # the rule's pick finishes only a term earlier
     assert c["cs_started_wins"] == "CSC 4160+CSC 4161"               # a course of the pair is done
 
 
@@ -49,3 +49,22 @@ def test_a_course_counts_for_one_group(out):
     assert "STAT 3800" not in c["stat_g14_usable_new"]               # planned for STAT-g8
     assert c["stat_g8_done"] and "STAT 3800" not in c["stat_g14_usable_with_3800"]
     assert c["stat_g14_units_done"] is False
+
+
+def test_switch_threshold_two_terms(out):
+    c = out["cases"]
+    assert c["switch_terms"] == 2
+    rows = c["stat_threshold"]
+    for r in rows:
+        switch = r["pick_finish"] <= r["previous_finish"] - 2
+        assert r["result"] == (r["pick"] if switch else r["previous"]), r
+    gaps = {r["previous_finish"] - r["pick_finish"] for r in rows}
+    assert 1 in gaps and any(g >= 2 for g in gaps)           # both sides of the threshold are exercised
+
+
+def test_consent_only_course_needs_senior_standing_in_the_planner(out):
+    t = out["cases"]["ee_4465_tree"]
+    assert t["op"] == "AND" and t["args"][0]["leaf"] == "CONSENT"
+    assert t["args"][1] == {"leaf": "STANDING", "level": "senior", "text": t["args"][1]["text"]}
+    assert out["cases"]["ee_choices"]["EE-g15"] == "EE 4464"
+    assert not out["cases"]["ee_plan"]["unscheduled"]

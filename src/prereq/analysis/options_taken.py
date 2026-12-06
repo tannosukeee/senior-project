@@ -97,7 +97,8 @@ def main():
     paths = [a for a in args if a.endswith(".json")]
     commit = next((a.split("=", 1)[1] for a in args if a.startswith("--from-commit=")), None)
     out = Path(paths[0]) if paths else OUT
-    graph = json.loads(S.GRAPH.read_text(encoding="utf-8"))
+    load = getattr(S, "load_graph", None)        # an older simulator (--from-commit) has no consent assumption
+    graph = load(S.GRAPH) if load else json.loads(S.GRAPH.read_text(encoding="utf-8"))
     programs = json.loads(S.PROGRAMS.read_text(encoding="utf-8"))
     rates = json.loads(S.PASS_RATES.read_text(encoding="utf-8")) if S.PASS_RATES.exists() else {}
     opts = S.default_opts(cohort=sizes[0] if sizes else S.COHORT)

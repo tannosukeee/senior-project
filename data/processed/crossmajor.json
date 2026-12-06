@@ -180,17 +180,15 @@
     "EE": {
       "name": "Electrical Engineering",
       "components": {
-        "critical": 0.056,
-        "essential": 0.919,
-        "spof": 0.405,
+        "critical": 0.083,
+        "essential": 0.944,
+        "spof": 0.444,
         "depth": 0.875
       },
-      "index": 0.564,
+      "index": 0.587,
       "plan_courses": 36,
-      "closure_courses": 37,
-      "hidden_prerequisites": [
-        "EE 4465"
-      ],
+      "closure_courses": 36,
+      "hidden_prerequisites": [],
       "essential": [
         "BIO 2213",
         "CPE 2300",
@@ -229,7 +227,8 @@
       ],
       "critical_courses": [
         "EE 4461",
-        "EE 4462"
+        "EE 4462",
+        "EE 4464"
       ],
       "min_terms_with_standing": 8,
       "chain_terms": 7,
@@ -244,7 +243,7 @@
       ],
       "top_bottleneck": [
         "MATH 1261",
-        15
+        16
       ],
       "required_groups": 28,
       "elective_groups": 3,
@@ -502,15 +501,15 @@
     "critical": {
       "ranking": [
         "ME",
-        "PHYS",
         "EE",
+        "PHYS",
         "CS",
         "MATH",
         "SE",
         "CPE",
         "STAT"
       ],
-      "kendall_tau": 0.786
+      "kendall_tau": 0.857
     },
     "essential": {
       "ranking": [
@@ -527,8 +526,8 @@
     },
     "spof": {
       "ranking": [
-        "ME",
         "EE",
+        "ME",
         "PHYS",
         "MATH",
         "STAT",
@@ -536,7 +535,7 @@
         "SE",
         "CPE"
       ],
-      "kendall_tau": 0.857
+      "kendall_tau": 0.786
     },
     "depth": {
       "ranking": [

@@ -1,8 +1,8 @@
 """The web planner's option and branch rules, as the simulation and the CPM use them."""
 import json
 
-from prereq.analysis.choice import (CAPSTONE_PAIRS, choose_option, claim_options, extra_units, finish_terms,
-                                    is_elective, pick_branch, sticky_option)
+from prereq.analysis.choice import (CAPSTONE_PAIRS, SWITCH_TERMS, choose_option, claim_options, consent_needs_senior,
+                                    extra_units, finish_terms, is_elective, load_graph, pick_branch, sticky_option)
 from prereq.analysis.q2s import CPM
 from prereq.analysis.simulate import Curriculum, State
 
@@ -159,7 +159,9 @@ def test_sticky_option_started_then_previous_then_earlier_finish():
     fin["C"] = 2
     assert sticky_option(opts, started=lambda o: False, previous=["B"], **kw) == ["B"]    # a tie keeps the old choice
     fin["C"] = 1
-    assert sticky_option(opts, started=lambda o: False, previous=["B"], **kw) == ["C"]    # one term earlier: switch
+    assert sticky_option(opts, started=lambda o: False, previous=["B"], **kw) == ["B"]    # one term earlier: keep
+    fin["C"] = 0
+    assert sticky_option(opts, started=lambda o: False, previous=["B"], **kw) == ["C"]    # two terms earlier: switch
     assert sticky_option(opts, started=lambda o: o == ["A"], previous=["B"], **kw) == ["A"]   # started beats previous
 
 
@@ -194,3 +196,45 @@ def test_simulation_course_counts_for_one_group_only():
     s = State(cur, set(), 0, "F")
     assert s.chosen(g1) == ["M 1"] and s.chosen(g2) == ["P 1"]
     assert State(cur, {"M 1"}, 0, "F").open_groups() == [g2]     # M 1 done counts for g1 only
+
+
+def test_switch_threshold_is_two_terms_in_both_places():
+    import re
+    page = open("web/index.html", encoding="utf-8").read()
+    assert SWITCH_TERMS == 2 and re.search(r"const SWITCH_TERMS = 2;", page)
+
+
+def test_consent_only_4000_level_course_needs_senior_standing():
+    consent = {"leaf": "CONSENT", "text": "Consent of instructor."}
+    graph = {"nodes": [dict(node("EE 4465"), tree=consent), dict(node("EE 3465"), tree=consent),
+                       dict(node("EE 4466"), tree=OR(consent, C("EE 4465"))), node("EE 4467")], "edges": []}
+    assert consent_needs_senior(graph) == ["EE 4465"]
+    t = graph["nodes"][0]["tree"]
+    assert t["op"] == "AND" and t["args"][0] == consent and t["args"][1]["leaf"] == "STANDING" \
+        and t["args"][1]["level"] == "senior"
+    g = Curriculum(graph, {"name": "T", "groups": []}, set())
+    assert State(g, set(), 0, "F").finish("EE 4465") > 0 and State(g, set(), 3, "F").finish("EE 4465") == 0
+
+
+def test_ee_4465_is_the_only_planned_consent_case():
+    """Source: graph.json prereq_text "Consent of instructor." for EE 4465."""
+    graph = load_graph("data/processed/graph.json")
+    programs = json.load(open("data/processed/programs.json", encoding="utf-8"))
+    raw = {n["id"]: n for n in json.load(open("data/processed/graph.json", encoding="utf-8"))["nodes"]}
+    changed = {n["id"] for n in graph["nodes"] if n.get("tree") != raw[n["id"]].get("tree")}
+    planned = {c for p in programs.values() for g in p["groups"] if g["kind"] != "note" and not g["elective"]
+               for o in g["options"] for c in o}
+    assert changed & planned == {"EE 4465"}
+    assert raw["EE 4465"]["prereq_text"] == "Consent of instructor."
+
+
+def test_no_simulated_student_changes_a_choice_more_than_once():
+    """simulation.json records, per major and group, the most changes of option for one student."""
+    import os
+    if not os.path.exists("data/processed/simulation.json"):
+        import pytest
+        pytest.skip("run prereq.analysis.simulate")
+    sim = json.load(open("data/processed/simulation.json", encoding="utf-8"))["results"]
+    assert len(sim) == 8 and all("option_switches" in r for r in sim.values())
+    worst = {(m, g): v["max"] for m, r in sim.items() for g, v in r["option_switches"].items()}
+    assert all(v <= 1 for v in worst.values()), {k: v for k, v in worst.items() if v > 1}

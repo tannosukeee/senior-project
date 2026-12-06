@@ -26,7 +26,7 @@ import json
 from itertools import combinations
 from pathlib import Path
 
-from prereq.analysis.choice import is_elective
+from prereq.analysis.choice import is_elective, load_graph
 from prereq.analysis.dominance import DEGREE, UNSAT, Model, is_retired
 from prereq.analysis.q2s import CPM, transition_only
 
@@ -239,7 +239,7 @@ def write_chart(results, full):
 
 
 def main():
-    graph = json.loads(GRAPH.read_text(encoding="utf-8"))
+    graph = load_graph(GRAPH)
     programs = json.loads(PROGRAMS.read_text(encoding="utf-8"))
     results = {m: analyse_major(graph, p) for m, p in programs.items()}
     full = ranking(results, COMPONENTS)

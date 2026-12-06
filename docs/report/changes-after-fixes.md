@@ -16,7 +16,8 @@ The web planner and the analyses described different plans. The analyses now app
 - **Either/or prerequisites.** When a prerequisite can be met by one of several courses, the analyses took the quickest one. The planner uses a course already on the plan or already done, if one meets it, and only otherwise the quickest. The old rule added courses the degree does not need.
 - **Elective lists** (groups left to the student, not planned). Before the fixes the simulation and the cross-major comparison used a structural rule: a choice group with no fixed units, or with "elective" in its label and more than five options. q2s used two labels instead (Technical Electives and Approved External Electives). The requirement data now carries an `elective` flag, written from the catalog by `prereq.graph.requirements.mark_electives` with that structural rule, and every analysis reads it; 12 groups carry it. After the user test the web planner reads the same flag (`isElective` in `web/index.html`), so it no longer plans the multi-course elective lists that the analyses leave out.
 - **One course, one requirement (after the user test).** A course counts toward one requirement group only: groups are visited in catalog order, each claims the courses it counts, and a later group can use only options with no claimed course. The catalog states it for the elective lists: "Courses used to satisfy any other Major or Support requirement are not allowed to count toward this electives requirement." (`data/raw/programs/bs-cs.html:597`). Planned groups share no course, so this changes which courses count toward the elective lists, not the plans.
-- **Sticky choices (after the user test).** The option rule is applied again every term, and with the season-aware finish term its answer could change from term to term. Now an option with a course done or in progress wins, and otherwise the option chosen before is kept unless the rule's pick finishes at least one term earlier; catalog order still breaks the last tie. The planner stores the rule's choice with the student's plan settings, the simulation in the student's state.
+- **Sticky choices (after the user test).** The option rule is applied again every term, and with the season-aware finish term its answer could change from term to term. Now an option with a course done or in progress wins, and otherwise the option chosen before is kept unless the rule's pick finishes at least two terms earlier (with one term, two options offered in different seasons alternated every term until the student took one); catalog order still breaks the last tie. The planner stores the rule's choice with the student's plan settings, the simulation in the student's state.
+- **Consent of instructor (after the user test).** A 4000-level course whose only prerequisite is consent of instructor is treated as needing senior standing as well, in the planner and the analyses. This is our assumption, not catalog data (`prereq.analysis.choice.consent_needs_senior`).
 
 ## Time to degree (simulation)
 
@@ -26,12 +27,12 @@ Everyone passes: semesters for a student who passes every course. On time: share
 |---|---|---|---|---|
 | Computer Science | 6 → 7 | 7.63 → 8.14 | 84.4% → 78.5% | 0 |
 | Software Engineering | 8 | 8.74 → 8.92 | 69.1% → 64.9% | 0 |
-| Computer Engineering | 8 | 10.26 → 10.25 | 6.6% → 6.8% | 0 → 1 |
-| Electrical Engineering | 8 | 9.52 → 9.47 | 3.5% → 5.5% | 1 |
+| Computer Engineering | 8 | 10.26 → 10.21 | 6.6% → 7.9% | 0 → 1 |
+| Electrical Engineering | 8 | 9.52 → 9.56 | 3.5% → 5.5% | 1 → 0 |
 | Mechanical Engineering | 8 | 9.60 → 9.56 | 5.0% → 5.7% | 1 → 0 |
-| Mathematics | 6 | 6.77 → 7.13 | 94.3% → 89.3% | 0 |
+| Mathematics | 6 | 6.77 → 7.14 | 94.3% → 89.4% | 0 |
 | Statistics | 4 | 5.74 → 5.39 | 98.0% → 97.5% | 0 |
-| Physics | 7 | 8.69 → 8.60 | 50.4% → 53.3% | 1 |
+| Physics | 7 | 8.69 → 8.62 | 50.4% → 55.8% | 1 → 2 |
 
 The largest change in the on-time share is in Computer Science: 84.4% → 78.5%, mean 7.63 → 8.14 semesters.
 
@@ -46,9 +47,11 @@ Students out of 1000 per major who completed each option of a choose-one senior-
 | Computer Science | Senior Project | CSC 4160 + CSC 4161 | 82 | – |
 | Computer Engineering | Senior Project | CPE 4460 + CPE 4461 | 1000 | 999 |
 | Computer Engineering | Senior Project | none completed | – | 1 |
-| Electrical Engineering | Senior Project Design Laboratory I | EE 4465 | 981 | 1000 |
+| Electrical Engineering | Senior Project Design Laboratory I | EE 4463 | – | 1000 |
+| Electrical Engineering | Senior Project Design Laboratory I | EE 4465 | 981 | – |
 | Electrical Engineering | Senior Project Design Laboratory I | EE 4463 and EE 4465 (both) | 19 | – |
-| Electrical Engineering | Senior Project Design Laboratory II | EE 4466 | 1000 | 1000 |
+| Electrical Engineering | Senior Project Design Laboratory II | EE 4464 | – | 1000 |
+| Electrical Engineering | Senior Project Design Laboratory II | EE 4466 | 1000 | – |
 | Physics | Senior Project I | PHYS 4461 | 1000 | 1000 |
 
 A student counts for every option whose courses they all completed, whether or not they finished the degree; "both" counts students who completed both options.
@@ -62,7 +65,7 @@ Courses with zero float in the plan of a student who passes everything.
 | Computer Science | CSC 4610, DATA 3301, DATA 4401, DATA 4460, MATH 1151 | CSC 3300, CSC 3449, CSC 4460, MATH 1262, MATH 2031 | MATH 1261 |
 | Software Engineering | none | none | CSC 3300, CSC 3449, CSC 4161, MATH 1261, MATH 1262, MATH 2031 |
 | Computer Engineering | none | none | CPE 3160, CPE 4460, CPE 4461, CSC 1001, CSC 2001, CSC 2050 |
-| Electrical Engineering | EE 2201 | EE 2211 | EE 2328, EE 3302, EE 4461, EE 4462, MATH 1261, MATH 1262 |
+| Electrical Engineering | EE 2201 | EE 2211, EE 4464 | EE 2328, EE 3302, EE 4461, EE 4462, MATH 1261, MATH 1262 |
 | Mechanical Engineering | ENGR 2212 | ME 2212 | ENGR 2211, MATH 1261, MATH 1262, ME 3341, ME 3343, ME 4440, ME 4460, ME 4461 |
 | Mathematics | MATH 3111 | MATH 3152, MATH 4463 | MATH 1261, MATH 1262, MATH 2031, MATH 4201, MATH 4202 |
 | Statistics | MATH 1261 | MATH 1264 | CSC 1001, STAT 2610, STAT 4610, STAT 4620 |
@@ -75,7 +78,7 @@ Courses with zero float in the plan of a student who passes everything.
 | Computer Science | 0.408 → 0.446 | CSC 4610, DATA 3301, DATA 4401, STAT 1110 → none |
 | Software Engineering | 0.434 | none |
 | Computer Engineering | 0.408 | none |
-| Electrical Engineering | 0.538 → 0.564 | EE 2115L, EE 2201, EE 4465, MATH 1264, MATH 1265 → EE 4465 |
+| Electrical Engineering | 0.538 → 0.587 | EE 2115L, EE 2201, EE 4465, MATH 1264, MATH 1265 → none |
 | Mechanical Engineering | 0.542 → 0.590 | CSC 1001, CSC 1001L, ENGR 2212, IME 1140, ME 2204, ME 2210 → none |
 | Mathematics | 0.414 → 0.491 | MATH 1262, MATH 1264, MATH 1265, MATH 2341, MATH 3111, MATH 3351 → MATH 1262 |
 | Statistics | 0.403 → 0.428 | MATH 1261 → none |
@@ -109,19 +112,19 @@ Before the fixes the CPM took the quickest option, DATA 4460; the planner's rule
 
 ## Prediction of a late finish
 
-**Snapshot at the start of semester 3.** Students 8000, share finishing late 48.6% → 49.8%, pooled AUC of the major alone 0.925 → 0.902.
+**Snapshot at the start of semester 3.** Students 8000, share finishing late 48.6% → 49.3%, pooled AUC of the major alone 0.925 → 0.901.
 
 | Model | AUC, tabular + structure | AUC gain from structure (wins) | MAE change from structure |
 |---|---|---|---|
-| linear | 0.813 → 0.804 | +0.008 (15/40) → +0.001 (12/40) | −0.004 → −0.013 |
-| boosted trees | 0.767 → 0.754 | +0.009 (15/40) → +0.007 (18/40) | −0.007 → −0.011 |
+| linear | 0.813 → 0.808 | +0.008 (15/40) → +0.002 (13/40) | −0.004 → −0.012 |
+| boosted trees | 0.767 → 0.759 | +0.009 (15/40) → +0.005 (22/40) | −0.007 → −0.010 |
 
-**Snapshot at the start of semester 5.** Students 7860 → 7708, share finishing late 49.5% → 51.7%, pooled AUC of the major alone 0.923 → 0.895.
+**Snapshot at the start of semester 5.** Students 7860 → 7708, share finishing late 49.5% → 51.2%, pooled AUC of the major alone 0.923 → 0.893.
 
 | Model | AUC, tabular + structure | AUC gain from structure (wins) | MAE change from structure |
 |---|---|---|---|
-| linear | 0.874 → 0.871 | +0.014 (19/40) → +0.007 (15/40) | −0.034 → −0.029 |
-| boosted trees | 0.857 → 0.833 | +0.007 (22/40) → +0.005 (16/40) | −0.033 → −0.017 |
+| linear | 0.874 → 0.87 | +0.014 (19/40) → +0.006 (14/40) | −0.034 → −0.030 |
+| boosted trees | 0.857 → 0.829 | +0.007 (22/40) → +0.003 (12/40) | −0.033 → −0.025 |
 
 ## Graph neural network
 
@@ -129,29 +132,29 @@ Before the fixes the CPM took the quickest option, DATA 4460; the planner's rule
 
 | Model | AUC | Brier | MAE (semesters) |
 |---|---|---|---|
-| A: boosted trees, tabular | 0.758 → 0.747 | 0.1031 → 0.1166 | 0.806 → 0.797 |
-| B: boosted trees, tabular + hand-crafted structure | 0.767 → 0.754 | 0.1034 → 0.1171 | 0.800 → 0.786 |
-| C: boosted trees, tabular + course status | 0.773 → 0.745 | 0.1041 → 0.1188 | 0.803 → 0.794 |
-| D: GNN + tabular | 0.811 → 0.812 | 0.0874 → 0.0992 | 0.747 → 0.711 |
-| E: GNN without edges + tabular | 0.808 → 0.807 | 0.0877 → 0.0990 | 0.754 → 0.720 |
-| F: logistic / ridge, tabular + hand-crafted structure | 0.813 → 0.804 | 0.0873 → 0.0993 | 0.757 → 0.739 |
+| A: boosted trees, tabular | 0.758 → 0.754 | 0.1031 → 0.1168 | 0.806 |
+| B: boosted trees, tabular + hand-crafted structure | 0.767 → 0.759 | 0.1034 → 0.1169 | 0.800 → 0.796 |
+| C: boosted trees, tabular + course status | 0.773 → 0.753 | 0.1041 → 0.1179 | 0.803 |
+| D: GNN + tabular | 0.811 → 0.816 | 0.0874 → 0.0992 | 0.747 → 0.727 |
+| E: GNN without edges + tabular | 0.808 → 0.809 | 0.0877 → 0.0991 | 0.754 → 0.734 |
+| F: logistic / ridge, tabular + hand-crafted structure | 0.813 → 0.808 | 0.0873 → 0.0995 | 0.757 → 0.751 |
 
-Brier rose for every model. In 7 of 8 majors the share finishing late moved toward one half (Computer Science 15.6% → 21.5%; Software Engineering 30.9% → 35.1%; Computer Engineering 93.4% → 93.2%; Electrical Engineering 96.5% → 94.5%; Mechanical Engineering 95.0% → 94.3%; Mathematics 5.7% → 10.7%; Statistics 2.0% → 2.5%), which makes the outcome harder to predict for any model: the Brier score of always predicting each major's own late share, averaged over majors, rose from 0.1014 to 0.1168, more than any model's Brier rose (0.0147 at most). So the rise comes from the outcomes, not from worse models; AUC, which does not depend on the late share, moved by 0.0279 at most.
+Brier rose for every model. In 7 of 8 majors the share finishing late moved toward one half (Computer Science 15.6% → 21.5%; Software Engineering 30.9% → 35.1%; Computer Engineering 93.4% → 92.1%; Electrical Engineering 96.5% → 94.5%; Mechanical Engineering 95.0% → 94.3%; Mathematics 5.7% → 10.6%; Statistics 2.0% → 2.5%), which makes the outcome harder to predict for any model: the Brier score of always predicting each major's own late share, averaged over majors, rose from 0.1014 to 0.1176, more than any model's Brier rose (0.0138 at most). So the rise comes from the outcomes, not from worse models; AUC, which does not depend on the late share, moved by 0.0202 at most.
 
 | Comparison | AUC difference | Wins | p |
 |---|---|---|---|
-| D - B | +0.0440 → +0.0583 | 32/40 → 36/40 | 0.0000 |
-| D - F | −0.0025 → +0.0084 | 12/40 → 14/40 | 0.3870 → 0.8554 |
-| D - E | +0.0030 → +0.0054 | 14/40 → 11/40 | 0.4188 → 0.5462 |
-| F - B | +0.0465 → +0.0499 | 35/40 → 34/40 | 0.0000 |
-| B - A | +0.0088 → +0.0068 | 15/40 → 18/40 | 0.2297 → 0.1102 |
-| C - A | +0.0153 → −0.0018 | 21/40 → 12/40 | 0.0261 → 0.6959 |
+| D - B | +0.0440 → +0.0570 | 32/40 → 36/40 | 0.0000 |
+| D - F | −0.0025 → +0.0087 | 12/40 → 13/40 | 0.3870 → 0.7934 |
+| D - E | +0.0030 → +0.0074 | 14/40 → 15/40 | 0.4188 → 0.0795 |
+| F - B | +0.0465 → +0.0483 | 35/40 → 34/40 | 0.0000 |
+| B - A | +0.0088 → +0.0053 | 15/40 → 22/40 | 0.2297 → 0.0739 |
+| C - A | +0.0153 → −0.0011 | 21/40 → 15/40 | 0.0261 → 0.9107 |
 
 - Rule against boosted trees: the GNN passes the rule against boosted trees.
 - Conclusion: negative result: the graph does not earn its place.
 - Controls: removing the edges does not hurt the network, and logistic regression on the four hand-crafted features does as well as the GNN: any gain over boosted trees comes from the model class, not the graph.
 
-**Outside the rule: terms to degree.** The difference in mean absolute error between the GNN and logistic / ridge regression (D − F) changed from −0.0096 to −0.0280 semesters (D better in 35/40 → 39/40 pairs, p 0.0000 → 0.0000): significant at the rule's p after the fixes. Against the same network without edges (D − E) it changed from −0.0063 to −0.0089 (p 0.0278 → 0.0770): significant before the fixes, not after. Because the rule uses AUC only, neither result changes the verdict; as D − E is not significant, the smaller error does not come from the edges.
+**Outside the rule: terms to degree.** The difference in mean absolute error between the GNN and logistic / ridge regression (D − F) changed from −0.0096 to −0.0241 semesters (D better in 35/40 → 37/40 pairs, p 0.0000 → 0.0000): significant at the rule's p after the fixes. Against the same network without edges (D − E) it changed from −0.0063 to −0.0072 (p 0.0278 → 0.0793): significant before the fixes, not after. Because the rule uses AUC only, neither result changes the verdict; as D − E is not significant, the smaller error does not come from the edges.
 
 ## Two report sentences that were fixed text
 

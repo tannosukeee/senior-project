@@ -599,6 +599,15 @@
         const byId = {};
         for (const n of G.nodes) byId[n.id] = n;
 
+        // Our assumption, not catalog data: a 4000-level course whose only prerequisite is "consent of
+        // instructor" also needs senior standing. Its tree becomes AND(the consent, senior standing), so the
+        // consent is still shown. Same rule as consent_needs_senior in src/prereq/analysis/choice.py.
+        const consentOnly = t => t.leaf ? t.leaf === "CONSENT" : t.args.every(consentOnly);
+        for (const n of G.nodes)
+            if (n.kind === "catalog" && /^[A-Z]+ 4\d{3}$/.test(n.id) && n.tree && consentOnly(n.tree))
+                n.tree = { op: "AND", args: [n.tree, { leaf: "STANDING", level: "senior",
+                    text: "senior standing (our assumption for a 4000-level course whose only prerequisite is consent)" }] };
+
         // Only current-catalog courses are drawn. Retired/outside codes still appear
         // inside the requirement logic text, just not as nodes.
         const isCatalog = id => byId[id] && byId[id].kind === "catalog";
@@ -996,8 +1005,11 @@
         //   1. an option with a course done wins over options with none (the planner records no courses
         //      in progress; a course counts once it is added as done);
         //   2. otherwise the option chosen before (me.plan.rule, stored by settleChoices) is kept unless
-        //      the rule's pick finishes at least one term earlier.
+        //      the rule's pick finishes at least SWITCH_TERMS (two) terms earlier: options offered in
+        //      different seasons are a term apart whenever both are ready, so a one-term threshold would
+        //      switch between them every term.
         // Same rule as sticky_option in src/prereq/analysis/choice.py.
+        const SWITCH_TERMS = 2;
         function ruleOption(g) {
             const usable = usableOptions(g);
             const known = usable.filter(isKnown);
@@ -1008,7 +1020,7 @@
             const best = keyed.reduce((best, k) => k.units < best.units || (k.units === best.units && k.finish < best.finish) ? k : best);
             const before = me.plan && me.plan.rule && me.plan.rule[g.id];
             const prev = before && keyed.find(k => k.opt.join("+") === before);
-            return prev && !(best.finish < prev.finish) ? prev.opt : best.opt;
+            return prev && !(best.finish <= prev.finish - SWITCH_TERMS) ? prev.opt : best.opt;
         }
 
         // The option the plan takes: the student's own choice for the group if they made one (the

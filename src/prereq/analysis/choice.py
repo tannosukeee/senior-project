@@ -10,8 +10,8 @@
                    term in which the option is finished; catalog order is the final tie-break (the first
                    listed wins). As ruleOption without a stored choice.
   sticky_option    choose_option made stable from term to term: a started option wins, else the option
-                   chosen before is kept unless the rule's pick finishes at least a term earlier. As
-                   ruleOption.
+                   chosen before is kept unless the rule's pick finishes at least SWITCH_TERMS (two)
+                   terms earlier. As ruleOption.
   claim_options    no course counts for two requirement groups (catalog footnote, see the function). As
                    claimedBefore.
   finish_terms     the term in which each course would be finished, counted from the student's next term:
@@ -20,12 +20,16 @@
                    As finishTerm.
   CAPSTONE_PAIRS   two-course senior projects kept in consecutive terms when that does not delay
                    graduation. Our planning preference, not a catalog rule. As CAPSTONE_PAIRS.
+  load_graph       graph.json with our consent assumption (consent_needs_senior): a 4000-level course
+                   whose only prerequisite is consent of instructor also needs senior standing. As the
+                   consent rule applied to byId.
   pick_branch      the branch of an either/or prerequisite the plan uses: the quickest branch whose
                    courses are all on the plan or done, if there is one, else the quickest. As usedCourses.
 
 The functions take the caller's own tree, usability, catalog and unit lookups, so each analysis keeps
 its rules for which courses a student can use (bridge courses, retired courses, consent).
 """
+import json
 import re
 
 
@@ -84,13 +88,50 @@ def sticky_option(options, *, extra, finish, started, previous=None):
     1. An option with a course done or in progress (started(o)) wins over options with none: the rule
        picks among the started options only, if there are any.
     2. Otherwise the option chosen before (previous) is kept unless the rule's pick (choose_option)
-       finishes at least one term earlier.
+       finishes at least SWITCH_TERMS terms earlier. Two, not one: two options offered in different
+       seasons are a term apart whenever both are ready, and a one-term threshold switched between them
+       every term until the student took one.
     3. Catalog order stays the last tie-break (inside choose_option). As ruleOption in web/index.html."""
     cands = [o for o in options if started(o)] or list(options)
     pick = choose_option(cands, extra=extra, finish=finish)
-    if previous is not None and previous != pick and previous in cands and not finish(pick) < finish(previous):
+    if previous is not None and previous != pick and previous in cands \
+            and not finish(pick) <= finish(previous) - SWITCH_TERMS:
         return previous
     return pick
+
+
+SWITCH_TERMS = 2      # as SWITCH_TERMS in web/index.html
+
+# Our assumption, not catalog data: a 4000-level course whose only prerequisite is "consent of instructor"
+# also needs senior standing. The prerequisite tree becomes AND(the consent leaf, senior standing), so the
+# consent stays visible. As the consent rule in web/index.html (applied to byId).
+CONSENT_STANDING = {"leaf": "STANDING", "level": "senior",
+                    "text": "senior standing (our assumption for a 4000-level course whose only prerequisite is consent)"}
+
+
+def consent_only(tree):
+    if not tree:
+        return False
+    if "leaf" in tree:
+        return tree["leaf"] == "CONSENT"
+    return all(consent_only(a) for a in tree["args"])
+
+
+def consent_needs_senior(graph):
+    """Apply the consent assumption to graph (in place). Returns the course codes it changed."""
+    changed = []
+    for n in graph["nodes"]:
+        if n.get("kind") == "catalog" and re.fullmatch(r"[A-Z]+ 4\d{3}", n["id"]) and consent_only(n.get("tree")):
+            n["tree"] = {"op": "AND", "args": [n["tree"], dict(CONSENT_STANDING)]}
+            changed.append(n["id"])
+    return changed
+
+
+def load_graph(path):
+    """A semester graph JSON file with the consent assumption applied: what every analysis plans with."""
+    graph = json.loads(open(path, encoding="utf-8").read())
+    consent_needs_senior(graph)
+    return graph
 
 
 def claim_options(groups, *, done, chosen):

@@ -25,7 +25,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
 
-from prereq.analysis.choice import (choose_option, extra_units, finish_terms, is_elective, pick_branch,
+from prereq.analysis.choice import (load_graph, choose_option, extra_units, finish_terms, is_elective, pick_branch,
                                     required_courses, units_of)
 from prereq.analysis.dominance import DEGREE, UNSAT, Model, spearman
 from prereq.graph.quarter import build_mapping
@@ -632,7 +632,7 @@ def write_web(al, st):
 
 
 def main():
-    sem_graph = json.loads(SEM_GRAPH.read_text(encoding="utf-8"))
+    sem_graph = load_graph(SEM_GRAPH)
     sem_rows = json.loads(SEM_ROWS.read_text(encoding="utf-8"))
     sem_req = load_js(SEM_REQ)
     q_graph = json.loads(Q_GRAPH.read_text(encoding="utf-8"))

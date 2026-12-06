@@ -327,8 +327,8 @@
     "EE": {
       "name": "Electrical Engineering",
       "terms": 8,
-      "courses": 37,
-      "units_scheduled": 84,
+      "courses": 36,
+      "units_scheduled": 83,
       "catalog_total": {
         "text": "Total Units 128",
         "min": 128,
@@ -366,16 +366,15 @@
         },
         {
           "term": "Fall 2028",
-          "units": 14,
-          "room": 2,
+          "units": 13,
+          "room": 3,
           "courses": [
             "EE 2211",
             "EE 2241",
             "MATH 2263",
             "MATH 2341",
             "EE 3335L",
-            "EE 4314L",
-            "EE 4463"
+            "EE 4314L"
           ]
         },
         {
@@ -416,7 +415,7 @@
           "room": 13,
           "courses": [
             "EE 4461",
-            "EE 4465",
+            "EE 4463",
             "EE 4459"
           ]
         },
@@ -426,17 +425,17 @@
           "room": 14,
           "courses": [
             "EE 4462",
-            "EE 4466"
+            "EE 4464"
           ]
         }
       ],
       "choices": {
         "EE-g14": "EE 4463",
-        "EE-g15": "EE 4466"
+        "EE-g15": "EE 4464"
       },
       "share": {
-        "of_min": 0.656,
-        "of_max": 0.656
+        "of_min": 0.648,
+        "of_max": 0.648
       }
     },
     "ME": {

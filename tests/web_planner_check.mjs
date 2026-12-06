@@ -28,7 +28,7 @@ function load(major) {
     vm.runInContext(majorBlock, ctx);
     vm.runInContext(pure + `
 ;globalThis.__p = { buildPlan, ruleOption, chosenOption, settleChoices, usableOptions, groupDone, isElective, termSequence,
-    REQUIREMENTS, LEVELS, set me(v) { me = v; }, get me() { return me; } };`, ctx);
+    finishOfOption, passTerm, byId, SWITCH_TERMS, REQUIREMENTS, LEVELS, set me(v) { me = v; }, get me() { return me; } };`, ctx);
     return ctx.__p;
 }
 
@@ -69,10 +69,34 @@ const out = { replan: { STAT: replan("STAT", "F 2027"), CS: replan("CS", "F 2027
     const fresh = rule => { P.me = { courses: [], standing: "freshman", from: {}, major: "CS", plan: { start: "F 2027", cap: 16, summer: false, failed: [], rule } }; return P.ruleOption(g).join("+"); };
     out.cases.cs_rule = fresh({});
     out.cases.cs_tie_keeps_previous = fresh({ "CS-g23": "CSC 4461" });
-    out.cases.cs_later_previous_switches = fresh({ "CS-g23": "CSC 4160+CSC 4161" });
+    out.cases.cs_one_term_later_keeps = fresh({ "CS-g23": "CSC 4160+CSC 4161" });
     P.me = { courses: ["CSC 4160"], standing: "senior", from: {}, major: "CS", plan: { start: "F 2027", cap: 16, summer: false, failed: [], rule: { "CS-g23": "CSC 4460" } } };
     out.cases.cs_started_wins = P.ruleOption(g).join("+");
     out.cases.elective_flag = Object.fromEntries(P.REQUIREMENTS.groups.map(x => [x.id, [P.isElective(x), Boolean(x.elective)]]));
+}
+{   // STAT-g13 for a freshman from Fall 2027: with each option stored as the previous choice, what the rule
+    // returns, with the finish terms, so the test can check the two-term threshold.
+    const P = load("STAT");
+    const g = P.REQUIREMENTS.groups.find(x => x.id === "STAT-g13");
+    const me = rule => ({ courses: [], standing: "freshman", from: {}, major: "STAT", plan: { start: "F 2027", cap: 16, summer: false, failed: [], rule } });
+    P.me = me({});
+    const pick = P.ruleOption(g).join("+");
+    out.cases.switch_terms = P.SWITCH_TERMS;
+    out.cases.stat_threshold = g.options.map(o => {
+        P.me = me({ "STAT-g13": o.join("+") });
+        return { previous: o.join("+"), previous_finish: P.finishOfOption(o), pick, pick_finish: P.finishOfOption(pick.split("+")),
+                 result: P.ruleOption(g).join("+") };
+    });
+}
+{   // EE: EE 4465 has only "Consent of instructor." (graph.json prereq_text); our assumption adds senior standing.
+    const P = load("EE");
+    P.me = { courses: [], standing: "freshman", from: {}, major: "EE", plan: { start: "F 2027", cap: 16, summer: false, failed: [] } };
+    out.cases.ee_4465_tree = P.byId["EE 4465"].tree;
+    const r = P.buildPlan(P.me.plan), at = P.passTerm(r);
+    out.cases.ee_plan = { terms: r.terms.map(t => ({ term: t.label, units: t.units, courses: t.courses })), unscheduled: r.unscheduled };
+    out.cases.ee_choices = choices(P);
+    out.cases.ee_senior = Object.fromEntries(["EE 4461", "EE 4462", "EE 4463", "EE 4464", "EE 4465", "EE 4466"]
+        .filter(c => c in at).map(c => [c, r.terms[at[c]].label]));
 }
 {   // STAT-g8 and STAT-g14 both list STAT 3800.
     const P = load("STAT");

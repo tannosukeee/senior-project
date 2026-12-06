@@ -10,19 +10,19 @@ Full model (tabular + structure), fitted inside each major and fold; each column
 
 | feature | AUC drop | sd | positive | MAE rise (terms) | sd |
 |---|---|---|---|---|---|
-| gpa | +0.0660 | 0.0586 | 39/40 | +0.0591 | 0.0447 |
-| **all structure** | +0.0381 | 0.0559 | 32/40 | +0.0569 | 0.1183 |
-| courses_passed | +0.0164 | 0.0455 | 31/40 | +0.0099 | 0.0260 |
-| **remaining_float** | +0.0131 | 0.0245 | 26/40 | +0.0095 | 0.0390 |
-| failed_units | +0.0101 | 0.0320 | 27/40 | +0.0036 | 0.0131 |
-| units_earned | +0.0098 | 0.0319 | 27/40 | +0.0042 | 0.0144 |
-| courses_failed | +0.0087 | 0.0279 | 33/40 | +0.0263 | 0.0423 |
-| **critical_done_frac** | +0.0058 | 0.0110 | 27/40 | +0.0115 | 0.0240 |
-| **blocked_downstream** | +0.0028 | 0.0082 | 24/40 | +0.0002 | 0.0053 |
-| last_load | +0.0019 | 0.0136 | 22/40 | +0.0017 | 0.0088 |
-| standing | +0.0017 | 0.0074 | 24/40 | -0.0057 | 0.0145 |
-| retakes_pending | +0.0009 | 0.0149 | 26/40 | +0.0057 | 0.0099 |
-| **dominator_depth** | -0.0020 | 0.0202 | 23/40 | +0.0029 | 0.0063 |
+| gpa | +0.0661 | 0.0600 | 37/40 | +0.0541 | 0.0425 |
+| **all structure** | +0.0361 | 0.0456 | 33/40 | +0.0527 | 0.1039 |
+| courses_passed | +0.0228 | 0.0467 | 33/40 | +0.0166 | 0.0304 |
+| **remaining_float** | +0.0129 | 0.0246 | 28/40 | +0.0071 | 0.0354 |
+| failed_units | +0.0106 | 0.0317 | 29/40 | +0.0012 | 0.0104 |
+| units_earned | +0.0105 | 0.0316 | 26/40 | +0.0011 | 0.0100 |
+| **critical_done_frac** | +0.0069 | 0.0112 | 30/40 | +0.0090 | 0.0159 |
+| **blocked_downstream** | +0.0058 | 0.0122 | 26/40 | +0.0018 | 0.0053 |
+| retakes_pending | +0.0040 | 0.0169 | 28/40 | +0.0053 | 0.0109 |
+| courses_failed | +0.0036 | 0.0209 | 28/40 | +0.0247 | 0.0409 |
+| standing | +0.0031 | 0.0087 | 27/40 | -0.0059 | 0.0157 |
+| last_load | +0.0013 | 0.0132 | 16/40 | +0.0020 | 0.0060 |
+| **dominator_depth** | -0.0023 | 0.0198 | 24/40 | +0.0018 | 0.0055 |
 
 AUC drop by major (structural features):
 
@@ -30,30 +30,30 @@ AUC drop by major (structural features):
 |---|---|---|---|---|---|
 | CS | +0.000 | +0.004 | +0.000 | +0.004 | +0.009 |
 | SE | -0.002 | +0.001 | -0.000 | -0.003 | -0.003 |
-| CPE | +0.009 | +0.003 | -0.000 | +0.001 | +0.014 |
-| EE | +0.011 | -0.000 | +0.000 | +0.001 | +0.009 |
+| CPE | +0.009 | +0.005 | -0.000 | +0.004 | +0.024 |
+| EE | +0.011 | +0.001 | -0.000 | -0.000 | +0.010 |
 | ME | +0.004 | -0.000 | +0.003 | +0.001 | +0.012 |
-| MATH | +0.009 | +0.011 | +0.014 | +0.009 | +0.156 |
+| MATH | +0.005 | +0.009 | +0.010 | +0.028 | +0.123 |
 | STAT | +0.074 | +0.018 | -0.034 | +0.009 | +0.088 |
-| PHYS | -0.001 | +0.011 | +0.001 | +0.001 | +0.019 |
+| PHYS | +0.001 | +0.019 | +0.002 | +0.004 | +0.025 |
 
 ### boosted trees
 
 | feature | AUC drop | sd | positive | MAE rise (terms) | sd |
 |---|---|---|---|---|---|
-| units_earned | +0.0926 | 0.1228 | 25/40 | +0.0023 | 0.0194 |
-| gpa | +0.0525 | 0.0680 | 31/40 | +0.0556 | 0.0594 |
-| **all structure** | +0.0207 | 0.0345 | 27/40 | +0.0537 | 0.1039 |
-| **remaining_float** | +0.0089 | 0.0218 | 9/40 | +0.0499 | 0.0899 |
-| **blocked_downstream** | +0.0053 | 0.0110 | 21/40 | +0.0019 | 0.0068 |
-| **critical_done_frac** | +0.0025 | 0.0049 | 17/40 | -0.0015 | 0.0056 |
-| courses_passed | +0.0019 | 0.0108 | 24/40 | +0.0034 | 0.0112 |
-| **dominator_depth** | +0.0004 | 0.0077 | 8/40 | -0.0011 | 0.0036 |
+| units_earned | +0.0928 | 0.1238 | 25/40 | +0.0129 | 0.0267 |
+| gpa | +0.0589 | 0.0683 | 32/40 | +0.0519 | 0.0587 |
+| **all structure** | +0.0224 | 0.0319 | 27/40 | +0.0505 | 0.0944 |
+| **remaining_float** | +0.0088 | 0.0216 | 9/40 | +0.0473 | 0.0840 |
+| **critical_done_frac** | +0.0052 | 0.0106 | 20/40 | -0.0011 | 0.0068 |
+| **blocked_downstream** | +0.0052 | 0.0116 | 20/40 | +0.0017 | 0.0095 |
+| courses_passed | +0.0025 | 0.0100 | 24/40 | +0.0040 | 0.0098 |
+| last_load | +0.0005 | 0.0087 | 10/40 | +0.0020 | 0.0080 |
 | standing | +0.0000 | 0.0000 | 0/40 | +0.0000 | 0.0000 |
-| last_load | -0.0002 | 0.0082 | 12/40 | +0.0024 | 0.0079 |
-| courses_failed | -0.0010 | 0.0059 | 16/40 | -0.0007 | 0.0091 |
-| failed_units | -0.0014 | 0.0069 | 12/40 | -0.0013 | 0.0041 |
-| retakes_pending | -0.0038 | 0.0126 | 15/40 | +0.0012 | 0.0089 |
+| failed_units | -0.0006 | 0.0072 | 18/40 | -0.0009 | 0.0027 |
+| **dominator_depth** | -0.0006 | 0.0051 | 10/40 | -0.0011 | 0.0030 |
+| courses_failed | -0.0009 | 0.0063 | 18/40 | -0.0019 | 0.0103 |
+| retakes_pending | -0.0026 | 0.0129 | 17/40 | +0.0028 | 0.0092 |
 
 AUC drop by major (structural features):
 
@@ -61,15 +61,15 @@ AUC drop by major (structural features):
 |---|---|---|---|---|---|
 | CS | +0.000 | +0.004 | +0.000 | -0.001 | +0.001 |
 | SE | +0.000 | +0.003 | -0.002 | +0.002 | +0.006 |
-| CPE | +0.000 | +0.000 | +0.000 | -0.000 | -0.000 |
+| CPE | +0.000 | -0.000 | +0.000 | -0.000 | -0.000 |
 | EE | +0.000 | +0.000 | +0.000 | +0.000 | +0.000 |
 | ME | +0.000 | -0.000 | -0.000 | -0.000 | +0.000 |
-| MATH | +0.045 | +0.000 | +0.010 | +0.009 | +0.081 |
+| MATH | +0.044 | +0.000 | +0.001 | +0.012 | +0.072 |
 | STAT | +0.026 | +0.008 | -0.005 | +0.022 | +0.060 |
-| PHYS | +0.000 | +0.005 | -0.001 | +0.011 | +0.019 |
+| PHYS | +0.000 | +0.027 | +0.000 | +0.007 | +0.040 |
 
-- linear: among the structural features the model leans most on `remaining_float` (AUC drop +0.013); shuffling all four together costs +0.038 AUC on average, most in MATH (+0.156).
-- boosted trees: among the structural features the model leans most on `remaining_float` (AUC drop +0.009); shuffling all four together costs +0.021 AUC on average, most in MATH (+0.081).
+- linear: among the structural features the model leans most on `remaining_float` (AUC drop +0.013); shuffling all four together costs +0.036 AUC on average, most in MATH (+0.123).
+- boosted trees: among the structural features the model leans most on `remaining_float` (AUC drop +0.009); shuffling all four together costs +0.022 AUC on average, most in MATH (+0.072).
 
 Reading the table: a structural feature with a large drop is one the model relies on; a value near zero means the model ignores it or gets the same information from another column. Compare "all structure" with the drop-column gain in `predict.md`: shuffling keeps the model fixed, while dropping a column lets the model be refitted without it.
 
@@ -81,12 +81,12 @@ Risk model per major: logistic regression on tabular + structure + term, trained
 |---|---|---|---|
 | CS | 0.813 | 7889 | 22% |
 | SE | 0.751 | 8000 | 35% |
-| CPE | 0.961 | 8000 | 93% |
-| EE | 0.97 | 8000 | 94% |
+| CPE | 0.959 | 8000 | 92% |
+| EE | 0.968 | 8000 | 94% |
 | ME | 0.958 | 8000 | 94% |
-| MATH | 0.792 | 6896 | 12% |
+| MATH | 0.79 | 6915 | 12% |
 | STAT | 0.787 | 5335 | 4% |
-| PHYS | 0.757 | 7875 | 47% |
+| PHYS | 0.755 | 7883 | 45% |
 
 For each course in the recommended load, the model compares the predicted chance of finishing late if the student takes it now with putting it off one term (the load is refilled without it). Both futures assume every course taken is passed.
 
@@ -131,12 +131,12 @@ For each course in the recommended load, the model compares the predicted chance
 
 ### CPE
 
-**On track after two terms**: next term Fall, at least 6 terms left, predicted chance of finishing late now 72%, recommended load 14 units.
+**On track after two terms**: next term Fall, at least 6 terms left, predicted chance of finishing late now 73%, recommended load 14 units.
 
+- Take EE 2241 next term: can wait five terms, nothing else depends on it. Putting it off raises the predicted chance of finishing late from 61% to 64%.
 - Take CPE 3300 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take CSC 2050 next term: can wait four terms, unlocks four downstream courses. Putting it off one term does not change the predicted risk.
 - Take EE 2211 next term: can wait four terms, unlocks one downstream course. Putting it off one term does not change the predicted risk.
-- Take EE 2241 next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take PHIL 3323 next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 
 **Failed CSC 1001 in the first term and retook it**: next term Fall, at least 8 terms left, predicted chance of finishing late now 100%, recommended load 16 units.
@@ -150,22 +150,20 @@ For each course in the recommended load, the model compares the predicted chance
 
 ### EE
 
-**On track after two terms**: next term Fall, at least 6 terms left, predicted chance of finishing late now 81%, recommended load 16 units.
+**On track after two terms**: next term Fall, at least 6 terms left, predicted chance of finishing late now 82%, recommended load 15 units.
 
-- Take EE 2211 next term: can wait one term, unlocks five downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 76% to 80%.
+- Take EE 2211 next term: can wait one term, unlocks five downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 77% to 81%.
 - Take MATH 2263 next term: can wait three terms, unlocks one downstream course. Putting it off one term does not change the predicted risk.
 - Take MATH 2341 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take EE 2241 next term: can wait four terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take BIO 2213 next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take EE 4314L next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
-- Take EE 4466 next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 
-**Failed MATH 1261 in the first term and retook it**: next term Fall, at least 8 terms left, predicted chance of finishing late now 100%, recommended load 9 units.
+**Failed MATH 1261 in the first term and retook it**: next term Fall, at least 8 terms left, predicted chance of finishing late now 100%, recommended load 8 units.
 
-- Take MATH 1262 next term: can wait two terms, unlocks 14 downstream courses. Putting it off one term does not change the predicted risk.
+- Take MATH 1262 next term: can wait two terms, unlocks 15 downstream courses. Putting it off one term does not change the predicted risk.
 - Take BIO 2213 next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take EE 4314L next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
-- Take EE 4466 next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 
 ### ME
 
@@ -194,9 +192,9 @@ For each course in the recommended load, the model compares the predicted chance
 - Take MATH 2343 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take MATH 3051 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 
-**Failed MATH 1261 in the first term and retook it**: next term Fall, at least 5 terms left, predicted chance of finishing late now 18%, recommended load 7 units.
+**Failed MATH 1261 in the first term and retook it**: next term Fall, at least 5 terms left, predicted chance of finishing late now 19%, recommended load 7 units.
 
-- Take MATH 1262 next term: zero float, unlocks two downstream courses. Putting it off raises the predicted chance of finishing late from 12% to 37%.
+- Take MATH 1262 next term: zero float, unlocks two downstream courses. Putting it off raises the predicted chance of finishing late from 12% to 34%.
 - Take MATH 1151 next term: can wait one term, unlocks one downstream course. Putting it off one term does not change the predicted risk.
 
 ### STAT
@@ -221,14 +219,14 @@ For each course in the recommended load, the model compares the predicted chance
 
 **On track after two terms**: next term Fall, at least 5 terms left, predicted chance of finishing late now 30%, recommended load 11 units.
 
-- Take MATH 2263 next term: can wait one term, unlocks eight downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 22% to 39%.
-- Take PHYS 3316 next term: can wait two terms, unlocks two downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 22% to 32%.
-- Take MATH 2341 next term: can wait two terms, nothing else depends on it. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 22% to 25%.
+- Take MATH 2263 next term: can wait one term, unlocks eight downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 21% to 37%.
+- Take PHYS 3316 next term: can wait two terms, unlocks two downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 21% to 30%.
+- Take MATH 2341 next term: can wait two terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 
-**Failed MATH 1261 in the first term and retook it**: next term Fall, at least 7 terms left, predicted chance of finishing late now 63%, recommended load 8 units.
+**Failed MATH 1261 in the first term and retook it**: next term Fall, at least 7 terms left, predicted chance of finishing late now 61%, recommended load 8 units.
 
-- Take PHYS 3316 next term: can wait four terms, unlocks two downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 50% to 71%.
-- Take MATH 1262 next term: can wait two terms, unlocks nine downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 50% to 70%.
+- Take PHYS 3316 next term: can wait four terms, unlocks two downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 46% to 67%.
+- Take MATH 1262 next term: can wait two terms, unlocks nine downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 46% to 65%.
 
 ## Limits
 

@@ -46,8 +46,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
 
-from prereq.analysis.choice import (CAPSTONE_PAIRS, INF, choose_option, claim_options, sticky_option, extra_units, finish_terms, is_elective,
-                                    pick_branch, required_courses, units_of)
+from prereq.analysis.choice import (CAPSTONE_PAIRS, INF, choose_option, claim_options, extra_units,
+                                    finish_terms, is_elective, load_graph, pick_branch, required_courses,
+                                    sticky_option, units_of)
 from prereq.analysis.dominance import UNSAT, Model, is_retired
 from prereq.analysis.q2s import transition_only
 
@@ -350,7 +351,7 @@ def simulate_student(cur, crit, rates, rng, opts, writer, sid, states=None):
     term (courses passed, failed and not yet retaken, standing level) is appended to it; the random
     draws are the same either way."""
     ability = rng.gauss(0, opts["ability_sd"])
-    done, failed_open, attempts, prev = set(), set(), Counter(), {}
+    done, failed_open, attempts, prev, switches = set(), set(), Counter(), {}, Counter()
     level, earned, used_terms = 0, 0, 0
     seasons = ["SP", "SU", "F"] if opts["summers"] else ["SP", "F"]
     season_i = seasons.index("F") if "F" in seasons else 0
@@ -361,7 +362,9 @@ def simulate_student(cur, crit, rates, rng, opts, writer, sid, states=None):
         state = State(cur, done, level, season, opts["summers"], earned, prev, failed_open)
         if not state.open_groups():
             break
-        prev = {**prev, **state.choices()}          # the choice sticks (choice.sticky_option)
+        now = state.choices()
+        switches.update(k for k, o in now.items() if k in prev and prev[k] != o)
+        prev = {**prev, **now}                      # the choice sticks (choice.sticky_option)
         if states is not None:
             states.append({"done": set(done), "failed_open": set(failed_open), "level": level,
                            "season": season, "earned": earned, "prev": dict(prev)})
@@ -435,7 +438,7 @@ def simulate_student(cur, crit, rates, rng, opts, writer, sid, states=None):
         if writer:
             writer.writerow(r)
     return {"terms": terms, "failed": [c for c, k in attempts.items() if k > 1 or c in failed_open],
-            "rows": rows}
+            "rows": rows, "switches": dict(switches)}
 
 
 def auc(scores, labels):
@@ -514,6 +517,10 @@ def run_major(graph, key, program, rates, opts, write_features=True, forced=None
                                             for r in results).items(), key=lambda kv: str(kv[0]).zfill(3))),
         "critical_courses": sorted(crit),
         "riskiest_failures": risky[:8],
+        # How often a student's option in a choose-one group changed from one term to the next.
+        "option_switches": {g: {"students": sum(1 for r in results if r["switches"].get(g)),
+                                "max": max(r["switches"].get(g, 0) for r in results)}
+                            for g in sorted({g for r in results for g in r["switches"]})},
         "feature_auc_term3": aucs,
         "feature_auc_by_term": by_term,
     }
@@ -608,6 +615,13 @@ def write_report(res, sens, opts, sp=None):
         for r in sp["options"]:
             L.append(f"| {' + '.join(r['option'])} | {'yes' if r['rule_choice'] else 'no'} | {r['deterministic_terms']} | "
                      f"{r['mean_terms']} | {r['on_time']:.0%} | {r['within_10']:.0%} |")
+    L += ["", "## Option switches", "",
+          "Students whose option in a choose-one group changed from one term to the next (the sticky rule allows "
+          "a change when a course of another option is passed or failed, or when the rule's pick finishes at "
+          "least two terms earlier), and the most changes for one student.", "",
+          "| Major | Group | Students | Most changes |", "|---|---|---|---|"]
+    rows = [(r["name"], g, v) for r in res.values() for g, v in r["option_switches"].items()]
+    L += [f"| {n} | {g} | {v['students']} | {v['max']} |" for n, g, v in rows] or ["| none | | | |"]
     zero = [r for r in res.values() if r["deterministic_terms"] == NOMINAL_TERMS and r["on_time"] < 0.25]
     slack = [r for r in res.values() if r["on_time"] >= 0.9]
     best = Counter(max(FEATURE_NAMES, key=lambda f: r["feature_auc_term3"][f] or 0) for r in res.values())
@@ -650,7 +664,9 @@ def write_report(res, sens, opts, sp=None):
           "- In a choose-one group a student takes the option with the fewest extra prerequisite units, then the one "
           "that would finish earliest given offerings and standing (no unit cap), then the first listed. The choice "
           "is sticky: an option with a course passed or failed (to retake) wins, and otherwise the option chosen "
-          "the term before is kept unless the rule's pick finishes at least one term earlier.",
+          "the term before is kept unless the rule's pick finishes at least two terms earlier.",
+          "- A 4000-level course whose only prerequisite is consent of instructor also needs senior standing "
+          "(our assumption; `prereq.analysis.choice.consent_needs_senior`).",
           "- A course counts toward one requirement group only (the catalog's footnote on the elective lists, "
           "`data/raw/programs/bs-cs.html:597`).",
           "- The first course of a two-course capstone waits until the term before the second when that does not "
@@ -663,7 +679,7 @@ def write_report(res, sens, opts, sp=None):
 
 
 def main():
-    graph = json.loads(GRAPH.read_text(encoding="utf-8"))
+    graph = load_graph(GRAPH)
     programs = json.loads(PROGRAMS.read_text(encoding="utf-8"))
     rates = json.loads(PASS_RATES.read_text(encoding="utf-8")) if PASS_RATES.exists() else {}
     args = sys.argv[1:]

@@ -19,6 +19,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 from prereq.analysis import q2s as Q
+from prereq.analysis.choice import load_graph
 from prereq.analysis.simulate import WEAK_AUC, early_warning
 
 REPO = Path(__file__).resolve().parents[3]
@@ -188,6 +189,9 @@ def old_q2s_labels(commit):
     return [J(x, f"{commit}:src/prereq/analysis/q2s.py ELECTIVE_LABELS") for x in re.findall(r'"([^"]+)"', m.group(1))] if m else []
 
 
+# The course level of the consent assumption: the pattern in prereq.analysis.choice.consent_needs_senior.
+LEVEL_4000 = V(4000, "prereq.analysis.choice.consent_needs_senior: course numbers 4000-4999")
+
 FOOTNOTE = ("Courses used to satisfy any other Major or Support requirement are not allowed to count toward this "
             "electives requirement.")
 
@@ -288,8 +292,14 @@ def what_changed(d, B, A, programs):
           "- **Sticky choices (after the user test).** The option rule is applied again every term, and with "
           "the season-aware finish term its answer could change from term to term. Now an option with a course "
           "done or in progress wins, and otherwise the option chosen before is kept unless the rule's pick "
-          "finishes at least one term earlier; catalog order still breaks the last tie. The planner stores the "
-          "rule's choice with the student's plan settings, the simulation in the student's state.", "")
+          "finishes at least two terms earlier (with one term, two options offered in different seasons "
+          "alternated every term until the student took one); catalog order still breaks the last tie. The "
+          "planner stores the rule's choice with the student's plan settings, the simulation in the student's "
+          "state.",
+          f"- **Consent of instructor (after the user test).** A {d.n(LEVEL_4000)}-level course whose only prerequisite is "
+          "consent of instructor is treated as needing senior standing as well, in the planner and the "
+          "analyses. This is our assumption, not catalog data (`prereq.analysis.choice.consent_needs_senior`).",
+          "")
     lost = [g for g in gb if g not in ga]
     new = [g for g in ga if g not in gb]
     if lost or new:
@@ -561,7 +571,7 @@ def render(before=BEFORE, after=AFTER, programs_path=Path("data/processed/progra
         return "\n".join(d.lines), d.used
     programs = wrap(json.loads(Path(programs_path).read_text(encoding="utf-8")), str(programs_path))
     if sem_graph is None:
-        sem_graph = json.loads(Path(Q.SEM_GRAPH).read_text(encoding="utf-8"))
+        sem_graph = load_graph(Q.SEM_GRAPH)
     intro(d, B, A, before)
     what_changed(d, B, A, programs)
     simulation(d, B, A)

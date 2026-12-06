@@ -44,6 +44,7 @@ from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+from prereq.analysis.choice import load_graph
 from prereq.analysis.predict import FOLDS, SEED, folds_for, load, models
 from prereq.analysis.q2s import transition_only
 from prereq.analysis.simulate import (FEATURE_NAMES, FEATURES, FULL_LOAD, GRAPH, LEVELS, NOMINAL_TERMS,
@@ -427,7 +428,7 @@ def main():
     snapshot = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else SNAPSHOT
     suffix = "" if snapshot == SNAPSHOT else f"_s{snapshot}"
     imp = run_importance(snapshot)
-    graph = json.loads(GRAPH.read_text(encoding="utf-8"))
+    graph = load_graph(GRAPH)
     programs = json.loads(PROGRAMS.read_text(encoding="utf-8"))
     fitted, quality = fit_risk_models(load_all_terms())
     print("risk model CV AUC:", {m: q["cv_auc"] for m, q in quality.items()})
