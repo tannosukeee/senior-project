@@ -17,12 +17,12 @@ Decision rule, fixed before running: the GNN earns its place only if, against bo
 
 | | model | AUC | Brier | MAE (terms) | training time (s) |
 |---|---|---|---|---|---|
-| A | boosted trees, tabular | 0.760 | 0.1157 | 0.802 | 27.4 |
-| B | boosted trees, tabular + hand-crafted structure | 0.765 | 0.1152 | 0.796 | 26.4 |
-| C | boosted trees, tabular + course status | 0.758 | 0.1158 | 0.797 | 31.8 |
-| D | GNN + tabular | 0.820 | 0.0973 | 0.724 | 130.7 |
-| E | GNN without edges + tabular | 0.812 | 0.0976 | 0.733 | 121.9 |
-| F | logistic / ridge, tabular + hand-crafted structure | 0.810 | 0.0971 | 0.751 | 0.2 |
+| A | boosted trees, tabular | 0.754 | 0.1169 | 0.806 | 29.8 |
+| B | boosted trees, tabular + hand-crafted structure | 0.753 | 0.1177 | 0.806 | 29.5 |
+| C | boosted trees, tabular + course status | 0.750 | 0.1182 | 0.806 | 35.9 |
+| D | GNN + tabular | 0.805 | 0.1002 | 0.736 | 129.5 |
+| E | GNN without edges + tabular | 0.804 | 0.1000 | 0.739 | 134.3 |
+| F | logistic / ridge, tabular + hand-crafted structure | 0.804 | 0.1001 | 0.763 | 0.2 |
 
 Means over majors of each major's 5-fold mean.
 
@@ -32,26 +32,26 @@ Every (major x fold) pair is one comparison. Positive AUC and negative Brier or 
 
 | comparison | AUC diff | sd | wins | p | Brier diff | MAE diff | MAE wins |
 |---|---|---|---|---|---|---|---|
-| GNN vs boosted trees on hand-crafted (the question) (D - B) | +0.0540 | 0.0475 | 36/40 | <0.001 | -0.0178 | -0.0716 | 40/40 |
-| GNN vs logistic on hand-crafted (D - F) | +0.0092 | 0.0346 | 13/40 | 0.707 | +0.0002 | -0.0271 | 39/40 |
-| GNN vs GNN without edges (D - E) | +0.0074 | 0.0259 | 14/40 | 0.694 | -0.0002 | -0.0084 | 20/40 |
-| GNN vs course status, no graph (D - C) | +0.0612 | 0.0567 | 37/40 | <0.001 | -0.0185 | -0.0729 | 40/40 |
-| logistic vs boosted trees, same features (F - B) | +0.0448 | 0.0495 | 34/40 | <0.001 | -0.0180 | -0.0445 | 37/40 |
-| hand-crafted vs tabular only (B - A) | +0.0057 | 0.0224 | 21/40 | 0.077 | -0.0006 | -0.0057 | 22/40 |
-| course status vs tabular only (C - A) | -0.0016 | 0.0265 | 16/40 | 0.480 | +0.0001 | -0.0044 | 24/40 |
+| GNN vs boosted trees on hand-crafted (the question) (D - B) | +0.0518 | 0.0575 | 35/40 | <0.001 | -0.0175 | -0.0700 | 39/40 |
+| GNN vs logistic on hand-crafted (D - F) | +0.0016 | 0.0221 | 15/40 | 0.838 | +0.0001 | -0.0266 | 39/40 |
+| GNN vs GNN without edges (D - E) | +0.0014 | 0.0136 | 14/40 | 0.516 | +0.0002 | -0.0026 | 18/40 |
+| GNN vs course status, no graph (D - C) | +0.0552 | 0.0560 | 35/40 | <0.001 | -0.0180 | -0.0702 | 38/40 |
+| logistic vs boosted trees, same features (F - B) | +0.0502 | 0.0633 | 34/40 | <0.001 | -0.0176 | -0.0434 | 35/40 |
+| hand-crafted vs tabular only (B - A) | -0.0009 | 0.0153 | 13/40 | 0.682 | +0.0008 | -0.0001 | 19/40 |
+| course status vs tabular only (C - A) | -0.0043 | 0.0287 | 12/40 | 0.202 | +0.0013 | +0.0000 | 20/40 |
 
 ## By major (AUC)
 
 | major | students | late | nodes | edges | A | B | C | D | E | F |
 |---|---|---|---|---|---|---|---|---|---|---|
-| CS | 1000 | 22% | 62 | 73 | 0.731 | 0.733 | 0.732 | 0.787 | 0.792 | 0.793 |
-| SE | 1000 | 35% | 46 | 42 | 0.672 | 0.671 | 0.664 | 0.729 | 0.728 | 0.730 |
-| CPE | 1000 | 92% | 56 | 59 | 0.897 | 0.897 | 0.897 | 0.918 | 0.918 | 0.918 |
-| EE | 1000 | 94% | 50 | 56 | 0.884 | 0.884 | 0.884 | 0.921 | 0.921 | 0.921 |
-| ME | 1000 | 94% | 58 | 83 | 0.893 | 0.893 | 0.893 | 0.919 | 0.919 | 0.919 |
-| MATH | 1000 | 9% | 51 | 98 | 0.739 | 0.752 | 0.747 | 0.800 | 0.789 | 0.798 |
-| STAT | 1000 | 2% | 54 | 134 | 0.624 | 0.648 | 0.603 | 0.778 | 0.724 | 0.702 |
-| PHYS | 1000 | 45% | 51 | 89 | 0.638 | 0.646 | 0.646 | 0.704 | 0.705 | 0.701 |
+| CS | 1000 | 21% | 62 | 73 | 0.720 | 0.716 | 0.709 | 0.768 | 0.768 | 0.772 |
+| SE | 1000 | 35% | 46 | 42 | 0.663 | 0.654 | 0.649 | 0.712 | 0.714 | 0.712 |
+| CPE | 1000 | 92% | 56 | 59 | 0.889 | 0.889 | 0.889 | 0.908 | 0.908 | 0.908 |
+| EE | 1000 | 94% | 50 | 56 | 0.885 | 0.885 | 0.885 | 0.893 | 0.893 | 0.893 |
+| ME | 1000 | 94% | 58 | 83 | 0.884 | 0.884 | 0.884 | 0.895 | 0.895 | 0.895 |
+| MATH | 1000 | 10% | 51 | 98 | 0.716 | 0.729 | 0.720 | 0.798 | 0.792 | 0.797 |
+| STAT | 1000 | 2% | 54 | 134 | 0.660 | 0.652 | 0.645 | 0.778 | 0.767 | 0.765 |
+| PHYS | 1000 | 45% | 51 | 89 | 0.617 | 0.618 | 0.619 | 0.690 | 0.694 | 0.687 |
 
 ## Setup
 

@@ -48,7 +48,7 @@ from statistics import mean
 
 from prereq.analysis.choice import (CAPSTONE_PAIRS, INF, branch_units, choose_option, claim_options, extra_units,
                                     finish_terms, is_elective, load_graph, pick_branch, required_courses,
-                                    sticky_option, units_of, with_major)
+                                    sticky_option, units_of, with_major, bundles, concurrent_partner)
 from prereq.analysis.dominance import UNSAT, Model, is_retired
 from prereq.analysis.q2s import transition_only
 
@@ -89,6 +89,7 @@ class Curriculum:
     def __init__(self, graph, program, excluded, forced=None):
         self.forced = dict(forced or {})        # {group id: option}: an option the student is told to take
         graph = with_major(graph, program["name"])   # "<Name> major" prerequisites (choice.for_major)
+        self.partner = concurrent_partner(graph)      # "Concurrent:" pairs (choice.bundles)
         self.byid = {n["id"]: n for n in graph["nodes"]}
         self.out = defaultdict(list)
         for e in graph["edges"]:
@@ -314,21 +315,28 @@ class State:
                         stack.append(p)
         return plan
 
-    def with_coreqs(self, c, ready, have):
+    def with_coreqs(self, c, ready, have, bundle=None):
         """c and the courses that must go in the same term: a course is never placed before its corequisite
         (the "coreq" tree in graph.json), so a corequisite not attempted yet (`have`: done, failed or already
         taken this term) comes along, with its own corequisites. Mutual corequisites (ME 1148 and IME 1143)
-        thus land together. None if one of them is not in `ready` (prerequisites met, offered this term).
+        thus land together. Every course comes with its bundle (`bundle(x)`: the courses joined to x by "Concurrent:"
+        clauses, choice.bundles). None if one of them is not in `ready` (prerequisites met, offered this term).
         Same rule as withCoreqs in web/index.html."""
-        group = [c]
+        bundle = bundle or (lambda x: [x])
+        group = list(bundle(c))
+        if any(x not in ready for x in group):
+            return None
         for x in group:                       # grows while it is walked
             t = self.cur.coreq(x)
             if not t or self.satisfied(t, have | set(group)):
                 continue
             for y in sorted(self.used(t, set()) - have - set(group)):
-                if y not in ready:
+                if y in group:                # came in with an earlier bundle
+                    continue
+                more = [z for z in bundle(y) if z not in group]
+                if any(z not in ready for z in more):
                     return None
-                group.append(y)
+                group += more
             if not self.satisfied(t, have | set(group)):
                 return None
         return group
@@ -447,10 +455,11 @@ def simulate_student(cur, crit, rates, rng, opts, writer, sid, states=None):
                                   -len(cur.out[c]), c))
         taken, units = [], 0
         attempted = done | set(attempts)            # a failed course was attempted: its corequisite may follow
+        bundle_of = {x: g for g in bundles(sorted(plan), cur.partner) for x in g}
         for c in ready:
-            if c in taken:                          # came in with a corequisite
+            if c in taken:                          # came in with a corequisite or a concurrent partner
                 continue
-            group = state.with_coreqs(c, set(ready), attempted | set(taken))
+            group = state.with_coreqs(c, set(ready), attempted | set(taken), lambda x: bundle_of.get(x, [x]))
             if group is None:
                 continue
             u = sum(units_of(cur.byid.get(x)) for x in group)

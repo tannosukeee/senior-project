@@ -30,7 +30,7 @@ function load(major, concentration) {
     vm.runInContext(pure + `
 ;globalThis.__p = { buildPlan, ruleOption, chosenOption, settleChoices, usableOptions, groupDone, isElective, termSequence,
     finishOfOption, passTerm, byId, SWITCH_TERMS, isBridge, statusOf, scheduleSet, groupName, plannedCourses, usedCourses, REQUIREMENTS, LEVELS,
-    forMajor, requiredMajor, withCoreqs, MAJOR_NAME,
+    forMajor, requiredMajor, withCoreqs, MAJOR_NAME, bundles,
     get CONCENTRATION() { return CONCENTRATION; }, set me(v) { me = v; }, get me() { return me; } };`, ctx);
     return ctx.__p;
 }
@@ -181,6 +181,19 @@ for (const major of ["CS", "SE", "CPE", "EE", "ME", "MATH", "STAT", "PHYS"]) {
     for (const [c, n] of Object.entries(P.byId)) if (n.shownTree && hasMajorLeaf(P, n.shownTree)) trees[c] = n.tree;
     out.major_rule[major] = { name: P.MAJOR_NAME, trees };
 }
+// "Concurrent:" bundles of each freshman's schedule set (tests/test_concurrent.py applies choice.bundles to the
+// same set), and of a set holding EE 4461, EE 4463 and EE 4465.
+out.bundles = {};
+for (const major of ["CS", "SE", "CPE", "EE", "ME", "MATH", "STAT", "PHYS"]) {
+    const programs = vm.runInNewContext(fs.readFileSync(path.join(WEB, "programs_data.js"), "utf8").replace("window.PROGRAMS =", "PROGRAMS ="), {});
+    for (const conc of [null, ...(programs[major].concentrations || []).map(c => c.key)]) {
+        const P = load(major, conc || undefined);
+        P.me = { courses: [], standing: "freshman", from: {}, major, plan: { start: "F 2027", cap: 16, summer: false, failed: [] } };
+        const sched = P.scheduleSet();
+        out.bundles[major + (conc ? "/" + conc : "")] = { schedule: [...sched], bundles: P.bundles(sched) };
+    }
+}
+out.bundles_ee = load("EE").bundles(new Set(["EE 4465", "EE 4463", "MATH 1261", "EE 4461"]));
 // Corequisites (withCoreqs): ME 1148 and IME 1143 are corequisites of each other.
 {
     const P = load("ME");
