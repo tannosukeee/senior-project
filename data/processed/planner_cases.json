@@ -1,0 +1,516 @@
+{
+ "source": "web/index.html",
+ "cases": [
+  {
+   "label": "sample (CS sophomore), SP 2027",
+   "major": "CS",
+   "terms": 5,
+   "units": 62,
+   "unitsPerTerm": [
+    15,
+    15,
+    16,
+    12,
+    4
+   ],
+   "termsList": [
+    "Spring 2027: CSC 3100, MATH 2031, CSC 2050, CPE 2300, BIO 1111",
+    "Fall 2027: CSC 3449, CSC 3001, CSC 3201, CSC 4553, CSC 1000",
+    "Spring 2028: CSC 3300, BIO 1112, PHIL 3323, WGQS 3350, CHEM 1120",
+    "Fall 2028: CSC 4160, CSC 1024, MATH 1151, STAT 3210",
+    "Spring 2029: CSC 4161"
+   ],
+   "unscheduled": [],
+   "chainBound": 5,
+   "minFloat": 0,
+   "choices": [
+    {
+     "id": "CS-g13",
+     "label": "Support Courses",
+     "chosen": "CHEM 1120"
+    },
+    {
+     "id": "CS-g19",
+     "label": "Gender, Race, Culture, Science, and Technology",
+     "chosen": "WGQS 3350"
+    },
+    {
+     "id": "CS-g20",
+     "label": "Life Science Support Elective",
+     "chosen": "BIO 1111+BIO 1112"
+    },
+    {
+     "id": "CS-g23",
+     "label": "Senior Project",
+     "chosen": "CSC 4160+CSC 4161"
+    }
+   ],
+   "outside": [],
+   "outsideUnits": 0,
+   "undefinedInPanel": false
+  },
+  {
+   "label": "CS freshman, F 2027",
+   "major": "CS",
+   "terms": 7,
+   "units": 72,
+   "unitsPerTerm": [
+    16,
+    16,
+    14,
+    13,
+    11,
+    0,
+    2
+   ],
+   "termsList": [
+    "Fall 2027: MATH 1261, CSC 1001, CSC 1001L, PHIL 3323, CSC 1000, CSC 1024, BIO 1111",
+    "Spring 2028: MATH 1262, CSC 2001, CSC 2001L, CPE 2300, MATH 1151, BIO 1112",
+    "Fall 2028: MATH 2031, CSC 2050, CSC 3100, CSC 3001",
+    "Spring 2029: CSC 3449, CSC 3201, CSC 4553, STAT 3210",
+    "Fall 2029: CSC 3300, WGQS 3350, CHEM 1120",
+    "Spring 2030: ",
+    "Fall 2030: CSC 4460"
+   ],
+   "unscheduled": [],
+   "chainBound": 7,
+   "minFloat": 0,
+   "choices": [
+    {
+     "id": "CS-g13",
+     "label": "Support Courses",
+     "chosen": "CHEM 1120"
+    },
+    {
+     "id": "CS-g15",
+     "label": "Support Courses",
+     "chosen": "MATH 1261+MATH 1262"
+    },
+    {
+     "id": "CS-g19",
+     "label": "Gender, Race, Culture, Science, and Technology",
+     "chosen": "WGQS 3350"
+    },
+    {
+     "id": "CS-g20",
+     "label": "Life Science Support Elective",
+     "chosen": "BIO 1111+BIO 1112"
+    },
+    {
+     "id": "CS-g23",
+     "label": "Senior Project",
+     "chosen": "CSC 4460"
+    }
+   ],
+   "outside": [],
+   "outsideUnits": 0,
+   "undefinedInPanel": false
+  },
+  {
+   "label": "CS freshman, SP 2027",
+   "major": "CS",
+   "terms": 7,
+   "units": 78,
+   "unitsPerTerm": [
+    15,
+    15,
+    14,
+    15,
+    11,
+    4,
+    4
+   ],
+   "termsList": [
+    "Spring 2027: CSC 1001, CSC 1001L, MATH 1261, BIO 1111, BIO 1112, PHIL 3323",
+    "Fall 2027: CSC 2001, CSC 2001L, MATH 1262, CPE 2300, MATH 1151, CSC 1000",
+    "Spring 2028: CSC 3100, MATH 2031, CSC 2050, CSC 3001",
+    "Fall 2028: CSC 3449, CSC 3201, CSC 4553, STAT 3210, CSC 1024",
+    "Spring 2029: CSC 3300, WGQS 3350, CHEM 1120",
+    "Fall 2029: CSC 4160",
+    "Spring 2030: CSC 4161"
+   ],
+   "unscheduled": [],
+   "chainBound": 7,
+   "minFloat": 0,
+   "choices": [
+    {
+     "id": "CS-g13",
+     "label": "Support Courses",
+     "chosen": "CHEM 1120"
+    },
+    {
+     "id": "CS-g15",
+     "label": "Support Courses",
+     "chosen": "MATH 1261+MATH 1262"
+    },
+    {
+     "id": "CS-g19",
+     "label": "Gender, Race, Culture, Science, and Technology",
+     "chosen": "WGQS 3350"
+    },
+    {
+     "id": "CS-g20",
+     "label": "Life Science Support Elective",
+     "chosen": "BIO 1111+BIO 1112"
+    },
+    {
+     "id": "CS-g23",
+     "label": "Senior Project",
+     "chosen": "CSC 4160+CSC 4161"
+    }
+   ],
+   "outside": [],
+   "outsideUnits": 0,
+   "undefinedInPanel": false
+  },
+  {
+   "label": "SE freshman, F 2027",
+   "major": "SE",
+   "terms": 8,
+   "units": 80,
+   "unitsPerTerm": [
+    15,
+    14,
+    14,
+    15,
+    14,
+    0,
+    4,
+    4
+   ],
+   "termsList": [
+    "Fall 2027: CSC 1001, CSC 1001L, MATH 1261, CSC 1000, CSC 1024, BIO 1111, BIO 1112",
+    "Spring 2028: CSC 2001, CSC 2001L, MATH 1262, MATH 1151, STAT 3210",
+    "Fall 2028: CSC 3100, MATH 2031, CSC 2050, CSC 3001",
+    "Spring 2029: CSC 3449, CSC 3201, CSC 3660, COMS 2217, PHIL 3323",
+    "Fall 2029: CSC 3300, PSY 2201, WGQS 3350, CHEM 1120",
+    "Spring 2030: ",
+    "Fall 2030: CSC 4160",
+    "Spring 2031: CSC 4161"
+   ],
+   "unscheduled": [],
+   "chainBound": 7,
+   "minFloat": 0,
+   "choices": [
+    {
+     "id": "SE-g10",
+     "label": "Introduction to Databases 1",
+     "chosen": "CSC 3660"
+    },
+    {
+     "id": "SE-g15",
+     "label": "Support Courses",
+     "chosen": "CHEM 1120"
+    },
+    {
+     "id": "SE-g17",
+     "label": "Support Courses",
+     "chosen": "MATH 1261+MATH 1262"
+    },
+    {
+     "id": "SE-g21",
+     "label": "Support Courses",
+     "chosen": "COMS 2217"
+    },
+    {
+     "id": "SE-g23",
+     "label": "Gender, Race, Culture, Science, and Technology",
+     "chosen": "WGQS 3350"
+    },
+    {
+     "id": "SE-g24",
+     "label": "Life Science Support Electives",
+     "chosen": "BIO 1111+BIO 1112"
+    }
+   ],
+   "outside": [],
+   "outsideUnits": 0,
+   "undefinedInPanel": false
+  },
+  {
+   "label": "CPE freshman, F 2027",
+   "major": "CPE",
+   "terms": 8,
+   "units": 83,
+   "unitsPerTerm": [
+    16,
+    16,
+    14,
+    15,
+    16,
+    0,
+    3,
+    3
+   ],
+   "termsList": [
+    "Fall 2027: CSC 1001, CSC 1001L, CPE 2301, MATH 1261, PHYS 1141, CSC 1000, CSC 1024",
+    "Spring 2028: CPE 2300, CSC 2001, CSC 2001L, MATH 1262, PHYS 1143, EE 3306L",
+    "Fall 2028: CSC 2050, CPE 3300, EE 2211, EE 2241, MATH 2031",
+    "Spring 2029: CPE 3160, CSC 3201, CPE 4464, CSC 4553, EE 3306",
+    "Fall 2029: MATH 1151, STAT 3210, BIO 1111, PHIL 3323, WGQS 3350",
+    "Spring 2030: ",
+    "Fall 2030: CPE 4460",
+    "Spring 2031: CPE 4461"
+   ],
+   "unscheduled": [],
+   "chainBound": 8,
+   "minFloat": 0,
+   "choices": [
+    {
+     "id": "CPE-g14",
+     "label": "Support Courses",
+     "chosen": "BIO 1111"
+    },
+    {
+     "id": "CPE-g21",
+     "label": "Support Courses",
+     "chosen": "STAT 3210"
+    },
+    {
+     "id": "CPE-g22",
+     "label": "Gender, Race, Culture, Science, and Technology",
+     "chosen": "WGQS 3350"
+    },
+    {
+     "id": "CPE-g25",
+     "label": "Required Courses",
+     "chosen": "MATH 1151"
+    },
+    {
+     "id": "CPE-g26",
+     "label": "Electronics I and Electronics Laboratory I",
+     "chosen": "EE 3306+EE 3306L"
+    },
+    {
+     "id": "CPE-g27",
+     "label": "Senior Project",
+     "chosen": "CPE 4460+CPE 4461"
+    }
+   ],
+   "outside": [],
+   "outsideUnits": 0,
+   "undefinedInPanel": false
+  },
+  {
+   "label": "EE freshman, F 2027",
+   "major": "EE",
+   "terms": 8,
+   "units": 83,
+   "unitsPerTerm": [
+    16,
+    16,
+    13,
+    13,
+    14,
+    6,
+    3,
+    2
+   ],
+   "termsList": [
+    "Fall 2027: MATH 1261, PHYS 1141, CSC 1001, CSC 1001L, CPE 2301, EE 3306L, EE 1111, EE 1111L",
+    "Spring 2028: MATH 1262, PHYS 1143, CPE 2300, BIO 2213, EE 3255L, EE 3308L",
+    "Fall 2028: EE 2211, MATH 2263, MATH 2341, EE 2241, EE 3335L, EE 4314L",
+    "Spring 2029: EE 2328, EE 3306, EE 2212, EE 3335",
+    "Fall 2029: EE 3302, EE 3302L, EE 3308, EE 3329, EE 4314",
+    "Spring 2030: STAT 3310, EE 3255",
+    "Fall 2030: EE 4461, EE 4463, EE 4459",
+    "Spring 2031: EE 4462, EE 4464"
+   ],
+   "unscheduled": [],
+   "chainBound": 8,
+   "minFloat": 0,
+   "choices": [
+    {
+     "id": "EE-g14",
+     "label": "Senior Project Design Laboratory I",
+     "chosen": "EE 4463"
+    },
+    {
+     "id": "EE-g15",
+     "label": "Senior Project Design Laboratory II",
+     "chosen": "EE 4464"
+    }
+   ],
+   "outside": [],
+   "outsideUnits": 0,
+   "undefinedInPanel": false
+  },
+  {
+   "label": "ME freshman, F 2027",
+   "major": "ME",
+   "terms": 8,
+   "units": 90,
+   "unitsPerTerm": [
+    16,
+    16,
+    16,
+    15,
+    13,
+    7,
+    5,
+    2
+   ],
+   "termsList": [
+    "Fall 2027: MATH 1261, PHYS 1141, CHEM 1120, ME 1148, ME 2240, ME 1125",
+    "Spring 2028: MATH 1262, MATE 1220, ME 3236, IME 1143, ME 2248, PHYS 1143",
+    "Fall 2028: ENGR 2211, MATH 2341, MATH 2263, EE 2115, EE 2115L, ME 3342",
+    "Spring 2029: ME 2212, ME 3328, ME 3302, BIO 1111, IME 1141, MATE 1215",
+    "Fall 2029: ME 3329, ME 3234, ME 3341, ME 3317",
+    "Spring 2030: ME 3343, ME 4417",
+    "Fall 2030: ME 4460, ME 4440",
+    "Spring 2031: ME 4461"
+   ],
+   "unscheduled": [],
+   "chainBound": 8,
+   "minFloat": 0,
+   "choices": [
+    {
+     "id": "ME-g14",
+     "label": "Support Courses",
+     "chosen": "BIO 1111"
+    },
+    {
+     "id": "ME-g18",
+     "label": "Introduction to Metal Casting and Prototyping",
+     "chosen": "IME 1141"
+    }
+   ],
+   "outside": [],
+   "outsideUnits": 0,
+   "undefinedInPanel": false
+  },
+  {
+   "label": "MATH freshman, F 2027",
+   "major": "MATH",
+   "terms": 6,
+   "units": 57,
+   "unitsPerTerm": [
+    15,
+    11,
+    13,
+    4,
+    8,
+    6
+   ],
+   "termsList": [
+    "Fall 2027: MATH 1261, CSC 1001, CSC 1001L, STAT 1510, PHYS 1141",
+    "Spring 2028: MATH 1262, MATH 1151, CSC 2001, CSC 2001L",
+    "Fall 2028: MATH 2031, MATH 3051, MATH 2001, MATH 2343, MATH 2263",
+    "Spring 2029: MATH 3152",
+    "Fall 2029: MATH 4201, MATH 4264",
+    "Spring 2030: MATH 4202, MATH 4463"
+   ],
+   "unscheduled": [],
+   "chainBound": 6,
+   "minFloat": 0,
+   "choices": [
+    {
+     "id": "MATH-g2",
+     "label": "Calculus II",
+     "chosen": "MATH 1262"
+    },
+    {
+     "id": "MATH-g7",
+     "label": "Required Courses",
+     "chosen": "MATH 3051"
+    },
+    {
+     "id": "MATH-g11",
+     "label": "Abstract Algebra II",
+     "chosen": "MATH 4202"
+    },
+    {
+     "id": "MATH-g12",
+     "label": "Required Courses",
+     "chosen": "MATH 4463"
+    },
+    {
+     "id": "MATH-g16",
+     "label": "Required Courses",
+     "chosen": "CSC 2001+CSC 2001L"
+    }
+   ],
+   "outside": [],
+   "outsideUnits": 0,
+   "undefinedInPanel": false
+  },
+  {
+   "label": "STAT freshman, F 2027",
+   "major": "STAT",
+   "terms": 4,
+   "units": 60,
+   "unitsPerTerm": [
+    14,
+    14,
+    16,
+    16
+   ],
+   "termsList": [
+    "Fall 2027: MATH 1264, CSC 1001, CSC 1001L, STAT 1000, STAT 3520",
+    "Spring 2028: STAT 2610, STAT 1810, MATH 1151, STAT 4366",
+    "Fall 2028: STAT 4610, STAT 3530, STAT 3820, STAT 3540, STAT 4460",
+    "Spring 2029: STAT 4620, STAT 3800, MATH 1265, STAT 1510, STAT 4790"
+   ],
+   "unscheduled": [],
+   "chainBound": 4,
+   "minFloat": 0,
+   "choices": [
+    {
+     "id": "STAT-g8",
+     "label": "Introduction to Statistical Computing with SAS and SQL",
+     "chosen": "STAT 3800"
+    },
+    {
+     "id": "STAT-g13",
+     "label": "List A",
+     "chosen": "STAT 4790"
+    }
+   ],
+   "outside": [],
+   "outsideUnits": 0,
+   "undefinedInPanel": false
+  },
+  {
+   "label": "PHYS freshman, F 2027",
+   "major": "PHYS",
+   "terms": 7,
+   "units": 64,
+   "unitsPerTerm": [
+    13,
+    12,
+    11,
+    4,
+    10,
+    12,
+    2
+   ],
+   "termsList": [
+    "Fall 2027: MATH 1261, PHYS 1141, CSC 1001, CSC 1001L, PHYS 1100",
+    "Spring 2028: MATH 1262, PHYS 1143, CHEM 1120",
+    "Fall 2028: MATH 2263, PHYS 3316, MATH 2341",
+    "Spring 2029: PHYS 2211",
+    "Fall 2029: PHYS 3320, PHYS 3305, PHYS 3301",
+    "Spring 2030: PHYS 3339, PHYS 3340, PHYS 4405, PHYS 4408, PHYS 3323",
+    "Fall 2030: PHYS 4461, PHYS 3341"
+   ],
+   "unscheduled": [],
+   "chainBound": 7,
+   "minFloat": 0,
+   "choices": [
+    {
+     "id": "PHYS-g13",
+     "label": "Senior Project I",
+     "chosen": "PHYS 4461"
+    },
+    {
+     "id": "PHYS-g15",
+     "label": "Lab Elective",
+     "chosen": "PHYS 3323"
+    }
+   ],
+   "outside": [],
+   "outsideUnits": 0,
+   "undefinedInPanel": false
+  }
+ ]
+}

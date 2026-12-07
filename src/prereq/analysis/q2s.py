@@ -196,14 +196,27 @@ def alignment(sem_graph, sem_rows, q_graph, official):
 
 # ======================= Part 2: structure =======================
 
+def placement_only(tree):
+    """Is the prerequisite only a placement (one PLACEMENT leaf, or an AND / OR of them)?"""
+    if not tree:
+        return False
+    if "leaf" in tree:
+        return tree["leaf"] == "PLACEMENT"
+    return all(placement_only(a) for a in tree["args"])
+
+
 def transition_only(graph):
-    """Bridge courses: a catalog title containing "bridge" (e.g. MATH 1263 Bridge Calculus II, for students
-    moving from the quarter catalog; it needs only a placement). For a student who has not taken one it is
-    a shortcut the plan does not use: it cannot meet another course's prerequisite, is never pulled in as
-    one, and is not an option of a requirement group. A student who has taken one gets credit for it as
-    done. The web planner uses the same definition (isBridge in web/index.html; tests/test_web_planner.py
-    checks that the two agree)."""
-    return {n["id"] for n in graph["nodes"] if "bridge" in (n.get("title") or "").lower()}
+    """Bridge courses: a catalog course whose title starts with "Bridge" and whose prerequisite is only a
+    placement. That is MATH 1263 "Bridge Calculus II" ("Prerequisite: Appropriate Math Placement. ...
+    Intended for students with a 4 or a 5 on the AP Calculus BC exam.", data/raw/semester-2026/Mathematics
+    Catalog 2026-2028.html:745); it does not catch CE 4457 "Bridge Engineering", which needs CE 3355 and
+    CE 4356. For a student who has not taken one it is a shortcut the plan does not use: it cannot meet
+    another course's prerequisite, is never pulled in as one, and is not an option of a requirement group.
+    A student who has taken one gets credit for it as done. The web planner uses the same definition
+    (isBridge in web/index.html; tests/test_web_planner.py checks that the two agree)."""
+    return {n["id"] for n in graph["nodes"]
+            if n.get("kind") == "catalog" and (n.get("title") or "").lower().startswith("bridge")
+            and placement_only(n.get("tree"))}
 
 
 class CPM:

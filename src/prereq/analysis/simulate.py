@@ -677,7 +677,7 @@ def write_report(res, sens, opts, sp=None):
           "that would finish earliest given offerings and standing (no unit cap), then the first listed. The choice "
           "is sticky: an option with a course passed or failed (to retake) wins, and otherwise the option chosen "
           "the term before is kept unless the rule's pick finishes at least two terms earlier.",
-          "- A bridge course (a title containing \"bridge\", as `prereq.analysis.q2s.transition_only`) meets no "
+          "- A bridge course (a title starting \"Bridge\" and a placement-only prerequisite, as `prereq.analysis.q2s.transition_only`) meets no "
           "prerequisite, is never pulled in and is not an option of a requirement group for a student who has "
           "not taken it; the simulated students start from zero, so none takes one.",
           "- A 4000-level course whose only prerequisite is consent of instructor also needs senior standing "

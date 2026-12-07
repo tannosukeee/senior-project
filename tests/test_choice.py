@@ -242,7 +242,9 @@ def test_no_simulated_student_changes_a_choice_more_than_once():
 
 def test_bridge_course_rule_in_the_simulation():
     # B 1 is a bridge course: an option of the group and one way to meet N 2's prerequisite.
-    nodes = [dict(node("B 1"), title="Bridge Calculus"), node("A 1"), node("N 2", OR(C("A 1"), C("B 1")))]
+    nodes = [dict(node("B 1", {"leaf": "PLACEMENT", "text": "Appropriate Math Placement"}), title="Bridge Calculus"),
+             dict(node("C 1"), title="Bridge Engineering"),               # not placement-only: not a bridge
+             node("A 1"), node("N 2", OR(C("A 1"), C("B 1")))]
     g = {"id": "g", "kind": "choose", "units": [4, 4], "label": "Calculus", "elective": False,
          "options": [["B 1"], ["A 1"]]}
     req = {"id": "r", "kind": "required", "units": [4, 4], "label": "N", "elective": False, "options": [["N 2"]]}
@@ -253,4 +255,5 @@ def test_bridge_course_rule_in_the_simulation():
     new = State(cur, set(), 0, "F")
     assert new.chosen(g) == ["A 1"] and "B 1" not in new.plan()          # not an option, never pulled in
     taken = State(cur, {"B 1"}, 0, "F")                                   # a transfer student took it
-    assert taken.open_groups() == [req] and taken.satisfied(nodes[2]["tree"])
+    assert taken.open_groups() == [req] and taken.satisfied(nodes[3]["tree"])
+    assert transition_only(graph) == {"B 1"}

@@ -59,7 +59,7 @@ Prerequisites outside each degree list that the plan needs (hidden prerequisites
 
 ## Limitations
 
-- Bridge courses (MATH 1263 Bridge Calculus II) are for quarter-to-semester transition students; they need only a placement, so for a student starting from zero they meet no prerequisite, are never pulled in and are not an option of a requirement group, as in the web planner.
+- Bridge courses (MATH 1263 Bridge Calculus II, for students with AP Calculus BC credit) need only a placement, so for a student starting from zero they meet no prerequisite, are never pulled in and are not an option of a requirement group, as in the web planner.
 - 'Or graduate standing' alternatives are ignored, like consent (ADR 0001).
 - General curriculum only; concentrations change the plan, especially for CPE, EE and ME.
 - Courses from departments that were not scraped (BIO, PHIL, PSY, ...) have no prerequisite data and count as available immediately: Mechanical Engineering: BIO 1111; Electrical Engineering: BIO 2213; Computer Science: BIO 1111, BIO 1112, PHIL 3323, WGQS 3350; Software Engineering: BIO 1111, BIO 1112, COMS 2217, PHIL 3323, PSY 2201, WGQS 3350; Computer Engineering: BIO 1111, PHIL 3323, WGQS 3350.

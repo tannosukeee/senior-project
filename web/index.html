@@ -608,12 +608,17 @@
                 n.tree = { op: "AND", args: [n.tree, { leaf: "STANDING", level: "senior",
                     text: "senior standing (our assumption for a 4000-level course whose only prerequisite is consent)" }] };
 
-        // Bridge courses: a catalog title containing "bridge" (MATH 1263 Bridge Calculus II is for students moving
-        // from the quarter catalog). Same definition as transition_only in src/prereq/analysis/q2s.py
-        // (tests/test_web_planner.py checks that the two agree). For a student who has not taken one it cannot
-        // meet another course's prerequisite (usable), is never pulled in as one (scheduleSet), and is not an
-        // option of a requirement group (isKnown). A student who has taken one gets credit for it as done.
-        const isBridge = id => /bridge/i.test((byId[id] && byId[id].title) || "");
+        // Bridge courses: a catalog course whose title starts with "Bridge" and whose prerequisite is only a
+        // placement: MATH 1263 Bridge Calculus II ("Intended for students with a 4 or a 5 on the AP Calculus BC
+        // exam", Mathematics catalog), not CE 4457 Bridge Engineering. Same definition as transition_only in
+        // src/prereq/analysis/q2s.py (tests/test_web_planner.py checks that the two agree). For a student who has
+        // not taken one it cannot meet another course's prerequisite (usable), is never pulled in as one
+        // (scheduleSet), and is not an option of a requirement group (isKnown). A student who has taken one gets
+        // credit for it as done.
+        const placementOnly = t => t.leaf ? t.leaf === "PLACEMENT" : t.args.every(placementOnly);
+        const bridgeIds = new Set(G.nodes.filter(n => n.kind === "catalog" && /^bridge/i.test(n.title || "")
+            && n.tree && placementOnly(n.tree)).map(n => n.id));
+        const isBridge = id => bridgeIds.has(id);
 
         // Only current-catalog courses are drawn. Retired/outside codes still appear
         // inside the requirement logic text, just not as nodes.

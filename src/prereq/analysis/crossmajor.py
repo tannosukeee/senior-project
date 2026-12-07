@@ -187,7 +187,7 @@ def write_report(results, full, robust):
         h = results[m]["hidden_prerequisites"]
         L.append(f"- {results[m]['name']}: {', '.join(h) if h else 'none'}")
     L += ["", "## Limitations", "",
-          "- Bridge courses (MATH 1263 Bridge Calculus II) are for quarter-to-semester transition students; they need "
+          "- Bridge courses (MATH 1263 Bridge Calculus II, for students with AP Calculus BC credit) need "
           "only a placement, so for a student starting from zero they meet no prerequisite, are never pulled in "
           "and are not an option of a requirement group, as in the web planner.",
           "- 'Or graduate standing' alternatives are ignored, like consent (ADR 0001).",
