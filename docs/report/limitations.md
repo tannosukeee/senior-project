@@ -85,14 +85,29 @@ changed in.
   `plus` field (`src/prereq/graph/requirements.py:101`), shown in the requirement's name
   (`web/index.html:791`, `plusOf`) and under the plan when the plan takes that option (`:1475`), but not
   placed in a term. The option rule does not count it (it counts only extra prerequisite units).
-- **An either/or prerequisite takes the quickest branch, even when a cheaper one is on the plan's way.**
-  `pick_branch` (`src/prereq/analysis/choice.py:26-27`) takes the quickest branch whose courses are all on
-  the plan or done, else the quickest. For a CS Artificial Intelligence and Machine Learning freshman,
-  MATH 2621 needs "One of the following: MATH 241, DATA/MATH 1265, or MATH 2263" (`graph.json`, node
-  MATH 2621, `prereq_text`). None is on the plan, so the planner pulls in MATH 1264 and MATH 1265 (8 units)
-  although MATH 2263 (3 units, after the planned MATH 1262) would do, and CS-g15 still takes MATH 1261 +
-  MATH 1262 (`planner_cases.json`, case "CS AI & ML freshman, F 2027", `outside`). The General Curriculum
-  plans of the 10 other cases pull in nothing (`outside` empty).
+- **Fixed: an either/or prerequisite takes the cheapest branch, with the option rule's keys.** When
+  no branch of an either/or prerequisite is on the plan or done, the plan now takes the branch with the
+  fewest extra units (the units of the branch's own courses and the prerequisites they pull in that are
+  not on the plan or done), then the earliest finish (the term from which the branch is met: offerings
+  and standing), then catalog order, the keys of the option rule. A branch already on the plan or done
+  still wins, the quickest of them. One definition in the analyses (`src/prereq/analysis/choice.py:224`,
+  `pick_branch`; `:91`, `branch_units`; `:54`, `pulled_courses`, which `extra_units` now uses too; the
+  finish key is `finish.ready` of `finish_terms`, `:220`), used by the simulation (`simulate.py:223`,
+  `State.used`) and the CPM of q2s and the cross-major comparison (`q2s.py:339`, `CPM.used`), and one in
+  the planner (`web/index.html:894`, `usedCourses`; `:969`, `pulledCourses`; `:986`, `branchUnits`;
+  `:1057`, `readyTerm`). Before, it was the quickest branch: for a CS Artificial Intelligence and Machine
+  Learning freshman, MATH 2621 needs "One of the following: MATH 241, DATA/MATH 1265, or MATH 2263"
+  (`graph.json`, node MATH 2621, `prereq_text`); none was on the plan, so the planner pulled in MATH 1264
+  and MATH 1265 (8 units) although MATH 2263 (3 units, after the planned MATH 1262) would do. Now it takes
+  MATH 2263: the plan has 86 units instead of 91 in the same 7 terms (`planner_cases.json`, case "CS AI &
+  ML freshman, F 2027", `outside` `["MATH 2263"]`, `units`). Tests: `tests/test_choice.py` (the rule and
+  `branch_units`) and `tests/test_web_planner.py` (`test_either_or_branch_rule_matches_the_simulation`:
+  for a freshman in every major and concentration, the planner and the simulation take the same courses
+  from every scheduled course's prerequisite tree). No analysis number changes: after a full rerun,
+  `simulation.json`, `options_taken.json` (except `simulator_sha256`), `crossmajor.json`, `dominance.json`,
+  `q2s.json` (compared parsed), `predict.json`, `predict_s5.json`, `explain.json` and the scores in
+  `gnn.json` are as before (only the measured fit times differ); in the General Curriculum, wherever no
+  branch is on the plan, the quickest branch was already the cheapest.
 
 ## (b) Rules the planner and the analyses share
 
@@ -157,13 +172,15 @@ changed in.
   STAT-g14, PHYS-g14) are left to the student, as in the analyses.
 - **Two-course capstones are kept in consecutive terms: our assumption, not a catalog rule.** When the
   plan takes CSC 4160/4161, CSC 4260/4261, CPE 4460/4461, ENGR 4460/4461, ENGR 4463/4464, EE 4461/4462,
-  ME 4460/4461, MATH 4461/4462 or PHYS 4461/4462, the first course waits until the latest term it is
-  offered before the second, if the plan still ends as early and the second course does not move
-  (`choice.py:154-156`, `CAPSTONE_PAIRS`; `web/index.html:1228-1261`, `buildPlan`; `simulate.py:299`,
-  `hold_back`). The catalog suggests this but does not require it: Software Engineering "culminates in a
+  ME 4460/4461, ME 4465/4466 (HVAC&R concentration, planner only), MATH 4461/4462 or PHYS 4461/4462, the
+  first course waits until the latest term it is offered before the second, if the plan still ends as
+  early and the second course does not move (`choice.py:172-177`, `CAPSTONE_PAIRS`;
+  `web/index.html:1272-1277`, `CAPSTONE_PAIRS`, and `:1281-1308`, `buildPlan`; `simulate.py:309`,
+  `hold_back`; `tests/test_choice.py` checks that the two lists are the same). The catalog suggests this but does not require it: Software Engineering "culminates in a
   year-long capstone sequence" (`data/raw/programs/bs-se.html:562`); ME 4460 is the "First semester of a
   two-semester team project" and ME 4461 the "Completion of a two-semester team design project."
-  (`data/raw/semester-2026/me.html:1197`, `:1204`); CPE 4461 is the "Second of two courses taken
+  (`data/raw/semester-2026/me.html:1197`, `:1204`); ME 4465 is the "First semester of a two-semester
+  sequence." and ME 4466 the "Continuation of senior project." (`me.html:1225`, `:1232`); CPE 4461 is the "Second of two courses taken
   sequentially" (`data/raw/semester-2026/cpe.html:798`). No catalog page says "consecutive" for a
   capstone, and the flowcharts "do not represent a required course sequence" (`bs-cs.html:620`). In
   the simulation the check assumes the student passes, so a failed first course can cost a year. The

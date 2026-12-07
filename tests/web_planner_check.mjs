@@ -29,7 +29,7 @@ function load(major, concentration) {
     vm.runInContext(majorBlock, ctx);
     vm.runInContext(pure + `
 ;globalThis.__p = { buildPlan, ruleOption, chosenOption, settleChoices, usableOptions, groupDone, isElective, termSequence,
-    finishOfOption, passTerm, byId, SWITCH_TERMS, isBridge, statusOf, scheduleSet, groupName, plannedCourses, REQUIREMENTS, LEVELS,
+    finishOfOption, passTerm, byId, SWITCH_TERMS, isBridge, statusOf, scheduleSet, groupName, plannedCourses, usedCourses, REQUIREMENTS, LEVELS,
     get CONCENTRATION() { return CONCENTRATION; }, set me(v) { me = v; }, get me() { return me; } };`, ctx);
     return ctx.__p;
 }
@@ -145,5 +145,19 @@ for (const major of ["CS", "CPE", "ME"]) {
     const programs = vm.runInNewContext(fs.readFileSync(path.join(WEB, "programs_data.js"), "utf8").replace("window.PROGRAMS =", "PROGRAMS ="), {});
     for (const c of programs[major].concentrations) out.concentrations[major].each[c.key] = view(load(major, c.key));
     out.concentrations[major].unknown_key = view(load(major, "no-such-concentration")).concentration;
+}
+// Either/or prerequisites: for a freshman from Fall 2027 in every major and concentration, the courses
+// usedCourses takes from each scheduled course's tree, and the scheduled set (tests/test_web_planner.py compares
+// them with the simulation's State.used).
+out.used = {};
+for (const major of ["CS", "SE", "CPE", "EE", "ME", "MATH", "STAT", "PHYS"]) {
+    const programs = vm.runInNewContext(fs.readFileSync(path.join(WEB, "programs_data.js"), "utf8").replace("window.PROGRAMS =", "PROGRAMS ="), {});
+    for (const conc of [null, ...(programs[major].concentrations || []).map(c => c.key)]) {
+        const P = load(major, conc || undefined);
+        P.me = { courses: [], standing: "freshman", from: {}, major, plan: { start: "F 2027", cap: 16, summer: false, failed: [] } };
+        const sched = [...P.scheduleSet()].sort();
+        out.used[major + (conc ? "/" + conc : "")] = { schedule: sched, used: Object.fromEntries(sched.filter(c => P.byId[c] && P.byId[c].tree)
+            .map(c => [c, [...P.usedCourses(P.byId[c].tree)].sort()])) };
+    }
 }
 console.log(JSON.stringify(out));

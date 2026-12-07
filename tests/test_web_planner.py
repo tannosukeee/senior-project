@@ -114,3 +114,26 @@ def test_planner_concentration_replaces_the_general_curriculum(out):
     emb = out["concentrations"]["CPE"]["each"]["embedded-systems"]
     assert emb["names"]["CPE-embedded-systems-g0"] == ("MATH 1151 & MATH 2343 or MATH 2341 & any BIO, BOT, MCRO, MSCI, "
                                                        "CHEM, MATH, ASTR, GEOL, PHYS, or STAT course")
+
+
+def test_either_or_branch_rule_matches_the_simulation(out):
+    """usedCourses (web/index.html) and pick_branch (choice.py, through simulate.State.used): for a freshman in
+    every major and concentration, the same courses from every scheduled course's prerequisite tree. With no
+    branch on the plan: fewest extra units, then the earliest finish, then catalog order."""
+    from prereq.analysis import simulate as S
+    graph = S.load_graph(S.GRAPH)
+    programs = json.loads(S.PROGRAMS.read_text(encoding="utf-8"))
+    excluded = S.transition_only(graph)
+    for key, res in out["used"].items():
+        m, _, conc = key.partition("/")
+        p = programs[m]
+        if conc:
+            c = next(c for c in p["concentrations"] if c["key"] == conc)
+            p = {**p, "groups": [g for g in p["groups"] if g["source"] != "general curriculum"] + c["groups"]}
+        cur = S.Curriculum(graph, p, excluded)
+        s = S.State(cur, set(), 0, "F")
+        for code, used in res["used"].items():
+            assert sorted(s.used(cur.tree(code), set())) == used, (key, code)
+    aiml = out["used"]["CS/artificial-intelligence-and-machine-learning"]
+    assert aiml["used"]["MATH 2621"] == ["MATH 1151", "MATH 2263"]
+    assert "MATH 1264" not in aiml["schedule"] and "MATH 1265" not in aiml["schedule"]

@@ -1,6 +1,6 @@
 # Handoff
 
-State after the concentrations work (branch `concentrations`, from `main` after the post-test fixes). Every
+State after the concentrations work and the either/or branch rule (branch `concentrations`). Every
 limitation, with sources, is in `docs/report/limitations.md`; this page only says where things are and how to
 rerun them.
 
@@ -16,7 +16,8 @@ agree.
 | Sticky choice: a started option wins; else keep the earlier choice unless the rule's pick finishes at least `SWITCH_TERMS = 2` terms earlier | `sticky_option`, `SWITCH_TERMS` | `ruleOption`, `settleChoices` (stored in `me.plan.rule`) |
 | A course counts for one requirement group only | `claim_options` | `usableOptions` |
 | Elective groups are not planned: the `elective` flag in `programs.json` | `is_elective` | `isElective` |
-| Two-course capstones in consecutive terms (our assumption) | `CAPSTONE_PAIRS` | `CAPSTONE_PAIRS`, `buildPlan` |
+| Two-course capstones in consecutive terms (our assumption; ME 4465/4466 added for HVAC&R) | `CAPSTONE_PAIRS` | `CAPSTONE_PAIRS`, `buildPlan` |
+| Either/or prerequisite: a branch on the plan or done wins (the quickest); else fewest extra units (the branch's courses and what they pull in, not on the plan or done), then earliest finish, then catalog order | `pick_branch`, `branch_units`, `pulled_courses`, `finish_terms(...).ready` | `usedCourses`, `branchUnits`, `pulledCourses`, `readyTerm` |
 | A 4000-level course whose only prerequisite is consent also needs senior standing (our assumption; only planned case EE 4465) | `consent_needs_senior`, applied by `load_graph` | consent block after `byId` is built |
 | Bridge course: title starts with "Bridge" and the prerequisite is only a placement (MATH 1263 only). Not usable as a prerequisite, never pulled in, not a group option, unless the student has taken it | `transition_only`, `placement_only` in `src/prereq/analysis/q2s.py`; `State.args`, `State.options` in `simulate.py` | `isBridge` (next to the consent block), `usable`, `isKnown`, `scheduleSet` |
 
@@ -111,16 +112,11 @@ CPE Embedded Systems freshman (these two record `concentration`).
   Calculus BC.
 - Concentrations: planner only; EE's two are not read; a concentration's free course ("& Select any ...
   course") is not scheduled.
-- An either/or prerequisite takes the quickest branch: the CS AI & ML plan pulls in MATH 1264 + MATH 1265
-  (8 units) for MATH 2621 although MATH 2263 (3 units, after the planned MATH 1262) would do.
-- ME 4465 + ME 4466 (HVAC&R Senior Design Project I and II) are not in `CAPSTONE_PAIRS`, so the HVAC&R
-  concentration's capstone is not held to consecutive terms. ME 4466 needs ME 4465, so the order holds.
 
 ## Planned next steps
 
 1. **Concentrations, what is left.** Done for CS, CPE and ME in the planner (above). Open: EE's two
-   concentrations; whether the analyses should run per concentration (they keep the General Curriculum);
-   ME 4465 + ME 4466 in `CAPSTONE_PAIRS`; the MATH 2621 branch choice in the CS AI & ML plan.
+   concentrations; whether the analyses should run per concentration (they keep the General Curriculum).
 2. **Scrape the subjects with no nodes.** Courses in these subjects appear in the 8 majors' requirement
    groups but have no catalog node, so their prerequisites are unknown. Counted on 2026-12-06 from
    `programs.json` and `graph.json`, there are 19: AERO, ART, BIO, BMED, BOT, BUS, COMS, ECON, ENGL, GRC,

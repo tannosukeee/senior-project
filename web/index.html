@@ -885,8 +885,12 @@
         }
 
         // The courses the forward pass actually uses in a tree: every branch of an AND, and one branch
-        // of an OR: the quickest branch whose courses are all on the plan or done, if there is one, else
-        // the quickest branch.
+        // of an OR: the quickest branch whose courses are all on the plan or done, if there is one; else the
+        // option rule's keys: fewest extra units (branchUnits: the branch's own courses and the prerequisites
+        // they pull in, not on the plan or done), then the earliest term from which the branch is met
+        // (readyTerm), then catalog order (the first listed wins). Same rule as pick_branch in
+        // src/prereq/analysis/choice.py. Before, the quickest branch: MATH 2621 ("MATH 241, DATA/MATH 1265,
+        // or MATH 2263") pulled in MATH 1264 + MATH 1265 (8 units) instead of MATH 2263 (3 units).
         function usedCourses(t, out = new Set()) {
             if (t.leaf) {
                 if (t.leaf === "COURSE") out.add(t.code);
@@ -899,8 +903,10 @@
             }
             const have = onPlan();
             const onIt = args.filter(a => [...usedCourses(a)].every(c => have.has(c)));   // a placement uses no course: met
-            const pool = onIt.length > 0 ? onIt : args;
-            const best = pool.reduce((b, a) => stepsTree(a) < stepsTree(b) ? a : b);                                      // (Y)
+            const best = onIt.length > 0
+                ? onIt.reduce((b, a) => stepsTree(a) < stepsTree(b) ? a : b)                                            // (Y)
+                : args.map(a => ({ a, units: branchUnits(a), finish: readyTerm(a) }))
+                    .reduce((b, k) => k.units < b.units || (k.units === b.units && k.finish < b.finish) ? k : b).a;
             return usedCourses(best, out);
         }
 
@@ -949,26 +955,38 @@
         // when a required or done course meets it; otherwise its cheapest branch counts.
         function extraUnits(opt) {
             const free = c => opt.includes(c) || degreeRequired.has(c) || me.courses.includes(c);
-            const pulled = (t, path) => {                    // the courses a tree pulls in, or null if none can be taken
-                if (t.leaf) {
-                    if (t.leaf !== "COURSE" || free(t.code)) return new Set();
-                    if (!isCatalog(t.code) || path.has(t.code)) return null;
-                    const n = byId[t.code], out = new Set([t.code]);
-                    if (n.tree) for (const c of pulled(n.tree, new Set([...path, t.code])) || []) out.add(c);
-                    return out;
-                }
-                const parts = usableArgs(t).map(a => pulled(a, path));
-                if (t.op === "AND") return new Set(parts.flatMap(p => [...(p || [])]));
-                const cost = p => [...p].reduce((sum, c) => sum + planUnits(c), 0);
-                const takeable = parts.filter(p => p !== null);
-                return takeable.length ? takeable.reduce((best, p) => cost(p) < cost(best) ? p : best) : null;
-            };
             const all = new Set();
             for (const code of opt) {
                 const n = byId[code];
-                if (n && n.tree) for (const c of pulled(n.tree, new Set([code])) || []) all.add(c);
+                if (n && n.tree) for (const c of pulledCourses(n.tree, free, new Set([code])) || []) all.add(c);
             }
             return [...all].reduce((sum, c) => sum + planUnits(c), 0);
+        }
+
+        // The courses a tree pulls in: its course leaves that are not free(code), and their own prerequisites;
+        // for an either/or, the branch that pulls in the fewest units. null if nothing in it can be taken.
+        // Same as pulled_courses in src/prereq/analysis/choice.py.
+        function pulledCourses(t, free, path = new Set()) {
+            if (t.leaf) {
+                if (t.leaf !== "COURSE" || free(t.code)) return new Set();
+                if (!isCatalog(t.code) || path.has(t.code)) return null;
+                const n = byId[t.code], out = new Set([t.code]);
+                if (n.tree) for (const c of pulledCourses(n.tree, free, new Set([...path, t.code])) || []) out.add(c);
+                return out;
+            }
+            const parts = usableArgs(t).map(a => pulledCourses(a, free, path));
+            if (t.op === "AND") return new Set(parts.flatMap(p => [...(p || [])]));
+            const cost = p => [...p].reduce((sum, c) => sum + planUnits(c), 0);
+            const takeable = parts.filter(p => p !== null);
+            return takeable.length ? takeable.reduce((best, p) => cost(p) < cost(best) ? p : best) : null;
+        }
+
+        // Units of the courses an either/or branch pulls in, its own courses included, that are not on the plan
+        // or done; Infinity if it cannot be taken. Same as branch_units in choice.py.
+        function branchUnits(t) {
+            const have = onPlan();
+            const p = pulledCourses(t, c => have.has(c));
+            return p === null ? Infinity : [...p].reduce((sum, c) => sum + planUnits(c), 0);
         }
 
         // ---------------- when would a course really finish? ----------------
@@ -1023,15 +1041,20 @@
                 memo[code] = out;
                 return out;
             }
+            finish.ready = ready;                                  // the term from which a tree is met
             return finish;
         }
         let finishMemo = { key: null, fn: null };
-        function finishTerm(code) {
+        function finishFn() {
             const key = me.standing + "|" + me.courses.join("|") + "|" + planKey();
             if (finishMemo.key !== key) finishMemo = { key, fn: makeFinish() };
-            return finishMemo.fn(code);
+            return finishMemo.fn;
         }
+        const finishTerm = code => finishFn()(code);
         const finishOfOption = opt => Math.max(...opt.map(finishTerm));
+        // The term from which a prerequisite tree is met (finish.ready): usedCourses' finish key, as
+        // finish.ready of finish_terms in choice.py.
+        const readyTerm = t => finishFn().ready(t);
 
         // The option the rule picks in a group, among those we can measure and no earlier group counts:
         // fewest extra prerequisite units, then the earliest term in which the option would be finished
@@ -1248,7 +1271,10 @@
         // planning preference, not a catalog rule (same list as CAPSTONE_PAIRS in choice.py).
         const CAPSTONE_PAIRS = [["CSC 4160", "CSC 4161"], ["CSC 4260", "CSC 4261"], ["CPE 4460", "CPE 4461"],
             ["ENGR 4460", "ENGR 4461"], ["ENGR 4463", "ENGR 4464"], ["EE 4461", "EE 4462"], ["ME 4460", "ME 4461"],
-            ["MATH 4461", "MATH 4462"], ["PHYS 4461", "PHYS 4462"]];
+            ["MATH 4461", "MATH 4462"], ["PHYS 4461", "PHYS 4462"],
+            // HVAC&R concentration: ME 4465 "First semester of a two-semester sequence.", ME 4466 "Continuation
+            // of senior project." (data/raw/semester-2026/me.html:1225, :1232)
+            ["ME 4465", "ME 4466"]];
 
         // The plan, with each capstone pair brought together: the first course moves to the latest term it is
         // offered before the second, if the plan still ends as early and the second course does not move.

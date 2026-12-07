@@ -7,7 +7,7 @@
     "summers": false,
     "seed": 2026
   },
-  "simulator_sha256": "eb3e6fbaac52",
+  "simulator_sha256": "0d70c40c4ac2",
   "check": {
     "against": "data/processed/simulation.json",
     "majors": 8,

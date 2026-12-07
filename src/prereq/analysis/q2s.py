@@ -25,7 +25,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
 
-from prereq.analysis.choice import (load_graph, choose_option, extra_units, finish_terms, is_elective, pick_branch,
+from prereq.analysis.choice import (branch_units, load_graph, choose_option, extra_units, finish_terms, is_elective, pick_branch,
                                     required_courses, units_of)
 from prereq.analysis.dominance import DEGREE, UNSAT, Model, spearman
 from prereq.graph.quarter import build_mapping
@@ -249,11 +249,18 @@ class CPM:
 
     def finish(self, code):
         """Term index in which a new student would finish the course: offerings and standing, no unit cap."""
+        return self.finish_fn()(code)
+
+    def finish_fn(self):
         if self._finish is None:
             self._finish = finish_terms(
                 tree=lambda c: self.byid.get(c, {}).get("tree"), args=self.usable_args, offered=self.offered,
                 standing_term=lambda lv: LEVELS.index(lv) * self.tpl)
-        return self._finish(code)
+        return self._finish
+
+    def ready(self, t):
+        """Term index from which a prerequisite tree is met for a new student: pick_branch's finish key."""
+        return self.finish_fn().ready(t)
 
     def is_catalog(self, c):
         return c in self.byid and self.byid[c]["kind"] == "catalog"
@@ -339,7 +346,12 @@ class CPM:
             for a in args:
                 self.used(a, out)
             return out
-        best = pick_branch(args, used=lambda a: self.used(a, set()), steps=self.steps_tree, have=self.have())
+        have = self.have()
+        best = pick_branch(args, used=lambda a: self.used(a, set()), steps=self.steps_tree, have=have,
+                           extra=lambda a: branch_units(a, tree=lambda c: self.byid.get(c, {}).get("tree"),
+                                                        args=self.usable_args, catalog=self.is_catalog,
+                                                        units=lambda c: units_of(self.byid.get(c)), have=have.__contains__),
+                           finish=self.ready)
         return self.used(best, out)
 
     def floats(self):

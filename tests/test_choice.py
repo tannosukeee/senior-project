@@ -97,10 +97,43 @@ def test_extra_units_counts_only_pulled_in_prerequisites():
 def test_pick_branch_prefers_a_branch_on_the_plan():
     steps = {"a": 2, "k": 1, "p": 0}
     used = {"a": {"A 1"}, "k": {"K 1"}, "p": set()}
-    pick = lambda args, have: pick_branch(args, used=used.get, steps=steps.get, have=have)
+    units = {"a": 4, "k": 4, "p": 0}
+    pick = lambda args, have: pick_branch(args, used=used.get, steps=steps.get, have=have,
+                                          extra=units.get, finish=steps.get)
     assert pick(["a", "k"], {"A 1"}) == "a"           # on the plan, though slower
-    assert pick(["a", "k"], set()) == "k"             # nothing on the plan: the quickest
+    assert pick(["a", "k"], set()) == "k"             # nothing on the plan, same units: the earliest finish
     assert pick(["a", "p"], {"A 1"}) == "p"           # a placement uses no course: met, and quicker
+
+
+def test_pick_branch_with_none_on_the_plan_uses_the_option_rule_keys():
+    """Fewest extra units, then the earliest finish, then catalog order (the first listed)."""
+    used = {"slow": {"S 1"}, "fast": {"F 1", "F 0"}, "twin": {"T 1"}}
+    units = {"slow": 3, "fast": 8, "twin": 3}
+    finish = {"slow": 2, "fast": 1, "twin": 2}
+    pick = lambda args: pick_branch(args, used=used.get, steps=finish.get, have=set(), extra=units.get, finish=finish.get)
+    assert pick(["fast", "slow"]) == "slow"           # fewer units wins over a quicker branch
+    assert pick(["slow", "twin"]) == "slow" and pick(["twin", "slow"]) == "twin"     # full tie: catalog order
+    finish["twin"] = 1
+    assert pick(["slow", "twin"]) == "twin"           # same units: the earlier finish
+
+
+def test_branch_units_counts_the_branch_and_what_it_pulls_in():
+    from prereq.analysis.choice import INF, branch_units
+    trees = {"B 2": {"leaf": "COURSE", "code": "B 1"}, "B 1": None, "C 1": None}
+    kw = dict(tree=trees.get, args=lambda t: t["args"], catalog=lambda c: c in trees, units=lambda c: 4)
+    leaf = lambda c: {"leaf": "COURSE", "code": c}
+    assert branch_units(leaf("B 2"), have=lambda c: False, **kw) == 8          # B 2 and its prerequisite B 1
+    assert branch_units(leaf("B 2"), have=lambda c: c == "B 1", **kw) == 4     # B 1 is on the plan
+    assert branch_units(leaf("X 9"), have=lambda c: False, **kw) == INF        # no catalog data: cannot be taken
+    assert branch_units({"leaf": "PLACEMENT"}, have=lambda c: False, **kw) == 0
+
+
+def test_capstone_pairs_are_the_same_in_the_planner():
+    import re
+    page = open("web/index.html", encoding="utf-8").read()
+    block = re.search(r"const CAPSTONE_PAIRS = \[(.*?)\]\];", page, re.S).group(1)
+    assert [tuple(p) for p in re.findall(r'\["([A-Z]+ \d+)", "([A-Z]+ \d+)"', block)] == list(CAPSTONE_PAIRS)
+    assert ("ME 4465", "ME 4466") in CAPSTONE_PAIRS
 
 
 def test_simulation_uses_the_rule():

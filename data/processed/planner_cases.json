@@ -517,23 +517,23 @@
    "major": "CS",
    "concentration": "artificial-intelligence-and-machine-learning",
    "terms": 7,
-   "units": 91,
+   "units": 86,
    "unitsPerTerm": [
     16,
-    15,
     16,
     16,
-    15,
-    11,
+    14,
+    14,
+    8,
     2
    ],
    "termsList": [
-    "Fall 2027: MATH 1261, CSC 1001, CSC 1001L, MATH 1264, PHIL 3323, CSC 1000",
-    "Spring 2028: MATH 1262, CSC 2001, CSC 2001L, CPE 2300, MATH 1265",
-    "Fall 2028: MATH 2031, CSC 2050, CSC 3100, CSC 3001, CSC 1024",
-    "Spring 2029: CSC 3449, CSC 3201, CSC 4553, CSC 4880, BIO 1111",
-    "Fall 2029: CSC 3300, MATH 1151, STAT 3210, BIO 1112, WGQS 3350",
-    "Spring 2030: DATA 3301, MATH 2621, CHEM 1120",
+    "Fall 2027: MATH 1261, CSC 1001, CSC 1001L, PHIL 3323, CSC 1000, CSC 1024, BIO 1111",
+    "Spring 2028: MATH 1262, CSC 2001, CSC 2001L, CPE 2300, MATH 1151, BIO 1112",
+    "Fall 2028: MATH 2031, CSC 2050, CSC 3100, MATH 2263, STAT 3210",
+    "Spring 2029: CSC 3449, CSC 3201, CSC 4553, CSC 3001",
+    "Fall 2029: CSC 3300, CSC 4880, DATA 3301, MATH 2621",
+    "Spring 2030: WGQS 3350, CHEM 1120",
     "Fall 2030: CSC 4460"
    ],
    "unscheduled": [],
@@ -572,10 +572,9 @@
     }
    ],
    "outside": [
-    "MATH 1265",
-    "MATH 1264"
+    "MATH 2263"
    ],
-   "outsideUnits": 8,
+   "outsideUnits": 3,
    "undefinedInPanel": false
   },
   {
