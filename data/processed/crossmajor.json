@@ -50,12 +50,7 @@
       ],
       "required_groups": 21,
       "elective_groups": 2,
-      "unscraped_in_plan": [
-        "BIO 1111",
-        "BIO 1112",
-        "PHIL 3323",
-        "WGQS 3350"
-      ]
+      "unscraped_in_plan": []
     },
     "SE": {
       "name": "Software Engineering",
@@ -108,14 +103,7 @@
       ],
       "required_groups": 23,
       "elective_groups": 1,
-      "unscraped_in_plan": [
-        "BIO 1111",
-        "BIO 1112",
-        "COMS 2217",
-        "PHIL 3323",
-        "PSY 2201",
-        "WGQS 3350"
-      ]
+      "unscraped_in_plan": []
     },
     "CPE": {
       "name": "Computer Engineering",
@@ -171,11 +159,7 @@
       ],
       "required_groups": 25,
       "elective_groups": 0,
-      "unscraped_in_plan": [
-        "BIO 1111",
-        "PHIL 3323",
-        "WGQS 3350"
-      ]
+      "unscraped_in_plan": []
     },
     "EE": {
       "name": "Electrical Engineering",
@@ -247,9 +231,7 @@
       ],
       "required_groups": 28,
       "elective_groups": 3,
-      "unscraped_in_plan": [
-        "BIO 2213"
-      ]
+      "unscraped_in_plan": []
     },
     "ME": {
       "name": "Mechanical Engineering",
@@ -317,9 +299,7 @@
       ],
       "required_groups": 30,
       "elective_groups": 1,
-      "unscraped_in_plan": [
-        "BIO 1111"
-      ]
+      "unscraped_in_plan": []
     },
     "MATH": {
       "name": "Mathematics",

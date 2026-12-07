@@ -26,7 +26,7 @@ import json
 from itertools import combinations
 from pathlib import Path
 
-from prereq.analysis.choice import is_elective, load_graph
+from prereq.analysis.choice import is_elective, load_graph, with_major
 from prereq.analysis.dominance import DEGREE, UNSAT, Model, is_retired
 from prereq.analysis.q2s import CPM, transition_only
 
@@ -56,6 +56,7 @@ def closure(cpm, plan):
 
 
 def analyse_major(graph, program):
+    graph = with_major(graph, program["name"])          # "<Name> major" prerequisites (choice.for_major)
     groups = [g for g in program["groups"] if g["kind"] != "note" and g["options"]]
     req = {"groups": groups}
     excluded = transition_only(graph)
@@ -192,10 +193,13 @@ def write_report(results, full, robust):
           "and are not an option of a requirement group, as in the web planner.",
           "- 'Or graduate standing' alternatives are ignored, like consent (ADR 0001).",
           "- General curriculum only; concentrations change the plan, especially for CPE, EE and ME.",
-          "- Courses from departments that were not scraped (BIO, PHIL, PSY, ...) have no prerequisite data and "
-          "count as available immediately: " + "; ".join(
-              f"{results[m]['name']}: {', '.join(results[m]['unscraped_in_plan'])}"
-              for m in full if results[m]["unscraped_in_plan"]) + ".",
+          ("- Courses from departments that were not scraped have no prerequisite data and count as available "
+           "immediately: " + "; ".join(f"{results[m]['name']}: {', '.join(results[m]['unscraped_in_plan'])}"
+                                       for m in full if results[m]["unscraped_in_plan"]) + "."
+           if any(results[m]["unscraped_in_plan"] for m in full) else
+           "- Every course on the plans has catalog data: the 19 departments with requirement courses and no "
+           "catalog page (BIO, PHIL, PSY, WGQS, ...) were scraped in December 2026. A prerequisite that is a GE "
+           "area counts as met."),
           "- Elective lists are left out of the CPM: the groups flagged \"elective\" in the requirement data, "
           "i.e. choice groups that list no fixed units (the catalog states them in a \"Select ...\" row or a "
           "footnote) or whose label says \"elective\" and that have more than five options. Every other "

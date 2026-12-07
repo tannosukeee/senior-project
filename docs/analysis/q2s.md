@@ -29,7 +29,7 @@ All three sources cover 34 courses and agree exactly on 24 (71%).
 | Quarter course | official (CSC doc) | official (MATH PDF) | formerly | req-text |
 |---|---|---|---|---|
 | CSC 101 | CSC 1001, CSC 1001L | CSC 1001 | CSC 1001 | CSC 1001 |
-| CSC 123 | CSC 1000, CSC 1024 | - | CSC 1024, CSC 1024 | - |
+| CSC 123 | CSC 1000, CSC 1024 | - | CSC 1024 | - |
 | CSC 202 | CSC 2001, CSC 2001L | CSC 2001 | CSC 2001 | CSC 2001 |
 | CSC 323 | CSC 3201 | - | CSC 3203 | - |
 | CSC 325 | CSC 3201 | - | CSC 3250 | - |
@@ -47,7 +47,7 @@ All three sources cover 34 courses and agree exactly on 24 (71%).
 | MATH 483 | - | MATH 4202 | MATH 4201, MATH 4202 | - |
 | PHYS 143 | no equivalent | PHYS 1143 | - | - |
 
-Requirement lists too ambiguous to pair (e.g. two old and three new codes in one OR): 97.
+Requirement lists too ambiguous to pair (e.g. two old and three new codes in one OR): 203.
 
 ## 2. Change in depth
 
@@ -70,54 +70,54 @@ Float = how many terms a required course can slip without delaying graduation (f
 |---|---|---|
 | Courses on the plan | 30 | 25 |
 | Critical (float 0) | 10 (33%) | 1 (4%) |
-| Median float | 2.0 quarters (0.67 yr) | 4 semesters (2.0 yr) |
+| Median float | 2.0 quarters (0.67 yr) | 3 semesters (1.5 yr) |
 
-Histogram (float in terms: courses). Quarter: {0: 10, 1: 2, 2: 4, 3: 5, 6: 9}. Semester: {0: 1, 2: 5, 3: 6, 4: 2, 5: 3, 6: 8}.
+Histogram (float in terms: courses). Quarter: {0: 10, 1: 2, 2: 4, 3: 5, 6: 9}. Semester: {0: 1, 1: 1, 2: 6, 3: 6, 4: 2, 5: 2, 6: 7}.
 
 ## 4. Change in bottleneck ranking (dominance)
 
-Bottleneck weight = number of catalog courses that become impossible without the course. Compared over 171 aligned pairs (one primary semester course per quarter course): Spearman 0.781. Top-10 overlap after alignment: 6 of 10.
+Bottleneck weight = number of catalog courses that become impossible without the course. Compared over 176 aligned pairs (one primary semester course per quarter course): Spearman 0.767. Top-10 overlap after alignment: 5 of 10.
 
 | Rank | Quarter | Weight | Becomes | Semester | Weight |
 |---|---|---|---|---|---|
-| 1 | CSC 101 | 69 | CSC 1001, CSC 1001L | CSC 1001 | 124 |
-| 2 | CSC 202 | 68 | CSC 2001, CSC 2001L | MATH 1261 | 119 |
-| 3 | MATH 141 | 63 | MATH 1261, MATH 1262 | MATH 1262 | 110 |
-| 4 | CSC 203 | 61 | no equivalent | CSC 2001 | 89 |
-| 5 | MATH 142 | 61 | MATH 1261, MATH 1262 | PHYS 1141 | 89 |
-| 6 | MATH 143 | 49 | MATH 1261, MATH 1262 | CHEM 1120 | 85 |
-| 7 | CSC 357 | 33 | CSC 2050 | MATH 2263 | 50 |
-| 8 | MATH 248 | 31 | MATH 2031 | PHYS 1143 | 48 |
-| 9 | CSC 248 | 19 | MATH 2031 | CHEM 1122 | 39 |
-| 10 | MATH 241 | 15 | MATH 2263 | CSC 2050 | 37 |
+| 1 | CSC 101 | 69 | CSC 1001, CSC 1001L | MATH 1261 | 146 |
+| 2 | CSC 202 | 68 | CSC 2001, CSC 2001L | MATH 1262 | 137 |
+| 3 | MATH 141 | 63 | MATH 1261, MATH 1262 | CSC 1001 | 124 |
+| 4 | CSC 203 | 61 | no equivalent | PHYS 1141 | 113 |
+| 5 | MATH 142 | 61 | MATH 1261, MATH 1262 | CHEM 1120 | 112 |
+| 6 | MATH 143 | 49 | MATH 1261, MATH 1262 | CSC 2001 | 89 |
+| 7 | CSC 357 | 33 | CSC 2050 | CHEM 1122 | 59 |
+| 8 | MATH 248 | 31 | MATH 2031 | MATH 2263 | 48 |
+| 9 | CSC 248 | 19 | MATH 2031 | PHYS 1143 | 45 |
+| 10 | MATH 241 | 15 | MATH 2263 | BIO 1151 | 41 |
 
 Largest changes in weight among aligned pairs:
 
 | Quarter | Semester | Weight before | Weight after |
 |---|---|---|---|
-| MATH 143 | MATH 1262 | 49 | 110 |
-| MATH 142 | MATH 1261 | 61 | 119 |
-| MATH 141 | MATH 1261 | 63 | 119 |
+| MATH 143 | MATH 1262 | 49 | 137 |
+| MATH 142 | MATH 1261 | 61 | 146 |
+| MATH 141 | MATH 1261 | 63 | 146 |
 | CSC 101 | CSC 1001 | 69 | 124 |
-| MATH 241 | MATH 2263 | 15 | 50 |
+| MATH 241 | MATH 2263 | 15 | 48 |
 | CSC 225 | CPE 2300 | 0 | 22 |
 | CSC 202 | CSC 2001 | 68 | 89 |
+| CSC 300 | PHIL 3323 | 0 | 20 |
 | CSC 248 | MATH 2031 | 19 | 36 |
 | CSC 307 | CSC 3100 | 0 | 14 |
 | CSC 309 | CSC 3100 | 0 | 14 |
 | CSC 323 | CSC 3201 | 0 | 14 |
-| CSC 325 | CSC 3201 | 0 | 14 |
 
 On every path to the degree, quarter (16): CSC 101, CSC 123, CSC 202, CSC 203, CSC 225, CSC 248, CSC 349, CSC 357, CSC 365, CSC 430, CSC 445, CSC 453, MATH 141, MATH 142, MATH 143, STAT 312.  
-Same, mapped to semester codes: CPE 2300, CSC 1001, CSC 2001, CSC 2050, CSC 3300, CSC 3445, CSC 3449, CSC 3665, CSC 4553, MATH 1261, MATH 1262, MATH 2031.  
+Same, mapped to semester codes: CPE 2300, CSC 1001, CSC 1024, CSC 2001, CSC 2050, CSC 3300, CSC 3445, CSC 3449, CSC 3665, CSC 4553, MATH 1261, MATH 1262, MATH 2031.  
 On every path to the degree, semester (18): CPE 2300, CSC 1000, CSC 1001, CSC 1001L, CSC 1024, CSC 2001, CSC 2001L, CSC 2050, CSC 3001, CSC 3100, CSC 3201, CSC 3300, CSC 3449, CSC 4553, MATH 1151, MATH 2031, PHIL 3323, STAT 3210.
 
 ## Findings
 
 1. **The sources agree on content and disagree where a mapping is about credit.** Pairwise agreement is 92%, 92% and 100%. Almost every disagreement is one of two kinds. (a) Requirement credit versus course equivalence: the CSC document sends CSC 323 and CSC 325 to CSC 3201 and MATH 244 to MATH 1151 because they satisfy the same requirement, while the Formerly notes say their content became CSC 3203, CSC 3250 and MATH 2341. (b) Three-quarter sequences that became two semester courses (MATH 141, MATH 142, MATH 143, MATH 412, MATH 413, MATH 414, MATH 481, MATH 482, MATH 483). Here even the two official documents disagree: for the CS degree, MATH 141-142-143 together count as MATH 1261-1262, while the MATH department maps 141 and 143 one to one and says MATH 142 has no equivalent.
 2. **The degree got longer, mostly through class standing.** The longest prerequisite chain went from 2.33 to 2.5 years, and the minimum with class standing from 2.33 to 3.5 years. The quarter senior project (CSC 491, CSC 497) had no standing requirement; the CSC senior project options in the semester catalog (CSC 4161, CSC 4460, CSC 4461) require senior standing and take 7 semesters. The semester minimum is set by 'Senior Project' through CSC 4460 (7 semesters), the option the plan takes: CSC 4460 requires senior standing.
-3. **Almost all float moved into standing.** In the quarter catalog 33% of the planned courses were critical; in the semester catalog 4% are, and the median float rose from 0.67 to 2.0 years. For a new student the prerequisite chains no longer decide the graduation date; senior standing does.
-4. **The calculus bottleneck disappeared.** MATH 141/142/143 were on every path to the quarter degree and each blocked 49 to 63 courses; the semester catalog offers two calculus tracks (MATH 1261/1262 or MATH 1264/1265), so neither is a bottleneck any more. The CS core (CSC 101/202 -> CSC 1001/2001) stays at the top, and software engineering became one (CSC 307/308 blocked 0-1 courses; CSC 3100 blocks 12). Rank correlation of bottleneck weight over aligned courses: 0.781.
+3. **Almost all float moved into standing.** In the quarter catalog 33% of the planned courses were critical; in the semester catalog 4% are, and the median float rose from 0.67 to 1.5 years. For a new student the prerequisite chains no longer decide the graduation date; senior standing does.
+4. **The calculus bottleneck disappeared.** MATH 141/142/143 were on every path to the quarter degree and each blocked 49 to 63 courses; the semester catalog offers two calculus tracks (MATH 1261/1262 or MATH 1264/1265), so neither is a bottleneck any more. The CS core (CSC 101/202 -> CSC 1001/2001) stays at the top, and software engineering became one (CSC 307/308 blocked 0-1 courses; CSC 3100 blocks 12). Rank correlation of bottleneck weight over aligned courses: 0.767.
 
 ## Limitations
 

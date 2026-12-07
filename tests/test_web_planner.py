@@ -137,3 +137,17 @@ def test_either_or_branch_rule_matches_the_simulation(out):
     aiml = out["used"]["CS/artificial-intelligence-and-machine-learning"]
     assert aiml["used"]["MATH 2621"] == ["MATH 1151", "MATH 2263"]
     assert "MATH 1264" not in aiml["schedule"] and "MATH 1265" not in aiml["schedule"]
+
+
+def test_new_subject_courses_finish_in_the_same_term_in_the_planner_and_the_simulation(out):
+    """BIO, BOT, COMS, MCRO, PHIL, PSY and WGQS courses in planned groups (scraped December 2026): for a freshman
+    from Fall 2027 the planner's finish term equals the simulation's. WGQS 3350 needs junior standing: term 4
+    (Fall 2029) at the earliest."""
+    from prereq.analysis import simulate as S
+    graph = S.load_graph(S.GRAPH)
+    programs = json.loads(S.PROGRAMS.read_text(encoding="utf-8"))
+    for m, finish in out["new_subjects"].items():
+        cur = S.Curriculum(graph, programs[m], S.transition_only(graph))
+        s = S.State(cur, set(), 0, "F")
+        assert finish and {c: s.finish(c) for c in finish} == finish, m
+    assert out["new_subjects"]["CS"]["WGQS 3350"] == 4

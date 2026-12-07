@@ -131,7 +131,10 @@ def parse_table(table, catalog, source):
             prev["options"].append(codes)
             continue
         if current is not None and (indented or hours is None):
-            current["options"].append(codes)      # an option inside "Select from the following"
+            # An option inside "Select from the following". A course listed under both cross-listed codes
+            # (CS Approved External Electives lists BIO 2252 and CHEM 2252) resolves to one id: keep it once.
+            if codes not in current["options"]:
+                current["options"].append(codes)
             continue
         if hours is None:
             # A course row with no units outside a choice group is the first entry of an

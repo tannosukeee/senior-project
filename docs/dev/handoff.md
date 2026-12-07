@@ -1,6 +1,7 @@
 # Handoff
 
-State after the concentrations work and the either/or branch rule (branch `concentrations`). Every
+State after the 19 missing subjects were scraped and corequisites and "<Name> major" prerequisites were added
+(branch `missing-subjects`, from `main` after the concentrations work and the either/or branch rule). Every
 limitation, with sources, is in `docs/report/limitations.md`; this page only says where things are and how to
 rerun them.
 
@@ -20,6 +21,8 @@ agree.
 | Either/or prerequisite: a branch on the plan or done wins (the quickest); else fewest extra units (the branch's courses and what they pull in, not on the plan or done), then earliest finish, then catalog order | `pick_branch`, `branch_units`, `pulled_courses`, `finish_terms(...).ready` | `usedCourses`, `branchUnits`, `pulledCourses`, `readyTerm` |
 | A 4000-level course whose only prerequisite is consent also needs senior standing (our assumption; only planned case EE 4465) | `consent_needs_senior`, applied by `load_graph` | consent block after `byId` is built |
 | Bridge course: title starts with "Bridge" and the prerequisite is only a placement (MATH 1263 only). Not usable as a prerequisite, never pulled in, not a group option, unless the student has taken it | `transition_only`, `placement_only` in `src/prereq/analysis/q2s.py`; `State.args`, `State.options` in `simulate.py` | `isBridge` (next to the consent block), `usable`, `isKnown`, `scheduleSet` |
+| A course is never placed before its corequisite (`coreq` tree): a corequisite not done or attempted comes into the same term or the course waits; mutual corequisites land together | `State.with_coreqs` (simulate.py) | `withCoreqs` |
+| "<Name> major" prerequisite: met only for that major; other majors drop the branch | `for_major`, `with_major` | `forMajor` |
 
 Every analysis reads the graph through `choice.load_graph`, never with `json.load`.
 
@@ -34,8 +37,8 @@ Every analysis reads the graph through `choice.load_graph`, never with `json.loa
   (CPE-g25, CPE-g26, CPE-g27; ME-g29 to ME-g32), so the senior project the CPE and ME concentrations repeat is
   one group, not two, and the student's choice in it carries over. Other ids are `<major>-<key>-g<k>`.
 - **Export.** `prereq.web.export_programs` adds `general_curriculum` and `concentrations` (each with its own
-  dominance, computed on the core + concentration groups) to `web/programs_data.js`. It now takes about
-  3.5 minutes (it was 8 analyses of about 9 s; now 23) and the file grew from 180 KB to 450 KB.
+  dominance, computed on the core + concentration groups) to `web/programs_data.js`. With the 19 new
+  subjects in the graph it takes about 13 minutes (23 analyses).
 - **Planner.** "Concentration" control under Major, shown for CS, CPE and ME, default "General Curriculum";
   saved as `me.concentration`, cleared when the major changes; changing it reloads the page, as the major
   does. The bootstrap script swaps the General Curriculum groups for the concentration's groups and uses
@@ -54,6 +57,64 @@ Every analysis reads the graph through `choice.load_graph`, never with `json.loa
   starting with "&" inside an open choice group is attached to the option above it, in `plus`
   (`src/prereq/graph/requirements.py`, `parse_table`). No core or General Curriculum table has such a row,
   so `requirements.json` and `<major>.groups` do not change. Tests: `tests/test_concentrations.py`.
+
+## Catalog data: 33 subjects (December 2026)
+
+- **Pages.** `data/raw/semester-2026/` holds one catalog page per subject or department; `MANIFEST.json`
+  records the URL, date, method and HTTP status of the 19 added in December 2026 (AERO, ART, BIO, BMED, BOT,
+  BUS, COMS, ECON, ENGL, GRC, HLTH, ISLA, ITP, KINE, MCRO, MSCI, PHIL, PSY, WGQS), fetched with curl from
+  `https://catalog.calpoly.edu/courses/<subject>/`, one page at a time, 1.5 s apart. These were every subject
+  with a course in a requirement group of the 8 majors (concentrations included) and no catalog node. The
+  earlier count of 18 is not recorded anywhere in the repo; every committed `programs.json` names these 19.
+- **Pipeline.** `prereq.scrape.extract`, `prereq.parse.clauses`, `prereq.graph.build`,
+  `prereq.graph.quarter`, `prereq.graph.requirements`, `prereq.graph.programs`,
+  `prereq.web.export_programs`, then the full chain below. `extract` reads every `*.html` in the folder, so
+  a new page needs no code change. The graph now has 2084 catalog courses (975 before) and
+  `web/graph_data.js` is 1.31 MB (629 KB before).
+- **Cross-listed ids.** `SUBJECT_PRIORITY` in `src/prereq/graph/build.py` now lists every scraped subject:
+  the 13 old ones, then the 7 that used to be unlisted (ASTR, CHE, DAT, ENVE, GEOL, PHY, PSC, in the
+  alphabetical order they had), then the 19 new ones. An unlisted subject ranks after every listed one, so a
+  first build with only the 19 appended renamed PSC 4424/4425 to BIO 4424/4425. `tests/test_new_subjects.py`
+  checks the order. Two former external ids are now merged into existing courses: BIO 4451 is CHEM 4451 and
+  ECON 4011 is DATA 4011 (both "Crosslisted as ...").
+- **Requirement lists.** Cross-listed codes now resolve to one id (BIO 2252 -> CHEM 2252, BIO 3318 ->
+  CHEM 3318, BMED 4434/4435 -> ME 4434/4435), all in elective lists; `parse_table` keeps an option once when
+  the catalog lists a course under both codes (CS Approved External Electives).
+- **q2s duplicate mapping (fixed).** A cross-listed course is a row on each department's page, and both rows
+  carry the "Formerly" note, so `build_mapping` gave e.g. CSC 469 -> [CPE 4669, CSC 4669], which q2s
+  canonicalised to [CSC 4669, CSC 4669]; such a quarter course had no primary semester course. q2s now keeps
+  each id once (`src/prereq/analysis/q2s.py`, `s2`). This was already the case in `main` for CSC 123, 431,
+  458, 469, 569, 357, 453, 321 and MATH 253 (CPE/CSC and DATA/MATH pairs); the ART page added CSC 350/450.
+  CSC 123, 431, 458 and 569 now have a primary course (176 primary mappings, 172 before; the bottleneck
+  comparison in `docs/analysis/q2s.md` covers 176 aligned pairs, 171 before).
+- **Unparsed prerequisites.** In the new subjects 266 courses have a prerequisite piece the parser leaves as
+  OTHER (118 distinct texts, mostly "English major", "Philosophy major", "Graphic Communication major"). The
+  "<Name> major" ones now follow the major rule (below); any other OTHER text still counts as met.
+
+## Corequisites and "<Name> major" prerequisites
+
+- **Corequisite trees.** `prereq.graph.build` parses each "Corequisite:" clause with the prerequisite parser
+  into a node's `coreq` tree (135 courses); the `coreq` edges stay as before but lose the either/or (BIO 1112
+  needs one of nine courses).
+- **Placement rule.** A course is never placed in a term before its corequisite: a corequisite neither done
+  nor attempted comes into the same term, with its own corequisites, or the course waits; if they do not fit
+  together under the cap, all wait. Mutual corequisites (ME 1148 and IME 1143) therefore land together.
+  Planner: `withCoreqs` in `web/index.html`, called from `schedulePlan`; corequisites not on the plan are
+  added by `scheduleSet`. Simulation: `State.with_coreqs` in `src/prereq/analysis/simulate.py`, called from
+  `simulate_student`; `State.plan` adds them. "Attempted" includes a failed attempt: no catalog corequisite
+  asks for a grade (`tests/test_coreqs.py` checks the texts), so a failed corequisite does not block the
+  course that lists it. The earliest-finish model (floats, minimum terms, the option rule) still ignores
+  corequisites.
+- **Major rule.** `required_major`, `for_major` and `with_major` in `src/prereq/analysis/choice.py`;
+  `requiredMajor` and `forMajor` in `web/index.html`, applied once at load (the page reloads when the major
+  changes), next to the consent rule. An OTHER leaf whose whole text is "<Name> major(s)" is met only when
+  <Name> is the student's major (`programs.json` "name"); an either/or drops a leaf for another major, an AND
+  with one is unmet, and a tree with nothing left becomes graduate standing (no planned course of any major
+  is in that case). The analyses apply it per major in `Curriculum`, `crossmajor.analyse_major`,
+  `export_programs.dominance`, the CS dominance report and the q2s structure (both CS catalogs). The planner's
+  panel still shows the catalog's tree (`shownTree`), with the major leaf marked "have" or "missing".
+  Planned courses it makes stricter: PHIL 3323 (CS, SE, CPE) and MATH 3051 and MATH 3111 (options of the CS
+  Privacy and Security and CPE Security concentrations), which now need junior standing. `tests/test_major_rule.py`.
 
 ## Rerun the full chain
 
@@ -92,7 +153,7 @@ git diff --stat data/processed web/about_whatif.js
 difference, then commit the new file. To compare with an older planner:
 `git show HEAD:web/index.html > /tmp/old.html && node scripts/planner_cases.mjs --index /tmp/old.html --out /tmp/old.json`.
 If a rule changes what the simulation does, rerun the full chain as well. After a change to the requirement
-parser, first rebuild the data: `prereq.graph.programs` (1 s) then `prereq.web.export_programs` (3.5 min).
+parser, first rebuild the data: `prereq.graph.programs` (1 s) then `prereq.web.export_programs` (13 min).
 The 12 cases are the 10 General Curriculum cases plus a CS Artificial Intelligence and Machine Learning and a
 CPE Embedded Systems freshman (these two record `concentration`).
 
@@ -112,16 +173,22 @@ CPE Embedded Systems freshman (these two record `concentration`).
   Calculus BC.
 - Concentrations: planner only; EE's two are not read; a concentration's free course ("& Select any ...
   course") is not scheduled.
+- GE-area prerequisites count as met; GE courses in subjects with no catalog page (HIST, SOC, ...) are not
+  in the course picker.
+- The simulation does not keep "concurrent" lecture-lab pairs (CSC 2001 + CSC 2001L, EE 2115 + EE 2115L) in
+  one term; the planner does (`bundles`). In a 60-student sample per major every CS student took CSC 2001L
+  in a different term from CSC 2001.
+- Floats, the minimum terms and the option rule ignore corequisites; only placement enforces them.
+- OTHER prerequisite texts that are not "<Name> major(s)" still count as met ("English major or minor",
+  "one of the following majors: CPE, CSC, ...").
 
 ## Planned next steps
 
 1. **Concentrations, what is left.** Done for CS, CPE and ME in the planner (above). Open: EE's two
    concentrations; whether the analyses should run per concentration (they keep the General Curriculum).
-2. **Scrape the subjects with no nodes.** Courses in these subjects appear in the 8 majors' requirement
-   groups but have no catalog node, so their prerequisites are unknown. Counted on 2026-12-06 from
-   `programs.json` and `graph.json`, there are 19: AERO, ART, BIO, BMED, BOT, BUS, COMS, ECON, ENGL, GRC,
-   HLTH, ISLA, ITP, KINE, MCRO, MSCI, PHIL, PSY, WGQS. The earlier count was 18; check which one is new
-   before scraping.
+2. **Subjects with no nodes: done** (December 2026, above), and "<Name> major" prerequisites. Open: the
+   quarter-2025 pages of the new subjects, so the quarter picker lists their old codes; bundling "concurrent"
+   pairs in the simulation as the planner does.
 3. **Quarter to semester mapping from course descriptions:** embed each description and match by k nearest
    neighbours, alongside `src/prereq/graph/official_mapping.py`.
 4. **Technical-elective auto-fill** in the planner: a toggle, off by default, that places elective courses in

@@ -621,6 +621,35 @@
                 n.tree = { op: "AND", args: [n.tree, { leaf: "STANDING", level: "senior",
                     text: "senior standing (our assumption for a 4000-level course whose only prerequisite is consent)" }] };
 
+        // "<Name> major" prerequisites. An OTHER leaf whose whole text is a major's name followed by "major" or
+        // "majors" ("Philosophy major", "Physics majors") is met only for a student in that major: PHIL 3323
+        // "Junior standing or Philosophy major" needs junior standing in Computer Science. Any other OTHER text
+        // still counts as met. The trees are resolved once for the loaded major (the page reloads when it
+        // changes): an either/or drops a leaf for another major, an AND with one is unmet, and a tree left with
+        // nothing this major can meet becomes graduate standing. The panel still shows the catalog's tree
+        // (shownTree). Same rule as for_major in src/prereq/analysis/choice.py (tests/test_major_rule.py).
+        const MAJOR_NAME = (window.PROGRAMS && PROGRAMS[window.MAJOR] && PROGRAMS[window.MAJOR].name) || "Computer Science";
+        const requiredMajor = t => {
+            const m = t.leaf === "OTHER" && /^([A-Z][a-z]+(?: [A-Z][a-z]+)*) majors?$/.exec(t.text || "");
+            return m ? m[1] : null;
+        };
+        function forMajor(tree, major = MAJOR_NAME) {
+            const go = t => {
+                if (t.leaf) { const name = requiredMajor(t); return name === null || name === major ? t : null; }
+                const args = t.args.map(go);
+                if (t.op === "AND") return args.includes(null) ? null : { ...t, args };
+                const left = args.filter(a => a !== null);
+                return left.length === 0 ? null : left.length === 1 ? left[0] : { ...t, args: left };
+            };
+            if (!tree) return tree;
+            return go(tree) || { leaf: "STANDING", level: "graduate", text: "open only to another major (never met in this plan)" };
+        }
+        for (const n of G.nodes) {
+            n.shownTree = n.tree;
+            if (n.tree) n.tree = forMajor(n.tree);
+            if (n.coreq) n.coreq = forMajor(n.coreq);
+        }
+
         // Bridge courses: a catalog course whose title starts with "Bridge" and whose prerequisite is only a
         // placement: MATH 1263 Bridge Calculus II ("Intended for students with a 4 or a 5 on the AP Calculus BC
         // exam", Mathematics catalog), not CE 4457 Bridge Engineering. Same definition as transition_only in
@@ -723,6 +752,7 @@
             if (t.leaf) {
                 if (t.leaf === "COURSE") return me.courses.includes(t.code);
                 if (t.leaf === "STANDING") return LEVELS.indexOf(me.standing) >= LEVELS.indexOf(t.level);
+                if (requiredMajor(t) !== null) return requiredMajor(t) === MAJOR_NAME;
                 return null;
             }
             const vals = t.args.map(evalTree);
@@ -1210,7 +1240,7 @@
                 : args.some(a => satisfied(a, done, level));
         }
 
-        // The planned courses, plus any prerequisite they need that is neither planned nor done
+        // The planned courses, plus any prerequisite or corequisite they need that is neither planned nor done
         // (e.g. a course outside the degree list that sits on the only path to a required one).
         function scheduleSet() {
             const plan = plannedCourses();
@@ -1218,8 +1248,9 @@
             while (queue.length > 0) {
                 const code = queue.shift();
                 const n = byId[code];
-                if (!n || !n.tree) continue;
-                for (const pre of usedCourses(n.tree)) {
+                if (!n) continue;
+                const needs = [...(n.tree ? usedCourses(n.tree) : []), ...(n.coreq ? usedCourses(n.coreq) : [])];
+                for (const pre of needs) {
                     if (!plan.has(pre) && !me.courses.includes(pre) && isCatalog(pre) && !isBridge(pre)) {
                         plan.add(pre);
                         queue.push(pre);
@@ -1307,6 +1338,30 @@
             }
         }
 
+        // A course is never placed before its corequisite (the "coreq" tree in graph.json): a corequisite that is
+        // neither done nor attempted (have: done, failed, or already taken this term) comes into the same term,
+        // with its bundle and its own corequisites, so mutual corequisites (ME 1148 and IME 1143) land together.
+        // Returns the bundles to take together, or null if one of them cannot be taken this term (ok: met
+        // prerequisites and offered). No catalog corequisite asks for a passing grade, so a failed corequisite
+        // still counts as attempted. Same rule as State.with_coreqs in src/prereq/analysis/simulate.py.
+        function withCoreqs(group, pending, ok, have, level) {
+            const out = [group], inSet = new Set(group);
+            const all = () => new Set([...have, ...inSet]);
+            for (let i = 0; i < out.length; i++) for (const c of out[i]) {
+                const t = byId[c] && byId[c].coreq;
+                if (!t || satisfied(t, all(), level)) continue;
+                for (const x of [...usedCourses(t)].sort()) {
+                    if (have.has(x) || inSet.has(x)) continue;
+                    const g = pending.find(p => p.includes(x));
+                    if (!g || !ok(g)) return null;
+                    out.push(g);
+                    g.forEach(y => inSet.add(y));
+                }
+                if (!satisfied(t, all(), level)) return null;
+            }
+            return out;
+        }
+
         function schedulePlan(opts) {
             const total = degreeTerms();                 // also resets stepsMemo
             const toFail = new Set(opts.failed || []);
@@ -1323,6 +1378,7 @@
             const pending = bundles(plan).sort(order);
 
             const done = new Set(me.courses);
+            const attempted = new Set(me.courses);       // done or failed: what a corequisite needs
             let level = LEVELS.indexOf(me.standing);
             // Standing follows units earned (30 per level), starting at the beginning of the current
             // level. Each term is assumed full: required courses plus GE/electives up to the cap.
@@ -1338,17 +1394,23 @@
                 const cap = term.season === "SU" ? Math.floor(opts.cap / 2) : opts.cap;
                 const taken = [];
                 let units = 0;
+                const ok = group => group.every(c => (!byId[c] || !byId[c].tree || satisfied(byId[c].tree, done, level))
+                    && seasonsOf(c).includes(term.season) && !(notBefore[c] > seq));          // ready and offered
                 for (const group of [...pending]) {
-                    const ready = group.every(c => !byId[c] || !byId[c].tree || satisfied(byId[c].tree, done, level));
-                    const offered = group.every(c => seasonsOf(c).includes(term.season) && !(notBefore[c] > seq));
-                    const u = group.reduce((sum, c) => sum + planUnits(c), 0);
-                    const fits = units + u <= cap || taken.length === 0;   // always allow one course
-                    if (ready && offered && fits) {
-                        taken.push(...group);
+                    if (!pending.includes(group) || !ok(group)) continue;   // gone: came in with a corequisite
+                    const together = withCoreqs(group, pending, ok, new Set([...attempted, ...taken]), level);
+                    if (!together) continue;
+                    const u = together.flat().reduce((sum, c) => sum + planUnits(c), 0);
+                    const fits = units + u <= cap || taken.length === 0;   // always allow one course (and its corequisites)
+                    if (fits) {
+                        for (const g of together) {
+                            taken.push(...g);
+                            pending.splice(pending.indexOf(g), 1);
+                        }
                         units += u;
-                        pending.splice(pending.indexOf(group), 1);
                     }
                 }
+                taken.forEach(c => attempted.add(c));
                 // Courses finish at the END of the term, so they unlock the next term, not this one.
                 // A course marked as failed is not finished: it goes back in the queue for a retake.
                 const failedHere = taken.filter(c => toFail.has(c));
@@ -1658,7 +1720,7 @@
             }
             html += `<div class="block"><h4>For you</h4><p>${STATUS_TEXT[statusOf(id)]}</p></div>`;
             html += `<div class="block"><h4>Catalog says</h4><p>${n.prereq_text || "No prerequisite"}</p></div>`;
-            if (n.tree) html += `<h4>What you need</h4><ul class="tree">${treeHtml(n.tree)}</ul>`;
+            if (n.shownTree) html += `<h4>What you need</h4><ul class="tree">${treeHtml(n.shownTree)}</ul>`;
             // Bottleneck by dominance (for a student starting from zero; see docs/analysis/dominance.md)
             const D = window.DOMINANCE;
             if (D) {

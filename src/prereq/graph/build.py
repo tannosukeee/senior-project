@@ -37,7 +37,14 @@ SCRAPED_SUBJECTS = {"CSC", "MATH"}
 # They are one course: every code is mapped to a single canonical id, chosen by this order,
 # so adding a department never renames a course that already existed.
 SUBJECT_PRIORITY = ["CSC", "MATH", "CPE", "STAT", "DATA", "EE", "ME", "PHYS", "CHEM",
-                    "ENGR", "IME", "MATE", "CE"]
+                    "ENGR", "IME", "MATE", "CE",
+                    # Subjects scraped before December 2026 that were not listed: they used to tie after the list
+                    # and fall back to alphabetical order, kept here so the new subjects cannot rank above them.
+                    "ASTR", "CHE", "DAT", "ENVE", "GEOL", "PHY", "PSC",
+                    # The 19 subjects added in December 2026 (courses in the majors' requirement groups that had
+                    # no catalog node), last, so their cross-listings never rename an existing course.
+                    "AERO", "ART", "BIO", "BMED", "BOT", "BUS", "COMS", "ECON", "ENGL", "GRC", "HLTH", "ISLA",
+                    "ITP", "KINE", "MCRO", "MSCI", "PHIL", "PSY", "WGQS"]
 ALIAS = {}   # code -> canonical code, filled in by crosslist_aliases()
 
 
@@ -138,6 +145,11 @@ def build(rows):
             nodes[code]["tree"], nodes[code]["parse"] = tree, status
         else:
             nodes[code]["tree"], nodes[code]["parse"] = None, "none"
+        # Corequisites as an AND/OR tree too ("One of the following: BIO 1111, BIO 1113, ..."): the coreq edges
+        # below lose the either/or. The planner and the simulation place a course in the same term as its
+        # corequisite or after it (web/index.html withCoreqs, src/prereq/analysis/simulate.py with_coreqs).
+        if r["clauses"]["coreq"]:
+            nodes[code]["coreq"] = parse_tree(r["clauses"]["coreq"], lambda p, n: resolve(p, n, catalog))[0]
 
     edges = set()
     for code, r in catalog.items():

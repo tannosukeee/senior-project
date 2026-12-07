@@ -26,7 +26,7 @@ from pathlib import Path
 from statistics import median
 
 from prereq.analysis.choice import (branch_units, load_graph, choose_option, extra_units, finish_terms, is_elective, pick_branch,
-                                    required_courses, units_of)
+                                    required_courses, units_of, with_major)
 from prereq.analysis.dominance import DEGREE, UNSAT, Model, spearman
 from prereq.graph.quarter import build_mapping
 
@@ -139,7 +139,9 @@ def alignment(sem_graph, sem_rows, q_graph, official):
     two_official = compare(canon(official["csc"]), canon(official["math"]), sorted(official["both_cover"]))
     two_official["csc_only"] = len(set(official["csc"]) - set(official["math"]))
     two_official["math_only"] = len(set(official["math"]) - set(official["csc"]))
-    s2 = {q: [canonical_semester(s, sem_ids) for s in v] for q, v in build_mapping(sem_rows).items()}
+    # A cross-listed course is a row on each department's page (CSC 4431 and ART 4431, both "Formerly ART/CSC
+    # 350."): both rows resolve to one id, kept once.
+    s2 = {q: list(dict.fromkeys(canonical_semester(s, sem_ids) for s in v)) for q, v in build_mapping(sem_rows).items()}
     s3, s3_votes, s3_ambiguous = source_text_pairs(sem_graph)
     s3 = {q: [canonical_semester(s, sem_ids) for s in v] for q, v in s3.items()}
 
@@ -669,7 +671,9 @@ def main():
     official = json.loads(OFFICIAL.read_text(encoding="utf-8"))
 
     al = alignment(sem_graph, sem_rows, q_graph, official)
-    st = structure(sem_graph, sem_req, q_graph, q_req, al["aligned"], al["primary"])
+    # The structure compares the two CS degrees: "<Name> major" prerequisites for a CS student (choice.for_major).
+    st = structure(with_major(sem_graph, "Computer Science"), sem_req, with_major(q_graph, "Computer Science"), q_req,
+                   al["aligned"], al["primary"])
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps({"alignment": al, "structure": st}, indent=2, default=list), encoding="utf-8")
     write_report(al, st, sem_graph)
