@@ -3,7 +3,8 @@
 //   replan:  a freshman who replans every term (the courses of the term just planned become done, the start
 //            moves on a term, settleChoices stores the rule's choice) and the choice of every open group
 //            each term, for STAT and CS;
-//   cases:   single checks of the sticky rule, the elective flag and the one-group-per-course rule.
+//   cases:   single checks of the sticky rule, the elective flag and the one-group-per-course rule;
+//   concentrations: the groups the planner loads for each concentration of CS, CPE and ME, and by default.
 //   node tests/web_planner_check.mjs
 import fs from "node:fs";
 import path from "node:path";
@@ -19,8 +20,8 @@ const planner = scripts.find(s => /\bfunction buildPlan\(/.test(s));
 const pure = planner.slice(0, planner.search(/\bfunction planOpts\(/));
 const majorBlock = scripts.find(s => /window\.MAJOR\s*=/.test(s) && /window\.REQUIREMENTS\s*=/.test(s));
 
-function load(major) {
-    const acct = JSON.stringify({ active: "x", accounts: { x: { me: { major } } } });
+function load(major, concentration) {
+    const acct = JSON.stringify({ active: "x", accounts: { x: { me: concentration ? { major, concentration } : { major } } } });
     const ctx = { console, localStorage: { getItem: () => acct, setItem() { } } };
     ctx.window = ctx;
     vm.createContext(ctx);
@@ -28,7 +29,8 @@ function load(major) {
     vm.runInContext(majorBlock, ctx);
     vm.runInContext(pure + `
 ;globalThis.__p = { buildPlan, ruleOption, chosenOption, settleChoices, usableOptions, groupDone, isElective, termSequence,
-    finishOfOption, passTerm, byId, SWITCH_TERMS, isBridge, statusOf, scheduleSet, REQUIREMENTS, LEVELS, set me(v) { me = v; }, get me() { return me; } };`, ctx);
+    finishOfOption, passTerm, byId, SWITCH_TERMS, isBridge, statusOf, scheduleSet, groupName, plannedCourses, usedCourses, REQUIREMENTS, LEVELS,
+    get CONCENTRATION() { return CONCENTRATION; }, set me(v) { me = v; }, get me() { return me; } };`, ctx);
     return ctx.__p;
 }
 
@@ -128,5 +130,34 @@ for (const major of ["CS", "SE", "CPE", "EE", "ME", "MATH", "STAT", "PHYS"]) {
     const P = load(major);
     P.me = { courses: [], standing: "freshman", from: {}, major, plan: { start: "F 2027", cap: 16, summer: false, failed: [] } };
     out.freshman[major] = choices(P);
+}
+// Concentrations: what the planner loads by default and for each concentration, and a freshman's planned courses.
+out.concentrations = {};
+for (const major of ["CS", "CPE", "ME"]) {
+    const view = P => {
+        P.me = { courses: [], standing: "freshman", from: {}, major, plan: { start: "F 2027", cap: 16, summer: false, failed: [] } };
+        return { concentration: P.CONCENTRATION, degree: P.REQUIREMENTS.degree, ids: P.REQUIREMENTS.groups.map(g => g.id),
+                 names: Object.fromEntries(P.REQUIREMENTS.groups.map(g => [g.id, P.groupName(g)])),
+                 planned: [...P.plannedCourses()].sort() };
+    };
+    const P0 = load(major);
+    out.concentrations[major] = { default: view(P0), each: {} };
+    const programs = vm.runInNewContext(fs.readFileSync(path.join(WEB, "programs_data.js"), "utf8").replace("window.PROGRAMS =", "PROGRAMS ="), {});
+    for (const c of programs[major].concentrations) out.concentrations[major].each[c.key] = view(load(major, c.key));
+    out.concentrations[major].unknown_key = view(load(major, "no-such-concentration")).concentration;
+}
+// Either/or prerequisites: for a freshman from Fall 2027 in every major and concentration, the courses
+// usedCourses takes from each scheduled course's tree, and the scheduled set (tests/test_web_planner.py compares
+// them with the simulation's State.used).
+out.used = {};
+for (const major of ["CS", "SE", "CPE", "EE", "ME", "MATH", "STAT", "PHYS"]) {
+    const programs = vm.runInNewContext(fs.readFileSync(path.join(WEB, "programs_data.js"), "utf8").replace("window.PROGRAMS =", "PROGRAMS ="), {});
+    for (const conc of [null, ...(programs[major].concentrations || []).map(c => c.key)]) {
+        const P = load(major, conc || undefined);
+        P.me = { courses: [], standing: "freshman", from: {}, major, plan: { start: "F 2027", cap: 16, summer: false, failed: [] } };
+        const sched = [...P.scheduleSet()].sort();
+        out.used[major + (conc ? "/" + conc : "")] = { schedule: sched, used: Object.fromEntries(sched.filter(c => P.byId[c] && P.byId[c].tree)
+            .map(c => [c, [...P.usedCourses(P.byId[c].tree)].sort()])) };
+    }
 }
 console.log(JSON.stringify(out));

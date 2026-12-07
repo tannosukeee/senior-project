@@ -73,6 +73,8 @@ def parse_table(table, catalog, source):
     def close():
         nonlocal current
         if current and current["options"]:
+            if "plus" in current:                 # one entry per option
+                current["plus"] += [None] * (len(current["options"]) - len(current["plus"]))
             groups.append(current)
         current = None
 
@@ -91,6 +93,16 @@ def parse_table(table, catalog, source):
             continue
 
         if code_td is None:                       # a comment row
+            # "& Select any BIO, BOT, ... course" continues the option above it inside a choice group
+            # ("MATH 2341 & a science course", bs-cpe.html Embedded Systems; "& Select any MATH course",
+            # Computer Hardware Engineering). The extra course is free, so it has no code: it goes in "plus",
+            # aligned with "options". Before this rule the row became the label of the next row (EE 2328) and
+            # the extra course was lost.
+            if text.startswith("&") and current is not None and current["options"]:
+                plus = current.setdefault("plus", [None] * len(current["options"]))
+                plus += [None] * (len(current["options"]) - len(plus))
+                plus[-1] = re.sub(r"\s+\d+(?:\s*,\s*\d+)*$", "", text.lstrip("& ").strip())
+                continue
             # "Select from the following", "Select 8-12 units from the following ...",
             # "Select any course from List A ...": all start a choice group.
             if text.lower().startswith("select") and not text.lower().startswith("select from the list"):

@@ -46,7 +46,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
 
-from prereq.analysis.choice import (CAPSTONE_PAIRS, INF, choose_option, claim_options, extra_units,
+from prereq.analysis.choice import (CAPSTONE_PAIRS, INF, branch_units, choose_option, claim_options, extra_units,
                                     finish_terms, is_elective, load_graph, pick_branch, required_courses,
                                     sticky_option, units_of)
 from prereq.analysis.dominance import UNSAT, Model, is_retired
@@ -175,6 +175,12 @@ class State:
             self._finish = self.finish_fn()
         return self._finish(c)
 
+    def ready(self, t):
+        """Term (0 = next) from which a prerequisite tree is met: pick_branch's finish key."""
+        if self._finish is None:
+            self._finish = self.finish_fn()
+        return self._finish.ready(t)
+
     def args(self, t):
         """cur.args for this student: a course the student has done always counts, so a bridge course
         taken before (a transfer student) meets a prerequisite that lists it."""
@@ -224,7 +230,11 @@ class State:
             for x in a:
                 self.used(x, out)
             return out
-        best = pick_branch(a, used=lambda x: self.used(x, set()), steps=self.steps_tree, have=self.have())
+        cur, have = self.cur, self.have()
+        best = pick_branch(a, used=lambda x: self.used(x, set()), steps=self.steps_tree, have=have,
+                           extra=lambda x: branch_units(x, tree=cur.tree, args=self.args, catalog=cur.catalog,
+                                                        units=lambda c: units_of(cur.byid.get(c)), have=have.__contains__),
+                           finish=self.ready)
         return self.used(best, out)
 
     def have(self):

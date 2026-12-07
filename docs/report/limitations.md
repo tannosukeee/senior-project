@@ -48,6 +48,66 @@ changed in.
   `share`), written by `scripts/planner_units.mjs`, which runs the planner's own `buildPlan` from
   `web/index.html` and takes each total from `programs.json` `catalog_total`. The rest of each degree is
   GE and electives, which the plan does not place.
+- **The planner has no AP input, so it never suggests MATH 1263.** MATH 1263 "Bridge Calculus II" is
+  "Intended for students with a 4 or a 5 on the AP Calculus BC exam." and needs only "Appropriate Math
+  Placement." (`data/raw/semester-2026/Mathematics Catalog 2026-2028.html:744-749`). It is an option of
+  MATH-g2 "Calculus II" ("MATH 1262 ... or MATH 1263 Bridge Calculus II", `data/raw/programs/bs-math.html:569`;
+  `programs.json`, `MATH-g2.options`). The planner asks for the courses taken, the catalog and the class
+  standing, but not for exam scores (the setup steps in `web/index.html`, `renderWizard`), and a bridge
+  course is never an option for a student who has not taken it (section (b), bridge courses), so the plan
+  takes MATH 1262 even for a student with a 4 or 5 on AP Calculus BC. Such a student can add MATH 1263 as
+  taken, and the planner then gives credit for it.
+- **Concentrations are in the planner only; the analyses and this report keep the General Curriculum.**
+  The catalog lists "General Curriculum in Computer Science or Concentration"
+  (`data/raw/programs/bs-cs.html:593`; the same row for Computer Engineering, `bs-cpe.html:590`, and
+  Mechanical Engineering, `bs-me.html:580`): a concentration replaces the General Curriculum table, it does
+  not add to it. `prereq.graph.programs` reads the concentration tables that follow the General
+  Curriculum (`src/prereq/graph/programs.py:69`, `concentration_tables`; `:93`, `read_concentrations`):
+  5 for Computer Science (`bs-cs.html:600-612`), 6 for Computer Engineering (`bs-cpe.html:597-612`) and 4
+  for Mechanical Engineering (`bs-me.html:587-596`), into `programs.json` `<major>.concentrations`, each with
+  its table's page and line in `source`. The planner's "Concentration" control (`web/index.html:552-554`,
+  filled at `:1797-1801`) defaults to "General Curriculum"; a concentration's groups replace the General
+  Curriculum groups at the end of the list (`web/index.html:585-608`), and its dominance results are
+  computed on that list (`src/prereq/web/export_programs.py:24`, `with_concentration`). A concentration
+  group with the same options as a General Curriculum group (the CPE senior project, ME 3317, ME 4417,
+  ME 4460, ME 4461) keeps that group's id, so it appears once and a choice made in it carries over
+  (`tests/test_concentrations.py`). Every analysis reads `programs.json` `<major>.groups`, which still holds
+  the core and the General Curriculum only, so no number in the analyses or the report changes: rerun from
+  the new `programs.json`, `simulation.json`, `options_taken.json`, `crossmajor.json`, `dominance.json`
+  and `q2s.json` (compared parsed, see (c)) are identical to the committed files, as are
+  `planner_units.json`, `web/about_whatif.js` and the first 10 cases of `planner_cases.json`. The two
+  Electrical Engineering concentrations (`bs-ee.html:583`, `:586`) are not read
+  (`src/prereq/graph/programs.py:42`, `CONCENTRATION_MAJORS`).
+- **A concentration's free course is not scheduled.** CPE Embedded Systems asks for "MATH 1151 & MATH
+  2343" or "MATH 2341" with "& Select any BIO, BOT, MCRO, MSCI, CHEM, MATH, ASTR, GEOL, PHYS, or STAT
+  course", and Computer Hardware Engineering for "MATH 2341" with "& Select any MATH course"
+  (`data/raw/programs/bs-cpe.html:606`, `:600`). The extra course has no code; it is kept in the group's
+  `plus` field (`src/prereq/graph/requirements.py:101`), shown in the requirement's name
+  (`web/index.html:791`, `plusOf`) and under the plan when the plan takes that option (`:1475`), but not
+  placed in a term. The option rule does not count it (it counts only extra prerequisite units).
+- **Fixed: an either/or prerequisite takes the cheapest branch, with the option rule's keys.** When
+  no branch of an either/or prerequisite is on the plan or done, the plan now takes the branch with the
+  fewest extra units (the units of the branch's own courses and the prerequisites they pull in that are
+  not on the plan or done), then the earliest finish (the term from which the branch is met: offerings
+  and standing), then catalog order, the keys of the option rule. A branch already on the plan or done
+  still wins, the quickest of them. One definition in the analyses (`src/prereq/analysis/choice.py:224`,
+  `pick_branch`; `:91`, `branch_units`; `:54`, `pulled_courses`, which `extra_units` now uses too; the
+  finish key is `finish.ready` of `finish_terms`, `:220`), used by the simulation (`simulate.py:223`,
+  `State.used`) and the CPM of q2s and the cross-major comparison (`q2s.py:339`, `CPM.used`), and one in
+  the planner (`web/index.html:894`, `usedCourses`; `:969`, `pulledCourses`; `:986`, `branchUnits`;
+  `:1057`, `readyTerm`). Before, it was the quickest branch: for a CS Artificial Intelligence and Machine
+  Learning freshman, MATH 2621 needs "One of the following: MATH 241, DATA/MATH 1265, or MATH 2263"
+  (`graph.json`, node MATH 2621, `prereq_text`); none was on the plan, so the planner pulled in MATH 1264
+  and MATH 1265 (8 units) although MATH 2263 (3 units, after the planned MATH 1262) would do. Now it takes
+  MATH 2263: the plan has 86 units instead of 91 in the same 7 terms (`planner_cases.json`, case "CS AI &
+  ML freshman, F 2027", `outside` `["MATH 2263"]`, `units`). Tests: `tests/test_choice.py` (the rule and
+  `branch_units`) and `tests/test_web_planner.py` (`test_either_or_branch_rule_matches_the_simulation`:
+  for a freshman in every major and concentration, the planner and the simulation take the same courses
+  from every scheduled course's prerequisite tree). No analysis number changes: after a full rerun,
+  `simulation.json`, `options_taken.json` (except `simulator_sha256`), `crossmajor.json`, `dominance.json`,
+  `q2s.json` (compared parsed), `predict.json`, `predict_s5.json`, `explain.json` and the scores in
+  `gnn.json` are as before (only the measured fit times differ); in the General Curriculum, wherever no
+  branch is on the plan, the quickest branch was already the cheapest.
 
 ## (b) Rules the planner and the analyses share
 
@@ -112,13 +172,15 @@ changed in.
   STAT-g14, PHYS-g14) are left to the student, as in the analyses.
 - **Two-course capstones are kept in consecutive terms: our assumption, not a catalog rule.** When the
   plan takes CSC 4160/4161, CSC 4260/4261, CPE 4460/4461, ENGR 4460/4461, ENGR 4463/4464, EE 4461/4462,
-  ME 4460/4461, MATH 4461/4462 or PHYS 4461/4462, the first course waits until the latest term it is
-  offered before the second, if the plan still ends as early and the second course does not move
-  (`choice.py:154-156`, `CAPSTONE_PAIRS`; `web/index.html:1228-1261`, `buildPlan`; `simulate.py:299`,
-  `hold_back`). The catalog suggests this but does not require it: Software Engineering "culminates in a
+  ME 4460/4461, ME 4465/4466 (HVAC&R concentration, planner only), MATH 4461/4462 or PHYS 4461/4462, the
+  first course waits until the latest term it is offered before the second, if the plan still ends as
+  early and the second course does not move (`choice.py:172-177`, `CAPSTONE_PAIRS`;
+  `web/index.html:1272-1277`, `CAPSTONE_PAIRS`, and `:1281-1308`, `buildPlan`; `simulate.py:309`,
+  `hold_back`; `tests/test_choice.py` checks that the two lists are the same). The catalog suggests this but does not require it: Software Engineering "culminates in a
   year-long capstone sequence" (`data/raw/programs/bs-se.html:562`); ME 4460 is the "First semester of a
   two-semester team project" and ME 4461 the "Completion of a two-semester team design project."
-  (`data/raw/semester-2026/me.html:1197`, `:1204`); CPE 4461 is the "Second of two courses taken
+  (`data/raw/semester-2026/me.html:1197`, `:1204`); ME 4465 is the "First semester of a two-semester
+  sequence." and ME 4466 the "Continuation of senior project." (`me.html:1225`, `:1232`); CPE 4461 is the "Second of two courses taken
   sequentially" (`data/raw/semester-2026/cpe.html:798`). No catalog page says "consecutive" for a
   capstone, and the flowcharts "do not represent a required course sequence" (`bs-cs.html:620`). In
   the simulation the check assumes the student passes, so a failed first course can cost a year. The

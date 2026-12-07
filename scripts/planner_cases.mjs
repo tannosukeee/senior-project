@@ -1,4 +1,4 @@
-// The planner on 10 fixed cases, for checking that a planner change does only what it should.
+// The planner on 12 fixed cases, for checking that a planner change does only what it should.
 //
 //   node scripts/planner_cases.mjs                       writes data/processed/planner_cases.json
 //   node scripts/planner_cases.mjs --out <file>          writes elsewhere (tests/test_planner_cases.py)
@@ -8,7 +8,9 @@
 // Loads web/index.html's planner functions (found by name, never by line number) in a Node sandbox with the
 // data files in web/, as scripts/planner_units.mjs does. The cases: the page's sample student (a CS
 // sophomore, SAMPLE_COURSES, from Spring 2027), a CS freshman from Fall 2027 and from Spring 2027, and a
-// freshman from Fall 2027 in each other major; all with a 16-unit cap and no summers. For each: the plan
+// freshman from Fall 2027 in each other major, then two concentration freshmen from Fall 2027 (CS Artificial
+// Intelligence and Machine Learning, CPE Embedded Systems; these two cases also record "concentration"); all
+// with a 16-unit cap and no summers. For each: the plan
 // term by term, units, the chain bound (floatTable total), the smallest float, the choice in every open
 // choose-one group, courses pulled in from outside the degree, and whether the overview panel shows
 // "undefined" or "NaN". Prints a one-block summary per case. Changes nothing in web/.
@@ -48,12 +50,14 @@ const CASES = [
     ["CS freshman", "CS", [], "freshman", "F 2027"],
     ["CS freshman", "CS", [], "freshman", "SP 2027"],
     ...["SE", "CPE", "EE", "ME", "MATH", "STAT", "PHYS"].map(m => [`${m} freshman`, m, [], "freshman", "F 2027"]),
+    ["CS AI & ML freshman", "CS", [], "freshman", "F 2027", "artificial-intelligence-and-machine-learning"],
+    ["CPE Embedded Systems freshman", "CPE", [], "freshman", "F 2027", "embedded-systems"],
 ];
 
 const out = [];
-for (const [label, major, courses, standing, start] of CASES) {
+for (const [label, major, courses, standing, start, concentration] of CASES) {
     const panel = {};
-    const acct = JSON.stringify({ active: "x", accounts: { x: { me: { major } } } });
+    const acct = JSON.stringify({ active: "x", accounts: { x: { me: concentration ? { major, concentration } : { major } } } });
     const doc = { getElementById: id => id === "major" ? { value: "Degree" } : { set innerHTML(v) { panel[id] = v; }, value: "" } };
     const ctx = { console, document: doc, localStorage: { getItem: () => acct, setItem() { } } };
     ctx.window = ctx;
@@ -74,13 +78,14 @@ const choices = REQUIREMENTS.groups.filter(g => g.kind !== "note" && g.kind !== 
 const planned = plannedCourses(), sched = scheduleSet();
 const outside = [...sched].filter(c => !planned.has(c));
 showOverview();
-globalThis.__out = { major: MAJOR, terms: r.terms.length, units: r.terms.reduce((s, t) => s + t.units, 0),
+globalThis.__out = { major: MAJOR, ...(CONCENTRATION ? { concentration: CONCENTRATION } : {}), terms: r.terms.length, units: r.terms.reduce((s, t) => s + t.units, 0),
     unitsPerTerm: r.terms.map(t => t.units), termsList: r.terms.map(t => t.label + ": " + t.courses.join(", ")),
     unscheduled: r.unscheduled, chainBound: ft.total, minFloat: Math.min(...ft.floats.values()),
     choices, outside, outsideUnits: outside.reduce((s, c) => s + planUnits(c), 0) };
 `, ctx);
     const o = ctx.__out;
     if (o.major !== major) throw new Error(`loaded ${o.major}, wanted ${major}`);
+    if ((o.concentration || undefined) !== concentration) throw new Error(`loaded ${o.concentration}, wanted ${concentration}`);
     o.undefinedInPanel = /undefined|NaN/.test(panel.panel || "");
     out.push({ label: `${label}, ${start}`, ...JSON.parse(JSON.stringify(o)) });
 }

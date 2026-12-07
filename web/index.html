@@ -228,6 +228,7 @@
         #side { overflow-y: auto; padding: 20px 20px 40px; background: var(--surface); border-left: 1px solid var(--line-strong); }
         #mine { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 20px; }
         #mine .row { display: flex; gap: 8px; align-items: flex-end; margin-bottom: 12px; }
+        #mine .row[hidden] { display: none; }
         #mine .row label { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 16px; color: var(--muted); min-width: 0; }
         #mine .row select { width: 100%; font-size: 14px; color: var(--text); }
         #addCourse { flex: 1; min-width: 120px; }
@@ -548,6 +549,9 @@
                 <div class="row">
                     <label>Major <select id="majorPick"></select></label>
                 </div>
+                <div class="row" id="concRow" hidden>
+                    <label>Concentration <select id="concPick"></select></label>
+                </div>
                 <div class="row">
                     <label>Catalog <select id="catalog">
                             <option value="semester">Semester 2026-28</option>
@@ -579,18 +583,27 @@
     <script src="programs_data.js"></script>
     <script>
         // Load the signed-in student's major before the planner starts: every analysis in the
-        // planner reads REQUIREMENTS and DOMINANCE once, so changing major reloads the page.
+        // planner reads REQUIREMENTS and DOMINANCE once, so changing major or concentration reloads the page.
+        // A concentration (CS, CPE, ME; programs.json "concentrations") replaces the General Curriculum
+        // groups, in the same place at the end of the list; with none the plan uses the General Curriculum,
+        // as every analysis does.
         (function () {
             let st = null;
             try { st = JSON.parse(localStorage.getItem("prereq-accounts")); } catch (e) { }
             const acct = st && st.active && st.accounts && st.accounts[st.active];
             const code = (acct && acct.me && acct.me.major) || "CS";
+            const want = acct && acct.me && acct.me.concentration;
             window.MAJOR = "CS";
+            window.CONCENTRATION = null;
             if (window.PROGRAMS && PROGRAMS[code]) {
+                const P = PROGRAMS[code];
+                const conc = (P.concentrations || []).find(c => c.key === want);
                 window.MAJOR = code;
-                window.REQUIREMENTS = { degree: "BS " + PROGRAMS[code].name, catalog: "2026-28", groups: PROGRAMS[code].groups,
-                    catalogTotal: PROGRAMS[code].catalog_total };
-                window.DOMINANCE = PROGRAMS[code].dominance;
+                window.CONCENTRATION = conc ? conc.key : null;
+                window.REQUIREMENTS = { degree: "BS " + P.name + (conc ? ", " + conc.name + " concentration" : ""), catalog: "2026-28",
+                    groups: conc ? P.groups.filter(g => g.source !== "general curriculum").concat(conc.groups) : P.groups,
+                    catalogTotal: P.catalog_total };
+                window.DOMINANCE = conc ? conc.dominance : P.dominance;
             }
         })();
     </script>
@@ -773,12 +786,20 @@
             return total >= minUnits;
         }
 
+        // The free course that goes with an option and has no code: "MATH 2341 & Select any BIO, BOT, ... course"
+        // (CPE Embedded Systems; programs.json "plus", aligned with "options"). The plan does not place it.
+        function plusOf(g, opt) {
+            const i = g.options.findIndex(o => o.join("+") === opt.join("+"));
+            return g.plus && i >= 0 && g.plus[i] ? g.plus[i].replace(/^Select /, "") : null;
+        }
+
         // A short readable name for a requirement group.
         function groupName(g) {
             if (g.kind === "required" || g.options.length > 4) {
                 return g.label;   // e.g. "Linear Algebra", "Technical Electives"
             }
-            return g.options.map(opt => opt.join(" & ")).join(" or ");          // e.g. "CHEM 1120 or PHYS 1141"
+            return g.options.map(opt => opt.join(" & ") + (plusOf(g, opt) ? " & " + plusOf(g, opt) : ""))
+                .join(" or ");                                                  // e.g. "CHEM 1120 or PHYS 1141"
         }
 
         function progressHtml() {
@@ -864,8 +885,12 @@
         }
 
         // The courses the forward pass actually uses in a tree: every branch of an AND, and one branch
-        // of an OR: the quickest branch whose courses are all on the plan or done, if there is one, else
-        // the quickest branch.
+        // of an OR: the quickest branch whose courses are all on the plan or done, if there is one; else the
+        // option rule's keys: fewest extra units (branchUnits: the branch's own courses and the prerequisites
+        // they pull in, not on the plan or done), then the earliest term from which the branch is met
+        // (readyTerm), then catalog order (the first listed wins). Same rule as pick_branch in
+        // src/prereq/analysis/choice.py. Before, the quickest branch: MATH 2621 ("MATH 241, DATA/MATH 1265,
+        // or MATH 2263") pulled in MATH 1264 + MATH 1265 (8 units) instead of MATH 2263 (3 units).
         function usedCourses(t, out = new Set()) {
             if (t.leaf) {
                 if (t.leaf === "COURSE") out.add(t.code);
@@ -878,8 +903,10 @@
             }
             const have = onPlan();
             const onIt = args.filter(a => [...usedCourses(a)].every(c => have.has(c)));   // a placement uses no course: met
-            const pool = onIt.length > 0 ? onIt : args;
-            const best = pool.reduce((b, a) => stepsTree(a) < stepsTree(b) ? a : b);                                      // (Y)
+            const best = onIt.length > 0
+                ? onIt.reduce((b, a) => stepsTree(a) < stepsTree(b) ? a : b)                                            // (Y)
+                : args.map(a => ({ a, units: branchUnits(a), finish: readyTerm(a) }))
+                    .reduce((b, k) => k.units < b.units || (k.units === b.units && k.finish < b.finish) ? k : b).a;
             return usedCourses(best, out);
         }
 
@@ -928,26 +955,38 @@
         // when a required or done course meets it; otherwise its cheapest branch counts.
         function extraUnits(opt) {
             const free = c => opt.includes(c) || degreeRequired.has(c) || me.courses.includes(c);
-            const pulled = (t, path) => {                    // the courses a tree pulls in, or null if none can be taken
-                if (t.leaf) {
-                    if (t.leaf !== "COURSE" || free(t.code)) return new Set();
-                    if (!isCatalog(t.code) || path.has(t.code)) return null;
-                    const n = byId[t.code], out = new Set([t.code]);
-                    if (n.tree) for (const c of pulled(n.tree, new Set([...path, t.code])) || []) out.add(c);
-                    return out;
-                }
-                const parts = usableArgs(t).map(a => pulled(a, path));
-                if (t.op === "AND") return new Set(parts.flatMap(p => [...(p || [])]));
-                const cost = p => [...p].reduce((sum, c) => sum + planUnits(c), 0);
-                const takeable = parts.filter(p => p !== null);
-                return takeable.length ? takeable.reduce((best, p) => cost(p) < cost(best) ? p : best) : null;
-            };
             const all = new Set();
             for (const code of opt) {
                 const n = byId[code];
-                if (n && n.tree) for (const c of pulled(n.tree, new Set([code])) || []) all.add(c);
+                if (n && n.tree) for (const c of pulledCourses(n.tree, free, new Set([code])) || []) all.add(c);
             }
             return [...all].reduce((sum, c) => sum + planUnits(c), 0);
+        }
+
+        // The courses a tree pulls in: its course leaves that are not free(code), and their own prerequisites;
+        // for an either/or, the branch that pulls in the fewest units. null if nothing in it can be taken.
+        // Same as pulled_courses in src/prereq/analysis/choice.py.
+        function pulledCourses(t, free, path = new Set()) {
+            if (t.leaf) {
+                if (t.leaf !== "COURSE" || free(t.code)) return new Set();
+                if (!isCatalog(t.code) || path.has(t.code)) return null;
+                const n = byId[t.code], out = new Set([t.code]);
+                if (n.tree) for (const c of pulledCourses(n.tree, free, new Set([...path, t.code])) || []) out.add(c);
+                return out;
+            }
+            const parts = usableArgs(t).map(a => pulledCourses(a, free, path));
+            if (t.op === "AND") return new Set(parts.flatMap(p => [...(p || [])]));
+            const cost = p => [...p].reduce((sum, c) => sum + planUnits(c), 0);
+            const takeable = parts.filter(p => p !== null);
+            return takeable.length ? takeable.reduce((best, p) => cost(p) < cost(best) ? p : best) : null;
+        }
+
+        // Units of the courses an either/or branch pulls in, its own courses included, that are not on the plan
+        // or done; Infinity if it cannot be taken. Same as branch_units in choice.py.
+        function branchUnits(t) {
+            const have = onPlan();
+            const p = pulledCourses(t, c => have.has(c));
+            return p === null ? Infinity : [...p].reduce((sum, c) => sum + planUnits(c), 0);
         }
 
         // ---------------- when would a course really finish? ----------------
@@ -1002,15 +1041,20 @@
                 memo[code] = out;
                 return out;
             }
+            finish.ready = ready;                                  // the term from which a tree is met
             return finish;
         }
         let finishMemo = { key: null, fn: null };
-        function finishTerm(code) {
+        function finishFn() {
             const key = me.standing + "|" + me.courses.join("|") + "|" + planKey();
             if (finishMemo.key !== key) finishMemo = { key, fn: makeFinish() };
-            return finishMemo.fn(code);
+            return finishMemo.fn;
         }
+        const finishTerm = code => finishFn()(code);
         const finishOfOption = opt => Math.max(...opt.map(finishTerm));
+        // The term from which a prerequisite tree is met (finish.ready): usedCourses' finish key, as
+        // finish.ready of finish_terms in choice.py.
+        const readyTerm = t => finishFn().ready(t);
 
         // The option the rule picks in a group, among those we can measure and no earlier group counts:
         // fewest extra prerequisite units, then the earliest term in which the option would be finished
@@ -1227,7 +1271,10 @@
         // planning preference, not a catalog rule (same list as CAPSTONE_PAIRS in choice.py).
         const CAPSTONE_PAIRS = [["CSC 4160", "CSC 4161"], ["CSC 4260", "CSC 4261"], ["CPE 4460", "CPE 4461"],
             ["ENGR 4460", "ENGR 4461"], ["ENGR 4463", "ENGR 4464"], ["EE 4461", "EE 4462"], ["ME 4460", "ME 4461"],
-            ["MATH 4461", "MATH 4462"], ["PHYS 4461", "PHYS 4462"]];
+            ["MATH 4461", "MATH 4462"], ["PHYS 4461", "PHYS 4462"],
+            // HVAC&R concentration: ME 4465 "First semester of a two-semester sequence.", ME 4466 "Continuation
+            // of senior project." (data/raw/semester-2026/me.html:1225, :1232)
+            ["ME 4465", "ME 4466"]];
 
         // The plan, with each capstone pair brought together: the first course moves to the latest term it is
         // offered before the second, if the plan still ends as early and the second course does not move.
@@ -1451,6 +1498,10 @@
             if (r.unscheduled.length) {
                 html += `<p class="no">Could not schedule within ${r.terms.length} terms: ${r.unscheduled.join(", ")}</p>`;
             }
+            const free = REQUIREMENTS.groups.filter(g => g.plus && !groupDone(g) && !isElective(g))
+                .map(g => [g, chosenOption(g), plusOf(g, chosenOption(g))]).filter(([, , t]) => t);
+            if (free.length) html += `<p class="note">${free.map(([g, o, t]) =>
+                `${escapeHtml(g.label)}: ${o.join(" & ")} also needs ${escapeHtml(t)}, not placed in a term.`).join("<br>")}</p>`;
             html += `<p class="note">Fail +N is how many terms you lose if you fail the course once. Required courses only.</p>`;
             return html;
         }
@@ -1769,6 +1820,11 @@
             const codes = window.PROGRAMS ? Object.keys(PROGRAMS) : ["CS"];
             document.getElementById("majorPick").innerHTML =
                 codes.map(c => `<option value="${c}" ${c === MAJOR ? "selected" : ""}>${majorName(c)}</option>`).join("");
+            // Concentration (CS, CPE, ME): the General Curriculum is the default, as in the catalog and the analyses.
+            const concs = (window.PROGRAMS && PROGRAMS[MAJOR] && PROGRAMS[MAJOR].concentrations) || [];
+            document.getElementById("concRow").hidden = concs.length === 0;
+            document.getElementById("concPick").innerHTML = `<option value="">General Curriculum</option>`
+                + concs.map(c => `<option value="${c.key}" ${c.key === CONCENTRATION ? "selected" : ""}>${escapeHtml(c.name)}</option>`).join("");
             // Subjects that appear most in this degree, for the "Show" filter.
             const bySubject = {};
             for (const c of reqCodes) if (isCatalog(c)) bySubject[subjectOf(c)] = (bySubject[subjectOf(c)] || 0) + 1;
@@ -1947,7 +2003,7 @@
             acct.me.major = acct.me.major || "CS";
             persist();
             // Another major's requirements: reload so every analysis is rebuilt for it.
-            if (acct.me.major !== MAJOR) { location.reload(); return; }
+            if (acct.me.major !== MAJOR || (acct.me.concentration || null) !== CONCENTRATION) { location.reload(); return; }
             me = acct.me;
             me.from = me.from || {};
             document.getElementById("catalog").value = me.catalog || "semester";
@@ -2061,7 +2117,13 @@
         document.getElementById("accountBtn").addEventListener("click", () => signOut());
         document.getElementById("majorPick").addEventListener("change", ev => {
             me.major = ev.target.value;    // every analysis depends on the major: save and reload
+            delete me.concentration;       // concentrations belong to one major
             save();
+            location.reload();
+        });
+        document.getElementById("concPick").addEventListener("change", ev => {
+            if (ev.target.value) me.concentration = ev.target.value; else delete me.concentration;
+            save();                        // the groups change: save and reload, as for the major
             location.reload();
         });
         fillMajorControls();

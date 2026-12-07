@@ -24,7 +24,11 @@
                    whose only prerequisite is consent of instructor also needs senior standing. As the
                    consent rule applied to byId.
   pick_branch      the branch of an either/or prerequisite the plan uses: the quickest branch whose
-                   courses are all on the plan or done, if there is one, else the quickest. As usedCourses.
+                   courses are all on the plan or done, if there is one; else the option rule's keys:
+                   fewest extra units (branch_units), then the earliest finish (finish.ready), then catalog
+                   order. As usedCourses.
+  branch_units     units of the courses a branch pulls in (its own courses and their prerequisites) that
+                   are not on the plan or done. As branchUnits.
 
 The functions take the caller's own tree, usability, catalog and unit lookups, so each analysis keeps
 its rules for which courses a student can use (bridge courses, retired courses, consent).
@@ -47,34 +51,48 @@ def required_courses(groups):
     return {c for g in groups if g["kind"] == "required" for o in g["options"] for c in o}
 
 
+def pulled_courses(t, *, tree, args, catalog, units, free, path=frozenset()):
+    """The courses a prerequisite tree pulls in: its course leaves that are not free(code), and their own
+    prerequisites; for an either/or, the branch that pulls in the fewest units. None if nothing in it can
+    be taken (a course with no catalog data, or a cycle)."""
+    if "leaf" in t:
+        code = t.get("code")
+        if t["leaf"] != "COURSE" or free(code):
+            return set()
+        if not catalog(code) or code in path:
+            return None
+        out = {code}
+        sub = tree(code)
+        if sub:
+            out |= pulled_courses(sub, tree=tree, args=args, catalog=catalog, units=units, free=free,
+                                  path=path | {code}) or set()
+        return out
+    parts = [pulled_courses(a, tree=tree, args=args, catalog=catalog, units=units, free=free, path=path)
+             for a in args(t)]
+    if t["op"] == "AND":
+        return set().union(*(p for p in parts if p is not None))
+    takeable = [p for p in parts if p is not None]
+    return min(takeable, key=lambda p: sum(units(c) for c in p)) if takeable else None
+
+
 def extra_units(opt, *, tree, args, catalog, units, free):
     """tree(code) -> prerequisite tree or None; args(t) -> the usable arguments of an AND/OR node;
     catalog(code) -> True if we have its data; units(code) -> its units; free(code) -> True if the
     degree requires it or the student has done it."""
-    def pulled(t, path):                 # the courses a tree pulls in, or None if none can be taken
-        if "leaf" in t:
-            code = t.get("code")
-            if t["leaf"] != "COURSE" or code in opt or free(code):
-                return set()
-            if not catalog(code) or code in path:
-                return None
-            out = {code}
-            sub = tree(code)
-            if sub:
-                out |= pulled(sub, path | {code}) or set()
-            return out
-        parts = [pulled(a, path) for a in args(t)]
-        if t["op"] == "AND":
-            return set().union(*(p for p in parts if p is not None))
-        takeable = [p for p in parts if p is not None]
-        return min(takeable, key=lambda p: sum(units(c) for c in p)) if takeable else None
-
     every = set()
     for code in opt:
         t = tree(code)
         if t:
-            every |= pulled(t, {code}) or set()
+            every |= pulled_courses(t, tree=tree, args=args, catalog=catalog, units=units,
+                                    free=lambda c: c in opt or free(c), path=frozenset({code})) or set()
     return sum(units(c) for c in every)
+
+
+def branch_units(t, *, tree, args, catalog, units, have):
+    """Units of the courses an either/or branch pulls in, its own courses included, that are not on the
+    plan or done (have(code)); INF if it cannot be taken. As branchUnits in web/index.html."""
+    p = pulled_courses(t, tree=tree, args=args, catalog=catalog, units=units, free=have)
+    return INF if p is None else sum(units(c) for c in p)
 
 
 def choose_option(options, *, extra, finish):
@@ -153,7 +171,10 @@ def claim_options(groups, *, done, chosen):
 # (first, second): the second course's prerequisite names the first (tests/test_choice.py checks graph.json).
 CAPSTONE_PAIRS = [("CSC 4160", "CSC 4161"), ("CSC 4260", "CSC 4261"), ("CPE 4460", "CPE 4461"),
                   ("ENGR 4460", "ENGR 4461"), ("ENGR 4463", "ENGR 4464"), ("EE 4461", "EE 4462"),
-                  ("ME 4460", "ME 4461"), ("MATH 4461", "MATH 4462"), ("PHYS 4461", "PHYS 4462")]
+                  ("ME 4460", "ME 4461"), ("MATH 4461", "MATH 4462"), ("PHYS 4461", "PHYS 4462"),
+                  # HVAC&R concentration: ME 4465 "First semester of a two-semester sequence.", ME 4466
+                  # "Continuation of senior project." (data/raw/semester-2026/me.html:1225, :1232)
+                  ("ME 4465", "ME 4466")]
 
 INF = float("inf")
 
@@ -196,11 +217,21 @@ def finish_terms(*, tree, args, offered, standing_term, done=frozenset(), not_be
         memo[code] = out
         return out
 
+    finish.ready = ready                     # the term from which a tree is met: pick_branch's finish key
     return finish
 
 
-def pick_branch(args, *, used, steps, have):
-    """used(a) -> the courses branch a uses; steps(a) -> terms until it is met; have -> courses on the
-    plan or done. A branch that uses no course (a placement, a standing) counts as met."""
+def pick_branch(args, *, used, steps, have, extra, finish):
+    """The branch of an either/or prerequisite the plan uses. used(a) -> the courses branch a uses;
+    steps(a) -> terms until it is met; have -> courses on the plan or done; extra(a) -> branch_units;
+    finish(a) -> the term from which the branch is met (finish.ready of finish_terms).
+    1. A branch whose courses are all on the plan or done is met: the quickest of them (a branch that uses
+       no course, a placement or a standing, counts as met).
+    2. Otherwise the option rule's keys: fewest extra units, then the earliest finish, then catalog order
+       (min() keeps the first of equal keys). Before, this was the quickest branch: for a CS Artificial
+       Intelligence and Machine Learning student MATH 2621 ("MATH 241, DATA/MATH 1265, or MATH 2263") pulled
+       in MATH 1264 + MATH 1265 (8 units) instead of MATH 2263 (3 units, after the planned MATH 1262)."""
     met = [a for a in args if used(a) <= have]
-    return min(met or args, key=steps)
+    if met:
+        return min(met, key=steps)
+    return min(args, key=lambda a: (extra(a), finish(a)))
