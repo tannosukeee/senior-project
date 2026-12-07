@@ -5,224 +5,224 @@
     "linear": {
       "auc_drop": {
         "units_earned": [
-          0.0089,
-          0.0204,
+          0.0098,
+          0.0314,
           27,
           40
         ],
         "gpa": [
-          0.0896,
-          0.0717,
-          38,
+          0.0575,
+          0.06,
+          37,
           40
         ],
         "courses_passed": [
-          0.0165,
-          0.0332,
-          28,
+          0.0204,
+          0.0465,
+          30,
           40
         ],
         "courses_failed": [
-          0.0091,
-          0.0243,
-          31,
+          0.0052,
+          0.0219,
+          29,
           40
         ],
         "failed_units": [
-          0.0074,
-          0.0158,
-          24,
+          0.0103,
+          0.0315,
+          30,
           40
         ],
         "retakes_pending": [
-          0.0095,
-          0.0268,
-          24,
+          0.0005,
+          0.0137,
+          27,
           40
         ],
         "standing": [
-          0.0023,
-          0.0119,
+          0.003,
+          0.0086,
           27,
           40
         ],
         "last_load": [
-          0.0045,
-          0.0215,
-          23,
+          -0.0,
+          0.0128,
+          16,
           40
         ],
         "remaining_float": [
-          0.012,
-          0.0292,
-          26,
-          40
-        ],
-        "critical_done_frac": [
-          0.0074,
-          0.0132,
+          0.0165,
+          0.0256,
           29,
           40
         ],
+        "critical_done_frac": [
+          0.0109,
+          0.0161,
+          30,
+          40
+        ],
         "dominator_depth": [
-          -0.0006,
-          0.0129,
-          23,
+          -0.0038,
+          0.0193,
+          21,
           40
         ],
         "blocked_downstream": [
-          0.0012,
-          0.0037,
-          27,
+          0.0024,
+          0.0081,
+          24,
           40
         ],
         "all structure": [
-          0.0316,
-          0.0437,
-          36,
+          0.0397,
+          0.0544,
+          33,
           40
         ]
       },
       "mae_rise": {
         "units_earned": [
-          0.0056,
-          0.0168,
+          0.0027,
+          0.0187,
           21,
           40
         ],
         "gpa": [
-          0.0622,
-          0.038,
-          37,
+          0.0524,
+          0.0432,
+          36,
           40
         ],
         "courses_passed": [
-          0.0215,
-          0.0365,
-          27,
+          0.0167,
+          0.0304,
+          30,
           40
         ],
         "courses_failed": [
-          0.0481,
-          0.0731,
-          26,
+          0.0212,
+          0.0318,
+          32,
           40
         ],
         "failed_units": [
-          0.0054,
-          0.0167,
+          0.0027,
+          0.0192,
           22,
           40
         ],
         "retakes_pending": [
-          0.012,
-          0.0227,
-          28,
+          0.0069,
+          0.0108,
+          32,
           40
         ],
         "standing": [
-          -0.0077,
-          0.0127,
-          9,
+          -0.0061,
+          0.0157,
+          15,
           40
         ],
         "last_load": [
-          0.0104,
-          0.018,
-          28,
+          0.0029,
+          0.01,
+          19,
           40
         ],
         "remaining_float": [
-          0.0031,
-          0.0266,
-          13,
+          0.0106,
+          0.0403,
+          15,
           40
         ],
         "critical_done_frac": [
-          0.0194,
-          0.0313,
+          0.0138,
+          0.0281,
           27,
           40
         ],
         "dominator_depth": [
-          0.0086,
-          0.0185,
-          24,
+          0.0016,
+          0.0054,
+          25,
           40
         ],
         "blocked_downstream": [
-          0.0039,
-          0.0068,
-          28,
+          0.0011,
+          0.0043,
+          21,
           40
         ],
         "all structure": [
-          0.051,
-          0.0938,
-          27,
+          0.0545,
+          0.1082,
+          23,
           40
         ]
       },
       "auc_drop_by_major": {
         "CS": {
-          "units_earned": 0.0136,
-          "gpa": 0.1696,
-          "courses_passed": 0.0072,
-          "courses_failed": 0.0045,
-          "failed_units": 0.0124,
-          "retakes_pending": 0.0687,
-          "standing": 0.001,
-          "last_load": 0.0168,
-          "remaining_float": 0.0005,
-          "critical_done_frac": 0.0011,
-          "dominator_depth": 0.0029,
-          "blocked_downstream": 0.0001,
-          "all structure": 0.0052
+          "units_earned": -0.0002,
+          "gpa": 0.1888,
+          "courses_passed": 0.0021,
+          "courses_failed": 0.0018,
+          "failed_units": -0.0004,
+          "retakes_pending": 0.0015,
+          "standing": 0.0004,
+          "last_load": -0.0001,
+          "remaining_float": 0.0002,
+          "critical_done_frac": 0.0036,
+          "dominator_depth": 0.0001,
+          "blocked_downstream": 0.0035,
+          "all structure": 0.0089
         },
         "SE": {
-          "units_earned": 0.0002,
-          "gpa": 0.1053,
-          "courses_passed": 0.0528,
-          "courses_failed": 0.0085,
-          "failed_units": -0.0009,
-          "retakes_pending": -0.0009,
+          "units_earned": 0.0005,
+          "gpa": 0.0988,
+          "courses_passed": 0.1164,
+          "courses_failed": 0.0015,
+          "failed_units": -0.0001,
+          "retakes_pending": -0.0016,
           "standing": -0.0013,
-          "last_load": -0.0004,
-          "remaining_float": -0.0009,
-          "critical_done_frac": 0.0003,
-          "dominator_depth": -0.0002,
-          "blocked_downstream": 0.0013,
-          "all structure": 0.0015
+          "last_load": -0.0012,
+          "remaining_float": -0.0015,
+          "critical_done_frac": 0.0005,
+          "dominator_depth": -0.0003,
+          "blocked_downstream": -0.0031,
+          "all structure": -0.0031
         },
         "CPE": {
-          "units_earned": 0.0093,
-          "gpa": 0.0306,
-          "courses_passed": 0.0101,
-          "courses_failed": 0.0102,
-          "failed_units": 0.0083,
-          "retakes_pending": 0.0102,
+          "units_earned": 0.0097,
+          "gpa": 0.0305,
+          "courses_passed": 0.0108,
+          "courses_failed": 0.0103,
+          "failed_units": 0.0087,
+          "retakes_pending": 0.0108,
           "standing": 0.013,
-          "last_load": 0.0007,
-          "remaining_float": 0.0093,
-          "critical_done_frac": 0.0044,
+          "last_load": 0.0,
+          "remaining_float": 0.0092,
+          "critical_done_frac": 0.0047,
           "dominator_depth": -0.0,
-          "blocked_downstream": 0.0035,
-          "all structure": 0.0234
+          "blocked_downstream": 0.004,
+          "all structure": 0.0238
         },
         "EE": {
-          "units_earned": 0.0013,
-          "gpa": 0.0199,
-          "courses_passed": 0.0021,
-          "courses_failed": 0.0038,
-          "failed_units": 0.0017,
-          "retakes_pending": 0.0014,
-          "standing": 0.0046,
+          "units_earned": 0.0029,
+          "gpa": 0.022,
+          "courses_passed": 0.0026,
+          "courses_failed": 0.0039,
+          "failed_units": 0.0027,
+          "retakes_pending": 0.0016,
+          "standing": 0.0111,
           "last_load": 0.0,
-          "remaining_float": 0.0084,
-          "critical_done_frac": -0.0006,
-          "dominator_depth": 0.0001,
-          "blocked_downstream": 0.0002,
-          "all structure": 0.0097
+          "remaining_float": 0.0105,
+          "critical_done_frac": 0.001,
+          "dominator_depth": -0.0001,
+          "blocked_downstream": -0.0,
+          "all structure": 0.0101
         },
         "ME": {
           "units_earned": 0.0042,
@@ -240,87 +240,87 @@
           "all structure": 0.0123
         },
         "MATH": {
-          "units_earned": 0.0043,
-          "gpa": 0.1483,
-          "courses_passed": -0.0072,
-          "courses_failed": 0.0424,
+          "units_earned": 0.0028,
+          "gpa": 0.027,
+          "courses_passed": 0.0082,
+          "courses_failed": 0.0337,
           "failed_units": 0.0062,
-          "retakes_pending": -0.0017,
-          "standing": 0.0027,
-          "last_load": 0.0016,
-          "remaining_float": 0.0142,
-          "critical_done_frac": 0.0138,
-          "dominator_depth": 0.0047,
-          "blocked_downstream": -0.0016,
-          "all structure": 0.082
+          "retakes_pending": 0.0016,
+          "standing": 0.0005,
+          "last_load": -0.0016,
+          "remaining_float": 0.0343,
+          "critical_done_frac": 0.0404,
+          "dominator_depth": -0.0022,
+          "blocked_downstream": 0.0002,
+          "all structure": 0.1513
         },
         "STAT": {
-          "units_earned": 0.0374,
-          "gpa": 0.156,
-          "courses_passed": -0.0086,
-          "courses_failed": -0.009,
-          "failed_units": 0.0295,
-          "retakes_pending": -0.0135,
-          "standing": -0.0038,
-          "last_load": 0.0107,
-          "remaining_float": 0.0624,
-          "critical_done_frac": 0.016,
-          "dominator_depth": -0.0158,
-          "blocked_downstream": 0.0026,
-          "all structure": 0.0967
+          "units_earned": 0.0571,
+          "gpa": 0.0262,
+          "courses_passed": -0.02,
+          "courses_failed": -0.0215,
+          "failed_units": 0.0611,
+          "retakes_pending": -0.0187,
+          "standing": -0.0042,
+          "last_load": 0.0023,
+          "remaining_float": 0.0739,
+          "critical_done_frac": 0.0184,
+          "dominator_depth": -0.0335,
+          "blocked_downstream": 0.0095,
+          "all structure": 0.0885
         },
         "PHYS": {
-          "units_earned": 0.0005,
-          "gpa": 0.0805,
-          "courses_passed": 0.0685,
-          "courses_failed": 0.0046,
-          "failed_units": 0.0001,
-          "retakes_pending": 0.0055,
-          "standing": -0.0019,
-          "last_load": 0.0072,
-          "remaining_float": -0.0024,
-          "critical_done_frac": 0.0245,
-          "dominator_depth": 0.0008,
-          "blocked_downstream": 0.0023,
-          "all structure": 0.0219
+          "units_earned": 0.0016,
+          "gpa": 0.0598,
+          "courses_passed": 0.0363,
+          "courses_failed": 0.0047,
+          "failed_units": 0.0026,
+          "retakes_pending": 0.0021,
+          "standing": 0.0007,
+          "last_load": 0.0005,
+          "remaining_float": 0.0013,
+          "critical_done_frac": 0.0189,
+          "dominator_depth": 0.0022,
+          "blocked_downstream": 0.0037,
+          "all structure": 0.0255
         }
       }
     },
     "boosted trees": {
       "auc_drop": {
         "units_earned": [
-          0.0782,
-          0.114,
+          0.0956,
+          0.1216,
           29,
           40
         ],
         "gpa": [
-          0.09,
-          0.069,
-          37,
+          0.0653,
+          0.0711,
+          32,
           40
         ],
         "courses_passed": [
-          0.0001,
-          0.0089,
+          0.0016,
+          0.0099,
           22,
           40
         ],
         "courses_failed": [
-          -0.0001,
-          0.0062,
-          16,
+          -0.0002,
+          0.0056,
+          20,
           40
         ],
         "failed_units": [
-          -0.0024,
-          0.0045,
-          10,
+          -0.0006,
+          0.0072,
+          18,
           40
         ],
         "retakes_pending": [
-          -0.0012,
-          0.0158,
+          -0.0039,
+          0.0118,
           15,
           40
         ],
@@ -331,77 +331,77 @@
           40
         ],
         "last_load": [
-          0.0028,
-          0.0145,
-          14,
+          0.001,
+          0.0116,
+          9,
           40
         ],
         "remaining_float": [
-          0.0068,
-          0.0167,
+          0.0108,
+          0.0274,
           9,
           40
         ],
         "critical_done_frac": [
-          0.0022,
-          0.0114,
-          12,
+          0.0052,
+          0.0106,
+          20,
           40
         ],
         "dominator_depth": [
-          0.0003,
-          0.0044,
-          15,
+          -0.0011,
+          0.0053,
+          10,
           40
         ],
         "blocked_downstream": [
-          0.0022,
-          0.0097,
-          21,
+          0.0056,
+          0.0131,
+          19,
           40
         ],
         "all structure": [
-          0.014,
-          0.0235,
-          24,
+          0.0247,
+          0.0394,
+          27,
           40
         ]
       },
       "mae_rise": {
         "units_earned": [
-          0.0138,
-          0.0331,
-          26,
+          0.014,
+          0.026,
+          29,
           40
         ],
         "gpa": [
-          0.0565,
-          0.0521,
-          36,
+          0.048,
+          0.0579,
+          32,
           40
         ],
         "courses_passed": [
-          0.0023,
-          0.0074,
-          23,
+          0.0029,
+          0.0092,
+          25,
           40
         ],
         "courses_failed": [
-          0.0006,
-          0.012,
-          13,
+          0.0,
+          0.0091,
+          14,
           40
         ],
         "failed_units": [
-          -0.0017,
-          0.004,
-          12,
+          -0.0005,
+          0.0027,
+          13,
           40
         ],
         "retakes_pending": [
-          0.0062,
-          0.0136,
-          29,
+          0.0018,
+          0.0083,
+          25,
           40
         ],
         "standing": [
@@ -411,102 +411,102 @@
           40
         ],
         "last_load": [
-          0.0058,
-          0.0132,
-          26,
+          0.0028,
+          0.0071,
+          20,
           40
         ],
         "remaining_float": [
-          0.0429,
-          0.0777,
+          0.0476,
+          0.084,
           10,
           40
         ],
         "critical_done_frac": [
-          -0.0027,
-          0.0085,
-          12,
+          -0.0011,
+          0.0068,
+          14,
           40
         ],
         "dominator_depth": [
-          0.0002,
-          0.0028,
-          15,
+          -0.0008,
+          0.0039,
+          10,
           40
         ],
         "blocked_downstream": [
-          0.0006,
-          0.0084,
+          0.001,
+          0.0095,
           24,
           40
         ],
         "all structure": [
-          0.0442,
-          0.0837,
+          0.0516,
+          0.0962,
           23,
           40
         ]
       },
       "auc_drop_by_major": {
         "CS": {
-          "units_earned": -0.0077,
-          "gpa": 0.1609,
-          "courses_passed": -0.0037,
-          "courses_failed": -0.0046,
-          "failed_units": -0.0041,
-          "retakes_pending": 0.0201,
+          "units_earned": -0.0027,
+          "gpa": 0.1562,
+          "courses_passed": 0.0009,
+          "courses_failed": -0.0021,
+          "failed_units": -0.0024,
+          "retakes_pending": -0.0006,
           "standing": 0.0,
-          "last_load": 0.0028,
+          "last_load": -0.0036,
           "remaining_float": 0.0,
-          "critical_done_frac": 0.0017,
-          "dominator_depth": -0.0001,
-          "blocked_downstream": -0.0046,
-          "all structure": -0.0048
+          "critical_done_frac": 0.0035,
+          "dominator_depth": 0.0,
+          "blocked_downstream": -0.0013,
+          "all structure": 0.0008
         },
         "SE": {
-          "units_earned": -0.0009,
-          "gpa": 0.1338,
-          "courses_passed": 0.0074,
-          "courses_failed": 0.0082,
-          "failed_units": -0.0033,
-          "retakes_pending": -0.0071,
+          "units_earned": -0.0048,
+          "gpa": 0.128,
+          "courses_passed": 0.0148,
+          "courses_failed": 0.0078,
+          "failed_units": -0.0009,
+          "retakes_pending": -0.0005,
           "standing": 0.0,
-          "last_load": -0.0023,
+          "last_load": 0.0041,
           "remaining_float": 0.0,
-          "critical_done_frac": 0.0019,
-          "dominator_depth": -0.0005,
-          "blocked_downstream": 0.0072,
-          "all structure": 0.0095
+          "critical_done_frac": 0.0031,
+          "dominator_depth": -0.0016,
+          "blocked_downstream": 0.0015,
+          "all structure": 0.0058
         },
         "CPE": {
-          "units_earned": 0.2714,
-          "gpa": 0.0097,
-          "courses_passed": -0.0,
-          "courses_failed": -0.0014,
-          "failed_units": -0.0005,
-          "retakes_pending": -0.0002,
+          "units_earned": 0.2957,
+          "gpa": 0.0094,
+          "courses_passed": 0.0001,
+          "courses_failed": -0.0006,
+          "failed_units": -0.0007,
+          "retakes_pending": -0.0004,
           "standing": 0.0,
-          "last_load": -0.0,
+          "last_load": 0.0,
           "remaining_float": 0.0,
           "critical_done_frac": -0.0,
           "dominator_depth": 0.0,
-          "blocked_downstream": 0.0001,
-          "all structure": 0.0
+          "blocked_downstream": -0.0,
+          "all structure": -0.0
         },
         "EE": {
-          "units_earned": 0.1398,
-          "gpa": 0.0778,
+          "units_earned": 0.211,
+          "gpa": 0.0322,
           "courses_passed": 0.0,
-          "courses_failed": 0.0031,
-          "failed_units": -0.0002,
-          "retakes_pending": 0.0,
+          "courses_failed": 0.0001,
+          "failed_units": 0.0002,
+          "retakes_pending": -0.0001,
           "standing": 0.0,
           "last_load": 0.0,
           "remaining_float": 0.0,
           "critical_done_frac": 0.0,
           "dominator_depth": 0.0,
-          "blocked_downstream": -0.0,
-          "all structure": -0.0
+          "blocked_downstream": 0.0,
+          "all structure": 0.0
         },
         "ME": {
           "units_earned": 0.2305,
@@ -524,63 +524,63 @@
           "all structure": 0.0
         },
         "MATH": {
-          "units_earned": -0.0008,
-          "gpa": 0.1888,
-          "courses_passed": -0.0007,
-          "courses_failed": -0.0034,
-          "failed_units": -0.0011,
-          "retakes_pending": 0.007,
+          "units_earned": 0.0079,
+          "gpa": 0.0908,
+          "courses_passed": -0.0006,
+          "courses_failed": -0.0018,
+          "failed_units": 0.0007,
+          "retakes_pending": -0.0075,
           "standing": 0.0,
-          "last_load": 0.0309,
-          "remaining_float": 0.0355,
+          "last_load": 0.0172,
+          "remaining_float": 0.0604,
           "critical_done_frac": 0.0,
-          "dominator_depth": 0.0051,
-          "blocked_downstream": 0.0056,
-          "all structure": 0.0547
+          "dominator_depth": -0.0023,
+          "blocked_downstream": 0.0153,
+          "all structure": 0.0909
         },
         "STAT": {
-          "units_earned": -0.0158,
-          "gpa": 0.0778,
-          "courses_passed": -0.0087,
-          "courses_failed": -0.0017,
-          "failed_units": -0.0081,
-          "retakes_pending": -0.027,
+          "units_earned": 0.0051,
+          "gpa": 0.035,
+          "courses_passed": -0.0091,
+          "courses_failed": -0.0064,
+          "failed_units": -0.004,
+          "retakes_pending": -0.0225,
           "standing": 0.0,
-          "last_load": -0.0113,
-          "remaining_float": 0.0191,
-          "critical_done_frac": -0.0102,
-          "dominator_depth": -0.0016,
-          "blocked_downstream": 0.0097,
-          "all structure": 0.0196
+          "last_load": -0.0091,
+          "remaining_float": 0.0257,
+          "critical_done_frac": 0.0082,
+          "dominator_depth": -0.0049,
+          "blocked_downstream": 0.0224,
+          "all structure": 0.0599
         },
         "PHYS": {
-          "units_earned": 0.0088,
-          "gpa": 0.0561,
+          "units_earned": 0.0224,
+          "gpa": 0.0557,
           "courses_passed": 0.0075,
-          "courses_failed": -0.0016,
-          "failed_units": -0.002,
-          "retakes_pending": -0.0025,
+          "courses_failed": 0.0006,
+          "failed_units": 0.0023,
+          "retakes_pending": 0.0007,
           "standing": 0.0,
-          "last_load": 0.0025,
+          "last_load": -0.0002,
           "remaining_float": 0.0,
-          "critical_done_frac": 0.0242,
-          "dominator_depth": -0.0008,
-          "blocked_downstream": -0.0004,
-          "all structure": 0.0325
+          "critical_done_frac": 0.0268,
+          "dominator_depth": 0.0001,
+          "blocked_downstream": 0.007,
+          "all structure": 0.0398
         }
       }
     }
   },
   "risk_model": {
     "CS": {
-      "cv_auc": 0.785,
-      "rows": 8000,
-      "late_rate": 0.253
+      "cv_auc": 0.813,
+      "rows": 7889,
+      "late_rate": 0.218
     },
     "SE": {
-      "cv_auc": 0.781,
+      "cv_auc": 0.751,
       "rows": 8000,
-      "late_rate": 0.306
+      "late_rate": 0.351
     },
     "CPE": {
       "cv_auc": 0.959,
@@ -588,9 +588,9 @@
       "late_rate": 0.921
     },
     "EE": {
-      "cv_auc": 0.969,
+      "cv_auc": 0.968,
       "rows": 8000,
-      "late_rate": 0.942
+      "late_rate": 0.945
     },
     "ME": {
       "cv_auc": 0.958,
@@ -599,18 +599,18 @@
     },
     "MATH": {
       "cv_auc": 0.802,
-      "rows": 6907,
-      "late_rate": 0.124
+      "rows": 6909,
+      "late_rate": 0.1
     },
     "STAT": {
-      "cv_auc": 0.761,
-      "rows": 5679,
-      "late_rate": 0.042
+      "cv_auc": 0.787,
+      "rows": 5335,
+      "late_rate": 0.037
     },
     "PHYS": {
-      "cv_auc": 0.757,
+      "cv_auc": 0.755,
       "rows": 7883,
-      "late_rate": 0.456
+      "late_rate": 0.449
     }
   },
   "advice": {
@@ -618,40 +618,40 @@
       {
         "season": "F",
         "terms_left_min": 5,
-        "risk_now": 0.071,
+        "risk_now": 0.038,
         "load_units": 14,
         "items": [
-          {
-            "course": "CSC 3100",
-            "float": 2,
-            "unlocks": 2,
-            "risk_take": 0.067,
-            "risk_skip": 0.068,
-            "sentence": "Take CSC 3100 next term: can wait two terms, unlocks two downstream courses. Putting it off one term does not change the predicted risk."
-          },
           {
             "course": "MATH 2031",
             "float": 2,
             "unlocks": 2,
-            "risk_take": 0.067,
-            "risk_skip": 0.072,
+            "risk_take": 0.039,
+            "risk_skip": 0.049,
             "sentence": "Take MATH 2031 next term: can wait two terms, unlocks two downstream courses. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 2050",
             "float": 3,
             "unlocks": 2,
-            "risk_take": 0.067,
-            "risk_skip": 0.067,
+            "risk_take": 0.039,
+            "risk_skip": 0.039,
             "sentence": "Take CSC 2050 next term: can wait three terms, unlocks two downstream courses. Putting it off one term does not change the predicted risk."
           },
           {
-            "course": "CSC 3001",
+            "course": "CSC 3100",
             "float": 3,
+            "unlocks": 1,
+            "risk_take": 0.039,
+            "risk_skip": 0.042,
+            "sentence": "Take CSC 3100 next term: can wait three terms, unlocks one downstream course. Putting it off one term does not change the predicted risk."
+          },
+          {
+            "course": "CSC 3001",
+            "float": 4,
             "unlocks": 0,
-            "risk_take": 0.067,
-            "risk_skip": 0.068,
-            "sentence": "Take CSC 3001 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
+            "risk_take": 0.039,
+            "risk_skip": 0.042,
+            "sentence": "Take CSC 3001 next term: can wait four terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
         "student": "on track after two terms",
@@ -661,39 +661,39 @@
       {
         "season": "SP",
         "terms_left_min": 5,
-        "risk_now": 0.146,
+        "risk_now": 0.095,
         "load_units": 14,
         "items": [
-          {
-            "course": "CSC 3100",
-            "float": 2,
-            "unlocks": 2,
-            "risk_take": 0.148,
-            "risk_skip": 0.152,
-            "sentence": "Take CSC 3100 next term: can wait two terms, unlocks two downstream courses. Putting it off one term does not change the predicted risk."
-          },
           {
             "course": "MATH 2031",
             "float": 2,
             "unlocks": 2,
-            "risk_take": 0.148,
-            "risk_skip": 0.158,
-            "sentence": "Take MATH 2031 next term: can wait two terms, unlocks two downstream courses. Putting it off one term does not change the predicted risk."
+            "risk_take": 0.11,
+            "risk_skip": 0.137,
+            "sentence": "Take MATH 2031 next term: can wait two terms, unlocks two downstream courses. Putting it off raises the predicted chance of finishing late from 11% to 14%."
+          },
+          {
+            "course": "CSC 3100",
+            "float": 2,
+            "unlocks": 2,
+            "risk_take": 0.11,
+            "risk_skip": 0.118,
+            "sentence": "Take CSC 3100 next term: can wait two terms, unlocks two downstream courses. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 2050",
             "float": 3,
             "unlocks": 2,
-            "risk_take": 0.148,
-            "risk_skip": 0.148,
+            "risk_take": 0.11,
+            "risk_skip": 0.11,
             "sentence": "Take CSC 2050 next term: can wait three terms, unlocks two downstream courses. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 3001",
             "float": 3,
             "unlocks": 0,
-            "risk_take": 0.148,
-            "risk_skip": 0.152,
+            "risk_take": 0.11,
+            "risk_skip": 0.118,
             "sentence": "Take CSC 3001 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
@@ -704,39 +704,39 @@
       {
         "season": "F",
         "terms_left_min": 7,
-        "risk_now": 0.255,
+        "risk_now": 0.254,
         "load_units": 15,
         "items": [
           {
             "course": "MATH 1262",
             "float": 3,
             "unlocks": 0,
-            "risk_take": 0.144,
-            "risk_skip": 0.143,
+            "risk_take": 0.109,
+            "risk_skip": 0.121,
             "sentence": "Take MATH 1262 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 3100",
             "float": 4,
             "unlocks": 2,
-            "risk_take": 0.144,
-            "risk_skip": 0.134,
+            "risk_take": 0.109,
+            "risk_skip": 0.097,
             "sentence": "Take CSC 3100 next term: can wait four terms, unlocks two downstream courses. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 2050",
             "float": 5,
             "unlocks": 2,
-            "risk_take": 0.144,
-            "risk_skip": 0.144,
+            "risk_take": 0.109,
+            "risk_skip": 0.109,
             "sentence": "Take CSC 2050 next term: can wait five terms, unlocks two downstream courses. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 3001",
             "float": 5,
             "unlocks": 0,
-            "risk_take": 0.144,
-            "risk_skip": 0.134,
+            "risk_take": 0.109,
+            "risk_skip": 0.097,
             "sentence": "Take CSC 3001 next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
@@ -749,39 +749,39 @@
       {
         "season": "F",
         "terms_left_min": 5,
-        "risk_now": 0.089,
+        "risk_now": 0.12,
         "load_units": 14,
         "items": [
           {
             "course": "MATH 2031",
             "float": 2,
             "unlocks": 3,
-            "risk_take": 0.083,
-            "risk_skip": 0.071,
+            "risk_take": 0.129,
+            "risk_skip": 0.107,
             "sentence": "Take MATH 2031 next term: can wait two terms, unlocks three downstream courses. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 3100",
             "float": 2,
             "unlocks": 2,
-            "risk_take": 0.083,
-            "risk_skip": 0.078,
+            "risk_take": 0.129,
+            "risk_skip": 0.126,
             "sentence": "Take CSC 3100 next term: can wait two terms, unlocks two downstream courses. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 2050",
             "float": 3,
             "unlocks": 1,
-            "risk_take": 0.083,
-            "risk_skip": 0.083,
+            "risk_take": 0.129,
+            "risk_skip": 0.129,
             "sentence": "Take CSC 2050 next term: can wait three terms, unlocks one downstream course. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 3001",
             "float": 3,
             "unlocks": 0,
-            "risk_take": 0.083,
-            "risk_skip": 0.078,
+            "risk_take": 0.129,
+            "risk_skip": 0.126,
             "sentence": "Take CSC 3001 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
@@ -792,39 +792,39 @@
       {
         "season": "F",
         "terms_left_min": 7,
-        "risk_now": 0.267,
+        "risk_now": 0.338,
         "load_units": 15,
         "items": [
           {
             "course": "MATH 1262",
             "float": 3,
             "unlocks": 0,
-            "risk_take": 0.155,
-            "risk_skip": 0.125,
+            "risk_take": 0.198,
+            "risk_skip": 0.159,
             "sentence": "Take MATH 1262 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 3100",
             "float": 4,
             "unlocks": 2,
-            "risk_take": 0.155,
-            "risk_skip": 0.144,
+            "risk_take": 0.198,
+            "risk_skip": 0.189,
             "sentence": "Take CSC 3100 next term: can wait four terms, unlocks two downstream courses. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 2050",
             "float": 5,
             "unlocks": 1,
-            "risk_take": 0.155,
-            "risk_skip": 0.155,
+            "risk_take": 0.198,
+            "risk_skip": 0.198,
             "sentence": "Take CSC 2050 next term: can wait five terms, unlocks one downstream course. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 3001",
             "float": 5,
             "unlocks": 0,
-            "risk_take": 0.155,
-            "risk_skip": 0.144,
+            "risk_take": 0.198,
+            "risk_skip": 0.189,
             "sentence": "Take CSC 3001 next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
@@ -837,47 +837,47 @@
       {
         "season": "F",
         "terms_left_min": 6,
-        "risk_now": 0.725,
+        "risk_now": 0.726,
         "load_units": 14,
         "items": [
           {
             "course": "EE 2241",
             "float": 5,
             "unlocks": 0,
-            "risk_take": 0.61,
-            "risk_skip": 0.638,
+            "risk_take": 0.608,
+            "risk_skip": 0.637,
             "sentence": "Take EE 2241 next term: can wait five terms, nothing else depends on it. Putting it off raises the predicted chance of finishing late from 61% to 64%."
           },
           {
             "course": "CPE 3300",
             "float": 3,
             "unlocks": 0,
-            "risk_take": 0.61,
-            "risk_skip": 0.605,
+            "risk_take": 0.608,
+            "risk_skip": 0.602,
             "sentence": "Take CPE 3300 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 2050",
             "float": 4,
             "unlocks": 4,
-            "risk_take": 0.61,
-            "risk_skip": 0.476,
+            "risk_take": 0.608,
+            "risk_skip": 0.47,
             "sentence": "Take CSC 2050 next term: can wait four terms, unlocks four downstream courses. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "EE 2211",
             "float": 4,
             "unlocks": 1,
-            "risk_take": 0.61,
-            "risk_skip": 0.61,
+            "risk_take": 0.608,
+            "risk_skip": 0.608,
             "sentence": "Take EE 2211 next term: can wait four terms, unlocks one downstream course. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "PHIL 3323",
             "float": 5,
             "unlocks": 0,
-            "risk_take": 0.61,
-            "risk_skip": 0.61,
+            "risk_take": 0.608,
+            "risk_skip": 0.608,
             "sentence": "Take PHIL 3323 next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
@@ -949,64 +949,56 @@
       {
         "season": "F",
         "terms_left_min": 6,
-        "risk_now": 0.792,
-        "load_units": 16,
+        "risk_now": 0.822,
+        "load_units": 15,
         "items": [
           {
             "course": "EE 2211",
             "float": 1,
             "unlocks": 5,
-            "risk_take": 0.738,
-            "risk_skip": 0.786,
-            "sentence": "Take EE 2211 next term: can wait one term, unlocks five downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 74% to 79%."
+            "risk_take": 0.766,
+            "risk_skip": 0.808,
+            "sentence": "Take EE 2211 next term: can wait one term, unlocks five downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 77% to 81%."
           },
           {
             "course": "MATH 2263",
             "float": 3,
             "unlocks": 1,
-            "risk_take": 0.738,
-            "risk_skip": 0.665,
+            "risk_take": 0.766,
+            "risk_skip": 0.686,
             "sentence": "Take MATH 2263 next term: can wait three terms, unlocks one downstream course. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "MATH 2341",
             "float": 3,
             "unlocks": 0,
-            "risk_take": 0.738,
-            "risk_skip": 0.636,
+            "risk_take": 0.766,
+            "risk_skip": 0.653,
             "sentence": "Take MATH 2341 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "EE 2241",
             "float": 4,
             "unlocks": 0,
-            "risk_take": 0.738,
-            "risk_skip": 0.72,
+            "risk_take": 0.766,
+            "risk_skip": 0.746,
             "sentence": "Take EE 2241 next term: can wait four terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "BIO 2213",
             "float": 5,
             "unlocks": 0,
-            "risk_take": 0.738,
-            "risk_skip": 0.665,
+            "risk_take": 0.766,
+            "risk_skip": 0.686,
             "sentence": "Take BIO 2213 next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "EE 4314L",
             "float": 5,
             "unlocks": 0,
-            "risk_take": 0.738,
-            "risk_skip": 0.72,
+            "risk_take": 0.766,
+            "risk_skip": 0.746,
             "sentence": "Take EE 4314L next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
-          },
-          {
-            "course": "EE 4466",
-            "float": 5,
-            "unlocks": 0,
-            "risk_take": 0.738,
-            "risk_skip": 0.72,
-            "sentence": "Take EE 4466 next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
         "student": "on track after two terms",
@@ -1017,15 +1009,15 @@
         "season": "F",
         "terms_left_min": 8,
         "risk_now": 1.0,
-        "load_units": 9,
+        "load_units": 8,
         "items": [
           {
             "course": "MATH 1262",
             "float": 2,
-            "unlocks": 14,
+            "unlocks": 15,
             "risk_take": 1.0,
             "risk_skip": 1.0,
-            "sentence": "Take MATH 1262 next term: can wait two terms, unlocks 14 downstream courses. Putting it off one term does not change the predicted risk."
+            "sentence": "Take MATH 1262 next term: can wait two terms, unlocks 15 downstream courses. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "BIO 2213",
@@ -1040,16 +1032,8 @@
             "float": 7,
             "unlocks": 0,
             "risk_take": 1.0,
-            "risk_skip": 1.0,
+            "risk_skip": 0.999,
             "sentence": "Take EE 4314L next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
-          },
-          {
-            "course": "EE 4466",
-            "float": 7,
-            "unlocks": 0,
-            "risk_take": 1.0,
-            "risk_skip": 1.0,
-            "sentence": "Take EE 4466 next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
         "student": "failed MATH 1261 in the first term and retook it",
@@ -1157,79 +1141,79 @@
       {
         "season": "F",
         "terms_left_min": 4,
-        "risk_now": 0.039,
+        "risk_now": 0.022,
         "load_units": 13,
         "items": [
           {
             "course": "MATH 2031",
             "float": 0,
             "unlocks": 5,
-            "risk_take": 0.034,
-            "risk_skip": 0.156,
-            "sentence": "Take MATH 2031 next term: zero float, unlocks five downstream courses. Putting it off raises the predicted chance of finishing late from 3% to 16%."
+            "risk_take": 0.022,
+            "risk_skip": 0.113,
+            "sentence": "Take MATH 2031 next term: zero float, unlocks five downstream courses. Putting it off raises the predicted chance of finishing late from 2% to 11%."
           },
           {
             "course": "MATH 2001",
             "float": 3,
             "unlocks": 0,
-            "risk_take": 0.034,
-            "risk_skip": 0.031,
+            "risk_take": 0.022,
+            "risk_skip": 0.022,
             "sentence": "Take MATH 2001 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "MATH 2263",
             "float": 3,
             "unlocks": 0,
-            "risk_take": 0.034,
-            "risk_skip": 0.027,
+            "risk_take": 0.022,
+            "risk_skip": 0.02,
             "sentence": "Take MATH 2263 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "MATH 2343",
             "float": 3,
             "unlocks": 0,
-            "risk_take": 0.034,
-            "risk_skip": 0.027,
+            "risk_take": 0.022,
+            "risk_skip": 0.02,
             "sentence": "Take MATH 2343 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "MATH 3051",
             "float": 3,
             "unlocks": 0,
-            "risk_take": 0.034,
-            "risk_skip": 0.027,
+            "risk_take": 0.022,
+            "risk_skip": 0.02,
             "sentence": "Take MATH 3051 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
         "student": "on track after two terms",
-        "done": 10,
+        "done": 9,
         "failed_course": null
       },
       {
         "season": "F",
         "terms_left_min": 5,
-        "risk_now": 0.216,
+        "risk_now": 0.172,
         "load_units": 7,
         "items": [
           {
             "course": "MATH 1262",
             "float": 0,
             "unlocks": 2,
-            "risk_take": 0.123,
-            "risk_skip": 0.405,
-            "sentence": "Take MATH 1262 next term: zero float, unlocks two downstream courses. Putting it off raises the predicted chance of finishing late from 12% to 40%."
+            "risk_take": 0.106,
+            "risk_skip": 0.382,
+            "sentence": "Take MATH 1262 next term: zero float, unlocks two downstream courses. Putting it off raises the predicted chance of finishing late from 11% to 38%."
           },
           {
             "course": "MATH 1151",
             "float": 1,
             "unlocks": 1,
-            "risk_take": 0.123,
-            "risk_skip": 0.099,
+            "risk_take": 0.106,
+            "risk_skip": 0.093,
             "sentence": "Take MATH 1151 next term: can wait one term, unlocks one downstream course. Putting it off one term does not change the predicted risk."
           }
         ],
         "student": "failed MATH 1261 in the first term and retook it",
-        "done": 8,
+        "done": 7,
         "failed_course": "MATH 1261"
       }
     ],
@@ -1237,48 +1221,48 @@
       {
         "season": "F",
         "terms_left_min": 2,
-        "risk_now": 0.012,
+        "risk_now": 0.009,
         "load_units": 16,
         "items": [
           {
             "course": "STAT 4610",
             "float": 0,
             "unlocks": 1,
-            "risk_take": 0.006,
-            "risk_skip": 0.014,
+            "risk_take": 0.004,
+            "risk_skip": 0.011,
             "sentence": "Take STAT 4610 next term: zero float, unlocks one downstream course. The predicted risk is low either way, but any delay here delays graduation."
           },
           {
             "course": "STAT 3530",
             "float": 1,
             "unlocks": 0,
-            "risk_take": 0.006,
-            "risk_skip": 0.006,
+            "risk_take": 0.004,
+            "risk_skip": 0.004,
             "sentence": "Take STAT 3530 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "STAT 3540",
             "float": 1,
             "unlocks": 0,
-            "risk_take": 0.006,
-            "risk_skip": 0.006,
+            "risk_take": 0.004,
+            "risk_skip": 0.004,
             "sentence": "Take STAT 3540 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
-          },
-          {
-            "course": "STAT 3800",
-            "float": 1,
-            "unlocks": 0,
-            "risk_take": 0.006,
-            "risk_skip": 0.006,
-            "sentence": "Take STAT 3800 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "STAT 4460",
             "float": 1,
             "unlocks": 0,
-            "risk_take": 0.006,
-            "risk_skip": 0.01,
+            "risk_take": 0.004,
+            "risk_skip": 0.007,
             "sentence": "Take STAT 4460 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
+          },
+          {
+            "course": "STAT 4770",
+            "float": 1,
+            "unlocks": 0,
+            "risk_take": 0.004,
+            "risk_skip": 0.004,
+            "sentence": "Take STAT 4770 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
         "student": "on track after two terms",
@@ -1288,30 +1272,30 @@
       {
         "season": "F",
         "terms_left_min": 2,
-        "risk_now": 0.01,
+        "risk_now": 0.009,
         "load_units": 16,
         "items": [
           {
             "course": "STAT 4610",
             "float": 0,
             "unlocks": 1,
-            "risk_take": 0.007,
-            "risk_skip": 0.016,
+            "risk_take": 0.005,
+            "risk_skip": 0.013,
             "sentence": "Take STAT 4610 next term: zero float, unlocks one downstream course. The predicted risk is low either way, but any delay here delays graduation."
           },
           {
             "course": "MATH 1151",
             "float": 0,
             "unlocks": 0,
-            "risk_take": 0.007,
-            "risk_skip": 0.014,
+            "risk_take": 0.005,
+            "risk_skip": 0.009,
             "sentence": "Take MATH 1151 next term: zero float, nothing else depends on it. The predicted risk is low either way, but any delay here delays graduation."
           },
           {
             "course": "STAT 2610",
             "float": 1,
             "unlocks": 0,
-            "risk_take": 0.007,
+            "risk_take": 0.005,
             "risk_skip": 0.007,
             "sentence": "Take STAT 2610 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
@@ -1319,17 +1303,17 @@
             "course": "STAT 3540",
             "float": 1,
             "unlocks": 0,
-            "risk_take": 0.007,
-            "risk_skip": 0.006,
+            "risk_take": 0.005,
+            "risk_skip": 0.005,
             "sentence": "Take STAT 3540 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
-            "course": "STAT 3800",
+            "course": "STAT 4770",
             "float": 1,
             "unlocks": 0,
-            "risk_take": 0.007,
-            "risk_skip": 0.007,
-            "sentence": "Take STAT 3800 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
+            "risk_take": 0.005,
+            "risk_skip": 0.005,
+            "sentence": "Take STAT 4770 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
         "student": "failed CSC 1001 in the first term and retook it",
@@ -1349,7 +1333,7 @@
             "float": 1,
             "unlocks": 8,
             "risk_take": 0.214,
-            "risk_skip": 0.372,
+            "risk_skip": 0.367,
             "sentence": "Take MATH 2263 next term: can wait one term, unlocks eight downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 21% to 37%."
           },
           {
@@ -1357,7 +1341,7 @@
             "float": 2,
             "unlocks": 2,
             "risk_take": 0.214,
-            "risk_skip": 0.302,
+            "risk_skip": 0.301,
             "sentence": "Take PHYS 3316 next term: can wait two terms, unlocks two downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 21% to 30%."
           },
           {
@@ -1365,7 +1349,7 @@
             "float": 2,
             "unlocks": 0,
             "risk_take": 0.214,
-            "risk_skip": 0.225,
+            "risk_skip": 0.222,
             "sentence": "Take MATH 2341 next term: can wait two terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
@@ -1376,24 +1360,24 @@
       {
         "season": "F",
         "terms_left_min": 7,
-        "risk_now": 0.613,
+        "risk_now": 0.606,
         "load_units": 8,
         "items": [
           {
             "course": "PHYS 3316",
             "float": 4,
             "unlocks": 2,
-            "risk_take": 0.475,
-            "risk_skip": 0.681,
-            "sentence": "Take PHYS 3316 next term: can wait four terms, unlocks two downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 48% to 68%."
+            "risk_take": 0.463,
+            "risk_skip": 0.672,
+            "sentence": "Take PHYS 3316 next term: can wait four terms, unlocks two downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 46% to 67%."
           },
           {
             "course": "MATH 1262",
             "float": 2,
             "unlocks": 9,
-            "risk_take": 0.475,
-            "risk_skip": 0.663,
-            "sentence": "Take MATH 1262 next term: can wait two terms, unlocks nine downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 48% to 66%."
+            "risk_take": 0.463,
+            "risk_skip": 0.647,
+            "sentence": "Take MATH 1262 next term: can wait two terms, unlocks nine downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 46% to 65%."
           }
         ],
         "student": "failed MATH 1261 in the first term and retook it",

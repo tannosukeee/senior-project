@@ -45,9 +45,8 @@ def mark_electives(groups):
     has more than five options. A senior project choice (seven options, no "elective") and a short support
     elective (five options) stay requirements.
 
-    The analyses read this flag (prereq.analysis.choice.is_elective). The web app's isElective
-    (web/index.html) still matches two labels until after the Dec 7 user test, then reads this flag;
-    tests/test_requirements.py lists the groups where the two differ.
+    The analyses read this flag (prereq.analysis.choice.is_elective), and so does the web app's isElective
+    (web/index.html) since the user test; tests/test_requirements.py checks it.
     """
     for g in groups:
         g["elective"] = g["kind"] == "choose" and (

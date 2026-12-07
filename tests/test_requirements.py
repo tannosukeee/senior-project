@@ -40,32 +40,34 @@ def test_technical_electives_need_9_to_16_units(groups):
 
 
 
-# Groups flagged "elective" that the web app's isElective does not match yet: multi-course elective lists
-# the planner still plans as one choice. Remove this list when the web reads the flag (after the Dec 7 user test).
-FLAGGED_NOT_IN_WEB = {"SE-g13", "EE-g31", "EE-g32", "EE-g33", "MATH-g17", "MATH-g18", "MATH-g19", "STAT-g14", "PHYS-g14"}
+def load_groups(path):
+    text = Path(path).read_text(encoding="utf-8")
+    data = json.loads(text[text.index("=") + 1:].strip().rstrip(";") if path.endswith(".js") else text)
+    return data["groups"] if "groups" in data else [g for p in data.values() for g in p["groups"]]
 
 
-def test_elective_flag_and_the_web_app():
-    """Every group the web app's isElective matches is flagged; the other flagged groups are exactly the known list."""
+def test_the_web_app_reads_the_elective_flag():
+    """isElective in web/index.html is the flag every analysis reads (choice.is_elective), and every group has it.
+    tests/test_web_planner.py runs it on every group."""
     import re
 
     page = Path("web/index.html").read_text(encoding="utf-8")
-    line = re.search(r"const isElective = g => (.+);", page).group(1)
-    web = set(re.findall(r'g\.label === "([^"]+)"', line))
-    assert web, "could not read isElective from web/index.html"
+    assert re.search(r"const isElective = g => Boolean\(g\.elective\);", page)
+    for path in ("data/processed/requirements.json", "web/requirements_data.js",
+                 "data/processed/programs.json", "web/programs_data.js"):
+        assert all(isinstance(g.get("elective"), bool) for g in load_groups(path)), path
 
-    def check(groups, where, known):
-        assert all(isinstance(g.get("elective"), bool) for g in groups), where
-        flagged = {g["id"] for g in groups if g["elective"]}
-        in_web = {g["id"] for g in groups if g["label"] in web}
-        assert in_web <= flagged, where
-        assert flagged - in_web == known, where
 
-    for path in ("data/processed/requirements.json", "web/requirements_data.js"):
-        text = Path(path).read_text(encoding="utf-8")
-        data = json.loads(text[text.index("=") + 1:].strip().rstrip(";") if path.endswith(".js") else text)
-        check(data["groups"], path, set())                    # the CS fallback: no extra lists
-    for path in ("data/processed/programs.json", "web/programs_data.js"):
-        text = Path(path).read_text(encoding="utf-8")
-        data = json.loads(text[text.index("=") + 1:].strip().rstrip(";") if path.endswith(".js") else text)
-        check([g for p in data.values() for g in p["groups"]], path, FLAGGED_NOT_IN_WEB)
+def test_planned_groups_share_no_course():
+    """Only elective lists share courses with other groups, so the one-group-per-course rule
+    (choice.claim_options; the catalog footnote at data/raw/programs/bs-cs.html:597) cannot change which
+    option a planned group takes for a new student: the CPM analyses (q2s, crossmajor) need not apply it."""
+    for path in ("data/processed/programs.json", "data/processed/requirements.json"):
+        groups = [g for g in load_groups(path) if g["kind"] != "note" and not g["elective"]]
+        major = lambda g: g["id"].split("-")[0] if "-" in g["id"] else "CS"     # requirements.json: CS, ids g0, g1...
+        for m in {major(g) for g in groups}:
+            seen = {}
+            for g in (g for g in groups if major(g) == m):
+                for c in {c for o in g["options"] for c in o}:
+                    assert c not in seen, (path, c, seen.get(c), g["id"])
+                    seen[c] = g["id"]

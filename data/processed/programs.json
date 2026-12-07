@@ -2,6 +2,12 @@
   "CS": {
     "name": "Computer Science",
     "page": "bs-cs.html",
+    "catalog_total": {
+      "text": "Total Units 120",
+      "min": 120,
+      "max": 120,
+      "source": "data/raw/programs/bs-cs.html:593"
+    },
     "groups": [
       {
         "source": "core",
@@ -1279,6 +1285,12 @@
   "SE": {
     "name": "Software Engineering",
     "page": "bs-se.html",
+    "catalog_total": {
+      "text": "Total Units 120",
+      "min": 120,
+      "max": 120,
+      "source": "data/raw/programs/bs-se.html:569"
+    },
     "groups": [
       {
         "source": "core",
@@ -1816,6 +1828,12 @@
   "CPE": {
     "name": "Computer Engineering",
     "page": "bs-cpe.html",
+    "catalog_total": {
+      "text": "Total Units 124-128",
+      "min": 124,
+      "max": 128,
+      "source": "data/raw/programs/bs-cpe.html:590"
+    },
     "groups": [
       {
         "source": "core",
@@ -2320,6 +2338,12 @@
   "EE": {
     "name": "Electrical Engineering",
     "page": "bs-ee.html",
+    "catalog_total": {
+      "text": "Total Units 128",
+      "min": 128,
+      "max": 128,
+      "source": "data/raw/programs/bs-ee.html:576"
+    },
     "groups": [
       {
         "source": "core",
@@ -3105,6 +3129,12 @@
   "ME": {
     "name": "Mechanical Engineering",
     "page": "bs-me.html",
+    "catalog_total": {
+      "text": "Total Units 128-129",
+      "min": 128,
+      "max": 129,
+      "source": "data/raw/programs/bs-me.html:580"
+    },
     "groups": [
       {
         "source": "core",
@@ -3701,6 +3731,12 @@
   "MATH": {
     "name": "Mathematics",
     "page": "bs-math.html",
+    "catalog_total": {
+      "text": "Total Units 120",
+      "min": 120,
+      "max": 120,
+      "source": "data/raw/programs/bs-math.html:569"
+    },
     "groups": [
       {
         "source": "core",
@@ -4251,6 +4287,12 @@
   "STAT": {
     "name": "Statistics",
     "page": "bs-stat.html",
+    "catalog_total": {
+      "text": "Total Units 120",
+      "min": 120,
+      "max": 120,
+      "source": "data/raw/programs/bs-stat.html:569"
+    },
     "groups": [
       {
         "source": "core",
@@ -4701,6 +4743,12 @@
   "PHYS": {
     "name": "Physics",
     "page": "bs-phys.html",
+    "catalog_total": {
+      "text": "Total Units 120",
+      "min": 120,
+      "max": 120,
+      "source": "data/raw/programs/bs-phys.html:569"
+    },
     "groups": [
       {
         "source": "core",

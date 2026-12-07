@@ -19,8 +19,8 @@ from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 from prereq.analysis import q2s as Q
+from prereq.analysis.choice import load_graph
 from prereq.analysis.simulate import WEAK_AUC, early_warning
-from prereq.graph.requirements import mark_electives
 
 REPO = Path(__file__).resolve().parents[3]
 
@@ -182,11 +182,39 @@ def rule_history():
     return {"json": first_json, "py": first_py, "same": same}
 
 
-def web_elective_labels():
-    """The labels the web planner's isElective matches (web/index.html)."""
-    line = next((l for l in (REPO / "web/index.html").read_text(encoding="utf-8").splitlines()
-                 if "const isElective" in l), "")
-    return [J(x, "web/index.html isElective") for x in re.findall(r'g\.label === "([^"]+)"', line)]
+def old_q2s_labels(commit):
+    """The labels q2s matched before the fixes: ELECTIVE_LABELS in that commit's src/prereq/analysis/q2s.py."""
+    src = git("show", f"{commit}:src/prereq/analysis/q2s.py") or ""
+    m = re.search(r"ELECTIVE_LABELS = \{([^}]*)\}", src)
+    return [J(x, f"{commit}:src/prereq/analysis/q2s.py ELECTIVE_LABELS") for x in re.findall(r'"([^"]+)"', m.group(1))] if m else []
+
+
+# The course level of the consent assumption: the pattern in prereq.analysis.choice.consent_needs_senior.
+LEVEL_4000 = V(4000, "prereq.analysis.choice.consent_needs_senior: course numbers 4000-4999")
+
+FOOTNOTE = ("Courses used to satisfy any other Major or Support requirement are not allowed to count toward this "
+            "electives requirement.")
+
+
+def footnote_line():
+    """Line of data/raw/programs/bs-cs.html that states FOOTNOTE (the first one, Technical Electives)."""
+    lines = (REPO / "data/raw/programs/bs-cs.html").read_text(encoding="utf-8").splitlines()
+    n = next(i for i, l in enumerate(lines, 1) if FOOTNOTE in re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", l)))
+    return V(n, "data/raw/programs/bs-cs.html (line of the footnote)")
+
+
+def bridge_in_groups(programs):
+    """Bridge courses (q2s.transition_only on graph.json) that are an option of some requirement group."""
+    bridge = Q.transition_only(load_graph(Q.SEM_GRAPH))
+    listed = {c for p in programs.values() for g in p["groups"] for o in g["options"] for c in o}
+    return [J(c, "prereq.analysis.q2s.transition_only(graph.json) in programs.json options")
+            for c in sorted(bridge & listed)]
+
+
+def web_reads_flag():
+    """Whether web/index.html's isElective reads the elective flag."""
+    return bool(re.search(r"const isElective = g => Boolean\(g\.elective\);",
+                          (REPO / "web/index.html").read_text(encoding="utf-8")))
 
 
 def arrow(a, b):
@@ -232,10 +260,9 @@ def what_changed(d, B, A, programs):
     gb = {g: (m, r["groups"][g]["label"]) for m, r in B["options_taken"]["results"].items() for g in r["groups"]}
     ga = {g: (m, r["groups"][g]["label"]) for m, r in A["options_taken"]["results"].items() for g in r["groups"]}
     flagged = [g for p in programs.values() for g in p["groups"] if g.get("elective")]
-    labels = web_elective_labels()
-    web_differ = [g for g in flagged if g["label"] not in labels]
-    day = re.search(r"after the (\w+ \d+) user test", mark_electives.__doc__ or "")
-    test_day = J(day.group(1) if day else "planned", "prereq.graph.requirements.mark_electives docstring")
+    labels = old_q2s_labels(B["options_taken"].get("source_commit", "4b2b83d"))
+    if not web_reads_flag():
+        raise SystemExit("web/index.html isElective does not read the elective flag; update this paragraph")
     d.add("## What was fixed and why", "",
           "The web planner and the analyses described different plans. The analyses now apply the planner's "
           "option and prerequisite rules, written once in `src/prereq/analysis/choice.py` and used by the "
@@ -245,6 +272,15 @@ def what_changed(d, B, A, programs):
           "option with the fewest terms of prerequisites. The planner takes the option that adds the fewest "
           "prerequisite units the degree does not already require, then the fewest terms, then the first listed. "
           "The old rule could pick an option whose prerequisites no student of the major would otherwise take.",
+          "- **Season-aware option rule (after the user test).** \"Fewest terms\" counted prerequisite steps as if "
+          "every course were offered every term. The planner and the analyses now compare the term in which "
+          "each option would actually finish from the student's start term, counting the seasons each course "
+          "is offered (TBD as fall and spring) and the class standing it needs; catalog order still breaks "
+          "the last tie. The numbers after the fixes below include this change.",
+          "- **Two-course capstones kept together (after the user test).** When the plan takes a capstone pair "
+          "whose second course requires the first, the first course waits until the term before the second if "
+          "that does not delay graduation, in the planner and the simulation alike. This is our planning "
+          "preference, not a catalog rule (see `docs/report/limitations.md`).",
           "- **Either/or prerequisites.** When a prerequisite can be met by one of several courses, the "
           "analyses took the quickest one. The planner uses a course already on the plan or already done, if "
           "one meets it, and only otherwise the quickest. The old rule added courses the degree does not need.",
@@ -253,10 +289,30 @@ def what_changed(d, B, A, programs):
           f"\"elective\" in its label and more than five options. q2s used two labels instead "
           f"({d.ts(labels, ' and ')}). The requirement data now carries an `elective` flag, written from the "
           f"catalog by `prereq.graph.requirements.mark_electives` with that structural rule, and every analysis "
-          f"reads it; {d.n(count(flagged, 'programs.json elective'))} groups carry it. The web planner still "
-          f"matches the two labels until after the {d.t(test_day)} user test, so it plans "
-          f"{d.n(count(web_differ, 'flagged groups without a web label'))} flagged groups that the analyses "
-          f"leave out ({d.ts(g['id'] for g in web_differ)}; listed in `tests/test_requirements.py`).", "")
+          f"reads it; {d.n(count(flagged, 'programs.json elective'))} groups carry it. After the user test the "
+          f"web planner reads the same flag (`isElective` in `web/index.html`), so it no longer plans the "
+          f"multi-course elective lists that the analyses leave out.",
+          f"- **One course, one requirement (after the user test).** A course counts toward one requirement "
+          "group only: groups are visited in catalog order, each claims the courses it counts, and a later "
+          "group can use only options with no claimed course. The catalog states it for the elective lists: "
+          f"\"{FOOTNOTE}\" (`data/raw/programs/bs-cs.html:{d.n(footnote_line())}`). Planned groups share no "
+          "course, so this changes which courses count toward the elective lists, not the plans.",
+          "- **Sticky choices (after the user test).** The option rule is applied again every term, and with "
+          "the season-aware finish term its answer could change from term to term. Now an option with a course "
+          "done or in progress wins, and otherwise the option chosen before is kept unless the rule's pick "
+          "finishes at least two terms earlier (with one term, two options offered in different seasons "
+          "alternated every term until the student took one); catalog order still breaks the last tie. The "
+          "planner stores the rule's choice with the student's plan settings, the simulation in the student's "
+          "state.",
+          f"- **Bridge courses (after the user test).** A bridge course ({d.ts(bridge_in_groups(programs))}) cannot "
+          "meet another course's prerequisite, is never pulled in as one, and is not an option of a requirement "
+          "group for a student who has not taken it, in the planner and the analyses. Before, the analyses "
+          "already kept it out of prerequisites but still took it as an option of a group, and the planner had "
+          "no bridge rule.",
+          f"- **Consent of instructor (after the user test).** A {d.n(LEVEL_4000)}-level course whose only prerequisite is "
+          "consent of instructor is treated as needing senior standing as well, in the planner and the "
+          "analyses. This is our assumption, not catalog data (`prereq.analysis.choice.consent_needs_senior`).",
+          "")
     lost = [g for g in gb if g not in ga]
     new = [g for g in ga if g not in gb]
     if lost or new:
@@ -528,7 +584,7 @@ def render(before=BEFORE, after=AFTER, programs_path=Path("data/processed/progra
         return "\n".join(d.lines), d.used
     programs = wrap(json.loads(Path(programs_path).read_text(encoding="utf-8")), str(programs_path))
     if sem_graph is None:
-        sem_graph = json.loads(Path(Q.SEM_GRAPH).read_text(encoding="utf-8"))
+        sem_graph = load_graph(Q.SEM_GRAPH)
     intro(d, B, A, before)
     what_changed(d, B, A, programs)
     simulation(d, B, A)

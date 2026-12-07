@@ -46,7 +46,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
 
-from prereq.analysis.choice import choose_option, extra_units, is_elective, pick_branch, required_courses, units_of
+from prereq.analysis.choice import (CAPSTONE_PAIRS, INF, choose_option, claim_options, extra_units,
+                                    finish_terms, is_elective, load_graph, pick_branch, required_courses,
+                                    sticky_option, units_of)
 from prereq.analysis.dominance import UNSAT, Model, is_retired
 from prereq.analysis.q2s import transition_only
 
@@ -84,7 +86,8 @@ def seasons_of(node):
 class Curriculum:
     """Everything about one major that does not depend on the student."""
 
-    def __init__(self, graph, program, excluded):
+    def __init__(self, graph, program, excluded, forced=None):
+        self.forced = dict(forced or {})        # {group id: option}: an option the student is told to take
         self.byid = {n["id"]: n for n in graph["nodes"]}
         self.out = defaultdict(list)
         for e in graph["edges"]:
@@ -124,12 +127,62 @@ class Curriculum:
 
 
 class State:
-    """CPM for one student at one moment: what is passed, and the current standing level."""
+    """CPM for one student at one moment: what is passed, the current standing level, the season of the
+    next term and the units already earned toward the next standing level. prev: {group key: option}
+    chosen in the student's earlier terms; started: courses attempted but not passed (failed, to retake).
+    Both feed the sticky option rule (choice.sticky_option)."""
 
-    def __init__(self, cur, done, level):
+    def __init__(self, cur, done, level, season="F", summers=False, earned=0, prev=None, started=frozenset()):
         self.cur, self.done, self.level = cur, done, level
+        self.prev, self.started = dict(prev or {}), set(started)
+        self._chosen, self._usable = {}, None
+        self.order = ["SP", "SU", "F"] if summers else ["SP", "F"]
+        self.i0 = self.order.index(season)
+        self.earned = earned
         self.memo = {}
         self._have = None
+        self._finish = None
+
+    def season_at(self, k):
+        """Season of term k, counted from the next term (k = 0)."""
+        return self.order[(self.i0 + k) % len(self.order)]
+
+    def standing_term(self, level):
+        """First term (from the next one) in which the student holds this standing: each fall or spring
+        term earns a full load (FULL_LOAD units), as in simulate_student. Graduate standing never comes."""
+        target = LEVELS.index(level)
+        if target <= self.level:
+            return 0
+        if target >= len(LEVELS) - 1:
+            return INF
+        need, have = (target - self.level) * UNITS_PER_LEVEL - self.earned, 0
+        for k in range(4 * NOMINAL_TERMS):
+            if have >= need:
+                return k
+            if self.season_at(k) != "SU":
+                have += FULL_LOAD
+        return INF
+
+    def finish_fn(self, not_before=None):
+        cur = self.cur
+        return finish_terms(tree=cur.tree, args=self.args, done=self.done, not_before=not_before,
+                            offered=lambda c, k: self.season_at(k) in seasons_of(cur.byid.get(c)),
+                            standing_term=self.standing_term)
+
+    def finish(self, c):
+        """Term (0 = next) in which course c would be finished: offerings and standing, no unit cap."""
+        if self._finish is None:
+            self._finish = self.finish_fn()
+        return self._finish(c)
+
+    def args(self, t):
+        """cur.args for this student: a course the student has done always counts, so a bridge course
+        taken before (a transfer student) meets a prerequisite that lists it."""
+        if t["op"] == "OR":
+            ok = [a for a in t["args"] if self.cur.usable(a) or (a.get("leaf") == "COURSE" and a["code"] in self.done)]
+            if ok:
+                return ok
+        return t["args"]
 
     def steps(self, c):
         if c in self.done:
@@ -148,7 +201,7 @@ class State:
             if t["leaf"] == "STANDING":
                 return max(0, LEVELS.index(t["level"]) - self.level) * 2
             return 0
-        vals = [self.steps_tree(a) for a in self.cur.args(t)]
+        vals = [self.steps_tree(a) for a in self.args(t)]
         return max(vals) if t["op"] == "AND" else min(vals)
 
     def satisfied(self, t):
@@ -158,7 +211,7 @@ class State:
             if t["leaf"] == "STANDING":
                 return self.level >= LEVELS.index(t["level"])
             return True
-        a = self.cur.args(t)
+        a = self.args(t)
         return all(map(self.satisfied, a)) if t["op"] == "AND" else any(map(self.satisfied, a))
 
     def used(self, t, out):
@@ -166,7 +219,7 @@ class State:
             if t["leaf"] == "COURSE":
                 out.add(t["code"])
             return out
-        a = self.cur.args(t)
+        a = self.args(t)
         if t["op"] == "AND":
             for x in a:
                 self.used(x, out)
@@ -180,22 +233,52 @@ class State:
             self._have = set(self.done) | {c for g in self.open_groups() for c in self.chosen(g)}
         return self._have
 
-    def options(self, g):
-        known = [o for o in g["options"] if all(self.cur.catalog(c) or c in self.done for c in o)]
-        return known or g["options"]
+    def usable_options(self, g):
+        """Options of g with no course claimed by an earlier group (choice.claim_options); all options if
+        every one is claimed."""
+        if self._usable is None:
+            self._usable = {}
+            self._usable = claim_options(self.cur.groups, done=self.done, chosen=self._pick)
+        return self._usable.get(id(g)) or g["options"]
+
+    def options(self, g, ok=None):
+        """Options the student can take: catalog courses, and no bridge course (cur.excluded) unless the
+        student has done it; all options if none qualifies."""
+        ok = ok if ok is not None else self.usable_options(g)
+        known = [o for o in ok if all(c in self.done or (self.cur.catalog(c) and c not in self.cur.excluded)
+                                      for c in o)]
+        return known or ok
+
+    def _pick(self, g, ok):
+        key = group_key(g)
+        if key not in self._chosen:
+            cur = self.cur
+            if g.get("id") in cur.forced:
+                self._chosen[key] = cur.forced[g["id"]]
+            else:
+                self._chosen[key] = sticky_option(
+                    self.options(g, ok),
+                    extra=lambda o: extra_units(o, tree=cur.tree, args=self.args, catalog=cur.catalog,
+                                                units=lambda c: units_of(cur.byid.get(c)),
+                                                free=lambda c: c in cur.required or c in self.done),
+                    finish=lambda o: max(self.finish(c) for c in o),
+                    started=lambda o: any(c in self.done or c in self.started for c in o),
+                    previous=self.prev.get(key))
+        return self._chosen[key]
 
     def chosen(self, g):
-        """The web planner's rule: fewest extra prerequisite units, then fewest terms, then catalog order."""
-        cur = self.cur
-        return choose_option(
-            self.options(g),
-            extra=lambda o: extra_units(o, tree=cur.tree, args=cur.args, catalog=cur.catalog,
-                                        units=lambda c: units_of(cur.byid.get(c)),
-                                        free=lambda c: c in cur.required or c in self.done),
-            terms=lambda o: max(self.steps(c) for c in o))
+        """The web planner's rule (ruleOption): fewest extra prerequisite units, then the earliest
+        finishing term (offerings and standing), then catalog order; made sticky by choice.sticky_option.
+        A forced option (sensitivity runs) wins."""
+        return self._pick(g, self.usable_options(g))
+
+    def choices(self):
+        """{group key: option} for every open group: what the student keeps for the next term."""
+        return {group_key(g): self.chosen(g) for g in self.open_groups()}
 
     def open_groups(self):
-        return [g for g in self.cur.groups if not any(all(c in self.done for c in o) for o in g["options"])]
+        return [g for g in self.cur.groups
+                if not any(all(c in self.done for c in o) for o in self.usable_options(g))]
 
     def plan(self):
         """Chosen option of every open group, plus prerequisites they still need."""
@@ -213,6 +296,25 @@ class State:
                     stack.append(p)
         return plan
 
+    def hold_back(self, plan):
+        """First courses of a two-course capstone (CAPSTONE_PAIRS) to keep out of the next term: the
+        student waits so that the first course comes in the term right before the second (or the latest
+        term it is offered before it), when waiting does not move the second course or the finish of
+        the plan later. Our planning preference, not a catalog rule."""
+        hold = set()
+        for a, b in CAPSTONE_PAIRS:
+            if a not in plan or b not in plan or self.finish(a) != 0:
+                continue
+            fb = self.finish(b)
+            later = [k for k in range(1, fb) if self.season_at(k) in seasons_of(self.cur.byid.get(a))] if fb != INF else []
+            if not later:
+                continue
+            grad = max(self.finish(c) for c in plan)
+            f2 = self.finish_fn({a: later[-1]})
+            if f2(b) <= fb and max(f2(c) for c in plan) <= grad:
+                hold.add(a)
+        return hold
+
     def floats(self, plan):
         total = max([self.steps(c) for c in plan] or [0])
         memo = {}
@@ -229,6 +331,10 @@ class State:
             return v
 
         return total, {c: latest(c) - self.steps(c) for c in plan}
+
+
+def group_key(g):
+    return g.get("id") or g["label"]
 
 
 def critical_set(cur):
@@ -257,19 +363,23 @@ def simulate_student(cur, crit, rates, rng, opts, writer, sid, states=None):
     term (courses passed, failed and not yet retaken, standing level) is appended to it; the random
     draws are the same either way."""
     ability = rng.gauss(0, opts["ability_sd"])
-    done, failed_open, attempts = set(), set(), Counter()
+    done, failed_open, attempts, prev, switches = set(), set(), Counter(), {}, Counter()
     level, earned, used_terms = 0, 0, 0
     seasons = ["SP", "SU", "F"] if opts["summers"] else ["SP", "F"]
     season_i = seasons.index("F") if "F" in seasons else 0
     rows = []
     total_units, gp_sum, gp_units, n_pass, n_fail, failed_units, last_load = 0, 0.0, 0, 0, 0, 0, 0
     while used_terms < MAX_TERMS:
-        state = State(cur, done, level)
+        season = seasons[season_i]
+        state = State(cur, done, level, season, opts["summers"], earned, prev, failed_open)
         if not state.open_groups():
             break
+        now = state.choices()
+        switches.update(k for k, o in now.items() if k in prev and prev[k] != o)
+        prev = {**prev, **now}                      # the choice sticks (choice.sticky_option)
         if states is not None:
-            states.append({"done": set(done), "failed_open": set(failed_open), "level": level})
-        season = seasons[season_i]
+            states.append({"done": set(done), "failed_open": set(failed_open), "level": level,
+                           "season": season, "earned": earned, "prev": dict(prev)})
         season_i = (season_i + 1) % len(seasons)
         plan = state.plan()
         total, fl = state.floats(plan)
@@ -293,7 +403,8 @@ def simulate_student(cur, crit, rates, rng, opts, writer, sid, states=None):
         }
         cap = opts["cap"] if season != "SU" else opts["cap"] // 2
         ready = [c for c in plan if cur.catalog(c) or cur.tree(c) is None]
-        ready = [c for c in ready if season in seasons_of(cur.byid.get(c))
+        hold = state.hold_back(plan)
+        ready = [c for c in ready if season in seasons_of(cur.byid.get(c)) and c not in hold
                  and (not cur.tree(c) or state.satisfied(cur.tree(c)))]
         ready.sort(key=lambda c: (fl.get(c, 99), len(seasons_of(cur.byid.get(c))),
                                   -len(cur.out[c]), c))
@@ -339,7 +450,7 @@ def simulate_student(cur, crit, rates, rng, opts, writer, sid, states=None):
         if writer:
             writer.writerow(r)
     return {"terms": terms, "failed": [c for c, k in attempts.items() if k > 1 or c in failed_open],
-            "rows": rows}
+            "rows": rows, "switches": dict(switches)}
 
 
 def auc(scores, labels):
@@ -358,9 +469,9 @@ def auc(scores, labels):
     return round(wins / (len(pos) * len(neg)), 3)
 
 
-def run_major(graph, key, program, rates, opts, write_features=True):
+def run_major(graph, key, program, rates, opts, write_features=True, forced=None):
     excluded = transition_only(graph)
-    cur = Curriculum(graph, program, excluded)
+    cur = Curriculum(graph, program, excluded, forced)
     crit = critical_set(cur)
     rng = random.Random(f"{opts['seed']}-{key}-{opts['base_pass']}")
     writer, fh = None, None
@@ -418,6 +529,10 @@ def run_major(graph, key, program, rates, opts, write_features=True):
                                             for r in results).items(), key=lambda kv: str(kv[0]).zfill(3))),
         "critical_courses": sorted(crit),
         "riskiest_failures": risky[:8],
+        # How often a student's option in a choose-one group changed from one term to the next.
+        "option_switches": {g: {"students": sum(1 for r in results if r["switches"].get(g)),
+                                "max": max(r["switches"].get(g, 0) for r in results)}
+                            for g in sorted({g for r in results for g in r["switches"]})},
         "feature_auc_term3": aucs,
         "feature_auc_by_term": by_term,
     }
@@ -447,7 +562,29 @@ def early_warning(res):
                                  if (r["feature_auc_term3"]["dominator_depth"] or 0) >= WEAK_AUC]}
 
 
-def write_report(res, sens, opts):
+# Sensitivity of time to degree to the senior project a Computer Science student takes: the same cohort with
+# each of these options of the senior-project group forced (the student takes it whatever the rule says).
+SENIOR_SENSITIVITY = ("CS", "Senior Project", [["CSC 4160", "CSC 4161"], ["CSC 4460"], ["CSC 4461"]])
+
+
+def senior_project_sensitivity(graph, programs, rates, opts):
+    key, label, forced_options = SENIOR_SENSITIVITY
+    program = programs[key]
+    g = next(g for g in program["groups"] if g["label"] == label and g["kind"] == "choose")
+    cur = Curriculum(graph, program, transition_only(graph))
+    rule = State(cur, set(), 0, "F", opts["summers"]).chosen(g)
+    rows = []
+    for o in forced_options:
+        if o not in g["options"]:
+            raise ValueError(f"{o} is not an option of {g['id']}")
+        r = run_major(graph, key, program, rates, opts, write_features=False, forced={g["id"]: o})
+        rows.append({"option": o, "rule_choice": o == rule,
+                     **{k: r[k] for k in ("deterministic_terms", "mean_terms", "on_time", "within_10", "not_finished")}})
+    return {"major": key, "name": program["name"], "group": g["id"], "label": g["label"], "rule_choice": rule,
+            "options": rows}
+
+
+def write_report(res, sens, opts, sp=None):
     L = ["# Trajectory simulation and structural features", "",
          f"Generated by `prereq.analysis.simulate`. Cohort of {opts['cohort']} students per major, starting from "
          f"zero in fall, general curriculum. Pass rate {opts['base_pass']:.2f} for every course (no grade data; "
@@ -480,6 +617,23 @@ def write_report(res, sens, opts):
           "| Pass rate | Mean (semesters) | On time | Within 10 |", "|---|---|---|---|"]
     for p, r in sens.items():
         L.append(f"| {p:.2f} | {r['mean_terms']} | {r['on_time']:.0%} | {r['within_10']:.0%} |")
+    if sp:
+        L += ["", f"## Sensitivity to the senior project ({sp['name']})", "",
+              f"The same cohort with each option of {sp['group']} \"{sp['label']}\" forced. The option rule picks "
+              f"{' + '.join(sp['rule_choice'])} for a student starting in fall; the CSC 4160 + CSC 4161 pair is kept "
+              "in consecutive terms when that does not delay graduation (our planning preference).", "",
+              "| Option | Rule's choice | Everyone passes | Mean (semesters) | On time (<= 8) | Within 10 |",
+              "|---|---|---|---|---|---|"]
+        for r in sp["options"]:
+            L.append(f"| {' + '.join(r['option'])} | {'yes' if r['rule_choice'] else 'no'} | {r['deterministic_terms']} | "
+                     f"{r['mean_terms']} | {r['on_time']:.0%} | {r['within_10']:.0%} |")
+    L += ["", "## Option switches", "",
+          "Students whose option in a choose-one group changed from one term to the next (the sticky rule allows "
+          "a change when a course of another option is passed or failed, or when the rule's pick finishes at "
+          "least two terms earlier), and the most changes for one student.", "",
+          "| Major | Group | Students | Most changes |", "|---|---|---|---|"]
+    rows = [(r["name"], g, v) for r in res.values() for g, v in r["option_switches"].items()]
+    L += [f"| {n} | {g} | {v['students']} | {v['max']} |" for n, g, v in rows] or ["| none | | | |"]
     zero = [r for r in res.values() if r["deterministic_terms"] == NOMINAL_TERMS and r["on_time"] < 0.25]
     slack = [r for r in res.values() if r["on_time"] >= 0.9]
     best = Counter(max(FEATURE_NAMES, key=lambda f: r["feature_auc_term3"][f] or 0) for r in res.values())
@@ -519,6 +673,19 @@ def write_report(res, sens, opts):
           "- Required courses only; GE and electives fill the rest of each term (a term counts as a full load of "
           "up to 15 units toward standing; a failed course earns nothing).",
           "- Students follow the advice of the tool (lowest float first) and never change major or take a term off.",
+          "- In a choose-one group a student takes the option with the fewest extra prerequisite units, then the one "
+          "that would finish earliest given offerings and standing (no unit cap), then the first listed. The choice "
+          "is sticky: an option with a course passed or failed (to retake) wins, and otherwise the option chosen "
+          "the term before is kept unless the rule's pick finishes at least two terms earlier.",
+          "- A bridge course (a title starting \"Bridge\" and a placement-only prerequisite, as `prereq.analysis.q2s.transition_only`) meets no "
+          "prerequisite, is never pulled in and is not an option of a requirement group for a student who has "
+          "not taken it; the simulated students start from zero, so none takes one.",
+          "- A 4000-level course whose only prerequisite is consent of instructor also needs senior standing "
+          "(our assumption; `prereq.analysis.choice.consent_needs_senior`).",
+          "- A course counts toward one requirement group only (the catalog's footnote on the elective lists, "
+          "`data/raw/programs/bs-cs.html:597`).",
+          "- The first course of a two-course capstone waits until the term before the second when that does not "
+          "delay the second course or the end of the plan (our planning preference, not a catalog rule).",
           "- Course offerings follow the catalog's 'Term Typically Offered'; TBD means fall and spring.",
           "- Generated feature tables: `data/processed/features_<MAJOR>.csv`, one row per student-term, "
           "ready for a predictive model."]
@@ -527,7 +694,7 @@ def write_report(res, sens, opts):
 
 
 def main():
-    graph = json.loads(GRAPH.read_text(encoding="utf-8"))
+    graph = load_graph(GRAPH)
     programs = json.loads(PROGRAMS.read_text(encoding="utf-8"))
     rates = json.loads(PASS_RATES.read_text(encoding="utf-8")) if PASS_RATES.exists() else {}
     args = sys.argv[1:]
@@ -547,11 +714,15 @@ def main():
         sens[p] = run_major(graph, sens_key, programs[sens_key], rates,
                             default_opts(cohort=opts["cohort"], base_pass=p), write_features=False)
     print("sensitivity:", {p: (r["mean_terms"], r["on_time"]) for p, r in sens.items()})
+    sp = senior_project_sensitivity(graph, programs, rates, opts) if SENIOR_SENSITIVITY[0] in keys else None
+    if sp:
+        print("senior project:", [(r["option"], r["mean_terms"], r["on_time"], r["deterministic_terms"]) for r in sp["options"]])
 
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps({"options": opts, "results": res,
-                                    "sensitivity": {str(p): r for p, r in sens.items()}}, indent=2), encoding="utf-8")
-    write_report(res, sens, opts)
+                                    "sensitivity": {str(p): r for p, r in sens.items()},
+                                    **({"senior_project_sensitivity": sp} if sp else {})}, indent=2), encoding="utf-8")
+    write_report(res, sens, opts, sp)
     print(f"-> {OUT_JSON}, {OUT_MD}, {FEATURES.format('<MAJOR>')}")
 
 

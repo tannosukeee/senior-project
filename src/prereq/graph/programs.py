@@ -11,6 +11,7 @@ Reads:  data/raw/programs/bs-*.html, data/interim/courses_raw.json
 Writes: data/processed/programs.json
 """
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -46,6 +47,22 @@ def tables_for(soup):
     return chosen
 
 
+def catalog_total(page):
+    """The degree's total from the catalog page: the first "Total Units N" (or "N-M") row of a course
+    list, with the page and line it is on. The web planner and scripts/planner_units.mjs read it here."""
+    lines = (PAGES / page).read_text(encoding="utf-8").split("\n")
+    for i, line in enumerate(lines):
+        m = re.search(r'<tr class="listsum">(.*?)</tr>', line)
+        if not m:
+            continue
+        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group(1)).replace("&#8211;", "-").replace("&ndash;", "-")).strip()
+        t = re.search(r"Total Units (\d+)(?:-(\d+))?", text)
+        if t:
+            return {"text": t.group(0), "min": int(t.group(1)), "max": int(t.group(2) or t.group(1)),
+                    "source": f"{(PAGES / page).as_posix()}:{i + 1}"}
+    return None
+
+
 def main():
     rows = json.loads(COURSES.read_text(encoding="utf-8"))
     build.ALIAS.clear()
@@ -62,7 +79,7 @@ def main():
         for k, g in enumerate(groups):
             g["id"] = f"{key}-g{k}"
         mark_electives(groups)
-        out[key] = {"name": name, "page": page, "groups": groups}
+        out[key] = {"name": name, "page": page, "catalog_total": catalog_total(page), "groups": groups}
         codes = {c for g in groups if g["kind"] != "note" for o in g["options"] for c in o}
         for c in codes:
             if c.split()[0] not in scraped:

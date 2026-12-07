@@ -9,34 +9,208 @@
   "majors": {
     "CS": {
       "name": "Computer Science",
-      "terms": 8,
-      "courses": 26,
-      "units_scheduled": 78,
+      "terms": 7,
+      "courses": 25,
+      "units_scheduled": 72,
       "catalog_total": {
         "text": "Total Units 120",
         "min": 120,
         "max": 120,
         "source": "data/raw/programs/bs-cs.html:593"
       },
+      "per_term": [
+        {
+          "term": "Fall 2027",
+          "units": 16,
+          "room": 0,
+          "courses": [
+            "MATH 1261",
+            "CSC 1001",
+            "CSC 1001L",
+            "PHIL 3323",
+            "CSC 1000",
+            "CSC 1024",
+            "BIO 1111"
+          ]
+        },
+        {
+          "term": "Spring 2028",
+          "units": 16,
+          "room": 0,
+          "courses": [
+            "MATH 1262",
+            "CSC 2001",
+            "CSC 2001L",
+            "CPE 2300",
+            "MATH 1151",
+            "BIO 1112"
+          ]
+        },
+        {
+          "term": "Fall 2028",
+          "units": 14,
+          "room": 2,
+          "courses": [
+            "MATH 2031",
+            "CSC 2050",
+            "CSC 3100",
+            "CSC 3001"
+          ]
+        },
+        {
+          "term": "Spring 2029",
+          "units": 13,
+          "room": 3,
+          "courses": [
+            "CSC 3449",
+            "CSC 3201",
+            "CSC 4553",
+            "STAT 3210"
+          ]
+        },
+        {
+          "term": "Fall 2029",
+          "units": 11,
+          "room": 5,
+          "courses": [
+            "CSC 3300",
+            "WGQS 3350",
+            "CHEM 1120"
+          ]
+        },
+        {
+          "term": "Spring 2030",
+          "units": 0,
+          "room": 16,
+          "courses": []
+        },
+        {
+          "term": "Fall 2030",
+          "units": 2,
+          "room": 14,
+          "courses": [
+            "CSC 4460"
+          ]
+        }
+      ],
+      "choices": {
+        "CS-g13": "CHEM 1120",
+        "CS-g15": "MATH 1261+MATH 1262",
+        "CS-g19": "WGQS 3350",
+        "CS-g20": "BIO 1111+BIO 1112",
+        "CS-g23": "CSC 4460"
+      },
       "share": {
-        "of_min": 0.65,
-        "of_max": 0.65
+        "of_min": 0.6,
+        "of_max": 0.6
       }
     },
     "SE": {
       "name": "Software Engineering",
       "terms": 8,
-      "courses": 28,
-      "units_scheduled": 81,
+      "courses": 27,
+      "units_scheduled": 80,
       "catalog_total": {
         "text": "Total Units 120",
         "min": 120,
         "max": 120,
         "source": "data/raw/programs/bs-se.html:569"
       },
+      "per_term": [
+        {
+          "term": "Fall 2027",
+          "units": 15,
+          "room": 1,
+          "courses": [
+            "CSC 1001",
+            "CSC 1001L",
+            "MATH 1261",
+            "CSC 1000",
+            "CSC 1024",
+            "BIO 1111",
+            "BIO 1112"
+          ]
+        },
+        {
+          "term": "Spring 2028",
+          "units": 14,
+          "room": 2,
+          "courses": [
+            "CSC 2001",
+            "CSC 2001L",
+            "MATH 1262",
+            "MATH 1151",
+            "STAT 3210"
+          ]
+        },
+        {
+          "term": "Fall 2028",
+          "units": 14,
+          "room": 2,
+          "courses": [
+            "CSC 3100",
+            "MATH 2031",
+            "CSC 2050",
+            "CSC 3001"
+          ]
+        },
+        {
+          "term": "Spring 2029",
+          "units": 15,
+          "room": 1,
+          "courses": [
+            "CSC 3449",
+            "CSC 3201",
+            "CSC 3660",
+            "COMS 2217",
+            "PHIL 3323"
+          ]
+        },
+        {
+          "term": "Fall 2029",
+          "units": 14,
+          "room": 2,
+          "courses": [
+            "CSC 3300",
+            "PSY 2201",
+            "WGQS 3350",
+            "CHEM 1120"
+          ]
+        },
+        {
+          "term": "Spring 2030",
+          "units": 0,
+          "room": 16,
+          "courses": []
+        },
+        {
+          "term": "Fall 2030",
+          "units": 4,
+          "room": 12,
+          "courses": [
+            "CSC 4160"
+          ]
+        },
+        {
+          "term": "Spring 2031",
+          "units": 4,
+          "room": 12,
+          "courses": [
+            "CSC 4161"
+          ]
+        }
+      ],
+      "choices": {
+        "SE-g10": "CSC 3660",
+        "SE-g15": "CHEM 1120",
+        "SE-g17": "MATH 1261+MATH 1262",
+        "SE-g21": "COMS 2217",
+        "SE-g23": "WGQS 3350",
+        "SE-g24": "BIO 1111+BIO 1112"
+      },
       "share": {
-        "of_min": 0.675,
-        "of_max": 0.675
+        "of_min": 0.667,
+        "of_max": 0.667
       }
     },
     "CPE": {
@@ -50,6 +224,101 @@
         "max": 128,
         "source": "data/raw/programs/bs-cpe.html:590"
       },
+      "per_term": [
+        {
+          "term": "Fall 2027",
+          "units": 16,
+          "room": 0,
+          "courses": [
+            "CSC 1001",
+            "CSC 1001L",
+            "CPE 2301",
+            "MATH 1261",
+            "PHYS 1141",
+            "CSC 1000",
+            "CSC 1024"
+          ]
+        },
+        {
+          "term": "Spring 2028",
+          "units": 16,
+          "room": 0,
+          "courses": [
+            "CPE 2300",
+            "CSC 2001",
+            "CSC 2001L",
+            "MATH 1262",
+            "PHYS 1143",
+            "EE 3306L"
+          ]
+        },
+        {
+          "term": "Fall 2028",
+          "units": 14,
+          "room": 2,
+          "courses": [
+            "CSC 2050",
+            "CPE 3300",
+            "EE 2211",
+            "EE 2241",
+            "MATH 2031"
+          ]
+        },
+        {
+          "term": "Spring 2029",
+          "units": 15,
+          "room": 1,
+          "courses": [
+            "CPE 3160",
+            "CSC 3201",
+            "CPE 4464",
+            "CSC 4553",
+            "EE 3306"
+          ]
+        },
+        {
+          "term": "Fall 2029",
+          "units": 16,
+          "room": 0,
+          "courses": [
+            "MATH 1151",
+            "STAT 3210",
+            "BIO 1111",
+            "PHIL 3323",
+            "WGQS 3350"
+          ]
+        },
+        {
+          "term": "Spring 2030",
+          "units": 0,
+          "room": 16,
+          "courses": []
+        },
+        {
+          "term": "Fall 2030",
+          "units": 3,
+          "room": 13,
+          "courses": [
+            "CPE 4460"
+          ]
+        },
+        {
+          "term": "Spring 2031",
+          "units": 3,
+          "room": 13,
+          "courses": [
+            "CPE 4461"
+          ]
+        }
+      ],
+      "choices": {
+        "CPE-g14": "BIO 1111",
+        "CPE-g21": "STAT 3210",
+        "CPE-g22": "WGQS 3350",
+        "CPE-g25": "MATH 1151",
+        "CPE-g26": "EE 3306+EE 3306L",
+        "CPE-g27": "CPE 4460+CPE 4461"
+      },
       "share": {
         "of_min": 0.669,
         "of_max": 0.648
@@ -58,17 +327,115 @@
     "EE": {
       "name": "Electrical Engineering",
       "terms": 8,
-      "courses": 40,
-      "units_scheduled": 93,
+      "courses": 36,
+      "units_scheduled": 83,
       "catalog_total": {
         "text": "Total Units 128",
         "min": 128,
         "max": 128,
         "source": "data/raw/programs/bs-ee.html:576"
       },
+      "per_term": [
+        {
+          "term": "Fall 2027",
+          "units": 16,
+          "room": 0,
+          "courses": [
+            "MATH 1261",
+            "PHYS 1141",
+            "CSC 1001",
+            "CSC 1001L",
+            "CPE 2301",
+            "EE 3306L",
+            "EE 1111",
+            "EE 1111L"
+          ]
+        },
+        {
+          "term": "Spring 2028",
+          "units": 16,
+          "room": 0,
+          "courses": [
+            "MATH 1262",
+            "PHYS 1143",
+            "CPE 2300",
+            "BIO 2213",
+            "EE 3255L",
+            "EE 3308L"
+          ]
+        },
+        {
+          "term": "Fall 2028",
+          "units": 13,
+          "room": 3,
+          "courses": [
+            "EE 2211",
+            "MATH 2263",
+            "MATH 2341",
+            "EE 2241",
+            "EE 3335L",
+            "EE 4314L"
+          ]
+        },
+        {
+          "term": "Spring 2029",
+          "units": 13,
+          "room": 3,
+          "courses": [
+            "EE 2328",
+            "EE 3306",
+            "EE 2212",
+            "EE 3335"
+          ]
+        },
+        {
+          "term": "Fall 2029",
+          "units": 14,
+          "room": 2,
+          "courses": [
+            "EE 3302",
+            "EE 3302L",
+            "EE 3308",
+            "EE 3329",
+            "EE 4314"
+          ]
+        },
+        {
+          "term": "Spring 2030",
+          "units": 6,
+          "room": 10,
+          "courses": [
+            "STAT 3310",
+            "EE 3255"
+          ]
+        },
+        {
+          "term": "Fall 2030",
+          "units": 3,
+          "room": 13,
+          "courses": [
+            "EE 4461",
+            "EE 4463",
+            "EE 4459"
+          ]
+        },
+        {
+          "term": "Spring 2031",
+          "units": 2,
+          "room": 14,
+          "courses": [
+            "EE 4462",
+            "EE 4464"
+          ]
+        }
+      ],
+      "choices": {
+        "EE-g14": "EE 4463",
+        "EE-g15": "EE 4464"
+      },
       "share": {
-        "of_min": 0.727,
-        "of_max": 0.727
+        "of_min": 0.648,
+        "of_max": 0.648
       }
     },
     "ME": {
@@ -82,6 +449,101 @@
         "max": 129,
         "source": "data/raw/programs/bs-me.html:580"
       },
+      "per_term": [
+        {
+          "term": "Fall 2027",
+          "units": 16,
+          "room": 0,
+          "courses": [
+            "MATH 1261",
+            "PHYS 1141",
+            "CHEM 1120",
+            "ME 1148",
+            "ME 2240",
+            "ME 1125"
+          ]
+        },
+        {
+          "term": "Spring 2028",
+          "units": 16,
+          "room": 0,
+          "courses": [
+            "MATH 1262",
+            "MATE 1220",
+            "ME 3236",
+            "IME 1143",
+            "ME 2248",
+            "PHYS 1143"
+          ]
+        },
+        {
+          "term": "Fall 2028",
+          "units": 16,
+          "room": 0,
+          "courses": [
+            "ENGR 2211",
+            "MATH 2341",
+            "MATH 2263",
+            "EE 2115",
+            "EE 2115L",
+            "ME 3342"
+          ]
+        },
+        {
+          "term": "Spring 2029",
+          "units": 15,
+          "room": 1,
+          "courses": [
+            "ME 2212",
+            "ME 3328",
+            "ME 3302",
+            "BIO 1111",
+            "IME 1141",
+            "MATE 1215"
+          ]
+        },
+        {
+          "term": "Fall 2029",
+          "units": 13,
+          "room": 3,
+          "courses": [
+            "ME 3329",
+            "ME 3234",
+            "ME 3341",
+            "ME 3317"
+          ]
+        },
+        {
+          "term": "Spring 2030",
+          "units": 7,
+          "room": 9,
+          "courses": [
+            "ME 3343",
+            "ME 4417"
+          ]
+        },
+        {
+          "term": "Fall 2030",
+          "units": 5,
+          "room": 11,
+          "courses": [
+            "ME 4460",
+            "ME 4440"
+          ]
+        },
+        {
+          "term": "Spring 2031",
+          "units": 2,
+          "room": 14,
+          "courses": [
+            "ME 4461"
+          ]
+        }
+      ],
+      "choices": {
+        "ME-g14": "BIO 1111",
+        "ME-g18": "IME 1141"
+      },
       "share": {
         "of_min": 0.703,
         "of_max": 0.698
@@ -90,49 +552,249 @@
     "MATH": {
       "name": "Mathematics",
       "terms": 6,
-      "courses": 22,
-      "units_scheduled": 64,
+      "courses": 19,
+      "units_scheduled": 57,
       "catalog_total": {
         "text": "Total Units 120",
         "min": 120,
         "max": 120,
         "source": "data/raw/programs/bs-math.html:569"
       },
+      "per_term": [
+        {
+          "term": "Fall 2027",
+          "units": 15,
+          "room": 1,
+          "courses": [
+            "MATH 1261",
+            "CSC 1001",
+            "CSC 1001L",
+            "STAT 1510",
+            "PHYS 1141"
+          ]
+        },
+        {
+          "term": "Spring 2028",
+          "units": 11,
+          "room": 5,
+          "courses": [
+            "MATH 1262",
+            "MATH 1151",
+            "CSC 2001",
+            "CSC 2001L"
+          ]
+        },
+        {
+          "term": "Fall 2028",
+          "units": 13,
+          "room": 3,
+          "courses": [
+            "MATH 2031",
+            "MATH 3051",
+            "MATH 2001",
+            "MATH 2343",
+            "MATH 2263"
+          ]
+        },
+        {
+          "term": "Spring 2029",
+          "units": 4,
+          "room": 12,
+          "courses": [
+            "MATH 3152"
+          ]
+        },
+        {
+          "term": "Fall 2029",
+          "units": 8,
+          "room": 8,
+          "courses": [
+            "MATH 4201",
+            "MATH 4264"
+          ]
+        },
+        {
+          "term": "Spring 2030",
+          "units": 6,
+          "room": 10,
+          "courses": [
+            "MATH 4202",
+            "MATH 4463"
+          ]
+        }
+      ],
+      "choices": {
+        "MATH-g2": "MATH 1262",
+        "MATH-g7": "MATH 3051",
+        "MATH-g11": "MATH 4202",
+        "MATH-g12": "MATH 4463",
+        "MATH-g16": "CSC 2001+CSC 2001L"
+      },
       "share": {
-        "of_min": 0.533,
-        "of_max": 0.533
+        "of_min": 0.475,
+        "of_max": 0.475
       }
     },
     "STAT": {
       "name": "Statistics",
-      "terms": 5,
-      "courses": 20,
-      "units_scheduled": 63,
+      "terms": 4,
+      "courses": 19,
+      "units_scheduled": 60,
       "catalog_total": {
         "text": "Total Units 120",
         "min": 120,
         "max": 120,
         "source": "data/raw/programs/bs-stat.html:569"
       },
+      "per_term": [
+        {
+          "term": "Fall 2027",
+          "units": 14,
+          "room": 2,
+          "courses": [
+            "MATH 1264",
+            "CSC 1001",
+            "CSC 1001L",
+            "STAT 1000",
+            "STAT 3520"
+          ]
+        },
+        {
+          "term": "Spring 2028",
+          "units": 14,
+          "room": 2,
+          "courses": [
+            "STAT 2610",
+            "STAT 1810",
+            "MATH 1151",
+            "STAT 4366"
+          ]
+        },
+        {
+          "term": "Fall 2028",
+          "units": 16,
+          "room": 0,
+          "courses": [
+            "STAT 4610",
+            "STAT 3530",
+            "STAT 3820",
+            "STAT 3540",
+            "STAT 4460"
+          ]
+        },
+        {
+          "term": "Spring 2029",
+          "units": 16,
+          "room": 0,
+          "courses": [
+            "STAT 4620",
+            "STAT 3800",
+            "MATH 1265",
+            "STAT 1510",
+            "STAT 4790"
+          ]
+        }
+      ],
+      "choices": {
+        "STAT-g8": "STAT 3800",
+        "STAT-g13": "STAT 4790"
+      },
       "share": {
-        "of_min": 0.525,
-        "of_max": 0.525
+        "of_min": 0.5,
+        "of_max": 0.5
       }
     },
     "PHYS": {
       "name": "Physics",
       "terms": 7,
-      "courses": 23,
-      "units_scheduled": 68,
+      "courses": 22,
+      "units_scheduled": 64,
       "catalog_total": {
         "text": "Total Units 120",
         "min": 120,
         "max": 120,
         "source": "data/raw/programs/bs-phys.html:569"
       },
+      "per_term": [
+        {
+          "term": "Fall 2027",
+          "units": 13,
+          "room": 3,
+          "courses": [
+            "MATH 1261",
+            "PHYS 1141",
+            "CSC 1001",
+            "CSC 1001L",
+            "PHYS 1100"
+          ]
+        },
+        {
+          "term": "Spring 2028",
+          "units": 12,
+          "room": 4,
+          "courses": [
+            "MATH 1262",
+            "PHYS 1143",
+            "CHEM 1120"
+          ]
+        },
+        {
+          "term": "Fall 2028",
+          "units": 11,
+          "room": 5,
+          "courses": [
+            "MATH 2263",
+            "PHYS 3316",
+            "MATH 2341"
+          ]
+        },
+        {
+          "term": "Spring 2029",
+          "units": 4,
+          "room": 12,
+          "courses": [
+            "PHYS 2211"
+          ]
+        },
+        {
+          "term": "Fall 2029",
+          "units": 10,
+          "room": 6,
+          "courses": [
+            "PHYS 3320",
+            "PHYS 3305",
+            "PHYS 3301"
+          ]
+        },
+        {
+          "term": "Spring 2030",
+          "units": 12,
+          "room": 4,
+          "courses": [
+            "PHYS 3339",
+            "PHYS 3340",
+            "PHYS 4405",
+            "PHYS 4408",
+            "PHYS 3323"
+          ]
+        },
+        {
+          "term": "Fall 2030",
+          "units": 2,
+          "room": 14,
+          "courses": [
+            "PHYS 4461",
+            "PHYS 3341"
+          ]
+        }
+      ],
+      "choices": {
+        "PHYS-g13": "PHYS 4461",
+        "PHYS-g15": "PHYS 3323"
+      },
       "share": {
-        "of_min": 0.567,
-        "of_max": 0.567
+        "of_min": 0.533,
+        "of_max": 0.533
       }
     }
   }

@@ -63,6 +63,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostin
 from sklearn.metrics import brier_score_loss, mean_absolute_error, roc_auc_score
 from sklearn.model_selection import train_test_split
 
+from prereq.analysis.choice import load_graph
 from prereq.analysis.predict import SEED, folds_for, models
 from prereq.analysis.q2s import transition_only
 from prereq.analysis.simulate import (FEATURE_NAMES, GRAPH, MAX_TERMS, NOMINAL_TERMS, PASS_RATES, PROGRAMS,
@@ -308,7 +309,7 @@ def conclusion(comps):
 
 
 def run(snapshot):
-    graph = json.loads(GRAPH.read_text(encoding="utf-8"))
+    graph = load_graph(GRAPH)
     programs = json.loads(PROGRAMS.read_text(encoding="utf-8"))
     rates = json.loads(PASS_RATES.read_text(encoding="utf-8")) if PASS_RATES.exists() else {}
     torch.set_num_threads(max(1, torch.get_num_threads()))

@@ -1,7 +1,7 @@
 {
   "snapshot": 5,
-  "students": 7963,
-  "late_rate": 0.496,
+  "students": 7708,
+  "late_rate": 0.51,
   "majors": [
     "CS",
     "SE",
@@ -13,236 +13,236 @@
     "PHYS"
   ],
   "late_by_major": {
-    "CS": 0.253,
-    "SE": 0.306,
+    "CS": 0.215,
+    "SE": 0.351,
     "CPE": 0.921,
-    "EE": 0.942,
+    "EE": 0.945,
     "ME": 0.943,
-    "MATH": 0.107,
-    "STAT": 0.031,
-    "PHYS": 0.449
+    "MATH": 0.086,
+    "STAT": 0.035,
+    "PHYS": 0.442
   },
   "results": {
     "linear": {
       "units only": {
         "mae": [
-          0.694,
-          0.105
+          0.704,
+          0.169
         ],
         "rmse": [
-          0.978,
-          0.128
+          0.977,
+          0.237
         ],
         "r2": [
-          0.263,
-          0.06
+          0.272,
+          0.101
         ],
         "auc": [
-          0.856,
-          0.095
+          0.857,
+          0.098
         ],
         "brier": [
-          0.086,
-          0.062
+          0.085,
+          0.065
         ]
       },
       "GPA only": {
         "mae": [
-          0.719,
-          0.104
+          0.722,
+          0.169
         ],
         "rmse": [
           0.994,
-          0.125
+          0.232
         ],
         "r2": [
-          0.239,
-          0.053
+          0.245,
+          0.086
         ],
         "auc": [
-          0.829,
-          0.06
+          0.828,
+          0.068
         ],
         "brier": [
-          0.093,
-          0.06
+          0.092,
+          0.063
         ]
       },
       "tabular": {
         "mae": [
-          0.658,
-          0.08
+          0.67,
+          0.161
         ],
         "rmse": [
-          0.935,
-          0.104
+          0.934,
+          0.225
         ],
         "r2": [
-          0.323,
-          0.062
+          0.333,
+          0.101
         ],
         "auc": [
-          0.869,
-          0.092
+          0.867,
+          0.096
         ],
         "brier": [
-          0.082,
-          0.063
+          0.081,
+          0.066
         ]
       },
       "structure only": {
         "mae": [
-          0.696,
-          0.08
+          0.693,
+          0.184
         ],
         "rmse": [
-          0.96,
-          0.107
+          0.948,
+          0.234
         ],
         "r2": [
-          0.272,
-          0.141
+          0.301,
+          0.146
         ],
         "auc": [
           0.833,
-          0.116
+          0.124
         ],
         "brier": [
-          0.092,
-          0.074
+          0.09,
+          0.075
         ]
       },
       "tabular + structure": {
         "mae": [
-          0.632,
-          0.07
+          0.64,
+          0.158
         ],
         "rmse": [
-          0.906,
-          0.097
+          0.899,
+          0.214
         ],
         "r2": [
-          0.354,
-          0.109
+          0.374,
+          0.12
         ],
         "auc": [
-          0.873,
-          0.091
+          0.874,
+          0.093
         ],
         "brier": [
           0.081,
-          0.063
+          0.066
         ]
       }
     },
     "boosted trees": {
       "units only": {
         "mae": [
-          0.689,
-          0.1
+          0.7,
+          0.18
         ],
         "rmse": [
-          0.973,
-          0.136
+          0.97,
+          0.245
         ],
         "r2": [
-          0.272,
-          0.062
+          0.285,
+          0.109
         ],
         "auc": [
-          0.844,
-          0.105
+          0.84,
+          0.114
         ],
         "brier": [
-          0.085,
-          0.064
+          0.084,
+          0.067
         ]
       },
       "GPA only": {
         "mae": [
-          0.726,
-          0.116
+          0.747,
+          0.182
         ],
         "rmse": [
-          1.026,
-          0.135
+          1.033,
+          0.247
         ],
         "r2": [
-          0.188,
-          0.061
+          0.185,
+          0.099
         ],
         "auc": [
-          0.793,
-          0.069
+          0.78,
+          0.096
         ],
         "brier": [
-          0.104,
-          0.067
+          0.103,
+          0.069
         ]
       },
       "tabular": {
         "mae": [
-          0.677,
-          0.08
+          0.691,
+          0.174
         ],
         "rmse": [
-          0.986,
-          0.11
+          0.985,
+          0.24
         ],
         "r2": [
-          0.24,
-          0.106
+          0.251,
+          0.145
         ],
         "auc": [
-          0.829,
-          0.124
+          0.832,
+          0.128
         ],
         "brier": [
-          0.097,
-          0.074
+          0.095,
+          0.075
         ]
       },
       "structure only": {
         "mae": [
-          0.691,
-          0.078
+          0.69,
+          0.183
         ],
         "rmse": [
-          0.956,
-          0.1
+          0.94,
+          0.228
         ],
         "r2": [
-          0.276,
-          0.14
+          0.312,
+          0.139
         ],
         "auc": [
-          0.834,
-          0.117
+          0.84,
+          0.115
         ],
         "brier": [
-          0.091,
-          0.073
+          0.089,
+          0.074
         ]
       },
       "tabular + structure": {
         "mae": [
-          0.664,
-          0.086
+          0.671,
+          0.177
         ],
         "rmse": [
-          0.967,
-          0.111
+          0.965,
+          0.237
         ],
         "r2": [
-          0.262,
-          0.132
+          0.278,
+          0.146
         ],
         "auc": [
           0.836,
-          0.118
+          0.124
         ],
         "brier": [
-          0.098,
+          0.096,
           0.076
         ]
       }
@@ -253,84 +253,84 @@
       "full - remaining_float": {
         "auc_change": [
           0.0,
-          0.003,
-          10,
+          0.006,
+          13,
           40
         ],
         "mae_change": [
-          -0.0,
-          0.001,
-          27,
+          -0.001,
+          0.003,
+          25,
           40
         ]
       },
       "tabular + remaining_float": {
         "auc_change": [
-          0.005,
-          0.013,
-          14,
+          0.008,
+          0.028,
+          13,
           40
         ],
         "mae_change": [
-          -0.025,
-          0.063,
-          25,
+          -0.027,
+          0.062,
+          24,
           40
         ]
       },
       "full - critical_done_frac": {
         "auc_change": [
-          0.0,
-          0.004,
-          12,
+          -0.001,
+          0.007,
+          11,
           40
         ],
         "mae_change": [
-          0.001,
-          0.006,
-          21,
+          0.003,
+          0.008,
+          14,
           40
         ]
       },
       "tabular + critical_done_frac": {
         "auc_change": [
-          0.004,
-          0.015,
-          12,
+          0.008,
+          0.023,
+          17,
           40
         ],
         "mae_change": [
-          -0.026,
+          -0.03,
           0.063,
-          16,
+          23,
           40
         ]
       },
       "full - dominator_depth": {
         "auc_change": [
           -0.0,
-          0.004,
-          12,
+          0.007,
+          9,
           40
         ],
         "mae_change": [
-          0.0,
-          0.005,
-          20,
+          -0.0,
+          0.007,
+          15,
           40
         ]
       },
       "tabular + dominator_depth": {
         "auc_change": [
-          -0.001,
+          0.001,
           0.005,
-          12,
+          13,
           40
         ],
         "mae_change": [
-          -0.004,
-          0.011,
-          24,
+          -0.003,
+          0.01,
+          27,
           40
         ]
       },
@@ -338,25 +338,25 @@
         "auc_change": [
           0.001,
           0.003,
-          15,
+          16,
           40
         ],
         "mae_change": [
           -0.0,
-          0.006,
-          23,
+          0.004,
+          19,
           40
         ]
       },
       "tabular + blocked_downstream": {
         "auc_change": [
           0.0,
-          0.009,
-          10,
+          0.01,
+          12,
           40
         ],
         "mae_change": [
-          -0.003,
+          -0.002,
           0.008,
           27,
           40
@@ -366,112 +366,112 @@
     "boosted trees": {
       "full - remaining_float": {
         "auc_change": [
-          0.001,
-          0.006,
-          3,
+          0.002,
+          0.01,
+          4,
           40
         ],
         "mae_change": [
           0.001,
-          0.004,
-          0,
+          0.006,
+          1,
           40
         ]
       },
       "tabular + remaining_float": {
         "auc_change": [
-          0.008,
-          0.019,
-          10,
+          0.007,
+          0.016,
+          9,
           40
         ],
         "mae_change": [
-          -0.012,
-          0.029,
-          8,
+          -0.013,
+          0.027,
+          9,
           40
         ]
       },
       "full - critical_done_frac": {
         "auc_change": [
-          0.002,
-          0.01,
-          12,
+          -0.001,
+          0.009,
+          11,
           40
         ],
         "mae_change": [
-          0.003,
-          0.013,
-          18,
+          0.007,
+          0.02,
+          17,
           40
         ]
       },
       "tabular + critical_done_frac": {
         "auc_change": [
           0.005,
-          0.017,
-          15,
+          0.022,
+          11,
           40
         ],
         "mae_change": [
-          -0.013,
-          0.032,
-          22,
+          -0.018,
+          0.035,
+          23,
           40
         ]
       },
       "full - dominator_depth": {
         "auc_change": [
-          0.0,
+          -0.0,
           0.004,
-          12,
+          11,
           40
         ],
         "mae_change": [
-          -0.0,
+          0.001,
           0.008,
-          15,
+          16,
           40
         ]
       },
       "tabular + dominator_depth": {
         "auc_change": [
-          -0.0,
+          -0.001,
           0.005,
-          6,
+          11,
           40
         ],
         "mae_change": [
-          0.003,
-          0.008,
-          11,
+          0.002,
+          0.009,
+          14,
           40
         ]
       },
       "full - blocked_downstream": {
         "auc_change": [
-          -0.001,
-          0.009,
-          15,
+          0.0,
+          0.007,
+          12,
           40
         ],
         "mae_change": [
-          0.0,
-          0.009,
+          0.001,
+          0.012,
           18,
           40
         ]
       },
       "tabular + blocked_downstream": {
         "auc_change": [
-          0.005,
-          0.02,
-          16,
+          -0.001,
+          0.01,
+          6,
           40
         ],
         "mae_change": [
           -0.006,
-          0.019,
+          0.018,
           25,
           40
         ]
@@ -481,41 +481,41 @@
   "structure_gain": {
     "linear": {
       "auc": [
-        0.004,
-        0.015,
+        0.007,
+        0.025,
         14,
         40
       ],
       "mae": [
-        -0.027,
-        0.064,
-        25,
+        -0.029,
+        0.061,
+        29,
         40
       ],
       "r2": [
-        0.031,
-        0.061,
-        21,
+        0.041,
+        0.072,
+        29,
         40
       ]
     },
     "boosted trees": {
       "auc": [
-        0.006,
-        0.021,
-        17,
+        0.003,
+        0.018,
+        13,
         40
       ],
       "mae": [
-        -0.013,
-        0.035,
-        20,
+        -0.02,
+        0.039,
+        28,
         40
       ],
       "r2": [
-        0.022,
-        0.053,
-        23,
+        0.027,
+        0.067,
+        24,
         40
       ]
     }
@@ -523,28 +523,28 @@
   "per_major": {
     "linear": {
       "CS": {
-        "auc_tabular": 0.821,
-        "auc_full": 0.818,
-        "mae_tabular": 0.572,
-        "mae_full": 0.576
+        "auc_tabular": 0.87,
+        "auc_full": 0.87,
+        "mae_tabular": 0.326,
+        "mae_full": 0.324
       },
       "SE": {
-        "auc_tabular": 0.823,
-        "auc_full": 0.822,
-        "mae_tabular": 0.71,
-        "mae_full": 0.712
+        "auc_tabular": 0.768,
+        "auc_full": 0.766,
+        "mae_tabular": 0.906,
+        "mae_full": 0.908
       },
       "CPE": {
         "auc_tabular": 0.974,
         "auc_full": 0.974,
-        "mae_tabular": 0.675,
-        "mae_full": 0.675
+        "mae_tabular": 0.679,
+        "mae_full": 0.676
       },
       "EE": {
-        "auc_tabular": 0.989,
-        "auc_full": 0.989,
-        "mae_tabular": 0.563,
-        "mae_full": 0.56
+        "auc_tabular": 0.986,
+        "auc_full": 0.986,
+        "mae_tabular": 0.622,
+        "mae_full": 0.624
       },
       "ME": {
         "auc_tabular": 0.98,
@@ -553,48 +553,48 @@
         "mae_full": 0.577
       },
       "MATH": {
-        "auc_tabular": 0.851,
-        "auc_full": 0.873,
-        "mae_tabular": 0.774,
-        "mae_full": 0.582
+        "auc_tabular": 0.847,
+        "auc_full": 0.874,
+        "mae_tabular": 0.771,
+        "mae_full": 0.589
       },
       "STAT": {
-        "auc_tabular": 0.769,
-        "auc_full": 0.784,
-        "mae_tabular": 0.63,
-        "mae_full": 0.609
+        "auc_tabular": 0.777,
+        "auc_full": 0.809,
+        "mae_tabular": 0.699,
+        "mae_full": 0.649
       },
       "PHYS": {
-        "auc_tabular": 0.745,
-        "auc_full": 0.742,
-        "mae_tabular": 0.765,
-        "mae_full": 0.763
+        "auc_tabular": 0.735,
+        "auc_full": 0.733,
+        "mae_tabular": 0.778,
+        "mae_full": 0.776
       }
     },
     "boosted trees": {
       "CS": {
-        "auc_tabular": 0.788,
-        "auc_full": 0.792,
-        "mae_tabular": 0.56,
-        "mae_full": 0.575
+        "auc_tabular": 0.838,
+        "auc_full": 0.834,
+        "mae_tabular": 0.319,
+        "mae_full": 0.32
       },
       "SE": {
-        "auc_tabular": 0.755,
-        "auc_full": 0.748,
-        "mae_tabular": 0.751,
-        "mae_full": 0.763
+        "auc_tabular": 0.719,
+        "auc_full": 0.713,
+        "mae_tabular": 0.947,
+        "mae_full": 0.95
       },
       "CPE": {
-        "auc_tabular": 0.968,
-        "auc_full": 0.968,
-        "mae_tabular": 0.691,
-        "mae_full": 0.687
+        "auc_tabular": 0.969,
+        "auc_full": 0.969,
+        "mae_tabular": 0.688,
+        "mae_full": 0.677
       },
       "EE": {
-        "auc_tabular": 0.986,
-        "auc_full": 0.986,
-        "mae_tabular": 0.606,
-        "mae_full": 0.604
+        "auc_tabular": 0.983,
+        "auc_full": 0.983,
+        "mae_tabular": 0.659,
+        "mae_full": 0.654
       },
       "ME": {
         "auc_tabular": 0.981,
@@ -603,28 +603,28 @@
         "mae_full": 0.622
       },
       "MATH": {
-        "auc_tabular": 0.808,
-        "auc_full": 0.823,
-        "mae_tabular": 0.689,
-        "mae_full": 0.605
+        "auc_tabular": 0.831,
+        "auc_full": 0.84,
+        "mae_tabular": 0.681,
+        "mae_full": 0.616
       },
       "STAT": {
-        "auc_tabular": 0.674,
-        "auc_full": 0.718,
-        "mae_tabular": 0.668,
-        "mae_full": 0.62
+        "auc_tabular": 0.652,
+        "auc_full": 0.689,
+        "mae_tabular": 0.747,
+        "mae_full": 0.652
       },
       "PHYS": {
-        "auc_tabular": 0.674,
-        "auc_full": 0.671,
-        "mae_tabular": 0.83,
-        "mae_full": 0.838
+        "auc_tabular": 0.686,
+        "auc_full": 0.675,
+        "mae_tabular": 0.864,
+        "mae_full": 0.88
       }
     }
   },
   "pooled_context_auc": {
-    "major only": 0.896,
+    "major only": 0.897,
     "tabular + major": 0.949,
-    "tabular, no major": 0.849
+    "tabular, no major": 0.855
   }
 }

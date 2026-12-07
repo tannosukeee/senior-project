@@ -44,6 +44,7 @@ from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+from prereq.analysis.choice import load_graph
 from prereq.analysis.predict import FOLDS, SEED, folds_for, load, models
 from prereq.analysis.q2s import transition_only
 from prereq.analysis.simulate import (FEATURE_NAMES, FEATURES, FULL_LOAD, GRAPH, LEVELS, NOMINAL_TERMS,
@@ -178,9 +179,11 @@ class Student:
         self.last_load = last_load
 
 
-def features(cur, crit, st):
-    """The same features the simulator records at the start of a term (see simulate_student)."""
-    s = State(cur, st.done, st.level)
+def features(cur, crit, st, season="F"):
+    """The same features the simulator records at the start of a term (see simulate_student).
+    season: the season of the term about to start (the option rule counts offerings from it)."""
+    s = State(cur, st.done, st.level, season, False, max(0, st.units - UNITS_PER_LEVEL * st.level),
+              started=st.failed_open)      # no earlier choices known: a started option still wins
     plan = s.plan()
     total, fl = s.floats(plan)
     row = {
@@ -198,8 +201,9 @@ def features(cur, crit, st):
 
 def ready_courses(cur, s, plan, fl, season):
     """Courses in the plan that can be taken this season, in the planner's priority order."""
+    hold = s.hold_back(plan)
     ready = [c for c in plan if (cur.catalog(c) or cur.tree(c) is None)
-             and season in seasons_of(cur.byid.get(c))
+             and season in seasons_of(cur.byid.get(c)) and c not in hold
              and (not cur.tree(c) or s.satisfied(cur.tree(c)))]
     ready.sort(key=lambda c: (fl.get(c, 99), len(seasons_of(cur.byid.get(c))), -len(cur.out[c]), c))
     return ready
@@ -227,8 +231,12 @@ def after_term(st, taken, units, cap=UNIT_CAP):
                    earned, st.passed + len(taken), st.failed, st.failed_units, units)
 
 
-def risk(model, cur, crit, st):
-    row, *_ = features(cur, crit, st)
+def other(season):
+    return "SP" if season == "F" else "F"
+
+
+def risk(model, cur, crit, st, season="F"):
+    row, *_ = features(cur, crit, st, season)
     return float(model.predict_proba(np.array([[row[c] for c in RISK_COLS]]))[0, 1])
 
 
@@ -266,14 +274,14 @@ def sentence(c, f, n, p_take, p_skip, lighter=False):
 
 def advise(model, cur, crit, st, season, cap=UNIT_CAP):
     """Recommended load for next term, one sentence per course, most urgent first."""
-    row, s, plan, total, fl = features(cur, crit, st)
+    row, s, plan, total, fl = features(cur, crit, st, season)
     ready = ready_courses(cur, s, plan, fl, season)
     load_, units = fill(cur, ready, cap)
-    p_take = risk(model, cur, crit, after_term(st, load_, units, cap))
+    p_take = risk(model, cur, crit, after_term(st, load_, units, cap), other(season))
     items = []
     for c in load_:
         alt, alt_units = fill(cur, ready, cap, skip={c})
-        p_skip = risk(model, cur, crit, after_term(st, alt, alt_units, cap))
+        p_skip = risk(model, cur, crit, after_term(st, alt, alt_units, cap), other(season))
         n = len(unlocks(cur, c, plan))
         items.append({"course": c, "float": int(fl.get(c, 0)), "unlocks": n,
                       "risk_take": round(p_take, 3), "risk_skip": round(p_skip, 3),
@@ -285,7 +293,7 @@ def advise(model, cur, crit, st, season, cap=UNIT_CAP):
         return d if d >= MATTERS else 0.0          # below MATTERS, fall back to float and dependents
 
     items.sort(key=lambda i: (-urgency(i), i["float"], -i["unlocks"], i["course"]))
-    return {"season": season, "terms_left_min": total, "risk_now": round(risk(model, cur, crit, st), 3),
+    return {"season": season, "terms_left_min": total, "risk_now": round(risk(model, cur, crit, st, season), 3),
             "load_units": units, "items": items}
 
 
@@ -297,7 +305,7 @@ def on_track(cur, crit, terms, cap=UNIT_CAP, fail=()):
     st, season = Student(set()), "F"
     failed_once = set()
     for _ in range(terms):
-        _, s, plan, _, fl = features(cur, crit, st)
+        _, s, plan, _, fl = features(cur, crit, st, season)
         taken, units = fill(cur, ready_courses(cur, s, plan, fl, season), cap)
         bad = [c for c in taken if c in fail and c not in failed_once]
         failed_once |= set(bad)
@@ -420,7 +428,7 @@ def main():
     snapshot = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else SNAPSHOT
     suffix = "" if snapshot == SNAPSHOT else f"_s{snapshot}"
     imp = run_importance(snapshot)
-    graph = json.loads(GRAPH.read_text(encoding="utf-8"))
+    graph = load_graph(GRAPH)
     programs = json.loads(PROGRAMS.read_text(encoding="utf-8"))
     fitted, quality = fit_risk_models(load_all_terms())
     print("risk model CV AUC:", {m: q["cv_auc"] for m, q in quality.items()})

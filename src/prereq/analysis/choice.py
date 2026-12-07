@@ -6,14 +6,30 @@
                    and the student has not done (the option's own units are not counted); an either/or
                    prerequisite costs nothing when a required or done course meets it, else its
                    cheapest branch counts. As extraUnits.
-  choose_option    the option a student takes in a choose-one group: fewest extra units, then fewest
-                   terms; catalog order is the final tie-break (the first listed wins). As chosenOption.
+  choose_option    the option a student takes in a choose-one group: fewest extra units, then the earliest
+                   term in which the option is finished; catalog order is the final tie-break (the first
+                   listed wins). As ruleOption without a stored choice.
+  sticky_option    choose_option made stable from term to term: a started option wins, else the option
+                   chosen before is kept unless the rule's pick finishes at least SWITCH_TERMS (two)
+                   terms earlier. As ruleOption.
+  claim_options    no course counts for two requirement groups (catalog footnote, see the function). As
+                   claimedBefore.
+  finish_terms     the term in which each course would be finished, counted from the student's next term:
+                   prerequisites one term earlier, the class standing reached, and a term in which the
+                   course is offered (the caller says which seasons; TBD counts as F and SP). No unit cap.
+                   As finishTerm.
+  CAPSTONE_PAIRS   two-course senior projects kept in consecutive terms when that does not delay
+                   graduation. Our planning preference, not a catalog rule. As CAPSTONE_PAIRS.
+  load_graph       graph.json with our consent assumption (consent_needs_senior): a 4000-level course
+                   whose only prerequisite is consent of instructor also needs senior standing. As the
+                   consent rule applied to byId.
   pick_branch      the branch of an either/or prerequisite the plan uses: the quickest branch whose
                    courses are all on the plan or done, if there is one, else the quickest. As usedCourses.
 
 The functions take the caller's own tree, usability, catalog and unit lookups, so each analysis keeps
 its rules for which courses a student can use (bridge courses, retired courses, consent).
 """
+import json
 import re
 
 
@@ -61,9 +77,126 @@ def extra_units(opt, *, tree, args, catalog, units, free):
     return sum(units(c) for c in every)
 
 
-def choose_option(options, *, extra, terms):
-    """min() keeps the first of equal keys, so catalog order breaks the last tie."""
-    return min(options, key=lambda o: (extra(o), terms(o)))
+def choose_option(options, *, extra, finish):
+    """finish(o) -> the term index in which option o would be finished. min() keeps the first of equal
+    keys, so catalog order breaks the last tie."""
+    return min(options, key=lambda o: (extra(o), finish(o)))
+
+
+def sticky_option(options, *, extra, finish, started, previous=None):
+    """The option a student keeps in a choose-one group, so advice does not flip from term to term.
+    1. An option with a course done or in progress (started(o)) wins over options with none: the rule
+       picks among the started options only, if there are any.
+    2. Otherwise the option chosen before (previous) is kept unless the rule's pick (choose_option)
+       finishes at least SWITCH_TERMS terms earlier. Two, not one: two options offered in different
+       seasons are a term apart whenever both are ready, and a one-term threshold switched between them
+       every term until the student took one.
+    3. Catalog order stays the last tie-break (inside choose_option). As ruleOption in web/index.html."""
+    cands = [o for o in options if started(o)] or list(options)
+    pick = choose_option(cands, extra=extra, finish=finish)
+    if previous is not None and previous != pick and previous in cands \
+            and not finish(pick) <= finish(previous) - SWITCH_TERMS:
+        return previous
+    return pick
+
+
+SWITCH_TERMS = 2      # as SWITCH_TERMS in web/index.html
+
+# Our assumption, not catalog data: a 4000-level course whose only prerequisite is "consent of instructor"
+# also needs senior standing. The prerequisite tree becomes AND(the consent leaf, senior standing), so the
+# consent stays visible. As the consent rule in web/index.html (applied to byId).
+CONSENT_STANDING = {"leaf": "STANDING", "level": "senior",
+                    "text": "senior standing (our assumption for a 4000-level course whose only prerequisite is consent)"}
+
+
+def consent_only(tree):
+    if not tree:
+        return False
+    if "leaf" in tree:
+        return tree["leaf"] == "CONSENT"
+    return all(consent_only(a) for a in tree["args"])
+
+
+def consent_needs_senior(graph):
+    """Apply the consent assumption to graph (in place). Returns the course codes it changed."""
+    changed = []
+    for n in graph["nodes"]:
+        if n.get("kind") == "catalog" and re.fullmatch(r"[A-Z]+ 4\d{3}", n["id"]) and consent_only(n.get("tree")):
+            n["tree"] = {"op": "AND", "args": [n["tree"], dict(CONSENT_STANDING)]}
+            changed.append(n["id"])
+    return changed
+
+
+def load_graph(path):
+    """A semester graph JSON file with the consent assumption applied: what every analysis plans with."""
+    graph = json.loads(open(path, encoding="utf-8").read())
+    consent_needs_senior(graph)
+    return graph
+
+
+def claim_options(groups, *, done, chosen):
+    """No course counts for two requirement groups. Groups are visited in catalog order; each claims the
+    courses of its first finished option, or else of the option chosen for it (chosen(g, usable)), and a
+    later group can use only options with no claimed course. Source: "Courses used to satisfy any other
+    Major or Support requirement are not allowed to count toward this electives requirement."
+    (data/raw/programs/bs-cs.html:597, footnote 3; the same rule in bs-se.html:569).
+    Returns {id(g): the options g may use}."""
+    claimed, usable = set(), {}
+    for g in groups:
+        ok = [o for o in g["options"] if not claimed & set(o)]
+        usable[id(g)] = ok
+        fin = [o for o in ok if all(c in done for c in o)]
+        claimed |= set(fin[0] if fin else (chosen(g, ok) if ok else ()))
+    return usable
+
+
+# (first, second): the second course's prerequisite names the first (tests/test_choice.py checks graph.json).
+CAPSTONE_PAIRS = [("CSC 4160", "CSC 4161"), ("CSC 4260", "CSC 4261"), ("CPE 4460", "CPE 4461"),
+                  ("ENGR 4460", "ENGR 4461"), ("ENGR 4463", "ENGR 4464"), ("EE 4461", "EE 4462"),
+                  ("ME 4460", "ME 4461"), ("MATH 4461", "MATH 4462"), ("PHYS 4461", "PHYS 4462")]
+
+INF = float("inf")
+
+
+def finish_terms(*, tree, args, offered, standing_term, done=frozenset(), not_before=None, horizon=40):
+    """Returns finish(code): the index of the term (0 = the student's next term) at the end of which the
+    course is finished, -1 if done, inf if it cannot be. tree(code) -> prerequisite tree or None;
+    args(t) -> the usable arguments of an AND/OR node; offered(code, k) -> is it offered in term k;
+    standing_term(level) -> first term index in which that standing is held (inf if never);
+    not_before: {code: earliest term index the course may be taken}. Leaves other than COURSE and
+    STANDING (placement, consent, GE) count as met, as in the planner. No unit limit."""
+    not_before = not_before or {}
+    memo = {}
+
+    def ready(t):
+        if "leaf" in t:
+            if t["leaf"] == "COURSE":
+                f = finish(t["code"])
+                return f + 1
+            if t["leaf"] == "STANDING":
+                return standing_term(t["level"])
+            return 0
+        vals = [ready(a) for a in args(t)]
+        return max(vals) if t["op"] == "AND" else min(vals)
+
+    def finish(code):
+        if code in done:
+            return -1
+        if code in memo:
+            return memo[code]
+        memo[code] = INF                     # guard: a cycle would otherwise recurse forever
+        t = tree(code)
+        r = max(ready(t) if t else 0, not_before.get(code, 0))
+        out = INF
+        if r != INF:
+            for k in range(int(r), int(r) + horizon):
+                if offered(code, k):
+                    out = k
+                    break
+        memo[code] = out
+        return out
+
+    return finish
 
 
 def pick_branch(args, *, used, steps, have):

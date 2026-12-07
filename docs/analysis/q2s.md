@@ -68,11 +68,11 @@ Float = how many terms a required course can slip without delaying graduation (f
 
 | | Quarter | Semester |
 |---|---|---|
-| Courses on the plan | 30 | 26 |
+| Courses on the plan | 30 | 25 |
 | Critical (float 0) | 10 (33%) | 1 (4%) |
-| Median float | 2.0 quarters (0.67 yr) | 3.0 semesters (1.5 yr) |
+| Median float | 2.0 quarters (0.67 yr) | 4 semesters (2.0 yr) |
 
-Histogram (float in terms: courses). Quarter: {0: 10, 1: 2, 2: 4, 3: 5, 6: 9}. Semester: {0: 1, 2: 9, 3: 4, 4: 1, 5: 2, 6: 9}.
+Histogram (float in terms: courses). Quarter: {0: 10, 1: 2, 2: 4, 3: 5, 6: 9}. Semester: {0: 1, 2: 5, 3: 6, 4: 2, 5: 3, 6: 8}.
 
 ## 4. Change in bottleneck ranking (dominance)
 
@@ -115,8 +115,8 @@ On every path to the degree, semester (18): CPE 2300, CSC 1000, CSC 1001, CSC 10
 ## Findings
 
 1. **The sources agree on content and disagree where a mapping is about credit.** Pairwise agreement is 92%, 92% and 100%. Almost every disagreement is one of two kinds. (a) Requirement credit versus course equivalence: the CSC document sends CSC 323 and CSC 325 to CSC 3201 and MATH 244 to MATH 1151 because they satisfy the same requirement, while the Formerly notes say their content became CSC 3203, CSC 3250 and MATH 2341. (b) Three-quarter sequences that became two semester courses (MATH 141, MATH 142, MATH 143, MATH 412, MATH 413, MATH 414, MATH 481, MATH 482, MATH 483). Here even the two official documents disagree: for the CS degree, MATH 141-142-143 together count as MATH 1261-1262, while the MATH department maps 141 and 143 one to one and says MATH 142 has no equivalent.
-2. **The degree got longer, mostly through class standing.** The longest prerequisite chain went from 2.33 to 2.5 years, and the minimum with class standing from 2.33 to 3.5 years. The quarter senior project (CSC 491, CSC 497) had no standing requirement; the CSC senior project options in the semester catalog (CSC 4161, CSC 4460, CSC 4461) require senior standing and take 7 semesters. The semester minimum is set by 'Senior Project' through CSC 4160 & CSC 4161 (7 semesters), the option the plan takes: CSC 4161 requires senior standing.
-3. **Almost all float moved into standing.** In the quarter catalog 33% of the planned courses were critical; in the semester catalog 4% are, and the median float rose from 0.67 to 1.5 years. For a new student the prerequisite chains no longer decide the graduation date; senior standing does.
+2. **The degree got longer, mostly through class standing.** The longest prerequisite chain went from 2.33 to 2.5 years, and the minimum with class standing from 2.33 to 3.5 years. The quarter senior project (CSC 491, CSC 497) had no standing requirement; the CSC senior project options in the semester catalog (CSC 4161, CSC 4460, CSC 4461) require senior standing and take 7 semesters. The semester minimum is set by 'Senior Project' through CSC 4460 (7 semesters), the option the plan takes: CSC 4460 requires senior standing.
+3. **Almost all float moved into standing.** In the quarter catalog 33% of the planned courses were critical; in the semester catalog 4% are, and the median float rose from 0.67 to 2.0 years. For a new student the prerequisite chains no longer decide the graduation date; senior standing does.
 4. **The calculus bottleneck disappeared.** MATH 141/142/143 were on every path to the quarter degree and each blocked 49 to 63 courses; the semester catalog offers two calculus tracks (MATH 1261/1262 or MATH 1264/1265), so neither is a bottleneck any more. The CS core (CSC 101/202 -> CSC 1001/2001) stays at the top, and software engineering became one (CSC 307/308 blocked 0-1 courses; CSC 3100 blocks 12). Rank correlation of bottleneck weight over aligned courses: 0.781.
 
 ## Limitations
