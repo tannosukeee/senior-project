@@ -23,6 +23,7 @@ agree.
 | Bridge course: title starts with "Bridge" and the prerequisite is only a placement (MATH 1263 only). Not usable as a prerequisite, never pulled in, not a group option, unless the student has taken it | `transition_only`, `placement_only` in `src/prereq/analysis/q2s.py`; `State.args`, `State.options` in `simulate.py` | `isBridge` (next to the consent block), `usable`, `isKnown`, `scheduleSet` |
 | A course is never placed before its corequisite (`coreq` tree): a corequisite not done or attempted comes into the same term or the course waits; mutual corequisites land together | `State.with_coreqs` (simulate.py) | `withCoreqs` |
 | "<Name> major" prerequisite: met only for that major; other majors drop the branch | `for_major`, `with_major` | `forMajor` |
+| "Concurrent:" courses on the plan go in one term: a bundle is a connected set of "concurrent" edges (EE 4461 with EE 4463 and EE 4465); it goes only if every member is ready, offered and fits | `bundles`, `concurrent_partner`; used in `simulate_student` via `State.with_coreqs` | `bundles`, `withCoreqs` |
 
 Every analysis reads the graph through `choice.load_graph`, never with `json.load`.
 
@@ -154,6 +155,9 @@ difference, then commit the new file. To compare with an older planner:
 `git show HEAD:web/index.html > /tmp/old.html && node scripts/planner_cases.mjs --index /tmp/old.html --out /tmp/old.json`.
 If a rule changes what the simulation does, rerun the full chain as well. After a change to the requirement
 parser, first rebuild the data: `prereq.graph.programs` (1 s) then `prereq.web.export_programs` (13 min).
+Any change to `web/index.html` or `src/prereq/analysis/*.py` shifts line numbers that
+`docs/report/limitations.md` cites: `tests/test_doc_refs.py` fails with the stale ones (each reference must
+sit next to the identifier it cites, or have its expected text in the test's `TEXT` table).
 The 12 cases are the 10 General Curriculum cases plus a CS Artificial Intelligence and Machine Learning and a
 CPE Embedded Systems freshman (these two record `concentration`).
 
@@ -175,9 +179,6 @@ CPE Embedded Systems freshman (these two record `concentration`).
   course") is not scheduled.
 - GE-area prerequisites count as met; GE courses in subjects with no catalog page (HIST, SOC, ...) are not
   in the course picker.
-- The simulation does not keep "concurrent" lecture-lab pairs (CSC 2001 + CSC 2001L, EE 2115 + EE 2115L) in
-  one term; the planner does (`bundles`). In a 60-student sample per major every CS student took CSC 2001L
-  in a different term from CSC 2001.
 - Floats, the minimum terms and the option rule ignore corequisites; only placement enforces them.
 - OTHER prerequisite texts that are not "<Name> major(s)" still count as met ("English major or minor",
   "one of the following majors: CPE, CSC, ...").
@@ -187,8 +188,8 @@ CPE Embedded Systems freshman (these two record `concentration`).
 1. **Concentrations, what is left.** Done for CS, CPE and ME in the planner (above). Open: EE's two
    concentrations; whether the analyses should run per concentration (they keep the General Curriculum).
 2. **Subjects with no nodes: done** (December 2026, above), and "<Name> major" prerequisites. Open: the
-   quarter-2025 pages of the new subjects, so the quarter picker lists their old codes; bundling "concurrent"
-   pairs in the simulation as the planner does.
+   quarter-2025 pages of the new subjects, so the quarter picker lists their old codes. Bundling "concurrent"
+   courses in the simulation: done (`tests/test_concurrent.py`).
 3. **Quarter to semester mapping from course descriptions:** embed each description and match by k nearest
    neighbours, alongside `src/prereq/graph/official_mapping.py`.
 4. **Technical-elective auto-fill** in the planner: a toggle, off by default, that places elective courses in

@@ -191,6 +191,39 @@ def for_major(tree, major):
                                         "text": "open only to another major (never met in this plan)"}
 
 
+# "Concurrent:" clauses (CSC 2001 "Concurrent: CSC 2001L."): courses joined by a "concurrent" edge, both on the
+# plan, go in one term. Each connected set is a bundle: it goes only if every course in it is ready, offered and
+# fits; a failed course is retaken alone. A connected set, not a pair: EE 4461 ("Concurrent: EE 4463 or EE 4465"),
+# EE 4463 and EE 4465 (each "Concurrent: EE 4461") are one bundle when all three are planned. Same rule as bundles
+# in web/index.html (tests/test_concurrent.py compares the two).
+def concurrent_partner(graph):
+    """The "concurrent" edges as (course, partner) pairs, in graph order."""
+    return [(e["source"], e["target"]) for e in graph["edges"] if e["type"] == "concurrent"]
+
+
+def bundles(plan, partner):
+    """The plan as bundles: each course with every course a chain of "concurrent" edges joins it to on the plan.
+    `plan` is iterated in order (pass it sorted); a bundle lists its courses in that order."""
+    plan = list(plan)
+    links = {c: set() for c in plan}
+    for s, t in partner:
+        if s in links and t in links:
+            links[s].add(t)
+            links[t].add(s)
+    seen, out = set(), []
+    for c in plan:
+        if c in seen:
+            continue
+        comp, stack = {c}, [c]
+        while stack:
+            for d in links[stack.pop()] - comp:
+                comp.add(d)
+                stack.append(d)
+        seen |= comp
+        out.append([x for x in plan if x in comp])
+    return out
+
+
 def with_major(graph, major):
     """A copy of graph with every prerequisite and corequisite tree resolved for `major` (for_major)."""
     nodes = []
