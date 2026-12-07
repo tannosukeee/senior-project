@@ -21,8 +21,8 @@
       "per_term": [
         {
           "term": "Fall 2027",
-          "units": 16,
-          "room": 0,
+          "units": 15,
+          "room": 1,
           "courses": [
             "MATH 1261",
             "CSC 1001",
@@ -30,20 +30,19 @@
             "PHIL 3323",
             "CSC 1000",
             "CSC 1024",
-            "BIO 1111"
+            "BIO 1112"
           ]
         },
         {
           "term": "Spring 2028",
-          "units": 16,
-          "room": 0,
+          "units": 14,
+          "room": 2,
           "courses": [
             "MATH 1262",
             "CSC 2001",
             "CSC 2001L",
             "CPE 2300",
-            "MATH 1151",
-            "BIO 1112"
+            "MATH 1151"
           ]
         },
         {
@@ -59,13 +58,14 @@
         },
         {
           "term": "Spring 2029",
-          "units": 13,
-          "room": 3,
+          "units": 16,
+          "room": 0,
           "courses": [
             "CSC 3449",
             "CSC 3201",
             "CSC 4553",
-            "STAT 3210"
+            "STAT 3210",
+            "BIO 1111"
           ]
         },
         {
@@ -163,7 +163,7 @@
             "CSC 3201",
             "CSC 3660",
             "COMS 2217",
-            "PHIL 3323"
+            "PSY 2201"
           ]
         },
         {
@@ -172,9 +172,9 @@
           "room": 2,
           "courses": [
             "CSC 3300",
-            "PSY 2201",
             "WGQS 3350",
-            "CHEM 1120"
+            "CHEM 1120",
+            "PHIL 3323"
           ]
         },
         {
@@ -281,11 +281,11 @@
           "units": 16,
           "room": 0,
           "courses": [
+            "WGQS 3350",
             "MATH 1151",
             "STAT 3210",
             "BIO 1111",
-            "PHIL 3323",
-            "WGQS 3350"
+            "PHIL 3323"
           ]
         },
         {

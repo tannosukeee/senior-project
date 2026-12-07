@@ -11,5 +11,157 @@
     "url": "https://catalog.calpoly.edu/courses/math/",
     "fetched_at": "2026-09-14",
     "method": "manual browser save"
+  },
+  {
+    "subject": "aero",
+    "url": "https://catalog.calpoly.edu/courses/aero/",
+    "fetched_at": "2026-12-06",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart",
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+  },
+  {
+    "subject": "art",
+    "url": "https://catalog.calpoly.edu/courses/art/",
+    "fetched_at": "2026-12-06",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart",
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+  },
+  {
+    "subject": "bio",
+    "url": "https://catalog.calpoly.edu/courses/bio/",
+    "fetched_at": "2026-12-06",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart",
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+  },
+  {
+    "subject": "bmed",
+    "url": "https://catalog.calpoly.edu/courses/bmed/",
+    "fetched_at": "2026-12-06",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart",
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+  },
+  {
+    "subject": "bot",
+    "url": "https://catalog.calpoly.edu/courses/bot/",
+    "fetched_at": "2026-12-06",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart",
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+  },
+  {
+    "subject": "bus",
+    "url": "https://catalog.calpoly.edu/courses/bus/",
+    "fetched_at": "2026-12-06",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart",
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+  },
+  {
+    "subject": "coms",
+    "url": "https://catalog.calpoly.edu/courses/coms/",
+    "fetched_at": "2026-12-06",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart",
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+  },
+  {
+    "subject": "econ",
+    "url": "https://catalog.calpoly.edu/courses/econ/",
+    "fetched_at": "2026-12-06",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart",
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+  },
+  {
+    "subject": "engl",
+    "url": "https://catalog.calpoly.edu/courses/engl/",
+    "fetched_at": "2026-12-06",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart",
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+  },
+  {
+    "subject": "grc",
+    "url": "https://catalog.calpoly.edu/courses/grc/",
+    "fetched_at": "2026-12-06",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart",
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+  },
+  {
+    "subject": "hlth",
+    "url": "https://catalog.calpoly.edu/courses/hlth/",
+    "fetched_at": "2026-12-06",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart",
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+  },
+  {
+    "subject": "isla",
+    "url": "https://catalog.calpoly.edu/courses/isla/",
+    "fetched_at": "2026-12-06",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart",
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+  },
+  {
+    "subject": "itp",
+    "url": "https://catalog.calpoly.edu/courses/itp/",
+    "fetched_at": "2026-12-06",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart",
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+  },
+  {
+    "subject": "kine",
+    "url": "https://catalog.calpoly.edu/courses/kine/",
+    "fetched_at": "2026-12-06",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart",
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+  },
+  {
+    "subject": "mcro",
+    "url": "https://catalog.calpoly.edu/courses/mcro/",
+    "fetched_at": "2026-12-06",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart",
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+  },
+  {
+    "subject": "msci",
+    "url": "https://catalog.calpoly.edu/courses/msci/",
+    "fetched_at": "2026-12-06",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart",
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+  },
+  {
+    "subject": "phil",
+    "url": "https://catalog.calpoly.edu/courses/phil/",
+    "fetched_at": "2026-12-06",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart",
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+  },
+  {
+    "subject": "psy",
+    "url": "https://catalog.calpoly.edu/courses/psy/",
+    "fetched_at": "2026-12-06",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart",
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+  },
+  {
+    "subject": "wgqs",
+    "url": "https://catalog.calpoly.edu/courses/wgqs/",
+    "fetched_at": "2026-12-06",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart",
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
   }
 ]

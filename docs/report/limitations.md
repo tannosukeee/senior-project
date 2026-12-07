@@ -109,6 +109,42 @@ changed in.
   `gnn.json` are as before (only the measured fit times differ); in the General Curriculum, wherever no
   branch is on the plan, the quickest branch was already the cheapest.
 
+- **Fixed: every requirement course has catalog data (19 subjects scraped in December 2026).** Courses in
+  19 subjects (AERO, ART, BIO, BMED, BOT, BUS, COMS, ECON, ENGL, GRC, HLTH, ISLA, ITP, KINE, MCRO, MSCI, PHIL,
+  PSY, WGQS) were in the 8 majors' requirement groups with no catalog node: no prerequisites, no offering
+  and no units, so the planner flagged them "no prereq data" and they counted as available at once. Their
+  catalog pages are now in `data/raw/semester-2026/<subject>.html` (`MANIFEST.json`: URL, date, HTTP status),
+  read by the same pipeline; `tests/test_new_subjects.py` checks that every course in a requirement group,
+  concentrations included, is a catalog course or a retired code. The planned courses among them are BIO 1111,
+  1112, 1150, 1151, 2213, 2215, 2217, BOT 1121, COMS 2217, COMS 4404, MCRO 2221, PHIL 3323, PSY 2201, PSY 3350,
+  WGQS 3350 and WGQS 3351. What changed for them: WGQS 3350 and 3351 need junior standing
+  (`data/raw/semester-2026/wgqs.html:790`) and WGQS 3351 is offered in spring only; COMS 4404 needs junior
+  standing; MCRO 2221 needs a CHEM course; PSY 3350 needs PSY 2201; units and offerings come from the
+  catalog (BIO 1112 is 1 unit, `bio.html:665`). The planner and the simulation give the same finish term for
+  each (`tests/test_web_planner.py`, `test_new_subject_courses_finish_in_the_same_term_in_the_planner_and_the_simulation`).
+  No planner choice changed and no plan changed length or units (`planner_cases.json`, `planner_units.json`);
+  courses moved between terms. Mathematics, Statistics and Physics results are identical
+  (`simulation.json`, `options_taken.json`, `crossmajor.json`, `planner_cases.json`); the simulation
+  numbers of CS, SE, CPE, EE and ME moved by at most 0.03 terms (mean) and 0.003 (on time): the new
+  prerequisites and units, and the order in which a simulated student takes courses of equal float, which
+  counts the catalog courses that list a course as a prerequisite (`src/prereq/analysis/simulate.py:419`),
+  now nonzero for BIO 1111 and BIO 2213.
+- **GE-area prerequisites count as met.** "Completion of GE Area 2" and the like become a GE leaf
+  (`src/prereq/parse/tree.py:93`), which the planner and the analyses treat as satisfied
+  (`web/index.html:1028`, `makeFinish`; `src/prereq/analysis/choice.py:199`, `finish_terms`), as before.
+  WGQS 3350 asks for GE Areas 1, 2 and 5B as well as junior standing (`wgqs.html:790`); only the standing
+  is enforced.
+- **An unparsed prerequisite counts as met: PHIL 3323 is the planned case.** In the 19 new subjects 266
+  courses have a prerequisite piece the parser does not recognise (118 distinct texts, mostly a major or
+  minor: "English major", "Philosophy major", "Graphic Communication major"); it becomes an OTHER leaf
+  (`src/prereq/parse/tree.py:95`), which counts as met. PHIL 3323 (CS, SE, CPE) needs "Junior standing or
+  Philosophy major" (`data/raw/semester-2026/phil.html:790`): the "Philosophy major" branch counts as met, so
+  the planner and the simulation do not enforce the junior standing. No other planned course has an OTHER
+  piece; 12 elective-list courses do.
+- **GE courses in subjects with no catalog page are not in the course picker.** The picker lists catalog
+  courses (`web/index.html:1767`); GE courses in other subjects (HIST, SOC, ...) have no node, so they cannot
+  be added as taken. GE is not scheduled in any case (above).
+
 ## (b) Rules the planner and the analyses share
 
 - **Fixed: the option rule counts offerings and standing.** "Fewest terms" used to count prerequisite
@@ -229,6 +265,14 @@ changed in.
   every planned choose-one group of all 8 majors (`tests/test_web_planner.py:86`).
 
 ## (c) Known bugs
+
+- **Corequisites are not modelled.** The parser reads corequisites into `coreq` edges (`graph.json`, edge
+  type "coreq"), but neither the planner nor the simulation uses them; only "concurrent" lecture and lab
+  pairs are kept in one term (`web/index.html:1236`, `bundles`). A course can therefore be planned before its
+  corequisite: in `planner_cases.json` BIO 1112 (corequisite one of BIO 1111, ..., `bio.html:665`) lands in
+  Fall 2027 and BIO 1111 in Spring 2029 for the CS freshman; before the 19 subjects were scraped the CPE, EE,
+  ME and CPE Embedded Systems cases already had such cases (EE 3306L before EE 3306, CPE 2301 before
+  CPE 2300, ME 3342 before ME 3341).
 
 - **`q2s.json` key order changes between runs; the content does not.** The float dictionary is built
   by iterating over a set of course codes (`src/prereq/analysis/q2s.py:346`, `:359`), and Python's

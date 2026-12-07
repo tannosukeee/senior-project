@@ -146,6 +146,16 @@ for (const major of ["CS", "CPE", "ME"]) {
     for (const c of programs[major].concentrations) out.concentrations[major].each[c.key] = view(load(major, c.key));
     out.concentrations[major].unknown_key = view(load(major, "no-such-concentration")).concentration;
 }
+// The planned courses of the subjects scraped in December 2026: the term in which a freshman from Fall 2027
+// could finish each (finishOfOption), for the comparison with the simulation's State.finish.
+out.new_subjects = {};
+for (const major of ["CS", "SE", "CPE", "EE", "ME"]) {
+    const P = load(major);
+    P.me = { courses: [], standing: "freshman", from: {}, major, plan: { start: "F 2027", cap: 16, summer: false, failed: [] } };
+    const codes = [...new Set(P.REQUIREMENTS.groups.filter(g => g.kind !== "note" && !P.isElective(g)).flatMap(g => g.options.flat()))]
+        .filter(c => ["BIO", "BOT", "COMS", "MCRO", "PHIL", "PSY", "WGQS"].includes(c.split(" ")[0])).sort();
+    out.new_subjects[major] = Object.fromEntries(codes.map(c => [c, P.finishOfOption([c])]));
+}
 // Either/or prerequisites: for a freshman from Fall 2027 in every major and concentration, the courses
 // usedCourses takes from each scheduled course's tree, and the scheduled set (tests/test_web_planner.py compares
 // them with the simulation's State.used).

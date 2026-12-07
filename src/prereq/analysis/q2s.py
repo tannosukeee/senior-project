@@ -139,7 +139,9 @@ def alignment(sem_graph, sem_rows, q_graph, official):
     two_official = compare(canon(official["csc"]), canon(official["math"]), sorted(official["both_cover"]))
     two_official["csc_only"] = len(set(official["csc"]) - set(official["math"]))
     two_official["math_only"] = len(set(official["math"]) - set(official["csc"]))
-    s2 = {q: [canonical_semester(s, sem_ids) for s in v] for q, v in build_mapping(sem_rows).items()}
+    # A cross-listed course is a row on each department's page (CSC 4431 and ART 4431, both "Formerly ART/CSC
+    # 350."): both rows resolve to one id, kept once.
+    s2 = {q: list(dict.fromkeys(canonical_semester(s, sem_ids) for s in v)) for q, v in build_mapping(sem_rows).items()}
     s3, s3_votes, s3_ambiguous = source_text_pairs(sem_graph)
     s3 = {q: [canonical_semester(s, sem_ids) for s in v] for q, v in s3.items()}
 
