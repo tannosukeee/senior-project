@@ -117,6 +117,29 @@ Every analysis reads the graph through `choice.load_graph`, never with `json.loa
   Planned courses it makes stricter: PHIL 3323 (CS, SE, CPE) and MATH 3051 and MATH 3111 (options of the CS
   Privacy and Security and CPE Security concentrations), which now need junior standing. `tests/test_major_rule.py`.
 
+## Quarter to semester mapping by description similarity (December 2026)
+
+- **What.** `prereq.analysis.embed_mapping` matches each quarter CSC and MATH course (2022-26,
+  `data/raw/quarter-2025`, read with `extract_quarter.extract_block`; `data/interim/quarter_clauses.json` is stale,
+  every course twice) to semester courses by nearest neighbours under cosine similarity: title character 3-grams,
+  TF-IDF, and `sentence-transformers/all-MiniLM-L6-v2` at revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`.
+  Candidates: the 2084 semester courses (cross-listed rows merged as in the graph), all and same subject only.
+  Writes `data/processed/embed_mapping.json` and `docs/analysis/embed_mapping.md` (generated from the JSON).
+  About 45 s on CPU. `tests/test_embed_mapping.py`.
+- **Truth and split.** Formerly notes (166 quarter courses) are the truth; `official_mapping.json` (65) is
+  scored separately. One seeded split (2026) by subject and by whether a Formerly target exists; the TF-IDF
+  settings (60) and the text field are chosen on validation MRR, every reported number is on test.
+- **Leakage.** `clean` drops every sentence with Formerly / Replaced / Replaces, Crosslisted as, a requisite
+  clause, or a list of courses that block credit, then every course code; `LEAK` is what the test looks for.
+- **Model.** `pip install -r requirements.txt` (now fully pinned: sentence-transformers 6.3.0, transformers
+  5.26.0, torch 2.15.0, scikit-learn 1.9.1, ...). The first run downloads the model (87 MB) to the Hugging Face
+  cache; run with `HF_HUB_OFFLINE=1` afterwards.
+- **Formerly parser fix.** `REF_RE` in `src/prereq/graph/quarter.py` read a semester code in a note as a quarter
+  code ("credit for both MATH 141 and MATH 1261" gave MATH 126 -> MATH 1261, 1262). 8 false entries are gone
+  (IME 446, KINE 113, KINE 114, MATH 126, MATH 420, MATH 426, PHYS 112, PHYS 114); `web/quarter_data.js` and
+  `q2s` were regenerated: Formerly coverage 167 -> 166 quarter courses, any source 182 -> 181; nothing else in
+  `q2s.json`, the reports or the planner outputs changed.
+
 ## Rerun the full chain
 
 From the repo root, in this order (`PYTHONPATH=src .venv/bin/python -m ...`). Times are from the last full
@@ -135,6 +158,7 @@ run on this machine.
 | GNN | `prereq.analysis.gnn` | 7-11 min |
 | Results report | `prereq.report.results` | 2 s |
 | Changes report | `prereq.report.changes` | 1 s |
+| Quarter to semester by description (independent of the rest) | `prereq.analysis.embed_mapping` | 45 s |
 
 About 30 minutes in all. Run the steps in this order: later steps read earlier outputs. `q2s.json` comes out
 with a different key order on each run but the same data; restore it with `git checkout` if nothing else
@@ -190,7 +214,8 @@ CPE Embedded Systems freshman (these two record `concentration`).
 2. **Subjects with no nodes: done** (December 2026, above), and "<Name> major" prerequisites. Open: the
    quarter-2025 pages of the new subjects, so the quarter picker lists their old codes. Bundling "concurrent"
    courses in the simulation: done (`tests/test_concurrent.py`).
-3. **Quarter to semester mapping from course descriptions:** embed each description and match by k nearest
-   neighbours, alongside `src/prereq/graph/official_mapping.py`.
+3. **Quarter to semester mapping from course descriptions: done** (above). Open: use the matches for the 51
+   quarter courses with no Formerly target (not scored, no truth), and the generic department courses
+   (Special Problems, Cooperative Education), which the text alone cannot tell apart.
 4. **Technical-elective auto-fill** in the planner: a toggle, off by default, that places elective courses in
    the room each term leaves.

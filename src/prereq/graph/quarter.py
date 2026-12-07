@@ -25,8 +25,9 @@ QUARTER_DIR = Path("data/raw/quarter-2025")
 OUT_JS = Path("web/quarter_data.js")
 
 NOTE_RE = re.compile(r"\b(Formerly|Replaced)\s+([^.]*)\.", re.I)
-# "CPE/CSC 101", "MATH 141, 142, 143" (subject carried forward), "CSC 231 and CSC 232"
-REF_RE = re.compile(r"((?:[A-Z]{2,4}/)*[A-Z]{2,4})\s+(\d{3}[A-Z]?)|(?<=[,\s])(\d{3}[A-Z]?)\b")
+# "CPE/CSC 101", "MATH 141, 142, 143" (subject carried forward), "CSC 231 and CSC 232". The \b after the number
+# keeps a semester code in the same note ("credit for both MATH 141 and MATH 1261") from reading as MATH 126.
+REF_RE = re.compile(r"((?:[A-Z]{2,4}/)*[A-Z]{2,4})\s+(\d{3}[A-Z]?)\b|(?<=[,\s])(\d{3}[A-Z]?)\b")
 
 
 def quarter_codes_in(text):

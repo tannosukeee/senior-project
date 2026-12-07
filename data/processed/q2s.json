@@ -3,10 +3,10 @@
     "quarter_courses": 217,
     "coverage": {
       "official": 72,
-      "formerly": 167,
+      "formerly": 166,
       "req-text": 53
     },
-    "covered_by_any": 182,
+    "covered_by_any": 181,
     "pairwise": {
       "official vs formerly": {
         "shared": 60,
@@ -997,10 +997,6 @@
           "MATH 1261",
           "MATH 1262"
         ],
-        "MATH 126": [
-          "MATH 1261",
-          "MATH 1262"
-        ],
         "MATH 221": [
           "MATH 1267"
         ],
@@ -1697,10 +1693,6 @@
       "MATH 119": [
         "MATH 1007"
       ],
-      "MATH 126": [
-        "MATH 1261",
-        "MATH 1262"
-      ],
       "MATH 128": [
         "MATH 1016"
       ],
@@ -2221,7 +2213,6 @@
       "MATH 115": "req-text",
       "MATH 118": "formerly",
       "MATH 119": "req-text",
-      "MATH 126": "formerly",
       "MATH 128": "formerly",
       "MATH 129": "formerly",
       "MATH 141": "official",
@@ -2515,31 +2506,31 @@
         }
       },
       "floats": {
-        "MATH 1151": 5,
-        "CSC 2001": 3,
-        "MATH 1262": 2,
-        "CSC 3001": 4,
-        "MATH 1261": 2,
-        "STAT 3210": 5,
-        "CSC 3300": 2,
-        "CSC 2001L": 6,
-        "CPE 2300": 4,
-        "BIO 1111": 6,
-        "MATH 2031": 2,
-        "BIO 1112": 6,
-        "WGQS 3350": 2,
-        "CSC 1000": 6,
-        "CSC 1024": 6,
-        "CSC 2050": 3,
         "CHEM 1120": 6,
-        "PHIL 3323": 1,
+        "CPE 2300": 4,
+        "CSC 3300": 2,
+        "MATH 1261": 2,
         "CSC 3201": 3,
-        "CSC 1001": 3,
-        "CSC 4460": 0,
         "CSC 3100": 3,
+        "BIO 1112": 6,
+        "BIO 1111": 6,
+        "CSC 4460": 0,
+        "WGQS 3350": 2,
+        "CSC 2001": 3,
+        "STAT 3210": 5,
         "CSC 3449": 2,
+        "CSC 3001": 4,
+        "MATH 1151": 5,
+        "MATH 1262": 2,
+        "CSC 2001L": 6,
+        "CSC 1001": 3,
+        "CSC 4553": 3,
+        "CSC 1024": 6,
+        "CSC 1000": 6,
         "CSC 1001L": 6,
-        "CSC 4553": 3
+        "MATH 2031": 2,
+        "PHIL 3323": 1,
+        "CSC 2050": 3
       },
       "degree_driver": {
         "label": "Senior Project",
@@ -2589,36 +2580,36 @@
         }
       },
       "floats": {
-        "CSC 365": 2,
-        "CSC 364": 3,
-        "CHEM 125": 6,
-        "MATH 143": 3,
-        "BIO 111": 6,
-        "CSC 453": 2,
-        "CSC 203": 0,
-        "CSC 248": 0,
-        "CHEM 126": 6,
-        "CSC 225": 0,
         "CSC 430": 1,
-        "CSC 307": 0,
-        "CSC 123": 6,
-        "PHIL 230": 6,
+        "CHEM 126": 6,
+        "CSC 453": 2,
+        "STAT 312": 6,
+        "CHEM 125": 6,
+        "CSC 364": 3,
+        "CSC 365": 2,
+        "MATH 141": 3,
+        "CSC 357": 0,
         "CSC 445": 2,
         "CHEM 124": 6,
         "CSC 202": 0,
-        "CSC 349": 1,
-        "CSC 300": 0,
-        "CSC 492": 0,
-        "WGQS 350": 6,
-        "CSC 491": 0,
-        "MATH 470": 6,
-        "CSC 101": 0,
-        "STAT 312": 6,
         "MATH 206": 3,
+        "WGQS 350": 6,
+        "CSC 123": 6,
+        "CSC 491": 0,
+        "CSC 225": 0,
+        "CSC 492": 0,
+        "BIO 111": 6,
+        "MATH 143": 3,
+        "CSC 203": 0,
+        "CSC 307": 0,
+        "CSC 101": 0,
+        "MATH 470": 6,
         "MATH 142": 3,
+        "PHIL 230": 6,
+        "CSC 248": 0,
+        "CSC 300": 0,
         "CSC 321": 2,
-        "CSC 357": 0,
-        "MATH 141": 3
+        "CSC 349": 1
       },
       "degree_driver": {
         "label": "Professional Responsibilities",
