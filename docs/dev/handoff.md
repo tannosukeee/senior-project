@@ -140,6 +140,30 @@ Every analysis reads the graph through `choice.load_graph`, never with `json.loa
   `q2s` were regenerated: Formerly coverage 167 -> 166 quarter courses, any source 182 -> 181; nothing else in
   `q2s.json`, the reports or the planner outputs changed.
 
+## Suggested electives: "Auto-fill electives" (December 2026)
+
+- **What.** A planner toggle (`me.plan.fillElectives`, off by default, next to Summers). When on,
+  `fillElectives` in `web/index.html` puts courses from the student's elective lists (groups flagged
+  `elective`, major and concentration) into the room each term of the required plan leaves, labelled
+  "suggested elective". The required plan, its terms and the bounds do not change; the plan is never longer.
+- **Data, not code.** `PYTHONPATH=src .venv/bin/python -m prereq.graph.elective_fill` (1 s, after
+  `prereq.graph.programs`) writes `data/processed/elective_fill.json` and `web/elective_fill_data.js`: 56
+  constraint rows (course set by groups, codes, level range, subject prefixes; min and/or max on units or
+  courses; the catalog's words and file:line, checked at build time), 13 notes, and 60 excluded courses with
+  the reason (approval or consent, variable topic, Credit/No Credit only). Caps come from the footnote text
+  itself (`CAP_FORMS`). It reads the catalog pages directly; `programs.py` and the analyses are untouched, so
+  nothing in the full chain needs a rerun.
+- **Selector.** One for all rows: min rows from the narrowest course set; options in the option rule's order;
+  only options with no extra prerequisite units and no unparsed corequisite; for a row with a min and no max, an option that fits in what the row still needs before one that
+  passes it (least excess first);
+  skip one that would break a max row or has no valid term;
+  place it in the term with the most room left (ties to the earlier). Shortfalls are reported.
+- **Cases.** `node scripts/planner_cases_electives.mjs` -> `data/processed/planner_cases_electives.json` (CS,
+  CS AI and ML, EE, MATH, STAT; Fall 2027 freshman, cap 16; `ge` per case). `tests/test_elective_fill.py` checks them against
+  graph.json and the catalog, and that both files match a fresh run.
+- **Open.** Free-text lists are notes, not filled; MATH is General track only; STAT-g13 stays one course;
+  a suggestion's unparsed corequisite counts as not met (`coreqMet`; required courses keep "met"). See `docs/report/limitations.md`, section (a).
+
 ## Rerun the full chain
 
 From the repo root, in this order (`PYTHONPATH=src .venv/bin/python -m ...`). Times are from the last full
@@ -171,6 +195,7 @@ PYTHONPATH=src .venv/bin/python -m pytest -q        # includes the Node planner 
 node scripts/planner_cases.mjs                      # 12 fixed cases -> data/processed/planner_cases.json
 node scripts/export_about_whatif.mjs                # web/about_whatif.js, the about page's what-if data
 node scripts/planner_units.mjs                      # data/processed/planner_units.json
+node scripts/planner_cases_electives.mjs           # 5 toggle-on cases -> data/processed/planner_cases_electives.json
 git diff --stat data/processed web/about_whatif.js
 ```
 

@@ -581,6 +581,7 @@
     <script src="requirements_data.js"></script>
     <script src="dominance_data.js"></script>
     <script src="programs_data.js"></script>
+    <script src="elective_fill_data.js"></script>
     <script>
         // Load the signed-in student's major before the planner starts: every analysis in the
         // planner reads REQUIREMENTS and DOMINANCE once, so changing major or concentration reloads the page.
@@ -1480,6 +1481,180 @@
         }
 
         // Settings for the plan, saved with the student.
+        // ---------------- suggested electives ("Auto-fill electives", me.plan.fillElectives; off by default) ----------------
+        // What the catalog asks of each elective list is data: constraint rows in elective_fill.json (written by
+        // src/prereq/graph/elective_fill.py, each with the catalog's words and file:line). A row is a course set
+        // (the courses counted toward its groups, narrowed by codes, levels or subject prefixes) with a min and/or
+        // max on units or courses. One greedy selector serves every row: min rows from the narrowest course set
+        // to the widest; for each, the options of its elective groups in the option rule's order (only options
+        // with no extra prerequisite units, every prerequisite done or already in the plan, required or suggested;
+        // then the earliest finish term; then catalog order; for a row with a min and no max, an option that
+        // passes what the row still needs goes last, the least excess first), skipping any that would break a max row or that has
+        // no valid term. A min still not met is reported as a shortfall. A suggestion goes only into room the
+        // plan leaves: among the plan's terms where it is valid (prerequisites finished in an earlier term, class
+        // standing, offered that season, corequisites taken by then (an unparsed one counts as not met), a "Concurrent:" partner in the same term) and
+        // fits, the one with the most room left, ties to the earlier term. Required courses never move and the plan
+        // is never longer. Units are a course's minimum ("(1-4 units)" counts 1), as everywhere in the planner.
+        // Courses that need approval or consent, variable topics and Credit/No Credit-only courses are never
+        // suggested (elective_fill.json "excluded", with the reason).
+        const courseLevel = code => { const n = parseInt((code.split(" ")[1] || ""), 10); return n >= 1000 ? Math.floor(n / 1000) * 1000 : 0; };
+        const inRow = (row, code) => (!row.codes || row.codes.includes(code))
+            && (!row.levels || (courseLevel(code) >= row.levels[0] && courseLevel(code) <= row.levels[1]))
+            && (!row.subjects || row.subjects.includes(code.split(" ")[0]))
+            && (!row.not_subjects || !row.not_subjects.includes(code.split(" ")[0]));
+
+        // The rows and notes for the student's degree: a row applies when all its groups are in it.
+        function electiveRules() {
+            const data = window.ELECTIVE_FILL && ELECTIVE_FILL.majors[MAJOR];
+            if (!data) return { rows: [], notes: [] };
+            const ids = new Set(REQUIREMENTS.groups.map(g => g.id));
+            const conc = window.CONCENTRATION || null;
+            return {
+                rows: data.rows.filter(r => r.groups.every(id => ids.has(id))),
+                notes: data.notes.filter(n => n.groups.length ? n.groups.every(id => ids.has(id))
+                    : n.major === MAJOR && (n.concentration === "general" ? !conc : n.concentration === conc)),
+            };
+        }
+
+        function fillElectives(r) {
+            const { rows, notes } = electiveRules();
+            const excluded = (window.ELECTIVE_FILL && ELECTIVE_FILL.excluded) || {};
+            const groups = REQUIREMENTS.groups.filter(g => g.kind !== "note");
+            const elective = new Map(groups.filter(isElective).map(g => [g.id, g]));
+            const order = new Map(groups.map((g, i) => [g.id, i]));
+            const plan = scheduleSet();
+            const done = new Set(me.courses);
+
+            // What each group counts: a planned group its done options or the option the plan takes; an elective
+            // list the student's done options no other group counts, then the suggestions.
+            const assigned = new Map(), used = new Set(plan);
+            for (const g of groups) {
+                if (elective.has(g.id)) continue;
+                const opts = usableOptions(g).filter(optionDone);
+                const counts = opts.length ? opts.flat() : groupDone(g) ? [] : chosenOption(g);
+                assigned.set(g.id, [...counts]);
+                counts.forEach(c => used.add(c));
+            }
+            for (const g of elective.values()) {
+                const mine = [];
+                for (const o of g.options)
+                    if (o.every(c => done.has(c)) && !o.some(c => used.has(c))) { mine.push(...o); o.forEach(c => used.add(c)); }
+                assigned.set(g.id, mine);
+            }
+            const count = (row, extra = null) => {
+                let n = 0;
+                const add = c => { if (inRow(row, c)) n += row.count === "units" ? planUnits(c) : 1; };
+                for (const id of row.groups) (assigned.get(id) || []).forEach(add);
+                if (extra && row.groups.includes(extra.id)) extra.opt.forEach(add);
+                return n;
+            };
+
+            // The plan's terms, and the class standing at the start of each, counted as schedulePlan counts it.
+            const terms = r.terms.map(t => ({ season: t.season, cap: t.cap, units: t.units, courses: t.courses, failed: t.failed, sugg: [] }));
+            const levels = [];
+            {
+                let level = LEVELS.indexOf(me.standing), earned = 0;
+                for (const t of r.terms) {
+                    levels.push(level);
+                    const lost = t.failed.reduce((s, c) => s + planUnits(c), 0);
+                    earned += Math.max(0, Math.min(t.cap, 30 / TERMS_PER_LEVEL) - lost);
+                    while (earned >= 30 && level < LEVELS.length - 1) { earned -= 30; level++; }
+                }
+            }
+            const suggested = new Set();
+            const room = k => terms[k].cap - terms[k].units - terms[k].sugg.reduce((s, x) => s + x.units, 0);
+            const passedBefore = k => {
+                const s = new Set(done);
+                for (let j = 0; j < k; j++) {
+                    terms[j].courses.forEach(c => { if (!terms[j].failed.includes(c)) s.add(c); });
+                    terms[j].sugg.forEach(x => x.opt.forEach(c => s.add(c)));
+                }
+                return s;
+            };
+            const takenBy = k => {
+                const s = new Set(done);
+                for (let j = 0; j <= k; j++) { terms[j].courses.forEach(c => s.add(c)); terms[j].sugg.forEach(x => x.opt.forEach(c => s.add(c))); }
+                return s;
+            };
+            const inTerm = (c, k) => terms[k].courses.includes(c) || terms[k].sugg.some(x => x.opt.includes(c));
+            const partners = c => G.edges.filter(e => e.type === "concurrent" && (e.source === c || e.target === c))
+                .map(e => e.source === c ? e.target : e.source);
+            // A suggestion's corequisite must parse: a clause the parser could not read (an OTHER leaf, e.g. ME 4435's
+            // "BMED 434/EE 423/MATE 430") counts as not met here, though it counts as met for a required course.
+            const coreqMet = (t, by, level) => t.leaf ? (t.leaf !== "OTHER" && satisfied(t, by, level))
+                : t.op === "AND" ? usableArgs(t).every(a => coreqMet(a, by, level)) : usableArgs(t).some(a => coreqMet(a, by, level));
+            const valid = (opt, k) => {
+                const before = passedBefore(k), by = new Set([...takenBy(k), ...opt]);
+                return opt.every(c => seasonsOf(c).includes(terms[k].season)
+                    && (!byId[c].tree || satisfied(byId[c].tree, before, levels[k]))
+                    && (!byId[c].coreq || coreqMet(byId[c].coreq, by, levels[k]))
+                    && partners(c).every(p => opt.includes(p) || done.has(p) || inTerm(p, k)));
+            };
+            const termFor = opt => {
+                const u = opt.reduce((s, c) => s + planUnits(c), 0);
+                let best = null;
+                for (let k = 0; k < terms.length; k++)
+                    if (room(k) >= u && valid(opt, k) && (best === null || room(k) > room(best))) best = k;
+                return best;
+            };
+            // No extra prerequisite units: every prerequisite is done, on the plan, or suggested already.
+            const free = c => done.has(c) || plan.has(c) || suggested.has(c);
+            const noExtra = opt => opt.every(c => {
+                if (!byId[c].tree) return true;
+                const p = pulledCourses(byId[c].tree, x => free(x) || opt.includes(x), new Set([c]));
+                return p !== null && p.size === 0;
+            });
+            const eligible = opt => opt.every(c => isCatalog(c) && !excluded[c] && !used.has(c)) && noExtra(opt);
+            const breaksMax = x => rows.some(row => row.max !== null && row.groups.includes(x.id)
+                && x.opt.some(c => inRow(row, c)) && count(row, x) > row.max);
+            const candidates = row => row.groups.filter(id => elective.has(id))
+                .flatMap(id => elective.get(id).options.map((opt, i) => ({ id, opt, i })))
+                .filter(x => x.opt.some(c => inRow(row, c)) && eligible(x.opt));
+
+            const minRows = rows.filter(row => row.min !== null)
+                .map((row, k) => ({ row, k, size: candidates(row).length }))
+                .sort((a, b) => a.size - b.size || a.k - b.k).map(x => x.row);
+            for (const row of minRows) {
+                const tried = new Set();
+                while (count(row) < row.min) {
+                    const cands = candidates(row).filter(x => !tried.has(x.id + "|" + x.opt.join("+")))
+                        .map(x => ({ ...x, finish: finishOfOption(x.opt) }))
+                        .sort((a, b) => a.finish - b.finish || order.get(a.id) - order.get(b.id) || a.i - b.i);
+                    // A row with a min and no max (EE's 15 total, the CS 23-unit table): do not overshoot it: options
+                    // that fit in what it still needs first, then the one that passes it least; ties keep the option
+                    // rule's order (the sort is stable). A row with a range keeps the option rule's order.
+                    const need = row.min - count(row), over = x => Math.max(0, count(row, x) - count(row) - need);
+                    if (row.max === null) cands.sort((a, b) => over(a) - over(b));
+                    let placed = false;
+                    for (const x of cands) {
+                        tried.add(x.id + "|" + x.opt.join("+"));
+                        if (breaksMax(x)) continue;
+                        const k = termFor(x.opt);
+                        if (k === null) continue;
+                        const units = x.opt.reduce((s, c) => s + planUnits(c), 0);
+                        terms[k].sugg.push({ id: x.id, opt: x.opt, units });
+                        assigned.get(x.id).push(...x.opt);
+                        x.opt.forEach(c => { used.add(c); suggested.add(c); });
+                        placed = true;
+                        break;
+                    }
+                    if (!placed) break;
+                }
+            }
+            const status = rows.map(row => {
+                const n = count(row);
+                return { id: row.id, groups: row.groups, count: row.count, value: n, min: row.min, max: row.max,
+                    short: row.min !== null && n < row.min ? row.min - n : 0, quote: row.quote, file: row.file, line: row.line };
+            });
+            return {
+                terms: terms.map(t => t.sugg.map(x => ({ group: x.id, courses: x.opt, units: x.units }))),
+                rows: status, notes,
+                groups: [...elective.values()].map(g => ({ id: g.id, label: g.label,
+                    suggested: terms.flatMap(t => t.sugg.filter(x => x.id === g.id).flatMap(x => x.opt)),
+                    units: terms.reduce((s, t) => s + t.sugg.filter(x => x.id === g.id).reduce((a, x) => a + x.units, 0), 0) })),
+            };
+        }
+
         function planOpts() {
             me.plan = me.plan || { start: "SP 2027", cap: 16, summer: false };
             me.plan.failed = me.plan.failed || [];
@@ -1494,7 +1669,8 @@
             let html = `<div class="plan-controls">
                 <label>Start <select id="planStart">${starts.map(s => `<option value="${s}" ${s === opts.start ? "selected" : ""}>${SEASON_NAME[s.split(" ")[0]]} ${s.split(" ")[1]}</option>`).join("")}</select></label>
                 <label>Units per term <input id="planCap" type="number" min="4" max="24" value="${opts.cap}"></label>
-                <label class="check"><input type="checkbox" id="planSummer" ${opts.summer ? "checked" : ""}> Summers</label>` +
+                <label class="check"><input type="checkbox" id="planSummer" ${opts.summer ? "checked" : ""}> Summers</label>
+                <label class="check"><input type="checkbox" id="planFill" ${opts.fillElectives ? "checked" : ""}> Auto-fill electives</label>` +
                 seniorGroups().map(g => {
                     const rule = ruleOption(g).join("+"), pick = chosenOption(g).join("+");
                     const name = /senior|capstone/i.test(g.label) ? g.label : "Senior project";
@@ -1535,14 +1711,29 @@
                 (gap > 0 ? `<span class="no">${gap} term${gap === 1 ? "" : "s"} lost to ${opts.summer ? "course offerings and the unit cap" : "course offerings"}</span>` : `<span class="ok">Meets the lower bound</span>`);
             // The degree's total from the catalog page (programs.json catalog_total, as planner_units.json).
             const tot = REQUIREMENTS.catalogTotal;
+            // Suggested electives (the toggle): they fill only room the plan leaves, so the terms and the bounds
+            // above are the required plan's.
+            const fill = opts.fillElectives ? fillElectives(r) : null;
+            const suggUnits = fill ? fill.terms.reduce((s, xs) => s + xs.reduce((a, x) => a + x.units, 0), 0) : 0;
+            const shortRows = fill ? fill.rows.filter(row => row.short > 0) : [];
             if (tot) {
                 const range = (a, b) => a === b ? `${a}` : `${a}–${b}`;
-                html += `<br>Catalog total ${range(tot.min, tot.max)} units: ${allUnits} scheduled here, ` +
-                    `${range(Math.max(0, tot.min - allUnits), Math.max(0, tot.max - allUnits))} not scheduled ` +
-                    `(GE and electives${me.courses.length ? ", and courses you have done" : ""})`;
+                const sched = allUnits + suggUnits;
+                html += `<br>Catalog total ${range(tot.min, tot.max)} units: ${sched} scheduled here` +
+                    (fill ? ` (${allUnits} required, ${suggUnits} suggested electives)` : "") + ", " +
+                    `${range(Math.max(0, tot.min - sched), Math.max(0, tot.max - sched))} not scheduled ` +
+                    `(GE${fill && !shortRows.length ? "" : " and electives"}${me.courses.length ? ", and courses you have done" : ""})`;
+            }
+            if (fill) {
+                // GE the degree lists (its "General Education" note group) against the room left in these terms.
+                const ge = REQUIREMENTS.groups.filter(g => g.kind === "note" && /general education/i.test(g.section || ""))
+                    .reduce((s, g) => s + ((g.units && g.units[0]) || 0), 0);
+                const left = r.terms.reduce((s, t, i) => s + Math.max(0, t.cap - t.units - fill.terms[i].reduce((a, x) => a + x.units, 0)), 0);
+                if (ge > left) html += `<br><span class="no">${ge - left} unit${ge - left === 1 ? "" : "s"} of GE do not fit in these terms</span> ` +
+                    `<span class="grey">(GE ${ge} units, room left ${left})</span>`;
             }
             html += `</p>`;
-            for (const t of r.terms) {
+            for (const [ti, t] of r.terms.entries()) {
                 const items = t.courses.map(c => {
                     if (t.failed.includes(c)) {
                         return `<li><s class="code off">${c}</s> <span class="flags no">failed</span><span class="tail"><a data-fail="${c}">undo</a><span class="u">${planUnits(c)}</span></span></li>`;
@@ -1558,14 +1749,35 @@
                     const what = k === undefined ? "" : `<a data-fail="${c}">fail</a> <span class="fig ${k.total > 0 ? "no" : "grey"}" title="${why}">${sign(k.total)}</span>`;
                     return `<li>${link(c)}${flags.length ? ` <span class="flags">${flags.join(", ")}</span>` : ""}<span class="tail">${what}<span class="u">${planUnits(c)}</span></span></li>`;
                 });
-                html += `<div class="term"><div class="term-head"><span>${t.label}</span><span class="fig">${t.units} / ${t.cap} units</span></div>`
-                    + `<div class="term-bar"><i style="width:${Math.min(100, Math.round(100 * t.units / t.cap))}%"></i></div>`
+                // Suggested electives after the required courses: a muted code (.code.off, not a link), the label
+                // "suggested elective" in the body's text ink, and the list it counts for in the muted .flags.
+                const sugg = fill ? fill.terms[ti] : [];
+                const label = id => (REQUIREMENTS.groups.find(g => g.id === id) || {}).label || id;
+                for (const x of sugg) items.push(`<li>${x.courses.map(c => `<span class="code off">${c}</span>`).join(" & ")}`
+                    + ` <span>suggested elective</span> <span class="flags">${escapeHtml(label(x.group))}</span>`
+                    + `<span class="tail"><span class="u">${x.units}</span></span></li>`);
+                const used = t.units + sugg.reduce((s, x) => s + x.units, 0), left = t.cap - used;
+                html += `<div class="term"><div class="term-head"><span>${t.label}</span><span class="fig">${used} / ${t.cap} units</span></div>`
+                    + `<div class="term-bar"><i style="width:${Math.min(100, Math.round(100 * used / t.cap))}%"></i></div>`
                     + `<ul class="term-list">${items.length ? items.join("") : '<li style="color: var(--text-2)">No major courses this term.</li>'}</ul>`
-                    + (t.cap > t.units ? `<p class="room">Room for ${t.cap - t.units} more unit${t.cap - t.units === 1 ? "" : "s"}: GE and electives</p>` : "")
+                    + (left > 0 ? `<p class="room">Room for ${left} more unit${left === 1 ? "" : "s"}: ${fill && !shortRows.length ? "GE" : "GE and electives"}</p>` : "")
                     + `</div>`;
             }
             if (r.unscheduled.length) {
                 html += `<p class="no">Could not schedule within ${r.terms.length} terms: ${r.unscheduled.join(", ")}</p>`;
+            }
+            if (fill) {
+                // One line per elective list, then every catalog minimum not met and the lists that are only notes.
+                const where = x => `${x.file.replace("data/raw/programs/", "")}:${x.line}`;
+                const lines = fill.groups.map(g => `${escapeHtml(g.label.replace(/:$/, ""))}: ` + (g.suggested.length
+                    ? `${g.suggested.join(", ")} suggested (${g.units} units)` : "nothing suggested"));
+                for (const row of shortRows)
+                    lines.push(`<span class="no">Still missing ${row.short} ${row.count === "units" ? "unit" : "course"}${row.short === 1 ? "" : "s"}</span>`
+                        + ` for “${escapeHtml(row.quote)}” (${where(row)})`);
+                for (const n of fill.notes) lines.push(`${escapeHtml(n.text)} (${where(n)})`);
+                if (lines.length) html += `<p class="note">Suggested electives, from the catalog's lists (courses that need `
+                    + `approval or consent are never suggested):<br>${lines.join("<br>")}`
+                    + `<br><span class="grey">One feasible set, picked by fewest extra prerequisites; any course from each list counts.</span></p>`;
             }
             const free = REQUIREMENTS.groups.filter(g => g.plus && !groupDone(g) && !isElective(g))
                 .map(g => [g, chosenOption(g), plusOf(g, chosenOption(g))]).filter(([, , t]) => t);
@@ -2155,6 +2367,7 @@
             if (t.id === "planStart") opts.start = t.value;
             else if (t.id === "planCap") opts.cap = Math.max(4, Math.min(24, Number(t.value) || 16));
             else if (t.id === "planSummer") opts.summer = t.checked;
+            else if (t.id === "planFill") opts.fillElectives = t.checked;
             else if (t.dataset.choice) {
                 // The rule's option is the default: choosing it again removes the student's own pick.
                 const g = REQUIREMENTS.groups.find(x => x.id === t.dataset.choice);
