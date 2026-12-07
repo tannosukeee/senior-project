@@ -511,6 +511,132 @@
    "outside": [],
    "outsideUnits": 0,
    "undefinedInPanel": false
+  },
+  {
+   "label": "CS AI & ML freshman, F 2027",
+   "major": "CS",
+   "concentration": "artificial-intelligence-and-machine-learning",
+   "terms": 7,
+   "units": 91,
+   "unitsPerTerm": [
+    16,
+    15,
+    16,
+    16,
+    15,
+    11,
+    2
+   ],
+   "termsList": [
+    "Fall 2027: MATH 1261, CSC 1001, CSC 1001L, MATH 1264, PHIL 3323, CSC 1000",
+    "Spring 2028: MATH 1262, CSC 2001, CSC 2001L, CPE 2300, MATH 1265",
+    "Fall 2028: MATH 2031, CSC 2050, CSC 3100, CSC 3001, CSC 1024",
+    "Spring 2029: CSC 3449, CSC 3201, CSC 4553, CSC 4880, BIO 1111",
+    "Fall 2029: CSC 3300, MATH 1151, STAT 3210, BIO 1112, WGQS 3350",
+    "Spring 2030: DATA 3301, MATH 2621, CHEM 1120",
+    "Fall 2030: CSC 4460"
+   ],
+   "unscheduled": [],
+   "chainBound": 7,
+   "minFloat": 0,
+   "choices": [
+    {
+     "id": "CS-g13",
+     "label": "Support Courses",
+     "chosen": "CHEM 1120"
+    },
+    {
+     "id": "CS-g15",
+     "label": "Support Courses",
+     "chosen": "MATH 1261+MATH 1262"
+    },
+    {
+     "id": "CS-g19",
+     "label": "Gender, Race, Culture, Science, and Technology",
+     "chosen": "WGQS 3350"
+    },
+    {
+     "id": "CS-g20",
+     "label": "Life Science Support Elective",
+     "chosen": "BIO 1111+BIO 1112"
+    },
+    {
+     "id": "CS-artificial-intelligence-and-machine-learning-g0",
+     "label": "Senior Project",
+     "chosen": "CSC 4460"
+    },
+    {
+     "id": "CS-artificial-intelligence-and-machine-learning-g1",
+     "label": "Required Courses",
+     "chosen": "CSC 4880"
+    }
+   ],
+   "outside": [
+    "MATH 1265",
+    "MATH 1264"
+   ],
+   "outsideUnits": 8,
+   "undefinedInPanel": false
+  },
+  {
+   "label": "CPE Embedded Systems freshman, F 2027",
+   "major": "CPE",
+   "concentration": "embedded-systems",
+   "terms": 8,
+   "units": 99,
+   "unitsPerTerm": [
+    16,
+    15,
+    14,
+    16,
+    16,
+    16,
+    3,
+    3
+   ],
+   "termsList": [
+    "Fall 2027: CSC 1001, CSC 1001L, CPE 2301, MATH 1261, PHYS 1141, CSC 1000, CSC 1024",
+    "Spring 2028: CSC 2001, CSC 2001L, CPE 2300, MATH 1262, PHYS 1143",
+    "Fall 2028: CSC 2050, EE 2211, CPE 3300, EE 2241, MATH 1151",
+    "Spring 2029: CPE 3160, CSC 3201, CPE 4464, CSC 4553, EE 2328",
+    "Fall 2029: CPE 4420, CPE 4455, CPE 4180, CPE 4390, MATH 2343",
+    "Spring 2030: MATH 2031, STAT 3210, BIO 1111, PHIL 3323, WGQS 3350",
+    "Fall 2030: CPE 4460",
+    "Spring 2031: CPE 4461"
+   ],
+   "unscheduled": [],
+   "chainBound": 8,
+   "minFloat": 0,
+   "choices": [
+    {
+     "id": "CPE-g14",
+     "label": "Support Courses",
+     "chosen": "BIO 1111"
+    },
+    {
+     "id": "CPE-g21",
+     "label": "Support Courses",
+     "chosen": "STAT 3210"
+    },
+    {
+     "id": "CPE-g22",
+     "label": "Gender, Race, Culture, Science, and Technology",
+     "chosen": "WGQS 3350"
+    },
+    {
+     "id": "CPE-embedded-systems-g0",
+     "label": "Linear Algebra + Differential Equations",
+     "chosen": "MATH 1151+MATH 2343"
+    },
+    {
+     "id": "CPE-g27",
+     "label": "Senior Project",
+     "chosen": "CPE 4460+CPE 4461"
+    }
+   ],
+   "outside": [],
+   "outsideUnits": 0,
+   "undefinedInPanel": false
   }
  ]
 }

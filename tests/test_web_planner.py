@@ -93,3 +93,24 @@ def test_planner_and_simulation_choose_the_same_options_for_a_freshman(out):
         s = S.State(cur, set(), 0, "F")
         sim = {g["id"]: "+".join(s.chosen(g)) for g in cur.groups if g["kind"] == "choose"}
         assert out["freshman"][m] == sim, m
+
+
+def test_planner_concentration_replaces_the_general_curriculum(out):
+    """web/index.html: a concentration replaces the General Curriculum groups (same place, end of the list); the
+    default, and an unknown key, is the General Curriculum, the groups every analysis uses."""
+    programs = json.loads(open("data/processed/programs.json", encoding="utf-8").read())
+    for m, v in out["concentrations"].items():
+        prog = programs[m]
+        assert v["default"]["concentration"] is None and v["unknown_key"] is None
+        assert v["default"]["ids"] == [g["id"] for g in prog["groups"]]
+        core = [g["id"] for g in prog["groups"] if g["source"] != "general curriculum"]
+        assert set(v["each"]) == {c["key"] for c in prog["concentrations"]}
+        for c in prog["concentrations"]:
+            e = v["each"][c["key"]]
+            assert e["concentration"] == c["key"] and e["degree"].endswith(f"{c['name']} concentration")
+            assert e["ids"] == core + [g["id"] for g in c["groups"]]
+            assert len(e["ids"]) == len(set(e["ids"]))
+            assert len(e["planned"]) == len(set(e["planned"]))
+    emb = out["concentrations"]["CPE"]["each"]["embedded-systems"]
+    assert emb["names"]["CPE-embedded-systems-g0"] == ("MATH 1151 & MATH 2343 or MATH 2341 & any BIO, BOT, MCRO, MSCI, "
+                                                       "CHEM, MATH, ASTR, GEOL, PHYS, or STAT course")

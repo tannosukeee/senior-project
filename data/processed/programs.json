@@ -1280,6 +1280,2410 @@
         "id": "CS-g25",
         "elective": true
       }
+    ],
+    "general_curriculum": {
+      "name": "General Curriculum in Computer Science",
+      "source": "data/raw/programs/bs-cs.html:597"
+    },
+    "concentrations": [
+      {
+        "key": "artificial-intelligence-and-machine-learning",
+        "name": "Artificial Intelligence and Machine Learning",
+        "source": "data/raw/programs/bs-cs.html:600",
+        "groups": [
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Senior Project",
+            "kind": "choose",
+            "units": [
+              2,
+              2
+            ],
+            "options": [
+              [
+                "CSC 4460"
+              ],
+              [
+                "CSC 4461"
+              ]
+            ],
+            "elective": false,
+            "id": "CS-artificial-intelligence-and-machine-learning-g0"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Required Courses",
+            "kind": "choose",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "CSC 4610"
+              ],
+              [
+                "CSC 4667"
+              ],
+              [
+                "CSC 4820"
+              ],
+              [
+                "CSC 4880"
+              ]
+            ],
+            "elective": false,
+            "id": "CS-artificial-intelligence-and-machine-learning-g1"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Introduction to Data Science",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "DATA 3301"
+              ]
+            ],
+            "elective": false,
+            "id": "CS-artificial-intelligence-and-machine-learning-g2"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Introduction to Mathematical Optimization 1",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "MATH 2621"
+              ]
+            ],
+            "elective": false,
+            "id": "CS-artificial-intelligence-and-machine-learning-g3"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Concentration Electives",
+            "kind": "choose",
+            "units": [
+              7,
+              8
+            ],
+            "options": [
+              [
+                "CSC 4610"
+              ],
+              [
+                "CSC 4620"
+              ],
+              [
+                "CSC 4667"
+              ],
+              [
+                "CSC 4820"
+              ],
+              [
+                "CSC 4880"
+              ],
+              [
+                "CSC 4881"
+              ],
+              [
+                "CSC 4888"
+              ],
+              [
+                "CSC 4891"
+              ],
+              [
+                "CSC 4892"
+              ],
+              [
+                "CSC 4893"
+              ],
+              [
+                "CSC 5571"
+              ],
+              [
+                "CSC 5572"
+              ],
+              [
+                "CSC 5666"
+              ],
+              [
+                "CSC 5820"
+              ],
+              [
+                "CSC 5870"
+              ],
+              [
+                "CSC 5880"
+              ],
+              [
+                "CSC 5887"
+              ]
+            ],
+            "elective": true,
+            "id": "CS-artificial-intelligence-and-machine-learning-g4"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "External Electives",
+            "kind": "choose",
+            "units": [
+              2,
+              3
+            ],
+            "options": [
+              [
+                "ART 1102"
+              ],
+              [
+                "ART 1103"
+              ],
+              [
+                "ART 1104"
+              ],
+              [
+                "ART 1141"
+              ],
+              [
+                "ART 3332"
+              ],
+              [
+                "ART 4433"
+              ],
+              [
+                "ASTR 3301"
+              ],
+              [
+                "BIO 2213"
+              ],
+              [
+                "BIO 2217"
+              ],
+              [
+                "BIO 2252"
+              ],
+              [
+                "BIO 3312"
+              ],
+              [
+                "BIO 3315"
+              ],
+              [
+                "BIO 3318"
+              ],
+              [
+                "BIO 3351"
+              ],
+              [
+                "BUS 2212"
+              ],
+              [
+                "BUS 3302"
+              ],
+              [
+                "COMS 2213"
+              ],
+              [
+                "COMS 2226"
+              ],
+              [
+                "COMS 2250"
+              ],
+              [
+                "COMS 3301"
+              ],
+              [
+                "COMS 3302"
+              ],
+              [
+                "COMS 3395"
+              ],
+              [
+                "COMS 4402"
+              ],
+              [
+                "COMS 4404"
+              ],
+              [
+                "COMS 4421"
+              ],
+              [
+                "COMS 4430"
+              ],
+              [
+                "COMS 4435"
+              ],
+              [
+                "CSC 4495"
+              ],
+              [
+                "STAT 1810"
+              ],
+              [
+                "STAT 3800"
+              ],
+              [
+                "ENGL 3387"
+              ],
+              [
+                "ENGL 3390"
+              ],
+              [
+                "ENGR 3302"
+              ],
+              [
+                "GEOL 2240"
+              ],
+              [
+                "GRC 4290"
+              ],
+              [
+                "HLTH 2281"
+              ],
+              [
+                "HLTH 2297"
+              ],
+              [
+                "HLTH 3337"
+              ],
+              [
+                "IME 1140"
+              ],
+              [
+                "IME 1141"
+              ],
+              [
+                "IME 1142"
+              ],
+              [
+                "IME 1143"
+              ],
+              [
+                "IME 1156"
+              ],
+              [
+                "IME 2315"
+              ],
+              [
+                "IME 4403"
+              ],
+              [
+                "IME 4408"
+              ],
+              [
+                "IME 4435"
+              ],
+              [
+                "IME 4456"
+              ],
+              [
+                "KINE 1181"
+              ],
+              [
+                "KINE 2266"
+              ],
+              [
+                "MATE 1220"
+              ],
+              [
+                "MATH 2263"
+              ],
+              [
+                "MATH 2343"
+              ],
+              [
+                "MATH 3051"
+              ],
+              [
+                "MATH 3055"
+              ],
+              [
+                "MATH 3111"
+              ],
+              [
+                "MATH 3511"
+              ],
+              [
+                "MATH 3622"
+              ],
+              [
+                "MATH 3680"
+              ],
+              [
+                "MATH 3681"
+              ],
+              [
+                "MATH 4911"
+              ],
+              [
+                "MCRO 3301"
+              ],
+              [
+                "MCRO 3342"
+              ],
+              [
+                "ME 2210"
+              ],
+              [
+                "MSCI 1111"
+              ],
+              [
+                "PHIL 2241"
+              ],
+              [
+                "PHIL 3321"
+              ],
+              [
+                "PHIL 3322"
+              ],
+              [
+                "PHIL 3327"
+              ],
+              [
+                "PHIL 3328"
+              ],
+              [
+                "PHIL 3331"
+              ],
+              [
+                "PHIL 3341"
+              ],
+              [
+                "PHIL 4412"
+              ],
+              [
+                "PHIL 4422"
+              ],
+              [
+                "PHIL 4423"
+              ],
+              [
+                "STAT 1510"
+              ],
+              [
+                "STAT 2610"
+              ],
+              [
+                "STAT 3430"
+              ],
+              [
+                "STAT 3520"
+              ],
+              [
+                "STAT 4750"
+              ],
+              [
+                "STAT 4770"
+              ],
+              [
+                "STAT 4790"
+              ]
+            ],
+            "elective": true,
+            "id": "CS-artificial-intelligence-and-machine-learning-g5"
+          }
+        ]
+      },
+      {
+        "key": "data-engineering",
+        "name": "Data Engineering",
+        "source": "data/raw/programs/bs-cs.html:603",
+        "groups": [
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Introduction to Database Management Systems",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "CSC 3665"
+              ]
+            ],
+            "elective": false,
+            "id": "CS-data-engineering-g0"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Senior Project",
+            "kind": "choose",
+            "units": [
+              2,
+              2
+            ],
+            "options": [
+              [
+                "CSC 4460"
+              ],
+              [
+                "CSC 4461"
+              ]
+            ],
+            "elective": false,
+            "id": "CS-data-engineering-g1"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Database Management Systems Organization",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "CSC 4665"
+              ]
+            ],
+            "elective": false,
+            "id": "CS-data-engineering-g2"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Introduction to Data Science",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "DATA 3301"
+              ]
+            ],
+            "elective": false,
+            "id": "CS-data-engineering-g3"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Required Courses",
+            "kind": "choose",
+            "units": [
+              3,
+              4
+            ],
+            "options": [
+              [
+                "CSC 3250"
+              ],
+              [
+                "CSC 3662"
+              ],
+              [
+                "CSC 4310"
+              ],
+              [
+                "CSC 4610"
+              ],
+              [
+                "CSC 4667"
+              ],
+              [
+                "CSC 4691"
+              ],
+              [
+                "CSC 4692"
+              ],
+              [
+                "CSC 4693"
+              ],
+              [
+                "CSC 4820"
+              ],
+              [
+                "CSC 4880"
+              ],
+              [
+                "CSC 4888"
+              ],
+              [
+                "CSC 5660"
+              ]
+            ],
+            "elective": false,
+            "id": "CS-data-engineering-g4"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "External Electives",
+            "kind": "choose",
+            "units": [
+              5,
+              6
+            ],
+            "options": [
+              [
+                "ART 1102"
+              ],
+              [
+                "ART 1103"
+              ],
+              [
+                "ART 1104"
+              ],
+              [
+                "ART 1141"
+              ],
+              [
+                "ART 3332"
+              ],
+              [
+                "ART 4433"
+              ],
+              [
+                "ASTR 3301"
+              ],
+              [
+                "ASTR 3302"
+              ],
+              [
+                "BIO 1113"
+              ],
+              [
+                "BIO 1114"
+              ],
+              [
+                "BIO 1150"
+              ],
+              [
+                "BIO 2213"
+              ],
+              [
+                "BIO 2217"
+              ],
+              [
+                "BIO 2252"
+              ],
+              [
+                "BIO 3312"
+              ],
+              [
+                "BIO 3315"
+              ],
+              [
+                "BIO 3318"
+              ],
+              [
+                "BIO 3323"
+              ],
+              [
+                "BIO 3351"
+              ],
+              [
+                "BMED 2310"
+              ],
+              [
+                "BMED 2311"
+              ],
+              [
+                "BOT 3313"
+              ],
+              [
+                "BUS 2212"
+              ],
+              [
+                "BUS 3302"
+              ],
+              [
+                "BUS 3310"
+              ],
+              [
+                "CHEM 1120"
+              ],
+              [
+                "CHEM 1122"
+              ],
+              [
+                "COMS 2213"
+              ],
+              [
+                "COMS 2226"
+              ],
+              [
+                "COMS 2250"
+              ],
+              [
+                "COMS 3301"
+              ],
+              [
+                "COMS 3302"
+              ],
+              [
+                "COMS 3395"
+              ],
+              [
+                "COMS 4402"
+              ],
+              [
+                "COMS 4404"
+              ],
+              [
+                "COMS 4421"
+              ],
+              [
+                "COMS 4430"
+              ],
+              [
+                "COMS 4435"
+              ],
+              [
+                "CSC 4495"
+              ],
+              [
+                "STAT 1810"
+              ],
+              [
+                "STAT 3800"
+              ],
+              [
+                "STAT 3820"
+              ],
+              [
+                "EE 2115"
+              ],
+              [
+                "EE 2115L"
+              ],
+              [
+                "EE 2201"
+              ],
+              [
+                "EE 2211"
+              ],
+              [
+                "EE 2241"
+              ],
+              [
+                "ENGL 3387"
+              ],
+              [
+                "ENGL 3390"
+              ],
+              [
+                "ENGR 2211"
+              ],
+              [
+                "ENGR 2212"
+              ],
+              [
+                "ENGR 2234"
+              ],
+              [
+                "ENGR 3302"
+              ],
+              [
+                "GEOL 2240"
+              ],
+              [
+                "GEOL 2241"
+              ],
+              [
+                "GEOL 3330"
+              ],
+              [
+                "GRC 4290"
+              ],
+              [
+                "HLTH 2281"
+              ],
+              [
+                "HLTH 2297"
+              ],
+              [
+                "HLTH 3337"
+              ],
+              [
+                "IME 1140"
+              ],
+              [
+                "IME 1141"
+              ],
+              [
+                "IME 1142"
+              ],
+              [
+                "IME 1143"
+              ],
+              [
+                "IME 1156"
+              ],
+              [
+                "IME 1223"
+              ],
+              [
+                "IME 2212"
+              ],
+              [
+                "IME 2243"
+              ],
+              [
+                "IME 2315"
+              ],
+              [
+                "IME 3303"
+              ],
+              [
+                "IME 3326"
+              ],
+              [
+                "IME 3327"
+              ],
+              [
+                "IME 4403"
+              ],
+              [
+                "IME 4408"
+              ],
+              [
+                "IME 4421"
+              ],
+              [
+                "IME 4435"
+              ],
+              [
+                "IME 4456"
+              ],
+              [
+                "ISLA 3340"
+              ],
+              [
+                "ISLA 3341"
+              ],
+              [
+                "KINE 1181"
+              ],
+              [
+                "KINE 2266"
+              ],
+              [
+                "MATE 1220"
+              ],
+              [
+                "MATH 2263"
+              ],
+              [
+                "MATH 2341"
+              ],
+              [
+                "MATH 2343"
+              ],
+              [
+                "MATH 2621"
+              ],
+              [
+                "MATH 3011"
+              ],
+              [
+                "MATH 3051"
+              ],
+              [
+                "MATH 3055"
+              ],
+              [
+                "MATH 3111"
+              ],
+              [
+                "MATH 3511"
+              ],
+              [
+                "MATH 3622"
+              ],
+              [
+                "MATH 3651"
+              ],
+              [
+                "MATH 3680"
+              ],
+              [
+                "MATH 3681"
+              ],
+              [
+                "MATH 4052"
+              ],
+              [
+                "MATH 4531"
+              ],
+              [
+                "MATH 4911"
+              ],
+              [
+                "MCRO 2227"
+              ],
+              [
+                "MCRO 3301"
+              ],
+              [
+                "MCRO 3342"
+              ],
+              [
+                "MCRO 4421"
+              ],
+              [
+                "ME 2204"
+              ],
+              [
+                "ME 2210"
+              ],
+              [
+                "ME 2212"
+              ],
+              [
+                "MSCI 1111"
+              ],
+              [
+                "MSCI 1112"
+              ],
+              [
+                "PHIL 2241"
+              ],
+              [
+                "PHIL 3321"
+              ],
+              [
+                "PHIL 3322"
+              ],
+              [
+                "PHIL 3327"
+              ],
+              [
+                "PHIL 3328"
+              ],
+              [
+                "PHIL 3331"
+              ],
+              [
+                "PHIL 3341"
+              ],
+              [
+                "PHIL 4412"
+              ],
+              [
+                "PHIL 4422"
+              ],
+              [
+                "PHIL 4423"
+              ],
+              [
+                "PHYS 1141"
+              ],
+              [
+                "PHYS 1143"
+              ],
+              [
+                "PHYS 2211"
+              ],
+              [
+                "PSY 3302"
+              ],
+              [
+                "PSY 3350"
+              ],
+              [
+                "PSY 3357"
+              ],
+              [
+                "STAT 1510"
+              ],
+              [
+                "STAT 2610"
+              ],
+              [
+                "STAT 3430"
+              ],
+              [
+                "STAT 3520"
+              ],
+              [
+                "STAT 3540"
+              ],
+              [
+                "STAT 4610"
+              ],
+              [
+                "STAT 4750"
+              ],
+              [
+                "STAT 4770"
+              ],
+              [
+                "STAT 4790"
+              ]
+            ],
+            "elective": true,
+            "id": "CS-data-engineering-g5"
+          }
+        ]
+      },
+      {
+        "key": "game-development",
+        "name": "Game Development",
+        "source": "data/raw/programs/bs-cs.html:606",
+        "groups": [
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Game Design and Development",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "CSC 3710"
+              ]
+            ],
+            "elective": false,
+            "id": "CS-game-development-g0"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Game Engineering and Critical Analysis",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "CSC 3780"
+              ]
+            ],
+            "elective": false,
+            "id": "CS-game-development-g1"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Senior Project",
+            "kind": "choose",
+            "units": [
+              2,
+              2
+            ],
+            "options": [
+              [
+                "CSC 4460"
+              ],
+              [
+                "CSC 4461"
+              ]
+            ],
+            "elective": false,
+            "id": "CS-game-development-g2"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Video Games and Society",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "COMS 4404"
+              ]
+            ],
+            "elective": false,
+            "id": "CS-game-development-g3"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Computer Science Electives",
+            "kind": "choose",
+            "units": [
+              7,
+              8
+            ],
+            "options": [
+              [
+                "CSC 3760"
+              ],
+              [
+                "CSC 4036"
+              ],
+              [
+                "CSC 4037"
+              ],
+              [
+                "CSC 4184"
+              ],
+              [
+                "CSC 4186"
+              ],
+              [
+                "CSC 4471"
+              ],
+              [
+                "CSC 4472"
+              ],
+              [
+                "CSC 4710"
+              ],
+              [
+                "CSC 4730"
+              ],
+              [
+                "CSC 4740"
+              ],
+              [
+                "CSC 4760"
+              ],
+              [
+                "CSC 4770"
+              ],
+              [
+                "CSC 4791"
+              ],
+              [
+                "CSC 4792"
+              ],
+              [
+                "CSC 4793"
+              ],
+              [
+                "CSC 4880"
+              ],
+              [
+                "CSC 4991"
+              ],
+              [
+                "CSC 4992"
+              ],
+              [
+                "CSC 4993"
+              ],
+              [
+                "CSC 5571"
+              ],
+              [
+                "CSC 5572"
+              ],
+              [
+                "CSC 5710"
+              ],
+              [
+                "CSC 5740"
+              ],
+              [
+                "CSC 5770"
+              ],
+              [
+                "CSC 5870"
+              ],
+              [
+                "CSC 5880"
+              ]
+            ],
+            "elective": true,
+            "id": "CS-game-development-g4"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "External Electives",
+            "kind": "choose",
+            "units": [
+              2,
+              3
+            ],
+            "options": [
+              [
+                "ART 1102"
+              ],
+              [
+                "ART 1103"
+              ],
+              [
+                "ART 1104"
+              ],
+              [
+                "ART 1141"
+              ],
+              [
+                "ART 3332"
+              ],
+              [
+                "ART 4433"
+              ],
+              [
+                "ASTR 3301"
+              ],
+              [
+                "BIO 2213"
+              ],
+              [
+                "BIO 2217"
+              ],
+              [
+                "BIO 2252"
+              ],
+              [
+                "BIO 3312"
+              ],
+              [
+                "BIO 3315"
+              ],
+              [
+                "BIO 3318"
+              ],
+              [
+                "BIO 3351"
+              ],
+              [
+                "BUS 2212"
+              ],
+              [
+                "BUS 3302"
+              ],
+              [
+                "COMS 2213"
+              ],
+              [
+                "COMS 2226"
+              ],
+              [
+                "COMS 2250"
+              ],
+              [
+                "COMS 3301"
+              ],
+              [
+                "COMS 3302"
+              ],
+              [
+                "COMS 3395"
+              ],
+              [
+                "COMS 4402"
+              ],
+              [
+                "COMS 4421"
+              ],
+              [
+                "COMS 4430"
+              ],
+              [
+                "COMS 4435"
+              ],
+              [
+                "CSC 4495"
+              ],
+              [
+                "STAT 1810"
+              ],
+              [
+                "STAT 3800"
+              ],
+              [
+                "ENGL 3387"
+              ],
+              [
+                "ENGL 3390"
+              ],
+              [
+                "ENGR 3302"
+              ],
+              [
+                "GEOL 2240"
+              ],
+              [
+                "GRC 4290"
+              ],
+              [
+                "HLTH 2281"
+              ],
+              [
+                "HLTH 2297"
+              ],
+              [
+                "HLTH 3337"
+              ],
+              [
+                "IME 1140"
+              ],
+              [
+                "IME 1141"
+              ],
+              [
+                "IME 1142"
+              ],
+              [
+                "IME 1143"
+              ],
+              [
+                "IME 1156"
+              ],
+              [
+                "IME 2315"
+              ],
+              [
+                "IME 4403"
+              ],
+              [
+                "IME 4408"
+              ],
+              [
+                "IME 4435"
+              ],
+              [
+                "IME 4456"
+              ],
+              [
+                "KINE 1181"
+              ],
+              [
+                "KINE 2266"
+              ],
+              [
+                "MATE 1220"
+              ],
+              [
+                "MATH 2263"
+              ],
+              [
+                "MATH 2343"
+              ],
+              [
+                "MATH 3051"
+              ],
+              [
+                "MATH 3055"
+              ],
+              [
+                "MATH 3111"
+              ],
+              [
+                "MATH 3511"
+              ],
+              [
+                "MATH 3622"
+              ],
+              [
+                "MATH 3680"
+              ],
+              [
+                "MATH 3681"
+              ],
+              [
+                "MATH 4911"
+              ],
+              [
+                "MCRO 3301"
+              ],
+              [
+                "MCRO 3342"
+              ],
+              [
+                "ME 2210"
+              ],
+              [
+                "MSCI 1111"
+              ],
+              [
+                "PHIL 2241"
+              ],
+              [
+                "PHIL 3321"
+              ],
+              [
+                "PHIL 3322"
+              ],
+              [
+                "PHIL 3327"
+              ],
+              [
+                "PHIL 3328"
+              ],
+              [
+                "PHIL 3331"
+              ],
+              [
+                "PHIL 3341"
+              ],
+              [
+                "PHIL 4412"
+              ],
+              [
+                "PHIL 4422"
+              ],
+              [
+                "PHIL 4423"
+              ],
+              [
+                "STAT 1510"
+              ],
+              [
+                "STAT 2610"
+              ],
+              [
+                "STAT 3430"
+              ],
+              [
+                "STAT 3520"
+              ],
+              [
+                "STAT 4750"
+              ],
+              [
+                "STAT 4770"
+              ],
+              [
+                "STAT 4790"
+              ]
+            ],
+            "elective": true,
+            "id": "CS-game-development-g5"
+          }
+        ]
+      },
+      {
+        "key": "graphics",
+        "name": "Graphics",
+        "source": "data/raw/programs/bs-cs.html:609",
+        "groups": [
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Senior Project",
+            "kind": "choose",
+            "units": [
+              2,
+              2
+            ],
+            "options": [
+              [
+                "CSC 4460"
+              ],
+              [
+                "CSC 4461"
+              ]
+            ],
+            "elective": false,
+            "id": "CS-graphics-g0"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Introduction to Computer Graphics",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "CSC 4710"
+              ]
+            ],
+            "elective": false,
+            "id": "CS-graphics-g1"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Graphics Electives",
+            "kind": "choose",
+            "units": [
+              6,
+              6
+            ],
+            "options": [
+              [
+                "CSC 4471"
+              ],
+              [
+                "CSC 4472"
+              ],
+              [
+                "CSC 4730"
+              ],
+              [
+                "CSC 4740"
+              ],
+              [
+                "CSC 4760"
+              ],
+              [
+                "CSC 4770"
+              ]
+            ],
+            "elective": true,
+            "id": "CS-graphics-g2"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Concentration Electives",
+            "kind": "choose",
+            "units": [
+              6,
+              7
+            ],
+            "options": [
+              [
+                "ART 3332"
+              ],
+              [
+                "ART 4433"
+              ],
+              [
+                "CSC 3710"
+              ],
+              [
+                "CSC 3760"
+              ],
+              [
+                "CSC 3780"
+              ],
+              [
+                "CSC 4471"
+              ],
+              [
+                "CSC 4472"
+              ],
+              [
+                "CSC 4730"
+              ],
+              [
+                "CSC 4740"
+              ],
+              [
+                "CSC 4760"
+              ],
+              [
+                "CSC 4770"
+              ],
+              [
+                "CSC 4791"
+              ],
+              [
+                "CSC 4792"
+              ],
+              [
+                "CSC 4793"
+              ],
+              [
+                "CSC 4991"
+              ],
+              [
+                "CSC 4992"
+              ],
+              [
+                "CSC 4993"
+              ],
+              [
+                "CSC 5571"
+              ],
+              [
+                "CSC 5572"
+              ],
+              [
+                "CSC 5710"
+              ],
+              [
+                "CSC 5740"
+              ],
+              [
+                "CSC 5770"
+              ],
+              [
+                "ENGR 2995"
+              ],
+              [
+                "ENGR 4995"
+              ]
+            ],
+            "elective": true,
+            "id": "CS-graphics-g3"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "External Electives",
+            "kind": "choose",
+            "units": [
+              5,
+              6
+            ],
+            "options": [
+              [
+                "ART 1102"
+              ],
+              [
+                "ART 1103"
+              ],
+              [
+                "ART 1104"
+              ],
+              [
+                "ART 1141"
+              ],
+              [
+                "ART 3332"
+              ],
+              [
+                "ART 4433"
+              ],
+              [
+                "ASTR 3301"
+              ],
+              [
+                "ASTR 3302"
+              ],
+              [
+                "BIO 1113"
+              ],
+              [
+                "BIO 1114"
+              ],
+              [
+                "BIO 1150"
+              ],
+              [
+                "BIO 2213"
+              ],
+              [
+                "BIO 2217"
+              ],
+              [
+                "BIO 2252"
+              ],
+              [
+                "BIO 3312"
+              ],
+              [
+                "BIO 3315"
+              ],
+              [
+                "BIO 3318"
+              ],
+              [
+                "BIO 3323"
+              ],
+              [
+                "BIO 3351"
+              ],
+              [
+                "BMED 2310"
+              ],
+              [
+                "BMED 2311"
+              ],
+              [
+                "BOT 3313"
+              ],
+              [
+                "BUS 2212"
+              ],
+              [
+                "BUS 3302"
+              ],
+              [
+                "BUS 3310"
+              ],
+              [
+                "CHEM 1120"
+              ],
+              [
+                "CHEM 1122"
+              ],
+              [
+                "COMS 2213"
+              ],
+              [
+                "COMS 2226"
+              ],
+              [
+                "COMS 2250"
+              ],
+              [
+                "COMS 3301"
+              ],
+              [
+                "COMS 3302"
+              ],
+              [
+                "COMS 3395"
+              ],
+              [
+                "COMS 4402"
+              ],
+              [
+                "COMS 4404"
+              ],
+              [
+                "COMS 4421"
+              ],
+              [
+                "COMS 4430"
+              ],
+              [
+                "COMS 4435"
+              ],
+              [
+                "CSC 4495"
+              ],
+              [
+                "STAT 1810"
+              ],
+              [
+                "STAT 3800"
+              ],
+              [
+                "STAT 3820"
+              ],
+              [
+                "EE 2115"
+              ],
+              [
+                "EE 2115L"
+              ],
+              [
+                "EE 2201"
+              ],
+              [
+                "EE 2211"
+              ],
+              [
+                "EE 2241"
+              ],
+              [
+                "ENGL 3387"
+              ],
+              [
+                "ENGL 3390"
+              ],
+              [
+                "ENGR 2211"
+              ],
+              [
+                "ENGR 2212"
+              ],
+              [
+                "ENGR 2234"
+              ],
+              [
+                "ENGR 3302"
+              ],
+              [
+                "GEOL 2240"
+              ],
+              [
+                "GEOL 2241"
+              ],
+              [
+                "GEOL 3330"
+              ],
+              [
+                "GRC 4290"
+              ],
+              [
+                "HLTH 2281"
+              ],
+              [
+                "HLTH 2297"
+              ],
+              [
+                "HLTH 3337"
+              ],
+              [
+                "IME 1140"
+              ],
+              [
+                "IME 1141"
+              ],
+              [
+                "IME 1142"
+              ],
+              [
+                "IME 1143"
+              ],
+              [
+                "IME 1156"
+              ],
+              [
+                "IME 1223"
+              ],
+              [
+                "IME 2212"
+              ],
+              [
+                "IME 2243"
+              ],
+              [
+                "IME 2315"
+              ],
+              [
+                "IME 3303"
+              ],
+              [
+                "IME 3326"
+              ],
+              [
+                "IME 3327"
+              ],
+              [
+                "IME 4403"
+              ],
+              [
+                "IME 4408"
+              ],
+              [
+                "IME 4421"
+              ],
+              [
+                "IME 4435"
+              ],
+              [
+                "IME 4456"
+              ],
+              [
+                "ISLA 3340"
+              ],
+              [
+                "ISLA 3341"
+              ],
+              [
+                "KINE 1181"
+              ],
+              [
+                "KINE 2266"
+              ],
+              [
+                "MATE 1220"
+              ],
+              [
+                "MATH 2263"
+              ],
+              [
+                "MATH 2341"
+              ],
+              [
+                "MATH 2343"
+              ],
+              [
+                "MATH 2621"
+              ],
+              [
+                "MATH 3011"
+              ],
+              [
+                "MATH 3051"
+              ],
+              [
+                "MATH 3055"
+              ],
+              [
+                "MATH 3111"
+              ],
+              [
+                "MATH 3511"
+              ],
+              [
+                "MATH 3622"
+              ],
+              [
+                "MATH 3651"
+              ],
+              [
+                "MATH 3680"
+              ],
+              [
+                "MATH 3681"
+              ],
+              [
+                "MATH 4052"
+              ],
+              [
+                "MATH 4531"
+              ],
+              [
+                "MATH 4911"
+              ],
+              [
+                "MCRO 2227"
+              ],
+              [
+                "MCRO 3301"
+              ],
+              [
+                "MCRO 3342"
+              ],
+              [
+                "MCRO 4421"
+              ],
+              [
+                "ME 2204"
+              ],
+              [
+                "ME 2210"
+              ],
+              [
+                "ME 2212"
+              ],
+              [
+                "MSCI 1111"
+              ],
+              [
+                "MSCI 1112"
+              ],
+              [
+                "PHIL 2241"
+              ],
+              [
+                "PHIL 3321"
+              ],
+              [
+                "PHIL 3322"
+              ],
+              [
+                "PHIL 3327"
+              ],
+              [
+                "PHIL 3328"
+              ],
+              [
+                "PHIL 3331"
+              ],
+              [
+                "PHIL 3341"
+              ],
+              [
+                "PHIL 4412"
+              ],
+              [
+                "PHIL 4422"
+              ],
+              [
+                "PHIL 4423"
+              ],
+              [
+                "PHYS 1141"
+              ],
+              [
+                "PHYS 1143"
+              ],
+              [
+                "PHYS 2211"
+              ],
+              [
+                "PSY 3302"
+              ],
+              [
+                "PSY 3350"
+              ],
+              [
+                "PSY 3357"
+              ],
+              [
+                "STAT 1510"
+              ],
+              [
+                "STAT 2610"
+              ],
+              [
+                "STAT 3430"
+              ],
+              [
+                "STAT 3520"
+              ],
+              [
+                "STAT 3540"
+              ],
+              [
+                "STAT 3820"
+              ],
+              [
+                "STAT 4610"
+              ],
+              [
+                "STAT 4750"
+              ],
+              [
+                "STAT 4770"
+              ],
+              [
+                "STAT 4790"
+              ]
+            ],
+            "elective": true,
+            "id": "CS-graphics-g4"
+          }
+        ]
+      },
+      {
+        "key": "privacy-and-security",
+        "name": "Privacy and Security",
+        "source": "data/raw/programs/bs-cs.html:612",
+        "groups": [
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Introduction to Privacy: Policy and Technology",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "CSC 3250"
+              ]
+            ],
+            "elective": false,
+            "id": "CS-privacy-and-security-g0"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Interdisciplinary Privacy and Security Capstone I",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "CSC 4260"
+              ]
+            ],
+            "elective": false,
+            "id": "CS-privacy-and-security-g1"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Senior Project - Privacy and Security Capstone II",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "CSC 4261"
+              ]
+            ],
+            "elective": false,
+            "id": "CS-privacy-and-security-g2"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Concentration Electives",
+            "kind": "choose",
+            "units": [
+              8,
+              9
+            ],
+            "options": [
+              [
+                "CSC 3203"
+              ],
+              [
+                "CSC 4210"
+              ],
+              [
+                "CSC 4212"
+              ],
+              [
+                "CSC 4214"
+              ],
+              [
+                "CSC 4230"
+              ],
+              [
+                "CSC 4270"
+              ],
+              [
+                "CSC 4291"
+              ],
+              [
+                "CSC 4292"
+              ],
+              [
+                "CSC 4293"
+              ],
+              [
+                "CSC 4310"
+              ],
+              [
+                "CSC 4471"
+              ],
+              [
+                "CSC 4472"
+              ],
+              [
+                "CSC 5201"
+              ],
+              [
+                "CSC 5210"
+              ],
+              [
+                "CSC 5220"
+              ],
+              [
+                "CSC 5270"
+              ],
+              [
+                "CSC 5281"
+              ],
+              [
+                "CSC 5571"
+              ],
+              [
+                "CSC 5572"
+              ],
+              [
+                "CPE 2301",
+                "CPE 3300"
+              ],
+              [
+                "CPE 4220"
+              ],
+              [
+                "CPE 4250"
+              ],
+              [
+                "CPE 4280"
+              ],
+              [
+                "CPE 4464"
+              ],
+              [
+                "ENGR 2995"
+              ],
+              [
+                "ENGR 4995"
+              ]
+            ],
+            "elective": true,
+            "id": "CS-privacy-and-security-g3"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Mathematics Electives",
+            "kind": "choose",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "MATH 2263"
+              ],
+              [
+                "MATH 3051"
+              ],
+              [
+                "MATH 3055"
+              ],
+              [
+                "MATH 3111"
+              ],
+              [
+                "MATH 4911"
+              ]
+            ],
+            "elective": false,
+            "id": "CS-privacy-and-security-g4"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "External Electives",
+            "kind": "choose",
+            "units": [
+              2,
+              3
+            ],
+            "options": [
+              [
+                "ART 1102"
+              ],
+              [
+                "ART 1103"
+              ],
+              [
+                "ART 1104"
+              ],
+              [
+                "ART 1141"
+              ],
+              [
+                "ART 3332"
+              ],
+              [
+                "ART 4433"
+              ],
+              [
+                "ASTR 3301"
+              ],
+              [
+                "BIO 2213"
+              ],
+              [
+                "BIO 2217"
+              ],
+              [
+                "BIO 2252"
+              ],
+              [
+                "BIO 3312"
+              ],
+              [
+                "BIO 3315"
+              ],
+              [
+                "BIO 3318"
+              ],
+              [
+                "BIO 3351"
+              ],
+              [
+                "BUS 2212"
+              ],
+              [
+                "BUS 3302"
+              ],
+              [
+                "COMS 2213"
+              ],
+              [
+                "COMS 2226"
+              ],
+              [
+                "COMS 2250"
+              ],
+              [
+                "COMS 3301"
+              ],
+              [
+                "COMS 3302"
+              ],
+              [
+                "COMS 3395"
+              ],
+              [
+                "COMS 4402"
+              ],
+              [
+                "COMS 4404"
+              ],
+              [
+                "COMS 4421"
+              ],
+              [
+                "COMS 4430"
+              ],
+              [
+                "COMS 4435"
+              ],
+              [
+                "CSC 4495"
+              ],
+              [
+                "STAT 1810"
+              ],
+              [
+                "STAT 3800"
+              ],
+              [
+                "ENGL 3387"
+              ],
+              [
+                "ENGL 3390"
+              ],
+              [
+                "ENGR 3302"
+              ],
+              [
+                "GEOL 2240"
+              ],
+              [
+                "GRC 4290"
+              ],
+              [
+                "HLTH 2281"
+              ],
+              [
+                "HLTH 2297"
+              ],
+              [
+                "HLTH 3337"
+              ],
+              [
+                "IME 1140"
+              ],
+              [
+                "IME 1141"
+              ],
+              [
+                "IME 1142"
+              ],
+              [
+                "IME 1143"
+              ],
+              [
+                "IME 1156"
+              ],
+              [
+                "IME 2315"
+              ],
+              [
+                "IME 4403"
+              ],
+              [
+                "IME 4435"
+              ],
+              [
+                "IME 4456"
+              ],
+              [
+                "KINE 1181"
+              ],
+              [
+                "KINE 2266"
+              ],
+              [
+                "MATE 1220"
+              ],
+              [
+                "MATH 2263"
+              ],
+              [
+                "MATH 2343"
+              ],
+              [
+                "MATH 2621"
+              ],
+              [
+                "MATH 3011"
+              ],
+              [
+                "MATH 3051"
+              ],
+              [
+                "MATH 3055"
+              ],
+              [
+                "MATH 3111"
+              ],
+              [
+                "MATH 3511"
+              ],
+              [
+                "MATH 3622"
+              ],
+              [
+                "MATH 3680"
+              ],
+              [
+                "MATH 3681"
+              ],
+              [
+                "MATH 4531"
+              ],
+              [
+                "MATH 4911"
+              ],
+              [
+                "MCRO 3301"
+              ],
+              [
+                "MCRO 3342"
+              ],
+              [
+                "ME 2210"
+              ],
+              [
+                "MSCI 1111"
+              ],
+              [
+                "PHIL 2241"
+              ],
+              [
+                "PHIL 3321"
+              ],
+              [
+                "PHIL 3322"
+              ],
+              [
+                "PHIL 3327"
+              ],
+              [
+                "PHIL 3328"
+              ],
+              [
+                "PHIL 3331"
+              ],
+              [
+                "PHIL 3341"
+              ],
+              [
+                "PHIL 4412"
+              ],
+              [
+                "PHIL 4422"
+              ],
+              [
+                "PHIL 4423"
+              ],
+              [
+                "STAT 1510"
+              ],
+              [
+                "STAT 2610"
+              ],
+              [
+                "STAT 3430"
+              ],
+              [
+                "STAT 3520"
+              ],
+              [
+                "STAT 4750"
+              ],
+              [
+                "STAT 4770"
+              ],
+              [
+                "STAT 4790"
+              ]
+            ],
+            "elective": true,
+            "id": "CS-privacy-and-security-g5"
+          }
+        ]
+      }
     ]
   },
   "SE": {
@@ -2332,6 +4736,1044 @@
         ],
         "id": "CPE-g27",
         "elective": false
+      }
+    ],
+    "general_curriculum": {
+      "name": "General Curriculum in Computer Engineering",
+      "source": "data/raw/programs/bs-cpe.html:594"
+    },
+    "concentrations": [
+      {
+        "key": "computer-architecture",
+        "name": "Computer Architecture",
+        "source": "data/raw/programs/bs-cpe.html:597",
+        "groups": [
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Linear Algebra",
+            "kind": "choose",
+            "units": [
+              3,
+              4
+            ],
+            "options": [
+              [
+                "MATH 1151"
+              ],
+              [
+                "MATH 2341"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-g25"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Calculus III",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "MATH 2263"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-computer-architecture-g1"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "General Physics III: Modern Physics",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "PHYS 2211"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-computer-architecture-g2"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Required Courses",
+            "kind": "choose",
+            "units": [
+              3,
+              4
+            ],
+            "options": [
+              [
+                "CPE 3345"
+              ],
+              [
+                "CPE 4280"
+              ],
+              [
+                "CPE 4455"
+              ],
+              [
+                "CSC 4669"
+              ],
+              [
+                "CSC 4310"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-computer-architecture-g3"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Electronics I and Electronics Laboratory I",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "EE 3306",
+                "EE 3306L"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-computer-architecture-g4"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Advanced Computer Architecture",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "CPE 4300"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-computer-architecture-g5"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Senior Project",
+            "kind": "choose",
+            "units": [
+              6,
+              6
+            ],
+            "options": [
+              [
+                "CSC 4260",
+                "CSC 4261"
+              ],
+              [
+                "CPE 4460",
+                "CPE 4461"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-computer-architecture-g6"
+          }
+        ]
+      },
+      {
+        "key": "computer-hardware-engineering",
+        "name": "Computer Hardware Engineering",
+        "source": "data/raw/programs/bs-cpe.html:600",
+        "groups": [
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Electronics I and Electronics Laboratory I",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "EE 3306",
+                "EE 3306L"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-computer-hardware-engineering-g0"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Computer-Aided Design of VLSI Devices",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "EE 4431"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-computer-hardware-engineering-g1"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Math and Science Support",
+            "kind": "choose",
+            "units": [
+              6,
+              6
+            ],
+            "options": [
+              [
+                "MATH 1151",
+                "MATH 2343"
+              ],
+              [
+                "MATH 2341"
+              ]
+            ],
+            "plus": [
+              null,
+              "Select any MATH course"
+            ],
+            "elective": false,
+            "id": "CPE-computer-hardware-engineering-g2"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Technical Electives",
+            "kind": "choose",
+            "units": [
+              12,
+              12
+            ],
+            "options": [
+              [
+                "CPE 4280"
+              ],
+              [
+                "CPE 4400"
+              ],
+              [
+                "CPE 4455"
+              ],
+              [
+                "CPE 4491"
+              ],
+              [
+                "CPE 4492"
+              ],
+              [
+                "CPE 4493"
+              ],
+              [
+                "EE 2212"
+              ],
+              [
+                "EE 2328"
+              ],
+              [
+                "EE 3302",
+                "EE 3302L"
+              ],
+              [
+                "EE 3308",
+                "EE 3308L"
+              ],
+              [
+                "EE 3335",
+                "EE 3335L"
+              ],
+              [
+                "EE 4412"
+              ],
+              [
+                "EE 4452"
+              ],
+              [
+                "EE 4528"
+              ],
+              [
+                "ENGR 2995"
+              ],
+              [
+                "ENGR 4995"
+              ],
+              [
+                "ENGR 5995"
+              ],
+              [
+                "IME 1156"
+              ],
+              [
+                "MATE 1220"
+              ],
+              [
+                "MATE 3340"
+              ],
+              [
+                "PHYS 2211"
+              ],
+              [
+                "PHYS 4425"
+              ]
+            ],
+            "elective": true,
+            "id": "CPE-computer-hardware-engineering-g3"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Senior Project",
+            "kind": "choose",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "CPE 4460",
+                "CPE 4461"
+              ],
+              [
+                "CSC 4260",
+                "CSC 4261"
+              ],
+              [
+                "ENGR 4460",
+                "ENGR 4461"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-g27"
+          }
+        ]
+      },
+      {
+        "key": "computer-systems",
+        "name": "Computer Systems",
+        "source": "data/raw/programs/bs-cpe.html:603",
+        "groups": [
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Linear Algebra",
+            "kind": "choose",
+            "units": [
+              3,
+              4
+            ],
+            "options": [
+              [
+                "MATH 1151"
+              ],
+              [
+                "MATH 2341"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-g25"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Electronics I and Electronics Laboratory I",
+            "kind": "choose",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "EE 3306",
+                "EE 3306L"
+              ],
+              [
+                "EE 2328"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-g26"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Required Courses",
+            "kind": "choose",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "CSC 4214"
+              ],
+              [
+                "CPE 4220"
+              ],
+              [
+                "CPE 4280"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-computer-systems-g2"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Required Courses",
+            "kind": "choose",
+            "units": [
+              3,
+              4
+            ],
+            "options": [
+              [
+                "CSC 4310"
+              ],
+              [
+                "CSC 4554"
+              ],
+              [
+                "CPE 4465"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-computer-systems-g3"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Scalable Server Implementation and Testing",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "CPE 4650"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-computer-systems-g4"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Distributed Systems",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "CSC 4669"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-computer-systems-g5"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Senior Project",
+            "kind": "choose",
+            "units": [
+              6,
+              6
+            ],
+            "options": [
+              [
+                "CPE 4460",
+                "CPE 4461"
+              ],
+              [
+                "CSC 4260",
+                "CSC 4261"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-computer-systems-g6"
+          }
+        ]
+      },
+      {
+        "key": "embedded-systems",
+        "name": "Embedded Systems",
+        "source": "data/raw/programs/bs-cpe.html:606",
+        "groups": [
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Linear Algebra + Differential Equations",
+            "kind": "choose",
+            "units": [
+              6,
+              6
+            ],
+            "options": [
+              [
+                "MATH 1151",
+                "MATH 2343"
+              ],
+              [
+                "MATH 2341"
+              ]
+            ],
+            "plus": [
+              null,
+              "Select any BIO, BOT, MCRO, MSCI, CHEM, MATH, ASTR, GEOL, PHYS, or STAT course"
+            ],
+            "elective": false,
+            "id": "CPE-embedded-systems-g0"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Signals and Systems",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "EE 2328"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-embedded-systems-g1"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Advanced Microcontrollers and Embedded Applications",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "CPE 4180"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-embedded-systems-g2"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Introduction to Real-Time Operating Systems",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "CPE 4390"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-embedded-systems-g3"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "High-Performance Embedded Systems",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "CPE 4420"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-embedded-systems-g4"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Design of Fault-Tolerant Systems",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "CPE 4455"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-embedded-systems-g5"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Senior Project",
+            "kind": "choose",
+            "units": [
+              4,
+              6
+            ],
+            "options": [
+              [
+                "CPE 4460",
+                "CPE 4461"
+              ],
+              [
+                "CSC 4260",
+                "CSC 4261"
+              ],
+              [
+                "ENGR 4460",
+                "ENGR 4461"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-g27"
+          }
+        ]
+      },
+      {
+        "key": "robotics-and-autonomous-systems",
+        "name": "Robotics and Autonomous Systems",
+        "source": "data/raw/programs/bs-cpe.html:609",
+        "groups": [
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Signals and Systems",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "EE 2328"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-robotics-and-autonomous-systems-g0"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Introduction to Mechanics",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "ENGR 2211"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-robotics-and-autonomous-systems-g1"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Linear Analysis",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "MATH 2341"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-robotics-and-autonomous-systems-g2"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Engineering Dynamics",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "ME 2212"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-robotics-and-autonomous-systems-g3"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Robotic Electives",
+            "kind": "choose",
+            "units": [
+              11,
+              11
+            ],
+            "options": [
+              [
+                "BMED 3410"
+              ],
+              [
+                "CPE 4140"
+              ],
+              [
+                "CPE 4160"
+              ],
+              [
+                "CPE 4180"
+              ],
+              [
+                "CPE 4280"
+              ],
+              [
+                "CPE 4390"
+              ],
+              [
+                "CPE 4420"
+              ],
+              [
+                "CPE 4455"
+              ],
+              [
+                "CPE 4491"
+              ],
+              [
+                "CPE 4492"
+              ],
+              [
+                "CPE 4493"
+              ],
+              [
+                "CSC 4291"
+              ],
+              [
+                "CSC 4292"
+              ],
+              [
+                "CSC 4293"
+              ],
+              [
+                "CSC 4888"
+              ],
+              [
+                "EE 3302",
+                "EE 3302L"
+              ],
+              [
+                "EE 4419"
+              ],
+              [
+                "EE 4528"
+              ],
+              [
+                "IME 4456"
+              ],
+              [
+                "ME 3313"
+              ],
+              [
+                "ME 3317"
+              ],
+              [
+                "ME 3318"
+              ],
+              [
+                "ME 4416"
+              ],
+              [
+                "ME 4417"
+              ],
+              [
+                "ME 4423"
+              ]
+            ],
+            "elective": true,
+            "id": "CPE-robotics-and-autonomous-systems-g4"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Senior Project",
+            "kind": "choose",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "CPE 4460",
+                "CPE 4461"
+              ],
+              [
+                "CSC 4260",
+                "CSC 4261"
+              ],
+              [
+                "ENGR 4460",
+                "ENGR 4461"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-g27"
+          }
+        ]
+      },
+      {
+        "key": "security",
+        "name": "Security",
+        "source": "data/raw/programs/bs-cpe.html:612",
+        "groups": [
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Linear Algebra",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "MATH 1151"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-security-g0"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Electronics I and Electronics Laboratory I",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "EE 3306",
+                "EE 3306L"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-security-g1"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Interdisciplinary Privacy and Security Capstone I and Senior Project - Privacy and Security Capstone II",
+            "kind": "required",
+            "units": [
+              6,
+              6
+            ],
+            "options": [
+              [
+                "CSC 4260",
+                "CSC 4261"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-security-g2"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Required Courses",
+            "kind": "choose",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "MATH 2263"
+              ],
+              [
+                "MATH 3051"
+              ],
+              [
+                "MATH 3055"
+              ],
+              [
+                "MATH 3111"
+              ],
+              [
+                "MATH 4911"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-security-g3"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "CPE Security Elective",
+            "kind": "choose",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "CSC 4212"
+              ],
+              [
+                "CPE 4220"
+              ],
+              [
+                "CPE 4250"
+              ],
+              [
+                "CPE 4280"
+              ]
+            ],
+            "elective": false,
+            "id": "CPE-security-g4"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Concentration Elective",
+            "kind": "choose",
+            "units": [
+              11,
+              11
+            ],
+            "options": [
+              [
+                "CSC 3001"
+              ],
+              [
+                "CSC 3100"
+              ],
+              [
+                "CSC 3203"
+              ],
+              [
+                "CSC 3250"
+              ],
+              [
+                "CSC 4210"
+              ],
+              [
+                "CSC 4212"
+              ],
+              [
+                "CSC 4214"
+              ],
+              [
+                "CSC 4230"
+              ],
+              [
+                "CSC 4270"
+              ],
+              [
+                "CSC 4291"
+              ],
+              [
+                "CSC 4292"
+              ],
+              [
+                "CSC 4293"
+              ],
+              [
+                "CSC 4310"
+              ],
+              [
+                "CSC 4471"
+              ],
+              [
+                "CSC 4472"
+              ],
+              [
+                "CSC 5201"
+              ],
+              [
+                "CSC 5210"
+              ],
+              [
+                "CSC 5220"
+              ],
+              [
+                "CSC 5270"
+              ],
+              [
+                "CSC 5571"
+              ],
+              [
+                "CSC 5572"
+              ],
+              [
+                "CPE 4220"
+              ],
+              [
+                "CPE 4250"
+              ],
+              [
+                "CPE 4280"
+              ],
+              [
+                "CPE 4495"
+              ],
+              [
+                "ENGR 2995"
+              ],
+              [
+                "ENGR 4995"
+              ],
+              [
+                "ENGR 5995"
+              ],
+              [
+                "MATH 3051"
+              ],
+              [
+                "MATH 3055"
+              ],
+              [
+                "MATH 3111"
+              ],
+              [
+                "MATH 4911"
+              ]
+            ],
+            "elective": true,
+            "id": "CPE-security-g5"
+          }
+        ]
       }
     ]
   },
@@ -3725,6 +7167,596 @@
         ],
         "id": "ME-g33",
         "elective": true
+      }
+    ],
+    "general_curriculum": {
+      "name": "General Curriculum in Mechanical Engineering",
+      "source": "data/raw/programs/bs-me.html:584"
+    },
+    "concentrations": [
+      {
+        "key": "energy-resources",
+        "name": "Energy Resources",
+        "source": "data/raw/programs/bs-me.html:587",
+        "groups": [
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Energy Conversion",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "ME 3315"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-energy-resources-g0"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Vibrations and System Modeling",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "ME 3317"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-g29"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Mechanical Controls and Implementations",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "ME 4417"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-g30"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Senior Design Project I",
+            "kind": "required",
+            "units": [
+              2,
+              2
+            ],
+            "options": [
+              [
+                "ME 4460"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-g31"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Senior Design Project II",
+            "kind": "required",
+            "units": [
+              2,
+              2
+            ],
+            "options": [
+              [
+                "ME 4461"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-g32"
+          },
+          {
+            "source": "concentration",
+            "section": "Technical Electives",
+            "label": "Technical Electives",
+            "kind": "choose",
+            "units": [
+              8,
+              9
+            ],
+            "options": [
+              [
+                "EE 3255",
+                "EE 3255L"
+              ],
+              [
+                "EE 4420"
+              ],
+              [
+                "ME 4437"
+              ],
+              [
+                "ME 4438"
+              ],
+              [
+                "ME 4439"
+              ],
+              [
+                "ME 4443"
+              ],
+              [
+                "ME 4444"
+              ],
+              [
+                "ME 4450"
+              ],
+              [
+                "ME 4455"
+              ],
+              [
+                "ME 4488"
+              ],
+              [
+                "ME 5541"
+              ]
+            ],
+            "elective": true,
+            "id": "ME-energy-resources-g5"
+          }
+        ]
+      },
+      {
+        "key": "sustainable-technology-for-the-built-environment-hvac-r",
+        "name": "Sustainable Technology for the Built Environment (HVAC&R)",
+        "source": "data/raw/programs/bs-me.html:590",
+        "groups": [
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Vibrations and System Modeling",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "ME 3317"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-g29"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Mechanical Controls and Implementations",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "ME 4417"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-g30"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Introduction to Sustainable Energy Usage in Buildings",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "ME 3355"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-sustainable-technology-for-the-built-environment-hvac-r-g2"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Building Energy Performance and Modeling",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "ME 4455"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-sustainable-technology-for-the-built-environment-hvac-r-g3"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "HVAC&R Air and Water Distribution for Sustainable Building Environments",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "ME 4456"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-sustainable-technology-for-the-built-environment-hvac-r-g4"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Environmentally Efficient and Sustainable Refrigeration Systems",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "ME 4457"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-sustainable-technology-for-the-built-environment-hvac-r-g5"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "HVAC&R Senior Design Project I",
+            "kind": "required",
+            "units": [
+              2,
+              2
+            ],
+            "options": [
+              [
+                "ME 4465"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-sustainable-technology-for-the-built-environment-hvac-r-g6"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "HVAC&R Senior Design Project II",
+            "kind": "required",
+            "units": [
+              2,
+              2
+            ],
+            "options": [
+              [
+                "ME 4466"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-sustainable-technology-for-the-built-environment-hvac-r-g7"
+          }
+        ]
+      },
+      {
+        "key": "mechatronics",
+        "name": "Mechatronics",
+        "source": "data/raw/programs/bs-me.html:593",
+        "groups": [
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Mechatronics I",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "ME 3305"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-mechatronics-g0"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Introduction to System Dynamics",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "ME 3319"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-mechatronics-g1"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Mechatronics II",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "ME 4305"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-mechatronics-g2"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Advanced Control Systems",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "ME 4419"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-mechatronics-g3"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Senior Design Project I",
+            "kind": "required",
+            "units": [
+              2,
+              2
+            ],
+            "options": [
+              [
+                "ME 4460"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-g31"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Senior Design Project II",
+            "kind": "required",
+            "units": [
+              2,
+              2
+            ],
+            "options": [
+              [
+                "ME 4461"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-g32"
+          },
+          {
+            "source": "concentration",
+            "section": "Technical Electives",
+            "label": "Technical Electives",
+            "kind": "choose",
+            "units": [
+              4,
+              5
+            ],
+            "options": [
+              [
+                "ME 3313"
+              ],
+              [
+                "ME 4423"
+              ],
+              [
+                "ME 4452"
+              ],
+              [
+                "ME 5305"
+              ],
+              [
+                "ME 5506"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-mechatronics-g6"
+          }
+        ]
+      },
+      {
+        "key": "manufacturing",
+        "name": "Manufacturing",
+        "source": "data/raw/programs/bs-me.html:596",
+        "groups": [
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Vibrations and System Modeling",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "ME 3317"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-g29"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Mechanical Controls and Implementations",
+            "kind": "required",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "ME 4417"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-g30"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Senior Design Project I",
+            "kind": "required",
+            "units": [
+              2,
+              2
+            ],
+            "options": [
+              [
+                "ME 4460"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-g31"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Senior Design Project II",
+            "kind": "required",
+            "units": [
+              2,
+              2
+            ],
+            "options": [
+              [
+                "ME 4461"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-g32"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Test Design and Analysis in Manufacturing Engineering",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "IME 3327"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-manufacturing-g4"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Fundamentals of Manufacturing Engineering",
+            "kind": "required",
+            "units": [
+              4,
+              4
+            ],
+            "options": [
+              [
+                "IME 3330"
+              ]
+            ],
+            "elective": false,
+            "id": "ME-manufacturing-g5"
+          },
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Manufacturing Electives",
+            "kind": "choose",
+            "units": [
+              3,
+              4
+            ],
+            "options": [
+              [
+                "IME 3331"
+              ],
+              [
+                "IME 3336"
+              ],
+              [
+                "IME 3356"
+              ],
+              [
+                "IME 4418"
+              ],
+              [
+                "IME 4428"
+              ],
+              [
+                "IME 4432"
+              ],
+              [
+                "IME 4435"
+              ],
+              [
+                "IME 4450"
+              ],
+              [
+                "IME 5543"
+              ],
+              [
+                "ME 4434",
+                "ME 4435"
+              ],
+              [
+                "ME 3305"
+              ],
+              [
+                "ME 4380"
+              ],
+              [
+                "ME 4480"
+              ]
+            ],
+            "elective": true,
+            "id": "ME-manufacturing-g6"
+          }
+        ]
       }
     ]
   },

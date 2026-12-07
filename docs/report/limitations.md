@@ -48,6 +48,51 @@ changed in.
   `share`), written by `scripts/planner_units.mjs`, which runs the planner's own `buildPlan` from
   `web/index.html` and takes each total from `programs.json` `catalog_total`. The rest of each degree is
   GE and electives, which the plan does not place.
+- **The planner has no AP input, so it never suggests MATH 1263.** MATH 1263 "Bridge Calculus II" is
+  "Intended for students with a 4 or a 5 on the AP Calculus BC exam." and needs only "Appropriate Math
+  Placement." (`data/raw/semester-2026/Mathematics Catalog 2026-2028.html:744-749`). It is an option of
+  MATH-g2 "Calculus II" ("MATH 1262 ... or MATH 1263 Bridge Calculus II", `data/raw/programs/bs-math.html:569`;
+  `programs.json`, `MATH-g2.options`). The planner asks for the courses taken, the catalog and the class
+  standing, but not for exam scores (the setup steps in `web/index.html`, `renderWizard`), and a bridge
+  course is never an option for a student who has not taken it (section (b), bridge courses), so the plan
+  takes MATH 1262 even for a student with a 4 or 5 on AP Calculus BC. Such a student can add MATH 1263 as
+  taken, and the planner then gives credit for it.
+- **Concentrations are in the planner only; the analyses and this report keep the General Curriculum.**
+  The catalog lists "General Curriculum in Computer Science or Concentration"
+  (`data/raw/programs/bs-cs.html:593`; the same row for Computer Engineering, `bs-cpe.html:590`, and
+  Mechanical Engineering, `bs-me.html:580`): a concentration replaces the General Curriculum table, it does
+  not add to it. `prereq.graph.programs` reads the concentration tables that follow the General
+  Curriculum (`src/prereq/graph/programs.py:69`, `concentration_tables`; `:93`, `read_concentrations`):
+  5 for Computer Science (`bs-cs.html:600-612`), 6 for Computer Engineering (`bs-cpe.html:597-612`) and 4
+  for Mechanical Engineering (`bs-me.html:587-596`), into `programs.json` `<major>.concentrations`, each with
+  its table's page and line in `source`. The planner's "Concentration" control (`web/index.html:552-554`,
+  filled at `:1797-1801`) defaults to "General Curriculum"; a concentration's groups replace the General
+  Curriculum groups at the end of the list (`web/index.html:585-608`), and its dominance results are
+  computed on that list (`src/prereq/web/export_programs.py:24`, `with_concentration`). A concentration
+  group with the same options as a General Curriculum group (the CPE senior project, ME 3317, ME 4417,
+  ME 4460, ME 4461) keeps that group's id, so it appears once and a choice made in it carries over
+  (`tests/test_concentrations.py`). Every analysis reads `programs.json` `<major>.groups`, which still holds
+  the core and the General Curriculum only, so no number in the analyses or the report changes: rerun from
+  the new `programs.json`, `simulation.json`, `options_taken.json`, `crossmajor.json`, `dominance.json`
+  and `q2s.json` (compared parsed, see (c)) are identical to the committed files, as are
+  `planner_units.json`, `web/about_whatif.js` and the first 10 cases of `planner_cases.json`. The two
+  Electrical Engineering concentrations (`bs-ee.html:583`, `:586`) are not read
+  (`src/prereq/graph/programs.py:42`, `CONCENTRATION_MAJORS`).
+- **A concentration's free course is not scheduled.** CPE Embedded Systems asks for "MATH 1151 & MATH
+  2343" or "MATH 2341" with "& Select any BIO, BOT, MCRO, MSCI, CHEM, MATH, ASTR, GEOL, PHYS, or STAT
+  course", and Computer Hardware Engineering for "MATH 2341" with "& Select any MATH course"
+  (`data/raw/programs/bs-cpe.html:606`, `:600`). The extra course has no code; it is kept in the group's
+  `plus` field (`src/prereq/graph/requirements.py:101`), shown in the requirement's name
+  (`web/index.html:791`, `plusOf`) and under the plan when the plan takes that option (`:1475`), but not
+  placed in a term. The option rule does not count it (it counts only extra prerequisite units).
+- **An either/or prerequisite takes the quickest branch, even when a cheaper one is on the plan's way.**
+  `pick_branch` (`src/prereq/analysis/choice.py:26-27`) takes the quickest branch whose courses are all on
+  the plan or done, else the quickest. For a CS Artificial Intelligence and Machine Learning freshman,
+  MATH 2621 needs "One of the following: MATH 241, DATA/MATH 1265, or MATH 2263" (`graph.json`, node
+  MATH 2621, `prereq_text`). None is on the plan, so the planner pulls in MATH 1264 and MATH 1265 (8 units)
+  although MATH 2263 (3 units, after the planned MATH 1262) would do, and CS-g15 still takes MATH 1261 +
+  MATH 1262 (`planner_cases.json`, case "CS AI & ML freshman, F 2027", `outside`). The General Curriculum
+  plans of the 10 other cases pull in nothing (`outside` empty).
 
 ## (b) Rules the planner and the analyses share
 

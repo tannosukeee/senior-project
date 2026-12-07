@@ -228,6 +228,7 @@
         #side { overflow-y: auto; padding: 20px 20px 40px; background: var(--surface); border-left: 1px solid var(--line-strong); }
         #mine { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 20px; }
         #mine .row { display: flex; gap: 8px; align-items: flex-end; margin-bottom: 12px; }
+        #mine .row[hidden] { display: none; }
         #mine .row label { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 16px; color: var(--muted); min-width: 0; }
         #mine .row select { width: 100%; font-size: 14px; color: var(--text); }
         #addCourse { flex: 1; min-width: 120px; }
@@ -548,6 +549,9 @@
                 <div class="row">
                     <label>Major <select id="majorPick"></select></label>
                 </div>
+                <div class="row" id="concRow" hidden>
+                    <label>Concentration <select id="concPick"></select></label>
+                </div>
                 <div class="row">
                     <label>Catalog <select id="catalog">
                             <option value="semester">Semester 2026-28</option>
@@ -579,18 +583,27 @@
     <script src="programs_data.js"></script>
     <script>
         // Load the signed-in student's major before the planner starts: every analysis in the
-        // planner reads REQUIREMENTS and DOMINANCE once, so changing major reloads the page.
+        // planner reads REQUIREMENTS and DOMINANCE once, so changing major or concentration reloads the page.
+        // A concentration (CS, CPE, ME; programs.json "concentrations") replaces the General Curriculum
+        // groups, in the same place at the end of the list; with none the plan uses the General Curriculum,
+        // as every analysis does.
         (function () {
             let st = null;
             try { st = JSON.parse(localStorage.getItem("prereq-accounts")); } catch (e) { }
             const acct = st && st.active && st.accounts && st.accounts[st.active];
             const code = (acct && acct.me && acct.me.major) || "CS";
+            const want = acct && acct.me && acct.me.concentration;
             window.MAJOR = "CS";
+            window.CONCENTRATION = null;
             if (window.PROGRAMS && PROGRAMS[code]) {
+                const P = PROGRAMS[code];
+                const conc = (P.concentrations || []).find(c => c.key === want);
                 window.MAJOR = code;
-                window.REQUIREMENTS = { degree: "BS " + PROGRAMS[code].name, catalog: "2026-28", groups: PROGRAMS[code].groups,
-                    catalogTotal: PROGRAMS[code].catalog_total };
-                window.DOMINANCE = PROGRAMS[code].dominance;
+                window.CONCENTRATION = conc ? conc.key : null;
+                window.REQUIREMENTS = { degree: "BS " + P.name + (conc ? ", " + conc.name + " concentration" : ""), catalog: "2026-28",
+                    groups: conc ? P.groups.filter(g => g.source !== "general curriculum").concat(conc.groups) : P.groups,
+                    catalogTotal: P.catalog_total };
+                window.DOMINANCE = conc ? conc.dominance : P.dominance;
             }
         })();
     </script>
@@ -773,12 +786,20 @@
             return total >= minUnits;
         }
 
+        // The free course that goes with an option and has no code: "MATH 2341 & Select any BIO, BOT, ... course"
+        // (CPE Embedded Systems; programs.json "plus", aligned with "options"). The plan does not place it.
+        function plusOf(g, opt) {
+            const i = g.options.findIndex(o => o.join("+") === opt.join("+"));
+            return g.plus && i >= 0 && g.plus[i] ? g.plus[i].replace(/^Select /, "") : null;
+        }
+
         // A short readable name for a requirement group.
         function groupName(g) {
             if (g.kind === "required" || g.options.length > 4) {
                 return g.label;   // e.g. "Linear Algebra", "Technical Electives"
             }
-            return g.options.map(opt => opt.join(" & ")).join(" or ");          // e.g. "CHEM 1120 or PHYS 1141"
+            return g.options.map(opt => opt.join(" & ") + (plusOf(g, opt) ? " & " + plusOf(g, opt) : ""))
+                .join(" or ");                                                  // e.g. "CHEM 1120 or PHYS 1141"
         }
 
         function progressHtml() {
@@ -1451,6 +1472,10 @@
             if (r.unscheduled.length) {
                 html += `<p class="no">Could not schedule within ${r.terms.length} terms: ${r.unscheduled.join(", ")}</p>`;
             }
+            const free = REQUIREMENTS.groups.filter(g => g.plus && !groupDone(g) && !isElective(g))
+                .map(g => [g, chosenOption(g), plusOf(g, chosenOption(g))]).filter(([, , t]) => t);
+            if (free.length) html += `<p class="note">${free.map(([g, o, t]) =>
+                `${escapeHtml(g.label)}: ${o.join(" & ")} also needs ${escapeHtml(t)}, not placed in a term.`).join("<br>")}</p>`;
             html += `<p class="note">Fail +N is how many terms you lose if you fail the course once. Required courses only.</p>`;
             return html;
         }
@@ -1769,6 +1794,11 @@
             const codes = window.PROGRAMS ? Object.keys(PROGRAMS) : ["CS"];
             document.getElementById("majorPick").innerHTML =
                 codes.map(c => `<option value="${c}" ${c === MAJOR ? "selected" : ""}>${majorName(c)}</option>`).join("");
+            // Concentration (CS, CPE, ME): the General Curriculum is the default, as in the catalog and the analyses.
+            const concs = (window.PROGRAMS && PROGRAMS[MAJOR] && PROGRAMS[MAJOR].concentrations) || [];
+            document.getElementById("concRow").hidden = concs.length === 0;
+            document.getElementById("concPick").innerHTML = `<option value="">General Curriculum</option>`
+                + concs.map(c => `<option value="${c.key}" ${c.key === CONCENTRATION ? "selected" : ""}>${escapeHtml(c.name)}</option>`).join("");
             // Subjects that appear most in this degree, for the "Show" filter.
             const bySubject = {};
             for (const c of reqCodes) if (isCatalog(c)) bySubject[subjectOf(c)] = (bySubject[subjectOf(c)] || 0) + 1;
@@ -1947,7 +1977,7 @@
             acct.me.major = acct.me.major || "CS";
             persist();
             // Another major's requirements: reload so every analysis is rebuilt for it.
-            if (acct.me.major !== MAJOR) { location.reload(); return; }
+            if (acct.me.major !== MAJOR || (acct.me.concentration || null) !== CONCENTRATION) { location.reload(); return; }
             me = acct.me;
             me.from = me.from || {};
             document.getElementById("catalog").value = me.catalog || "semester";
@@ -2061,7 +2091,13 @@
         document.getElementById("accountBtn").addEventListener("click", () => signOut());
         document.getElementById("majorPick").addEventListener("change", ev => {
             me.major = ev.target.value;    // every analysis depends on the major: save and reload
+            delete me.concentration;       // concentrations belong to one major
             save();
+            location.reload();
+        });
+        document.getElementById("concPick").addEventListener("change", ev => {
+            if (ev.target.value) me.concentration = ev.target.value; else delete me.concentration;
+            save();                        // the groups change: save and reload, as for the major
             location.reload();
         });
         fillMajorControls();
