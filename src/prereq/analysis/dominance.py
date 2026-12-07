@@ -379,7 +379,8 @@ def write_report(res, top=15):
 
 
 def main():
-    res = analyse(load_js(GRAPH_JS), load_js(REQ_JS))
+    from prereq.analysis.choice import with_major      # "<Name> major" prerequisites (choice.for_major)
+    res = analyse(with_major(load_js(GRAPH_JS), "Computer Science"), load_js(REQ_JS))
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(res, indent=2), encoding="utf-8")
     OUT_JS.write_text("window.DOMINANCE = " + json.dumps({

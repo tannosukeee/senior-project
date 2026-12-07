@@ -48,7 +48,7 @@ from statistics import mean
 
 from prereq.analysis.choice import (CAPSTONE_PAIRS, INF, branch_units, choose_option, claim_options, extra_units,
                                     finish_terms, is_elective, load_graph, pick_branch, required_courses,
-                                    sticky_option, units_of)
+                                    sticky_option, units_of, with_major)
 from prereq.analysis.dominance import UNSAT, Model, is_retired
 from prereq.analysis.q2s import transition_only
 
@@ -88,6 +88,7 @@ class Curriculum:
 
     def __init__(self, graph, program, excluded, forced=None):
         self.forced = dict(forced or {})        # {group id: option}: an option the student is told to take
+        graph = with_major(graph, program["name"])   # "<Name> major" prerequisites (choice.for_major)
         self.byid = {n["id"]: n for n in graph["nodes"]}
         self.out = defaultdict(list)
         for e in graph["edges"]:
@@ -124,6 +125,9 @@ class Curriculum:
 
     def tree(self, c):
         return (self.byid.get(c) or {}).get("tree")
+
+    def coreq(self, c):
+        return (self.byid.get(c) or {}).get("coreq")
 
 
 class State:
@@ -210,15 +214,18 @@ class State:
         vals = [self.steps_tree(a) for a in self.args(t)]
         return max(vals) if t["op"] == "AND" else min(vals)
 
-    def satisfied(self, t):
+    def satisfied(self, t, have=None):
+        """Is tree t met by the courses passed (or by `have`, for a corequisite: the courses attempted
+        before and in this term)?"""
+        have = self.done if have is None else have
         if "leaf" in t:
             if t["leaf"] == "COURSE":
-                return t["code"] in self.done
+                return t["code"] in have
             if t["leaf"] == "STANDING":
                 return self.level >= LEVELS.index(t["level"])
             return True
         a = self.args(t)
-        return all(map(self.satisfied, a)) if t["op"] == "AND" else any(map(self.satisfied, a))
+        return (all if t["op"] == "AND" else any)(self.satisfied(x, have) for x in a)
 
     def used(self, t, out):
         if "leaf" in t:
@@ -291,20 +298,40 @@ class State:
                 if not any(all(c in self.done for c in o) for o in self.usable_options(g))]
 
     def plan(self):
-        """Chosen option of every open group, plus prerequisites they still need."""
+        """Chosen option of every open group, plus prerequisites and corequisites they still need."""
         plan = set()
         for g in self.open_groups():
             plan |= {c for c in self.chosen(g) if c not in self.done}
         stack = list(plan)
         while stack:
-            t = self.cur.tree(stack.pop())
-            if not t:
-                continue
-            for p in self.used(t, set()):
-                if p not in plan and p not in self.done and not is_retired(p) and p not in self.cur.excluded:
-                    plan.add(p)
-                    stack.append(p)
+            c = stack.pop()
+            for t in (self.cur.tree(c), self.cur.coreq(c)):
+                if not t:
+                    continue
+                for p in self.used(t, set()):
+                    if p not in plan and p not in self.done and not is_retired(p) and p not in self.cur.excluded:
+                        plan.add(p)
+                        stack.append(p)
         return plan
+
+    def with_coreqs(self, c, ready, have):
+        """c and the courses that must go in the same term: a course is never placed before its corequisite
+        (the "coreq" tree in graph.json), so a corequisite not attempted yet (`have`: done, failed or already
+        taken this term) comes along, with its own corequisites. Mutual corequisites (ME 1148 and IME 1143)
+        thus land together. None if one of them is not in `ready` (prerequisites met, offered this term).
+        Same rule as withCoreqs in web/index.html."""
+        group = [c]
+        for x in group:                       # grows while it is walked
+            t = self.cur.coreq(x)
+            if not t or self.satisfied(t, have | set(group)):
+                continue
+            for y in sorted(self.used(t, set()) - have - set(group)):
+                if y not in ready:
+                    return None
+                group.append(y)
+            if not self.satisfied(t, have | set(group)):
+                return None
+        return group
 
     def hold_back(self, plan):
         """First courses of a two-course capstone (CAPSTONE_PAIRS) to keep out of the next term: the
@@ -419,11 +446,19 @@ def simulate_student(cur, crit, rates, rng, opts, writer, sid, states=None):
         ready.sort(key=lambda c: (fl.get(c, 99), len(seasons_of(cur.byid.get(c))),
                                   -len(cur.out[c]), c))
         taken, units = [], 0
+        attempted = done | set(attempts)            # a failed course was attempted: its corequisite may follow
         for c in ready:
-            u = units_of(cur.byid.get(c))
-            if units + u <= cap or not taken:
-                taken.append(c)
+            if c in taken:                          # came in with a corequisite
+                continue
+            group = state.with_coreqs(c, set(ready), attempted | set(taken))
+            if group is None:
+                continue
+            u = sum(units_of(cur.byid.get(x)) for x in group)
+            if units + u <= cap or not taken:       # one course (with its corequisites) always fits
+                taken += group
                 units += u
+        if states is not None:
+            states[-1]["taken"] = list(taken)
         lost = 0
         for c in taken:
             attempts[c] += 1

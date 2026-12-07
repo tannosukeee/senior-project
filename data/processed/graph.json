@@ -1441,7 +1441,20 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "PHIL 323"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "PHIL 3323"
+          }
+        ]
+      }
     },
     {
       "id": "CSC 4230",
@@ -4100,7 +4113,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "OTHER",
+        "text": "Enrollment in the associated section of MATH 1006"
+      }
     },
     {
       "id": "MATH 1017",
@@ -4110,7 +4127,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "OTHER",
+        "text": "Enrollment in the associated section of MATH 1007"
+      }
     },
     {
       "id": "MATH 1151",
@@ -4146,7 +4167,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "OTHER",
+        "text": "Enrollment in the associated section of MATH 1151"
+      }
     },
     {
       "id": "MATH 1253",
@@ -4323,7 +4348,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "OTHER",
+        "text": "Enrollment in the associated section of MATH 1261"
+      }
     },
     {
       "id": "MATH 1272",
@@ -4333,7 +4362,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "OTHER",
+        "text": "Enrollment in the associated section of MATH 1262"
+      }
     },
     {
       "id": "MATH 1274",
@@ -4343,7 +4376,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "OTHER",
+        "text": "Enrollment in the associated section of DATA/MATH 1264"
+      }
     },
     {
       "id": "MATH 1275",
@@ -4353,7 +4390,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "OTHER",
+        "text": "Enrollment in the associated section of DATA/MATH 1265"
+      }
     },
     {
       "id": "MATH 1277",
@@ -4363,7 +4404,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "OTHER",
+        "text": "Enrollment in the associated section of MATH 1267"
+      }
     },
     {
       "id": "MATH 2001",
@@ -4429,7 +4474,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "OTHER",
+        "text": "Enrollment in the associated section of MATH 2031"
+      }
     },
     {
       "id": "MATH 2263",
@@ -4478,7 +4527,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "OTHER",
+        "text": "Enrollment in the associated section of MATH 2263"
+      }
     },
     {
       "id": "MATH 2341",
@@ -4566,7 +4619,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "OTHER",
+        "text": "Enrollment in the associated section of MATH 2341"
+      }
     },
     {
       "id": "MATH 2621",
@@ -4844,7 +4901,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "OTHER",
+        "text": "Enrollment in the associated section of MATH 3152"
+      }
     },
     {
       "id": "MATH 3301",
@@ -5435,7 +5496,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "OTHER",
+        "text": "Enrollment in the associated section of MATH 4201"
+      }
     },
     {
       "id": "MATH 4264",
@@ -5494,7 +5559,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "OTHER",
+        "text": "Enrollment in the associated section of MATH 4264"
+      }
     },
     {
       "id": "MATH 4342",
@@ -5637,7 +5706,20 @@
         "leaf": "OTHER",
         "text": "Admission into the Single Subject Mathematics Credential Program"
       },
-      "parse": "partial"
+      "parse": "partial",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "EDUC 469"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "EDUC 4469"
+          }
+        ]
+      }
     },
     {
       "id": "MATH 4461",
@@ -5966,7 +6048,20 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 481"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 4201"
+          }
+        ]
+      }
     },
     {
       "id": "MATH 4652",
@@ -6710,7 +6805,20 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "AERO 300"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "AERO 3300"
+          }
+        ]
+      }
     },
     {
       "id": "AERO 3302",
@@ -6720,7 +6828,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "AERO 3301"
+      }
     },
     {
       "id": "AERO 3303",
@@ -6786,7 +6898,20 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "AERO 303"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "AERO 3303"
+          }
+        ]
+      }
     },
     {
       "id": "AERO 3305",
@@ -6950,7 +7075,20 @@
           }
         ]
       },
-      "parse": "partial"
+      "parse": "partial",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "AERO 300"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "AERO 3300"
+          }
+        ]
+      }
     },
     {
       "id": "AERO 3351",
@@ -7097,7 +7235,24 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "AERO 402"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "AERO 4401"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "AERO 4402"
+          }
+        ]
+      }
     },
     {
       "id": "AERO 4405",
@@ -7568,7 +7723,20 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "AERO 355"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "AERO 4455"
+          }
+        ]
+      }
     },
     {
       "id": "AERO 4457",
@@ -10850,7 +11018,48 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "BIO 123"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "BIO 222"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "BIO 227"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "BIO 1111"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "BIO 1113"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "BIO 2215"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "BIO 2217"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MSCI 111"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MSCI 1111"
+          }
+        ]
+      }
     },
     {
       "id": "BIO 1113",
@@ -13922,7 +14131,42 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 143"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 1262"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "PHYS 143"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "PHYS 1143"
+              }
+            ]
+          },
+          {
+            "leaf": "COURSE",
+            "code": "BMED 2311"
+          }
+        ]
+      }
     },
     {
       "id": "BMED 2311",
@@ -13932,7 +14176,38 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "MATH 143"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "MATH 1262"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "PHYS 143"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "PHYS 1143"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "BMED 2420",
@@ -14379,7 +14654,20 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "BMED 432"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "BMED 4432"
+          }
+        ]
+      }
     },
     {
       "id": "BMED 4440",
@@ -15164,7 +15452,20 @@
         "level": "graduate",
         "text": "Graduate standing in Biomedical Engineering"
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "BMED 598"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "BIO 5598"
+          }
+        ]
+      }
     },
     {
       "id": "BMED 5592",
@@ -15186,7 +15487,20 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "BMED 598"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "BIO 5598"
+          }
+        ]
+      }
     },
     {
       "id": "BMED 5599",
@@ -16507,7 +16821,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 3384"
+      }
     },
     {
       "id": "BUS 3387",
@@ -16578,7 +16896,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 3388"
+      }
     },
     {
       "id": "BUS 3389",
@@ -16613,7 +16935,11 @@
         "leaf": "OTHER",
         "text": "Entrepreneurship minor"
       },
-      "parse": "partial"
+      "parse": "partial",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 3389"
+      }
     },
     {
       "id": "BUS 3390",
@@ -16711,7 +17037,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 3392"
+      }
     },
     {
       "id": "BUS 3393",
@@ -16721,7 +17051,20 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "BUS 392"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "BUS 3392"
+          }
+        ]
+      }
     },
     {
       "id": "BUS 3393A",
@@ -16731,7 +17074,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 3393"
+      }
     },
     {
       "id": "BUS 3394",
@@ -16763,7 +17110,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 3394"
+      }
     },
     {
       "id": "BUS 3395",
@@ -16839,7 +17190,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 3396"
+      }
     },
     {
       "id": "BUS 3399",
@@ -16871,7 +17226,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 3399"
+      }
     },
     {
       "id": "BUS 3411",
@@ -17579,7 +17938,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 4418"
+      }
     },
     {
       "id": "BUS 4421",
@@ -17611,7 +17974,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 4421"
+      }
     },
     {
       "id": "BUS 4423",
@@ -17661,7 +18028,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 4423"
+      }
     },
     {
       "id": "BUS 4424",
@@ -17993,7 +18364,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 4446"
+      }
     },
     {
       "id": "BUS 4447",
@@ -18118,7 +18493,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 4450"
+      }
     },
     {
       "id": "BUS 4451",
@@ -18168,7 +18547,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 4451"
+      }
     },
     {
       "id": "BUS 4453",
@@ -18208,7 +18591,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 4453"
+      }
     },
     {
       "id": "BUS 4454",
@@ -18258,7 +18645,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 4454"
+      }
     },
     {
       "id": "BUS 4455",
@@ -18308,7 +18699,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 4455"
+      }
     },
     {
       "id": "BUS 4457",
@@ -18358,7 +18753,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 4457"
+      }
     },
     {
       "id": "BUS 4458",
@@ -18770,7 +19169,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 4477"
+      }
     },
     {
       "id": "BUS 4480",
@@ -18942,7 +19345,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 4489"
+      }
     },
     {
       "id": "BUS 4490",
@@ -19088,7 +19495,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "BUS 4497"
+      }
     },
     {
       "id": "BUS 4498",
@@ -19152,7 +19563,28 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CE 111"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CE 1111"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ENVE 111"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ENVE 1111"
+          }
+        ]
+      }
     },
     {
       "id": "CE 2200",
@@ -19196,7 +19628,38 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CHEM 124"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CHEM 1120"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "PHYS 143"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "PHYS 1143"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "CE 2259",
@@ -20417,7 +20880,77 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CE 321"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CE 3321"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CE 336"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CE 3337"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CE 355"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CE 3355"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CE 371"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CE 3375"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CE 381"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CE 3381"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "CE 4467",
@@ -21713,7 +22246,28 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CE 596"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CE 5597"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CE 599"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CE 5599"
+          }
+        ]
+      }
     },
     {
       "id": "CE 5595",
@@ -21778,7 +22332,30 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "Graduate standing"
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CE 591"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CE 5591"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "ENVE 1111",
@@ -22528,7 +23105,11 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "CE 3465"
+      }
     },
     {
       "id": "ENVE 4467",
@@ -22928,7 +23509,30 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "AND",
+        "args": [
+          {
+            "leaf": "STANDING",
+            "level": "graduate",
+            "text": "Graduate standing"
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CE 591"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "CE 5591"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "CHE 1110",
@@ -23385,7 +23989,11 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "CHEM 2220"
+      }
     },
     {
       "id": "CHEM 2240",
@@ -23650,7 +24258,11 @@
         "leaf": "COURSE",
         "code": "CHEM 2221"
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "CHEM 3320"
+      }
     },
     {
       "id": "CHEM 3330",
@@ -24133,7 +24745,20 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CHEM 351"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CHEM 3390"
+          }
+        ]
+      }
     },
     {
       "id": "CHEM 3392",
@@ -24212,7 +24837,20 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CHEM 353"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CHEM 3392"
+          }
+        ]
+      }
     },
     {
       "id": "CHEM 3394",
@@ -24244,7 +24882,20 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CHEM 352"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CHEM 3394"
+          }
+        ]
+      }
     },
     {
       "id": "CHEM 4400",
@@ -24455,7 +25106,28 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CHEM 302"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CHEM 331"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CHEM 3330"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CHEM 3370"
+          }
+        ]
+      }
     },
     {
       "id": "CHEM 4440",
@@ -24994,7 +25666,20 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CHEM 444"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CHEM 4480"
+          }
+        ]
+      }
     },
     {
       "id": "CHEM 4482",
@@ -25038,7 +25723,24 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CHEM 445"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CHEM 450"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CHEM 4482"
+          }
+        ]
+      }
     },
     {
       "id": "CHEM 4484",
@@ -25375,7 +26077,20 @@
         "level": "graduate",
         "text": "Graduate standing"
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CHEM 544"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CHEM 5580"
+          }
+        ]
+      }
     },
     {
       "id": "CHEM 5582",
@@ -25419,7 +26134,20 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CHEM 550"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CHEM 5582"
+          }
+        ]
+      }
     },
     {
       "id": "CHEM 5598",
@@ -25654,7 +26382,11 @@
         "leaf": "GE",
         "text": "Completion of GE Area 1C"
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "leaf": "GE",
+        "text": "One course in GE Area 1B"
+      }
     },
     {
       "id": "COMS 2270",
@@ -26727,7 +27459,20 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "CSC 225"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CPE 2300"
+          }
+        ]
+      }
     },
     {
       "id": "CPE 3160",
@@ -26975,7 +27720,20 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 248"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 2031"
+          }
+        ]
+      }
     },
     {
       "id": "CPE 4216",
@@ -27049,7 +27807,20 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "PHIL 323"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "PHIL 3323"
+          }
+        ]
+      }
     },
     {
       "id": "CPE 4280",
@@ -27789,7 +28560,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "ECON 3015"
+      }
     },
     {
       "id": "ECON 3021",
@@ -27953,7 +28728,28 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 123"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 241"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 1265"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 2263"
+          }
+        ]
+      }
     },
     {
       "id": "ECON 3039",
@@ -28047,7 +28843,20 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "ECON 311"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ECON 3030"
+          }
+        ]
+      }
     },
     {
       "id": "ECON 3041",
@@ -28298,7 +29107,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "ECON 4010"
+      }
     },
     {
       "id": "ECON 4012",
@@ -28330,7 +29143,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "ECON 4012"
+      }
     },
     {
       "id": "ECON 4013",
@@ -28380,7 +29197,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "ECON 4013"
+      }
     },
     {
       "id": "ECON 4021",
@@ -28412,7 +29233,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "ECON 4021"
+      }
     },
     {
       "id": "ECON 4024",
@@ -28444,7 +29269,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "ECON 4024"
+      }
     },
     {
       "id": "ECON 4025",
@@ -28534,7 +29363,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "ECON 4025"
+      }
     },
     {
       "id": "ECON 4031",
@@ -28566,7 +29399,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "ECON 4031"
+      }
     },
     {
       "id": "ECON 4042",
@@ -28598,7 +29435,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "ECON 4042"
+      }
     },
     {
       "id": "ECON 4043",
@@ -28630,7 +29471,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "ECON 4043"
+      }
     },
     {
       "id": "ECON 4052",
@@ -28662,7 +29507,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "ECON 4052"
+      }
     },
     {
       "id": "ECON 4053",
@@ -28694,7 +29543,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "ECON 4053"
+      }
     },
     {
       "id": "ECON 4054",
@@ -28752,7 +29605,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "ECON 4055"
+      }
     },
     {
       "id": "ECON 4061",
@@ -28784,7 +29641,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "ECON 4061"
+      }
     },
     {
       "id": "ECON 4062",
@@ -28856,7 +29717,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "ECON 4071"
+      }
     },
     {
       "id": "ECON 4072",
@@ -28888,7 +29753,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "ECON 4072"
+      }
     },
     {
       "id": "ECON 4073",
@@ -28920,7 +29789,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "ECON 4073"
+      }
     },
     {
       "id": "ECON 4082",
@@ -29099,7 +29972,20 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "GSE 524"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ECON 5015"
+          }
+        ]
+      }
     },
     {
       "id": "ECON 5020",
@@ -29257,7 +30143,20 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "GSE 526"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ECON 5023"
+          }
+        ]
+      }
     },
     {
       "id": "ECON 5029",
@@ -29634,7 +30533,24 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "PHYS 143"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "PHYS 143C"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "PHYS 1143"
+          }
+        ]
+      }
     },
     {
       "id": "EE 2200",
@@ -29669,7 +30585,24 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "PHYS 143"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "PHYS 143C"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "PHYS 1143"
+          }
+        ]
+      }
     },
     {
       "id": "EE 2211",
@@ -29801,7 +30734,28 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "EE 201"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "EE 2201"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "EE 211"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "EE 2211"
+          }
+        ]
+      }
     },
     {
       "id": "EE 2261",
@@ -29893,7 +30847,28 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 242"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 244"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 2341"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 2343"
+          }
+        ]
+      }
     },
     {
       "id": "EE 3255",
@@ -29959,7 +30934,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "EE 3255"
+      }
     },
     {
       "id": "EE 3302",
@@ -30027,7 +31006,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "EE 3306"
+      }
     },
     {
       "id": "EE 3308",
@@ -30067,7 +31050,38 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "EE 302"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "EE 3302"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "EE 342"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "EE 3302L"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "EE 3308L",
@@ -30077,7 +31091,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "EE 3308"
+      }
     },
     {
       "id": "EE 3322",
@@ -30189,7 +31207,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "EE 3335"
+      }
     },
     {
       "id": "EE 4314",
@@ -30215,7 +31237,38 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "EE 308"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "EE 3308"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "STAT 350"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "STAT 3310"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "EE 4314L",
@@ -30225,7 +31278,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "EE 4314"
+      }
     },
     {
       "id": "EE 4400",
@@ -30292,7 +31349,38 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "EE 308"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "EE 3308"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "CPE 329"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "EE 3329"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "EE 4409L",
@@ -30502,7 +31590,28 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "EE 329"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "EE 3329"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CPE 316"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "CPE 3160"
+          }
+        ]
+      }
     },
     {
       "id": "EE 4420",
@@ -30806,7 +31915,11 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "EE 4412"
+      }
     },
     {
       "id": "EE 4456",
@@ -30828,7 +31941,20 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "EE 416"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "EE 4416"
+          }
+        ]
+      }
     },
     {
       "id": "EE 4459",
@@ -30874,7 +32000,64 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "EE 308"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "EE 3308"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "EE 255"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "EE 3255"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "EE 329"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "EE 3329"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "EE 335"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "EE 3335"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "EE 4462",
@@ -32131,7 +33314,44 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "ENGL 131"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ENGL 132"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ENGL 133"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ENGL 134"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ENGL 1131"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ENGL 1132"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ENGL 1133"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ENGL 1134"
+          }
+        ]
+      }
     },
     {
       "id": "ENGL 1145",
@@ -35508,7 +36728,20 @@
         "leaf": "OTHER",
         "text": "Admission to the Single Subject Credential Program in English"
       },
-      "parse": "partial"
+      "parse": "partial",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "EDUC 469"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "EDUC 4469"
+          }
+        ]
+      }
     },
     {
       "id": "ENGL 4427",
@@ -36571,7 +37804,20 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "ENGL 498"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ENGL 4498"
+          }
+        ]
+      }
     },
     {
       "id": "ENGL 5500",
@@ -40092,7 +41338,28 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "IME 1140"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ME 129"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ME 228"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ME 1148"
+          }
+        ]
+      }
     },
     {
       "id": "IME 1149",
@@ -40765,7 +42032,28 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "IME 326"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "IME 327"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "IME 3326"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "IME 3327"
+          }
+        ]
+      }
     },
     {
       "id": "IME 3443",
@@ -41403,7 +42691,20 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "IME 330"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "IME 3330"
+          }
+        ]
+      }
     },
     {
       "id": "IME 4456",
@@ -41530,7 +42831,32 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "IME 301"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "IME 330"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "IME 342"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "IME 3302"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "IME 3330"
+          }
+        ]
+      }
     },
     {
       "id": "IME 4462",
@@ -43092,7 +44418,20 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "ITP 211"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ITP 2211"
+          }
+        ]
+      }
     },
     {
       "id": "ITP 3303",
@@ -43700,7 +45039,20 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "ITP 341"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ITP 3341"
+          }
+        ]
+      }
     },
     {
       "id": "ITP 4414",
@@ -45454,7 +46806,24 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATE 210"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATE 1210"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATE 1220"
+          }
+        ]
+      }
     },
     {
       "id": "MATE 1220",
@@ -47274,7 +48643,20 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "IME 143"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "IME 1143"
+          }
+        ]
+      }
     },
     {
       "id": "ME 2204",
@@ -47876,7 +49258,20 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 244"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 2341"
+          }
+        ]
+      }
     },
     {
       "id": "ME 3315",
@@ -48256,7 +49651,28 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "BMED 212"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "BMED 2212"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ME 251"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ME 2248"
+          }
+        ]
+      }
     },
     {
       "id": "ME 3330",
@@ -48530,7 +49946,20 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "ME 341"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ME 3341"
+          }
+        ]
+      }
     },
     {
       "id": "ME 3343",
@@ -49600,7 +51029,20 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "OTHER",
+            "text": "BMED 434/EE 423/MATE 430"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "ME 4434"
+          }
+        ]
+      }
     },
     {
       "id": "ME 4436",
@@ -50400,7 +51842,42 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "ME 322"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "ME 3317"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "ME 3319"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "ME 343"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "ME 3343"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "ME 4461",
@@ -50568,7 +52045,38 @@
         "level": "senior",
         "text": "Senior standing"
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "ME 343"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "ME 3343"
+              }
+            ]
+          },
+          {
+            "op": "OR",
+            "args": [
+              {
+                "leaf": "COURSE",
+                "code": "ME 456"
+              },
+              {
+                "leaf": "COURSE",
+                "code": "ME 4456"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "ME 4466",
@@ -51444,7 +52952,20 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MSCI 111"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MSCI 1111"
+          }
+        ]
+      }
     },
     {
       "id": "MSCI 3300",
@@ -53826,7 +55347,20 @@
           }
         ]
       },
-      "parse": "partial"
+      "parse": "partial",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "PHIL 459"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "PHIL 4459"
+          }
+        ]
+      }
     },
     {
       "id": "PHIL 4470",
@@ -54164,7 +55698,20 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "GEOL 201"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "GEOL 2240"
+          }
+        ]
+      }
     },
     {
       "id": "GEOL 2270",
@@ -54724,7 +56271,20 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "PHY 120"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "PHY 1120"
+          }
+        ]
+      }
     },
     {
       "id": "PHY 2200",
@@ -54974,7 +56534,20 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 141"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 1261"
+          }
+        ]
+      }
     },
     {
       "id": "PHYS 1143",
@@ -54996,7 +56569,20 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "MATH 143"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "MATH 1262"
+          }
+        ]
+      }
     },
     {
       "id": "PHYS 2200",
@@ -56337,7 +57923,20 @@
         "leaf": "OTHER",
         "text": "Admission into Cal Poly's Single Subject Credential Program in Science"
       },
-      "parse": "partial"
+      "parse": "partial",
+      "coreq": {
+        "op": "OR",
+        "args": [
+          {
+            "leaf": "COURSE",
+            "code": "EDUC 469"
+          },
+          {
+            "leaf": "COURSE",
+            "code": "EDUC 4469"
+          }
+        ]
+      }
     },
     {
       "id": "PSY 1102",
@@ -59290,7 +60889,11 @@
       "kind": "catalog",
       "prereq_text": null,
       "tree": null,
-      "parse": "none"
+      "parse": "none",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "DATA 4011"
+      }
     },
     {
       "id": "DATA 4401",
@@ -59913,7 +61516,11 @@
           }
         ]
       },
-      "parse": "ok"
+      "parse": "ok",
+      "coreq": {
+        "leaf": "COURSE",
+        "code": "EE 2328"
+      }
     },
     {
       "id": "STAT 3320",

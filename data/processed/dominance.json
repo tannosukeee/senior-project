@@ -26,7 +26,7 @@
     "betweenness_top_k_hits": 2,
     "articulation_total": 287,
     "articulation_hits": 1,
-    "spearman_betweenness_vs_dominates": 0.685
+    "spearman_betweenness_vs_dominates": 0.669
   },
   "degree_immediate_dominators": [
     "CSC 1000",
@@ -541,9 +541,6 @@
       "ART 4435"
     ],
     "ART 4441": [
-      "ART 1102",
-      "ART 2241",
-      "ART 3341",
       "ART 4441"
     ],
     "ART 4444": [
@@ -712,9 +709,7 @@
       "BIO 2270"
     ],
     "BIO 3210": [
-      "BIO 3210",
-      "PSC 1101",
-      "PSC 1102"
+      "BIO 3210"
     ],
     "BIO 3300": [
       "BIO 3300"
@@ -1095,7 +1090,6 @@
     ],
     "BMED 4432": [
       "BMED 4432",
-      "CHEM 1120",
       "MATH 2263",
       "MATH 2341",
       "ME 3341"
@@ -1432,6 +1426,7 @@
       "BUS 3395"
     ],
     "BUS 3396": [
+      "BUS 3346",
       "BUS 3396"
     ],
     "BUS 3396A": [
@@ -1619,6 +1614,7 @@
       "BUS 4451A"
     ],
     "BUS 4453": [
+      "BUS 3346",
       "BUS 4453"
     ],
     "BUS 4453A": [
@@ -2275,7 +2271,6 @@
       "CHEM 4485"
     ],
     "CHEM 4486": [
-      "CHEM 1120",
       "CHEM 4486"
     ],
     "CHEM 4487": [
@@ -2483,15 +2478,10 @@
       "COMS 4435"
     ],
     "COMS 4460": [
-      "COMS 2206",
-      "COMS 4460",
-      "STAT 1110"
+      "COMS 4460"
     ],
     "COMS 4461": [
-      "COMS 2206",
-      "COMS 4460",
-      "COMS 4461",
-      "STAT 1110"
+      "COMS 4461"
     ],
     "COMS 4470": [
       "COMS 4470"
@@ -4811,7 +4801,6 @@
       "ENGR 3302"
     ],
     "ENGR 3310": [
-      "ENGR 1110",
       "ENGR 3310"
     ],
     "ENGR 3334": [
@@ -5083,11 +5072,10 @@
       "GRC 2000"
     ],
     "GRC 2020": [
-      "GRC 1000",
-      "GRC 1020",
       "GRC 2020"
     ],
     "GRC 2040": [
+      "GRC 1020",
       "GRC 2040"
     ],
     "GRC 2050": [
@@ -5106,63 +5094,43 @@
       "GRC 2270"
     ],
     "GRC 3000": [
-      "GRC 2040",
       "GRC 3000"
     ],
     "GRC 3020": [
-      "GRC 1000",
-      "GRC 1020",
-      "GRC 2020",
       "GRC 3020"
     ],
     "GRC 3030": [
-      "GRC 1000",
-      "GRC 1030",
       "GRC 3030"
     ],
     "GRC 3035": [
-      "GRC 1030",
-      "GRC 3035",
-      "STAT 1110"
+      "GRC 3035"
     ],
     "GRC 3060": [
-      "GRC 2040",
       "GRC 3060"
     ],
     "GRC 3080": [
-      "GRC 2040",
-      "GRC 3000",
       "GRC 3080"
     ],
     "GRC 3100": [
+      "GRC 1000",
       "GRC 3100"
     ],
     "GRC 3200": [
       "GRC 3200"
     ],
     "GRC 3270": [
-      "GRC 1000",
-      "GRC 1020",
-      "GRC 2050",
-      "GRC 2070",
       "GRC 3270"
     ],
     "GRC 3280": [
-      "GRC 1000",
-      "GRC 1020",
-      "GRC 2050",
       "GRC 3280"
     ],
     "GRC 3376": [
       "GRC 3376"
     ],
     "GRC 3990": [
-      "GRC 1090",
       "GRC 3990"
     ],
     "GRC 4060": [
-      "GRC 2040",
-      "GRC 3060",
       "GRC 4060"
     ],
     "GRC 4290": [
@@ -5172,34 +5140,22 @@
       "GRC 4400"
     ],
     "GRC 4451": [
-      "GRC 1000",
-      "GRC 1020",
-      "GRC 2020",
       "GRC 4451"
     ],
     "GRC 4452": [
-      "GRC 1000",
-      "GRC 1020",
-      "GRC 2020",
       "GRC 4452"
     ],
     "GRC 4453": [
-      "GRC 1000",
-      "GRC 1020",
-      "GRC 2050",
       "GRC 4453"
     ],
     "GRC 4461": [
-      "GRC 4461",
-      "STAT 1110"
+      "GRC 4461"
     ],
     "GRC 4462": [
-      "GRC 4462",
-      "STAT 1110"
+      "GRC 4462"
     ],
     "GRC 4463": [
-      "GRC 4463",
-      "STAT 1110"
+      "GRC 4463"
     ],
     "GRC 4470": [
       "GRC 4470"
@@ -5214,38 +5170,22 @@
       "GRC 4495"
     ],
     "GRC 4500": [
-      "GRC 1000",
-      "GRC 1020",
-      "GRC 2050",
       "GRC 4500"
     ],
     "GRC 4550": [
-      "GRC 1000",
-      "GRC 1020",
-      "GRC 2050",
       "GRC 4550"
     ],
     "GRC 4600": [
-      "GRC 1000",
-      "GRC 1030",
       "GRC 3030",
       "GRC 4600"
     ],
     "GRC 4700": [
-      "GRC 1000",
-      "GRC 2070",
       "GRC 4700"
     ],
     "GRC 4800": [
-      "GRC 1000",
-      "GRC 1020",
-      "GRC 2020",
-      "GRC 3020",
       "GRC 4800"
     ],
     "GRC 4900": [
-      "GRC 2040",
-      "GRC 3000",
       "GRC 4900"
     ],
     "HLTH 1101": [
@@ -5428,7 +5368,6 @@
       "IME 3327"
     ],
     "IME 3330": [
-      "CHEM 1120",
       "ENGR 2211",
       "IME 1143",
       "IME 3330",
@@ -5438,7 +5377,6 @@
       "PHYS 1141"
     ],
     "IME 3331": [
-      "CHEM 1120",
       "IME 3331"
     ],
     "IME 3332": [
@@ -5518,7 +5456,6 @@
       "IME 4428"
     ],
     "IME 4432": [
-      "CHEM 1120",
       "IME 4432"
     ],
     "IME 4435": [
@@ -5993,10 +5930,6 @@
       "KINE 3366"
     ],
     "KINE 3378": [
-      "BIO 2231",
-      "KINE 2240",
-      "KINE 2278",
-      "KINE 3303",
       "KINE 3378"
     ],
     "KINE 3382": [
@@ -6063,7 +5996,6 @@
       "MATE 1110"
     ],
     "MATE 1210": [
-      "CHEM 1120",
       "MATE 1210"
     ],
     "MATE 1215": [
@@ -6089,14 +6021,12 @@
       "MATE 2235"
     ],
     "MATE 2245": [
-      "CHEM 1120",
       "MATE 2245"
     ],
     "MATE 2270": [
       "MATE 2270"
     ],
     "MATE 2280": [
-      "CHEM 1120",
       "MATE 2280",
       "MATH 1261",
       "MATH 1262",
@@ -6106,11 +6036,9 @@
       "MATE 3232"
     ],
     "MATE 3310": [
-      "CHEM 1120",
       "MATE 3310"
     ],
     "MATE 3340": [
-      "CHEM 1120",
       "MATE 3340",
       "MATH 1261",
       "MATH 1262"
@@ -6120,17 +6048,14 @@
       "MATE 3359"
     ],
     "MATE 3360": [
-      "CHEM 1120",
       "MATE 1215",
       "MATE 2225",
       "MATE 3360"
     ],
     "MATE 3401": [
-      "CHEM 1120",
       "MATE 3401"
     ],
     "MATE 3403": [
-      "CHEM 1120",
       "MATE 2280",
       "MATE 3403",
       "MATH 1261",
@@ -6138,41 +6063,33 @@
       "PHYS 1141"
     ],
     "MATE 3480": [
-      "CHEM 1120",
       "MATE 3480"
     ],
     "MATE 4300": [
-      "CHEM 1120",
       "MATE 4300"
     ],
     "MATE 4390": [
-      "CHEM 1120",
       "MATE 4390"
     ],
     "MATE 4400": [
       "MATE 4400"
     ],
     "MATE 4402": [
-      "CHEM 1120",
       "MATE 4402"
     ],
     "MATE 4410": [
-      "CHEM 1120",
       "CHEM 1122",
       "MATE 4410",
       "PHYS 1141",
       "PHYS 1143"
     ],
     "MATE 4420": [
-      "CHEM 1120",
       "MATE 4420"
     ],
     "MATE 4422": [
-      "CHEM 1120",
       "MATE 4422"
     ],
     "MATE 4425": [
-      "CHEM 1120",
       "MATE 1215",
       "MATE 2280",
       "MATE 4425",
@@ -6181,21 +6098,18 @@
       "PHYS 1141"
     ],
     "MATE 4440": [
-      "CHEM 1120",
       "MATE 1215",
       "MATE 2225",
       "MATE 3360",
       "MATE 4440"
     ],
     "MATE 4450": [
-      "CHEM 1120",
       "MATE 1215",
       "MATE 2225",
       "MATE 3360",
       "MATE 4450"
     ],
     "MATE 4456": [
-      "CHEM 1120",
       "MATE 4456"
     ],
     "MATE 4461": [
@@ -6212,13 +6126,11 @@
       "MATE 4471"
     ],
     "MATE 4481": [
-      "CHEM 1120",
       "MATE 4481",
       "PHYS 1141",
       "PHYS 1143"
     ],
     "MATE 4490": [
-      "CHEM 1120",
       "MATE 2280",
       "MATE 4490",
       "MATH 1261",
@@ -7681,8 +7593,6 @@
       "PHIL 4459"
     ],
     "PHIL 4460": [
-      "PHIL 2241",
-      "PHIL 3300",
       "PHIL 4460"
     ],
     "PHIL 4470": [
@@ -7797,10 +7707,6 @@
       "PHYS 3316"
     ],
     "PHYS 3320": [
-      "MATH 2263",
-      "PHYS 1141",
-      "PHYS 1143",
-      "PHYS 2211",
       "PHYS 3320"
     ],
     "PHYS 3323": [
@@ -7853,37 +7759,23 @@
       "PHYS 4404"
     ],
     "PHYS 4405": [
-      "MATH 2263",
       "PHYS 1141",
-      "PHYS 1143",
-      "PHYS 2211",
       "PHYS 3305",
       "PHYS 3320",
       "PHYS 4405"
     ],
     "PHYS 4406": [
-      "MATH 2263",
       "PHYS 1141",
-      "PHYS 1143",
-      "PHYS 2211",
       "PHYS 3305",
       "PHYS 3320",
       "PHYS 4405",
       "PHYS 4406"
     ],
     "PHYS 4408": [
-      "MATH 2263",
-      "PHYS 1141",
-      "PHYS 1143",
-      "PHYS 2211",
       "PHYS 3320",
       "PHYS 4408"
     ],
     "PHYS 4409": [
-      "MATH 2263",
-      "PHYS 1141",
-      "PHYS 1143",
-      "PHYS 2211",
       "PHYS 3320",
       "PHYS 4408",
       "PHYS 4409"
@@ -7928,7 +7820,6 @@
       "PSC 1101"
     ],
     "PSC 1102": [
-      "PSC 1101",
       "PSC 1102"
     ],
     "PSC 2201": [
@@ -8145,11 +8036,7 @@
       "STAT 1110"
     ],
     "PSY 4462": [
-      "PSY 2201",
-      "PSY 2229",
-      "PSY 4461",
-      "PSY 4462",
-      "STAT 1110"
+      "PSY 4462"
     ],
     "PSY 4465": [
       "PSY 2201",
@@ -8757,9 +8644,7 @@
     "ART 4400": [],
     "ART 4433": [],
     "ART 4435": [],
-    "ART 4441": [
-      "ART 3341"
-    ],
+    "ART 4441": [],
     "ART 4444": [
       "ART 3341",
       "ART 3342"
@@ -8838,9 +8723,7 @@
       "BIO 1151"
     ],
     "BIO 2270": [],
-    "BIO 3210": [
-      "PSC 1102"
-    ],
+    "BIO 3210": [],
     "BIO 3300": [],
     "BIO 3312": [],
     "BIO 3315": [],
@@ -9020,7 +8903,6 @@
       "BMED 2420"
     ],
     "BMED 4432": [
-      "CHEM 1120",
       "ME 3341"
     ],
     "BMED 4433": [],
@@ -9172,7 +9054,9 @@
     "BUS 3395": [
       "BUS 3391"
     ],
-    "BUS 3396": [],
+    "BUS 3396": [
+      "BUS 3346"
+    ],
     "BUS 3396A": [],
     "BUS 3399": [
       "BUS 3391"
@@ -9285,7 +9169,9 @@
       "STAT 1220"
     ],
     "BUS 4451A": [],
-    "BUS 4453": [],
+    "BUS 4453": [
+      "BUS 3346"
+    ],
     "BUS 4453A": [],
     "BUS 4454": [
       "BUS 3396",
@@ -9635,9 +9521,7 @@
       "CHEM 1120"
     ],
     "CHEM 4485": [],
-    "CHEM 4486": [
-      "CHEM 1120"
-    ],
+    "CHEM 4486": [],
     "CHEM 4487": [
       "CHEM 1120"
     ],
@@ -9731,13 +9615,8 @@
       "COMS 2211"
     ],
     "COMS 4435": [],
-    "COMS 4460": [
-      "COMS 2206",
-      "STAT 1110"
-    ],
-    "COMS 4461": [
-      "COMS 4460"
-    ],
+    "COMS 4460": [],
+    "COMS 4461": [],
     "COMS 4470": [],
     "COMS 4480": [],
     "COMS 4485": [],
@@ -10785,9 +10664,7 @@
     "ENGR 2995": [],
     "ENGR 3301": [],
     "ENGR 3302": [],
-    "ENGR 3310": [
-      "ENGR 1110"
-    ],
+    "ENGR 3310": [],
     "ENGR 3334": [],
     "ENGR 3350": [],
     "ENGR 4400": [],
@@ -10909,11 +10786,10 @@
     "GRC 1090": [],
     "GRC 1100": [],
     "GRC 2000": [],
-    "GRC 2020": [
-      "GRC 1000",
+    "GRC 2020": [],
+    "GRC 2040": [
       "GRC 1020"
     ],
-    "GRC 2040": [],
     "GRC 2050": [
       "GRC 1000",
       "GRC 1020"
@@ -10923,84 +10799,41 @@
     ],
     "GRC 2200": [],
     "GRC 2270": [],
-    "GRC 3000": [
-      "GRC 2040"
+    "GRC 3000": [],
+    "GRC 3020": [],
+    "GRC 3030": [],
+    "GRC 3035": [],
+    "GRC 3060": [],
+    "GRC 3080": [],
+    "GRC 3100": [
+      "GRC 1000"
     ],
-    "GRC 3020": [
-      "GRC 2020"
-    ],
-    "GRC 3030": [
-      "GRC 1000",
-      "GRC 1030"
-    ],
-    "GRC 3035": [
-      "GRC 1030",
-      "STAT 1110"
-    ],
-    "GRC 3060": [
-      "GRC 2040"
-    ],
-    "GRC 3080": [
-      "GRC 3000"
-    ],
-    "GRC 3100": [],
     "GRC 3200": [],
-    "GRC 3270": [
-      "GRC 2050",
-      "GRC 2070"
-    ],
-    "GRC 3280": [
-      "GRC 2050"
-    ],
+    "GRC 3270": [],
+    "GRC 3280": [],
     "GRC 3376": [],
-    "GRC 3990": [
-      "GRC 1090"
-    ],
-    "GRC 4060": [
-      "GRC 3060"
-    ],
+    "GRC 3990": [],
+    "GRC 4060": [],
     "GRC 4290": [],
     "GRC 4400": [],
-    "GRC 4451": [
-      "GRC 2020"
-    ],
-    "GRC 4452": [
-      "GRC 2020"
-    ],
-    "GRC 4453": [
-      "GRC 2050"
-    ],
-    "GRC 4461": [
-      "STAT 1110"
-    ],
-    "GRC 4462": [
-      "STAT 1110"
-    ],
-    "GRC 4463": [
-      "STAT 1110"
-    ],
+    "GRC 4451": [],
+    "GRC 4452": [],
+    "GRC 4453": [],
+    "GRC 4461": [],
+    "GRC 4462": [],
+    "GRC 4463": [],
     "GRC 4470": [],
     "GRC 4471": [],
     "GRC 4485": [],
     "GRC 4495": [],
-    "GRC 4500": [
-      "GRC 2050"
-    ],
-    "GRC 4550": [
-      "GRC 2050"
-    ],
+    "GRC 4500": [],
+    "GRC 4550": [],
     "GRC 4600": [
       "GRC 3030"
     ],
-    "GRC 4700": [
-      "GRC 2070"
-    ],
-    "GRC 4800": [
-      "GRC 3020"
-    ],
-    "GRC 4900": [
-      "GRC 3000"
-    ],
+    "GRC 4700": [],
+    "GRC 4800": [],
+    "GRC 4900": [],
     "HLTH 1101": [],
     "HLTH 1150": [],
     "HLTH 1155": [],
@@ -11090,14 +10923,11 @@
     ],
     "IME 3327": [],
     "IME 3330": [
-      "CHEM 1120",
       "ENGR 2211",
       "IME 1143",
       "MATE 1215"
     ],
-    "IME 3331": [
-      "CHEM 1120"
-    ],
+    "IME 3331": [],
     "IME 3332": [
       "IME 1142"
     ],
@@ -11145,9 +10975,7 @@
     "IME 4428": [
       "IME 1143"
     ],
-    "IME 4432": [
-      "CHEM 1120"
-    ],
+    "IME 4432": [],
     "IME 4435": [],
     "IME 4441": [],
     "IME 4450": [],
@@ -11363,11 +11191,7 @@
       "KINE 3303"
     ],
     "KINE 3366": [],
-    "KINE 3378": [
-      "KINE 2240",
-      "KINE 2278",
-      "KINE 3303"
-    ],
+    "KINE 3378": [],
     "KINE 3382": [],
     "KINE 4401": [],
     "KINE 4403": [
@@ -11405,9 +11229,7 @@
       "STAT 1110"
     ],
     "MATE 1110": [],
-    "MATE 1210": [
-      "CHEM 1120"
-    ],
+    "MATE 1210": [],
     "MATE 1215": [],
     "MATE 1220": [
       "CHEM 1120"
@@ -11422,60 +11244,38 @@
     "MATE 2235": [
       "MATE 1215"
     ],
-    "MATE 2245": [
-      "CHEM 1120"
-    ],
+    "MATE 2245": [],
     "MATE 2270": [],
     "MATE 2280": [
-      "CHEM 1120",
       "MATH 1262",
       "PHYS 1141"
     ],
     "MATE 3232": [],
-    "MATE 3310": [
-      "CHEM 1120"
-    ],
+    "MATE 3310": [],
     "MATE 3340": [
-      "CHEM 1120",
       "MATH 1262"
     ],
     "MATE 3359": [
       "CHEM 1120"
     ],
     "MATE 3360": [
-      "CHEM 1120",
       "MATE 2225"
     ],
-    "MATE 3401": [
-      "CHEM 1120"
-    ],
+    "MATE 3401": [],
     "MATE 3403": [
       "MATE 2280"
     ],
-    "MATE 3480": [
-      "CHEM 1120"
-    ],
-    "MATE 4300": [
-      "CHEM 1120"
-    ],
-    "MATE 4390": [
-      "CHEM 1120"
-    ],
+    "MATE 3480": [],
+    "MATE 4300": [],
+    "MATE 4390": [],
     "MATE 4400": [],
-    "MATE 4402": [
-      "CHEM 1120"
-    ],
+    "MATE 4402": [],
     "MATE 4410": [
-      "CHEM 1120",
       "CHEM 1122",
       "PHYS 1143"
     ],
-    "MATE 4420": [
-      "CHEM 1120"
-    ],
-    "MATE 4422": [
-      "CHEM 1120"
-    ],
+    "MATE 4420": [],
+    "MATE 4422": [],
     "MATE 4425": [
       "MATE 1215",
       "MATE 2280"
@@ -11486,9 +11286,7 @@
     "MATE 4450": [
       "MATE 3360"
     ],
-    "MATE 4456": [
-      "CHEM 1120"
-    ],
+    "MATE 4456": [],
     "MATE 4461": [],
     "MATE 4462": [
       "MATE 4461"
@@ -11496,7 +11294,6 @@
     "MATE 4470": [],
     "MATE 4471": [],
     "MATE 4481": [
-      "CHEM 1120",
       "PHYS 1143"
     ],
     "MATE 4490": [
@@ -12148,10 +11945,7 @@
     "PHIL 4439": [],
     "PHIL 4449": [],
     "PHIL 4459": [],
-    "PHIL 4460": [
-      "PHIL 2241",
-      "PHIL 3300"
-    ],
+    "PHIL 4460": [],
     "PHIL 4470": [],
     "PHY 1100": [],
     "PHY 1100L": [],
@@ -12208,9 +12002,7 @@
       "CSC 1001",
       "PHYS 1143"
     ],
-    "PHYS 3320": [
-      "PHYS 2211"
-    ],
+    "PHYS 3320": [],
     "PHYS 3323": [
       "MATH 2263",
       "PHYS 1143"
@@ -12266,9 +12058,7 @@
     "PHYS 4470": [],
     "PHYS 4471": [],
     "PSC 1101": [],
-    "PSC 1102": [
-      "PSC 1101"
-    ],
+    "PSC 1102": [],
     "PSC 2201": [],
     "PSC 3320": [],
     "PSC 3335": [],
@@ -12391,9 +12181,7 @@
     "PSY 4461": [
       "PSY 2229"
     ],
-    "PSY 4462": [
-      "PSY 4461"
-    ],
+    "PSY 4462": [],
     "PSY 4465": [
       "PSY 2201"
     ],
@@ -12620,7 +12408,6 @@
     "BMED 3330",
     "BMED 3355",
     "BMED 3425",
-    "BMED 4432",
     "BMED 4440",
     "BMED 5525",
     "BUS 3312",
@@ -12654,7 +12441,6 @@
     "CHEM 4490",
     "COMS 3312",
     "COMS 3313",
-    "COMS 4460",
     "CPE 3160",
     "CPE 3300",
     "CPE 4280",
@@ -12725,11 +12511,7 @@
     "GEOL 3310",
     "GEOL 3330",
     "GEOL 4417",
-    "GRC 2020",
     "GRC 2050",
-    "GRC 3030",
-    "GRC 3035",
-    "GRC 3270",
     "HLTH 3316",
     "HLTH 3318",
     "HLTH 4402",
@@ -12739,15 +12521,11 @@
     "IME 4372",
     "ITP 4496",
     "ITP 4498",
-    "KINE 3378",
     "KINE 4448",
     "KINE 4451",
     "MATE 2280",
-    "MATE 3340",
-    "MATE 3360",
     "MATE 4410",
     "MATE 4425",
-    "MATE 4481",
     "MATH 3622",
     "MATH 4464",
     "MATH 4972",
@@ -12795,7 +12573,6 @@
     "MSCI 3324",
     "MSCI 4403",
     "MSCI 4437",
-    "PHIL 4460",
     "PHY 1105L",
     "PHYS 2211",
     "PHYS 3301",
@@ -13007,7 +12784,6 @@
       "ART 3343",
       "ART 3350",
       "ART 3359",
-      "ART 4441",
       "ART 4444",
       "ART 4446",
       "ART 4459"
@@ -13029,7 +12805,6 @@
       "ART 3341",
       "ART 3343",
       "ART 3359",
-      "ART 4441",
       "ART 4444",
       "ART 4446",
       "ART 4459"
@@ -13062,7 +12837,6 @@
       "CSC 4432"
     ],
     "ART 3341": [
-      "ART 4441",
       "ART 4444"
     ],
     "ART 3342": [
@@ -13163,7 +12937,6 @@
       "KINE 3303",
       "KINE 3330",
       "KINE 3349",
-      "KINE 3378",
       "KINE 4404",
       "KINE 4445",
       "KINE 4448",
@@ -13294,6 +13067,7 @@
     "BUS 3346": [
       "BUS 3347",
       "BUS 3348",
+      "BUS 3396",
       "BUS 4401",
       "BUS 4418",
       "BUS 4421",
@@ -13301,6 +13075,7 @@
       "BUS 4446",
       "BUS 4450",
       "BUS 4451",
+      "BUS 4453",
       "BUS 4454",
       "BUS 4455",
       "BUS 4457",
@@ -13506,7 +13281,6 @@
       "BMED 2420",
       "BMED 3330",
       "BMED 4422",
-      "BMED 4432",
       "CHEM 2202",
       "CHEM 2220",
       "CHEM 2221",
@@ -13540,46 +13314,21 @@
       "CHEM 4480",
       "CHEM 4482",
       "CHEM 4484",
-      "CHEM 4486",
       "CHEM 4487",
       "CHEM 4490",
       "CHEM 5580",
       "CHEM 5582",
       "DATA 4461",
       "ENVE 4480",
-      "IME 3330",
-      "IME 3331",
-      "IME 4432",
       "ITP 2241",
       "ITP 2260",
       "ITP 3390",
       "ITP 4413",
       "ITP 4496",
       "ITP 4497",
-      "MATE 1210",
       "MATE 1220",
       "MATE 2190",
-      "MATE 2245",
-      "MATE 2280",
-      "MATE 3310",
-      "MATE 3340",
       "MATE 3359",
-      "MATE 3360",
-      "MATE 3401",
-      "MATE 3403",
-      "MATE 3480",
-      "MATE 4300",
-      "MATE 4390",
-      "MATE 4402",
-      "MATE 4410",
-      "MATE 4420",
-      "MATE 4422",
-      "MATE 4425",
-      "MATE 4440",
-      "MATE 4450",
-      "MATE 4456",
-      "MATE 4481",
-      "MATE 4490",
       "MCRO 2224",
       "MCRO 3351",
       "MCRO 3352",
@@ -13766,9 +13515,7 @@
     ],
     "COMS 2206": [
       "COMS 3312",
-      "COMS 3313",
-      "COMS 4460",
-      "COMS 4461"
+      "COMS 3313"
     ],
     "COMS 2211": [
       "COMS 4428",
@@ -13777,9 +13524,6 @@
     "COMS 2250": [
       "COMS 3350",
       "COMS 3351"
-    ],
-    "COMS 4460": [
-      "COMS 4461"
     ],
     "CPE 2300": [
       "CPE 3160",
@@ -14527,9 +14271,6 @@
     "ENGL 5505": [
       "ENGL 5506"
     ],
-    "ENGR 1110": [
-      "ENGR 3310"
-    ],
     "ENGR 2211": [
       "AERO 2220",
       "AERO 3301",
@@ -14624,79 +14365,16 @@
       "GEOL 4417"
     ],
     "GRC 1000": [
-      "GRC 2020",
       "GRC 2050",
       "GRC 2070",
-      "GRC 3020",
-      "GRC 3030",
-      "GRC 3270",
-      "GRC 3280",
-      "GRC 4451",
-      "GRC 4452",
-      "GRC 4453",
-      "GRC 4500",
-      "GRC 4550",
-      "GRC 4600",
-      "GRC 4700",
-      "GRC 4800"
+      "GRC 3100"
     ],
     "GRC 1020": [
-      "GRC 2020",
-      "GRC 2050",
-      "GRC 3020",
-      "GRC 3270",
-      "GRC 3280",
-      "GRC 4451",
-      "GRC 4452",
-      "GRC 4453",
-      "GRC 4500",
-      "GRC 4550",
-      "GRC 4800"
-    ],
-    "GRC 1030": [
-      "GRC 3030",
-      "GRC 3035",
-      "GRC 4600"
-    ],
-    "GRC 1090": [
-      "GRC 3990"
-    ],
-    "GRC 2020": [
-      "GRC 3020",
-      "GRC 4451",
-      "GRC 4452",
-      "GRC 4800"
-    ],
-    "GRC 2040": [
-      "GRC 3000",
-      "GRC 3060",
-      "GRC 3080",
-      "GRC 4060",
-      "GRC 4900"
-    ],
-    "GRC 2050": [
-      "GRC 3270",
-      "GRC 3280",
-      "GRC 4453",
-      "GRC 4500",
-      "GRC 4550"
-    ],
-    "GRC 2070": [
-      "GRC 3270",
-      "GRC 4700"
-    ],
-    "GRC 3000": [
-      "GRC 3080",
-      "GRC 4900"
-    ],
-    "GRC 3020": [
-      "GRC 4800"
+      "GRC 2040",
+      "GRC 2050"
     ],
     "GRC 3030": [
       "GRC 4600"
-    ],
-    "GRC 3060": [
-      "GRC 4060"
     ],
     "HLTH 1101": [
       "HLTH 3316"
@@ -14833,15 +14511,8 @@
     "KINE 1121": [
       "KINE 1122"
     ],
-    "KINE 2240": [
-      "KINE 3378"
-    ],
-    "KINE 2278": [
-      "KINE 3378"
-    ],
     "KINE 3303": [
       "KINE 3349",
-      "KINE 3378",
       "KINE 4404",
       "KINE 4445",
       "KINE 4448",
@@ -15270,15 +14941,10 @@
       "PHYS 3301",
       "PHYS 3314",
       "PHYS 3315",
-      "PHYS 3320",
       "PHYS 3323",
       "PHYS 3340",
       "PHYS 3341",
       "PHYS 4403",
-      "PHYS 4405",
-      "PHYS 4406",
-      "PHYS 4408",
-      "PHYS 4409",
       "PHYS 4410",
       "PHYS 4418",
       "PHYS 4428"
@@ -15631,12 +15297,6 @@
     "OCN 1100": [
       "CHE 3340"
     ],
-    "PHIL 2241": [
-      "PHIL 4460"
-    ],
-    "PHIL 3300": [
-      "PHIL 4460"
-    ],
     "PHIL 3323": [
       "CSC 3250",
       "CSC 4092",
@@ -15802,15 +15462,12 @@
       "PHYS 3310",
       "PHYS 3315",
       "PHYS 3316",
-      "PHYS 3320",
       "PHYS 3323",
       "PHYS 3340",
       "PHYS 3341",
       "PHYS 4403",
       "PHYS 4405",
       "PHYS 4406",
-      "PHYS 4408",
-      "PHYS 4409",
       "PHYS 4410",
       "PHYS 4418",
       "PHYS 4428"
@@ -15854,15 +15511,10 @@
       "PHYS 3310",
       "PHYS 3315",
       "PHYS 3316",
-      "PHYS 3320",
       "PHYS 3323",
       "PHYS 3340",
       "PHYS 3341",
       "PHYS 4403",
-      "PHYS 4405",
-      "PHYS 4406",
-      "PHYS 4408",
-      "PHYS 4409",
       "PHYS 4410",
       "PHYS 4418",
       "PHYS 4428"
@@ -15870,14 +15522,9 @@
     "PHYS 2211": [
       "PHYS 3301",
       "PHYS 3315",
-      "PHYS 3320",
       "PHYS 3340",
       "PHYS 3341",
       "PHYS 4403",
-      "PHYS 4405",
-      "PHYS 4406",
-      "PHYS 4408",
-      "PHYS 4409",
       "PHYS 4418"
     ],
     "PHYS 3305": [
@@ -15910,13 +15557,6 @@
     ],
     "PHYS 4461": [
       "PHYS 4462"
-    ],
-    "PSC 1101": [
-      "BIO 3210",
-      "PSC 1102"
-    ],
-    "PSC 1102": [
-      "BIO 3210"
     ],
     "PSC 2201": [
       "MSCI 3301",
@@ -15956,7 +15596,6 @@
       "PSY 4449",
       "PSY 4460",
       "PSY 4461",
-      "PSY 4462",
       "PSY 4465",
       "PSY 4475"
     ],
@@ -15968,8 +15607,7 @@
       "PSY 4431",
       "PSY 4448",
       "PSY 4449",
-      "PSY 4461",
-      "PSY 4462"
+      "PSY 4461"
     ],
     "PSY 2240": [
       "PSY 4430",
@@ -15986,9 +15624,6 @@
     ],
     "PSY 4453": [
       "PSY 4454"
-    ],
-    "PSY 4461": [
-      "PSY 4462"
     ],
     "PSY 5510": [
       "PSY 5520",
@@ -16067,12 +15702,6 @@
       "BIO 5506",
       "COMS 3312",
       "COMS 3313",
-      "COMS 4460",
-      "COMS 4461",
-      "GRC 3035",
-      "GRC 4461",
-      "GRC 4462",
-      "GRC 4463",
       "HLTH 3318",
       "HLTH 4402",
       "HLTH 4434",
@@ -16099,7 +15728,6 @@
       "PSY 4448",
       "PSY 4449",
       "PSY 4461",
-      "PSY 4462",
       "STAT 3320"
     ],
     "STAT 1210": [
@@ -16659,7 +16287,7 @@
     {
       "course": "ART 1102",
       "essential": false,
-      "dominates": 12,
+      "dominates": 11,
       "betweenness": 0.0,
       "betweenness_rank": 411,
       "articulation": false
@@ -16771,7 +16399,7 @@
     {
       "course": "ART 2241",
       "essential": false,
-      "dominates": 8,
+      "dominates": 7,
       "betweenness": 0.0,
       "betweenness_rank": 226,
       "articulation": false
@@ -16963,7 +16591,7 @@
     {
       "course": "ART 3341",
       "essential": false,
-      "dominates": 2,
+      "dominates": 1,
       "betweenness": 0.0,
       "betweenness_rank": 267,
       "articulation": false
@@ -17467,7 +17095,7 @@
     {
       "course": "BIO 2231",
       "essential": false,
-      "dominates": 10,
+      "dominates": 9,
       "betweenness": 0.0,
       "betweenness_rank": 21,
       "articulation": false
@@ -18803,7 +18431,7 @@
     {
       "course": "BUS 3346",
       "essential": false,
-      "dominates": 15,
+      "dominates": 17,
       "betweenness": 0.0,
       "betweenness_rank": 628,
       "articulation": false
@@ -20475,7 +20103,7 @@
     {
       "course": "CHEM 1120",
       "essential": false,
-      "dominates": 138,
+      "dominates": 112,
       "betweenness": 0.0,
       "betweenness_rank": 800,
       "articulation": false
@@ -21123,7 +20751,7 @@
     {
       "course": "COMS 2206",
       "essential": false,
-      "dominates": 4,
+      "dominates": 2,
       "betweenness": 0.0,
       "betweenness_rank": 859,
       "articulation": false
@@ -21459,7 +21087,7 @@
     {
       "course": "COMS 4460",
       "essential": false,
-      "dominates": 1,
+      "dominates": 0,
       "betweenness": 0.0,
       "betweenness_rank": 254,
       "articulation": true
@@ -25587,7 +25215,7 @@
     {
       "course": "ENGR 1110",
       "essential": false,
-      "dominates": 1,
+      "dominates": 0,
       "betweenness": 0.0,
       "betweenness_rank": 1348,
       "articulation": false
@@ -26227,7 +25855,7 @@
     {
       "course": "GRC 1000",
       "essential": false,
-      "dominates": 15,
+      "dominates": 3,
       "betweenness": 0.0,
       "betweenness_rank": 1414,
       "articulation": false
@@ -26235,7 +25863,7 @@
     {
       "course": "GRC 1020",
       "essential": false,
-      "dominates": 11,
+      "dominates": 2,
       "betweenness": 0.0,
       "betweenness_rank": 1415,
       "articulation": false
@@ -26243,7 +25871,7 @@
     {
       "course": "GRC 1030",
       "essential": false,
-      "dominates": 3,
+      "dominates": 0,
       "betweenness": 0.0,
       "betweenness_rank": 1416,
       "articulation": false
@@ -26259,7 +25887,7 @@
     {
       "course": "GRC 1090",
       "essential": false,
-      "dominates": 1,
+      "dominates": 0,
       "betweenness": 0.0,
       "betweenness_rank": 1418,
       "articulation": false
@@ -26283,7 +25911,7 @@
     {
       "course": "GRC 2020",
       "essential": false,
-      "dominates": 4,
+      "dominates": 0,
       "betweenness": 0.0,
       "betweenness_rank": 255,
       "articulation": true
@@ -26291,7 +25919,7 @@
     {
       "course": "GRC 2040",
       "essential": false,
-      "dominates": 5,
+      "dominates": 0,
       "betweenness": 0.0,
       "betweenness_rank": 235,
       "articulation": true
@@ -26299,7 +25927,7 @@
     {
       "course": "GRC 2050",
       "essential": false,
-      "dominates": 5,
+      "dominates": 0,
       "betweenness": 0.0,
       "betweenness_rank": 237,
       "articulation": false
@@ -26307,7 +25935,7 @@
     {
       "course": "GRC 2070",
       "essential": false,
-      "dominates": 2,
+      "dominates": 0,
       "betweenness": 0.0,
       "betweenness_rank": 307,
       "articulation": false
@@ -26331,7 +25959,7 @@
     {
       "course": "GRC 3000",
       "essential": false,
-      "dominates": 2,
+      "dominates": 0,
       "betweenness": 0.0,
       "betweenness_rank": 276,
       "articulation": true
@@ -26339,7 +25967,7 @@
     {
       "course": "GRC 3020",
       "essential": false,
-      "dominates": 1,
+      "dominates": 0,
       "betweenness": 0.0,
       "betweenness_rank": 316,
       "articulation": true
@@ -26363,7 +25991,7 @@
     {
       "course": "GRC 3060",
       "essential": false,
-      "dominates": 1,
+      "dominates": 0,
       "betweenness": 0.0,
       "betweenness_rank": 317,
       "articulation": true
@@ -28147,7 +27775,7 @@
     {
       "course": "KINE 2240",
       "essential": false,
-      "dominates": 1,
+      "dominates": 0,
       "betweenness": 0.0,
       "betweenness_rank": 318,
       "articulation": false
@@ -28163,7 +27791,7 @@
     {
       "course": "KINE 2278",
       "essential": false,
-      "dominates": 1,
+      "dominates": 0,
       "betweenness": 0.0,
       "betweenness_rank": 337,
       "articulation": false
@@ -28171,7 +27799,7 @@
     {
       "course": "KINE 3303",
       "essential": false,
-      "dominates": 6,
+      "dominates": 5,
       "betweenness": 0.0,
       "betweenness_rank": 49,
       "articulation": false
@@ -28875,7 +28503,7 @@
     {
       "course": "MATH 2263",
       "essential": false,
-      "dominates": 53,
+      "dominates": 48,
       "betweenness": 0.0,
       "betweenness_rank": 18,
       "articulation": false
@@ -30699,7 +30327,7 @@
     {
       "course": "PHIL 2241",
       "essential": false,
-      "dominates": 1,
+      "dominates": 0,
       "betweenness": 0.0,
       "betweenness_rank": 1868,
       "articulation": false
@@ -30715,7 +30343,7 @@
     {
       "course": "PHIL 3300",
       "essential": false,
-      "dominates": 1,
+      "dominates": 0,
       "betweenness": 0.0,
       "betweenness_rank": 338,
       "articulation": true
@@ -31203,7 +30831,7 @@
     {
       "course": "PHYS 1141",
       "essential": false,
-      "dominates": 116,
+      "dominates": 113,
       "betweenness": 0.0,
       "betweenness_rank": 1925,
       "articulation": false
@@ -31211,7 +30839,7 @@
     {
       "course": "PHYS 1143",
       "essential": false,
-      "dominates": 50,
+      "dominates": 45,
       "betweenness": 0.0,
       "betweenness_rank": 34,
       "articulation": true
@@ -31227,7 +30855,7 @@
     {
       "course": "PHYS 2211",
       "essential": false,
-      "dominates": 11,
+      "dominates": 6,
       "betweenness": 0.0,
       "betweenness_rank": 92,
       "articulation": false
@@ -31475,7 +31103,7 @@
     {
       "course": "PSC 1101",
       "essential": false,
-      "dominates": 2,
+      "dominates": 0,
       "betweenness": 0.0,
       "betweenness_rank": 1951,
       "articulation": false
@@ -31483,7 +31111,7 @@
     {
       "course": "PSC 1102",
       "essential": false,
-      "dominates": 1,
+      "dominates": 0,
       "betweenness": 0.0,
       "betweenness_rank": 285,
       "articulation": false
@@ -31571,7 +31199,7 @@
     {
       "course": "PSY 2201",
       "essential": false,
-      "dominates": 35,
+      "dominates": 34,
       "betweenness": 0.0,
       "betweenness_rank": 1962,
       "articulation": false
@@ -31587,7 +31215,7 @@
     {
       "course": "PSY 2229",
       "essential": false,
-      "dominates": 6,
+      "dominates": 5,
       "betweenness": 0.0,
       "betweenness_rank": 167,
       "articulation": false
@@ -31923,7 +31551,7 @@
     {
       "course": "PSY 4461",
       "essential": false,
-      "dominates": 1,
+      "dominates": 0,
       "betweenness": 0.0,
       "betweenness_rank": 290,
       "articulation": true
@@ -32187,7 +31815,7 @@
     {
       "course": "STAT 1110",
       "essential": false,
-      "dominates": 41,
+      "dominates": 34,
       "betweenness": 0.0,
       "betweenness_rank": 45,
       "articulation": false

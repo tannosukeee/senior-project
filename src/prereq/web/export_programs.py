@@ -14,6 +14,7 @@ import json
 import time
 from pathlib import Path
 
+from prereq.analysis.choice import with_major
 from prereq.analysis.dominance import analyse, load_js
 
 GRAPH_JS = Path("web/graph_data.js")
@@ -27,7 +28,7 @@ def with_concentration(prog, conc):
 
 
 def dominance(graph, name, groups):
-    res = analyse(graph, {"degree": f"BS {name}", "groups": groups})
+    res = analyse(with_major(graph, name), {"degree": f"BS {name}", "groups": groups})   # choice.for_major
     return res, {
         "essential": res["essential"],
         # Only courses that block something: keeps the file small.

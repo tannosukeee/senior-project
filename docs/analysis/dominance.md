@@ -8,7 +8,7 @@ CPE 2300, CSC 1000, CSC 1001, CSC 1001L, CSC 1024, CSC 2001, CSC 2001L, CSC 2050
 
 Immediate dominators of the degree: CSC 1000, CSC 1001L, CSC 1024, CSC 2001L, CSC 3001, CSC 3100, CSC 3201, CSC 3300, CSC 4553, MATH 1151, PHIL 3323, STAT 3210.
 
-Dominance is a partial order here, not a tree: 233 courses have more than one immediate dominator (an AND with two independent prerequisites).
+Dominance is a partial order here, not a tree: 222 courses have more than one immediate dominator (an AND with two independent prerequisites).
 
 Courses on every path that are NOT listed as a required course themselves: none.
 
@@ -16,7 +16,7 @@ Courses on every path that are NOT listed as a required course themselves: none.
 
 - Betweenness, top 18 (same size as the essential set): 2 of 18 are essential.
 - Articulation points: 287 catalog courses, of which 1 are essential.
-- Spearman correlation between betweenness and the number of courses a course dominates: 0.685.
+- Spearman correlation between betweenness and the number of courses a course dominates: 0.669.
 
 ## Disagreement table (essential courses, betweenness top 15, articulation points that dominate something)
 
@@ -55,7 +55,7 @@ Courses on every path that are NOT listed as a required course themselves: none.
 | EE 2328 | no | 15 | 0.0000 (15) | yes | false alarm: central and articulation, but bypassable |
 | EE 3255 | no | 9 | 0.0000 (24) | yes | false alarm: articulation point, but bypassable |
 | MATH 3481 | no | 2 | 0.0000 (26) | yes | false alarm: articulation point, but bypassable |
-| PHYS 1143 | no | 50 | 0.0000 (34) | yes | false alarm: articulation point, but bypassable |
+| PHYS 1143 | no | 45 | 0.0000 (34) | yes | false alarm: articulation point, but bypassable |
 | CSC 4610 | no | 3 | 0.0000 (38) | yes | false alarm: articulation point, but bypassable |
 | ME 2212 | no | 8 | 0.0000 (46) | yes | false alarm: articulation point, but bypassable |
 | ME 3332 | no | 11 | 0.0000 (51) | yes | false alarm: articulation point, but bypassable |
@@ -109,14 +109,11 @@ Courses on every path that are NOT listed as a required course themselves: none.
 | MATH 4541 | no | 1 | 0.0000 (224) | yes | false alarm: articulation point, but bypassable |
 | CPE 4460 | no | 1 | 0.0000 (229) | yes | false alarm: articulation point, but bypassable |
 | BUS 3320 | no | 2 | 0.0000 (233) | yes | false alarm: articulation point, but bypassable |
-| GRC 2040 | no | 5 | 0.0000 (235) | yes | false alarm: articulation point, but bypassable |
 | ART 3399 | no | 3 | 0.0000 (239) | yes | false alarm: articulation point, but bypassable |
 | CHEM 4461 | no | 1 | 0.0000 (242) | yes | false alarm: articulation point, but bypassable |
 | MATH 4052 | no | 1 | 0.0000 (244) | yes | false alarm: articulation point, but bypassable |
 | CSC 4260 | no | 1 | 0.0000 (248) | yes | false alarm: articulation point, but bypassable |
 | EE 4431 | no | 1 | 0.0000 (249) | yes | false alarm: articulation point, but bypassable |
-| COMS 4460 | no | 1 | 0.0000 (254) | yes | false alarm: articulation point, but bypassable |
-| GRC 2020 | no | 4 | 0.0000 (255) | yes | false alarm: articulation point, but bypassable |
 | ART 3386 | no | 1 | 0.0000 (258) | yes | false alarm: articulation point, but bypassable |
 | BMED 4440 | no | 3 | 0.0000 (259) | yes | false alarm: articulation point, but bypassable |
 | BUS 4497 | no | 1 | 0.0000 (260) | yes | false alarm: articulation point, but bypassable |
@@ -125,23 +122,18 @@ Courses on every path that are NOT listed as a required course themselves: none.
 | ITP 4496 | no | 1 | 0.0000 (268) | yes | false alarm: articulation point, but bypassable |
 | CHEM 3320 | no | 1 | 0.0000 (272) | yes | false alarm: articulation point, but bypassable |
 | ECON 5030 | no | 6 | 0.0000 (275) | yes | false alarm: articulation point, but bypassable |
-| GRC 3000 | no | 2 | 0.0000 (276) | yes | false alarm: articulation point, but bypassable |
 | CHEM 2221 | no | 1 | 0.0000 (277) | yes | false alarm: articulation point, but bypassable |
 | ENGL 4497 | no | 1 | 0.0000 (282) | yes | false alarm: articulation point, but bypassable |
 | PSY 4448 | no | 1 | 0.0000 (289) | yes | false alarm: articulation point, but bypassable |
-| PSY 4461 | no | 1 | 0.0000 (290) | yes | false alarm: articulation point, but bypassable |
 | ART 3332 | no | 2 | 0.0000 (291) | yes | false alarm: articulation point, but bypassable |
 | ITP 4408 | no | 1 | 0.0000 (297) | yes | false alarm: articulation point, but bypassable |
 | ART 3370 | no | 2 | 0.0000 (312) | yes | false alarm: articulation point, but bypassable |
 | BIO 4442 | no | 1 | 0.0000 (313) | yes | false alarm: articulation point, but bypassable |
 | CSC 4431 | no | 1 | 0.0000 (315) | yes | false alarm: articulation point, but bypassable |
-| GRC 3020 | no | 1 | 0.0000 (316) | yes | false alarm: articulation point, but bypassable |
-| GRC 3060 | no | 1 | 0.0000 (317) | yes | false alarm: articulation point, but bypassable |
 | BUS 3347 | no | 2 | 0.0000 (332) | yes | false alarm: articulation point, but bypassable |
 | BUS 3348 | no | 1 | 0.0000 (333) | yes | false alarm: articulation point, but bypassable |
 | BUS 3394 | no | 1 | 0.0000 (334) | yes | false alarm: articulation point, but bypassable |
 | CHEM 5583 | no | 2 | 0.0000 (335) | yes | false alarm: articulation point, but bypassable |
-| PHIL 3300 | no | 1 | 0.0000 (338) | yes | false alarm: articulation point, but bypassable |
 | ART 3384 | no | 1 | 0.0000 (348) | yes | false alarm: articulation point, but bypassable |
 | BUS 2206 | no | 1 | 0.0000 (349) | yes | false alarm: articulation point, but bypassable |
 | BUS 4488 | no | 1 | 0.0000 (350) | yes | false alarm: articulation point, but bypassable |
@@ -155,7 +147,7 @@ Courses on every path that are NOT listed as a required course themselves: none.
 | HLTH 3344 | no | 1 | 0.0000 (1464) | yes | false alarm: articulation point, but bypassable |
 | ITP 2233 | no | 3 | 0.0000 (1569) | yes | false alarm: articulation point, but bypassable |
 
-Other articulation points, all dominating nothing and not essential (179): AERO 4420, AERO 4422, AERO 4462, AERO 4464, AERO 5549, AERO 5557, AERO 5560, AERO 5568, AERO 5569, ART 3323, ART 3327, ART 3387, ART 4433, ART 4451, ART 4481, ART 4482, ART 4484, ART 4486, ASTR 4444, BIO 3312, BIO 3323, BIO 3325, BIO 4427, BIO 4447, BIO 4448, BIO 4466, BIO 5531, BMED 4466, BMED 5535, BMED 5592, BUS 2202, BUS 3306, BUS 3312, BUS 3313, BUS 3343, BUS 4312, BUS 4401, BUS 4448, BUS 4466, BUS 4467, BUS 4473, BUS 4490, BUS 4493, CE 3337, CE 4413, CE 4429, CE 4432, CE 4434, CE 4440, CE 4467, CE 4481, CE 5527, CE 5535, CE 5536, CE 5537, CE 5538, CHE 3340, CHEM 3318, CHEM 3350, CHEM 4430, CHEM 4483, CHEM 4486, COMS 3352, COMS 4461, CPE 4461, CPE 5564, CSC 3112, CSC 3113, CSC 4161, CSC 4432, CSC 4461, CSC 4888, CSC 5370, CSC 5445, CSC 5599, CSC 5820, DAT 3308, DATA 4461, ECON 4062, ECON 5040, ECON 5053, EE 4417, EE 4422, EE 4435, EE 4464, EE 4521L, EE 5520, EE 5526, EE 5531, ENGL 1132, ENGL 4429, ENGL 4498, ENGL 5506, ENGL 5523, ENGR 3310, ENGR 3334, ENGR 4461, ENGR 4464, ENGR 4466, ENVE 4447, ENVE 4466, GEOL 3301, GEOL 3305, GEOL 4417, GRC 1100, GRC 3100, GRC 3990, GRC 4060, GRC 4550, GRC 4800, HLTH 3310, HLTH 4410, HLTH 4453, IME 3330, IME 3356, IME 4372, IME 4417, IME 4462, IME 5510, IME 5565, ISLA 3341, ISLA 3393, ISLA 4460, ITP 2275, ITP 3334, ITP 4497, ITP 4498, KINE 1122, KINE 3378, KINE 4403, KINE 4408, MATE 4420, MATE 4462, MATH 1000, MATH 1006, MATH 4202, MATH 4265, MATH 4462, MATH 4464, MATH 5053, MATH 5542, MCRO 4433, ME 3318, ME 4305, ME 4409, ME 4429, ME 4461, ME 4466, ME 5504, ME 5541, ME 5579, MSCI 4403, MSCI 4440, PHIL 3385, PHIL 4460, PHY 1105L, PHYS 1123, PHYS 3341, PHYS 4406, PHYS 4409, PHYS 4462, PSY 3306, PSY 4431, PSY 4440, PSY 4449, PSY 4454, PSY 4462, PSY 5555, PSY 5558, PSY 5560, PSY 5595, STAT 4460, STAT 4760, STAT 4820, STAT 5120, STAT 5430, STAT 5530, WGQS 3311, WGQS 4460.
+Other articulation points, all dominating nothing and not essential (187): AERO 4420, AERO 4422, AERO 4462, AERO 4464, AERO 5549, AERO 5557, AERO 5560, AERO 5568, AERO 5569, ART 3323, ART 3327, ART 3387, ART 4433, ART 4451, ART 4481, ART 4482, ART 4484, ART 4486, ASTR 4444, BIO 3312, BIO 3323, BIO 3325, BIO 4427, BIO 4447, BIO 4448, BIO 4466, BIO 5531, BMED 4466, BMED 5535, BMED 5592, BUS 2202, BUS 3306, BUS 3312, BUS 3313, BUS 3343, BUS 4312, BUS 4401, BUS 4448, BUS 4466, BUS 4467, BUS 4473, BUS 4490, BUS 4493, CE 3337, CE 4413, CE 4429, CE 4432, CE 4434, CE 4440, CE 4467, CE 4481, CE 5527, CE 5535, CE 5536, CE 5537, CE 5538, CHE 3340, CHEM 3318, CHEM 3350, CHEM 4430, CHEM 4483, CHEM 4486, COMS 3352, COMS 4460, COMS 4461, CPE 4461, CPE 5564, CSC 3112, CSC 3113, CSC 4161, CSC 4432, CSC 4461, CSC 4888, CSC 5370, CSC 5445, CSC 5599, CSC 5820, DAT 3308, DATA 4461, ECON 4062, ECON 5040, ECON 5053, EE 4417, EE 4422, EE 4435, EE 4464, EE 4521L, EE 5520, EE 5526, EE 5531, ENGL 1132, ENGL 4429, ENGL 4498, ENGL 5506, ENGL 5523, ENGR 3310, ENGR 3334, ENGR 4461, ENGR 4464, ENGR 4466, ENVE 4447, ENVE 4466, GEOL 3301, GEOL 3305, GEOL 4417, GRC 1100, GRC 2020, GRC 2040, GRC 3000, GRC 3020, GRC 3060, GRC 3100, GRC 3990, GRC 4060, GRC 4550, GRC 4800, HLTH 3310, HLTH 4410, HLTH 4453, IME 3330, IME 3356, IME 4372, IME 4417, IME 4462, IME 5510, IME 5565, ISLA 3341, ISLA 3393, ISLA 4460, ITP 2275, ITP 3334, ITP 4497, ITP 4498, KINE 1122, KINE 3378, KINE 4403, KINE 4408, MATE 4420, MATE 4462, MATH 1000, MATH 1006, MATH 4202, MATH 4265, MATH 4462, MATH 4464, MATH 5053, MATH 5542, MCRO 4433, ME 3318, ME 4305, ME 4409, ME 4429, ME 4461, ME 4466, ME 5504, ME 5541, ME 5579, MSCI 4403, MSCI 4440, PHIL 3300, PHIL 3385, PHIL 4460, PHY 1105L, PHYS 1123, PHYS 3341, PHYS 4406, PHYS 4409, PHYS 4462, PSY 3306, PSY 4431, PSY 4440, PSY 4449, PSY 4454, PSY 4461, PSY 4462, PSY 5555, PSY 5558, PSY 5560, PSY 5595, STAT 4460, STAT 4760, STAT 4820, STAT 5120, STAT 5430, STAT 5530, WGQS 3311, WGQS 4460.
 
 ## Why the conventional metrics mislead here
 

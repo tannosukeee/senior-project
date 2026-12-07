@@ -26,7 +26,7 @@ import json
 from itertools import combinations
 from pathlib import Path
 
-from prereq.analysis.choice import is_elective, load_graph
+from prereq.analysis.choice import is_elective, load_graph, with_major
 from prereq.analysis.dominance import DEGREE, UNSAT, Model, is_retired
 from prereq.analysis.q2s import CPM, transition_only
 
@@ -56,6 +56,7 @@ def closure(cpm, plan):
 
 
 def analyse_major(graph, program):
+    graph = with_major(graph, program["name"])          # "<Name> major" prerequisites (choice.for_major)
     groups = [g for g in program["groups"] if g["kind"] != "note" and g["options"]]
     req = {"groups": groups}
     excluded = transition_only(graph)

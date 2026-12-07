@@ -72,7 +72,7 @@ Float = how many terms a required course can slip without delaying graduation (f
 | Critical (float 0) | 10 (33%) | 1 (4%) |
 | Median float | 2.0 quarters (0.67 yr) | 3 semesters (1.5 yr) |
 
-Histogram (float in terms: courses). Quarter: {0: 10, 1: 2, 2: 4, 3: 5, 6: 9}. Semester: {0: 1, 2: 6, 3: 6, 4: 2, 5: 3, 6: 7}.
+Histogram (float in terms: courses). Quarter: {0: 10, 1: 2, 2: 4, 3: 5, 6: 9}. Semester: {0: 1, 1: 1, 2: 6, 3: 6, 4: 2, 5: 2, 6: 7}.
 
 ## 4. Change in bottleneck ranking (dominance)
 
@@ -81,14 +81,14 @@ Bottleneck weight = number of catalog courses that become impossible without the
 | Rank | Quarter | Weight | Becomes | Semester | Weight |
 |---|---|---|---|---|---|
 | 1 | CSC 101 | 69 | CSC 1001, CSC 1001L | MATH 1261 | 146 |
-| 2 | CSC 202 | 68 | CSC 2001, CSC 2001L | CHEM 1120 | 138 |
-| 3 | MATH 141 | 63 | MATH 1261, MATH 1262 | MATH 1262 | 137 |
-| 4 | CSC 203 | 61 | no equivalent | CSC 1001 | 124 |
-| 5 | MATH 142 | 61 | MATH 1261, MATH 1262 | PHYS 1141 | 116 |
+| 2 | CSC 202 | 68 | CSC 2001, CSC 2001L | MATH 1262 | 137 |
+| 3 | MATH 141 | 63 | MATH 1261, MATH 1262 | CSC 1001 | 124 |
+| 4 | CSC 203 | 61 | no equivalent | PHYS 1141 | 113 |
+| 5 | MATH 142 | 61 | MATH 1261, MATH 1262 | CHEM 1120 | 112 |
 | 6 | MATH 143 | 49 | MATH 1261, MATH 1262 | CSC 2001 | 89 |
 | 7 | CSC 357 | 33 | CSC 2050 | CHEM 1122 | 59 |
-| 8 | MATH 248 | 31 | MATH 2031 | MATH 2263 | 53 |
-| 9 | CSC 248 | 19 | MATH 2031 | PHYS 1143 | 50 |
+| 8 | MATH 248 | 31 | MATH 2031 | MATH 2263 | 48 |
+| 9 | CSC 248 | 19 | MATH 2031 | PHYS 1143 | 45 |
 | 10 | MATH 241 | 15 | MATH 2263 | BIO 1151 | 41 |
 
 Largest changes in weight among aligned pairs:
@@ -99,7 +99,7 @@ Largest changes in weight among aligned pairs:
 | MATH 142 | MATH 1261 | 61 | 146 |
 | MATH 141 | MATH 1261 | 63 | 146 |
 | CSC 101 | CSC 1001 | 69 | 124 |
-| MATH 241 | MATH 2263 | 15 | 53 |
+| MATH 241 | MATH 2263 | 15 | 48 |
 | CSC 225 | CPE 2300 | 0 | 22 |
 | CSC 202 | CSC 2001 | 68 | 89 |
 | CSC 300 | PHIL 3323 | 0 | 20 |

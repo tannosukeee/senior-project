@@ -152,6 +152,55 @@ def load_graph(path):
     return graph
 
 
+# "<Name> major" prerequisites. An OTHER leaf whose whole text is a major's name followed by "major" or "majors"
+# ("Philosophy major", "Physics majors") is met only for a student in that major: PHIL 3323 "Junior standing or
+# Philosophy major" (data/raw/semester-2026/phil.html:790) needs junior standing in Computer Science. Any other
+# OTHER text ("English major or minor", "one of the following majors: CPE", "engineering major") still counts as
+# met. Same rule as forMajor in web/index.html; tests/test_major_rule.py checks that the two agree.
+MAJOR_LEAF = re.compile(r"([A-Z][a-z]+(?: [A-Z][a-z]+)*) majors?")
+
+
+def required_major(leaf):
+    """The major an OTHER leaf names ("Philosophy major" -> "Philosophy"), or None if it is not of that form."""
+    if leaf.get("leaf") != "OTHER":
+        return None
+    m = MAJOR_LEAF.fullmatch(leaf.get("text") or "")
+    return m.group(1) if m else None
+
+
+def for_major(tree, major):
+    """The tree for a student in `major` (programs.json "name", e.g. "Computer Science"): a major leaf naming
+    another major is unmet, so an either/or drops it and an AND with it is unmet. A tree left with nothing a
+    student of this major can meet (a course only for another major) becomes graduate standing, which no
+    undergraduate plan reaches. The leaf for the student's own major stays and counts as met."""
+    def go(t):
+        if "leaf" in t:
+            name = required_major(t)
+            return t if name is None or name == major else None
+        args = [go(a) for a in t["args"]]
+        if t["op"] == "AND":
+            return None if any(a is None for a in args) else {**t, "args": args}
+        args = [a for a in args if a is not None]
+        if not args:
+            return None
+        return args[0] if len(args) == 1 else {**t, "args": args}
+    if not tree:
+        return tree
+    out = go(tree)
+    return out if out is not None else {"leaf": "STANDING", "level": "graduate",
+                                        "text": "open only to another major (never met in this plan)"}
+
+
+def with_major(graph, major):
+    """A copy of graph with every prerequisite and corequisite tree resolved for `major` (for_major)."""
+    nodes = []
+    for n in graph["nodes"]:
+        if n.get("tree") or n.get("coreq"):
+            n = {**n, "tree": for_major(n.get("tree"), major), "coreq": for_major(n.get("coreq"), major)}
+        nodes.append(n)
+    return {**graph, "nodes": nodes}
+
+
 def claim_options(groups, *, done, chosen):
     """No course counts for two requirement groups. Groups are visited in catalog order; each claims the
     courses of its first finished option, or else of the option chosen for it (chosen(g, usable)), and a

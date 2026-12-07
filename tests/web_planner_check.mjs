@@ -30,6 +30,7 @@ function load(major, concentration) {
     vm.runInContext(pure + `
 ;globalThis.__p = { buildPlan, ruleOption, chosenOption, settleChoices, usableOptions, groupDone, isElective, termSequence,
     finishOfOption, passTerm, byId, SWITCH_TERMS, isBridge, statusOf, scheduleSet, groupName, plannedCourses, usedCourses, REQUIREMENTS, LEVELS,
+    forMajor, requiredMajor, withCoreqs, MAJOR_NAME,
     get CONCENTRATION() { return CONCENTRATION; }, set me(v) { me = v; }, get me() { return me; } };`, ctx);
     return ctx.__p;
 }
@@ -169,5 +170,33 @@ for (const major of ["CS", "SE", "CPE", "EE", "ME", "MATH", "STAT", "PHYS"]) {
         out.used[major + (conc ? "/" + conc : "")] = { schedule: sched, used: Object.fromEntries(sched.filter(c => P.byId[c] && P.byId[c].tree)
             .map(c => [c, [...P.usedCourses(P.byId[c].tree)].sort()])) };
     }
+}
+// "<Name> major" prerequisites: for every major, the planner's tree of each course whose catalog tree has a major
+// leaf (tests/test_major_rule.py compares them with choice.for_major), and the major name it used.
+out.major_rule = {};
+const hasMajorLeaf = (P, t) => t.leaf ? P.requiredMajor(t) !== null : t.args.some(a => hasMajorLeaf(P, a));
+for (const major of ["CS", "SE", "CPE", "EE", "ME", "MATH", "STAT", "PHYS"]) {
+    const P = load(major);
+    const trees = {};
+    for (const [c, n] of Object.entries(P.byId)) if (n.shownTree && hasMajorLeaf(P, n.shownTree)) trees[c] = n.tree;
+    out.major_rule[major] = { name: P.MAJOR_NAME, trees };
+}
+// Corequisites (withCoreqs): ME 1148 and IME 1143 are corequisites of each other.
+{
+    const P = load("ME");
+    const pending = [["ME 1148"], ["IME 1143"], ["MATH 1261"]];
+    const run = (ok, have) => { const r = P.withCoreqs(pending[0], pending, ok, new Set(have), 0); return r && r.flat(); };
+    out.coreq = {
+        both: run(() => true, []),
+        partner_not_ready: run(g => !g.includes("IME 1143"), []),
+        partner_attempted: run(() => true, ["IME 1143"]),
+        // An ME freshman with a 6-unit cap: a term with 2 units left has room for ME 1148 (2 units) alone but not
+        // for the pair (4 units), so both wait. Each term: courses, units, and whether ME 1148 could have gone.
+        tight: (() => {
+            P.me = { courses: [], standing: "freshman", from: {}, major: "ME", plan: { start: "F 2027", cap: 6, summer: false, failed: [] } };
+            const r = P.buildPlan({ start: "F 2027", cap: 6, summer: false });
+            return r.terms.map(t => ({ season: t.season, courses: t.courses, units: t.units }));
+        })(),
+    };
 }
 console.log(JSON.stringify(out));

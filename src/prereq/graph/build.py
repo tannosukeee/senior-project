@@ -145,6 +145,11 @@ def build(rows):
             nodes[code]["tree"], nodes[code]["parse"] = tree, status
         else:
             nodes[code]["tree"], nodes[code]["parse"] = None, "none"
+        # Corequisites as an AND/OR tree too ("One of the following: BIO 1111, BIO 1113, ..."): the coreq edges
+        # below lose the either/or. The planner and the simulation place a course in the same term as its
+        # corequisite or after it (web/index.html withCoreqs, src/prereq/analysis/simulate.py with_coreqs).
+        if r["clauses"]["coreq"]:
+            nodes[code]["coreq"] = parse_tree(r["clauses"]["coreq"], lambda p, n: resolve(p, n, catalog))[0]
 
     edges = set()
     for code, r in catalog.items():
