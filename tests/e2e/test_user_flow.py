@@ -7,12 +7,15 @@ builds in Node for the same state (data/processed/planner_cases_e2e.json, script
 Excluded from the default run (pyproject.toml: -m "not e2e"); skipped if Playwright is not installed. The page
 loads cytoscape, dagre and cytoscape-dagre (index) and GSAP (about) from public CDNs: if one of those fails to
 load, the test skips with "CDN unreachable" instead of failing as an app error. Any other console error or page
-error fails it. Each test gets a fresh browser context (empty localStorage); web/ is served on a free port.
+error fails it. A failed test keeps a Playwright trace in /tmp/prereq-e2e-traces. Each test gets a fresh browser
+context (empty localStorage); web/ is served on a free port.
 """
 import functools
 import http.server
 import json
+import re
 import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -24,6 +27,7 @@ WEB = Path("web")
 EXPECTED = Path("data/processed/planner_cases_e2e.json")
 CDN_HOSTS = ("cdnjs.cloudflare.com", "cdn.jsdelivr.net")
 AIML = "artificial-intelligence-and-machine-learning"
+TRACES = Path("/tmp/prereq-e2e-traces")     # outside the repo; kept only for failed tests
 
 
 @pytest.fixture(scope="module")
@@ -36,7 +40,12 @@ def server():
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a):
             pass
-    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(WEB)))
+    class Server(http.server.ThreadingHTTPServer):
+        # The default listen backlog (5) overflows when Chromium opens its first load's connections at once,
+        # and macOS resets the extra ones (net::ERR_CONNECTION_RESET on a local file, 2 of 20 runs).
+        request_queue_size = 128
+        daemon_threads = True
+    httpd = Server(("127.0.0.1", 0), functools.partial(Quiet, directory=str(WEB)))
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     yield f"http://127.0.0.1:{httpd.server_address[1]}"
     httpd.shutdown()
@@ -73,11 +82,22 @@ class Watch:
 
 
 @pytest.fixture
-def page(browser):
+def page(browser, request):
+    """A fresh context per test, traced (screenshots, DOM snapshots, console, network). The trace is written to
+    TRACES only when the test failed: open it with `python -m playwright show-trace <file>`."""
     ctx = browser.new_context()
+    ctx.tracing.start(screenshots=True, snapshots=True, sources=False)
     pg = ctx.new_page()
     pg.watch = Watch(pg)
     yield pg
+    rep = getattr(request.node, "rep_call", None)
+    if rep is not None and rep.failed:
+        TRACES.mkdir(parents=True, exist_ok=True)
+        out = TRACES / (re.sub(r"[^\w.-]+", "_", request.node.name) + f"-{int(time.time())}.zip")
+        ctx.tracing.stop(path=str(out))
+        print(f"trace kept: {out}")
+    else:
+        ctx.tracing.stop()
     ctx.close()
 
 
@@ -183,6 +203,21 @@ def test_new_student_in_another_major(page, server, cases, major):
     assert page.inner_text("#myList").strip() == "No courses yet"
     set_start(page, "F 2027")
     assert rendered_plan(page) == expected(case)
+    page.watch.check()
+
+
+def test_major_change_resets_the_picks(page, server, cases):
+    """The sample student switches to CPE and removes every course: the plan is the new CPE freshman's
+    (test_new_student_in_another_major). The option rule's stored picks (me.plan.rule) belong to the old major
+    and are cleared on a major or concentration change; within one major they stay (the sticky rule)."""
+    open_sample(page, server)
+    reload_after(page, lambda: page.select_option("#majorPick", "CPE"))
+    assert page.input_value("#majorPick") == "CPE"
+    while page.locator("#myList .chip button[data-rm]").count():
+        page.locator("#myList .chip button[data-rm]").first.click()
+    page.select_option("#standing", "freshman")
+    set_start(page, "F 2027")
+    assert rendered_plan(page) == expected(cases["cpe-freshman"])
     page.watch.check()
 
 

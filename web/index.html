@@ -2359,7 +2359,7 @@
                 refresh();
             }
             if (t.dataset.act === "clearFails") { planOpts().failed = []; refresh(); }
-            if (t.dataset.rm) { me.courses = me.courses.filter(c => c !== t.dataset.rm); delete me.from[t.dataset.rm]; refresh(); }
+            if (t.dataset.rm) { removeCourse(t.dataset.rm); refresh(); }
             if (t.dataset.act === "overview") reset();
         });
         document.addEventListener("change", ev => {
@@ -2397,14 +2397,27 @@
         // The graph is drawn on a canvas: redraw its labels once the page font has loaded.
         if (document.fonts) document.fonts.ready.then(() => cy.style().update());
         document.getElementById("accountBtn").addEventListener("click", () => signOut());
+        // The stored picks of choose-one groups (the option rule's in me.plan.rule, the student's own in
+        // me.plan.choice) are cleared on a major or concentration change (they are keyed by the old groups; a
+        // concentration shares ids with the General Curriculum, CS-g20) and when a completed course is removed (a
+        // pick computed from it came from input that was wrong). Adding a course keeps them: the sticky rule
+        // (ruleOption). The simulation never removes courses, so the planner and the analyses still agree.
+        function resetPicks() { if (me.plan) { delete me.plan.rule; delete me.plan.choice; } }
+        function removeCourse(c) {
+            me.courses = me.courses.filter(x => x !== c);
+            delete me.from[c];
+            resetPicks();
+        }
         document.getElementById("majorPick").addEventListener("change", ev => {
             me.major = ev.target.value;    // every analysis depends on the major: save and reload
             delete me.concentration;       // concentrations belong to one major
+            resetPicks();
             save();
             location.reload();
         });
         document.getElementById("concPick").addEventListener("change", ev => {
             if (ev.target.value) me.concentration = ev.target.value; else delete me.concentration;
+            resetPicks();
             save();                        // the groups change: save and reload, as for the major
             location.reload();
         });
