@@ -20,6 +20,8 @@ DIRS = ["", "src/prereq/analysis/", "src/prereq/graph/", "src/prereq/parse/", "s
 
 # Text the cited lines must contain, for references with no identifier next to them. Key: path:N or path:N-M.
 TEXT = {
+    "web/index.html:576-578": ["cdnjs.cloudflare.com/ajax/libs/cytoscape", "cdnjs.cloudflare.com/ajax/libs/dagre", "cdn.jsdelivr.net/npm/cytoscape-dagre"],
+    "web/about.html:233-234": ["cdn.jsdelivr.net/npm/gsap"],
     "web/index.html:1762": ["No major courses this term."],
     "web/index.html:1775": ["Still missing"],
     "web/index.html:1732": ["of GE do not fit in these terms"],

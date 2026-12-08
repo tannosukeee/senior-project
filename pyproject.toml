@@ -13,3 +13,5 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+addopts = "-m 'not e2e'"
+markers = ["e2e: browser test in tests/e2e (Playwright, requirements-e2e.txt); run with pytest -m e2e"]

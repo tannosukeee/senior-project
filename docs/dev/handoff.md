@@ -164,6 +164,22 @@ Every analysis reads the graph through `choice.load_graph`, never with `json.loa
 - **Open.** Free-text lists are notes, not filled; MATH is General track only; STAT-g13 stays one course;
   a suggestion's unparsed corequisite counts as not met (`coreqMet`; required courses keep "met"). See `docs/report/limitations.md`, section (a).
 
+## Flowchart check (branch `evaluation`)
+
+- **What.** `prereq.evaluation.flowchart_check` compares our plans with the example flowcharts published by Cal
+  Poly College of Engineering Student Services (2026-2028 semester catalog). They are examples, not official
+  plans: each chart says so in its heading and note, stored in its JSON and quoted in
+  `data/raw/flowcharts/2026-28/SOURCE.md`. Never call them official.
+- **Inputs.** 28 hand transcriptions (`data/raw/flowcharts/2026-28/**/*.json`, one per image). Checked by hand:
+  csc-general and csc-aiml in full, one sampled term in each other file; the rest is unchecked.
+- **Runs.** The planner in Node (`scripts/flowchart_plans.mjs`): 4-year charts as a freshman, transfer charts
+  as a junior with the "potential transfer credit" panel as completed (our assumption). Writes
+  `data/processed/flowchart_check.json` and `docs/analysis/flowchart_check.md` (validity, order, reverse
+  check, coverage, term shift, units). `tests/test_flowchart_check.py` pins the checked terms and checks that
+  both outputs match a fresh run.
+- **Judgments.** The reading of each reverse-check finding is hand-written (`JUDGMENT` in the module); the
+  test fails if a new finding has none.
+
 ## Rerun the full chain
 
 From the repo root, in this order (`PYTHONPATH=src .venv/bin/python -m ...`). Times are from the last full
@@ -183,6 +199,7 @@ run on this machine.
 | Results report | `prereq.report.results` | 2 s |
 | Changes report | `prereq.report.changes` | 1 s |
 | Quarter to semester by description (independent of the rest) | `prereq.analysis.embed_mapping` | 45 s |
+| Plans against the example flowcharts (after any planner or graph change) | `prereq.evaluation.flowchart_check` | 1.5 s |
 
 About 30 minutes in all. Run the steps in this order: later steps read earlier outputs. `q2s.json` comes out
 with a different key order on each run but the same data; restore it with `git checkout` if nothing else
@@ -196,8 +213,16 @@ node scripts/planner_cases.mjs                      # 12 fixed cases -> data/pro
 node scripts/export_about_whatif.mjs                # web/about_whatif.js, the about page's what-if data
 node scripts/planner_units.mjs                      # data/processed/planner_units.json
 node scripts/planner_cases_electives.mjs           # 5 toggle-on cases -> data/processed/planner_cases_electives.json
+node scripts/planner_cases_e2e.mjs                 # the plans the browser test expects -> data/processed/planner_cases_e2e.json
+PYTHONPATH=src .venv/bin/python -m pytest -m e2e   # browser test (requirements-e2e.txt; skips if a CDN is unreachable)
 git diff --stat data/processed web/about_whatif.js
 ```
+
+The browser test is not in the default run (`addopts = "-m 'not e2e'"`). Setup once:
+`.venv/bin/python -m pip install -r requirements-e2e.txt && .venv/bin/python -m playwright install chromium --only-shell`.
+It drives the sample student to CS AI&ML from Fall 2027 (auto-fill off, on, reload, off), four new students
+through the sign-up wizard (SE, CPE, EE, ME), and the about page, and compares each rendered plan with
+`planner_cases_e2e.json`.
 
 `tests/test_planner_cases.py` fails until the committed `planner_cases.json` matches a fresh run: read the
 difference, then commit the new file. To compare with an older planner:

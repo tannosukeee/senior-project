@@ -1,0 +1,622 @@
+data/raw/flowcharts/2026-28/4-Year/CSC/csc-general.png
+  COMPUTER SCIENCE / General Concentration / 4-Year Semester / total 120 / maps to CS General
+  Year 1 Fall, chart says 14 units
+    - CSC/CPE 1000 (1)   -- Computing Majors Orientation
+    - CSC/CPE 1024 (2)   -- Introduction to Computing
+    - one of MATH 1261 / MATH 1264 (4)   -- Calculus I -or- Calculus for Data Science I; [GE 2]; mark *
+    - Life Science Support Elective (4)   -- [GE 5B]; support; note: See Catalog for options
+    - GE 1A (3)   -- mark *
+  Year 1 Spring, chart says 15 units
+    - CSC 1001 (3)   -- Fundamentals of Computer Science
+    - CSC 1001L (1)   -- Fundamentals of Computer Science Laboratory
+    - one of MATH 1262 / MATH 1265 (4)   -- Calculus II -or- Calculus for Data Science II; mark *
+    - one of PHYS 1141 / CHEM 1120 (4)   -- Choose one; [GE 5A & 5C]; mark *
+    - GE 1B (3)   -- mark *
+  Year 2 Fall, chart says 13 units
+    - CSC 2001 (3)   -- Data Structures
+    - CSC 2001L (1)   -- Data Structures Laboratory
+    - MATH 1151 (3)   -- Linear Algebra
+    - GE 1C (3)   -- mark *
+    - GE 3A (3)   -- mark *
+  Year 2 Spring, chart says 15 units
+    - CSC/CPE 2050 (3)   -- System Software Mechanics
+    - CPE 2300 (3)   -- Introduction to Computer Systems
+    - MATH 2031 (3)   -- Transition to Advanced Mathematics
+    - GE 3B (3)   -- mark *
+    - GE 4A (3)   -- mark *
+  Year 3 Fall, chart says 17 units
+    - CSC 3001 (4)   -- Modern Application Development
+    - CSC/CPE 3201 (3)   -- Introduction to Computer Security
+    - CSC 3449 (4)   -- Algorithms and Complexity
+    - GE 4B (3)   -- mark *
+    - GE 6 (3)   -- mark *
+  Year 3 Spring, chart says 17 units
+    - CSC 3100 (4)   -- Software Engineering
+    - CSC 3300 (3)   -- Programming Languages
+    - Technical Elective (4)   -- concentration; mark *
+    - STAT 3210 (3)   -- Engineering Statistics; [GE UD /5]; mark *
+    - GE UD 4 (3)   -- mark ^ *
+  Year 4 Fall, chart says 16 units
+    - CSC/CPE 4553 (3)   -- Introduction to Operating Systems
+    - Technical Elective (4)   -- concentration; mark *
+    - one of WGQS 3350 / WGQS 3351 (4)   -- Gender, Race, Culture, Science & Technology (WGQS 3350/3351); mark ^ *
+    - PHIL 3323 (3)   -- Ethics, Science, and Technology; [GE UD 3]; mark *
+    - Approved External Elective (2)   -- concentration; mark *
+  Year 4 Spring, chart says 13 units
+    - CSC 4460 (2)   -- Senior Project; mark ^^
+    - Technical Elective (4)   -- concentration; mark *
+    - Technical Elective (4)   -- concentration; mark *
+    - Approved External Elective (3)   -- concentration; mark *
+  footnote: *Refer to current catalog for course requirements
+  footnote: ^ Double counting opportunity. Free electives may be needed to meet unit total.
+  footnote: ^^ Other capstone options available. Refer to course catalog.
+
+data/raw/flowcharts/2026-28/4-Year/CSC/csc-aiml.png
+  COMPUTER SCIENCE / Artificial Intelligence and Machine Learning Concentration / 4-Year Semester / total 120 / maps to CS artificial-intelligence-and-machine-learning
+  Year 1 Fall, chart says 14 units
+    - CSC/CPE 1000 (1)   -- Computing Majors Orientation
+    - CSC/CPE 1024 (2)   -- Introduction to Computing
+    - one of MATH 1261 / MATH 1264 (4)   -- Calculus I -or- Calculus for Data Science I; [GE 2]; mark *
+    - Life Science Support Elective (4)   -- [GE 5B]; support; note: See Catalog for options
+    - GE 1A (3)   -- mark *
+  Year 1 Spring, chart says 15 units
+    - CSC 1001 (3)   -- Fundamentals of Computer Science
+    - CSC 1001L (1)   -- Fundamentals of Computer Science Laboratory
+    - one of MATH 1262 / MATH 1265 (4)   -- Calculus II -or- Calculus for Data Science II; mark *
+    - one of PHYS 1141 / CHEM 1120 (4)   -- Choose one; [GE 5A & 5C]; mark *
+    - GE 1B (3)   -- mark *
+  Year 2 Fall, chart says 12-13 units
+    - CSC 2001 (3)   -- Data Structures
+    - CSC 2001L (1)   -- Data Structures Laboratory
+    - External Elective (2-3)   -- concentration; mark ^^ *
+    - MATH 1151 (3)   -- Linear Algebra
+    - GE 1C (3)   -- mark *
+  Year 2 Spring, chart says 15 units
+    - CSC/CPE 2050 (3)   -- System Software Mechanics
+    - CPE 2300 (3)   -- Introduction to Computer Systems
+    - MATH 2031 (3)   -- Transition to Advanced Mathematics
+    - GE 3A (3)   -- mark *
+    - GE 3B (3)   -- mark *
+  Year 3 Fall, chart says 17 units
+    - CSC 3001 (4)   -- Modern Application Development
+    - CSC 3449 (4)   -- Algorithms and Complexity
+    - MATH 2621 (3)   -- Introduction to Mathematical Optimization; concentration
+    - STAT 3210 (3)   -- Engineering Statistics; [GE UD 2/5]; mark *
+    - GE 4A (3)   -- mark *
+  Year 3 Spring, chart says 17 units
+    - CSC 3100 (4)   -- Software Engineering
+    - CSC/CPE 3201 (3)   -- Introduction to Computer Security
+    - DATA 3301 (4)   -- Introduction to Data Science; concentration
+    - PHIL 3323 (3)   -- Ethics, Science, and Technology; [GE UD 3]; mark *
+    - GE 6 (3)   -- mark *
+  Year 4 Fall, chart says 16-17 units
+    - CSC 3300 (3)   -- Programming Languages
+    - CSC/CPE 4553 (3)   -- Introduction to Operating Systems
+    - one of CSC 4610 / CSC 4667 / CSC 4820 / CSC 4880 (4)   -- Select one from; concentration; mark *
+    - Concentration Elective (3-4)   -- concentration; mark *
+    - GE 4B (3)   -- mark *
+  Year 4 Spring, chart says 13 units
+    - one of CSC 4460 / CSC 4461 (2)   -- Senior Project
+    - Concentration Elective (4)   -- concentration; mark *
+    - one of WGQS 3350 / WGQS 3351 (4)   -- Gender, Race, Culture, Science & Technology (WGQS 3350/3351); mark ^ *
+    - GE UD 4 (3)   -- mark ^ *
+  footnote: *Refer to current catalog for course requirements
+  footnote: ^ Double counting opportunity. Free electives may be needed to meet unit total.
+  footnote: ^^ If credit was earned for MATH 1261 & 1262 (NOT 1264 & 1265) then the Approved external elective MUST be MATH 2263 (Calculus III) to meet the prerequisites for MATH 2621.
+
+=== sampled terms: 26 files, one term each, random.Random(2026), files in sorted path order ===
+
+data/raw/flowcharts/2026-28/4-Year/CPE/cpe-architecture.png
+  COMPUTER ENGINEERING / Computer Architecture / 4-Year Semester / total 125-128 / maps to CPE computer-architecture
+  unit mismatch on the chart itself: Y1 F: slots 13-13, chart says 16-17; Y3 SP: slots 16-16, chart says 17
+  sampled term index 1 of 8
+  Year 1 Spring, chart says 15 units
+    - CSC 1001 (3)   -- Fundamentals of Computer Science
+    - CSC 1001L (1)   -- Fundamentals of Computer Science Laboratory
+    - MATH 1262 (4)   -- Calculus II
+    - PHYS 1141 (4)   -- General Physics I; [GE 5A & 5C]
+    - GE 1B (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/CPE/cpe-embedded.png
+  COMPUTER ENGINEERING / Embedded Systems / 4-Year Semester / total 124-127 / maps to CPE embedded-systems
+  unit mismatch on the chart itself: Y1 F: slots 13-13, chart says 16-17; Y3 F: slots 16-16, chart says 16-17
+  sampled term index 5 of 8
+  Year 3 Spring, chart says 16 units
+    - CPE 3160 (3)   -- Microcontrollers & Embedded Systems
+    - CPE 4464 (3)   -- Introduction to Computer Networks
+    - EE 2328 (4)   -- Signals and Systems; concentration
+    - one of STAT 3310 / STAT 3210 (3)   -- Choose one from; [GE UD 2/5]; mark *
+    - GE 6 (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/CPE/cpe-general.png
+  COMPUTER ENGINEERING / General Curriculum / 4-Year Semester / total 124-128 / maps to CPE General
+  unit mismatch on the chart itself: Y1 F: slots 13-13, chart says 16-17
+  sampled term index 1 of 8
+  Year 1 Spring, chart says 15 units
+    - CSC 1001 (3)   -- Fundamentals of Computer Science
+    - CSC 1001L (1)   -- Fundamentals of Computer Science Laboratory
+    - MATH 1262 (4)   -- Calculus II
+    - PHYS 1141 (4)   -- General Physics I; [GE 5A & 5C]
+    - GE 1B (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/CPE/cpe-hardware.png
+  COMPUTER ENGINEERING / Computer Hardware Engineering / 4-Year Semester / total 126-128 / maps to CPE computer-hardware-engineering
+  unit mismatch on the chart itself: Y1 F: slots 13-13, chart says 16-17
+  sampled term index 3 of 8
+  Year 2 Spring, chart says 16 units
+    - CSC 2050 (3)   -- System Software Mechanics
+    - EE 2211 & EE 2241 (3,1)   -- Electric Circuit Analysis
+    - Math & Science Concentration Course (3)   -- concentration; mark *; note: See Catalog for options
+    - GE 3B (3)   -- mark *
+    - GE 4A (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/CPE/cpe-robotics.png
+  COMPUTER ENGINEERING / Robotics and Autonomous Systems / 4-Year Semester / total 127-128 / maps to CPE robotics-and-autonomous-systems
+  unit mismatch on the chart itself: Y1 F: slots 13-13, chart says 16-17
+  sampled term index 6 of 8
+  Year 4 Fall, chart says 16 units
+    - CPE 4460 (3)   -- Capstone Senior Project I; concentration; mark ^^
+    - ME 2212 (3)   -- Engineering Dynamics; concentration
+    - Robotics Elective (3)   -- concentration; mark *
+    - one of WGQS 3350 / WGQS 3351 (4)   -- Gender, Race, Culture, Science & Technology (WGQS 3350/3351); mark ^ *
+    - GE 4B (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/CPE/cpe-security.png
+  COMPUTER ENGINEERING / Security / 4-Year Semester / total 127-128 / maps to CPE security
+  unit mismatch on the chart itself: Y1 F: slots 13-13, chart says 16-17
+  sampled term index 7 of 8
+  Year 4 Spring, chart says 13 units
+    - CSC 4261 (3)   -- Senior Project - Privacy and Security Capstone II; concentration
+    - CPE 4464 (3)   -- Introduction to Computer Networks
+    - Concentration Elective (4)   -- concentration; mark *
+    - GE UD 4 (3)   -- mark ^ *
+
+data/raw/flowcharts/2026-28/4-Year/CPE/cpe-systems.png
+  COMPUTER ENGINEERING / Computer Systems / 4-Year Semester / total 126-128 / maps to CPE computer-systems
+  unit mismatch on the chart itself: Y1 F: slots 13-13, chart says 16-17
+  sampled term index 7 of 8
+  Year 4 Spring, chart says 13-14 units
+    - CPE 4461 (3)   -- Capstone Senior Project II; concentration; mark ^^
+    - CPE 4669 (4)   -- Distributed Systems; concentration
+    - one of CSC 4310 / CSC 4554 / CPE 4465 (3-4)   -- Choose one from (CSC 4310 (3), CSC 4554 (4), CPE 4465 (3)); concentration; mark *
+    - GE UD 4 (3)   -- mark ^ *
+
+data/raw/flowcharts/2026-28/4-Year/CSC/csc-data.png
+  COMPUTER SCIENCE / Data Engineering Concentration / 4-Year Semester / total 120 / maps to CS data-engineering
+  sampled term index 3 of 8
+  Year 2 Spring, chart says 15 units
+    - CSC/CPE 2050 (3)   -- System Software Mechanics
+    - CPE 2300 (3)   -- Introduction to Computer Systems
+    - MATH 2031 (3)   -- Transition to Advanced Mathematics
+    - GE 3B (3)   -- mark *
+    - GE 4A (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/CSC/csc-game.png
+  COMPUTER SCIENCE / Game Development Concentration / 4-Year Semester / total 120 / maps to CS game-development
+  sampled term index 0 of 8
+  Year 1 Fall, chart says 14 units
+    - CSC/CPE 1000 (1)   -- Computing Majors Orientation
+    - CSC/CPE 1024 (2)   -- Introduction to Computing
+    - one of MATH 1261 / MATH 1264 (4)   -- Calculus I -or- Calculus for Data Science I; [GE 2]; mark *
+    - Life Science Support Elective (4)   -- [GE 5B]; support; note: See Catalog for options
+    - GE 1A (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/CSC/csc-graphics.png
+  COMPUTER SCIENCE / Graphics Concentration / 4-Year Semester / total 120 / maps to CS graphics
+  sampled term index 1 of 8
+  Year 1 Spring, chart says 15 units
+    - CSC 1001 (3)   -- Fundamentals of Computer Science
+    - CSC 1001L (1)   -- Fundamentals of Computer Science Laboratory
+    - one of MATH 1262 / MATH 1265 (4)   -- Calculus II -or- Calculus for Data Science II; mark *
+    - one of PHYS 1141 / CHEM 1120 (4)   -- Choose one; [GE 5A & 5C]; mark *
+    - GE 1B (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/CSC/csc-security.png
+  COMPUTER SCIENCE / Privacy and Security Concentration / 4-Year Semester / total 120 / maps to CS privacy-and-security
+  sampled term index 1 of 8
+  Year 1 Spring, chart says 15 units
+    - CSC 1001 (3)   -- Fundamentals of Computer Science
+    - CSC 1001L (1)   -- Fundamentals of Computer Science Laboratory
+    - one of MATH 1262 / MATH 1265 (4)   -- Calculus II -or- Calculus for Data Science II; mark *
+    - one of PHYS 1141 / CHEM 1120 (4)   -- Choose one; [GE 5A & 5C]; mark *
+    - GE 1B (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/EE/ee-electronics.png
+  ELECTRICAL ENGINEERING / Electronics, Controls, and Communications / 4-Year Semester / total 128 / maps to EE (does not map)
+  sampled term index 4 of 8
+  Year 3 Fall, chart says 18 units
+    - EE 3306 & EE 3306L (3,1)   -- Electronics I
+    - EE 3302 & EE 3302L (3,1)   -- Classical Control Systems
+    - EE 3335 & EE 3335L (3,1)   -- EM Fields & Transmission
+    - GE 4B (3)   -- mark *
+    - GE 3A (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/EE/ee-general.png
+  ELECTRICAL ENGINEERING / General Curriculum / 4-Year Semester / total 128 / maps to EE General
+  sampled term index 1 of 8
+  Year 1 Spring, chart says 15 units
+    - CSC 1001 & CSC 1001L (3,1)   -- Fundamentals of Computer Science
+    - MATH 1262 (4)   -- Calculus II
+    - PHYS 1143 (4)   -- General Physics II
+    - GE 1B (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/EE/ee-power.png
+  ELECTRICAL ENGINEERING / Power / 4-Year Semester / total 128 / maps to EE (does not map)
+  sampled term index 7 of 8
+  Year 4 Spring, chart says 14 units
+    - EE 4462 (1)   -- Senior Project II; mark *
+    - one of EE 4464 / EE 4466 (1)   -- Senior Project Lab II; mark *
+    - EE Technical Elective (3)   -- concentration; mark *
+    - EE Technical Elective (3)   -- concentration; mark *
+    - EE Technical Elective (2-3)   -- concentration; mark *
+    - EE Tech Elective -or- Lower-Division Elective (3-4)   -- concentration; mark *
+
+data/raw/flowcharts/2026-28/4-Year/ME/me-energy.png
+  MECHANICAL ENGINEERING / Energy Resources Concentration / 4-Year Semester / total 128-129 / maps to ME energy-resources
+  unit mismatch on the chart itself: Y4 F: slots 15-15, chart says 15-17; Y4 SP: slots 16-17, chart says 14-17
+  sampled term index 0 of 8
+  Year 1 Fall, chart says 16 units
+    - ME 1125 (1)   -- Introduction to Mechanical Engineering
+    - ME 1148 (2)   -- Engineering Design Communication
+    - IME 1143 (2)   -- Introduction to Design and Manufacturing
+    - MATH 1261 (4)   -- Calculus I; [GE 2]
+    - CHEM 1120 (4)   -- Fundamentals of Chemical Structure and Properties; [GE 5A & 5C]
+    - GE 1A (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/ME/me-general.png
+  MECHANICAL ENGINEERING / General Concentration / 4-Year Semester / total 128-129 / maps to ME General
+  sampled term index 7 of 8
+  Year 4 Spring, chart says 17 units
+    - ME 4440 (3)   -- Thermal System Design
+    - ME 4461 (2)   -- Senior Design Project II; concentration
+    - ME 4417 (3)   -- Mechanical Controls and Implementations; concentration
+    - Technical Elective (3)   -- concentration; mark *
+    - Technical Elective (3)   -- concentration; mark *
+    - GE UD 3 (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/ME/me-manufacturing.png
+  MECHANICAL ENGINEERING / Manufacturing Concentration / 4-Year Semester / total 128-129 / maps to ME manufacturing
+  sampled term index 5 of 8
+  Year 3 Spring, chart says 17 units
+    - ME 3341 & ME 3342 (3,1)   -- Fluid Mechanics
+    - ME 3329 (3)   -- Mechanical Systems Design
+    - ME 3317 (4)   -- Vibrations and System Modeling; concentration
+    - one of BIO 1111 / BIO 2213 / BIO 2215 / BIO 2217 (3)   -- Choose One; [GE 5B]; mark *
+    - GE 4B (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/ME/me-mechatronics.png
+  MECHANICAL ENGINEERING / Mechatronics Concentration / 4-Year Semester / total 128-129 / maps to ME mechatronics
+  unit mismatch on the chart itself: Y4 SP: slots 15-16, chart says 16-17
+  sampled term index 3 of 8
+  Year 2 Spring, chart says 17 units
+    - ME 2212 (3)   -- Engineering Dynamics
+    - MATE 1220 & MATE 1215 (2,1)   -- Principles of Materials Engineering Lecture for Non-Majors & Laboratory
+    - EE 2115 & EE 2115L (3,1)   -- Circuits & Electronics for Non-Majors
+    - MATH 2341 (4)   -- Linear Analysis
+    - GE 4A (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/ME/me-sustainable.png
+  MECHANICAL ENGINEERING / Sustainable Technology for the Built Environment (HVAC&R) Concentration / 4-Year Semester / total 129 / maps to ME sustainable-technology-for-the-built-environment-hvac-r
+  unit mismatch on the chart itself: Y1 SP: slots 15-15, chart says 16
+  sampled term index 6 of 8
+  Year 4 Fall, chart says 15 units
+    - ME 4465 (2)   -- HVAC&R Senior Project I; concentration
+    - ME 4457 (3)   -- Environmentally Efficient & Sustainable Refrigeration Systems; concentration
+    - ME 3317 (4)   -- Vibrations and System Modeling; concentration
+    - ME 4456 (3)   -- HVAC&R Air and Water Distribution for Sustainable Building Environments; concentration
+    - one of BIO 1111 / BIO 2213 / BIO 2215 / BIO 2217 (3)   -- Choose One; [GE 5B]; mark *
+
+data/raw/flowcharts/2026-28/4-Year/SE/se-general.png
+  SOFTWARE ENGINEERING / General Curriculum / 4-Year Semester / total 120 / maps to SE General
+  sampled term index 4 of 8
+  Year 3 Fall, chart says 16-18 units
+    - CSC 3001 (4)   -- Modern Application Development
+    - CSC 3100 (4)   -- Software Engineering
+    - one of CSC 3660 / CSC 3665 (2-4)   -- Database Options: CSC 3660 (2) -or- CSC 3665 (4)**
+    - GE 3B (3)   -- mark *
+    - GE 6 (3)   -- mark *
+
+data/raw/flowcharts/2026-28/transfer/CPE/cpe-general.png
+  COMPUTER ENGINEERING / General Curriculum / 2-Year Semester / total 124-128 / maps to CPE General
+  sampled term index 2 of 4
+  Year 2 Fall, chart says 18 units
+    - CPE 4460 (3)   -- Capstone Senior Project I; concentration; mark ^^
+    - CSC 4553 (3)   -- Introduction to Operating Systems
+    - Technical Elective (4)   -- concentration; mark **
+    - Technical Elective (4)   -- concentration; mark **
+    - one of WGQS 3350 / WGQS 3351 (4)   -- Choose one from; mark ^ *
+
+data/raw/flowcharts/2026-28/transfer/CSC/csc-general.png
+  COMPUTER SCIENCE / General Concentration / 2-Year Semester / total 120 / maps to CS General
+  unit mismatch on the chart itself: Y1 F: slots 15-15, chart says 16; Y2 F: slots 18-18, chart says 17
+  sampled term index 2 of 4
+  Year 2 Fall, chart says 17 units
+    - CSC 3300 (3)   -- Programming Languages
+    - CSC/CPE 4553 (3)   -- Introduction to Operating Systems
+    - Technical Elective (2)   -- concentration; mark **
+    - Technical Elective (2)   -- concentration; mark *
+    - Technical Elective (4)   -- concentration; mark *
+    - one of WGQS 3350 / WGQS 3351 (4)   -- Choose One; mark ^ *
+
+data/raw/flowcharts/2026-28/transfer/EE/ee-general.png
+  ELECTRICAL ENGINEERING / General Curriculum / 2-Year Semester / total 128 / maps to EE General
+  sampled term index 3 of 4
+  Year 2 Spring, chart says 16 units
+    - EE 4462 (1)   -- Senior Project II; mark *; note: one box on the chart: Senior Project II & Lab
+    - one of EE 4464 / EE 4466 (1)   -- Senior Project II Lab; mark *; note: one box on the chart: Senior Project II & Lab
+    - EE Technical Elective (4)   -- concentration; mark *
+    - EE Technical Elective (4)   -- concentration; mark *
+    - Technical Elective (3)   -- concentration; mark *
+    - GE UD 3 (3)   -- mark *
+
+data/raw/flowcharts/2026-28/transfer/ME/me-general2year.png
+  MECHANICAL ENGINEERING / General Concentration / 2-Year / total 128-129 / maps to ME General
+  sampled term index 0 of 4
+  Year 1 Fall, chart says 14 units
+    - ME 2225 (1)   -- Introduction to Mechanical Engineering for Transfers; note: [Fulfills ME 1125]
+    - ME 2248 (1)   -- Design Using Solid Modeling
+    - ME 2212 (3)   -- Engineering Dynamics
+    - ME 3236 (3)   -- Engineering Measurement and Data Analysis; [GE UD 2/5]; mark *
+    - ME 3328 (4)   -- Design for Strength and Stiffness
+    - IME 1143 (2)   -- Introduction to Design and Manufacturing
+
+data/raw/flowcharts/2026-28/transfer/ME/me-general2year1sem.png
+  MECHANICAL ENGINEERING / General Concentration / 2-Year and 1 Semester / total 128-129 / maps to ME General
+  sampled term index 2 of 5
+  Year 2 Fall, chart says 13 units
+    - ME 3341 & ME 3342 (3,1)   -- Fluid Mechanics
+    - ME 3329 (3)   -- Mechanical Systems Design
+    - Technical Elective (3)   -- concentration; mark *
+    - Technical Elective (3)   -- concentration; mark *
+
+data/raw/flowcharts/2026-28/transfer/SE/se-general.png
+  SOFTWARE ENGINEERING / General Curriculum / 2-Year Semester / total 120 / maps to SE General
+  sampled term index 0 of 4
+  Year 1 Fall, chart says 18 units
+    - CSC 3000 (3)   -- Transfer Student Orientation and Workshop; note: [Fulfills CSC 1000]***
+    - CSC/CPE 2050 (3)   -- System Software Mechanics
+    - MATH 2031 (3)   -- Transition to Advanced Mathematics
+    - PSY 2201 (3)   -- Introductory Psychology; [GE 4B]
+    - PHIL 3323 (3)   -- Ethics, Science, and Technology; [GE UD 3]; mark *
+    - STAT 3210 (3)   -- Engineering Statistics; [GE UD 2/5]; mark *
+
+=== charts whose own term totals disagree with their boxes ===
+  4-Year/CPE/cpe-architecture.json: Y1 F: slots 13-13, chart says 16-17; Y3 SP: slots 16-16, chart says 17
+  4-Year/CPE/cpe-embedded.json: Y1 F: slots 13-13, chart says 16-17; Y3 F: slots 16-16, chart says 16-17
+  4-Year/CPE/cpe-general.json: Y1 F: slots 13-13, chart says 16-17
+  4-Year/CPE/cpe-hardware.json: Y1 F: slots 13-13, chart says 16-17
+  4-Year/CPE/cpe-robotics.json: Y1 F: slots 13-13, chart says 16-17
+  4-Year/CPE/cpe-security.json: Y1 F: slots 13-13, chart says 16-17
+  4-Year/CPE/cpe-systems.json: Y1 F: slots 13-13, chart says 16-17
+  4-Year/ME/me-energy.json: Y4 F: slots 15-15, chart says 15-17; Y4 SP: slots 16-17, chart says 14-17
+  4-Year/ME/me-mechatronics.json: Y4 SP: slots 15-16, chart says 16-17
+  4-Year/ME/me-sustainable.json: Y1 SP: slots 15-15, chart says 16
+  transfer/CSC/csc-general.json: Y1 F: slots 15-15, chart says 16; Y2 F: slots 18-18, chart says 17
+
+
+====================================================================================================
+ADDENDUM 2026-12-07: four fixes before the Friday check (transcriptions only; no comparison code)
+====================================================================================================
+
+1. UNIT MISMATCHES: 15 terms in 11 files, each re-read on a zoomed crop.
+   (a) the chart's own arithmetic: the boxes as printed do not add up to the total printed under the column
+   (b) a transcription miss
+   Result: all 15 are (a); none is (b); no transcription changed.
+   CPE Y1 Fall (all seven charts): not a slot missing from CPE_Y1F. All seven show the same six boxes
+   (CPE 1000, CSC 1024, BIO choice, MATH 1261, GE 1A, GE 3A); the BIO choice box prints no units.
+   Catalog units: BIO 1111 3, BIO 2213 3, BOT 1121 4, MCRO 2221 4, so 13 + 3-4 = 16-17, the printed total.
+   Each file now carries "unit_mismatch_review", one entry per "unit_mismatch" entry.
+
+data/raw/flowcharts/2026-28/4-Year/CPE/cpe-architecture.png  Y1 F: boxes add to 13, chart prints 16-17  -> (a); BIO units not printed, catalog 3-4 gives 16-17
+  Year 1 Fall, chart says 16-17 units
+    - CPE 1000 (1)   -- Computing Majors Orientation
+    - CSC 1024 (2)   -- Introduction to Computing
+    - one of BIO 1111 / BIO 2213 / BOT 1121 / MCRO 2221 (units not printed)   -- Choose one from; [GE 5B]; note: units not printed on the chart
+    - MATH 1261 (4)   -- Calculus I; [GE 2]; mark *
+    - GE 1A (3)   -- mark *
+    - GE 3A (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/CPE/cpe-architecture.png  Y3 SP: boxes add to 16, chart prints 17  -> (a)
+  Year 3 Spring, chart says 17 units
+    - CPE 3160 (3)   -- Microcontrollers & Embedded Systems
+    - CPE 4464 (3)   -- Introduction to Computer Networks
+    - one of STAT 3310 / STAT 3210 (3)   -- Choose one from; [GE UD 2/5]; mark *
+    - EE 3306 & EE 3306L (3,1)   -- Electronics I and Electronics Laboratory I; concentration
+    - GE 4B (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/CPE/cpe-embedded.png  Y1 F: boxes add to 13, chart prints 16-17  -> (a); BIO units not printed, catalog 3-4 gives 16-17
+  Year 1 Fall, chart says 16-17 units
+    - CPE 1000 (1)   -- Computing Majors Orientation
+    - CSC 1024 (2)   -- Introduction to Computing
+    - one of BIO 1111 / BIO 2213 / BOT 1121 / MCRO 2221 (units not printed)   -- Choose one from; [GE 5B]; note: units not printed on the chart
+    - MATH 1261 (4)   -- Calculus I; [GE 2]; mark *
+    - GE 1A (3)   -- mark *
+    - GE 3A (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/CPE/cpe-embedded.png  Y3 F: boxes add to 16, chart prints 16-17  -> (a)
+  Year 3 Fall, chart says 16-17 units
+    - CSC 3201 (3)   -- Introduction to Computer Security
+    - CPE 3300 (4)   -- Computer Architecture
+    - CSC 4553 (3)   -- Introduction to Operating Systems
+    - Linear Algebra & Differential Equations Elective (3)   -- concentration; mark *; note: See Catalog for options
+    - GE 4B (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/CPE/cpe-general.png  Y1 F: boxes add to 13, chart prints 16-17  -> (a); BIO units not printed, catalog 3-4 gives 16-17
+  Year 1 Fall, chart says 16-17 units
+    - CPE 1000 (1)   -- Computing Majors Orientation
+    - CSC 1024 (2)   -- Introduction to Computing
+    - one of BIO 1111 / BIO 2213 / BOT 1121 / MCRO 2221 (units not printed)   -- Choose one from; [GE 5B]; note: units not printed on the chart
+    - MATH 1261 (4)   -- Calculus I; [GE 2]; mark *
+    - GE 1A (3)   -- mark *
+    - GE 3A (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/CPE/cpe-hardware.png  Y1 F: boxes add to 13, chart prints 16-17  -> (a); BIO units not printed, catalog 3-4 gives 16-17
+  Year 1 Fall, chart says 16-17 units
+    - CPE 1000 (1)   -- Computing Majors Orientation
+    - CSC 1024 (2)   -- Introduction to Computing
+    - one of BIO 1111 / BIO 2213 / BOT 1121 / MCRO 2221 (units not printed)   -- Choose one from; [GE 5B]; note: units not printed on the chart
+    - MATH 1261 (4)   -- Calculus I; [GE 2]; mark *
+    - GE 1A (3)   -- mark *
+    - GE 3A (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/CPE/cpe-robotics.png  Y1 F: boxes add to 13, chart prints 16-17  -> (a); BIO units not printed, catalog 3-4 gives 16-17
+  Year 1 Fall, chart says 16-17 units
+    - CPE 1000 (1)   -- Computing Majors Orientation
+    - CSC 1024 (2)   -- Introduction to Computing
+    - one of BIO 1111 / BIO 2213 / BOT 1121 / MCRO 2221 (units not printed)   -- Choose one from; [GE 5B]; note: units not printed on the chart
+    - MATH 1261 (4)   -- Calculus I; [GE 2]; mark *
+    - GE 1A (3)   -- mark *
+    - GE 3A (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/CPE/cpe-security.png  Y1 F: boxes add to 13, chart prints 16-17  -> (a); BIO units not printed, catalog 3-4 gives 16-17
+  Year 1 Fall, chart says 16-17 units
+    - CPE 1000 (1)   -- Computing Majors Orientation
+    - CSC 1024 (2)   -- Introduction to Computing
+    - one of BIO 1111 / BIO 2213 / BOT 1121 / MCRO 2221 (units not printed)   -- Choose one from; [GE 5B]; note: units not printed on the chart
+    - MATH 1261 (4)   -- Calculus I; [GE 2]; mark *
+    - GE 1A (3)   -- mark *
+    - GE 3A (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/CPE/cpe-systems.png  Y1 F: boxes add to 13, chart prints 16-17  -> (a); BIO units not printed, catalog 3-4 gives 16-17
+  Year 1 Fall, chart says 16-17 units
+    - CPE 1000 (1)   -- Computing Majors Orientation
+    - CSC 1024 (2)   -- Introduction to Computing
+    - one of BIO 1111 / BIO 2213 / BOT 1121 / MCRO 2221 (units not printed)   -- Choose one from; [GE 5B]; note: units not printed on the chart
+    - MATH 1261 (4)   -- Calculus I; [GE 2]; mark *
+    - GE 1A (3)   -- mark *
+    - GE 3A (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/ME/me-energy.png  Y4 F: boxes add to 15, chart prints 15-17  -> (a)
+  Year 4 Fall, chart says 15-17 units
+    - ME 4460 (2)   -- Senior Design Project I; concentration
+    - ME 3317 (4)   -- Vibrations and System Modeling; concentration
+    - Technical Elective (3)   -- concentration; mark *
+    - Technical Elective (3)   -- concentration; mark *
+    - one of BIO 1111 / BIO 2213 / BIO 2215 / BIO 2217 (3)   -- Choose One; [GE 5B]; mark *
+
+data/raw/flowcharts/2026-28/4-Year/ME/me-energy.png  Y4 SP: boxes add to 16-17, chart prints 14-17  -> (a)
+  Year 4 Spring, chart says 14-17 units
+    - ME 4440 (3)   -- Thermal System Design
+    - ME 4461 (2)   -- Senior Design Project II; concentration
+    - Technical Elective (2-3)   -- concentration; mark *
+    - ME 4417 (3)   -- Mechanical Controls and Implementations; concentration
+    - GE UD 3 (3)   -- mark *
+    - GE 6 (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/ME/me-mechatronics.png  Y4 SP: boxes add to 15-16, chart prints 16-17  -> (a)
+  Year 4 Spring, chart says 16-17 units
+    - ME 4440 (3)   -- Thermal System Design
+    - ME 4461 (2)   -- Senior Design Project II; concentration
+    - ME 4419 (3)   -- Advanced Control Systems; concentration
+    - Technical Elective (2-3)   -- concentration; mark *
+    - Technical Elective (2)   -- concentration; mark *
+    - GE 6 (3)   -- mark *
+
+data/raw/flowcharts/2026-28/4-Year/ME/me-sustainable.png  Y1 SP: boxes add to 15, chart prints 16  -> (a)
+  Year 1 Spring, chart says 16 units
+    - ME 2248 (1)   -- Design Using Solid Modeling
+    - MATH 1262 (4)   -- Calculus II
+    - PHYS 1141 (4)   -- General Physics I
+    - GE 1B (3)   -- mark *
+    - GE 1C (3)   -- mark *
+
+data/raw/flowcharts/2026-28/transfer/CSC/csc-general.png  Y1 F: boxes add to 15, chart prints 16  -> (a)
+  Year 1 Fall, chart says 16 units
+    - CSC 3000 (3)   -- Transfer Student Orientation and Workshop; note: [Fulfills CSC 1000]**
+    - CSC/CPE 2050 (3)   -- System Software Mechanics
+    - MATH 2031 (3)   -- Transition to Advanced Mathematics
+    - STAT 3210 (3)   -- Engineering Statistics; [GE UD 2/5]; mark *
+    - PHIL 3323 (3)   -- Ethics, Science, and Technology; [GE UD 3]; mark *
+
+data/raw/flowcharts/2026-28/transfer/CSC/csc-general.png  Y2 F: boxes add to 18, chart prints 17  -> (a)
+  Year 2 Fall, chart says 17 units
+    - CSC 3300 (3)   -- Programming Languages
+    - CSC/CPE 4553 (3)   -- Introduction to Operating Systems
+    - Technical Elective (2)   -- concentration; mark **
+    - Technical Elective (2)   -- concentration; mark *
+    - Technical Elective (4)   -- concentration; mark *
+    - one of WGQS 3350 / WGQS 3351 (4)   -- Choose One; mark ^ *
+
+
+2. SHARED TERM TEMPLATES (common.py), each chart's image compared term by term with the template on zoomed crops.
+   CS_Y1F, CS_Y1SP     csc-data, csc-game, csc-graphics, csc-security: Y1 Fall, Y1 Spring      (8 terms)
+   CPE_Y1F, CPE_Y1SP   cpe-architecture, cpe-embedded, cpe-hardware, cpe-robotics, cpe-security,
+                       cpe-systems: Y1 Fall, Y1 Spring                                         (12 terms)
+   CPE_Y2F             cpe-embedded, cpe-hardware, cpe-robotics, cpe-security, cpe-systems: Y2 Fall (5 terms)
+   EE_Y1F, EE_Y1SP, EE_Y2F, EE_Y2SP
+                       ee-general, ee-electronics, ee-power: Y1 Fall to Y2 Spring              (12 terms)
+   ME_Y1F, ME_Y1SP, ME_Y2F, ME_Y2SP
+                       me-general, me-manufacturing, me-mechatronics: Y1 Fall to Y2 Spring     (12 terms)
+   Total: 49 terms in 16 charts come from a shared term template.
+   Not from a template (written term by term): csc-general, csc-aiml, cpe-general (same content as
+   CPE_Y1F/Y1SP/Y2F, written inline), cpe-architecture Y2 Fall onward, me-energy, me-sustainable,
+   se-general, and all six transfer charts.
+   Differences found: one. cpe-architecture Y2 Fall has MATH 2263 Calculus III (3, concentration)
+   where CPE_Y2F has MATH 2031; that term was never built from CPE_Y2F and is transcribed correctly.
+   Nothing was overwritten by a template; no fix needed.
+   Slot-level helpers (single boxes such as ME3341, CPE4460, EE3306, STATCH, WGQS) are shared too;
+   they appear in all terms built from them and were checked along with each term above and in item 1.
+   For judging the sampled checks: of the 26 sampled terms, these came from a template:
+     cpe-architecture Y1 Spring (CPE_Y1SP), csc-game Y1 Fall (CS_Y1F), csc-graphics Y1 Spring (CS_Y1SP),
+     csc-security Y1 Spring (CS_Y1SP), ee-general Y1 Spring (EE_Y1SP), me-mechatronics Y2 Spring (ME_Y2SP):
+     6 of 26. cpe-general Y1 Spring has the same content as CPE_Y1SP but was written inline.
+     The other 19 sampled terms were written for their own chart.
+
+
+3. EE-POWER, re-read on zoomed crops (header, Years 1-2, Years 3-4, footer) and re-transcribed from scratch
+   by a standalone script that uses no shared template or helper (ee_power_fresh.py). The new JSON is
+   byte-identical to the earlier one: no change. Full chart as re-transcribed:
+
+data/raw/flowcharts/2026-28/4-Year/EE/ee-power.png
+  ELECTRICAL ENGINEERING / Power / 4-Year Semester / total 128 / maps to EE (does not map)
+  Year 1 Fall, chart says 16 units
+    - EE 1111 & EE 1111L (1,1)   -- Intro to Electrical Engineering
+    - MATH 1261 (4)   -- Calculus I; [GE 2]; mark *
+    - PHYS 1141 (4)   -- General Physics I; [GE 5A & 5C]
+    - GE 1A (3)   -- mark *
+    - GE 6 (3)   -- mark *
+  Year 1 Spring, chart says 15 units
+    - CSC 1001 & CSC 1001L (3,1)   -- Fundamentals of Computer Science
+    - MATH 1262 (4)   -- Calculus II
+    - PHYS 1143 (4)   -- General Physics II
+    - GE 1B (3)   -- mark *
+  Year 2 Fall, chart says 18 units
+    - EE 2211 & EE 2241 (3,1)   -- Electric Circuit Analysis I
+    - CPE 2300 (3)   -- Intro to Computer Systems
+    - CPE 2301 (1)   -- Intro to HDL and Digital Design
+    - BIO 2213 (3)   -- Life Science for Engineers; [GE 5B]
+    - MATH 2341 (4)   -- Linear Analysis
+    - GE 1C (3)   -- mark *
+  Year 2 Spring, chart says 16 units
+    - EE 2212 (3)   -- Electric Circuit Analysis II
+    - EE 2328 (4)   -- Signals and Systems
+    - MATH 2263 (3)   -- Calculus III
+    - GE 3B (3)   -- mark *
+    - GE 4A (3)   -- mark *
+  Year 3 Fall, chart says 18 units
+    - EE 3306 & EE 3306L (3,1)   -- Electronics I
+    - EE 3302 & EE 3302L (3,1)   -- Classical Control Systems
+    - EE 3335 & EE 3335L (3,1)   -- EM Fields & Transmission
+    - GE 4B (3)   -- mark *
+    - GE 3A (3)   -- mark *
+  Year 3 Spring, chart says 18 units
+    - EE 3308 & EE 3308L (3,1)   -- Electronics II
+    - EE 3329 (4)   -- Cyber-Physical Systems
+    - EE 3255 & EE 3255L (3,1)   -- Electrical Machines & Power Systems
+    - GE UD 4 (3)   -- mark *
+    - GE UD 3 (3)   -- mark *
+  Year 4 Fall, chart says 13 units
+    - EE 4461 (1)   -- Senior Project I; mark *
+    - one of EE 4463 / EE 4465 (1)   -- Senior Project Lab I; mark *
+    - EE 4459 (1)   -- EE Fundamentals of Engineering Exam
+    - EE 4314 & EE 4314L (3,1)   -- Communication Systems
+    - one of EE 4406 / EE 4410 (3)   -- EE 4406 -or- EE 4410; concentration; mark *
+    - STAT 3310 (3)   -- Probability & Random Processes for Engineers; [GE UD 2/5]; mark *
+  Year 4 Spring, chart says 14 units
+    - EE 4462 (1)   -- Senior Project II; mark *
+    - one of EE 4464 / EE 4466 (1)   -- Senior Project Lab II; mark *
+    - EE Technical Elective (3)   -- concentration; mark *
+    - EE Technical Elective (3)   -- concentration; mark *
+    - EE Technical Elective (2-3)   -- concentration; mark *
+    - EE Tech Elective -or- Lower-Division Elective (3-4)   -- concentration; mark *
+  footnote: *Refer to current catalog for course requirements

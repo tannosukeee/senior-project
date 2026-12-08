@@ -226,6 +226,7 @@ changed in.
     Electrical Engineering case CPE 5350 (3 units) takes its place; EE-g31 to EE-g33 reach exactly 15 units,
     EE-g31 exactly 8. The prerequisite keeps the planner's reading. A course whose offering is
     "TBD" counts as offered every term, as for required courses (EE 4420 and CPE 5350 in the same case).
+- **The site needs three public CDNs:** cdnjs.cloudflare.com (cytoscape, dagre), cdn.jsdelivr.net (cytoscape-dagre, GSAP on the about page); without them the graph and the about page's animation do not load (`web/index.html:576-578`, `web/about.html:233-234`), and `tests/e2e` skips with "CDN unreachable".
 
 ## (b) Rules the planner and the analyses share
 

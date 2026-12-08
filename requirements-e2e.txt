@@ -1,0 +1,3 @@
+# End-to-end browser test (pytest -m e2e). Not needed for the rest of the project.
+# Then: .venv/bin/python -m playwright install chromium --only-shell
+playwright==1.65.3

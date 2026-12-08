@@ -1,0 +1,459 @@
+{
+ "file": "data/raw/flowcharts/2026-28/4-Year/CPE/cpe-embedded.png",
+ "source": "example flowchart published by Cal Poly College of Engineering Student Services (2026-2028 semester catalog)",
+ "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+ "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+ "title": "COMPUTER ENGINEERING",
+ "label": "Embedded Systems",
+ "kind": "4-year",
+ "length": "4-Year Semester",
+ "catalog": "2026-2028 Semester Catalog",
+ "total_units": "124-127",
+ "major": "CPE",
+ "concentration": "embedded-systems",
+ "maps": true,
+ "terms": [
+  {
+   "year": 1,
+   "season": "F",
+   "units": "16-17",
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "CPE 1000"
+     ],
+     "units": 1,
+     "label": "Computing Majors Orientation"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CSC 1024"
+     ],
+     "units": 2,
+     "label": "Introduction to Computing"
+    },
+    {
+     "type": "choice",
+     "options": [
+      [
+       "BIO 1111"
+      ],
+      [
+       "BIO 2213"
+      ],
+      [
+       "BOT 1121"
+      ],
+      [
+       "MCRO 2221"
+      ]
+     ],
+     "units": null,
+     "label": "Choose one from",
+     "ge": "GE 5B",
+     "note": "units not printed on the chart"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "MATH 1261"
+     ],
+     "units": 4,
+     "label": "Calculus I",
+     "ge": "GE 2",
+     "mark": "*"
+    },
+    {
+     "type": "ge",
+     "area": "1A",
+     "units": 3,
+     "label": "Written Communication",
+     "mark": "*"
+    },
+    {
+     "type": "ge",
+     "area": "3A",
+     "units": 3,
+     "label": "Arts",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 1,
+   "season": "SP",
+   "units": 15,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "CSC 1001"
+     ],
+     "units": 3,
+     "label": "Fundamentals of Computer Science"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CSC 1001L"
+     ],
+     "units": 1,
+     "label": "Fundamentals of Computer Science Laboratory"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "MATH 1262"
+     ],
+     "units": 4,
+     "label": "Calculus II"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "PHYS 1141"
+     ],
+     "units": 4,
+     "label": "General Physics I",
+     "ge": "GE 5A & 5C"
+    },
+    {
+     "type": "ge",
+     "area": "1B",
+     "units": 3,
+     "label": "Critical Thinking",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 2,
+   "season": "F",
+   "units": 18,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "CSC 2001"
+     ],
+     "units": 3,
+     "label": "Data Structures"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CSC 2001L"
+     ],
+     "units": 1,
+     "label": "Data Structures Laboratory"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CPE 2300"
+     ],
+     "units": 3,
+     "label": "Intro to Computer Systems"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CPE 2301"
+     ],
+     "units": 1,
+     "label": "Intro to HDL and Digital Design"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "MATH 2031"
+     ],
+     "units": 3,
+     "label": "Transition to Advanced Mathematics"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "PHYS 1143"
+     ],
+     "units": 4,
+     "label": "General Physics II",
+     "ge": "GE 5A & 5C"
+    },
+    {
+     "type": "ge",
+     "area": "1C",
+     "units": 3,
+     "label": "Oral Communication",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 2,
+   "season": "SP",
+   "units": "16-17",
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "CSC 2050"
+     ],
+     "units": 3,
+     "label": "System Software Mechanics"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "EE 2211",
+      "EE 2241"
+     ],
+     "units": [
+      3,
+      1
+     ],
+     "label": "Electric Circuit Analysis"
+    },
+    {
+     "type": "elective",
+     "label": "Linear Algebra & Differential Equations Elective",
+     "units": "3-4",
+     "kind": "concentration",
+     "note": "See Catalog for options",
+     "mark": "*"
+    },
+    {
+     "type": "ge",
+     "area": "3B",
+     "units": 3,
+     "label": "Humanities: Literature, Philosophy, and Languages other than English",
+     "mark": "*"
+    },
+    {
+     "type": "ge",
+     "area": "4A",
+     "units": 3,
+     "label": "American Institutions",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 3,
+   "season": "F",
+   "units": "16-17",
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "CSC 3201"
+     ],
+     "units": 3,
+     "label": "Introduction to Computer Security"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CPE 3300"
+     ],
+     "units": 4,
+     "label": "Computer Architecture"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CSC 4553"
+     ],
+     "units": 3,
+     "label": "Introduction to Operating Systems"
+    },
+    {
+     "type": "elective",
+     "label": "Linear Algebra & Differential Equations Elective",
+     "units": 3,
+     "kind": "concentration",
+     "note": "See Catalog for options",
+     "mark": "*"
+    },
+    {
+     "type": "ge",
+     "area": "4B",
+     "units": 3,
+     "label": "Social and Behavioral Science",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 3,
+   "season": "SP",
+   "units": 16,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "CPE 3160"
+     ],
+     "units": 3,
+     "label": "Microcontrollers & Embedded Systems"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CPE 4464"
+     ],
+     "units": 3,
+     "label": "Introduction to Computer Networks"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "EE 2328"
+     ],
+     "units": 4,
+     "label": "Signals and Systems",
+     "kind": "concentration"
+    },
+    {
+     "type": "choice",
+     "options": [
+      [
+       "STAT 3310"
+      ],
+      [
+       "STAT 3210"
+      ]
+     ],
+     "units": 3,
+     "label": "Choose one from",
+     "ge": "GE UD 2/5",
+     "mark": "*"
+    },
+    {
+     "type": "ge",
+     "area": "6",
+     "units": 3,
+     "label": "Ethnic Studies",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 4,
+   "season": "F",
+   "units": 13,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "CPE 4460"
+     ],
+     "units": 3,
+     "label": "Capstone Senior Project I",
+     "mark": "^^",
+     "kind": "concentration"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CPE 4420"
+     ],
+     "units": 3,
+     "label": "High-Performance Embedded Systems",
+     "kind": "concentration"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CPE 4455"
+     ],
+     "units": 4,
+     "label": "Design of Fault-Tolerant Systems",
+     "kind": "concentration"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "PHIL 3323"
+     ],
+     "units": 3,
+     "label": "Ethics, Science, and Technology",
+     "ge": "GE UD 3",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 4,
+   "season": "SP",
+   "units": 16,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "CPE 4461"
+     ],
+     "units": 3,
+     "label": "Capstone Senior Project II",
+     "mark": "^^",
+     "kind": "concentration"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CPE 4180"
+     ],
+     "units": 3,
+     "label": "Advanced Microcontrollers and Embedded Applications",
+     "kind": "concentration"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CPE 4390"
+     ],
+     "units": 3,
+     "label": "Introduction to Real-Time Operating Systems",
+     "kind": "concentration"
+    },
+    {
+     "type": "ge",
+     "area": "UD 4",
+     "units": 3,
+     "label": "Upper-Division Area 4: Social & Behavioral Sciences",
+     "mark": "^ *"
+    },
+    {
+     "type": "choice",
+     "options": [
+      [
+       "WGQS 3350"
+      ],
+      [
+       "WGQS 3351"
+      ]
+     ],
+     "units": 4,
+     "label": "Gender, Race, Culture, Science & Technology (WGQS 3350/3351)",
+     "mark": "^ *"
+    }
+   ]
+  }
+ ],
+ "footnotes": [
+  "*Refer to current catalog for course requirements",
+  "** Total units needed for Technical Electives are based on capstone experience selection and math/science elective. Refer to catalog for more information on technical elective selection.",
+  "^ Double counting opportunity. Free electives may be needed to meet unit total.",
+  "^^ Other capstone options available. Refer to course catalog."
+ ],
+ "unit_mismatch": [
+  "Y1 F: slots 13-13, chart says 16-17",
+  "Y3 F: slots 16-16, chart says 16-17"
+ ],
+ "unit_mismatch_review": [
+  "(a) chart's own arithmetic: re-read on a zoomed crop 2026-12-07; the boxes as printed are transcribed correctly; the BIO choice box prints no units, and the catalog gives 3 (BIO 1111, BIO 2213) or 4 (BOT 1121, MCRO 2221), so 13 + 3-4 = 16-17 agrees with the chart's total",
+  "(a) chart's own arithmetic: re-read on a zoomed crop 2026-12-07; the boxes as printed are transcribed correctly"
+ ]
+}

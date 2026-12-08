@@ -1,0 +1,6243 @@
+{
+ "source": "example flowcharts published by Cal Poly College of Engineering Student Services (2026-2028 semester catalog)",
+ "settings": {
+  "start": "F 2026",
+  "cap": 16,
+  "summer": false,
+  "auto_fill": false,
+  "4-year": "freshman, no courses",
+  "transfer": "junior, the panel's courses as completed (our assumption)"
+ },
+ "hand_check": {
+  "full": [
+   "4-Year/CSC/csc-general.json",
+   "4-Year/CSC/csc-aiml.json"
+  ],
+  "sampled_terms": {
+   "4-Year/CPE/cpe-architecture.json": [
+    1
+   ],
+   "4-Year/CPE/cpe-embedded.json": [
+    5
+   ],
+   "4-Year/CPE/cpe-general.json": [
+    1
+   ],
+   "4-Year/CPE/cpe-hardware.json": [
+    3
+   ],
+   "4-Year/CPE/cpe-robotics.json": [
+    6
+   ],
+   "4-Year/CPE/cpe-security.json": [
+    7
+   ],
+   "4-Year/CPE/cpe-systems.json": [
+    7
+   ],
+   "4-Year/CSC/csc-data.json": [
+    3
+   ],
+   "4-Year/CSC/csc-game.json": [
+    0
+   ],
+   "4-Year/CSC/csc-graphics.json": [
+    1
+   ],
+   "4-Year/CSC/csc-security.json": [
+    1
+   ],
+   "4-Year/EE/ee-electronics.json": [
+    4
+   ],
+   "4-Year/EE/ee-general.json": [
+    1
+   ],
+   "4-Year/EE/ee-power.json": [
+    7
+   ],
+   "4-Year/ME/me-energy.json": [
+    0
+   ],
+   "4-Year/ME/me-general.json": [
+    7
+   ],
+   "4-Year/ME/me-manufacturing.json": [
+    5
+   ],
+   "4-Year/ME/me-mechatronics.json": [
+    3
+   ],
+   "4-Year/ME/me-sustainable.json": [
+    6
+   ],
+   "4-Year/SE/se-general.json": [
+    4
+   ],
+   "transfer/CPE/cpe-general.json": [
+    2
+   ],
+   "transfer/CSC/csc-general.json": [
+    2
+   ],
+   "transfer/EE/ee-general.json": [
+    3
+   ],
+   "transfer/ME/me-general2year.json": [
+    0
+   ],
+   "transfer/ME/me-general2year1sem.json": [
+    2
+   ],
+   "transfer/SE/se-general.json": [
+    0
+   ]
+  },
+  "terms_checked": 42,
+  "terms_total": 201
+ },
+ "summary": {
+  "charts": 28,
+  "mapped": 26,
+  "validity_violations": 0,
+  "order_violations": 0,
+  "reverse_findings": 36,
+  "reverse_findings_all_options": 5,
+  "coverage": {
+   "items": 665,
+   "covered": 658
+  },
+  "shift": {
+   "all": {
+    "n": 703,
+    "mean": -0.65,
+    "distribution": {
+     "-6": 1,
+     "-5": 2,
+     "-4": 6,
+     "-3": 21,
+     "-2": 100,
+     "-1": 270,
+     "0": 252,
+     "1": 24,
+     "2": 8,
+     "3": 9,
+     "4": 4,
+     "5": 5,
+     "6": 1
+    },
+    "earlier": 0.569,
+    "same": 0.358,
+    "later": 0.073
+   },
+   "4-year": {
+    "n": 603,
+    "mean": -0.74,
+    "distribution": {
+     "-6": 1,
+     "-5": 2,
+     "-4": 6,
+     "-3": 21,
+     "-2": 96,
+     "-1": 250,
+     "0": 186,
+     "1": 20,
+     "2": 4,
+     "3": 7,
+     "4": 4,
+     "5": 5,
+     "6": 1
+    },
+    "earlier": 0.624,
+    "same": 0.308,
+    "later": 0.068
+   },
+   "transfer": {
+    "n": 100,
+    "mean": -0.1,
+    "distribution": {
+     "-2": 4,
+     "-1": 20,
+     "0": 66,
+     "1": 4,
+     "2": 4,
+     "3": 2
+    },
+    "earlier": 0.24,
+    "same": 0.66,
+    "later": 0.1
+   }
+  }
+ },
+ "charts": [
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/CPE/cpe-architecture.png",
+   "major": "CPE",
+   "concentration": "computer-architecture",
+   "label": "Computer Architecture",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [
+    {
+     "term": "Y1 Fall",
+     "slot": "one of BIO 1111 / BIO 2213 / BOT 1121 / MCRO 2221",
+     "options": 4,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "MCRO 2221",
+       "check": "prerequisite",
+       "unmet": [
+        "one of: CHEM 1110 | CHEM 1120 | CHEM 1122"
+       ],
+       "clause": "One of the following: CHEM 110, CHEM 124, CHEM 125, CHEM 127, CHEM 1110, CHEM 1120, or CHEM 1122.",
+       "where": {
+        "CHEM 1110": "not on the chart",
+        "CHEM 1120": "not on the chart",
+        "CHEM 1122": "not on the chart"
+       },
+       "level": "freshman"
+      }
+     ]
+    },
+    {
+     "term": "Y3 Spring",
+     "slot": "one of STAT 3310 / STAT 3210",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "STAT 3310",
+       "check": "corequisite",
+       "unmet": [
+        "EE 2328"
+       ],
+       "clause": "EE 2328.",
+       "where": {
+        "EE 2328": "not on the chart"
+       }
+      }
+     ]
+    },
+    {
+     "term": "Y4 Fall",
+     "slot": "one of WGQS 3350 / WGQS 3351",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "WGQS 3351",
+       "check": "offering",
+       "detail": "offered SP; the chart has it in F"
+      }
+     ]
+    }
+   ],
+   "unparsed_counted_met": [
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "one of the following majors: CPE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "CSC"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "EE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "GENE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "IE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MATE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MFGE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "SE"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 15,
+     "courses": [
+      "CSC 1001",
+      "CSC 1001L",
+      "MATH 1261",
+      "PHYS 1141",
+      "CSC 1000",
+      "CSC 1024"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 16,
+     "courses": [
+      "CSC 2001",
+      "CSC 2001L",
+      "CPE 2300",
+      "MATH 1262",
+      "PHYS 1143",
+      "CPE 2301"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 14,
+     "courses": [
+      "CSC 2050",
+      "EE 2211",
+      "MATH 2263",
+      "CPE 3300",
+      "EE 2241"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 16,
+     "courses": [
+      "CSC 3201",
+      "CSC 4669",
+      "CPE 3160",
+      "CPE 4464",
+      "CSC 4553"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 15,
+     "courses": [
+      "PHIL 3323",
+      "WGQS 3350",
+      "EE 3306",
+      "PHYS 2211",
+      "EE 3306L"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 16,
+     "courses": [
+      "CPE 4300",
+      "MATH 2031",
+      "MATH 1151",
+      "STAT 3210",
+      "BIO 1111"
+     ]
+    },
+    {
+     "label": "Fall 2029",
+     "units": 3,
+     "courses": [
+      "CSC 4260"
+     ]
+    },
+    {
+     "label": "Spring 2030",
+     "units": 3,
+     "courses": [
+      "CSC 4261"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 31,
+    "covered": 29,
+    "share": 0.935,
+    "missing": [
+     {
+      "term": "Y4 Fall",
+      "slot": "CPE 4460",
+      "reason": "option rule chose another option of CPE-computer-architecture-g6: CSC 4260 & CSC 4261"
+     },
+     {
+      "term": "Y4 Spring",
+      "slot": "CPE 4461",
+      "reason": "option rule chose another option of CPE-computer-architecture-g6: CSC 4260 & CSC 4261"
+     }
+    ],
+    "extra": [
+     {
+      "term": "Spring 2028",
+      "course": "CSC 4669",
+      "reason": "choose-one group CPE-computer-architecture-g3 the chart fills with an elective or GE slot, or leaves out"
+     },
+     {
+      "term": "Fall 2029",
+      "course": "CSC 4260",
+      "reason": "same requirement group as the chart's CPE 4460, CPE 4461 (CPE-computer-architecture-g6)"
+     },
+     {
+      "term": "Spring 2030",
+      "course": "CSC 4261",
+      "reason": "same requirement group as the chart's CPE 4460, CPE 4461 (CPE-computer-architecture-g6)"
+     }
+    ]
+   },
+   "shift": {
+    "courses": {
+     "BIO 1111": 5,
+     "CPE 2300": -1,
+     "CPE 2301": -1,
+     "CPE 3160": -2,
+     "CPE 3300": -2,
+     "CPE 4300": -1,
+     "CPE 4464": -2,
+     "CSC 1000": 0,
+     "CSC 1001": -1,
+     "CSC 1001L": -1,
+     "CSC 1024": 0,
+     "CSC 2001": -1,
+     "CSC 2001L": -1,
+     "CSC 2050": -1,
+     "CSC 3201": -1,
+     "CSC 4553": -1,
+     "EE 2211": -1,
+     "EE 2241": -1,
+     "EE 3306": -1,
+     "EE 3306L": -1,
+     "MATH 1151": 1,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2031": 2,
+     "MATH 2263": 0,
+     "PHIL 3323": -2,
+     "PHYS 1141": -1,
+     "PHYS 1143": -1,
+     "PHYS 2211": 1,
+     "STAT 3210": 0,
+     "WGQS 3350": -2
+    },
+    "n": 31,
+    "mean": -0.55,
+    "distribution": {
+     "-2": 5,
+     "-1": 16,
+     "0": 6,
+     "1": 2,
+     "2": 1,
+     "5": 1
+    },
+    "earlier": 0.677,
+    "same": 0.194,
+    "later": 0.129
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 8,
+    "chart_units": [
+     "16-17",
+     15,
+     18,
+     17,
+     "16-17",
+     17,
+     14,
+     "12-13"
+    ],
+    "plan_units": [
+     15,
+     16,
+     14,
+     16,
+     15,
+     16,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/CPE/cpe-embedded.png",
+   "major": "CPE",
+   "concentration": "embedded-systems",
+   "label": "Embedded Systems",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [
+    {
+     "term": "Y1 Fall",
+     "slot": "one of BIO 1111 / BIO 2213 / BOT 1121 / MCRO 2221",
+     "options": 4,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "MCRO 2221",
+       "check": "prerequisite",
+       "unmet": [
+        "one of: CHEM 1110 | CHEM 1120 | CHEM 1122"
+       ],
+       "clause": "One of the following: CHEM 110, CHEM 124, CHEM 125, CHEM 127, CHEM 1110, CHEM 1120, or CHEM 1122.",
+       "where": {
+        "CHEM 1110": "not on the chart",
+        "CHEM 1120": "not on the chart",
+        "CHEM 1122": "not on the chart"
+       },
+       "level": "freshman"
+      }
+     ]
+    },
+    {
+     "term": "Y3 Spring",
+     "slot": "EE 2328",
+     "options": 1,
+     "scope": "all options",
+     "problems": [
+      {
+       "course": "EE 2328",
+       "check": "corequisite",
+       "unmet": [
+        "one of: MATH 2341 | MATH 2343"
+       ],
+       "clause": "One of the following: MATH 242, MATH 244, MATH 2341, or MATH 2343.",
+       "where": {
+        "MATH 2341": "not on the chart",
+        "MATH 2343": "not on the chart"
+       }
+      }
+     ]
+    },
+    {
+     "term": "Y3 Spring",
+     "slot": "one of STAT 3310 / STAT 3210",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "STAT 3310",
+       "check": "prerequisite",
+       "unmet": [
+        "one of: MATH 1265 | MATH 2263"
+       ],
+       "clause": "Junior standing; completion of GE Area 1 with grades of C- or better (GE Area A for the 2020-26 catalogs); completion of GE Area 2 with a grade of C- or better (GE Area B4 for the 2020-26 catalogs); and MATH 241, MATH 1265, or MATH 2263.",
+       "where": {
+        "MATH 1265": "not on the chart",
+        "MATH 2263": "not on the chart"
+       },
+       "level": "junior"
+      }
+     ]
+    }
+   ],
+   "unparsed_counted_met": [
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "one of the following majors: CPE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "CSC"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "EE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "GENE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "IE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MATE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MFGE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "SE"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 15,
+     "courses": [
+      "CSC 1001",
+      "CSC 1001L",
+      "MATH 1261",
+      "PHYS 1141",
+      "CSC 1000",
+      "CSC 1024"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 16,
+     "courses": [
+      "CSC 2001",
+      "CSC 2001L",
+      "CPE 2300",
+      "CPE 2301",
+      "MATH 1262",
+      "PHYS 1143"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 14,
+     "courses": [
+      "CSC 2050",
+      "EE 2211",
+      "CPE 3300",
+      "EE 2241",
+      "MATH 1151"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 15,
+     "courses": [
+      "CPE 3160",
+      "CSC 3201",
+      "CPE 4464",
+      "CSC 4553",
+      "MATH 2343"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 16,
+     "courses": [
+      "CPE 4420",
+      "CPE 4455",
+      "CPE 4180",
+      "CPE 4390",
+      "PHIL 3323"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 14,
+     "courses": [
+      "WGQS 3350",
+      "EE 2328",
+      "MATH 2031",
+      "STAT 3210"
+     ]
+    },
+    {
+     "label": "Fall 2029",
+     "units": 6,
+     "courses": [
+      "CPE 4460",
+      "BIO 1111"
+     ]
+    },
+    {
+     "label": "Spring 2030",
+     "units": 3,
+     "courses": [
+      "CPE 4461"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 31,
+    "covered": 31,
+    "share": 1.0,
+    "missing": [],
+    "extra": [
+     {
+      "term": "Fall 2027",
+      "course": "MATH 1151",
+      "reason": "choose-one group CPE-embedded-systems-g0 the chart fills with an elective or GE slot, or leaves out"
+     },
+     {
+      "term": "Spring 2028",
+      "course": "MATH 2343",
+      "reason": "choose-one group CPE-embedded-systems-g0 the chart fills with an elective or GE slot, or leaves out"
+     }
+    ]
+   },
+   "shift": {
+    "courses": {
+     "BIO 1111": 6,
+     "CPE 2300": -1,
+     "CPE 2301": -1,
+     "CPE 3160": -2,
+     "CPE 3300": -2,
+     "CPE 4180": -3,
+     "CPE 4390": -3,
+     "CPE 4420": -2,
+     "CPE 4455": -2,
+     "CPE 4460": 0,
+     "CPE 4461": 0,
+     "CPE 4464": -2,
+     "CSC 1000": 0,
+     "CSC 1001": -1,
+     "CSC 1001L": -1,
+     "CSC 1024": 0,
+     "CSC 2001": -1,
+     "CSC 2001L": -1,
+     "CSC 2050": -1,
+     "CSC 3201": -1,
+     "CSC 4553": -1,
+     "EE 2211": -1,
+     "EE 2241": -1,
+     "EE 2328": 0,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2031": 3,
+     "PHIL 3323": -2,
+     "PHYS 1141": -1,
+     "PHYS 1143": -1,
+     "STAT 3210": 0,
+     "WGQS 3350": -2
+    },
+    "n": 32,
+    "mean": -0.75,
+    "distribution": {
+     "-3": 2,
+     "-2": 7,
+     "-1": 13,
+     "0": 8,
+     "3": 1,
+     "6": 1
+    },
+    "earlier": 0.688,
+    "same": 0.25,
+    "later": 0.062
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 8,
+    "chart_units": [
+     "16-17",
+     15,
+     18,
+     "16-17",
+     "16-17",
+     16,
+     13,
+     16
+    ],
+    "plan_units": [
+     15,
+     16,
+     14,
+     15,
+     16,
+     14,
+     6,
+     3
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/CPE/cpe-general.png",
+   "major": "CPE",
+   "concentration": null,
+   "label": "General Curriculum",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [
+    {
+     "term": "Y1 Fall",
+     "slot": "one of BIO 1111 / BIO 2213 / BOT 1121 / MCRO 2221",
+     "options": 4,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "MCRO 2221",
+       "check": "prerequisite",
+       "unmet": [
+        "one of: CHEM 1110 | CHEM 1120 | CHEM 1122"
+       ],
+       "clause": "One of the following: CHEM 110, CHEM 124, CHEM 125, CHEM 127, CHEM 1110, CHEM 1120, or CHEM 1122.",
+       "where": {
+        "CHEM 1110": "not on the chart",
+        "CHEM 1120": "not on the chart",
+        "CHEM 1122": "not on the chart"
+       },
+       "level": "freshman"
+      }
+     ]
+    },
+    {
+     "term": "Y3 Spring",
+     "slot": "one of STAT 3310 / STAT 3210",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "STAT 3310",
+       "check": "prerequisite",
+       "unmet": [
+        "one of: MATH 1265 | MATH 2263"
+       ],
+       "clause": "Junior standing; completion of GE Area 1 with grades of C- or better (GE Area A for the 2020-26 catalogs); completion of GE Area 2 with a grade of C- or better (GE Area B4 for the 2020-26 catalogs); and MATH 241, MATH 1265, or MATH 2263.",
+       "where": {
+        "MATH 1265": "not on the chart",
+        "MATH 2263": "not on the chart"
+       },
+       "level": "junior"
+      }
+     ]
+    },
+    {
+     "term": "Y4 Fall",
+     "slot": "one of WGQS 3350 / WGQS 3351",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "WGQS 3351",
+       "check": "offering",
+       "detail": "offered SP; the chart has it in F"
+      }
+     ]
+    }
+   ],
+   "unparsed_counted_met": [
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "one of the following majors: CPE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "CSC"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "EE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "GENE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "IE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MATE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MFGE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "SE"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 15,
+     "courses": [
+      "CSC 1001",
+      "CSC 1001L",
+      "MATH 1261",
+      "PHYS 1141",
+      "CSC 1000",
+      "CSC 1024"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 16,
+     "courses": [
+      "CPE 2300",
+      "CSC 2001",
+      "CSC 2001L",
+      "CPE 2301",
+      "MATH 1262",
+      "PHYS 1143"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 14,
+     "courses": [
+      "CSC 2050",
+      "CPE 3300",
+      "EE 2211",
+      "EE 2241",
+      "MATH 2031"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 16,
+     "courses": [
+      "CPE 3160",
+      "CSC 3201",
+      "CPE 4464",
+      "CSC 4553",
+      "EE 3306",
+      "EE 3306L"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 16,
+     "courses": [
+      "WGQS 3350",
+      "PHIL 3323",
+      "MATH 1151",
+      "STAT 3210",
+      "BIO 1111"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 0,
+     "courses": []
+    },
+    {
+     "label": "Fall 2029",
+     "units": 3,
+     "courses": [
+      "CPE 4460"
+     ]
+    },
+    {
+     "label": "Spring 2030",
+     "units": 3,
+     "courses": [
+      "CPE 4461"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 28,
+    "covered": 28,
+    "share": 1.0,
+    "missing": [],
+    "extra": []
+   },
+   "shift": {
+    "courses": {
+     "BIO 1111": 4,
+     "CPE 2300": -1,
+     "CPE 2301": -1,
+     "CPE 3160": -2,
+     "CPE 3300": -2,
+     "CPE 4460": 0,
+     "CPE 4461": 0,
+     "CPE 4464": -2,
+     "CSC 1000": 0,
+     "CSC 1001": -1,
+     "CSC 1001L": -1,
+     "CSC 1024": 0,
+     "CSC 2001": -1,
+     "CSC 2001L": -1,
+     "CSC 2050": -1,
+     "CSC 3201": -1,
+     "CSC 4553": -1,
+     "EE 2211": -1,
+     "EE 2241": -1,
+     "EE 3306": -2,
+     "EE 3306L": -2,
+     "MATH 1151": 1,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2031": 0,
+     "PHIL 3323": 0,
+     "PHYS 1141": -1,
+     "PHYS 1143": -1,
+     "STAT 3210": -1,
+     "WGQS 3350": -2
+    },
+    "n": 30,
+    "mean": -0.7,
+    "distribution": {
+     "-2": 6,
+     "-1": 14,
+     "0": 8,
+     "1": 1,
+     "4": 1
+    },
+    "earlier": 0.667,
+    "same": 0.267,
+    "later": 0.067
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 8,
+    "chart_units": [
+     "16-17",
+     15,
+     18,
+     "16-17",
+     16,
+     16,
+     15,
+     "13-14"
+    ],
+    "plan_units": [
+     15,
+     16,
+     14,
+     16,
+     16,
+     0,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/CPE/cpe-hardware.png",
+   "major": "CPE",
+   "concentration": "computer-hardware-engineering",
+   "label": "Computer Hardware Engineering",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [
+    {
+     "term": "Y1 Fall",
+     "slot": "one of BIO 1111 / BIO 2213 / BOT 1121 / MCRO 2221",
+     "options": 4,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "MCRO 2221",
+       "check": "prerequisite",
+       "unmet": [
+        "one of: CHEM 1110 | CHEM 1120 | CHEM 1122"
+       ],
+       "clause": "One of the following: CHEM 110, CHEM 124, CHEM 125, CHEM 127, CHEM 1110, CHEM 1120, or CHEM 1122.",
+       "where": {
+        "CHEM 1110": "not on the chart",
+        "CHEM 1120": "not on the chart",
+        "CHEM 1122": "not on the chart"
+       },
+       "level": "freshman"
+      }
+     ]
+    },
+    {
+     "term": "Y3 Spring",
+     "slot": "one of STAT 3310 / STAT 3210",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "STAT 3310",
+       "check": "prerequisite",
+       "unmet": [
+        "one of: MATH 1265 | MATH 2263"
+       ],
+       "clause": "Junior standing; completion of GE Area 1 with grades of C- or better (GE Area A for the 2020-26 catalogs); completion of GE Area 2 with a grade of C- or better (GE Area B4 for the 2020-26 catalogs); and MATH 241, MATH 1265, or MATH 2263.",
+       "where": {
+        "MATH 1265": "not on the chart",
+        "MATH 2263": "not on the chart"
+       },
+       "level": "junior"
+      },
+      {
+       "course": "STAT 3310",
+       "check": "corequisite",
+       "unmet": [
+        "EE 2328"
+       ],
+       "clause": "EE 2328.",
+       "where": {
+        "EE 2328": "not on the chart"
+       }
+      }
+     ]
+    },
+    {
+     "term": "Y4 Fall",
+     "slot": "one of WGQS 3350 / WGQS 3351",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "WGQS 3351",
+       "check": "offering",
+       "detail": "offered SP; the chart has it in F"
+      }
+     ]
+    }
+   ],
+   "unparsed_counted_met": [
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "one of the following majors: CPE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "CSC"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "EE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "GENE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "IE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MATE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MFGE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "SE"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 15,
+     "courses": [
+      "CSC 1001",
+      "CSC 1001L",
+      "MATH 1261",
+      "PHYS 1141",
+      "CSC 1000",
+      "CSC 1024"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 16,
+     "courses": [
+      "CPE 2300",
+      "MATH 1262",
+      "PHYS 1143",
+      "CSC 2001",
+      "CSC 2001L",
+      "CPE 2301"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 14,
+     "courses": [
+      "EE 2211",
+      "CSC 2050",
+      "CPE 3300",
+      "EE 2241",
+      "MATH 1151"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 16,
+     "courses": [
+      "EE 3306",
+      "CPE 3160",
+      "CSC 3201",
+      "CPE 4464",
+      "CSC 4553",
+      "EE 3306L"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 16,
+     "courses": [
+      "WGQS 3350",
+      "PHIL 3323",
+      "MATH 2343",
+      "MATH 2031",
+      "STAT 3210"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 6,
+     "courses": [
+      "EE 4431",
+      "BIO 1111"
+     ]
+    },
+    {
+     "label": "Fall 2029",
+     "units": 3,
+     "courses": [
+      "CPE 4460"
+     ]
+    },
+    {
+     "label": "Spring 2030",
+     "units": 3,
+     "courses": [
+      "CPE 4461"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 28,
+    "covered": 28,
+    "share": 1.0,
+    "missing": [],
+    "extra": [
+     {
+      "term": "Fall 2027",
+      "course": "MATH 1151",
+      "reason": "choose-one group CPE-computer-hardware-engineering-g2 the chart fills with an elective or GE slot, or leaves out"
+     },
+     {
+      "term": "Fall 2028",
+      "course": "MATH 2343",
+      "reason": "choose-one group CPE-computer-hardware-engineering-g2 the chart fills with an elective or GE slot, or leaves out"
+     }
+    ]
+   },
+   "shift": {
+    "courses": {
+     "BIO 1111": 5,
+     "CPE 2300": -1,
+     "CPE 2301": -1,
+     "CPE 3160": -2,
+     "CPE 3300": -2,
+     "CPE 4460": 0,
+     "CPE 4461": 0,
+     "CPE 4464": -2,
+     "CSC 1000": 0,
+     "CSC 1001": -1,
+     "CSC 1001L": -1,
+     "CSC 1024": 0,
+     "CSC 2001": -1,
+     "CSC 2001L": -1,
+     "CSC 2050": -1,
+     "CSC 3201": -1,
+     "CSC 4553": -1,
+     "EE 2211": -1,
+     "EE 2241": -1,
+     "EE 3306": -2,
+     "EE 3306L": -2,
+     "EE 4431": -2,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2031": 2,
+     "PHIL 3323": 0,
+     "PHYS 1141": -1,
+     "PHYS 1143": -1,
+     "STAT 3210": -1,
+     "WGQS 3350": -2
+    },
+    "n": 30,
+    "mean": -0.7,
+    "distribution": {
+     "-2": 7,
+     "-1": 14,
+     "0": 7,
+     "2": 1,
+     "5": 1
+    },
+    "earlier": 0.7,
+    "same": 0.233,
+    "later": 0.067
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 8,
+    "chart_units": [
+     "16-17",
+     15,
+     18,
+     16,
+     16,
+     16,
+     16,
+     15
+    ],
+    "plan_units": [
+     15,
+     16,
+     14,
+     16,
+     16,
+     6,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/CPE/cpe-robotics.png",
+   "major": "CPE",
+   "concentration": "robotics-and-autonomous-systems",
+   "label": "Robotics and Autonomous Systems",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [
+    {
+     "term": "Y1 Fall",
+     "slot": "one of BIO 1111 / BIO 2213 / BOT 1121 / MCRO 2221",
+     "options": 4,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "MCRO 2221",
+       "check": "prerequisite",
+       "unmet": [
+        "one of: CHEM 1110 | CHEM 1120 | CHEM 1122"
+       ],
+       "clause": "One of the following: CHEM 110, CHEM 124, CHEM 125, CHEM 127, CHEM 1110, CHEM 1120, or CHEM 1122.",
+       "where": {
+        "CHEM 1110": "not on the chart",
+        "CHEM 1120": "not on the chart",
+        "CHEM 1122": "not on the chart"
+       },
+       "level": "freshman"
+      }
+     ]
+    },
+    {
+     "term": "Y3 Spring",
+     "slot": "one of STAT 3310 / STAT 3210",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "STAT 3310",
+       "check": "prerequisite",
+       "unmet": [
+        "one of: MATH 1265 | MATH 2263"
+       ],
+       "clause": "Junior standing; completion of GE Area 1 with grades of C- or better (GE Area A for the 2020-26 catalogs); completion of GE Area 2 with a grade of C- or better (GE Area B4 for the 2020-26 catalogs); and MATH 241, MATH 1265, or MATH 2263.",
+       "where": {
+        "MATH 1265": "not on the chart",
+        "MATH 2263": "not on the chart"
+       },
+       "level": "junior"
+      }
+     ]
+    },
+    {
+     "term": "Y4 Fall",
+     "slot": "one of WGQS 3350 / WGQS 3351",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "WGQS 3351",
+       "check": "offering",
+       "detail": "offered SP; the chart has it in F"
+      }
+     ]
+    }
+   ],
+   "unparsed_counted_met": [
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "one of the following majors: CPE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "CSC"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "EE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "GENE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "IE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MATE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MFGE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "SE"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 15,
+     "courses": [
+      "CSC 1001",
+      "CSC 1001L",
+      "MATH 1261",
+      "PHYS 1141",
+      "CSC 1000",
+      "CSC 1024"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 16,
+     "courses": [
+      "CPE 2300",
+      "CSC 2001",
+      "CSC 2001L",
+      "CPE 2301",
+      "MATH 1262",
+      "PHYS 1143"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 15,
+     "courses": [
+      "CSC 2050",
+      "CPE 3300",
+      "EE 2211",
+      "ENGR 2211",
+      "EE 2241"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 15,
+     "courses": [
+      "CPE 3160",
+      "CSC 3201",
+      "CPE 4464",
+      "CSC 4553",
+      "ME 2212"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 15,
+     "courses": [
+      "WGQS 3350",
+      "PHIL 3323",
+      "EE 2328",
+      "MATH 2341"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 9,
+     "courses": [
+      "MATH 2031",
+      "STAT 3210",
+      "BIO 1111"
+     ]
+    },
+    {
+     "label": "Fall 2029",
+     "units": 3,
+     "courses": [
+      "CPE 4460"
+     ]
+    },
+    {
+     "label": "Spring 2030",
+     "units": 3,
+     "courses": [
+      "CPE 4461"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 30,
+    "covered": 30,
+    "share": 1.0,
+    "missing": [],
+    "extra": []
+   },
+   "shift": {
+    "courses": {
+     "BIO 1111": 5,
+     "CPE 2300": -1,
+     "CPE 2301": -1,
+     "CPE 3160": -2,
+     "CPE 3300": -2,
+     "CPE 4460": 0,
+     "CPE 4461": 0,
+     "CPE 4464": -2,
+     "CSC 1000": 0,
+     "CSC 1001": -1,
+     "CSC 1001L": -1,
+     "CSC 1024": 0,
+     "CSC 2001": -1,
+     "CSC 2001L": -1,
+     "CSC 2050": -1,
+     "CSC 3201": -1,
+     "CSC 4553": -1,
+     "EE 2211": -1,
+     "EE 2241": -1,
+     "EE 2328": -1,
+     "ENGR 2211": -2,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2031": 3,
+     "MATH 2341": 1,
+     "ME 2212": -3,
+     "PHIL 3323": 0,
+     "PHYS 1141": -1,
+     "PHYS 1143": -1,
+     "STAT 3210": 0,
+     "WGQS 3350": -2
+    },
+    "n": 31,
+    "mean": -0.58,
+    "distribution": {
+     "-3": 1,
+     "-2": 5,
+     "-1": 14,
+     "0": 8,
+     "1": 1,
+     "3": 1,
+     "5": 1
+    },
+    "earlier": 0.645,
+    "same": 0.258,
+    "later": 0.097
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 8,
+    "chart_units": [
+     "16-17",
+     15,
+     18,
+     17,
+     17,
+     16,
+     16,
+     "12-14"
+    ],
+    "plan_units": [
+     15,
+     16,
+     15,
+     15,
+     15,
+     9,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/CPE/cpe-security.png",
+   "major": "CPE",
+   "concentration": "security",
+   "label": "Security",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [
+    {
+     "term": "Y1 Fall",
+     "slot": "one of BIO 1111 / BIO 2213 / BOT 1121 / MCRO 2221",
+     "options": 4,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "MCRO 2221",
+       "check": "prerequisite",
+       "unmet": [
+        "one of: CHEM 1110 | CHEM 1120 | CHEM 1122"
+       ],
+       "clause": "One of the following: CHEM 110, CHEM 124, CHEM 125, CHEM 127, CHEM 1110, CHEM 1120, or CHEM 1122.",
+       "where": {
+        "CHEM 1110": "not on the chart",
+        "CHEM 1120": "not on the chart",
+        "CHEM 1122": "not on the chart"
+       },
+       "level": "freshman"
+      }
+     ]
+    },
+    {
+     "term": "Y3 Spring",
+     "slot": "one of STAT 3310 / STAT 3210",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "STAT 3310",
+       "check": "prerequisite",
+       "unmet": [
+        "one of: MATH 1265 | MATH 2263"
+       ],
+       "clause": "Junior standing; completion of GE Area 1 with grades of C- or better (GE Area A for the 2020-26 catalogs); completion of GE Area 2 with a grade of C- or better (GE Area B4 for the 2020-26 catalogs); and MATH 241, MATH 1265, or MATH 2263.",
+       "where": {
+        "MATH 1265": "not on the chart",
+        "MATH 2263": "not on the chart"
+       },
+       "level": "junior"
+      },
+      {
+       "course": "STAT 3310",
+       "check": "corequisite",
+       "unmet": [
+        "EE 2328"
+       ],
+       "clause": "EE 2328.",
+       "where": {
+        "EE 2328": "not on the chart"
+       }
+      }
+     ]
+    },
+    {
+     "term": "Y4 Fall",
+     "slot": "one of WGQS 3350 / WGQS 3351",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "WGQS 3351",
+       "check": "offering",
+       "detail": "offered SP; the chart has it in F"
+      }
+     ]
+    }
+   ],
+   "unparsed_counted_met": [
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "one of the following majors: CPE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "CSC"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "EE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "GENE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "IE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MATE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MFGE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "SE"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 15,
+     "courses": [
+      "CSC 1001",
+      "CSC 1001L",
+      "MATH 1261",
+      "PHYS 1141",
+      "CSC 1000",
+      "CSC 1024"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 16,
+     "courses": [
+      "CSC 2001",
+      "CSC 2001L",
+      "MATH 1262",
+      "PHYS 1143",
+      "CPE 2300",
+      "CPE 2301"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 16,
+     "courses": [
+      "CSC 2050",
+      "EE 2211",
+      "EE 2241",
+      "MATH 2031",
+      "MATH 2263",
+      "MATH 1151"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 16,
+     "courses": [
+      "CSC 3201",
+      "CPE 4464",
+      "CPE 3160",
+      "CSC 4553",
+      "EE 3306",
+      "EE 3306L"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 14,
+     "courses": [
+      "PHIL 3323",
+      "WGQS 3350",
+      "CPE 4220",
+      "CPE 3300"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 6,
+     "courses": [
+      "STAT 3210",
+      "BIO 1111"
+     ]
+    },
+    {
+     "label": "Fall 2029",
+     "units": 3,
+     "courses": [
+      "CSC 4260"
+     ]
+    },
+    {
+     "label": "Spring 2030",
+     "units": 3,
+     "courses": [
+      "CSC 4261"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 28,
+    "covered": 28,
+    "share": 1.0,
+    "missing": [],
+    "extra": [
+     {
+      "term": "Fall 2027",
+      "course": "MATH 2263",
+      "reason": "choose-one group CPE-security-g3 the chart fills with an elective or GE slot, or leaves out"
+     },
+     {
+      "term": "Fall 2028",
+      "course": "CPE 4220",
+      "reason": "choose-one group CPE-security-g4 the chart fills with an elective or GE slot, or leaves out"
+     }
+    ]
+   },
+   "shift": {
+    "courses": {
+     "BIO 1111": 5,
+     "CPE 2300": -1,
+     "CPE 2301": -1,
+     "CPE 3160": -2,
+     "CPE 3300": 0,
+     "CPE 4464": -4,
+     "CSC 1000": 0,
+     "CSC 1001": -1,
+     "CSC 1001L": -1,
+     "CSC 1024": 0,
+     "CSC 2001": -1,
+     "CSC 2001L": -1,
+     "CSC 2050": -1,
+     "CSC 3201": -1,
+     "CSC 4260": 0,
+     "CSC 4261": 0,
+     "CSC 4553": -1,
+     "EE 2211": -1,
+     "EE 2241": -1,
+     "EE 3306": -2,
+     "EE 3306L": -2,
+     "MATH 1151": -1,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2031": 0,
+     "PHIL 3323": 0,
+     "PHYS 1141": -1,
+     "PHYS 1143": -1,
+     "STAT 3210": 0,
+     "WGQS 3350": -2
+    },
+    "n": 30,
+    "mean": -0.7,
+    "distribution": {
+     "-4": 1,
+     "-2": 4,
+     "-1": 14,
+     "0": 10,
+     "5": 1
+    },
+    "earlier": 0.633,
+    "same": 0.333,
+    "later": 0.033
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 8,
+    "chart_units": [
+     "16-17",
+     15,
+     18,
+     16,
+     16,
+     17,
+     16,
+     13
+    ],
+    "plan_units": [
+     15,
+     16,
+     16,
+     16,
+     14,
+     6,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/CPE/cpe-systems.png",
+   "major": "CPE",
+   "concentration": "computer-systems",
+   "label": "Computer Systems",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [
+    {
+     "term": "Y1 Fall",
+     "slot": "one of BIO 1111 / BIO 2213 / BOT 1121 / MCRO 2221",
+     "options": 4,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "MCRO 2221",
+       "check": "prerequisite",
+       "unmet": [
+        "one of: CHEM 1110 | CHEM 1120 | CHEM 1122"
+       ],
+       "clause": "One of the following: CHEM 110, CHEM 124, CHEM 125, CHEM 127, CHEM 1110, CHEM 1120, or CHEM 1122.",
+       "where": {
+        "CHEM 1110": "not on the chart",
+        "CHEM 1120": "not on the chart",
+        "CHEM 1122": "not on the chart"
+       },
+       "level": "freshman"
+      }
+     ]
+    },
+    {
+     "term": "Y3 Spring",
+     "slot": "one of STAT 3310 / STAT 3210",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "STAT 3310",
+       "check": "prerequisite",
+       "unmet": [
+        "one of: MATH 1265 | MATH 2263"
+       ],
+       "clause": "Junior standing; completion of GE Area 1 with grades of C- or better (GE Area A for the 2020-26 catalogs); completion of GE Area 2 with a grade of C- or better (GE Area B4 for the 2020-26 catalogs); and MATH 241, MATH 1265, or MATH 2263.",
+       "where": {
+        "MATH 1265": "not on the chart",
+        "MATH 2263": "not on the chart"
+       },
+       "level": "junior"
+      }
+     ]
+    },
+    {
+     "term": "Y4 Fall",
+     "slot": "one of CSC 4214 / CPE 4220 / CPE 4280",
+     "options": 3,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "CPE 4280",
+       "check": "offering",
+       "detail": "offered SP; the chart has it in F"
+      }
+     ]
+    },
+    {
+     "term": "Y4 Fall",
+     "slot": "one of WGQS 3350 / WGQS 3351",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "WGQS 3351",
+       "check": "offering",
+       "detail": "offered SP; the chart has it in F"
+      }
+     ]
+    }
+   ],
+   "unparsed_counted_met": [
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "one of the following majors: CPE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "CSC"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "EE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "GENE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "IE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MATE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MFGE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "SE"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 15,
+     "courses": [
+      "CSC 1001",
+      "CSC 1001L",
+      "MATH 1261",
+      "PHYS 1141",
+      "CSC 1000",
+      "CSC 1024"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 16,
+     "courses": [
+      "CSC 2001",
+      "CSC 2001L",
+      "CPE 2300",
+      "CPE 2301",
+      "MATH 1262",
+      "PHYS 1143"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 14,
+     "courses": [
+      "CSC 2050",
+      "CPE 3300",
+      "EE 2211",
+      "EE 2241",
+      "MATH 2031"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 16,
+     "courses": [
+      "CPE 4464",
+      "CSC 4553",
+      "CSC 4310",
+      "CSC 4669",
+      "CPE 3160"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 16,
+     "courses": [
+      "CPE 4650",
+      "WGQS 3350",
+      "PHIL 3323",
+      "CSC 3201",
+      "EE 3306"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 13,
+     "courses": [
+      "CPE 4220",
+      "MATH 1151",
+      "STAT 3210",
+      "BIO 1111",
+      "EE 3306L"
+     ]
+    },
+    {
+     "label": "Fall 2029",
+     "units": 3,
+     "courses": [
+      "CPE 4460"
+     ]
+    },
+    {
+     "label": "Spring 2030",
+     "units": 3,
+     "courses": [
+      "CPE 4461"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 32,
+    "covered": 32,
+    "share": 1.0,
+    "missing": [],
+    "extra": []
+   },
+   "shift": {
+    "courses": {
+     "BIO 1111": 5,
+     "CPE 2300": -1,
+     "CPE 2301": -1,
+     "CPE 3160": -2,
+     "CPE 3300": -2,
+     "CPE 4220": -1,
+     "CPE 4460": 0,
+     "CPE 4461": 0,
+     "CPE 4464": -2,
+     "CPE 4650": -2,
+     "CSC 1000": 0,
+     "CSC 1001": -1,
+     "CSC 1001L": -1,
+     "CSC 1024": 0,
+     "CSC 2001": -1,
+     "CSC 2001L": -1,
+     "CSC 2050": -1,
+     "CSC 3201": 0,
+     "CSC 4310": -4,
+     "CSC 4553": -1,
+     "CSC 4669": -4,
+     "EE 2211": -1,
+     "EE 2241": -1,
+     "EE 3306": -1,
+     "EE 3306L": 0,
+     "MATH 1151": 2,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2031": 0,
+     "PHIL 3323": 0,
+     "PHYS 1141": -1,
+     "PHYS 1143": -1,
+     "STAT 3210": 0,
+     "WGQS 3350": -2
+    },
+    "n": 34,
+    "mean": -0.74,
+    "distribution": {
+     "-4": 2,
+     "-2": 5,
+     "-1": 14,
+     "0": 11,
+     "2": 1,
+     "5": 1
+    },
+    "earlier": 0.618,
+    "same": 0.324,
+    "later": 0.059
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 8,
+    "chart_units": [
+     "16-17",
+     15,
+     18,
+     "16-17",
+     16,
+     16,
+     16,
+     "13-14"
+    ],
+    "plan_units": [
+     15,
+     16,
+     14,
+     16,
+     16,
+     13,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/CSC/csc-aiml.png",
+   "major": "CS",
+   "concentration": "artificial-intelligence-and-machine-learning",
+   "label": "Artificial Intelligence and Machine Learning Concentration",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [],
+   "unparsed_counted_met": [
+    {
+     "term": "Y3 Fall",
+     "course": "STAT 3210",
+     "text": "one of the following majors: CPE"
+    },
+    {
+     "term": "Y3 Fall",
+     "course": "STAT 3210",
+     "text": "CSC"
+    },
+    {
+     "term": "Y3 Fall",
+     "course": "STAT 3210",
+     "text": "EE"
+    },
+    {
+     "term": "Y3 Fall",
+     "course": "STAT 3210",
+     "text": "GENE"
+    },
+    {
+     "term": "Y3 Fall",
+     "course": "STAT 3210",
+     "text": "IE"
+    },
+    {
+     "term": "Y3 Fall",
+     "course": "STAT 3210",
+     "text": "MATE"
+    },
+    {
+     "term": "Y3 Fall",
+     "course": "STAT 3210",
+     "text": "MFGE"
+    },
+    {
+     "term": "Y3 Fall",
+     "course": "STAT 3210",
+     "text": "SE"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 15,
+     "courses": [
+      "MATH 1261",
+      "CSC 1001",
+      "CSC 1001L",
+      "CSC 1000",
+      "CSC 1024",
+      "BIO 1111",
+      "BIO 1112"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 14,
+     "courses": [
+      "MATH 1262",
+      "CSC 2001",
+      "CSC 2001L",
+      "CPE 2300",
+      "MATH 1151"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 16,
+     "courses": [
+      "MATH 2031",
+      "CSC 2050",
+      "CSC 3100",
+      "MATH 2263",
+      "STAT 3210"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 14,
+     "courses": [
+      "CSC 3449",
+      "CSC 3201",
+      "CSC 4553",
+      "CSC 3001"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 14,
+     "courses": [
+      "PHIL 3323",
+      "CSC 3300",
+      "WGQS 3350",
+      "CSC 4880"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 11,
+     "courses": [
+      "DATA 3301",
+      "MATH 2621",
+      "CHEM 1120"
+     ]
+    },
+    {
+     "label": "Fall 2029",
+     "units": 2,
+     "courses": [
+      "CSC 4460"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 26,
+    "covered": 26,
+    "share": 1.0,
+    "missing": [],
+    "extra": [
+     {
+      "term": "Fall 2026",
+      "course": "BIO 1111",
+      "reason": "choose-one group CS-g20 the chart fills with an elective or GE slot, or leaves out"
+     },
+     {
+      "term": "Fall 2026",
+      "course": "BIO 1112",
+      "reason": "choose-one group CS-g20 the chart fills with an elective or GE slot, or leaves out"
+     },
+     {
+      "term": "Fall 2027",
+      "course": "MATH 2263",
+      "reason": "prerequisite or corequisite pulled in from outside the degree list"
+     }
+    ]
+   },
+   "shift": {
+    "courses": {
+     "CHEM 1120": 4,
+     "CPE 2300": -2,
+     "CSC 1000": 0,
+     "CSC 1001": -1,
+     "CSC 1001L": -1,
+     "CSC 1024": 0,
+     "CSC 2001": -1,
+     "CSC 2001L": -1,
+     "CSC 2050": -1,
+     "CSC 3001": -1,
+     "CSC 3100": -3,
+     "CSC 3201": -2,
+     "CSC 3300": -2,
+     "CSC 3449": -1,
+     "CSC 4460": -1,
+     "CSC 4553": -3,
+     "CSC 4880": -2,
+     "DATA 3301": 0,
+     "MATH 1151": -1,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2031": -1,
+     "MATH 2621": 1,
+     "PHIL 3323": -1,
+     "STAT 3210": -2,
+     "WGQS 3350": -3
+    },
+    "n": 26,
+    "mean": -0.96,
+    "distribution": {
+     "-3": 3,
+     "-2": 5,
+     "-1": 11,
+     "0": 5,
+     "1": 1,
+     "4": 1
+    },
+    "earlier": 0.731,
+    "same": 0.192,
+    "later": 0.077
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 7,
+    "chart_units": [
+     14,
+     15,
+     "12-13",
+     15,
+     17,
+     17,
+     "16-17",
+     13
+    ],
+    "plan_units": [
+     15,
+     14,
+     16,
+     14,
+     14,
+     11,
+     2
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/CSC/csc-data.png",
+   "major": "CS",
+   "concentration": "data-engineering",
+   "label": "Data Engineering Concentration",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [
+    {
+     "term": "Y3 Fall",
+     "slot": "PHIL 3323",
+     "options": 1,
+     "scope": "all options",
+     "problems": [
+      {
+       "course": "PHIL 3323",
+       "check": "standing",
+       "unmet": [
+        "junior standing"
+       ],
+       "clause": "Junior standing or Philosophy major; completion of GE Area 1 with grades of C- or better (GE Area A for the 2020-26 catalogs); completion of GE Area 2 with a grade of C- or better (GE Area B4 for the 2020-26 catalogs); and completion of GE Area 3B (GE Area C2 for the 2020-26 catalogs).",
+       "where": {},
+       "level": "sophomore"
+      }
+     ]
+    },
+    {
+     "term": "Y4 Fall",
+     "slot": "one of WGQS 3350 / WGQS 3351",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "WGQS 3351",
+       "check": "offering",
+       "detail": "offered SP; the chart has it in F"
+      }
+     ]
+    }
+   ],
+   "unparsed_counted_met": [
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "one of the following majors: CPE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "CSC"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "EE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "GENE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "IE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MATE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MFGE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "SE"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 15,
+     "courses": [
+      "MATH 1261",
+      "CSC 1001",
+      "CSC 1001L",
+      "CSC 1000",
+      "CSC 1024",
+      "BIO 1111",
+      "BIO 1112"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 14,
+     "courses": [
+      "MATH 1262",
+      "CSC 2001",
+      "CSC 2001L",
+      "CPE 2300",
+      "MATH 1151"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 14,
+     "courses": [
+      "MATH 2031",
+      "CSC 2050",
+      "CSC 3100",
+      "CSC 3001"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 14,
+     "courses": [
+      "CSC 3449",
+      "CSC 3665",
+      "CSC 3201",
+      "CSC 4553"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 14,
+     "courses": [
+      "PHIL 3323",
+      "CSC 3300",
+      "WGQS 3350",
+      "CSC 4880"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 11,
+     "courses": [
+      "CSC 4665",
+      "STAT 3210",
+      "CHEM 1120"
+     ]
+    },
+    {
+     "label": "Fall 2029",
+     "units": 6,
+     "courses": [
+      "CSC 4460",
+      "DATA 3301"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 26,
+    "covered": 26,
+    "share": 1.0,
+    "missing": [],
+    "extra": [
+     {
+      "term": "Fall 2026",
+      "course": "BIO 1111",
+      "reason": "choose-one group CS-g20 the chart fills with an elective or GE slot, or leaves out"
+     },
+     {
+      "term": "Fall 2026",
+      "course": "BIO 1112",
+      "reason": "choose-one group CS-g20 the chart fills with an elective or GE slot, or leaves out"
+     },
+     {
+      "term": "Fall 2028",
+      "course": "CSC 4880",
+      "reason": "choose-one group CS-data-engineering-g4 the chart fills with an elective or GE slot, or leaves out"
+     }
+    ]
+   },
+   "shift": {
+    "courses": {
+     "CHEM 1120": 4,
+     "CPE 2300": -2,
+     "CSC 1000": 0,
+     "CSC 1001": -1,
+     "CSC 1001L": -1,
+     "CSC 1024": 0,
+     "CSC 2001": -1,
+     "CSC 2001L": -1,
+     "CSC 2050": -1,
+     "CSC 3001": -2,
+     "CSC 3100": -3,
+     "CSC 3201": -1,
+     "CSC 3300": -1,
+     "CSC 3449": -1,
+     "CSC 3665": -2,
+     "CSC 4460": -1,
+     "CSC 4553": -3,
+     "CSC 4665": -2,
+     "DATA 3301": 0,
+     "MATH 1151": -1,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2031": -1,
+     "PHIL 3323": 0,
+     "STAT 3210": 0,
+     "WGQS 3350": -2
+    },
+    "n": 26,
+    "mean": -0.88,
+    "distribution": {
+     "-3": 2,
+     "-2": 5,
+     "-1": 11,
+     "0": 7,
+     "4": 1
+    },
+    "earlier": 0.692,
+    "same": 0.269,
+    "later": 0.038
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 7,
+    "chart_units": [
+     14,
+     15,
+     13,
+     15,
+     17,
+     17,
+     "16-17",
+     "12-13"
+    ],
+    "plan_units": [
+     15,
+     14,
+     14,
+     14,
+     14,
+     11,
+     6
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/CSC/csc-game.png",
+   "major": "CS",
+   "concentration": "game-development",
+   "label": "Game Development Concentration",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [
+    {
+     "term": "Y4 Fall",
+     "slot": "one of WGQS 3350 / WGQS 3351",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "WGQS 3351",
+       "check": "offering",
+       "detail": "offered SP; the chart has it in F"
+      }
+     ]
+    }
+   ],
+   "unparsed_counted_met": [
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "one of the following majors: CPE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "CSC"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "EE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "GENE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "IE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MATE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MFGE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "SE"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 15,
+     "courses": [
+      "MATH 1261",
+      "CSC 1001",
+      "CSC 1001L",
+      "CSC 1000",
+      "CSC 1024",
+      "BIO 1111",
+      "BIO 1112"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 14,
+     "courses": [
+      "MATH 1262",
+      "CSC 2001",
+      "CSC 2001L",
+      "CPE 2300",
+      "MATH 1151"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 14,
+     "courses": [
+      "MATH 2031",
+      "CSC 2050",
+      "CSC 3100",
+      "CSC 3001"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 14,
+     "courses": [
+      "CSC 3449",
+      "CSC 3201",
+      "CSC 4553",
+      "CSC 3710"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 14,
+     "courses": [
+      "PHIL 3323",
+      "CSC 3300",
+      "WGQS 3350",
+      "CSC 3780"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 10,
+     "courses": [
+      "COMS 4404",
+      "STAT 3210",
+      "CHEM 1120"
+     ]
+    },
+    {
+     "label": "Fall 2029",
+     "units": 2,
+     "courses": [
+      "CSC 4460"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 26,
+    "covered": 26,
+    "share": 1.0,
+    "missing": [],
+    "extra": [
+     {
+      "term": "Fall 2026",
+      "course": "BIO 1111",
+      "reason": "choose-one group CS-g20 the chart fills with an elective or GE slot, or leaves out"
+     },
+     {
+      "term": "Fall 2026",
+      "course": "BIO 1112",
+      "reason": "choose-one group CS-g20 the chart fills with an elective or GE slot, or leaves out"
+     }
+    ]
+   },
+   "shift": {
+    "courses": {
+     "CHEM 1120": 4,
+     "COMS 4404": -2,
+     "CPE 2300": -2,
+     "CSC 1000": 0,
+     "CSC 1001": -1,
+     "CSC 1001L": -1,
+     "CSC 1024": 0,
+     "CSC 2001": -1,
+     "CSC 2001L": -1,
+     "CSC 2050": -1,
+     "CSC 3001": -2,
+     "CSC 3100": -3,
+     "CSC 3201": -1,
+     "CSC 3300": -1,
+     "CSC 3449": -1,
+     "CSC 3710": -2,
+     "CSC 3780": -2,
+     "CSC 4460": -1,
+     "CSC 4553": -3,
+     "MATH 1151": -1,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2031": -1,
+     "PHIL 3323": -2,
+     "STAT 3210": 0,
+     "WGQS 3350": -2
+    },
+    "n": 26,
+    "mean": -1.04,
+    "distribution": {
+     "-3": 2,
+     "-2": 7,
+     "-1": 11,
+     "0": 5,
+     "4": 1
+    },
+    "earlier": 0.769,
+    "same": 0.192,
+    "later": 0.038
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 7,
+    "chart_units": [
+     14,
+     15,
+     13,
+     15,
+     17,
+     17,
+     "16-17",
+     "12-13"
+    ],
+    "plan_units": [
+     15,
+     14,
+     14,
+     14,
+     14,
+     10,
+     2
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/CSC/csc-general.png",
+   "major": "CS",
+   "concentration": null,
+   "label": "General Concentration",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [
+    {
+     "term": "Y4 Fall",
+     "slot": "one of WGQS 3350 / WGQS 3351",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "WGQS 3351",
+       "check": "offering",
+       "detail": "offered SP; the chart has it in F"
+      }
+     ]
+    }
+   ],
+   "unparsed_counted_met": [
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "one of the following majors: CPE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "CSC"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "EE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "GENE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "IE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MATE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MFGE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "SE"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 15,
+     "courses": [
+      "MATH 1261",
+      "CSC 1001",
+      "CSC 1001L",
+      "CSC 1000",
+      "CSC 1024",
+      "BIO 1111",
+      "BIO 1112"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 14,
+     "courses": [
+      "MATH 1262",
+      "CSC 2001",
+      "CSC 2001L",
+      "CPE 2300",
+      "MATH 1151"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 14,
+     "courses": [
+      "MATH 2031",
+      "CSC 2050",
+      "CSC 3100",
+      "CSC 3001"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 13,
+     "courses": [
+      "CSC 3449",
+      "CSC 3201",
+      "CSC 4553",
+      "STAT 3210"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 14,
+     "courses": [
+      "PHIL 3323",
+      "CSC 3300",
+      "WGQS 3350",
+      "CHEM 1120"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 0,
+     "courses": []
+    },
+    {
+     "label": "Fall 2029",
+     "units": 2,
+     "courses": [
+      "CSC 4460"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 23,
+    "covered": 23,
+    "share": 1.0,
+    "missing": [],
+    "extra": [
+     {
+      "term": "Fall 2026",
+      "course": "BIO 1111",
+      "reason": "choose-one group CS-g20 the chart fills with an elective or GE slot, or leaves out"
+     },
+     {
+      "term": "Fall 2026",
+      "course": "BIO 1112",
+      "reason": "choose-one group CS-g20 the chart fills with an elective or GE slot, or leaves out"
+     }
+    ]
+   },
+   "shift": {
+    "courses": {
+     "CHEM 1120": 3,
+     "CPE 2300": -2,
+     "CSC 1000": 0,
+     "CSC 1001": -1,
+     "CSC 1001L": -1,
+     "CSC 1024": 0,
+     "CSC 2001": -1,
+     "CSC 2001L": -1,
+     "CSC 2050": -1,
+     "CSC 3001": -2,
+     "CSC 3100": -3,
+     "CSC 3201": -1,
+     "CSC 3300": -1,
+     "CSC 3449": -1,
+     "CSC 4460": -1,
+     "CSC 4553": -3,
+     "MATH 1151": -1,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2031": -1,
+     "PHIL 3323": -2,
+     "STAT 3210": -2,
+     "WGQS 3350": -2
+    },
+    "n": 23,
+    "mean": -1.04,
+    "distribution": {
+     "-3": 2,
+     "-2": 5,
+     "-1": 11,
+     "0": 4,
+     "3": 1
+    },
+    "earlier": 0.783,
+    "same": 0.174,
+    "later": 0.043
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 7,
+    "chart_units": [
+     14,
+     15,
+     13,
+     15,
+     17,
+     17,
+     16,
+     13
+    ],
+    "plan_units": [
+     15,
+     14,
+     14,
+     13,
+     14,
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/CSC/csc-graphics.png",
+   "major": "CS",
+   "concentration": "graphics",
+   "label": "Graphics Concentration",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [],
+   "unparsed_counted_met": [
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "one of the following majors: CPE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "CSC"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "EE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "GENE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "IE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MATE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MFGE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "SE"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 15,
+     "courses": [
+      "MATH 1261",
+      "CSC 1001",
+      "CSC 1001L",
+      "CSC 1000",
+      "CSC 1024",
+      "BIO 1111",
+      "BIO 1112"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 14,
+     "courses": [
+      "MATH 1262",
+      "CSC 2001",
+      "CSC 2001L",
+      "CPE 2300",
+      "MATH 1151"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 14,
+     "courses": [
+      "MATH 2031",
+      "CSC 2050",
+      "CSC 3100",
+      "CSC 3001"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 16,
+     "courses": [
+      "CSC 3449",
+      "CSC 3201",
+      "CSC 4553",
+      "CSC 4710",
+      "STAT 3210"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 14,
+     "courses": [
+      "PHIL 3323",
+      "CSC 3300",
+      "WGQS 3350",
+      "CHEM 1120"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 0,
+     "courses": []
+    },
+    {
+     "label": "Fall 2029",
+     "units": 2,
+     "courses": [
+      "CSC 4460"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 24,
+    "covered": 24,
+    "share": 1.0,
+    "missing": [],
+    "extra": [
+     {
+      "term": "Fall 2026",
+      "course": "BIO 1111",
+      "reason": "choose-one group CS-g20 the chart fills with an elective or GE slot, or leaves out"
+     },
+     {
+      "term": "Fall 2026",
+      "course": "BIO 1112",
+      "reason": "choose-one group CS-g20 the chart fills with an elective or GE slot, or leaves out"
+     }
+    ]
+   },
+   "shift": {
+    "courses": {
+     "CHEM 1120": 3,
+     "CPE 2300": -2,
+     "CSC 1000": 0,
+     "CSC 1001": -1,
+     "CSC 1001L": -1,
+     "CSC 1024": 0,
+     "CSC 2001": -1,
+     "CSC 2001L": -1,
+     "CSC 2050": -1,
+     "CSC 3001": -2,
+     "CSC 3100": -3,
+     "CSC 3201": -1,
+     "CSC 3300": -1,
+     "CSC 3449": -1,
+     "CSC 4460": -1,
+     "CSC 4553": -3,
+     "CSC 4710": -2,
+     "MATH 1151": -1,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2031": -1,
+     "PHIL 3323": -2,
+     "STAT 3210": -2,
+     "WGQS 3350": -3
+    },
+    "n": 24,
+    "mean": -1.12,
+    "distribution": {
+     "-3": 3,
+     "-2": 5,
+     "-1": 11,
+     "0": 4,
+     "3": 1
+    },
+    "earlier": 0.792,
+    "same": 0.167,
+    "later": 0.042
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 7,
+    "chart_units": [
+     14,
+     15,
+     13,
+     15,
+     17,
+     "15-16",
+     15,
+     "15-16"
+    ],
+    "plan_units": [
+     15,
+     14,
+     14,
+     16,
+     14,
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/CSC/csc-security.png",
+   "major": "CS",
+   "concentration": "privacy-and-security",
+   "label": "Privacy and Security Concentration",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [
+    {
+     "term": "Y3 Fall",
+     "slot": "PHIL 3323",
+     "options": 1,
+     "scope": "all options",
+     "problems": [
+      {
+       "course": "PHIL 3323",
+       "check": "standing",
+       "unmet": [
+        "junior standing"
+       ],
+       "clause": "Junior standing or Philosophy major; completion of GE Area 1 with grades of C- or better (GE Area A for the 2020-26 catalogs); completion of GE Area 2 with a grade of C- or better (GE Area B4 for the 2020-26 catalogs); and completion of GE Area 3B (GE Area C2 for the 2020-26 catalogs).",
+       "where": {},
+       "level": "sophomore"
+      }
+     ]
+    }
+   ],
+   "unparsed_counted_met": [
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "one of the following majors: CPE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "CSC"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "EE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "GENE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "IE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MATE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MFGE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "SE"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 15,
+     "courses": [
+      "CSC 1001",
+      "CSC 1001L",
+      "MATH 1261",
+      "CSC 1000",
+      "CSC 1024",
+      "BIO 1111",
+      "BIO 1112"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 14,
+     "courses": [
+      "CSC 2001",
+      "CSC 2001L",
+      "MATH 1262",
+      "CPE 2300",
+      "MATH 1151"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 14,
+     "courses": [
+      "CSC 2050",
+      "MATH 2031",
+      "CSC 3001",
+      "CSC 3100"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 16,
+     "courses": [
+      "CSC 3201",
+      "CSC 3449",
+      "MATH 4911",
+      "CSC 4553",
+      "STAT 3210"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 14,
+     "courses": [
+      "PHIL 3323",
+      "CSC 3300",
+      "WGQS 3350",
+      "CHEM 1120"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 3,
+     "courses": [
+      "CSC 3250"
+     ]
+    },
+    {
+     "label": "Fall 2029",
+     "units": 3,
+     "courses": [
+      "CSC 4260"
+     ]
+    },
+    {
+     "label": "Spring 2030",
+     "units": 3,
+     "courses": [
+      "CSC 4261"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 25,
+    "covered": 25,
+    "share": 1.0,
+    "missing": [],
+    "extra": [
+     {
+      "term": "Fall 2026",
+      "course": "BIO 1111",
+      "reason": "choose-one group CS-g20 the chart fills with an elective or GE slot, or leaves out"
+     },
+     {
+      "term": "Fall 2026",
+      "course": "BIO 1112",
+      "reason": "choose-one group CS-g20 the chart fills with an elective or GE slot, or leaves out"
+     },
+     {
+      "term": "Spring 2028",
+      "course": "MATH 4911",
+      "reason": "choose-one group CS-privacy-and-security-g4 the chart fills with an elective or GE slot, or leaves out"
+     }
+    ]
+   },
+   "shift": {
+    "courses": {
+     "CHEM 1120": 3,
+     "CPE 2300": -2,
+     "CSC 1000": 0,
+     "CSC 1001": -1,
+     "CSC 1001L": -1,
+     "CSC 1024": 0,
+     "CSC 2001": -1,
+     "CSC 2001L": -1,
+     "CSC 2050": -1,
+     "CSC 3001": -2,
+     "CSC 3100": -3,
+     "CSC 3201": -1,
+     "CSC 3250": 0,
+     "CSC 3300": -1,
+     "CSC 3449": -1,
+     "CSC 4260": 0,
+     "CSC 4261": 0,
+     "CSC 4553": -3,
+     "MATH 1151": -1,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2031": -1,
+     "PHIL 3323": 0,
+     "STAT 3210": -2,
+     "WGQS 3350": -3
+    },
+    "n": 25,
+    "mean": -0.88,
+    "distribution": {
+     "-3": 3,
+     "-2": 3,
+     "-1": 10,
+     "0": 8,
+     "3": 1
+    },
+    "earlier": 0.64,
+    "same": 0.32,
+    "later": 0.04
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 8,
+    "chart_units": [
+     14,
+     15,
+     13,
+     15,
+     17,
+     16,
+     15,
+     "14-16"
+    ],
+    "plan_units": [
+     15,
+     14,
+     14,
+     16,
+     14,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/EE/ee-electronics.png",
+   "major": "EE",
+   "concentration": null,
+   "label": "Electronics, Controls, and Communications",
+   "kind": "4-year",
+   "maps": false,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [],
+   "unparsed_counted_met": []
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/EE/ee-general.png",
+   "major": "EE",
+   "concentration": null,
+   "label": "General Curriculum",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [],
+   "unparsed_counted_met": [],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 14,
+     "courses": [
+      "MATH 1261",
+      "PHYS 1141",
+      "CSC 1001",
+      "CSC 1001L",
+      "EE 1111",
+      "EE 1111L"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 15,
+     "courses": [
+      "MATH 1262",
+      "PHYS 1143",
+      "CPE 2300",
+      "CPE 2301",
+      "BIO 2213"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 11,
+     "courses": [
+      "EE 2211",
+      "MATH 2263",
+      "MATH 2341",
+      "EE 2241"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 15,
+     "courses": [
+      "EE 2328",
+      "EE 3306",
+      "EE 2212",
+      "EE 3335",
+      "EE 3306L",
+      "EE 3335L"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 15,
+     "courses": [
+      "EE 3302",
+      "EE 3302L",
+      "EE 3308",
+      "EE 3329",
+      "STAT 3310",
+      "EE 3308L"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 8,
+     "courses": [
+      "EE 4314",
+      "EE 3255",
+      "EE 3255L",
+      "EE 4314L"
+     ]
+    },
+    {
+     "label": "Fall 2029",
+     "units": 3,
+     "courses": [
+      "EE 4461",
+      "EE 4463",
+      "EE 4459"
+     ]
+    },
+    {
+     "label": "Spring 2030",
+     "units": 2,
+     "courses": [
+      "EE 4462",
+      "EE 4464"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 27,
+    "covered": 27,
+    "share": 1.0,
+    "missing": [],
+    "extra": []
+   },
+   "shift": {
+    "courses": {
+     "BIO 2213": -1,
+     "CPE 2300": -1,
+     "CPE 2301": -1,
+     "CSC 1001": -1,
+     "CSC 1001L": -1,
+     "EE 1111": 0,
+     "EE 1111L": 0,
+     "EE 2211": 0,
+     "EE 2212": 0,
+     "EE 2241": 0,
+     "EE 2328": 0,
+     "EE 3255": 0,
+     "EE 3255L": 0,
+     "EE 3302": 0,
+     "EE 3302L": 0,
+     "EE 3306": -1,
+     "EE 3306L": -1,
+     "EE 3308": -1,
+     "EE 3308L": -1,
+     "EE 3329": -1,
+     "EE 3335": -1,
+     "EE 3335L": -1,
+     "EE 4314": -1,
+     "EE 4314L": -1,
+     "EE 4459": 0,
+     "EE 4461": 0,
+     "EE 4462": 0,
+     "EE 4463": 0,
+     "EE 4464": 0,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2263": -1,
+     "MATH 2341": 0,
+     "PHYS 1141": 0,
+     "PHYS 1143": 0,
+     "STAT 3310": -2
+    },
+    "n": 36,
+    "mean": -0.47,
+    "distribution": {
+     "-2": 1,
+     "-1": 15,
+     "0": 20
+    },
+    "earlier": 0.444,
+    "same": 0.556,
+    "later": 0.0
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 8,
+    "chart_units": [
+     16,
+     15,
+     18,
+     16,
+     18,
+     15,
+     14,
+     16
+    ],
+    "plan_units": [
+     14,
+     15,
+     11,
+     15,
+     15,
+     8,
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/EE/ee-power.png",
+   "major": "EE",
+   "concentration": null,
+   "label": "Power",
+   "kind": "4-year",
+   "maps": false,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [],
+   "unparsed_counted_met": []
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/ME/me-energy.png",
+   "major": "ME",
+   "concentration": "energy-resources",
+   "label": "Energy Resources Concentration",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [
+    {
+     "term": "Y2 Fall",
+     "slot": "one of IME 1141 / IME 1142 / IME 1149",
+     "options": 3,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "IME 1149",
+       "check": "offering",
+       "detail": "offered SP; the chart has it in F"
+      }
+     ]
+    }
+   ],
+   "unparsed_counted_met": [
+    {
+     "term": "Y1 Fall",
+     "course": "ME 1125",
+     "text": "Mechanical Engineering major"
+    },
+    {
+     "term": "Y2 Spring",
+     "course": "ME 3236",
+     "text": "Mechanical Engineering major"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 16,
+     "courses": [
+      "MATH 1261",
+      "PHYS 1141",
+      "CHEM 1120",
+      "ME 1148",
+      "IME 1143"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 16,
+     "courses": [
+      "MATH 1262",
+      "MATE 1220",
+      "ME 2240",
+      "ME 2248",
+      "PHYS 1143",
+      "BIO 1111",
+      "ME 1125"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 16,
+     "courses": [
+      "ENGR 2211",
+      "MATH 2263",
+      "MATH 2341",
+      "EE 2115",
+      "EE 2115L",
+      "IME 1141"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 14,
+     "courses": [
+      "ME 2212",
+      "ME 3328",
+      "ME 3302",
+      "ME 3236",
+      "MATE 1215"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 16,
+     "courses": [
+      "ME 3329",
+      "ME 3234",
+      "ME 3341",
+      "ME 3317",
+      "ME 3315"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 8,
+     "courses": [
+      "ME 3343",
+      "ME 4417",
+      "ME 3342"
+     ]
+    },
+    {
+     "label": "Fall 2029",
+     "units": 5,
+     "courses": [
+      "ME 4460",
+      "ME 4440"
+     ]
+    },
+    {
+     "label": "Spring 2030",
+     "units": 2,
+     "courses": [
+      "ME 4461"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 31,
+    "covered": 31,
+    "share": 1.0,
+    "missing": [],
+    "extra": []
+   },
+   "shift": {
+    "courses": {
+     "BIO 1111": -5,
+     "CHEM 1120": 0,
+     "EE 2115": -3,
+     "EE 2115L": -3,
+     "ENGR 2211": 0,
+     "IME 1141": 0,
+     "IME 1143": 0,
+     "MATE 1215": 0,
+     "MATE 1220": -2,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2263": 0,
+     "MATH 2341": -1,
+     "ME 1125": 1,
+     "ME 1148": 0,
+     "ME 2212": 0,
+     "ME 2240": -1,
+     "ME 2248": 0,
+     "ME 3234": 0,
+     "ME 3236": 0,
+     "ME 3302": -1,
+     "ME 3315": -1,
+     "ME 3317": -2,
+     "ME 3328": -1,
+     "ME 3329": -1,
+     "ME 3341": 0,
+     "ME 3342": 1,
+     "ME 3343": 0,
+     "ME 4417": -2,
+     "ME 4440": -1,
+     "ME 4460": 0,
+     "ME 4461": 0,
+     "PHYS 1141": -1,
+     "PHYS 1143": -1
+    },
+    "n": 34,
+    "mean": -0.71,
+    "distribution": {
+     "-5": 1,
+     "-3": 2,
+     "-2": 3,
+     "-1": 9,
+     "0": 17,
+     "1": 2
+    },
+    "earlier": 0.441,
+    "same": 0.5,
+    "later": 0.059
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 8,
+    "chart_units": [
+     16,
+     15,
+     16,
+     16,
+     17,
+     17,
+     "15-17",
+     "14-17"
+    ],
+    "plan_units": [
+     16,
+     16,
+     16,
+     14,
+     16,
+     8,
+     5,
+     2
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/ME/me-general.png",
+   "major": "ME",
+   "concentration": null,
+   "label": "General Concentration",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [],
+   "unparsed_counted_met": [
+    {
+     "term": "Y1 Fall",
+     "course": "ME 1125",
+     "text": "Mechanical Engineering major"
+    },
+    {
+     "term": "Y3 Fall",
+     "course": "ME 3236",
+     "text": "Mechanical Engineering major"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 16,
+     "courses": [
+      "MATH 1261",
+      "PHYS 1141",
+      "CHEM 1120",
+      "ME 1148",
+      "IME 1143"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 16,
+     "courses": [
+      "MATH 1262",
+      "MATE 1220",
+      "ME 2240",
+      "ME 2248",
+      "PHYS 1143",
+      "BIO 1111",
+      "ME 1125"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 16,
+     "courses": [
+      "ENGR 2211",
+      "MATH 2341",
+      "MATH 2263",
+      "EE 2115",
+      "EE 2115L",
+      "IME 1141"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 14,
+     "courses": [
+      "ME 2212",
+      "ME 3328",
+      "ME 3302",
+      "ME 3236",
+      "MATE 1215"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 14,
+     "courses": [
+      "ME 3329",
+      "ME 3234",
+      "ME 3341",
+      "ME 3317",
+      "ME 3342"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 7,
+     "courses": [
+      "ME 3343",
+      "ME 4417"
+     ]
+    },
+    {
+     "label": "Fall 2029",
+     "units": 5,
+     "courses": [
+      "ME 4460",
+      "ME 4440"
+     ]
+    },
+    {
+     "label": "Spring 2030",
+     "units": 2,
+     "courses": [
+      "ME 4461"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 30,
+    "covered": 30,
+    "share": 1.0,
+    "missing": [],
+    "extra": []
+   },
+   "shift": {
+    "courses": {
+     "BIO 1111": -4,
+     "CHEM 1120": 0,
+     "EE 2115": -1,
+     "EE 2115L": -1,
+     "ENGR 2211": 0,
+     "IME 1141": 1,
+     "IME 1143": 0,
+     "MATE 1215": 0,
+     "MATE 1220": -2,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2263": 0,
+     "MATH 2341": -1,
+     "ME 1125": 1,
+     "ME 1148": 0,
+     "ME 2212": 0,
+     "ME 2240": -1,
+     "ME 2248": -1,
+     "ME 3234": 0,
+     "ME 3236": -1,
+     "ME 3302": -1,
+     "ME 3317": -1,
+     "ME 3328": -1,
+     "ME 3329": -1,
+     "ME 3341": -1,
+     "ME 3342": -1,
+     "ME 3343": -1,
+     "ME 4417": -2,
+     "ME 4440": -1,
+     "ME 4460": 0,
+     "ME 4461": 0,
+     "PHYS 1141": -1,
+     "PHYS 1143": -1
+    },
+    "n": 33,
+    "mean": -0.67,
+    "distribution": {
+     "-4": 1,
+     "-2": 2,
+     "-1": 16,
+     "0": 12,
+     "1": 2
+    },
+    "earlier": 0.576,
+    "same": 0.364,
+    "later": 0.061
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 8,
+    "chart_units": [
+     16,
+     15,
+     16,
+     17,
+     16,
+     17,
+     15,
+     17
+    ],
+    "plan_units": [
+     16,
+     16,
+     16,
+     14,
+     14,
+     7,
+     5,
+     2
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/ME/me-manufacturing.png",
+   "major": "ME",
+   "concentration": "manufacturing",
+   "label": "Manufacturing Concentration",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [],
+   "unparsed_counted_met": [
+    {
+     "term": "Y1 Fall",
+     "course": "ME 1125",
+     "text": "Mechanical Engineering major"
+    },
+    {
+     "term": "Y3 Fall",
+     "course": "ME 3236",
+     "text": "Mechanical Engineering major"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 16,
+     "courses": [
+      "MATH 1261",
+      "PHYS 1141",
+      "CHEM 1120",
+      "ME 1148",
+      "IME 1143"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 15,
+     "courses": [
+      "MATH 1262",
+      "MATE 1220",
+      "ME 2240",
+      "ME 2248",
+      "PHYS 1143",
+      "IME 1141",
+      "MATE 1215",
+      "ME 1125"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 15,
+     "courses": [
+      "ENGR 2211",
+      "MATH 2341",
+      "MATH 2263",
+      "EE 2115",
+      "EE 2115L"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 16,
+     "courses": [
+      "ME 2212",
+      "ME 3328",
+      "ME 3302",
+      "ME 3236",
+      "BIO 1111"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 14,
+     "courses": [
+      "ME 3329",
+      "ME 3234",
+      "ME 3341",
+      "ME 3317",
+      "ME 3342"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 15,
+     "courses": [
+      "ME 3343",
+      "ME 4417",
+      "IME 3327",
+      "IME 3330"
+     ]
+    },
+    {
+     "label": "Fall 2029",
+     "units": 5,
+     "courses": [
+      "ME 4460",
+      "ME 4440"
+     ]
+    },
+    {
+     "label": "Spring 2030",
+     "units": 2,
+     "courses": [
+      "ME 4461"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 32,
+    "covered": 32,
+    "share": 1.0,
+    "missing": [],
+    "extra": []
+   },
+   "shift": {
+    "courses": {
+     "BIO 1111": -2,
+     "CHEM 1120": 0,
+     "EE 2115": -1,
+     "EE 2115L": -1,
+     "ENGR 2211": 0,
+     "IME 1141": 0,
+     "IME 1143": 0,
+     "IME 3327": -1,
+     "IME 3330": -2,
+     "MATE 1215": -2,
+     "MATE 1220": -2,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2263": 0,
+     "MATH 2341": -1,
+     "ME 1125": 1,
+     "ME 1148": 0,
+     "ME 2212": 0,
+     "ME 2240": -1,
+     "ME 2248": -1,
+     "ME 3234": 0,
+     "ME 3236": -1,
+     "ME 3302": -1,
+     "ME 3317": -1,
+     "ME 3328": -1,
+     "ME 3329": -1,
+     "ME 3341": -1,
+     "ME 3342": -1,
+     "ME 3343": -1,
+     "ME 4417": -1,
+     "ME 4440": -1,
+     "ME 4460": 0,
+     "ME 4461": 0,
+     "PHYS 1141": -1,
+     "PHYS 1143": -1
+    },
+    "n": 35,
+    "mean": -0.71,
+    "distribution": {
+     "-2": 4,
+     "-1": 18,
+     "0": 12,
+     "1": 1
+    },
+    "earlier": 0.629,
+    "same": 0.343,
+    "later": 0.029
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 8,
+    "chart_units": [
+     16,
+     15,
+     16,
+     17,
+     16,
+     17,
+     16,
+     "15-16"
+    ],
+    "plan_units": [
+     16,
+     15,
+     15,
+     16,
+     14,
+     15,
+     5,
+     2
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/ME/me-mechatronics.png",
+   "major": "ME",
+   "concentration": "mechatronics",
+   "label": "Mechatronics Concentration",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [],
+   "unparsed_counted_met": [
+    {
+     "term": "Y1 Fall",
+     "course": "ME 1125",
+     "text": "Mechanical Engineering major"
+    },
+    {
+     "term": "Y3 Fall",
+     "course": "ME 3236",
+     "text": "Mechanical Engineering major"
+    },
+    {
+     "term": "Y4 Fall",
+     "course": "ME 4305",
+     "text": "ME 3329 (can be taken concurrently)"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 16,
+     "courses": [
+      "MATH 1261",
+      "PHYS 1141",
+      "CHEM 1120",
+      "ME 1148",
+      "IME 1143"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 16,
+     "courses": [
+      "MATH 1262",
+      "MATE 1220",
+      "ME 2240",
+      "ME 2248",
+      "PHYS 1143",
+      "BIO 1111",
+      "ME 1125"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 16,
+     "courses": [
+      "ENGR 2211",
+      "MATH 2341",
+      "MATH 2263",
+      "EE 2115",
+      "EE 2115L",
+      "IME 1141"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 15,
+     "courses": [
+      "ME 2212",
+      "ME 3328",
+      "ME 3302",
+      "ME 3305",
+      "MATE 1215"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 15,
+     "courses": [
+      "ME 3329",
+      "ME 3234",
+      "ME 3341",
+      "ME 3319",
+      "ME 3313"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 6,
+     "courses": [
+      "ME 4305",
+      "ME 3236"
+     ]
+    },
+    {
+     "label": "Fall 2029",
+     "units": 10,
+     "courses": [
+      "ME 4460",
+      "ME 3343",
+      "ME 4419",
+      "ME 3342"
+     ]
+    },
+    {
+     "label": "Spring 2030",
+     "units": 5,
+     "courses": [
+      "ME 4461",
+      "ME 4440"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 32,
+    "covered": 32,
+    "share": 1.0,
+    "missing": [],
+    "extra": [
+     {
+      "term": "Fall 2028",
+      "course": "ME 3313",
+      "reason": "choose-one group ME-mechatronics-g6 the chart fills with an elective or GE slot, or leaves out"
+     }
+    ]
+   },
+   "shift": {
+    "courses": {
+     "BIO 1111": -5,
+     "CHEM 1120": 0,
+     "EE 2115": -1,
+     "EE 2115L": -1,
+     "ENGR 2211": 0,
+     "IME 1141": 1,
+     "IME 1143": 0,
+     "MATE 1215": 0,
+     "MATE 1220": -2,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2263": 0,
+     "MATH 2341": -1,
+     "ME 1125": 1,
+     "ME 1148": 0,
+     "ME 2212": 0,
+     "ME 2240": -1,
+     "ME 2248": -1,
+     "ME 3234": -1,
+     "ME 3236": 1,
+     "ME 3302": -1,
+     "ME 3305": -2,
+     "ME 3319": 0,
+     "ME 3328": -1,
+     "ME 3329": -1,
+     "ME 3341": -1,
+     "ME 3342": 1,
+     "ME 3343": 0,
+     "ME 4305": -1,
+     "ME 4419": -1,
+     "ME 4440": 0,
+     "ME 4460": 0,
+     "ME 4461": 0,
+     "PHYS 1141": -1,
+     "PHYS 1143": -1
+    },
+    "n": 35,
+    "mean": -0.54,
+    "distribution": {
+     "-5": 1,
+     "-2": 2,
+     "-1": 14,
+     "0": 14,
+     "1": 4
+    },
+    "earlier": 0.486,
+    "same": 0.4,
+    "later": 0.114
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 8,
+    "chart_units": [
+     16,
+     15,
+     16,
+     17,
+     17,
+     17,
+     15,
+     "16-17"
+    ],
+    "plan_units": [
+     16,
+     16,
+     16,
+     15,
+     15,
+     6,
+     10,
+     5
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/ME/me-sustainable.png",
+   "major": "ME",
+   "concentration": "sustainable-technology-for-the-built-environment-hvac-r",
+   "label": "Sustainable Technology for the Built Environment (HVAC&R) Concentration",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [
+    {
+     "term": "Y2 Fall",
+     "slot": "one of IME 1141 / IME 1142 / IME 1149",
+     "options": 3,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "IME 1149",
+       "check": "offering",
+       "detail": "offered SP; the chart has it in F"
+      }
+     ]
+    }
+   ],
+   "unparsed_counted_met": [
+    {
+     "term": "Y1 Fall",
+     "course": "ME 1125",
+     "text": "Mechanical Engineering major"
+    },
+    {
+     "term": "Y2 Spring",
+     "course": "ME 3236",
+     "text": "Mechanical Engineering major"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 16,
+     "courses": [
+      "MATH 1261",
+      "PHYS 1141",
+      "ME 2240",
+      "CHEM 1120",
+      "BIO 1111"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 16,
+     "courses": [
+      "MATH 1262",
+      "ME 3236",
+      "MATE 1220",
+      "ME 1148",
+      "IME 1143",
+      "ME 3355"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 16,
+     "courses": [
+      "ENGR 2211",
+      "MATH 2263",
+      "MATH 2341",
+      "ME 2248",
+      "PHYS 1143"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 16,
+     "courses": [
+      "ME 2212",
+      "ME 3302",
+      "EE 2115",
+      "EE 2115L",
+      "ME 3328",
+      "ME 1125",
+      "IME 1141"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 16,
+     "courses": [
+      "ME 3341",
+      "ME 3317",
+      "ME 4457",
+      "ME 3329",
+      "ME 3234"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 12,
+     "courses": [
+      "ME 3343",
+      "ME 4417",
+      "ME 4455",
+      "ME 3342",
+      "MATE 1215"
+     ]
+    },
+    {
+     "label": "Fall 2029",
+     "units": 8,
+     "courses": [
+      "ME 4465",
+      "ME 4456",
+      "ME 4440"
+     ]
+    },
+    {
+     "label": "Spring 2030",
+     "units": 2,
+     "courses": [
+      "ME 4466"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 34,
+    "covered": 34,
+    "share": 1.0,
+    "missing": [],
+    "extra": []
+   },
+   "shift": {
+    "courses": {
+     "BIO 1111": -6,
+     "CHEM 1120": 0,
+     "EE 2115": -2,
+     "EE 2115L": -2,
+     "ENGR 2211": 0,
+     "IME 1141": 1,
+     "IME 1143": 1,
+     "MATE 1215": 2,
+     "MATE 1220": -2,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2263": 0,
+     "MATH 2341": -1,
+     "ME 1125": 3,
+     "ME 1148": 1,
+     "ME 2212": 0,
+     "ME 2240": -2,
+     "ME 2248": 1,
+     "ME 3234": 0,
+     "ME 3236": -2,
+     "ME 3302": -1,
+     "ME 3317": -2,
+     "ME 3328": -1,
+     "ME 3329": -1,
+     "ME 3341": 0,
+     "ME 3342": 1,
+     "ME 3343": 0,
+     "ME 3355": -4,
+     "ME 4417": -2,
+     "ME 4440": -1,
+     "ME 4455": -2,
+     "ME 4456": 0,
+     "ME 4457": -2,
+     "ME 4465": 0,
+     "ME 4466": 0,
+     "PHYS 1141": -1,
+     "PHYS 1143": 0
+    },
+    "n": 37,
+    "mean": -0.65,
+    "distribution": {
+     "-6": 1,
+     "-4": 1,
+     "-2": 9,
+     "-1": 6,
+     "0": 13,
+     "1": 5,
+     "2": 1,
+     "3": 1
+    },
+    "earlier": 0.459,
+    "same": 0.351,
+    "later": 0.189
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 8,
+    "chart_units": [
+     16,
+     16,
+     16,
+     16,
+     17,
+     17,
+     15,
+     17
+    ],
+    "plan_units": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     12,
+     8,
+     2
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/4-Year/SE/se-general.png",
+   "major": "SE",
+   "concentration": null,
+   "label": "General Curriculum",
+   "kind": "4-year",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [],
+   "panel_picks": [],
+   "reverse": [],
+   "unparsed_counted_met": [
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "one of the following majors: CPE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "CSC"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "EE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "GENE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "IE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MATE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "MFGE"
+    },
+    {
+     "term": "Y3 Spring",
+     "course": "STAT 3210",
+     "text": "SE"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 15,
+     "courses": [
+      "CSC 1001",
+      "CSC 1001L",
+      "MATH 1261",
+      "CSC 1000",
+      "CSC 1024",
+      "BIO 1111",
+      "BIO 1112"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 14,
+     "courses": [
+      "CSC 2001",
+      "CSC 2001L",
+      "MATH 1262",
+      "MATH 1151",
+      "STAT 3210"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 14,
+     "courses": [
+      "CSC 3100",
+      "MATH 2031",
+      "CSC 2050",
+      "CSC 3001"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 15,
+     "courses": [
+      "CSC 3449",
+      "CSC 3201",
+      "CSC 3660",
+      "COMS 2217",
+      "PSY 2201"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 14,
+     "courses": [
+      "CSC 3300",
+      "WGQS 3350",
+      "PHIL 3323",
+      "CHEM 1120"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "units": 0,
+     "courses": []
+    },
+    {
+     "label": "Fall 2029",
+     "units": 4,
+     "courses": [
+      "CSC 4160"
+     ]
+    },
+    {
+     "label": "Spring 2030",
+     "units": 4,
+     "courses": [
+      "CSC 4161"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 25,
+    "covered": 25,
+    "share": 1.0,
+    "missing": [],
+    "extra": [
+     {
+      "term": "Fall 2026",
+      "course": "BIO 1111",
+      "reason": "choose-one group SE-g24 the chart fills with an elective or GE slot, or leaves out"
+     },
+     {
+      "term": "Fall 2026",
+      "course": "BIO 1112",
+      "reason": "choose-one group SE-g24 the chart fills with an elective or GE slot, or leaves out"
+     }
+    ]
+   },
+   "shift": {
+    "courses": {
+     "CHEM 1120": 3,
+     "COMS 2217": 0,
+     "CSC 1000": 0,
+     "CSC 1001": -1,
+     "CSC 1001L": -1,
+     "CSC 1024": 0,
+     "CSC 2001": -1,
+     "CSC 2001L": -1,
+     "CSC 2050": -1,
+     "CSC 3001": -2,
+     "CSC 3100": -2,
+     "CSC 3201": -2,
+     "CSC 3300": -2,
+     "CSC 3449": -2,
+     "CSC 3660": -1,
+     "CSC 4160": 0,
+     "CSC 4161": 0,
+     "MATH 1151": -1,
+     "MATH 1261": 0,
+     "MATH 1262": 0,
+     "MATH 2031": -1,
+     "PHIL 3323": -2,
+     "PSY 2201": 1,
+     "STAT 3210": -4,
+     "WGQS 3350": -3
+    },
+    "n": 25,
+    "mean": -0.92,
+    "distribution": {
+     "-4": 1,
+     "-3": 1,
+     "-2": 6,
+     "-1": 8,
+     "0": 7,
+     "1": 1,
+     "3": 1
+    },
+    "earlier": 0.64,
+    "same": 0.28,
+    "later": 0.08
+   },
+   "terms": {
+    "chart": 8,
+    "plan": 8,
+    "chart_units": [
+     14,
+     15,
+     13,
+     "15-16",
+     "16-18",
+     "13-14",
+     16,
+     "14-18"
+    ],
+    "plan_units": [
+     15,
+     14,
+     14,
+     15,
+     14,
+     0,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/transfer/CPE/cpe-general.png",
+   "major": "CPE",
+   "concentration": null,
+   "label": "General Curriculum",
+   "kind": "transfer",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: These flowcharts are an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [
+    "CSC 1024",
+    "CSC 1001",
+    "CSC 1001L",
+    "CSC 2001",
+    "CSC 2001L",
+    "EE 2211",
+    "EE 2241",
+    "MATH 1261",
+    "MATH 1262",
+    "MATH 2031",
+    "PHYS 1141",
+    "PHYS 1143",
+    "MATH 2341",
+    "BIO 1111"
+   ],
+   "panel_picks": [
+    {
+     "slot": "Choose one from",
+     "options": [
+      "MATH 1151",
+      "MATH 2341"
+     ],
+     "picked": "MATH 2341",
+     "reason": "needed by EE 2328"
+    },
+    {
+     "slot": "Choose one from",
+     "options": [
+      "BIO 1111",
+      "BIO 2213",
+      "BOT 1121",
+      "MCRO 2221"
+     ],
+     "picked": "BIO 1111",
+     "reason": "none implied: first option"
+    }
+   ],
+   "reverse": [
+    {
+     "term": "Y1 Fall",
+     "slot": "one of STAT 3210 / STAT 3310",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "STAT 3310",
+       "check": "prerequisite",
+       "unmet": [
+        "one of: MATH 1265 | MATH 2263"
+       ],
+       "clause": "Junior standing; completion of GE Area 1 with grades of C- or better (GE Area A for the 2020-26 catalogs); completion of GE Area 2 with a grade of C- or better (GE Area B4 for the 2020-26 catalogs); and MATH 241, MATH 1265, or MATH 2263.",
+       "where": {
+        "MATH 1265": "not on the chart",
+        "MATH 2263": "not on the chart"
+       },
+       "level": "junior"
+      },
+      {
+       "course": "STAT 3310",
+       "check": "corequisite",
+       "unmet": [
+        "EE 2328"
+       ],
+       "clause": "EE 2328.",
+       "where": {
+        "EE 2328": "later term"
+       }
+      }
+     ]
+    },
+    {
+     "term": "Y2 Fall",
+     "slot": "CPE 4460",
+     "options": 1,
+     "scope": "all options",
+     "problems": [
+      {
+       "course": "CPE 4460",
+       "check": "standing",
+       "unmet": [
+        "senior standing"
+       ],
+       "clause": "Senior standing; and one of the following: CPE 316, CPE 3160, CPE 333, CPE 3300, CPE/CSC 321, or CPE/CSC 3201.",
+       "where": {},
+       "level": "junior"
+      }
+     ]
+    },
+    {
+     "term": "Y2 Fall",
+     "slot": "one of WGQS 3350 / WGQS 3351",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "WGQS 3351",
+       "check": "offering",
+       "detail": "offered SP; the chart has it in F"
+      }
+     ]
+    }
+   ],
+   "unparsed_counted_met": [
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "one of the following majors: CPE"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "CSC"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "EE"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "GENE"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "IE"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "MATE"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "MFGE"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "SE"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 16,
+     "courses": [
+      "CSC 2050",
+      "CPE 2300",
+      "CPE 2301",
+      "CSC 1000",
+      "EE 3306",
+      "EE 3306L",
+      "WGQS 3350"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 16,
+     "courses": [
+      "CPE 3160",
+      "CPE 3300",
+      "CSC 3201",
+      "CPE 4464",
+      "CSC 4553"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 9,
+     "courses": [
+      "CPE 4460",
+      "PHIL 3323",
+      "STAT 3210"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 3,
+     "courses": [
+      "CPE 4461"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 15,
+    "covered": 15,
+    "share": 1.0,
+    "missing": [],
+    "extra": []
+   },
+   "shift": {
+    "courses": {
+     "CPE 2300": 0,
+     "CPE 2301": 0,
+     "CPE 3160": 0,
+     "CPE 3300": 0,
+     "CPE 4460": 0,
+     "CPE 4461": 0,
+     "CPE 4464": -2,
+     "CSC 1000": 0,
+     "CSC 2050": 0,
+     "CSC 3201": 0,
+     "CSC 4553": -1,
+     "EE 3306": -1,
+     "EE 3306L": -1,
+     "PHIL 3323": 2,
+     "STAT 3210": 2,
+     "WGQS 3350": -2
+    },
+    "n": 16,
+    "mean": -0.19,
+    "distribution": {
+     "-2": 2,
+     "-1": 3,
+     "0": 9,
+     "2": 2
+    },
+    "earlier": 0.312,
+    "same": 0.562,
+    "later": 0.125
+   },
+   "terms": {
+    "chart": 4,
+    "plan": 4,
+    "chart_units": [
+     14,
+     14,
+     18,
+     16
+    ],
+    "plan_units": [
+     16,
+     16,
+     9,
+     3
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/transfer/CSC/csc-general.png",
+   "major": "CS",
+   "concentration": null,
+   "label": "General Concentration",
+   "kind": "transfer",
+   "maps": true,
+   "heading": "THIS IS AN EXAMPLE",
+   "note": "Please Note: These flowcharts are an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate.",
+   "panel_courses": [
+    "CSC 1001",
+    "CSC 1001L",
+    "CSC 2001",
+    "CSC 2001L",
+    "CPE 2300",
+    "MATH 1151",
+    "CSC 1024",
+    "CHEM 1120",
+    "MATH 1261",
+    "MATH 1262"
+   ],
+   "panel_picks": [
+    {
+     "slot": "Introduction to Computing: CSC 1024 (2) Credit+ -or- Technical Elective (2)+",
+     "options": [
+      "CSC 1024",
+      "Technical Elective"
+     ],
+     "picked": "CSC 1024",
+     "reason": "none implied: first option"
+    },
+    {
+     "slot": "Choose one",
+     "options": [
+      "CHEM 1120",
+      "PHYS 1141"
+     ],
+     "picked": "CHEM 1120",
+     "reason": "none implied: first option"
+    },
+    {
+     "slot": "Calculus I -or- Calculus for Data Science I",
+     "options": [
+      "MATH 1261",
+      "MATH 1264"
+     ],
+     "picked": "MATH 1261",
+     "reason": "needed by MATH 1151"
+    },
+    {
+     "slot": "Calculus II -or- Calculus for Data Science II",
+     "options": [
+      "MATH 1262",
+      "MATH 1265"
+     ],
+     "picked": "MATH 1262",
+     "reason": "needed by MATH 2031"
+    }
+   ],
+   "reverse": [
+    {
+     "term": "Y2 Fall",
+     "slot": "one of WGQS 3350 / WGQS 3351",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "WGQS 3351",
+       "check": "offering",
+       "detail": "offered SP; the chart has it in F"
+      }
+     ]
+    }
+   ],
+   "unparsed_counted_met": [
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "one of the following majors: CPE"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "CSC"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "EE"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "GENE"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "IE"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "MATE"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "MFGE"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "SE"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 14,
+     "courses": [
+      "MATH 2031",
+      "CSC 2050",
+      "CSC 3100",
+      "PHIL 3323",
+      "CSC 1000"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 14,
+     "courses": [
+      "CSC 3449",
+      "CSC 3201",
+      "CSC 4553",
+      "BIO 1111",
+      "BIO 1112"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 16,
+     "courses": [
+      "CSC 3300",
+      "CSC 4460",
+      "CSC 3001",
+      "WGQS 3350",
+      "STAT 3210"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 13,
+    "covered": 12,
+    "share": 0.923,
+    "missing": [
+     {
+      "term": "Y1 Fall",
+      "slot": "CSC 3000",
+      "reason": "transfer course standing in for ours ([Fulfills CSC 1000]**)"
+     }
+    ],
+    "extra": [
+     {
+      "term": "Fall 2026",
+      "course": "CSC 1000",
+      "reason": "required course in our data (CS-g0), not on the chart"
+     },
+     {
+      "term": "Spring 2027",
+      "course": "BIO 1111",
+      "reason": "choose-one group CS-g20 the chart fills with an elective or GE slot, or leaves out"
+     },
+     {
+      "term": "Spring 2027",
+      "course": "BIO 1112",
+      "reason": "choose-one group CS-g20 the chart fills with an elective or GE slot, or leaves out"
+     }
+    ]
+   },
+   "shift": {
+    "courses": {
+     "CSC 2050": 0,
+     "CSC 3001": 1,
+     "CSC 3100": -1,
+     "CSC 3201": 0,
+     "CSC 3300": 0,
+     "CSC 3449": 0,
+     "CSC 4460": -1,
+     "CSC 4553": -1,
+     "MATH 2031": 0,
+     "PHIL 3323": 0,
+     "STAT 3210": 2,
+     "WGQS 3350": 0
+    },
+    "n": 12,
+    "mean": 0.0,
+    "distribution": {
+     "-1": 3,
+     "0": 7,
+     "1": 1,
+     "2": 1
+    },
+    "earlier": 0.25,
+    "same": 0.583,
+    "later": 0.167
+   },
+   "terms": {
+    "chart": 4,
+    "plan": 3,
+    "chart_units": [
+     16,
+     17,
+     17,
+     16
+    ],
+    "plan_units": [
+     14,
+     14,
+     16
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/transfer/EE/ee-general.png",
+   "major": "EE",
+   "concentration": null,
+   "label": "General Curriculum",
+   "kind": "transfer",
+   "maps": true,
+   "heading": "THIS IS AN EXAMPLE",
+   "note": "Please Note: These flowcharts are an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [
+    "EE 1111",
+    "EE 1111L",
+    "CSC 1001",
+    "CSC 1001L",
+    "EE 2211",
+    "EE 2241",
+    "BIO 2213",
+    "MATH 1261",
+    "MATH 1262",
+    "MATH 2263",
+    "MATH 2341",
+    "PHYS 1141",
+    "PHYS 1143"
+   ],
+   "panel_picks": [],
+   "reverse": [],
+   "unparsed_counted_met": [],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 15,
+     "courses": [
+      "EE 2328",
+      "EE 3306",
+      "CPE 2300",
+      "CPE 2301",
+      "EE 2212",
+      "EE 3306L"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 16,
+     "courses": [
+      "EE 3302",
+      "EE 3302L",
+      "EE 3335",
+      "EE 3255",
+      "EE 3308",
+      "EE 3255L",
+      "EE 3308L",
+      "EE 3335L"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 14,
+     "courses": [
+      "EE 4461",
+      "EE 4463",
+      "EE 3329",
+      "EE 4459",
+      "EE 4314",
+      "STAT 3310",
+      "EE 4314L"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 2,
+     "courses": [
+      "EE 4462",
+      "EE 4464"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 17,
+    "covered": 17,
+    "share": 1.0,
+    "missing": [],
+    "extra": []
+   },
+   "shift": {
+    "courses": {
+     "CPE 2300": 0,
+     "CPE 2301": 0,
+     "EE 2212": 0,
+     "EE 2328": 0,
+     "EE 3255": -1,
+     "EE 3255L": -1,
+     "EE 3302": 0,
+     "EE 3302L": 0,
+     "EE 3306": 0,
+     "EE 3306L": 0,
+     "EE 3308": 0,
+     "EE 3308L": 0,
+     "EE 3329": 1,
+     "EE 3335": 0,
+     "EE 3335L": 0,
+     "EE 4314": 0,
+     "EE 4314L": 0,
+     "EE 4459": 0,
+     "EE 4461": 0,
+     "EE 4462": 0,
+     "EE 4463": 0,
+     "EE 4464": 0,
+     "STAT 3310": 0
+    },
+    "n": 23,
+    "mean": -0.04,
+    "distribution": {
+     "-1": 2,
+     "0": 20,
+     "1": 1
+    },
+    "earlier": 0.087,
+    "same": 0.87,
+    "later": 0.043
+   },
+   "terms": {
+    "chart": 4,
+    "plan": 4,
+    "chart_units": [
+     15,
+     19,
+     18,
+     16
+    ],
+    "plan_units": [
+     15,
+     16,
+     14,
+     2
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/transfer/ME/me-general2year.png",
+   "major": "ME",
+   "concentration": null,
+   "label": "General Concentration",
+   "kind": "transfer",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: These flowcharts are an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [
+    "ME 1148",
+    "ME 2240",
+    "CHEM 1120",
+    "EE 2115",
+    "EE 2115L",
+    "ENGR 2211",
+    "MATE 1220",
+    "MATE 1215",
+    "MATH 1261",
+    "MATH 1262",
+    "MATH 2263",
+    "MATH 2341",
+    "PHYS 1141",
+    "PHYS 1143",
+    "BIO 1111"
+   ],
+   "panel_picks": [
+    {
+     "slot": "Choose One",
+     "options": [
+      "BIO 1111",
+      "BIO 2213",
+      "BIO 2215",
+      "BIO 2217"
+     ],
+     "picked": "BIO 1111",
+     "reason": "none implied: first option"
+    }
+   ],
+   "reverse": [],
+   "unparsed_counted_met": [
+    {
+     "term": "Y1 Fall",
+     "course": "ME 2225",
+     "text": "Mechanical Engineering major"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "ME 3236",
+     "text": "Mechanical Engineering major"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 16,
+     "courses": [
+      "ME 3328",
+      "ME 2212",
+      "ME 3236",
+      "IME 1143",
+      "ME 3234",
+      "ME 1125"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 16,
+     "courses": [
+      "ME 3329",
+      "ME 2248",
+      "ME 3341",
+      "ME 3317",
+      "ME 3302",
+      "ME 3342",
+      "IME 1141"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 9,
+     "courses": [
+      "ME 3343",
+      "ME 4460",
+      "ME 4417"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 5,
+     "courses": [
+      "ME 4440",
+      "ME 4461"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 17,
+    "covered": 16,
+    "share": 0.941,
+    "missing": [
+     {
+      "term": "Y1 Fall",
+      "slot": "ME 2225",
+      "reason": "transfer course standing in for ours ([Fulfills ME 1125])"
+     }
+    ],
+    "extra": [
+     {
+      "term": "Fall 2026",
+      "course": "ME 1125",
+      "reason": "required course in our data (ME-g0), not on the chart"
+     }
+    ]
+   },
+   "shift": {
+    "courses": {
+     "IME 1141": -2,
+     "IME 1143": 0,
+     "ME 2212": 0,
+     "ME 2248": 1,
+     "ME 3234": -1,
+     "ME 3236": 0,
+     "ME 3302": 0,
+     "ME 3317": -1,
+     "ME 3328": 0,
+     "ME 3329": 0,
+     "ME 3341": 0,
+     "ME 3342": 0,
+     "ME 3343": 0,
+     "ME 4417": -1,
+     "ME 4440": 0,
+     "ME 4460": 0,
+     "ME 4461": 0
+    },
+    "n": 17,
+    "mean": -0.24,
+    "distribution": {
+     "-2": 1,
+     "-1": 3,
+     "0": 12,
+     "1": 1
+    },
+    "earlier": 0.235,
+    "same": 0.706,
+    "later": 0.059
+   },
+   "terms": {
+    "chart": 4,
+    "plan": 4,
+    "chart_units": [
+     14,
+     16,
+     16,
+     15
+    ],
+    "plan_units": [
+     16,
+     16,
+     9,
+     5
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/transfer/ME/me-general2year1sem.png",
+   "major": "ME",
+   "concentration": null,
+   "label": "General Concentration",
+   "kind": "transfer",
+   "maps": true,
+   "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+   "note": "Please Note: These flowcharts are an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+   "panel_courses": [
+    "ME 1148",
+    "ME 2240",
+    "CHEM 1120",
+    "EE 2115",
+    "EE 2115L",
+    "MATE 1220",
+    "MATE 1215",
+    "MATH 1261",
+    "MATH 1262",
+    "MATH 2263",
+    "MATH 2341",
+    "ME 2210",
+    "PHYS 1141",
+    "PHYS 1143",
+    "BIO 1111"
+   ],
+   "panel_picks": [
+    {
+     "slot": "Choose One",
+     "options": [
+      "BIO 1111",
+      "BIO 2213",
+      "BIO 2215",
+      "BIO 2217"
+     ],
+     "picked": "BIO 1111",
+     "reason": "none implied: first option"
+    }
+   ],
+   "reverse": [
+    {
+     "term": "Y1 Spring",
+     "slot": "ME 3302",
+     "options": 1,
+     "scope": "all options",
+     "problems": [
+      {
+       "course": "ME 3302",
+       "check": "prerequisite",
+       "unmet": [
+        "one of: ME 211 | ENGR 2211"
+       ],
+       "clause": "CHEM 124 or CHEM 1120; ME 211 and CE 204 or ME 2204 and ME 2210, or ENGR 2211; and MATH 241 or MATH 2263.",
+       "where": {
+        "ME 211": "not on the chart",
+        "ENGR 2211": "not on the chart"
+       },
+       "level": "junior"
+      }
+     ]
+    },
+    {
+     "term": "Y3 Fall",
+     "slot": "one of IME 1141 / IME 1142 / IME 1149",
+     "options": 3,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "IME 1149",
+       "check": "offering",
+       "detail": "offered SP; the chart has it in F"
+      }
+     ]
+    }
+   ],
+   "unparsed_counted_met": [
+    {
+     "term": "Y1 Fall",
+     "course": "ME 2225",
+     "text": "Mechanical Engineering major"
+    },
+    {
+     "term": "Y1 Spring",
+     "course": "ME 3236",
+     "text": "Mechanical Engineering major"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 16,
+     "courses": [
+      "ENGR 2211",
+      "ME 2212",
+      "ME 3236",
+      "IME 1143",
+      "ME 3234",
+      "ME 1125"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 16,
+     "courses": [
+      "ME 3328",
+      "ME 3302",
+      "ME 3341",
+      "ME 3317",
+      "ME 3342",
+      "ME 2248"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 11,
+     "courses": [
+      "ME 3329",
+      "ME 3343",
+      "ME 4417",
+      "IME 1141"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 5,
+     "courses": [
+      "ME 4460",
+      "ME 4440"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "units": 2,
+     "courses": [
+      "ME 4461"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 18,
+    "covered": 16,
+    "share": 0.889,
+    "missing": [
+     {
+      "term": "Y1 Fall",
+      "slot": "ME 2225",
+      "reason": "transfer course standing in for ours ([Fulfills ME 1125])"
+     },
+     {
+      "term": "Y1 Fall",
+      "slot": "ME 2204",
+      "reason": "transfer course standing in for ours (Consent of instructor [Completes ENGR 2211])"
+     }
+    ],
+    "extra": [
+     {
+      "term": "Fall 2026",
+      "course": "ENGR 2211",
+      "reason": "required course in our data (ME-g17), not on the chart"
+     },
+     {
+      "term": "Fall 2026",
+      "course": "ME 1125",
+      "reason": "required course in our data (ME-g0), not on the chart"
+     }
+    ]
+   },
+   "shift": {
+    "courses": {
+     "IME 1141": -2,
+     "IME 1143": 0,
+     "ME 2212": 0,
+     "ME 2248": 1,
+     "ME 3234": 0,
+     "ME 3236": -1,
+     "ME 3302": 0,
+     "ME 3317": 0,
+     "ME 3328": 0,
+     "ME 3329": 0,
+     "ME 3341": -1,
+     "ME 3342": -1,
+     "ME 3343": -1,
+     "ME 4417": -1,
+     "ME 4440": -1,
+     "ME 4460": 0,
+     "ME 4461": 0
+    },
+    "n": 17,
+    "mean": -0.41,
+    "distribution": {
+     "-2": 1,
+     "-1": 6,
+     "0": 9,
+     "1": 1
+    },
+    "earlier": 0.412,
+    "same": 0.529,
+    "later": 0.059
+   },
+   "terms": {
+    "chart": 5,
+    "plan": 5,
+    "chart_units": [
+     12,
+     14,
+     13,
+     12,
+     12
+    ],
+    "plan_units": [
+     16,
+     16,
+     11,
+     5,
+     2
+    ]
+   }
+  },
+  {
+   "file": "data/raw/flowcharts/2026-28/transfer/SE/se-general.png",
+   "major": "SE",
+   "concentration": null,
+   "label": "General Curriculum",
+   "kind": "transfer",
+   "maps": true,
+   "heading": "THIS IS AN EXAMPLE",
+   "note": "Please Note: These flowcharts are an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate.",
+   "panel_courses": [
+    "CSC 1001",
+    "CSC 1001L",
+    "CSC 2001",
+    "CSC 2001L",
+    "MATH 1151",
+    "CSC 1024",
+    "CHEM 1120",
+    "MATH 1261",
+    "MATH 1262"
+   ],
+   "panel_picks": [
+    {
+     "slot": "Introduction to Computing: CSC 1024 (2) Credit+ -or- Technical Elective (2)+",
+     "options": [
+      "CSC 1024",
+      "Technical Elective"
+     ],
+     "picked": "CSC 1024",
+     "reason": "none implied: first option"
+    },
+    {
+     "slot": "Choose one",
+     "options": [
+      "CHEM 1120",
+      "PHYS 1141"
+     ],
+     "picked": "CHEM 1120",
+     "reason": "none implied: first option"
+    },
+    {
+     "slot": "Calculus I -or- Calculus for Data Science I",
+     "options": [
+      "MATH 1261",
+      "MATH 1264"
+     ],
+     "picked": "MATH 1261",
+     "reason": "needed by MATH 1151"
+    },
+    {
+     "slot": "Calculus II -or- Calculus for Data Science II",
+     "options": [
+      "MATH 1262",
+      "MATH 1265"
+     ],
+     "picked": "MATH 1262",
+     "reason": "needed by MATH 2031"
+    }
+   ],
+   "reverse": [
+    {
+     "term": "Y2 Fall",
+     "slot": "one of WGQS 3350 / WGQS 3351",
+     "options": 2,
+     "scope": "some options",
+     "problems": [
+      {
+       "course": "WGQS 3351",
+       "check": "offering",
+       "detail": "offered SP; the chart has it in F"
+      }
+     ]
+    }
+   ],
+   "unparsed_counted_met": [
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "one of the following majors: CPE"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "CSC"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "EE"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "GENE"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "IE"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "MATE"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "MFGE"
+    },
+    {
+     "term": "Y1 Fall",
+     "course": "STAT 3210",
+     "text": "SE"
+    }
+   ],
+   "plan": [
+    {
+     "label": "Fall 2026",
+     "units": 15,
+     "courses": [
+      "CSC 3100",
+      "MATH 2031",
+      "CSC 2050",
+      "CSC 3001",
+      "CSC 1000"
+     ]
+    },
+    {
+     "label": "Spring 2027",
+     "units": 16,
+     "courses": [
+      "CSC 3449",
+      "CSC 3201",
+      "CSC 3660",
+      "BIO 1111",
+      "BIO 1112",
+      "COMS 2217"
+     ]
+    },
+    {
+     "label": "Fall 2027",
+     "units": 14,
+     "courses": [
+      "CSC 4160",
+      "CSC 3300",
+      "PSY 2201",
+      "WGQS 3350"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "units": 10,
+     "courses": [
+      "CSC 4161",
+      "PHIL 3323",
+      "STAT 3210"
+     ]
+    }
+   ],
+   "validity": [],
+   "order": [],
+   "coverage": {
+    "items": 16,
+    "covered": 15,
+    "share": 0.938,
+    "missing": [
+     {
+      "term": "Y1 Fall",
+      "slot": "CSC 3000",
+      "reason": "transfer course standing in for ours ([Fulfills CSC 1000]***)"
+     }
+    ],
+    "extra": [
+     {
+      "term": "Fall 2026",
+      "course": "CSC 1000",
+      "reason": "required course in our data (SE-g0), not on the chart"
+     },
+     {
+      "term": "Spring 2027",
+      "course": "BIO 1111",
+      "reason": "choose-one group SE-g24 the chart fills with an elective or GE slot, or leaves out"
+     },
+     {
+      "term": "Spring 2027",
+      "course": "BIO 1112",
+      "reason": "choose-one group SE-g24 the chart fills with an elective or GE slot, or leaves out"
+     }
+    ]
+   },
+   "shift": {
+    "courses": {
+     "COMS 2217": 0,
+     "CSC 2050": 0,
+     "CSC 3001": -1,
+     "CSC 3100": -1,
+     "CSC 3201": 0,
+     "CSC 3300": 0,
+     "CSC 3449": 0,
+     "CSC 3660": -1,
+     "CSC 4160": 0,
+     "CSC 4161": 0,
+     "MATH 2031": 0,
+     "PHIL 3323": 3,
+     "PSY 2201": 2,
+     "STAT 3210": 3,
+     "WGQS 3350": 0
+    },
+    "n": 15,
+    "mean": 0.33,
+    "distribution": {
+     "-1": 3,
+     "0": 9,
+     "2": 1,
+     "3": 2
+    },
+    "earlier": 0.2,
+    "same": 0.6,
+    "later": 0.2
+   },
+   "terms": {
+    "chart": 4,
+    "plan": 4,
+    "chart_units": [
+     18,
+     "18-19",
+     "20-22",
+     "16-17"
+    ],
+    "plan_units": [
+     15,
+     16,
+     14,
+     10
+    ]
+   }
+  }
+ ]
+}

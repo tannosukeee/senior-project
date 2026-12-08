@@ -1,0 +1,416 @@
+{
+ "file": "data/raw/flowcharts/2026-28/4-Year/CSC/csc-data.png",
+ "source": "example flowchart published by Cal Poly College of Engineering Student Services (2026-2028 semester catalog)",
+ "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+ "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+ "title": "COMPUTER SCIENCE",
+ "label": "Data Engineering Concentration",
+ "kind": "4-year",
+ "length": "4-Year Semester",
+ "catalog": "2026-2028 Semester Catalog",
+ "total_units": "120",
+ "major": "CS",
+ "concentration": "data-engineering",
+ "maps": true,
+ "terms": [
+  {
+   "year": 1,
+   "season": "F",
+   "units": 14,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "CSC/CPE 1000"
+     ],
+     "units": 1,
+     "label": "Computing Majors Orientation"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CSC/CPE 1024"
+     ],
+     "units": 2,
+     "label": "Introduction to Computing"
+    },
+    {
+     "type": "choice",
+     "options": [
+      [
+       "MATH 1261"
+      ],
+      [
+       "MATH 1264"
+      ]
+     ],
+     "units": 4,
+     "label": "Calculus I -or- Calculus for Data Science I",
+     "ge": "GE 2",
+     "mark": "*"
+    },
+    {
+     "type": "elective",
+     "label": "Life Science Support Elective",
+     "units": 4,
+     "kind": "support",
+     "ge": "GE 5B",
+     "note": "See Catalog for options"
+    },
+    {
+     "type": "ge",
+     "area": "1A",
+     "units": 3,
+     "label": "Written Communication",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 1,
+   "season": "SP",
+   "units": 15,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "CSC 1001"
+     ],
+     "units": 3,
+     "label": "Fundamentals of Computer Science"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CSC 1001L"
+     ],
+     "units": 1,
+     "label": "Fundamentals of Computer Science Laboratory"
+    },
+    {
+     "type": "choice",
+     "options": [
+      [
+       "MATH 1262"
+      ],
+      [
+       "MATH 1265"
+      ]
+     ],
+     "units": 4,
+     "label": "Calculus II -or- Calculus for Data Science II",
+     "mark": "*"
+    },
+    {
+     "type": "choice",
+     "options": [
+      [
+       "PHYS 1141"
+      ],
+      [
+       "CHEM 1120"
+      ]
+     ],
+     "units": 4,
+     "label": "Choose one",
+     "ge": "GE 5A & 5C",
+     "mark": "*"
+    },
+    {
+     "type": "ge",
+     "area": "1B",
+     "units": 3,
+     "label": "Critical Thinking",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 2,
+   "season": "F",
+   "units": 13,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "CSC 2001"
+     ],
+     "units": 3,
+     "label": "Data Structures"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CSC 2001L"
+     ],
+     "units": 1,
+     "label": "Data Structures Laboratory"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "MATH 1151"
+     ],
+     "units": 3,
+     "label": "Linear Algebra"
+    },
+    {
+     "type": "ge",
+     "area": "1C",
+     "units": 3,
+     "label": "Oral Communication",
+     "mark": "*"
+    },
+    {
+     "type": "ge",
+     "area": "3A",
+     "units": 3,
+     "label": "Arts",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 2,
+   "season": "SP",
+   "units": 15,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "CSC/CPE 2050"
+     ],
+     "units": 3,
+     "label": "System Software Mechanics"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CPE 2300"
+     ],
+     "units": 3,
+     "label": "Introduction to Computer Systems"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "MATH 2031"
+     ],
+     "units": 3,
+     "label": "Transition to Advanced Mathematics"
+    },
+    {
+     "type": "ge",
+     "area": "3B",
+     "units": 3,
+     "label": "Humanities: Literature, Philosophy, and Languages other than English",
+     "mark": "*"
+    },
+    {
+     "type": "ge",
+     "area": "4A",
+     "units": 3,
+     "label": "American Institutions",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 3,
+   "season": "F",
+   "units": 17,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "CSC 3001"
+     ],
+     "units": 4,
+     "label": "Modern Application Development"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CSC/CPE 3201"
+     ],
+     "units": 3,
+     "label": "Introduction to Computer Security"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CSC 3449"
+     ],
+     "units": 4,
+     "label": "Algorithms and Complexity"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "PHIL 3323"
+     ],
+     "units": 3,
+     "label": "Ethics, Science, and Technology",
+     "ge": "GE UD 3",
+     "mark": "*"
+    },
+    {
+     "type": "ge",
+     "area": "4B",
+     "units": 3,
+     "label": "Social and Behavioral Science",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 3,
+   "season": "SP",
+   "units": 17,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "CSC 3100"
+     ],
+     "units": 4,
+     "label": "Software Engineering"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CSC 3300"
+     ],
+     "units": 3,
+     "label": "Programming Languages"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CSC 3665"
+     ],
+     "units": 4,
+     "label": "Introduction to Database Management Systems",
+     "kind": "concentration"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "STAT 3210"
+     ],
+     "units": 3,
+     "label": "Engineering Statistics",
+     "ge": "GE UD 2/5",
+     "mark": "*"
+    },
+    {
+     "type": "ge",
+     "area": "6",
+     "units": 3,
+     "label": "Ethnic Studies",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 4,
+   "season": "F",
+   "units": "16-17",
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "CSC/CPE 4553"
+     ],
+     "units": 3,
+     "label": "Introduction to Operating Systems"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "DATA 3301"
+     ],
+     "units": 4,
+     "label": "Introduction to Data Science",
+     "kind": "concentration"
+    },
+    {
+     "type": "elective",
+     "label": "Approved External Elective",
+     "units": "2-3",
+     "kind": "concentration",
+     "mark": "*"
+    },
+    {
+     "type": "choice",
+     "options": [
+      [
+       "WGQS 3350"
+      ],
+      [
+       "WGQS 3351"
+      ]
+     ],
+     "units": 4,
+     "label": "Gender, Race, Culture, Science & Technology (WGQS 3350/3351)",
+     "mark": "^ *"
+    },
+    {
+     "type": "ge",
+     "area": "UD 4",
+     "units": 3,
+     "label": "Upper-Division Area 4: Social & Behavioral Sciences",
+     "mark": "^ *"
+    }
+   ]
+  },
+  {
+   "year": 4,
+   "season": "SP",
+   "units": "12-13",
+   "slots": [
+    {
+     "type": "senior_project_choice",
+     "options": [
+      [
+       "CSC 4460"
+      ],
+      [
+       "CSC 4461"
+      ]
+     ],
+     "units": 2,
+     "label": "Senior Project"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CSC 4665"
+     ],
+     "units": 4,
+     "label": "Database Management Systems Organization",
+     "kind": "concentration"
+    },
+    {
+     "type": "elective",
+     "label": "Concentration Elective",
+     "units": "3-4",
+     "kind": "concentration",
+     "mark": "*"
+    },
+    {
+     "type": "elective",
+     "label": "Approved External Elective",
+     "units": 3,
+     "kind": "concentration",
+     "mark": "*"
+    }
+   ]
+  }
+ ],
+ "footnotes": [
+  "*Refer to current catalog for course requirements",
+  "^ Double counting opportunity. Free electives may be needed to meet unit total."
+ ],
+ "unit_mismatch": []
+}
