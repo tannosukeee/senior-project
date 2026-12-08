@@ -8,7 +8,8 @@
 // stores the option rule's pick of each choose-one group in me.plan.rule (settleChoices), and a later visit keeps
 // it unless another option finishes two terms earlier (ruleOption). So each case replays the refreshes the
 // browser test goes through ("steps": each a state the page is refreshed in; a new major or concentration is a
-// page reload), carrying me.plan from step to step, and builds the plan in the last one.
+// page reload), carrying me.plan from step to step with the page's resets (a new major or concentration, or a
+// removed course, clears me.plan.rule and me.plan.choice), and builds the plan in the last one.
 // The cases, all ending at Fall 2027, cap 16, no summers:
 //   - the sample student (CS, SAMPLE_COURSES, sophomore, opens at Spring 2027) -> concentration Artificial
 //     Intelligence and Machine Learning -> Fall 2027, with "Auto-fill electives" off and on;
@@ -61,6 +62,11 @@ for (const c of CASES) {
         vm.createContext(ctx);
         for (const f of DATA) vm.runInContext(fs.readFileSync(path.join(WEB, f), "utf8"), ctx, { filename: f });
         vm.runInContext(majorBlock, ctx);
+        // The page's resets (resetPicks): a new major or concentration, or a completed course removed, clears the
+        // stored picks; adding a course keeps them.
+        const prev = c.steps[k - 1];
+        if (plan && prev && (prev.major !== s.major || prev.concentration !== s.concentration
+            || prev.courses.some(x => !s.courses.includes(x)))) { delete plan.rule; delete plan.choice; }
         plan = { cap: 16, summer: false, failed: [], ...(plan || {}), start: s.start, fillElectives: s.fillElectives };
         vm.runInContext(pure + `
 ;me = { courses: ${JSON.stringify(s.courses)}, standing: ${JSON.stringify(s.standing)}, from: {}, major: ${JSON.stringify(s.major)},

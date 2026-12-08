@@ -15,6 +15,7 @@ agree.
 |---|---|---|
 | Option in a choose-one group: fewest extra prerequisite units, then earliest finish term (offerings and standing), then catalog order | `choose_option`, `finish_terms` | `ruleOption`, `makeFinish` |
 | Sticky choice: a started option wins; else keep the earlier choice unless the rule's pick finishes at least `SWITCH_TERMS = 2` terms earlier | `sticky_option`, `SWITCH_TERMS` | `ruleOption`, `settleChoices` (stored in `me.plan.rule`) |
+| Stored picks reset on a major or concentration change and on removing a completed course (a pick from removed courses came from wrong input); adding a course keeps them | none: the simulation never removes courses | `resetPicks`, `removeCourse` |
 | A course counts for one requirement group only | `claim_options` | `usableOptions` |
 | Elective groups are not planned: the `elective` flag in `programs.json` | `is_elective` | `isElective` |
 | Two-course capstones in consecutive terms (our assumption; ME 4465/4466 added for HVAC&R) | `CAPSTONE_PAIRS` | `CAPSTONE_PAIRS`, `buildPlan` |
