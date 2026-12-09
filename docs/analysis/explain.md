@@ -99,13 +99,16 @@ For each course in the recommended load, the model compares the predicted chance
 - Take CSC 3100 next term: can wait three terms, unlocks one downstream course. Putting it off one term does not change the predicted risk.
 - Take CSC 3001 next term: can wait four terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 
-**The web app's sample student**: next term Spring, at least 5 terms left, predicted chance of finishing late now 10%, recommended load 15 units.
+**The about page's sample student**: next term Fall, at least 7 terms left, predicted chance of finishing late now 4%, recommended load 16 units.
 
-- Take CSC 3100 next term: can wait two terms, unlocks two downstream courses. Putting it off one term does not change the predicted risk.
-- Take MATH 2031 next term: can wait two terms, unlocks two downstream courses. Putting it off one term does not change the predicted risk.
-- Take CSC 2050 next term: can wait three terms, unlocks two downstream courses. Putting it off one term does not change the predicted risk.
-- Take CSC 3001 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
-- Take BIO 1112 next term: can wait four terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
+- Take MATH 1261 next term: can wait two terms, unlocks one downstream course. Putting it off one term does not change the predicted risk.
+- Take CSC 1001 next term: can wait three terms, unlocks ten downstream courses. Putting it off one term does not change the predicted risk.
+- Take BIO 1111 next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
+- Take BIO 1112 next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
+- Take CSC 1000 next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
+- Take CSC 1001L next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
+- Take CSC 1024 next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
+- Take CSC 2001L next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 
 **Failed MATH 1261 in the first term and retook it**: next term Fall, at least 7 terms left, predicted chance of finishing late now 21%, recommended load 15 units.
 
