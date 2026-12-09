@@ -122,7 +122,8 @@ def test_the_four_labels():
 
 
 def test_a_higher_label_never_hides_a_known_gap():
-    """Our 8 keep every failed check, in plain words, each linked to its limitations.md entry (the anchor exists)."""
+    """Our 8 keep every failed check, in plain words, each mapped to its limitations.md entry in the data (the anchor
+    exists), so the report can cite it; the planner links only the catalog page."""
     doc = Path("docs/report/limitations.md").read_text(encoding="utf-8")
     ours = {p["code"]: p for p in index()["programs"] if "health" in p}
     assert set(ours) == {"CS", "SE", "CPE", "EE", "ME", "MATH", "STAT", "PHYS"} and not any("file" in p for p in ours.values())
@@ -130,7 +131,8 @@ def test_a_higher_label_never_hides_a_known_gap():
     for code, p in ours.items():
         assert len(p["health"]["checks"]) == sum(len(t["checks"]) for t in health[code]["tables"]) > 0, code
         for c in p["health"]["checks"] + [x for cc in p["health"]["concentrations"].values() for x in cc["checks"]]:
-            anchor = c["doc"].split("#")[1]
+            path, anchor = c["doc"].split("#")
+            assert path == "docs/report/limitations.md"
             assert f'<a id="{anchor}"></a>' in doc, anchor
     phys = [c["text"] for c in ours["PHYS"]["health"]["checks"]]
     assert phys[0].startswith("19 units of Technical Electives not read")
@@ -159,3 +161,9 @@ def test_the_planner_loads_the_extra_graph_only_for_a_new_major():
     assert "programs_index.js" in static and not [s for s in static if "graph_extra" in s or s.startswith("programs/")]
     assert page.count("graph_extra_data.js") == 1
     assert 'if (entry && entry.file && !(window.PROGRAMS && PROGRAMS[code]))' in page
+
+
+def test_the_planner_never_links_the_report():
+    page = Path("web/index.html").read_text(encoding="utf-8")
+    assert "c.doc" not in page and 'href="../docs' not in page
+    assert all(p["url"].startswith("https://catalog.calpoly.edu/") for p in index()["programs"])

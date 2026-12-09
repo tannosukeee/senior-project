@@ -388,8 +388,7 @@
         #gateCard .alt button { margin-left: -8px; }
         #gateCard .sub { color: var(--text-2); margin: -16px 0 24px; }
         #gateCard .choices { display: flex; flex-direction: column; gap: 4px; }
-        #gateCard fieldset.choices { border: 0; margin: 0 0 12px; padding: 0; }
-        #gateCard fieldset.choices legend { padding: 0 0 4px; font-size: 13px; color: var(--muted); }
+        #gateCard select#wzMajor { width: 100%; }
         #gateCard .choices label {
             display: flex;
             align-items: center;
@@ -1724,19 +1723,21 @@
         const LEVEL_TEXT = {
             1: "The plan for this major was compared with an example flowchart published by Cal Poly College of Engineering Student Services (2026-2028 semester catalog).",
             2: "The requirements for this major were reviewed by hand against the catalog; there is no example flowchart for it.",
-            3: "Read from the catalog page by the automated parser, and every automated check passed. No person has checked it: compare with the catalog page.",
-            4: "Read from the catalog page by the automated parser, and the checks below failed. Compare with the catalog page before relying on this plan.",
+            3: "Read from the catalog page by the automated parser, and every automated check passed. No person has checked it.",
+            4: "Read from the catalog page by the automated parser, and the checks below failed. Do not rely on this plan without the catalog page.",
         };
         const lineOf = where => escapeHtml(where.split("/").pop());
         function bannerHtml() {
             const h = majorHealth();
             if (!h) return "";
-            const checks = h.checks.map(c => `<li>${escapeHtml(c.text)} <span class="grey">(${lineOf(c.line)})</span>`
-                + (c.doc ? ` <a href="${escapeHtml(c.doc)}">limitations.md</a>` : "") + `</li>`).join("");
+            // (Each check's limitations.md entry stays in the data, "doc", for the report; the page links only the catalog.)
+            const checks = h.checks.map(c => `<li>${escapeHtml(c.text)} <span class="grey">(${lineOf(c.line)})</span></li>`).join("");
+            const page = h.url ? `<p><a class="catalog" href="${escapeHtml(h.url)}" target="_blank" rel="noopener">`
+                + `${checks ? "Check these against the catalog page" : "Compare with the catalog page"}</a></p>` : "";
             const off = window.EXTRA_MAJOR ? `<p>Planner only: auto-fill electives and the bottleneck analysis are off, and no analysis covers this major.</p>` : "";
             return `<div class="banner level-${h.level}" role="note" data-level="${h.level}"><p><b class="label">${h.label}</b></p>`
-                + `<p>${LEVEL_TEXT[h.level]}${h.url ? ` <a href="${escapeHtml(h.url)}" target="_blank" rel="noopener">Catalog page</a>` : ""}</p>`
-                + (checks ? `<p>Failed automated checks:</p><ul>${checks}</ul>` : `<p>No automated check failed.</p>`) + off + `</div>`;
+                + `<p>${LEVEL_TEXT[h.level]}</p>`
+                + (checks ? `<p>Failed automated checks:</p><ul>${checks}</ul>` : `<p>No automated check failed.</p>`) + page + off + `</div>`;
         }
         function notesHtml() {
             const h = majorHealth();
@@ -2194,10 +2195,12 @@
                 (by.get(p.college) || by.set(p.college, []).get(p.college)).push(p);
             return [...by].map(([c, ps]) => [(window.PROGRAM_INDEX && PROGRAM_INDEX.colleges[c]) || c, ps]);
         };
+        // The <option>s of a major picker (the side panel's and the sign-up wizard's), one <optgroup> per college.
+        const majorOptions = selected => majorsByCollege().map(([college, ps]) => `<optgroup label="${escapeHtml(college)}">`
+            + ps.map(p => `<option value="${p.code}" ${p.code === selected ? "selected" : ""}>${escapeHtml(p.name)} (${p.degree})</option>`).join("")
+            + `</optgroup>`).join("");
         function fillMajorControls() {
-            document.getElementById("majorPick").innerHTML = majorsByCollege().map(([college, ps]) => `<optgroup label="${escapeHtml(college)}">`
-                + ps.map(p => `<option value="${p.code}" ${p.code === MAJOR ? "selected" : ""}>${escapeHtml(p.name)} (${p.degree})</option>`).join("")
-                + `</optgroup>`).join("");
+            document.getElementById("majorPick").innerHTML = majorOptions(MAJOR);
             // Concentration: the General Curriculum is the default, as in the catalog and the analyses (CS, CPE, ME).
             // A new major with no General Curriculum table plans its major courses only until one is chosen.
             const P = window.PROGRAMS && PROGRAMS[MAJOR];
@@ -2291,8 +2294,7 @@
                     ${w.msg ? `<p class="no" role="alert">${w.msg}</p>` : ""}${nav("wizardNext")}`;
             } else if (w.step === 2) {
                 body = `<h1>Major</h1>
-                    <div class="field">${majorsByCollege().map(([college, ps]) => `<fieldset class="choices"><legend>${escapeHtml(college)}</legend>`
-                        + ps.map(p => radio("wzMajor", p.code, `${escapeHtml(p.name)} (${p.degree})`, w.major === p.code)).join("") + `</fieldset>`).join("")}</div>
+                    <div class="field"><label for="wzMajor">Major</label><br><select id="wzMajor">${majorOptions(w.major)}</select></div>
                     ${nav("wizardNext")}`;
             } else if (w.step === 3) {
                 body = `<h1>Catalog</h1>
@@ -2318,7 +2320,7 @@
                     ${nav("wizardDone", "Done")}`;
             }
             gateCard.innerHTML = head + body;
-            const first = gateCard.querySelector("#wzName, #wzCourse, input[type=radio]:checked");
+            const first = gateCard.querySelector("#wzName, #wzMajor, #wzCourse, input[type=radio]:checked");
             if (first) first.focus();
         }
 
@@ -2358,7 +2360,9 @@
             if (!wizard || gateMode !== "wizard") return;
             const name = gateCard.querySelector("#wzName");
             if (name) wizard.name = name.value.trim();
-            for (const [field, key] of [["wzMajor", "major"], ["wzCatalog", "catalog"], ["wzStanding", "standing"]]) {
+            const pick = gateCard.querySelector("#wzMajor");
+            if (pick) wizard.major = pick.value;
+            for (const [field, key] of [["wzCatalog", "catalog"], ["wzStanding", "standing"]]) {
                 const r = gateCard.querySelector(`input[name=${field}]:checked`);
                 if (r) wizard[key] = r.value;
             }

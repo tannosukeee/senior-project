@@ -192,7 +192,8 @@ def test_new_student_in_another_major(page, server, cases, major):
     page.press("#email", "Enter")
     page.fill("#wzName", "Test")
     page.click("button[data-act=wizardNext]")
-    page.check(f"input[name=wzMajor][value={major}]")
+    assert page.eval_on_selector_all("#wzMajor optgroup", "gs => gs.length") == 7
+    page.select_option("#wzMajor", major)
     page.click("button[data-act=wizardNext]")
     page.check("input[name=wzCatalog][value=semester]")
     page.click("button[data-act=wizardNext]")
@@ -277,8 +278,9 @@ def test_our_majors_never_load_the_extra_graph(page, server):
      "Technical Electives: “Select from the following: Select any 4000-5000 level CE or ENVE course not required in major”, 18 units (free text)"),
 ])
 def test_each_label_level_shows_its_banner_and_notes(page, server, code, label, text, note):
-    """One major per label: the label as text, the failed checks in plain words (our 8 link to limitations.md),
-    and each requirement the parser did not read as a note with its catalog line, not in a term."""
+    """One major per label: the label as text, the failed checks in plain words and a link to the major's catalog page
+    (never to limitations.md, a report document), and each requirement the parser did not read as a note with its
+    catalog line, not in a term."""
     seen = []
     page.on("request", lambda r: seen.append(r.url))
     open_sample(page, server)
@@ -287,7 +289,11 @@ def test_each_label_level_shows_its_banner_and_notes(page, server, code, label, 
     b = banner(page)
     assert b.splitlines()[0] == label and text in b
     ours = code in OURS
-    assert (page.locator("#panel .banner a[href*='limitations.md#']").count() > 0) == (ours and "No automated" not in b)
+    url = next(p["url"] for p in INDEX["programs"] if p["code"] == code)
+    link = page.locator("#panel .banner a.catalog")
+    assert link.get_attribute("href") == url and link.inner_text() == (
+        "Compare with the catalog page" if "No automated" in b else "Check these against the catalog page")
+    assert page.locator("#panel a[href*='limitations.md']").count() == 0
     notes = page.locator("#panel .req-notes")
     if note is None:
         assert notes.count() == 0

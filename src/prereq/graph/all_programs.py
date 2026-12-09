@@ -76,7 +76,7 @@ COLLEGES = {"agriculture-food-environmental-sciences": "Agriculture, Food and En
             "architecture-environmental-design": "Architecture and Environmental Design", "business": "Business",
             "engineering": "Engineering", "interdisciplinary-programs": "Interdisciplinary Programs",
             "liberal-arts": "Liberal Arts", "science-mathematics": "Science and Mathematics"}
-LIMITATIONS = "../docs/report/limitations.md"
+LIMITATIONS = "docs/report/limitations.md"     # cited by the report; the planner does not link it
 
 # Our 8 majors: catalog URL slug -> (code, saved page). Their data stays in programs.json / programs_data.js.
 OURS = {"computer-science-bs": "CS", "software-engineering-bs": "SE", "computer-engineering-bs": "CPE",
