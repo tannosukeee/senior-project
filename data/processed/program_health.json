@@ -1,0 +1,6116 @@
+{
+ "source": "data/raw/programs-all/MANIFEST.json",
+ "excluded": [
+  {
+   "name": "Oceanography (BS)",
+   "url": "https://catalog.calpoly.edu/science-mathematics/oceanography-natural-sciences/oceanography-bs/",
+   "reason": "Offered at: Solano Campus only (catalog page); out of scope (San Luis Obispo programs only), future work"
+  },
+  {
+   "name": "Facilities Engineering Technology (BS)",
+   "url": "https://catalog.calpoly.edu/engineering/engineering-technology/facilities-engineering-technology-bs/",
+   "reason": "Offered at: Solano Campus only (catalog page); out of scope (San Luis Obispo programs only), future work"
+  },
+  {
+   "name": "International Strategy and Security (BA)",
+   "url": "https://catalog.calpoly.edu/liberal-arts/philosophy/international-strategy-security-ba/",
+   "reason": "Offered at: Solano Campus only (catalog page); out of scope (San Luis Obispo programs only), future work"
+  },
+  {
+   "name": "Marine Engineering Technology (BS)",
+   "url": "https://catalog.calpoly.edu/engineering/engineering-technology/marine-engineering-technology-bs/",
+   "reason": "Offered at: Solano Campus only (catalog page); out of scope (San Luis Obispo programs only), future work"
+  },
+  {
+   "name": "Marine Transportation (BS)",
+   "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/marine-transportation/marine-transportation-bs/",
+   "reason": "Offered at: Solano Campus only (catalog page); out of scope (San Luis Obispo programs only), future work"
+  },
+  {
+   "name": "Mechanical Engineering (BS) (Solano Campus)",
+   "url": "https://catalog.calpoly.edu/engineering/mechanical-engineering-bs-solano/",
+   "reason": "Offered at: Solano Campus only (catalog page); out of scope (San Luis Obispo programs only), future work"
+  }
+ ],
+ "rule": {
+  "fails": "no main table, under 75% of its units read, or over half its courses with no catalog data",
+  "needs work": "any check fails",
+  "pass": "every automated check passes; not a verification"
+ },
+ "programs": [
+  {
+   "code": "aerospace-engineering-bs",
+   "name": "Aerospace Engineering (BS)",
+   "degree": "BS",
+   "college": "engineering",
+   "url": "https://catalog.calpoly.edu/engineering/aerospace/aerospace-engineering-bs/",
+   "page": "data/raw/programs-all/aerospace-engineering-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "pass",
+   "reasons": [],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/aerospace-engineering-bs.html:580",
+     "total": [
+      128,
+      128
+     ],
+     "parsed_units": 128,
+     "units_ok": true,
+     "courses": 24,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "aeronautics",
+     "name": "Aeronautics",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Aeronautics",
+      "line": "data/raw/programs-all/aerospace-engineering-bs.html:584",
+      "total": [
+       27,
+       27
+      ],
+      "parsed_units": 27,
+      "units_ok": true,
+      "courses": 38,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "astronautics",
+     "name": "Astronautics",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Astronautics",
+      "line": "data/raw/programs-all/aerospace-engineering-bs.html:587",
+      "total": [
+       27,
+       27
+      ],
+      "parsed_units": 27,
+      "units_ok": true,
+      "courses": 39,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "agricultural-business-bs",
+   "name": "Agricultural Business (BS)",
+   "degree": "BS",
+   "college": "agriculture-food-environmental-sciences",
+   "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/agribusiness/agricultural-business-bs/",
+   "page": "data/raw/programs-all/agricultural-business-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 98 of 120 units read",
+    "main table: 1 amount(s) lost: \"Select any 3000-4000 level AGB courses\" (12)",
+    "main table: 2 free-text row(s) not read as options: \"Select any 4000 level AGB course\"; \"Select any AG, AGC, AGED, ASCI, BRAE, DSCI, EIM, ERSC, ESCI, FSN, NR, PLSC, SS, or WVIT courses 2\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/agricultural-business-bs.html:575",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 98,
+     "units_ok": false,
+     "courses": 26,
+     "missing": [],
+     "lost_amounts": [
+      {
+       "text": "Select any 3000-4000 level AGB courses",
+       "units": [
+        12,
+        12
+       ],
+       "line": "data/raw/programs-all/agricultural-business-bs.html:575"
+      }
+     ],
+     "free_text": [
+      {
+       "text": "Select any 4000 level AGB course",
+       "units": [
+        3,
+        3
+       ],
+       "line": "data/raw/programs-all/agricultural-business-bs.html:575"
+      },
+      {
+       "text": "Select any AG, AGC, AGED, ASCI, BRAE, DSCI, EIM, ERSC, ESCI, FSN, NR, PLSC, SS, or WVIT courses 2",
+       "units": [
+        6,
+        6
+       ],
+       "line": "data/raw/programs-all/agricultural-business-bs.html:575"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "agricultural-communication-bs",
+   "name": "Agricultural Communication (BS)",
+   "degree": "BS",
+   "college": "agriculture-food-environmental-sciences",
+   "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/agricultural-education-communication/agricultural-communication-bs/",
+   "page": "data/raw/programs-all/agricultural-communication-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "pass",
+   "reasons": [],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/agricultural-communication-bs.html:575",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 120,
+     "units_ok": true,
+     "courses": 37,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "agricultural-science-bs",
+   "name": "Agricultural Science (BS)",
+   "degree": "BS",
+   "college": "agriculture-food-environmental-sciences",
+   "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/agricultural-education-communication/agricultural-science-bs/",
+   "page": "data/raw/programs-all/agricultural-science-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 95 of 120 units read",
+    "main table: 1 free-text row(s) not read as options: \"Select courses from the Guide to Approved Electives - Emphasis Areas below\"",
+    "Guide to Approved Agricultural Electives - Emphasis Areas: 1 free-text row(s) not read as options: \"Select Emphasis Area of choice:\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/agricultural-science-bs.html:575",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 95,
+     "units_ok": false,
+     "courses": 37,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select courses from the Guide to Approved Electives - Emphasis Areas below",
+       "units": [
+        18,
+        18
+       ],
+       "line": "data/raw/programs-all/agricultural-science-bs.html:575"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    },
+    {
+     "table": "Guide to Approved Agricultural Electives - Emphasis Areas",
+     "line": "data/raw/programs-all/agricultural-science-bs.html:575",
+     "total": null,
+     "parsed_units": 0,
+     "units_ok": true,
+     "courses": 64,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select Emphasis Area of choice:",
+       "units": [
+        18,
+        18
+       ],
+       "line": "data/raw/programs-all/agricultural-science-bs.html:575"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "agricultural-systems-management-bs",
+   "name": "Agricultural Systems Management (BS)",
+   "degree": "BS",
+   "college": "agriculture-food-environmental-sciences",
+   "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/bioresource-agricultural-engineering/agricultural-systems-management-bs/",
+   "page": "data/raw/programs-all/agricultural-systems-management-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "Approved Electives: 1 free-text row(s) not read as options: \"Select any ASCI, DSCI, PLSC course 1\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/agricultural-systems-management-bs.html:575",
+     "total": [
+      121,
+      121
+     ],
+     "parsed_units": 121,
+     "units_ok": true,
+     "courses": 27,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    },
+    {
+     "table": "Approved Electives",
+     "line": "data/raw/programs-all/agricultural-systems-management-bs.html:575",
+     "total": [
+      9,
+      9
+     ],
+     "parsed_units": 9,
+     "units_ok": true,
+     "courses": 33,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select any ASCI, DSCI, PLSC course 1",
+       "units": null,
+       "line": "data/raw/programs-all/agricultural-systems-management-bs.html:575"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "animal-science-bs",
+   "name": "Animal Science (BS)",
+   "degree": "BS",
+   "college": "agriculture-food-environmental-sciences",
+   "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/animal-science/animal-science-bs/",
+   "page": "data/raw/programs-all/animal-science-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 105 of 120 units read",
+    "main table: 1 free-text row(s) not read as options: \"Select any 3000-5000 level ASCI or DSCI courses 3, 4\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/animal-science-bs.html:574",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 105,
+     "units_ok": false,
+     "courses": 73,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select any 3000-5000 level ASCI or DSCI courses 3, 4",
+       "units": [
+        12,
+        12
+       ],
+       "line": "data/raw/programs-all/animal-science-bs.html:574"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "anthropology-geography-bs",
+   "name": "Anthropology and Geography (BS)",
+   "degree": "BS",
+   "college": "liberal-arts",
+   "url": "https://catalog.calpoly.edu/liberal-arts/social-sciences/anthropology-geography-bs/",
+   "page": "data/raw/programs-all/anthropology-geography-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 108 of 120 units read",
+    "main table: 3 amount(s) lost: \"Select any 3000-4000 level ANT courses\" (6); \"Select any 3000-4000 level GEOG course\" (3); \"Select any 3000-4000 level ANT, GEOG, or SOC course\" (3)"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/anthropology-geography-bs.html:587",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 108,
+     "units_ok": false,
+     "courses": 25,
+     "missing": [],
+     "lost_amounts": [
+      {
+       "text": "Select any 3000-4000 level ANT courses",
+       "units": [
+        6,
+        6
+       ],
+       "line": "data/raw/programs-all/anthropology-geography-bs.html:587"
+      },
+      {
+       "text": "Select any 3000-4000 level GEOG course",
+       "units": [
+        3,
+        3
+       ],
+       "line": "data/raw/programs-all/anthropology-geography-bs.html:587"
+      },
+      {
+       "text": "Select any 3000-4000 level ANT, GEOG, or SOC course",
+       "units": [
+        3,
+        3
+       ],
+       "line": "data/raw/programs-all/anthropology-geography-bs.html:587"
+      }
+     ],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "environmental-studies-and-sustainability",
+     "name": "Environmental Studies and Sustainability",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Environmental Studies and Sustainability",
+      "line": "data/raw/programs-all/anthropology-geography-bs.html:591",
+      "total": [
+       16,
+       16
+      ],
+      "parsed_units": 16,
+      "units_ok": true,
+      "courses": 20,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "global-studies-and-international-development",
+     "name": "Global Studies and International Development",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Global Studies and International Development",
+      "line": "data/raw/programs-all/anthropology-geography-bs.html:594",
+      "total": [
+       16,
+       16
+      ],
+      "parsed_units": 16,
+      "units_ok": true,
+      "courses": 26,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "human-ecology",
+     "name": "Human Ecology",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Human Ecology",
+      "line": "data/raw/programs-all/anthropology-geography-bs.html:597",
+      "total": [
+       16,
+       16
+      ],
+      "parsed_units": 16,
+      "units_ok": true,
+      "courses": 17,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "architectural-engineering-bs",
+   "name": "Architectural Engineering (BS)",
+   "degree": "BS",
+   "college": "architecture-environmental-design",
+   "url": "https://catalog.calpoly.edu/architecture-environmental-design/architectural-engineering/architectural-engineering-bs/",
+   "page": "data/raw/programs-all/architectural-engineering-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 125 of 128 units read",
+    "main table: 2 free-text row(s) not read as options: \"Select any 3000-5000 level ARCE course\"; \"Select any 3000-5000-level ARCH, CM, CRP, or LA course up to 3 units\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/architectural-engineering-bs.html:575",
+     "total": [
+      128,
+      131
+     ],
+     "parsed_units": 125,
+     "units_ok": false,
+     "courses": 43,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select any 3000-5000 level ARCE course",
+       "units": [
+        3,
+        3
+       ],
+       "line": "data/raw/programs-all/architectural-engineering-bs.html:575"
+      },
+      {
+       "text": "Select any 3000-5000-level ARCH, CM, CRP, or LA course up to 3 units",
+       "units": null,
+       "line": "data/raw/programs-all/architectural-engineering-bs.html:575"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "architecture-barch",
+   "name": "Architecture (BArch)",
+   "degree": "BArch",
+   "college": "architecture-environmental-design",
+   "url": "https://catalog.calpoly.edu/architecture-environmental-design/architecture/architecture-barch/",
+   "page": "data/raw/programs-all/architecture-barch.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 139 of 150 units read",
+    "main table: 1 amount(s) lost: \"Select from the following: 2\" (10)",
+    "main table: 1 free-text row(s) not read as options: \"Select any courses included in any College of Architecture and Environmental Design minor or any ART minor\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/architecture-barch.html:575",
+     "total": [
+      150,
+      150
+     ],
+     "parsed_units": 139,
+     "units_ok": false,
+     "courses": 30,
+     "missing": [],
+     "lost_amounts": [
+      {
+       "text": "Select from the following: 2",
+       "units": [
+        10,
+        11
+       ],
+       "line": "data/raw/programs-all/architecture-barch.html:575"
+      }
+     ],
+     "free_text": [
+      {
+       "text": "Select any courses included in any College of Architecture and Environmental Design minor or any ART minor",
+       "units": null,
+       "line": "data/raw/programs-all/architecture-barch.html:575"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "art-design-bfa",
+   "name": "Art and Design (BFA)",
+   "degree": "BFA",
+   "college": "liberal-arts",
+   "url": "https://catalog.calpoly.edu/liberal-arts/art-design/art-design-bfa/",
+   "page": "data/raw/programs-all/art-design-bfa.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 112 of 120 units read",
+    "main table: 1 free-text row(s) not read as options: \"Select any 3000 - 4000 level ART courses not already used to meet the Major or Concentration requirement 3\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/art-design-bfa.html:582",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 112,
+     "units_ok": false,
+     "courses": 23,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select any 3000 - 4000 level ART courses not already used to meet the Major or Concentration requirement 3",
+       "units": [
+        8,
+        8
+       ],
+       "line": "data/raw/programs-all/art-design-bfa.html:582"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "graphic-design",
+     "name": "Graphic Design",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Graphic Design",
+      "line": "data/raw/programs-all/art-design-bfa.html:586",
+      "total": [
+       39,
+       39
+      ],
+      "parsed_units": 39,
+      "units_ok": true,
+      "courses": 21,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "photography-and-video",
+     "name": "Photography and Video",
+     "status": "needs work",
+     "reasons": [
+      "Photography and Video: 36 of 39 units read",
+      "Photography and Video: 1 free-text row(s) not read as options: \"Select any 3000-4000 level ART courses not already used to meet the Major or Concentration requirement\""
+     ],
+     "table": {
+      "table": "Photography and Video",
+      "line": "data/raw/programs-all/art-design-bfa.html:589",
+      "total": [
+       39,
+       39
+      ],
+      "parsed_units": 36,
+      "units_ok": false,
+      "courses": 21,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select any 3000-4000 level ART courses not already used to meet the Major or Concentration requirement",
+        "units": [
+         3,
+         3
+        ],
+        "line": "data/raw/programs-all/art-design-bfa.html:589"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "studio-art",
+     "name": "Studio Art",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Studio Art",
+      "line": "data/raw/programs-all/art-design-bfa.html:592",
+      "total": [
+       39,
+       39
+      ],
+      "parsed_units": 39,
+      "units_ok": true,
+      "courses": 27,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "biochemistry-bs",
+   "name": "Biochemistry (BS)",
+   "degree": "BS",
+   "college": "science-mathematics",
+   "url": "https://catalog.calpoly.edu/science-mathematics/chemistry-biochemistry/biochemistry-bs/",
+   "page": "data/raw/programs-all/biochemistry-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 101 of 120 units read"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/biochemistry-bs.html:578",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 101,
+     "units_ok": false,
+     "courses": 74,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "polymers-and-coatings",
+     "name": "Polymers and Coatings",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Polymers and Coatings",
+      "line": "data/raw/programs-all/biochemistry-bs.html:582",
+      "total": [
+       17,
+       17
+      ],
+      "parsed_units": 17,
+      "units_ok": true,
+      "courses": 6,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "biological-sciences-bs",
+   "name": "Biological Sciences (BS)",
+   "degree": "BS",
+   "college": "science-mathematics",
+   "url": "https://catalog.calpoly.edu/science-mathematics/biological-sciences/biological-sciences-bs/",
+   "page": "data/raw/programs-all/biological-sciences-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 118 of 120 units read",
+    "general curriculum: 0 of 34 units read",
+    "general curriculum: 1 amount(s) lost: \"Select from the following:\" (16)",
+    "general curriculum: 3 free-text row(s) not read as options: \"Select any 4000-level BIO, BOT, MCRO, or MSCI courses except BIO 4400, BIO 4450, BIO 4461, BIO 4462, BIO 4463\"; \"Select any 3000-4000 level BIO, BOT, MCRO, or MSCI courses except BIO 3300, BIO 4400, BIO 4450, BIO 4461, BIO 4462, BIO 4463, and courses which are \"not open for major credit in Biological Sciences\"\"; \"Select any BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/biological-sciences-bs.html:584",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 118,
+     "units_ok": false,
+     "courses": 26,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    },
+    {
+     "table": "general curriculum",
+     "line": "data/raw/programs-all/biological-sciences-bs.html:588",
+     "total": [
+      34,
+      34
+     ],
+     "parsed_units": 0,
+     "units_ok": false,
+     "courses": 45,
+     "missing": [],
+     "lost_amounts": [
+      {
+       "text": "Select from the following:",
+       "units": [
+        16,
+        16
+       ],
+       "line": "data/raw/programs-all/biological-sciences-bs.html:588"
+      }
+     ],
+     "free_text": [
+      {
+       "text": "Select any 4000-level BIO, BOT, MCRO, or MSCI courses except BIO 4400, BIO 4450, BIO 4461, BIO 4462, BIO 4463",
+       "units": [
+        9,
+        9
+       ],
+       "line": "data/raw/programs-all/biological-sciences-bs.html:588"
+      },
+      {
+       "text": "Select any 3000-4000 level BIO, BOT, MCRO, or MSCI courses except BIO 3300, BIO 4400, BIO 4450, BIO 4461, BIO 4462, BIO 4463, and courses which are \"not open for major credit in Biological Sciences\"",
+       "units": [
+        9,
+        9
+       ],
+       "line": "data/raw/programs-all/biological-sciences-bs.html:588"
+      },
+      {
+       "text": "Select any BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences",
+       "units": null,
+       "line": "data/raw/programs-all/biological-sciences-bs.html:588"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "anatomy-and-physiology",
+     "name": "Anatomy and Physiology",
+     "status": "needs work",
+     "reasons": [
+      "Anatomy and Physiology: 23 of 34 units read",
+      "Anatomy and Physiology: 1 free-text row(s) not read as options: \"Select from the following (a minimum of 3 units must be 3000-4000 level):\""
+     ],
+     "table": {
+      "table": "Anatomy and Physiology",
+      "line": "data/raw/programs-all/biological-sciences-bs.html:591",
+      "total": [
+       34,
+       34
+      ],
+      "parsed_units": 23,
+      "units_ok": false,
+      "courses": 38,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select from the following (a minimum of 3 units must be 3000-4000 level):",
+        "units": [
+         11,
+         11
+        ],
+        "line": "data/raw/programs-all/biological-sciences-bs.html:591"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "ecology-evolution-biodiversity-and-conservation",
+     "name": "Ecology, Evolution, Biodiversity, and Conservation",
+     "status": "needs work",
+     "reasons": [
+      "Ecology, Evolution, Biodiversity, and Conservation: 22 of 34 units read",
+      "Ecology, Evolution, Biodiversity, and Conservation: 1 amount(s) lost: \"Select from the following:\" (12)"
+     ],
+     "table": {
+      "table": "Ecology, Evolution, Biodiversity, and Conservation",
+      "line": "data/raw/programs-all/biological-sciences-bs.html:594",
+      "total": [
+       34,
+       34
+      ],
+      "parsed_units": 22,
+      "units_ok": false,
+      "courses": 44,
+      "missing": [],
+      "lost_amounts": [
+       {
+        "text": "Select from the following:",
+        "units": [
+         12,
+         12
+        ],
+        "line": "data/raw/programs-all/biological-sciences-bs.html:594"
+       }
+      ],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "molecular-and-cellular-biology",
+     "name": "Molecular and Cellular Biology",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Molecular and Cellular Biology",
+      "line": "data/raw/programs-all/biological-sciences-bs.html:597",
+      "total": [
+       34,
+       34
+      ],
+      "parsed_units": 34,
+      "units_ok": true,
+      "courses": 31,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "biomedical-engineering-bs",
+   "name": "Biomedical Engineering (BS)",
+   "degree": "BS",
+   "college": "engineering",
+   "url": "https://catalog.calpoly.edu/engineering/biomedical/biomedical-engineering-bs/",
+   "page": "data/raw/programs-all/biomedical-engineering-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "pass",
+   "reasons": [],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/biomedical-engineering-bs.html:584",
+     "total": [
+      130,
+      131
+     ],
+     "parsed_units": 130,
+     "units_ok": true,
+     "courses": 28,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "bioinstrumentation",
+     "name": "Bioinstrumentation",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Bioinstrumentation",
+      "line": "data/raw/programs-all/biomedical-engineering-bs.html:588",
+      "total": [
+       18,
+       19
+      ],
+      "parsed_units": 18,
+      "units_ok": true,
+      "courses": 13,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "cell-therapy",
+     "name": "Cell Therapy",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Cell Therapy",
+      "line": "data/raw/programs-all/biomedical-engineering-bs.html:591",
+      "total": [
+       19,
+       19
+      ],
+      "parsed_units": 19,
+      "units_ok": true,
+      "courses": 14,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "mechanical-design",
+     "name": "Mechanical Design",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Mechanical Design",
+      "line": "data/raw/programs-all/biomedical-engineering-bs.html:594",
+      "total": [
+       18,
+       19
+      ],
+      "parsed_units": 18,
+      "units_ok": true,
+      "courses": 16,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "individualized-course-of-study",
+     "name": "Individualized Course of Study",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Individualized Course of Study",
+      "line": "data/raw/programs-all/biomedical-engineering-bs.html:597",
+      "total": [
+       18,
+       19
+      ],
+      "parsed_units": 18,
+      "units_ok": true,
+      "courses": 36,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "bioresource-agricultural-engineering-bs",
+   "name": "BioResource and Agricultural Engineering (BS)",
+   "degree": "BS",
+   "college": "agriculture-food-environmental-sciences",
+   "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/bioresource-agricultural-engineering/bioresource-agricultural-engineering-bs/",
+   "page": "data/raw/programs-all/bioresource-agricultural-engineering-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "pass",
+   "reasons": [],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/bioresource-agricultural-engineering-bs.html:575",
+     "total": [
+      128,
+      128
+     ],
+     "parsed_units": 128,
+     "units_ok": true,
+     "courses": 42,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "business-administration-bs",
+   "name": "Business Administration (BS)",
+   "degree": "BS",
+   "college": "business",
+   "url": "https://catalog.calpoly.edu/business/undergraduate/business-administration-bs/",
+   "page": "data/raw/programs-all/business-administration-bs.html",
+   "offered_at": "San Luis Obispo Campus, Solano Campus, and Allan Hancock College",
+   "status": "needs work",
+   "reasons": [
+    "main table: 113 of 120 units read"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/business-administration-bs.html:617",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 113,
+     "units_ok": false,
+     "courses": 38,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "accounting",
+     "name": "Accounting",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Accounting",
+      "line": "data/raw/programs-all/business-administration-bs.html:621",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 10,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "consumer-packaging",
+     "name": "Consumer Packaging",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Consumer Packaging",
+      "line": "data/raw/programs-all/business-administration-bs.html:624",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 15,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "entrepreneurship",
+     "name": "Entrepreneurship",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Entrepreneurship",
+      "line": "data/raw/programs-all/business-administration-bs.html:627",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 16,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "financial-management",
+     "name": "Financial Management",
+     "status": "needs work",
+     "reasons": [
+      "Financial Management: 13 of 22 units read",
+      "Financial Management: 1 free-text row(s) not read as options: \"Select one track from the following: 2\""
+     ],
+     "table": {
+      "table": "Financial Management",
+      "line": "data/raw/programs-all/business-administration-bs.html:630",
+      "total": [
+       22,
+       22
+      ],
+      "parsed_units": 13,
+      "units_ok": false,
+      "courses": 17,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select one track from the following: 2",
+        "units": [
+         9,
+         11
+        ],
+        "line": "data/raw/programs-all/business-administration-bs.html:630"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "information-systems-and-analytics",
+     "name": "Information Systems and Analytics",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Information Systems and Analytics",
+      "line": "data/raw/programs-all/business-administration-bs.html:633",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 18,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "management-and-human-resources",
+     "name": "Management and Human Resources",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Management and Human Resources",
+      "line": "data/raw/programs-all/business-administration-bs.html:636",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 19,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "marketing-management",
+     "name": "Marketing Management",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Marketing Management",
+      "line": "data/raw/programs-all/business-administration-bs.html:639",
+      "total": [
+       20,
+       20
+      ],
+      "parsed_units": 20,
+      "units_ok": true,
+      "courses": 22,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "real-estate-finance",
+     "name": "Real Estate Finance",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Real Estate Finance",
+      "line": "data/raw/programs-all/business-administration-bs.html:642",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 12,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [
+    {
+     "name": "Supply Chain Management",
+     "offered_at": "Solano Campus",
+     "reason": "Offered at: Solano Campus (catalog page); out of scope"
+    }
+   ],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "chemistry-bs",
+   "name": "Chemistry (BS)",
+   "degree": "BS",
+   "college": "science-mathematics",
+   "url": "https://catalog.calpoly.edu/science-mathematics/chemistry-biochemistry/chemistry-bs/",
+   "page": "data/raw/programs-all/chemistry-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 94 of 120 units read",
+    "main table: 1 free-text row(s) not read as options: \"Select courses from two different subdisciplines from the following:\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/chemistry-bs.html:579",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 94,
+     "units_ok": false,
+     "courses": 62,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select courses from two different subdisciplines from the following:",
+       "units": [
+        8,
+        10
+       ],
+       "line": "data/raw/programs-all/chemistry-bs.html:579"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "polymers-and-coatings",
+     "name": "Polymers and Coatings",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Polymers and Coatings",
+      "line": "data/raw/programs-all/chemistry-bs.html:583",
+      "total": [
+       13,
+       13
+      ],
+      "parsed_units": 13,
+      "units_ok": true,
+      "courses": 5,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "child-development-bs",
+   "name": "Child Development (BS)",
+   "degree": "BS",
+   "college": "liberal-arts",
+   "url": "https://catalog.calpoly.edu/liberal-arts/psychology-child-development/child-development-bs/",
+   "page": "data/raw/programs-all/child-development-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 101 of 120 units read",
+    "main table: 1 free-text row(s) not read as options: \"Select any 3000-4000 level CD courses\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/child-development-bs.html:575",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 101,
+     "units_ok": false,
+     "courses": 36,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select any 3000-4000 level CD courses",
+       "units": [
+        16,
+        16
+       ],
+       "line": "data/raw/programs-all/child-development-bs.html:575"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "city-regional-planning-bs",
+   "name": "City and Regional Planning (BS)",
+   "degree": "BS",
+   "college": "architecture-environmental-design",
+   "url": "https://catalog.calpoly.edu/architecture-environmental-design/city-regional-planning/city-regional-planning-bs/",
+   "page": "data/raw/programs-all/city-regional-planning-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "pass",
+   "reasons": [],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/city-regional-planning-bs.html:575",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 120,
+     "units_ok": true,
+     "courses": 38,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "civil-engineering-bs",
+   "name": "Civil Engineering (BS)",
+   "degree": "BS",
+   "college": "engineering",
+   "url": "https://catalog.calpoly.edu/engineering/civil-environmental/civil-engineering-bs/",
+   "page": "data/raw/programs-all/civil-engineering-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 114 of 132 units read",
+    "main table: 1 amount(s) lost: \"Select from the following:\" (18)",
+    "main table: 1 free-text row(s) not read as options: \"Select any 4000-5000 level CE or ENVE course not required in major\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/civil-engineering-bs.html:575",
+     "total": [
+      132,
+      132
+     ],
+     "parsed_units": 114,
+     "units_ok": false,
+     "courses": 25,
+     "missing": [],
+     "lost_amounts": [
+      {
+       "text": "Select from the following:",
+       "units": [
+        18,
+        18
+       ],
+       "line": "data/raw/programs-all/civil-engineering-bs.html:575"
+      }
+     ],
+     "free_text": [
+      {
+       "text": "Select any 4000-5000 level CE or ENVE course not required in major",
+       "units": null,
+       "line": "data/raw/programs-all/civil-engineering-bs.html:575"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "communication-studies-ba",
+   "name": "Communication Studies (BA)",
+   "degree": "BA",
+   "college": "liberal-arts",
+   "url": "https://catalog.calpoly.edu/liberal-arts/communication-studies/communication-studies-ba/",
+   "page": "data/raw/programs-all/communication-studies-ba.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 96 of 120 units read",
+    "main table: 2 free-text row(s) not read as options: \"Select from the following focus areas or any courses in the list below:\"; \"Select any 3000-4000 level COMS courses 4, 5\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/communication-studies-ba.html:575",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 96,
+     "units_ok": false,
+     "courses": 49,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select from the following focus areas or any courses in the list below:",
+       "units": [
+        18,
+        18
+       ],
+       "line": "data/raw/programs-all/communication-studies-ba.html:575"
+      },
+      {
+       "text": "Select any 3000-4000 level COMS courses 4, 5",
+       "units": [
+        6,
+        6
+       ],
+       "line": "data/raw/programs-all/communication-studies-ba.html:575"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "comparative-ethnic-studies-ba",
+   "name": "Comparative Ethnic Studies (BA)",
+   "degree": "BA",
+   "college": "liberal-arts",
+   "url": "https://catalog.calpoly.edu/liberal-arts/ethnic-studies/comparative-ethnic-studies-ba/",
+   "page": "data/raw/programs-all/comparative-ethnic-studies-ba.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 108 of 120 units read",
+    "main table: 1 free-text row(s) not read as options: \"Select any 3000-4000 level ES courses\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/comparative-ethnic-studies-ba.html:575",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 108,
+     "units_ok": false,
+     "courses": 27,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select any 3000-4000 level ES courses",
+       "units": [
+        12,
+        12
+       ],
+       "line": "data/raw/programs-all/comparative-ethnic-studies-ba.html:575"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "CPE",
+   "name": "Computer Engineering (BS)",
+   "degree": "BS",
+   "college": "engineering",
+   "url": "https://catalog.calpoly.edu/engineering/computer-engineering/computer-engineering-bs/",
+   "page": "data/raw/programs/bs-cpe.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "general curriculum: 11 of 28 units read",
+    "general curriculum: 1 amount(s) lost: \"Select from the following: 2\" (14)",
+    "general curriculum: 1 free-text row(s) not read as options: \"Select any 3000-5000 level CPE, CSC, or EE courses\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs/bs-cpe.html:590",
+     "total": [
+      124,
+      128
+     ],
+     "parsed_units": 124,
+     "units_ok": true,
+     "courses": 30,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    },
+    {
+     "table": "general curriculum",
+     "line": "data/raw/programs/bs-cpe.html:594",
+     "total": [
+      28,
+      28
+     ],
+     "parsed_units": 11,
+     "units_ok": false,
+     "courses": 11,
+     "missing": [],
+     "lost_amounts": [
+      {
+       "text": "Select from the following: 2",
+       "units": [
+        14,
+        14
+       ],
+       "line": "data/raw/programs/bs-cpe.html:594"
+      }
+     ],
+     "free_text": [
+      {
+       "text": "Select any 3000-5000 level CPE, CSC, or EE courses",
+       "units": null,
+       "line": "data/raw/programs/bs-cpe.html:594"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "computer-architecture",
+     "name": "Computer Architecture",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Computer Architecture",
+      "line": "data/raw/programs/bs-cpe.html:597",
+      "total": [
+       27,
+       29
+      ],
+      "parsed_units": 27,
+      "units_ok": true,
+      "courses": 16,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "computer-hardware-engineering",
+     "name": "Computer Hardware Engineering",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Computer Hardware Engineering",
+      "line": "data/raw/programs/bs-cpe.html:600",
+      "total": [
+       29,
+       29
+      ],
+      "parsed_units": 29,
+      "units_ok": true,
+      "courses": 37,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "computer-systems",
+     "name": "Computer Systems",
+     "status": "needs work",
+     "reasons": [
+      "Computer Systems: 26 of 29 units read"
+     ],
+     "table": {
+      "table": "Computer Systems",
+      "line": "data/raw/programs/bs-cpe.html:603",
+      "total": [
+       29,
+       30
+      ],
+      "parsed_units": 26,
+      "units_ok": false,
+      "courses": 17,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "embedded-systems",
+     "name": "Embedded Systems",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Embedded Systems",
+      "line": "data/raw/programs/bs-cpe.html:606",
+      "total": [
+       27,
+       29
+      ],
+      "parsed_units": 27,
+      "units_ok": true,
+      "courses": 14,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "robotics-and-autonomous-systems",
+     "name": "Robotics and Autonomous Systems",
+     "status": "needs work",
+     "reasons": [
+      "Robotics and Autonomous Systems: 1 free-text row(s) not read as options: \"Select any 3000-4000 level CPE, CSC, EE, ENGR, or ME courses up to 4 units\""
+     ],
+     "table": {
+      "table": "Robotics and Autonomous Systems",
+      "line": "data/raw/programs/bs-cpe.html:609",
+      "total": [
+       30,
+       30
+      ],
+      "parsed_units": 30,
+      "units_ok": true,
+      "courses": 36,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select any 3000-4000 level CPE, CSC, EE, ENGR, or ME courses up to 4 units",
+        "units": null,
+        "line": "data/raw/programs/bs-cpe.html:609"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "security",
+     "name": "Security",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Security",
+      "line": "data/raw/programs/bs-cpe.html:612",
+      "total": [
+       30,
+       30
+      ],
+      "parsed_units": 30,
+      "units_ok": true,
+      "courses": 38,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": true,
+   "flowchart": true
+  },
+  {
+   "code": "CS",
+   "name": "Computer Science (BS)",
+   "degree": "BS",
+   "college": "engineering",
+   "url": "https://catalog.calpoly.edu/engineering/computer-science-software/computer-science-bs/",
+   "page": "data/raw/programs/bs-cs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "general curriculum: 16 of 23 units read"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs/bs-cs.html:593",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 120,
+     "units_ok": true,
+     "courses": 32,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    },
+    {
+     "table": "general curriculum",
+     "line": "data/raw/programs/bs-cs.html:597",
+     "total": [
+      23,
+      23
+     ],
+     "parsed_units": 16,
+     "units_ok": false,
+     "courses": 270,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "artificial-intelligence-and-machine-learning",
+     "name": "Artificial Intelligence and Machine Learning",
+     "status": "needs work",
+     "reasons": [
+      "Artificial Intelligence and Machine Learning: 22 of 23 units read"
+     ],
+     "table": {
+      "table": "Artificial Intelligence and Machine Learning",
+      "line": "data/raw/programs/bs-cs.html:600",
+      "total": [
+       23,
+       23
+      ],
+      "parsed_units": 22,
+      "units_ok": false,
+      "courses": 103,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "data-engineering",
+     "name": "Data Engineering",
+     "status": "needs work",
+     "reasons": [
+      "Data Engineering: 22 of 23 units read"
+     ],
+     "table": {
+      "table": "Data Engineering",
+      "line": "data/raw/programs/bs-cs.html:603",
+      "total": [
+       23,
+       23
+      ],
+      "parsed_units": 22,
+      "units_ok": false,
+      "courses": 149,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "game-development",
+     "name": "Game Development",
+     "status": "needs work",
+     "reasons": [
+      "Game Development: 22 of 23 units read"
+     ],
+     "table": {
+      "table": "Game Development",
+      "line": "data/raw/programs/bs-cs.html:606",
+      "total": [
+       23,
+       23
+      ],
+      "parsed_units": 22,
+      "units_ok": false,
+      "courses": 112,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "graphics",
+     "name": "Graphics",
+     "status": "needs work",
+     "reasons": [
+      "Graphics: 22 of 23 units read"
+     ],
+     "table": {
+      "table": "Graphics",
+      "line": "data/raw/programs/bs-cs.html:609",
+      "total": [
+       23,
+       23
+      ],
+      "parsed_units": 22,
+      "units_ok": false,
+      "courses": 157,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "privacy-and-security",
+     "name": "Privacy and Security",
+     "status": "needs work",
+     "reasons": [
+      "Privacy and Security: 22 of 23 units read"
+     ],
+     "table": {
+      "table": "Privacy and Security",
+      "line": "data/raw/programs/bs-cs.html:612",
+      "total": [
+       23,
+       23
+      ],
+      "parsed_units": 22,
+      "units_ok": false,
+      "courses": 114,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": true,
+   "flowchart": true
+  },
+  {
+   "code": "construction-management-bs",
+   "name": "Construction Management (BS)",
+   "degree": "BS",
+   "college": "architecture-environmental-design",
+   "url": "https://catalog.calpoly.edu/architecture-environmental-design/construction-management/construction-management-bs/",
+   "page": "data/raw/programs-all/construction-management-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "pass",
+   "reasons": [],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/construction-management-bs.html:574",
+     "total": [
+      123,
+      123
+     ],
+     "parsed_units": 123,
+     "units_ok": true,
+     "courses": 49,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "dairy-science-bs",
+   "name": "Dairy Science (BS)",
+   "degree": "BS",
+   "college": "agriculture-food-environmental-sciences",
+   "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/animal-science/dairy-science-bs/",
+   "page": "data/raw/programs-all/dairy-science-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 102 of 120 units read",
+    "main table: 1 amount(s) lost: \"Select from the following: 2\" (18)"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/dairy-science-bs.html:575",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 102,
+     "units_ok": false,
+     "courses": 54,
+     "missing": [],
+     "lost_amounts": [
+      {
+       "text": "Select from the following: 2",
+       "units": [
+        18,
+        18
+       ],
+       "line": "data/raw/programs-all/dairy-science-bs.html:575"
+      }
+     ],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "data-science-bs",
+   "name": "Data Science (BS)",
+   "degree": "BS",
+   "college": "science-mathematics",
+   "url": "https://catalog.calpoly.edu/science-mathematics/data-science-bs/",
+   "page": "data/raw/programs-all/data-science-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 118 of 120 units read"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/data-science-bs.html:579",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 118,
+     "units_ok": false,
+     "courses": 22,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "machine-learning-engineering",
+     "name": "Machine Learning Engineering",
+     "status": "needs work",
+     "reasons": [
+      "Machine Learning Engineering: 19 of 23 units read"
+     ],
+     "table": {
+      "table": "Machine Learning Engineering",
+      "line": "data/raw/programs-all/data-science-bs.html:582",
+      "total": [
+       23,
+       23
+      ],
+      "parsed_units": 19,
+      "units_ok": false,
+      "courses": 38,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "mathematical-foundations",
+     "name": "Mathematical Foundations",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Mathematical Foundations",
+      "line": "data/raw/programs-all/data-science-bs.html:584",
+      "total": [
+       22,
+       22
+      ],
+      "parsed_units": 22,
+      "units_ok": true,
+      "courses": 7,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "statistical-modeling",
+     "name": "Statistical Modeling",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Statistical Modeling",
+      "line": "data/raw/programs-all/data-science-bs.html:586",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 9,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "economics-bs",
+   "name": "Economics (BS)",
+   "degree": "BS",
+   "college": "business",
+   "url": "https://catalog.calpoly.edu/business/undergraduate/economics-bs/",
+   "page": "data/raw/programs-all/economics-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 118 of 120 units read",
+    "main table: 1 free-text row(s) not read as options: \"Select any 3000-4000 level ECON course 10\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/economics-bs.html:619",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 118,
+     "units_ok": false,
+     "courses": 56,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select any 3000-4000 level ECON course 10",
+       "units": null,
+       "line": "data/raw/programs-all/economics-bs.html:619"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "accounting",
+     "name": "Accounting",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Accounting",
+      "line": "data/raw/programs-all/economics-bs.html:625",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 10,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "consumer-packaging",
+     "name": "Consumer Packaging",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Consumer Packaging",
+      "line": "data/raw/programs-all/economics-bs.html:628",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 15,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "economics-for-data-science",
+     "name": "Economics for Data Science",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Economics for Data Science",
+      "line": "data/raw/programs-all/economics-bs.html:631",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 23,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "entrepreneurship",
+     "name": "Entrepreneurship",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Entrepreneurship",
+      "line": "data/raw/programs-all/economics-bs.html:634",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 16,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "financial-management",
+     "name": "Financial Management",
+     "status": "needs work",
+     "reasons": [
+      "Financial Management: 13 of 22 units read",
+      "Financial Management: 1 free-text row(s) not read as options: \"Select one track from the following: 2\""
+     ],
+     "table": {
+      "table": "Financial Management",
+      "line": "data/raw/programs-all/economics-bs.html:637",
+      "total": [
+       22,
+       22
+      ],
+      "parsed_units": 13,
+      "units_ok": false,
+      "courses": 17,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select one track from the following: 2",
+        "units": [
+         9,
+         11
+        ],
+        "line": "data/raw/programs-all/economics-bs.html:637"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "information-systems-and-analytics",
+     "name": "Information Systems and Analytics",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Information Systems and Analytics",
+      "line": "data/raw/programs-all/economics-bs.html:640",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 18,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "management-and-human-resources",
+     "name": "Management and Human Resources",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Management and Human Resources",
+      "line": "data/raw/programs-all/economics-bs.html:643",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 19,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "marketing-management",
+     "name": "Marketing Management",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Marketing Management",
+      "line": "data/raw/programs-all/economics-bs.html:646",
+      "total": [
+       20,
+       20
+      ],
+      "parsed_units": 20,
+      "units_ok": true,
+      "courses": 22,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "real-estate-finance",
+     "name": "Real Estate Finance",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Real Estate Finance",
+      "line": "data/raw/programs-all/economics-bs.html:649",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 12,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "EE",
+   "name": "Electrical Engineering (BS)",
+   "degree": "BS",
+   "college": "engineering",
+   "url": "https://catalog.calpoly.edu/engineering/electrical/electrical-engineering-bs/",
+   "page": "data/raw/programs/bs-ee.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "general curriculum: 0 of 15 units read",
+    "general curriculum: 1 free-text row(s) not read as options: \"Select from the following:\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs/bs-ee.html:576",
+     "total": [
+      128,
+      128
+     ],
+     "parsed_units": 128,
+     "units_ok": true,
+     "courses": 38,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    },
+    {
+     "table": "general curriculum",
+     "line": "data/raw/programs/bs-ee.html:580",
+     "total": [
+      15,
+      15
+     ],
+     "parsed_units": 0,
+     "units_ok": false,
+     "courses": 75,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select from the following:",
+       "units": [
+        15,
+        15
+       ],
+       "line": "data/raw/programs/bs-ee.html:580"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "electronics-controls-and-communications",
+     "name": "Electronics, Controls, and Communications",
+     "status": "needs work",
+     "reasons": [
+      "Electronics, Controls, and Communications: 0 of 15 units read",
+      "Electronics, Controls, and Communications: 1 free-text row(s) not read as options: \"Select from the following: 1\""
+     ],
+     "table": {
+      "table": "Electronics, Controls, and Communications",
+      "line": "data/raw/programs/bs-ee.html:583",
+      "total": [
+       15,
+       15
+      ],
+      "parsed_units": 0,
+      "units_ok": false,
+      "courses": 42,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select from the following: 1",
+        "units": [
+         15,
+         15
+        ],
+        "line": "data/raw/programs/bs-ee.html:583"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "power",
+     "name": "Power",
+     "status": "needs work",
+     "reasons": [
+      "Power: 3 of 15 units read",
+      "Power: 1 free-text row(s) not read as options: \"Select from the following:\""
+     ],
+     "table": {
+      "table": "Power",
+      "line": "data/raw/programs/bs-ee.html:586",
+      "total": [
+       15,
+       15
+      ],
+      "parsed_units": 3,
+      "units_ok": false,
+      "courses": 27,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select from the following:",
+        "units": [
+         12,
+         12
+        ],
+        "line": "data/raw/programs/bs-ee.html:586"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": true,
+   "flowchart": true
+  },
+  {
+   "code": "english-ba",
+   "name": "English (BA)",
+   "degree": "BA",
+   "college": "liberal-arts",
+   "url": "https://catalog.calpoly.edu/liberal-arts/english/english-ba/",
+   "page": "data/raw/programs-all/english-ba.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 116 of 120 units read",
+    "main table: 1 amount(s) lost: \"Select any GE 3B course in ENGL 1\" (3)"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/english-ba.html:575",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 116,
+     "units_ok": false,
+     "courses": 83,
+     "missing": [],
+     "lost_amounts": [
+      {
+       "text": "Select any GE 3B course in ENGL 1",
+       "units": [
+        3,
+        3
+       ],
+       "line": "data/raw/programs-all/english-ba.html:575"
+      }
+     ],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "environmental-earth-soil-sciences-bs",
+   "name": "Environmental Earth and Soil Sciences (BS)",
+   "degree": "BS",
+   "college": "agriculture-food-environmental-sciences",
+   "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/natural-resources-management-environmental-sciences/environmental-earth-soil-sciences-bs/",
+   "page": "data/raw/programs-all/environmental-earth-soil-sciences-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 116 of 120 units read",
+    "Approved Electives: 1 free-text row(s) not read as options: \"Select from the following emphasis areas: 1, 2\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/environmental-earth-soil-sciences-bs.html:578",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 116,
+     "units_ok": false,
+     "courses": 43,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    },
+    {
+     "table": "Approved Electives",
+     "line": "data/raw/programs-all/environmental-earth-soil-sciences-bs.html:578",
+     "total": null,
+     "parsed_units": 0,
+     "units_ok": true,
+     "courses": 71,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select from the following emphasis areas: 1, 2",
+       "units": [
+        20,
+        22
+       ],
+       "line": "data/raw/programs-all/environmental-earth-soil-sciences-bs.html:578"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "geology",
+     "name": "Geology",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Geology",
+      "line": "data/raw/programs-all/environmental-earth-soil-sciences-bs.html:582",
+      "total": [
+       22,
+       22
+      ],
+      "parsed_units": 22,
+      "units_ok": true,
+      "courses": 8,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "environmental-engineering-bs",
+   "name": "Environmental Engineering (BS)",
+   "degree": "BS",
+   "college": "engineering",
+   "url": "https://catalog.calpoly.edu/engineering/civil-environmental/environmental-engineering-bs/",
+   "page": "data/raw/programs-all/environmental-engineering-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 119 of 132 units read",
+    "main table: 1 free-text row(s) not read as options: \"Select from the following:\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/environmental-engineering-bs.html:575",
+     "total": [
+      132,
+      132
+     ],
+     "parsed_units": 119,
+     "units_ok": false,
+     "courses": 44,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select from the following:",
+       "units": [
+        13,
+        13
+       ],
+       "line": "data/raw/programs-all/environmental-engineering-bs.html:575"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "environmental-management-protection-bs",
+   "name": "Environmental Management and Protection (BS)",
+   "degree": "BS",
+   "college": "agriculture-food-environmental-sciences",
+   "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/natural-resources-management-environmental-sciences/environmental-management-protection-bs/",
+   "page": "data/raw/programs-all/environmental-management-protection-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 113 of 120 units read"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/environmental-management-protection-bs.html:590",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 113,
+     "units_ok": false,
+     "courses": 50,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "conservation-science-and-management",
+     "name": "Conservation Science and Management",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Conservation Science and Management",
+      "line": "data/raw/programs-all/environmental-management-protection-bs.html:594",
+      "total": [
+       15,
+       15
+      ],
+      "parsed_units": 15,
+      "units_ok": true,
+      "courses": 34,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "corporate-environmental-management",
+     "name": "Corporate Environmental Management",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Corporate Environmental Management",
+      "line": "data/raw/programs-all/environmental-management-protection-bs.html:597",
+      "total": [
+       15,
+       15
+      ],
+      "parsed_units": 15,
+      "units_ok": true,
+      "courses": 20,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "environmental-data-science",
+     "name": "Environmental Data Science",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Environmental Data Science",
+      "line": "data/raw/programs-all/environmental-management-protection-bs.html:600",
+      "total": [
+       15,
+       15
+      ],
+      "parsed_units": 15,
+      "units_ok": true,
+      "courses": 17,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "environmental-law-justice-and-policy",
+     "name": "Environmental Law, Justice, and Policy",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Environmental Law, Justice, and Policy",
+      "line": "data/raw/programs-all/environmental-management-protection-bs.html:603",
+      "total": [
+       15,
+       15
+      ],
+      "parsed_units": 15,
+      "units_ok": true,
+      "courses": 14,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "sustainable-agriculture",
+     "name": "Sustainable Agriculture",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Sustainable Agriculture",
+      "line": "data/raw/programs-all/environmental-management-protection-bs.html:606",
+      "total": [
+       15,
+       15
+      ],
+      "parsed_units": 15,
+      "units_ok": true,
+      "courses": 17,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "sustainable-urban-development-and-planning",
+     "name": "Sustainable Urban Development and Planning",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Sustainable Urban Development and Planning",
+      "line": "data/raw/programs-all/environmental-management-protection-bs.html:609",
+      "total": [
+       15,
+       15
+      ],
+      "parsed_units": 15,
+      "units_ok": true,
+      "courses": 15,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "water-science-and-management",
+     "name": "Water Science and Management",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Water Science and Management",
+      "line": "data/raw/programs-all/environmental-management-protection-bs.html:612",
+      "total": [
+       15,
+       15
+      ],
+      "parsed_units": 15,
+      "units_ok": true,
+      "courses": 18,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "experience-and-event-management-bs",
+   "name": "Experience and Event Management (BS)",
+   "degree": "BS",
+   "college": "agriculture-food-environmental-sciences",
+   "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/experience-industry-management/experience-and-event-management-bs/",
+   "page": "data/raw/programs-all/experience-and-event-management-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 118 of 120 units read"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/experience-and-event-management-bs.html:582",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 118,
+     "units_ok": false,
+     "courses": 25,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "event-planning-and-management",
+     "name": "Event Planning and Management",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Event Planning and Management",
+      "line": "data/raw/programs-all/experience-and-event-management-bs.html:586",
+      "total": [
+       18,
+       18
+      ],
+      "parsed_units": 18,
+      "units_ok": true,
+      "courses": 39,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "sport-and-recreation-management",
+     "name": "Sport and Recreation Management",
+     "status": "needs work",
+     "reasons": [
+      "Sport and Recreation Management: 9 of 18 units read",
+      "Sport and Recreation Management: 1 free-text row(s) not read as options: \"Select from the following:\""
+     ],
+     "table": {
+      "table": "Sport and Recreation Management",
+      "line": "data/raw/programs-all/experience-and-event-management-bs.html:589",
+      "total": [
+       18,
+       18
+      ],
+      "parsed_units": 9,
+      "units_ok": false,
+      "courses": 46,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select from the following:",
+        "units": [
+         9,
+         9
+        ],
+        "line": "data/raw/programs-all/experience-and-event-management-bs.html:589"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "tourism-hospitality-and-destination-management",
+     "name": "Tourism, Hospitality, and Destination Management",
+     "status": "needs work",
+     "reasons": [
+      "Tourism, Hospitality, and Destination Management: 12 of 18 units read",
+      "Tourism, Hospitality, and Destination Management: 1 free-text row(s) not read as options: \"Select from the following:\""
+     ],
+     "table": {
+      "table": "Tourism, Hospitality, and Destination Management",
+      "line": "data/raw/programs-all/experience-and-event-management-bs.html:592",
+      "total": [
+       18,
+       18
+      ],
+      "parsed_units": 12,
+      "units_ok": false,
+      "courses": 46,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select from the following:",
+        "units": [
+         6,
+         6
+        ],
+        "line": "data/raw/programs-all/experience-and-event-management-bs.html:592"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "food-science-bs",
+   "name": "Food Science (BS)",
+   "degree": "BS",
+   "college": "agriculture-food-environmental-sciences",
+   "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/food-science-nutrition/food-science-bs/",
+   "page": "data/raw/programs-all/food-science-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "pass",
+   "reasons": [],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/food-science-bs.html:582",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 120,
+     "units_ok": true,
+     "courses": 25,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "culinology",
+     "name": "Culinology®",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Culinology®",
+      "line": "data/raw/programs-all/food-science-bs.html:585",
+      "total": [
+       12,
+       12
+      ],
+      "parsed_units": 12,
+      "units_ok": true,
+      "courses": 5,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "food-safety",
+     "name": "Food Safety",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Food Safety",
+      "line": "data/raw/programs-all/food-science-bs.html:588",
+      "total": [
+       12,
+       12
+      ],
+      "parsed_units": 12,
+      "units_ok": true,
+      "courses": 11,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "sustainable-food-technology",
+     "name": "Sustainable Food Technology",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Sustainable Food Technology",
+      "line": "data/raw/programs-all/food-science-bs.html:591",
+      "total": [
+       12,
+       12
+      ],
+      "parsed_units": 12,
+      "units_ok": true,
+      "courses": 8,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "forest-fire-sciences-bs",
+   "name": "Forest and Fire Sciences (BS)",
+   "degree": "BS",
+   "college": "agriculture-food-environmental-sciences",
+   "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/natural-resources-management-environmental-sciences/forest-fire-sciences-bs/",
+   "page": "data/raw/programs-all/forest-fire-sciences-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "pass",
+   "reasons": [],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/forest-fire-sciences-bs.html:582",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 120,
+     "units_ok": true,
+     "courses": 23,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "forest-resources",
+     "name": "Forest Resources",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Forest Resources",
+      "line": "data/raw/programs-all/forest-fire-sciences-bs.html:586",
+      "total": [
+       22,
+       22
+      ],
+      "parsed_units": 22,
+      "units_ok": true,
+      "courses": 25,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "water-science",
+     "name": "Water Science",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Water Science",
+      "line": "data/raw/programs-all/forest-fire-sciences-bs.html:589",
+      "total": [
+       22,
+       22
+      ],
+      "parsed_units": 22,
+      "units_ok": true,
+      "courses": 19,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "wildland-fire",
+     "name": "Wildland Fire",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Wildland Fire",
+      "line": "data/raw/programs-all/forest-fire-sciences-bs.html:592",
+      "total": [
+       22,
+       22
+      ],
+      "parsed_units": 22,
+      "units_ok": true,
+      "courses": 18,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "engineering-bs",
+   "name": "General Engineering (BS)",
+   "degree": "BS",
+   "college": "engineering",
+   "url": "https://catalog.calpoly.edu/engineering/general/engineering-bs/",
+   "page": "data/raw/programs-all/engineering-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "pass",
+   "reasons": [],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/engineering-bs.html:578",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 120,
+     "units_ok": true,
+     "courses": 24,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "graphic-communication-bs",
+   "name": "Graphic Communication (BS)",
+   "degree": "BS",
+   "college": "liberal-arts",
+   "url": "https://catalog.calpoly.edu/liberal-arts/graphic-communication/graphic-communication-bs/",
+   "page": "data/raw/programs-all/graphic-communication-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "pass",
+   "reasons": [],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/graphic-communication-bs.html:588",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 120,
+     "units_ok": true,
+     "courses": 25,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "design-reproduction-technology",
+     "name": "Design Reproduction Technology",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Design Reproduction Technology",
+      "line": "data/raw/programs-all/graphic-communication-bs.html:592",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 18,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "graphic-communication-management",
+     "name": "Graphic Communication Management",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Graphic Communication Management",
+      "line": "data/raw/programs-all/graphic-communication-bs.html:595",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 16,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "graphics-for-packaging",
+     "name": "Graphics for Packaging",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Graphics for Packaging",
+      "line": "data/raw/programs-all/graphic-communication-bs.html:598",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 15,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "immersive-experience-design",
+     "name": "Immersive Experience Design",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Immersive Experience Design",
+      "line": "data/raw/programs-all/graphic-communication-bs.html:601",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 18,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "user-experience-user-interface",
+     "name": "User Experience/User Interface",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "User Experience/User Interface",
+      "line": "data/raw/programs-all/graphic-communication-bs.html:604",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 18,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "history-ba",
+   "name": "History (BA)",
+   "degree": "BA",
+   "college": "liberal-arts",
+   "url": "https://catalog.calpoly.edu/liberal-arts/history/history-ba/",
+   "page": "data/raw/programs-all/history-ba.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 103 of 120 units read",
+    "main table: 1 amount(s) lost: \"Select any 2000 level HIST courses\" (6)",
+    "main table: 2 free-text row(s) not read as options: \"Select any 3000-4000 level HIST courses 2, 3\"; \"Select any GE Upper-Division 4 course not in HIST 1\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/history-ba.html:575",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 103,
+     "units_ok": false,
+     "courses": 38,
+     "missing": [],
+     "lost_amounts": [
+      {
+       "text": "Select any 2000 level HIST courses",
+       "units": [
+        6,
+        6
+       ],
+       "line": "data/raw/programs-all/history-ba.html:575"
+      }
+     ],
+     "free_text": [
+      {
+       "text": "Select any 3000-4000 level HIST courses 2, 3",
+       "units": [
+        8,
+        8
+       ],
+       "line": "data/raw/programs-all/history-ba.html:575"
+      },
+      {
+       "text": "Select any GE Upper-Division 4 course not in HIST 1",
+       "units": [
+        3,
+        3
+       ],
+       "line": "data/raw/programs-all/history-ba.html:575"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "industrial-engineering-bs",
+   "name": "Industrial Engineering (BS)",
+   "degree": "BS",
+   "college": "engineering",
+   "url": "https://catalog.calpoly.edu/engineering/industrial-manufacturing/industrial-engineering-bs/",
+   "page": "data/raw/programs-all/industrial-engineering-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "pass",
+   "reasons": [],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/industrial-engineering-bs.html:575",
+     "total": [
+      127,
+      128
+     ],
+     "parsed_units": 127,
+     "units_ok": true,
+     "courses": 74,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "industrial-technology-packaging-bs",
+   "name": "Industrial Technology and Packaging (BS)",
+   "degree": "BS",
+   "college": "business",
+   "url": "https://catalog.calpoly.edu/business/undergraduate/industrial-technology-packaging-bs/",
+   "page": "data/raw/programs-all/industrial-technology-packaging-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 118 of 120 units read"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:589",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 118,
+     "units_ok": false,
+     "courses": 22,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "industrial-technology",
+     "name": "Industrial Technology",
+     "status": "needs work",
+     "reasons": [
+      "Industrial Technology: 24 of 30 units read",
+      "Industrial Technology: 1 free-text row(s) not read as options: \"Select from the following: 1\""
+     ],
+     "table": {
+      "table": "Industrial Technology",
+      "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:592",
+      "total": [
+       30,
+       30
+      ],
+      "parsed_units": 24,
+      "units_ok": false,
+      "courses": 37,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select from the following: 1",
+        "units": [
+         6,
+         8
+        ],
+        "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:592"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "packaging",
+     "name": "Packaging",
+     "status": "needs work",
+     "reasons": [
+      "Packaging: 21 of 30 units read",
+      "Packaging: 1 free-text row(s) not read as options: \"Select from the following: 1\""
+     ],
+     "table": {
+      "table": "Packaging",
+      "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:595",
+      "total": [
+       30,
+       30
+      ],
+      "parsed_units": 21,
+      "units_ok": false,
+      "courses": 36,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select from the following: 1",
+        "units": [
+         9,
+         11
+        ],
+        "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:595"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "interdisciplinary-studies-ba",
+   "name": "Interdisciplinary Studies (BA)",
+   "degree": "BA",
+   "college": "liberal-arts",
+   "url": "https://catalog.calpoly.edu/liberal-arts/interdisciplinary-studies/interdisciplinary-studies-ba/",
+   "page": "data/raw/programs-all/interdisciplinary-studies-ba.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 118 of 120 units read"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:586",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 118,
+     "units_ok": false,
+     "courses": 29,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "ethics-law-and-social-justice",
+     "name": "Ethics, Law, and Social Justice",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Ethics, Law, and Social Justice",
+      "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:590",
+      "total": [
+       18,
+       18
+      ],
+      "parsed_units": 18,
+      "units_ok": true,
+      "courses": 28,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "global-citizenship-and-social-sustainability",
+     "name": "Global Citizenship and Social Sustainability",
+     "status": "needs work",
+     "reasons": [
+      "Global Citizenship and Social Sustainability: 2 free-text row(s) not read as options: \"Select any 3000-4000 level CHIN, FR, GER, ITAL, JPNS, SPAN, or WLC courses\"; \"Select any course that was not taken to satisfy a requirement above\""
+     ],
+     "table": {
+      "table": "Global Citizenship and Social Sustainability",
+      "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:593",
+      "total": [
+       18,
+       18
+      ],
+      "parsed_units": 18,
+      "units_ok": true,
+      "courses": 48,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select any 3000-4000 level CHIN, FR, GER, ITAL, JPNS, SPAN, or WLC courses",
+        "units": null,
+        "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:593"
+       },
+       {
+        "text": "Select any course that was not taken to satisfy a requirement above",
+        "units": null,
+        "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:593"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "health-and-society",
+     "name": "Health and Society",
+     "status": "needs work",
+     "reasons": [
+      "Health and Society: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement above\""
+     ],
+     "table": {
+      "table": "Health and Society",
+      "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:596",
+      "total": [
+       18,
+       18
+      ],
+      "parsed_units": 18,
+      "units_ok": true,
+      "courses": 38,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select any course that was not taken to satisfy a requirement above",
+        "units": null,
+        "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:596"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "science-technology-and-society",
+     "name": "Science, Technology, and Society",
+     "status": "needs work",
+     "reasons": [
+      "Science, Technology, and Society: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement above\""
+     ],
+     "table": {
+      "table": "Science, Technology, and Society",
+      "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:599",
+      "total": [
+       18,
+       18
+      ],
+      "parsed_units": 18,
+      "units_ok": true,
+      "courses": 34,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select any course that was not taken to satisfy a requirement above",
+        "units": null,
+        "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:599"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "visual-media-and-cultural-studies",
+     "name": "Visual, Media, and Cultural Studies",
+     "status": "needs work",
+     "reasons": [
+      "Visual, Media, and Cultural Studies: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement listed above\""
+     ],
+     "table": {
+      "table": "Visual, Media, and Cultural Studies",
+      "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:602",
+      "total": [
+       18,
+       18
+      ],
+      "parsed_units": 18,
+      "units_ok": true,
+      "courses": 48,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select any course that was not taken to satisfy a requirement listed above",
+        "units": null,
+        "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:602"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "journalism-bs",
+   "name": "Journalism (BS)",
+   "degree": "BS",
+   "college": "liberal-arts",
+   "url": "https://catalog.calpoly.edu/liberal-arts/journalism/journalism-bs/",
+   "page": "data/raw/programs-all/journalism-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 111 of 120 units read",
+    "main table: 1 free-text row(s) not read as options: \"Select any JOUR courses 2\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/journalism-bs.html:584",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 111,
+     "units_ok": false,
+     "courses": 16,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select any JOUR courses 2",
+       "units": [
+        9,
+        9
+       ],
+       "line": "data/raw/programs-all/journalism-bs.html:584"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "media-innovation",
+     "name": "Media Innovation",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Media Innovation",
+      "line": "data/raw/programs-all/journalism-bs.html:588",
+      "total": [
+       15,
+       15
+      ],
+      "parsed_units": 15,
+      "units_ok": true,
+      "courses": 7,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "news",
+     "name": "News",
+     "status": "needs work",
+     "reasons": [
+      "News: 6 of 15 units read",
+      "News: 1 free-text row(s) not read as options: \"Select from the following:\""
+     ],
+     "table": {
+      "table": "News",
+      "line": "data/raw/programs-all/journalism-bs.html:591",
+      "total": [
+       15,
+       15
+      ],
+      "parsed_units": 6,
+      "units_ok": false,
+      "courses": 11,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select from the following:",
+        "units": [
+         9,
+         9
+        ],
+        "line": "data/raw/programs-all/journalism-bs.html:591"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "public-relations",
+     "name": "Public Relations",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Public Relations",
+      "line": "data/raw/programs-all/journalism-bs.html:594",
+      "total": [
+       15,
+       15
+      ],
+      "parsed_units": 15,
+      "units_ok": true,
+      "courses": 7,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "individualized-course-of-study",
+     "name": "Individualized Course of Study",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Individualized Course of Study",
+      "line": "data/raw/programs-all/journalism-bs.html:597",
+      "total": [
+       15,
+       15
+      ],
+      "parsed_units": 15,
+      "units_ok": true,
+      "courses": 23,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "kinesiology-bs",
+   "name": "Kinesiology (BS)",
+   "degree": "BS",
+   "college": "science-mathematics",
+   "url": "https://catalog.calpoly.edu/science-mathematics/kinesiology-public-health/kinesiology-bs/",
+   "page": "data/raw/programs-all/kinesiology-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 118 of 120 units read"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/kinesiology-bs.html:582",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 118,
+     "units_ok": false,
+     "courses": 30,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "exercise-science",
+     "name": "Exercise Science",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Exercise Science",
+      "line": "data/raw/programs-all/kinesiology-bs.html:586",
+      "total": [
+       18,
+       18
+      ],
+      "parsed_units": 18,
+      "units_ok": true,
+      "courses": 13,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "health-promotion",
+     "name": "Health Promotion",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Health Promotion",
+      "line": "data/raw/programs-all/kinesiology-bs.html:589",
+      "total": [
+       18,
+       18
+      ],
+      "parsed_units": 18,
+      "units_ok": true,
+      "courses": 16,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "sport-science",
+     "name": "Sport Science",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Sport Science",
+      "line": "data/raw/programs-all/kinesiology-bs.html:592",
+      "total": [
+       17,
+       17
+      ],
+      "parsed_units": 17,
+      "units_ok": true,
+      "courses": 13,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "landscape-architecture-bla",
+   "name": "Landscape Architecture (BLA)",
+   "degree": "BLA",
+   "college": "architecture-environmental-design",
+   "url": "https://catalog.calpoly.edu/architecture-environmental-design/landscape-architecture/landscape-architecture-bla/",
+   "page": "data/raw/programs-all/landscape-architecture-bla.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 137 of 146 units read",
+    "main table: 1 free-text row(s) not read as options: \"Select from the following:\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/landscape-architecture-bla.html:575",
+     "total": [
+      146,
+      148
+     ],
+     "parsed_units": 137,
+     "units_ok": false,
+     "courses": 87,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select from the following:",
+       "units": [
+        9,
+        9
+       ],
+       "line": "data/raw/programs-all/landscape-architecture-bla.html:575"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "liberal-arts-engineering-studies-bs",
+   "name": "Liberal Arts and Engineering Studies (BS)",
+   "degree": "BS",
+   "college": "interdisciplinary-programs",
+   "url": "https://catalog.calpoly.edu/interdisciplinary-programs/liberal-arts-engineering-studies-bs/",
+   "page": "data/raw/programs-all/liberal-arts-engineering-studies-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "pass",
+   "reasons": [],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/liberal-arts-engineering-studies-bs.html:593",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 120,
+     "units_ok": true,
+     "courses": 11,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "computer-science",
+     "name": "Computer Science",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Computer Science",
+      "line": "data/raw/programs-all/liberal-arts-engineering-studies-bs.html:597",
+      "total": [
+       26,
+       26
+      ],
+      "parsed_units": 26,
+      "units_ok": true,
+      "courses": 4,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "electrical-engineering",
+     "name": "Electrical Engineering",
+     "status": "needs work",
+     "reasons": [
+      "Electrical Engineering: 25 of 26 units read"
+     ],
+     "table": {
+      "table": "Electrical Engineering",
+      "line": "data/raw/programs-all/liberal-arts-engineering-studies-bs.html:600",
+      "total": [
+       26,
+       26
+      ],
+      "parsed_units": 25,
+      "units_ok": false,
+      "courses": 5,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "industrial-engineering",
+     "name": "Industrial Engineering",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Industrial Engineering",
+      "line": "data/raw/programs-all/liberal-arts-engineering-studies-bs.html:603",
+      "total": [
+       26,
+       26
+      ],
+      "parsed_units": 26,
+      "units_ok": true,
+      "courses": 6,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "engineering-individualized-course-of-study",
+     "name": "Engineering Individualized Course of Study",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Engineering Individualized Course of Study",
+      "line": "data/raw/programs-all/liberal-arts-engineering-studies-bs.html:606",
+      "total": [
+       26,
+       26
+      ],
+      "parsed_units": 26,
+      "units_ok": true,
+      "courses": 0,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "liberal-arts-focused-course-of-study",
+     "name": "Liberal Arts Focused Course of Study",
+     "status": "needs work",
+     "reasons": [
+      "Liberal Arts Focused Course of Study: 0 of 16 units read",
+      "Liberal Arts Focused Course of Study: 1 free-text row(s) not read as options: \"Select from the following: 1,2,3,4\""
+     ],
+     "table": {
+      "table": "Liberal Arts Focused Course of Study",
+      "line": "data/raw/programs-all/liberal-arts-engineering-studies-bs.html:610",
+      "total": [
+       16,
+       16
+      ],
+      "parsed_units": 0,
+      "units_ok": false,
+      "courses": 0,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select from the following: 1,2,3,4",
+        "units": [
+         16,
+         16
+        ],
+        "line": "data/raw/programs-all/liberal-arts-engineering-studies-bs.html:610"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "technical-and-professional-communication",
+     "name": "Technical and Professional Communication",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Technical and Professional Communication",
+      "line": "data/raw/programs-all/liberal-arts-engineering-studies-bs.html:613",
+      "total": [
+       16,
+       16
+      ],
+      "parsed_units": 16,
+      "units_ok": true,
+      "courses": 14,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "liberal-arts-individualized-course-of-study",
+     "name": "Liberal Arts Individualized Course of Study",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Liberal Arts Individualized Course of Study",
+      "line": "data/raw/programs-all/liberal-arts-engineering-studies-bs.html:616",
+      "total": [
+       16,
+       16
+      ],
+      "parsed_units": 16,
+      "units_ok": true,
+      "courses": 0,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "liberal-studies-bs",
+   "name": "Liberal Studies (BS)",
+   "degree": "BS",
+   "college": "science-mathematics",
+   "url": "https://catalog.calpoly.edu/science-mathematics/liberal-studies/liberal-studies-bs/",
+   "page": "data/raw/programs-all/liberal-studies-bs.html",
+   "offered_at": "San Luis Obispo Campus and Cuesta College",
+   "status": "needs work",
+   "reasons": [
+    "main table: 118 of 120 units read"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/liberal-studies-bs.html:592",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 118,
+     "units_ok": false,
+     "courses": 32,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "environmental-education",
+     "name": "Environmental Education",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Environmental Education",
+      "line": "data/raw/programs-all/liberal-studies-bs.html:596",
+      "total": [
+       12,
+       12
+      ],
+      "parsed_units": 12,
+      "units_ok": true,
+      "courses": 25,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "human-development",
+     "name": "Human Development",
+     "status": "needs work",
+     "reasons": [
+      "Human Development: 10 of 12 units read",
+      "Human Development: 1 free-text row(s) not read as options: \"Select any CD course\""
+     ],
+     "table": {
+      "table": "Human Development",
+      "line": "data/raw/programs-all/liberal-studies-bs.html:599",
+      "total": [
+       12,
+       12
+      ],
+      "parsed_units": 10,
+      "units_ok": false,
+      "courses": 19,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select any CD course",
+        "units": [
+         2,
+         2
+        ],
+        "line": "data/raw/programs-all/liberal-studies-bs.html:599"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "mathematics",
+     "name": "Mathematics",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Mathematics",
+      "line": "data/raw/programs-all/liberal-studies-bs.html:602",
+      "total": [
+       14,
+       14
+      ],
+      "parsed_units": 14,
+      "units_ok": true,
+      "courses": 11,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "english",
+     "name": "English",
+     "status": "needs work",
+     "reasons": [
+      "English: 11 of 14 units read",
+      "English: 1 free-text row(s) not read as options: \"Select from the following:\""
+     ],
+     "table": {
+      "table": "English",
+      "line": "data/raw/programs-all/liberal-studies-bs.html:605",
+      "total": [
+       14,
+       14
+      ],
+      "parsed_units": 11,
+      "units_ok": false,
+      "courses": 20,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select from the following:",
+        "units": [
+         3,
+         3
+        ],
+        "line": "data/raw/programs-all/liberal-studies-bs.html:605"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "science",
+     "name": "Science",
+     "status": "needs work",
+     "reasons": [
+      "Science: 4 of 12 units read",
+      "Science: 1 free-text row(s) not read as options: \"Select from the following: 1, 2\""
+     ],
+     "table": {
+      "table": "Science",
+      "line": "data/raw/programs-all/liberal-studies-bs.html:608",
+      "total": [
+       12,
+       12
+      ],
+      "parsed_units": 4,
+      "units_ok": false,
+      "courses": 39,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select from the following: 1, 2",
+        "units": [
+         7,
+         8
+        ],
+        "line": "data/raw/programs-all/liberal-studies-bs.html:608"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "social-science",
+     "name": "Social Science",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Social Science",
+      "line": "data/raw/programs-all/liberal-studies-bs.html:611",
+      "total": [
+       12,
+       12
+      ],
+      "parsed_units": 12,
+      "units_ok": true,
+      "courses": 30,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "teaching-english-to-speakers-of-other-languages",
+     "name": "Teaching English to Speakers of Other Languages",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Teaching English to Speakers of Other Languages",
+      "line": "data/raw/programs-all/liberal-studies-bs.html:614",
+      "total": [
+       13,
+       13
+      ],
+      "parsed_units": 13,
+      "units_ok": true,
+      "courses": 6,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "manufacturing-engineering-bs",
+   "name": "Manufacturing Engineering (BS)",
+   "degree": "BS",
+   "college": "engineering",
+   "url": "https://catalog.calpoly.edu/engineering/industrial-manufacturing/manufacturing-engineering-bs/",
+   "page": "data/raw/programs-all/manufacturing-engineering-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "pass",
+   "reasons": [],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/manufacturing-engineering-bs.html:575",
+     "total": [
+      128,
+      129
+     ],
+     "parsed_units": 128,
+     "units_ok": true,
+     "courses": 72,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "marine-sciences-bs",
+   "name": "Marine Sciences (BS)",
+   "degree": "BS",
+   "college": "science-mathematics",
+   "url": "https://catalog.calpoly.edu/science-mathematics/biological-sciences/marine-sciences-bs/",
+   "page": "data/raw/programs-all/marine-sciences-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 119 of 120 units read"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/marine-sciences-bs.html:575",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 119,
+     "units_ok": false,
+     "courses": 103,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "materials-engineering-bs",
+   "name": "Materials Engineering (BS)",
+   "degree": "BS",
+   "college": "engineering",
+   "url": "https://catalog.calpoly.edu/engineering/materials/materials-engineering-bs/",
+   "page": "data/raw/programs-all/materials-engineering-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "pass",
+   "reasons": [],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/materials-engineering-bs.html:575",
+     "total": [
+      125,
+      127
+     ],
+     "parsed_units": 125,
+     "units_ok": true,
+     "courses": 95,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "MATH",
+   "name": "Mathematics (BS)",
+   "degree": "BS",
+   "college": "science-mathematics",
+   "url": "https://catalog.calpoly.edu/science-mathematics/mathematics/mathematics-bs/",
+   "page": "data/raw/programs/bs-math.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 93 of 120 units read",
+    "main table: 4 free-text row(s) not read as options: \"Select one of the following Tracks: 2, 3, 4, 5\"; \"Select 7 courses from List A\"; \"Select 4 courses from List A and 3 courses from List B\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs/bs-math.html:569",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 93,
+     "units_ok": false,
+     "courses": 69,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select one of the following Tracks: 2, 3, 4, 5",
+       "units": [
+        21,
+        23
+       ],
+       "line": "data/raw/programs/bs-math.html:569"
+      },
+      {
+       "text": "Select 7 courses from List A",
+       "units": null,
+       "line": "data/raw/programs/bs-math.html:569"
+      },
+      {
+       "text": "Select 4 courses from List A and 3 courses from List B",
+       "units": null,
+       "line": "data/raw/programs/bs-math.html:569"
+      },
+      {
+       "text": "Select 3 courses from List A and 4 courses from List C",
+       "units": null,
+       "line": "data/raw/programs/bs-math.html:569"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": true,
+   "flowchart": false
+  },
+  {
+   "code": "microbiology-bs",
+   "name": "Microbiology (BS)",
+   "degree": "BS",
+   "college": "science-mathematics",
+   "url": "https://catalog.calpoly.edu/science-mathematics/biological-sciences/microbiology-bs/",
+   "page": "data/raw/programs-all/microbiology-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 119 of 120 units read"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/microbiology-bs.html:575",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 119,
+     "units_ok": false,
+     "courses": 71,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "music-ba",
+   "name": "Music (BA)",
+   "degree": "BA",
+   "college": "liberal-arts",
+   "url": "https://catalog.calpoly.edu/liberal-arts/music/music-ba/",
+   "page": "data/raw/programs-all/music-ba.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 119 of 120 units read"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/music-ba.html:575",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 119,
+     "units_ok": false,
+     "courses": 67,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "nutrition-bs",
+   "name": "Nutrition (BS)",
+   "degree": "BS",
+   "college": "agriculture-food-environmental-sciences",
+   "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/food-science-nutrition/nutrition-bs/",
+   "page": "data/raw/programs-all/nutrition-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "pass",
+   "reasons": [],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/nutrition-bs.html:580",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 120,
+     "units_ok": true,
+     "courses": 25,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "dietetics",
+     "name": "Dietetics",
+     "status": "needs work",
+     "reasons": [
+      "Dietetics: 1 free-text row(s) not read as options: \"Select any 3000-4000 level BIO, CHEM, HLTH, MATH, PHYS, or PSY course\""
+     ],
+     "table": {
+      "table": "Dietetics",
+      "line": "data/raw/programs-all/nutrition-bs.html:584",
+      "total": [
+       15,
+       15
+      ],
+      "parsed_units": 15,
+      "units_ok": true,
+      "courses": 19,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select any 3000-4000 level BIO, CHEM, HLTH, MATH, PHYS, or PSY course",
+        "units": null,
+        "line": "data/raw/programs-all/nutrition-bs.html:584"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "nutrition-and-pre-health-sciences",
+     "name": "Nutrition and Pre-Health Sciences",
+     "status": "needs work",
+     "reasons": [
+      "Nutrition and Pre-Health Sciences: 1 free-text row(s) not read as options: \"Select any BIO, CHEM, MATH, PHYS, or PSY courses 2\""
+     ],
+     "table": {
+      "table": "Nutrition and Pre-Health Sciences",
+      "line": "data/raw/programs-all/nutrition-bs.html:587",
+      "total": [
+       15,
+       15
+      ],
+      "parsed_units": 15,
+      "units_ok": true,
+      "courses": 3,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select any BIO, CHEM, MATH, PHYS, or PSY courses 2",
+        "units": null,
+        "line": "data/raw/programs-all/nutrition-bs.html:587"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "philosophy-ba",
+   "name": "Philosophy (BA)",
+   "degree": "BA",
+   "college": "liberal-arts",
+   "url": "https://catalog.calpoly.edu/liberal-arts/philosophy/philosophy-ba/",
+   "page": "data/raw/programs-all/philosophy-ba.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 114 of 120 units read",
+    "main table: 2 free-text row(s) not read as options: \"Select any course not taken from History of Philosophy Electives or PHIL 4429\"; \"Select any GE Upper-Division 3 course not in PHIL 4\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/philosophy-ba.html:582",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 114,
+     "units_ok": false,
+     "courses": 21,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select any course not taken from History of Philosophy Electives or PHIL 4429",
+       "units": [
+        3,
+        3
+       ],
+       "line": "data/raw/programs-all/philosophy-ba.html:582"
+      },
+      {
+       "text": "Select any GE Upper-Division 3 course not in PHIL 4",
+       "units": [
+        3,
+        3
+       ],
+       "line": "data/raw/programs-all/philosophy-ba.html:582"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "ethics-and-society",
+     "name": "Ethics and Society",
+     "status": "needs work",
+     "reasons": [
+      "Ethics and Society: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement listed above\""
+     ],
+     "table": {
+      "table": "Ethics and Society",
+      "line": "data/raw/programs-all/philosophy-ba.html:586",
+      "total": [
+       15,
+       15
+      ],
+      "parsed_units": 15,
+      "units_ok": true,
+      "courses": 16,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select any course that was not taken to satisfy a requirement listed above",
+        "units": null,
+        "line": "data/raw/programs-all/philosophy-ba.html:586"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "ethics-of-science-and-technology",
+     "name": "Ethics of Science and Technology",
+     "status": "needs work",
+     "reasons": [
+      "Ethics of Science and Technology: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement listed above\""
+     ],
+     "table": {
+      "table": "Ethics of Science and Technology",
+      "line": "data/raw/programs-all/philosophy-ba.html:589",
+      "total": [
+       15,
+       15
+      ],
+      "parsed_units": 15,
+      "units_ok": true,
+      "courses": 18,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select any course that was not taken to satisfy a requirement listed above",
+        "units": null,
+        "line": "data/raw/programs-all/philosophy-ba.html:589"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "philosophy-and-religion",
+     "name": "Philosophy and Religion",
+     "status": "needs work",
+     "reasons": [
+      "Philosophy and Religion: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement listed above\""
+     ],
+     "table": {
+      "table": "Philosophy and Religion",
+      "line": "data/raw/programs-all/philosophy-ba.html:592",
+      "total": [
+       15,
+       15
+      ],
+      "parsed_units": 15,
+      "units_ok": true,
+      "courses": 17,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select any course that was not taken to satisfy a requirement listed above",
+        "units": null,
+        "line": "data/raw/programs-all/philosophy-ba.html:592"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "physics-ba",
+   "name": "Physics (BA)",
+   "degree": "BA",
+   "college": "science-mathematics",
+   "url": "https://catalog.calpoly.edu/science-mathematics/physics/physics-ba/",
+   "page": "data/raw/programs-all/physics-ba.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "pass",
+   "reasons": [],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/physics-ba.html:575",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 120,
+     "units_ok": true,
+     "courses": 22,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "PHYS",
+   "name": "Physics (BS)",
+   "degree": "BS",
+   "college": "science-mathematics",
+   "url": "https://catalog.calpoly.edu/science-mathematics/physics/physics-bs/",
+   "page": "data/raw/programs/bs-phys.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 101 of 120 units read",
+    "main table: 1 amount(s) lost: \"Select from the following:\" (19)"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs/bs-phys.html:569",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 101,
+     "units_ok": false,
+     "courses": 28,
+     "missing": [],
+     "lost_amounts": [
+      {
+       "text": "Select from the following:",
+       "units": [
+        19,
+        19
+       ],
+       "line": "data/raw/programs/bs-phys.html:569"
+      }
+     ],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": true,
+   "flowchart": false
+  },
+  {
+   "code": "plant-sciences-bs",
+   "name": "Plant Sciences (BS)",
+   "degree": "BS",
+   "college": "agriculture-food-environmental-sciences",
+   "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/plant-sciences/plant-sciences-bs/",
+   "page": "data/raw/programs-all/plant-sciences-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "pass",
+   "reasons": [],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/plant-sciences-bs.html:581",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 120,
+     "units_ok": true,
+     "courses": 19,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "fruit-and-crop-science",
+     "name": "Fruit and Crop Science",
+     "status": "needs work",
+     "reasons": [
+      "Fruit and Crop Science: 20 of 37 units read",
+      "Fruit and Crop Science: 1 amount(s) lost: \"Select from the following: 1\" (17)"
+     ],
+     "table": {
+      "table": "Fruit and Crop Science",
+      "line": "data/raw/programs-all/plant-sciences-bs.html:585",
+      "total": [
+       37,
+       37
+      ],
+      "parsed_units": 20,
+      "units_ok": false,
+      "courses": 27,
+      "missing": [],
+      "lost_amounts": [
+       {
+        "text": "Select from the following: 1",
+        "units": [
+         17,
+         17
+        ],
+        "line": "data/raw/programs-all/plant-sciences-bs.html:585"
+       }
+      ],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "environmental-horticultural-science",
+     "name": "Environmental Horticultural Science",
+     "status": "needs work",
+     "reasons": [
+      "Environmental Horticultural Science: 22 of 37 units read",
+      "Environmental Horticultural Science: 1 amount(s) lost: \"Select from the following:\" (15)"
+     ],
+     "table": {
+      "table": "Environmental Horticultural Science",
+      "line": "data/raw/programs-all/plant-sciences-bs.html:588",
+      "total": [
+       37,
+       37
+      ],
+      "parsed_units": 22,
+      "units_ok": false,
+      "courses": 19,
+      "missing": [],
+      "lost_amounts": [
+       {
+        "text": "Select from the following:",
+        "units": [
+         15,
+         15
+        ],
+        "line": "data/raw/programs-all/plant-sciences-bs.html:588"
+       }
+      ],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "plant-protection-science",
+     "name": "Plant Protection Science",
+     "status": "needs work",
+     "reasons": [
+      "Plant Protection Science: 19 of 37 units read",
+      "Plant Protection Science: 1 amount(s) lost: \"Select from the following:\" (18)"
+     ],
+     "table": {
+      "table": "Plant Protection Science",
+      "line": "data/raw/programs-all/plant-sciences-bs.html:591",
+      "total": [
+       37,
+       37
+      ],
+      "parsed_units": 19,
+      "units_ok": false,
+      "courses": 26,
+      "missing": [],
+      "lost_amounts": [
+       {
+        "text": "Select from the following:",
+        "units": [
+         18,
+         18
+        ],
+        "line": "data/raw/programs-all/plant-sciences-bs.html:591"
+       }
+      ],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "political-science-ba",
+   "name": "Political Science (BA)",
+   "degree": "BA",
+   "college": "liberal-arts",
+   "url": "https://catalog.calpoly.edu/liberal-arts/political-science/political-science-ba/",
+   "page": "data/raw/programs-all/political-science-ba.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 108 of 120 units read",
+    "main table: 1 free-text row(s) not read as options: \"Select any 3000-4000 level POLS courses 2, 3\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/political-science-ba.html:584",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 108,
+     "units_ok": false,
+     "courses": 24,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select any 3000-4000 level POLS courses 2, 3",
+       "units": [
+        12,
+        12
+       ],
+       "line": "data/raw/programs-all/political-science-ba.html:584"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "global-politics",
+     "name": "Global Politics",
+     "status": "needs work",
+     "reasons": [
+      "Global Politics: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement listed above\""
+     ],
+     "table": {
+      "table": "Global Politics",
+      "line": "data/raw/programs-all/political-science-ba.html:588",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 24,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select any course that was not taken to satisfy a requirement listed above",
+        "units": null,
+        "line": "data/raw/programs-all/political-science-ba.html:588"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "pre-law",
+     "name": "Pre-Law",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Pre-Law",
+      "line": "data/raw/programs-all/political-science-ba.html:591",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 21,
+      "units_ok": true,
+      "courses": 23,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "u-s-politics",
+     "name": "U.S. Politics",
+     "status": "needs work",
+     "reasons": [
+      "U.S. Politics: 18 of 21 units read",
+      "U.S. Politics: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement listed above 1, 2, 3\""
+     ],
+     "table": {
+      "table": "U.S. Politics",
+      "line": "data/raw/programs-all/political-science-ba.html:594",
+      "total": [
+       21,
+       21
+      ],
+      "parsed_units": 18,
+      "units_ok": false,
+      "courses": 23,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select any course that was not taken to satisfy a requirement listed above 1, 2, 3",
+        "units": [
+         3,
+         3
+        ],
+        "line": "data/raw/programs-all/political-science-ba.html:594"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "psychology-bs",
+   "name": "Psychology (BS)",
+   "degree": "BS",
+   "college": "liberal-arts",
+   "url": "https://catalog.calpoly.edu/liberal-arts/psychology-child-development/psychology-bs/",
+   "page": "data/raw/programs-all/psychology-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 109 of 120 units read",
+    "main table: 1 free-text row(s) not read as options: \"Select any 3000-4000 level PSY courses\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/psychology-bs.html:575",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 109,
+     "units_ok": false,
+     "courses": 49,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select any 3000-4000 level PSY courses",
+       "units": [
+        8,
+        8
+       ],
+       "line": "data/raw/programs-all/psychology-bs.html:575"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "public-health-bs",
+   "name": "Public Health (BS)",
+   "degree": "BS",
+   "college": "science-mathematics",
+   "url": "https://catalog.calpoly.edu/science-mathematics/kinesiology-public-health/public-health-bs/",
+   "page": "data/raw/programs-all/public-health-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "pass",
+   "reasons": [],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/public-health-bs.html:582",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 120,
+     "units_ok": true,
+     "courses": 31,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "community-health-promotion",
+     "name": "Community Health Promotion",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Community Health Promotion",
+      "line": "data/raw/programs-all/public-health-bs.html:586",
+      "total": [
+       12,
+       12
+      ],
+      "parsed_units": 12,
+      "units_ok": true,
+      "courses": 10,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "health-equity-and-global-health",
+     "name": "Health Equity and Global Health",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Health Equity and Global Health",
+      "line": "data/raw/programs-all/public-health-bs.html:589",
+      "total": [
+       12,
+       12
+      ],
+      "parsed_units": 12,
+      "units_ok": true,
+      "courses": 11,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "health-management-and-administration",
+     "name": "Health Management and Administration",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Health Management and Administration",
+      "line": "data/raw/programs-all/public-health-bs.html:592",
+      "total": [
+       12,
+       12
+      ],
+      "parsed_units": 12,
+      "units_ok": true,
+      "courses": 10,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "sociology-ba",
+   "name": "Sociology (BA)",
+   "degree": "BA",
+   "college": "liberal-arts",
+   "url": "https://catalog.calpoly.edu/liberal-arts/social-sciences/sociology-ba/",
+   "page": "data/raw/programs-all/sociology-ba.html",
+   "offered_at": "San Luis Obispo Campus and Allan Hancock College",
+   "status": "needs work",
+   "reasons": [
+    "main table: 105 of 120 units read",
+    "main table: 1 free-text row(s) not read as options: \"Select any SOC course 2\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/sociology-ba.html:589",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 105,
+     "units_ok": false,
+     "courses": 16,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [
+      {
+       "text": "Select any SOC course 2",
+       "units": [
+        15,
+        15
+       ],
+       "line": "data/raw/programs-all/sociology-ba.html:589"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "criminal-justice",
+     "name": "Criminal Justice",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Criminal Justice",
+      "line": "data/raw/programs-all/sociology-ba.html:593",
+      "total": [
+       16,
+       16
+      ],
+      "parsed_units": 16,
+      "units_ok": true,
+      "courses": 20,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "organizations",
+     "name": "Organizations",
+     "status": "needs work",
+     "reasons": [
+      "Organizations: 15 of 16 units read",
+      "Organizations: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement listed above\""
+     ],
+     "table": {
+      "table": "Organizations",
+      "line": "data/raw/programs-all/sociology-ba.html:596",
+      "total": [
+       16,
+       16
+      ],
+      "parsed_units": 15,
+      "units_ok": false,
+      "courses": 19,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select any course that was not taken to satisfy a requirement listed above",
+        "units": null,
+        "line": "data/raw/programs-all/sociology-ba.html:596"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "social-justice",
+     "name": "Social Justice",
+     "status": "needs work",
+     "reasons": [
+      "Social Justice: 14 of 16 units read",
+      "Social Justice: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement listed above\""
+     ],
+     "table": {
+      "table": "Social Justice",
+      "line": "data/raw/programs-all/sociology-ba.html:599",
+      "total": [
+       16,
+       16
+      ],
+      "parsed_units": 14,
+      "units_ok": false,
+      "courses": 14,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [
+       {
+        "text": "Select any course that was not taken to satisfy a requirement listed above",
+        "units": null,
+        "line": "data/raw/programs-all/sociology-ba.html:599"
+       }
+      ],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "social-services",
+     "name": "Social Services",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Social Services",
+      "line": "data/raw/programs-all/sociology-ba.html:602",
+      "total": [
+       16,
+       16
+      ],
+      "parsed_units": 16,
+      "units_ok": true,
+      "courses": 28,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "SE",
+   "name": "Software Engineering (BS)",
+   "degree": "BS",
+   "college": "engineering",
+   "url": "https://catalog.calpoly.edu/engineering/computer-science-software/software-engineering-bs/",
+   "page": "data/raw/programs/bs-se.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 116 of 120 units read"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs/bs-se.html:569",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 116,
+     "units_ok": false,
+     "courses": 51,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    },
+    {
+     "table": "Technical Electives",
+     "line": "data/raw/programs/bs-se.html:569",
+     "total": null,
+     "parsed_units": 3,
+     "units_ok": true,
+     "courses": 105,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    },
+    {
+     "table": "Approved Mathematics/Statistics/Science Electives",
+     "line": "data/raw/programs/bs-se.html:569",
+     "total": null,
+     "parsed_units": 6,
+     "units_ok": true,
+     "courses": 47,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": true,
+   "flowchart": true
+  },
+  {
+   "code": "spanish-ba",
+   "name": "Spanish (BA)",
+   "degree": "BA",
+   "college": "liberal-arts",
+   "url": "https://catalog.calpoly.edu/liberal-arts/world-languages-cultures/spanish-ba/",
+   "page": "data/raw/programs-all/spanish-ba.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 119 of 120 units read"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/spanish-ba.html:575",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 119,
+     "units_ok": false,
+     "courses": 111,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "STAT",
+   "name": "Statistics (BS)",
+   "degree": "BS",
+   "college": "science-mathematics",
+   "url": "https://catalog.calpoly.edu/science-mathematics/statistics/statistics-bs/",
+   "page": "data/raw/programs/bs-stat.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 110 of 120 units read",
+    "main table: 1 amount(s) lost: \"Select from the following:\" (9)"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs/bs-stat.html:569",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 110,
+     "units_ok": false,
+     "courses": 51,
+     "missing": [],
+     "lost_amounts": [
+      {
+       "text": "Select from the following:",
+       "units": [
+        9,
+        9
+       ],
+       "line": "data/raw/programs/bs-stat.html:569"
+      }
+     ],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": true,
+   "flowchart": false
+  },
+  {
+   "code": "theatre-arts-ba",
+   "name": "Theatre Arts (BA)",
+   "degree": "BA",
+   "college": "liberal-arts",
+   "url": "https://catalog.calpoly.edu/liberal-arts/theatre-dance/theatre-arts-ba/",
+   "page": "data/raw/programs-all/theatre-arts-ba.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "pass",
+   "reasons": [],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/theatre-arts-ba.html:575",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 120,
+     "units_ok": true,
+     "courses": 41,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "wine-viticulture-bs",
+   "name": "Wine and Viticulture (BS)",
+   "degree": "BS",
+   "college": "agriculture-food-environmental-sciences",
+   "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/wine-viticulture/wine-viticulture-bs/",
+   "page": "data/raw/programs-all/wine-viticulture-bs.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "main table: 116 of 120 units read"
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs-all/wine-viticulture-bs.html:582",
+     "total": [
+      120,
+      120
+     ],
+     "parsed_units": 116,
+     "units_ok": false,
+     "courses": 19,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "enology",
+     "name": "Enology",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Enology",
+      "line": "data/raw/programs-all/wine-viticulture-bs.html:586",
+      "total": [
+       36,
+       36
+      ],
+      "parsed_units": 36,
+      "units_ok": true,
+      "courses": 11,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "viticulture",
+     "name": "Viticulture",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Viticulture",
+      "line": "data/raw/programs-all/wine-viticulture-bs.html:589",
+      "total": [
+       33,
+       33
+      ],
+      "parsed_units": 33,
+      "units_ok": true,
+      "courses": 11,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "wine-business",
+     "name": "Wine Business",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Wine Business",
+      "line": "data/raw/programs-all/wine-viticulture-bs.html:592",
+      "total": [
+       36,
+       36
+      ],
+      "parsed_units": 36,
+      "units_ok": true,
+      "courses": 14,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": false,
+   "flowchart": false
+  },
+  {
+   "code": "ME",
+   "name": "Mechanical Engineering (BS) (San Luis Obispo Campus)",
+   "degree": "BS",
+   "college": "engineering",
+   "url": "https://catalog.calpoly.edu/engineering/mechanical/mechanical-engineering-bs/",
+   "page": "data/raw/programs/bs-me.html",
+   "offered_at": "San Luis Obispo Campus",
+   "status": "needs work",
+   "reasons": [
+    "general curriculum: 11 of 22 units read",
+    "general curriculum: 1 amount(s) lost: \"Select from the following: 2,3,4\" (11)",
+    "general curriculum: 1 free-text row(s) not read as options: \"Select 0 - 4 units from:\""
+   ],
+   "tables": [
+    {
+     "table": "main table",
+     "line": "data/raw/programs/bs-me.html:580",
+     "total": [
+      128,
+      129
+     ],
+     "parsed_units": 128,
+     "units_ok": true,
+     "courses": 34,
+     "missing": [],
+     "lost_amounts": [],
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": []
+    },
+    {
+     "table": "general curriculum",
+     "line": "data/raw/programs/bs-me.html:584",
+     "total": [
+      22,
+      23
+     ],
+     "parsed_units": 11,
+     "units_ok": false,
+     "courses": 8,
+     "missing": [],
+     "lost_amounts": [
+      {
+       "text": "Select from the following: 2,3,4",
+       "units": [
+        11,
+        12
+       ],
+       "line": "data/raw/programs/bs-me.html:584"
+      }
+     ],
+     "free_text": [
+      {
+       "text": "Select 0 - 4 units from:",
+       "units": null,
+       "line": "data/raw/programs/bs-me.html:584"
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": []
+    }
+   ],
+   "concentrations": [
+    {
+     "key": "energy-resources",
+     "name": "Energy Resources",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Energy Resources",
+      "line": "data/raw/programs/bs-me.html:587",
+      "total": [
+       22,
+       23
+      ],
+      "parsed_units": 22,
+      "units_ok": true,
+      "courses": 17,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "sustainable-technology-for-the-built-environment-hvac-r",
+     "name": "Sustainable Technology for the Built Environment (HVAC&R)",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Sustainable Technology for the Built Environment (HVAC&R)",
+      "line": "data/raw/programs/bs-me.html:590",
+      "total": [
+       23,
+       23
+      ],
+      "parsed_units": 23,
+      "units_ok": true,
+      "courses": 8,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "mechatronics",
+     "name": "Mechatronics",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Mechatronics",
+      "line": "data/raw/programs/bs-me.html:593",
+      "total": [
+       22,
+       23
+      ],
+      "parsed_units": 22,
+      "units_ok": true,
+      "courses": 11,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    },
+    {
+     "key": "manufacturing",
+     "name": "Manufacturing",
+     "status": "pass",
+     "reasons": [],
+     "table": {
+      "table": "Manufacturing",
+      "line": "data/raw/programs/bs-me.html:596",
+      "total": [
+       22,
+       23
+      ],
+      "parsed_units": 22,
+      "units_ok": true,
+      "courses": 20,
+      "missing": [],
+      "lost_amounts": [],
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": []
+     }
+    }
+   ],
+   "excluded_concentrations": [],
+   "ours": true,
+   "flowchart": true
+  }
+ ]
+}
