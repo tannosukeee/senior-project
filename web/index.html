@@ -342,6 +342,14 @@
         ul.term-list .tail { margin-left: auto; display: inline-flex; gap: 8px; align-items: baseline; font-size: 13px; white-space: nowrap; }
         ul.term-list .u { font-family: var(--sans); color: var(--muted); min-width: 16px; text-align: right; font-variant-numeric: tabular-nums; }
         .note { font-size: 13px; line-height: 16px; color: var(--muted); }
+        /* what the major was checked with: the label is text; the edge colour only repeats it */
+        .banner { margin: 8px 0 16px; padding: 12px; border: 1px solid var(--line-strong); border-left-width: 4px; border-radius: 8px; background: var(--raised); font-size: 14px; line-height: 20px; }
+        .banner p { margin: 0 0 4px; }
+        .banner ul { margin: 4px 0; padding-left: 20px; }
+        .banner .label { font-weight: 600; }
+        .banner.level-1, .banner.level-2 { border-left-color: var(--green); }
+        .banner.level-3 { border-left-color: var(--check-line); }
+        .banner.level-4 { border-left-color: var(--bad); }
 
         /* ---- sign in / setup ---- */
         #gate { position: fixed; inset: 0; z-index: 10; background: var(--page) var(--grain); overflow-y: auto; padding: 64px 16px; }
@@ -380,6 +388,8 @@
         #gateCard .alt button { margin-left: -8px; }
         #gateCard .sub { color: var(--text-2); margin: -16px 0 24px; }
         #gateCard .choices { display: flex; flex-direction: column; gap: 4px; }
+        #gateCard fieldset.choices { border: 0; margin: 0 0 12px; padding: 0; }
+        #gateCard fieldset.choices legend { padding: 0 0 4px; font-size: 13px; color: var(--muted); }
         #gateCard .choices label {
             display: flex;
             align-items: center;
@@ -582,6 +592,7 @@
     <script src="dominance_data.js"></script>
     <script src="programs_data.js"></script>
     <script src="elective_fill_data.js"></script>
+    <script src="programs_index.js"></script>
     <script>
         // Load the signed-in student's major before the planner starts: every analysis in the
         // planner reads REQUIREMENTS and DOMINANCE once, so changing major or concentration reloads the page.
@@ -596,7 +607,15 @@
             const want = acct && acct.me && acct.me.concentration;
             window.MAJOR = "CS";
             window.CONCENTRATION = null;
-            if (window.PROGRAMS && PROGRAMS[code]) {
+            window.EXTRA_MAJOR = null;
+            const entry = window.PROGRAM_INDEX && PROGRAM_INDEX.programs.find(p => p.code === code);
+            if (entry && entry.file && !(window.PROGRAMS && PROGRAMS[code])) {
+                // A major outside our 8 (planner only, docs/report/limitations.md "Every San Luis Obispo program"):
+                // its program file and the extra graph load here, before the planner starts, and nothing else
+                // does. Our 8 majors never load the extra graph (tests/e2e/test_user_flow.py).
+                window.EXTRA_MAJOR = { code, want };
+                document.write(`<script src="graph_extra_data.js"><\/script><script src="${entry.file}"><\/script>`);
+            } else if (window.PROGRAMS && PROGRAMS[code]) {
                 const P = PROGRAMS[code];
                 const conc = (P.concentrations || []).find(c => c.key === want);
                 window.MAJOR = code;
@@ -606,6 +625,30 @@
                     catalogTotal: P.catalog_total };
                 window.DOMINANCE = conc ? conc.dominance : P.dominance;
             }
+        })();
+    </script>
+    <script>
+        // A new major: graph.json + the extra graph's patch (same as prereq.graph.all_programs.apply_patch: its
+        // nodes replace or add, edges_remove go, edges_add come), then its requirements. No dominance and no
+        // suggested electives (no analysis covers these majors). If a file did not load, the planner stays on CS.
+        (function () {
+            const X = window.EXTRA_MAJOR;
+            if (!X) return;
+            const P = window.PROGRAMS && PROGRAMS[X.code], E = window.GRAPH_EXTRA;
+            if (!P || !E) { window.EXTRA_MAJOR = null; return; }
+            const at = new Map(GRAPH.nodes.map((n, i) => [n.id, i]));
+            for (const n of E.nodes) { if (at.has(n.id)) GRAPH.nodes[at.get(n.id)] = n; else GRAPH.nodes.push(n); }
+            const key = e => `${e.source}|${e.target}|${e.type}`;
+            const drop = new Set(E.edges_remove.map(key));
+            GRAPH.edges = GRAPH.edges.filter(e => !drop.has(key(e))).concat(E.edges_add);
+            const conc = (P.concentrations || []).find(c => c.key === X.want);
+            window.MAJOR = X.code;
+            window.CONCENTRATION = conc ? conc.key : null;
+            const name = PROGRAM_INDEX.programs.find(p => p.code === X.code).name;
+            window.REQUIREMENTS = { degree: P.degree + " " + name + (conc ? ", " + conc.name + " concentration" : ""), catalog: "2026-28",
+                groups: conc ? P.groups.filter(g => g.source !== "general curriculum").concat(conc.groups) : P.groups,
+                catalogTotal: P.catalog_total };
+            window.DOMINANCE = null;
         })();
     </script>
     <script>
@@ -629,7 +672,8 @@
         // changes): an either/or drops a leaf for another major, an AND with one is unmet, and a tree left with
         // nothing this major can meet becomes graduate standing. The panel still shows the catalog's tree
         // (shownTree). Same rule as for_major in src/prereq/analysis/choice.py (tests/test_major_rule.py).
-        const MAJOR_NAME = (window.PROGRAMS && PROGRAMS[window.MAJOR] && PROGRAMS[window.MAJOR].name) || "Computer Science";
+        const indexEntry = code => (window.PROGRAM_INDEX && PROGRAM_INDEX.programs.find(p => p.code === code)) || null;
+        const MAJOR_NAME = (indexEntry(window.MAJOR) || {}).name || (window.PROGRAMS && PROGRAMS[window.MAJOR] && PROGRAMS[window.MAJOR].name) || "Computer Science";
         const requiredMajor = t => {
             const m = t.leaf === "OTHER" && /^([A-Z][a-z]+(?: [A-Z][a-z]+)*) majors?$/.exec(t.text || "");
             return m ? m[1] : null;
@@ -1661,16 +1705,59 @@
             return me.plan;
         }
 
+        // What the major was checked with (docs/report/limitations.md, "Labels"): our 8 majors' entry in
+        // programs_index.js, a new major's "health" in its program file. Every failed automated check is listed
+        // in plain words at every level, and the requirements the parser did not read (an amount lost, a
+        // free-text "Select" row) are notes with their catalog line, never planned. With a concentration its
+        // checks replace the General Curriculum's, as its groups do; a new major's label follows them.
+        function majorHealth() {
+            const entry = indexEntry(MAJOR);
+            const H = window.EXTRA_MAJOR ? PROGRAMS[MAJOR].health : entry && entry.health;
+            if (!H) return null;
+            const conc = CONCENTRATION ? H.concentrations[CONCENTRATION] : null;
+            const keep = x => !(conc && x.table === "general curriculum");
+            const checks = H.checks.filter(keep).concat(conc ? conc.checks : []);
+            const notes = H.notes.filter(keep).concat(conc ? conc.notes : []);
+            const level = H.level <= 2 ? H.level : checks.length ? 4 : 3;
+            return { level, label: PROGRAM_INDEX.levels[level], checks, notes, url: entry && entry.url };
+        }
+        const LEVEL_TEXT = {
+            1: "The plan for this major was compared with an example flowchart published by Cal Poly College of Engineering Student Services (2026-2028 semester catalog).",
+            2: "The requirements for this major were reviewed by hand against the catalog; there is no example flowchart for it.",
+            3: "Read from the catalog page by the automated parser, and every automated check passed. No person has checked it: compare with the catalog page.",
+            4: "Read from the catalog page by the automated parser, and the checks below failed. Compare with the catalog page before relying on this plan.",
+        };
+        const lineOf = where => escapeHtml(where.split("/").pop());
+        function bannerHtml() {
+            const h = majorHealth();
+            if (!h) return "";
+            const checks = h.checks.map(c => `<li>${escapeHtml(c.text)} <span class="grey">(${lineOf(c.line)})</span>`
+                + (c.doc ? ` <a href="${escapeHtml(c.doc)}">limitations.md</a>` : "") + `</li>`).join("");
+            const off = window.EXTRA_MAJOR ? `<p>Planner only: auto-fill electives and the bottleneck analysis are off, and no analysis covers this major.</p>` : "";
+            return `<div class="banner level-${h.level}" role="note" data-level="${h.level}"><p><b class="label">${h.label}</b></p>`
+                + `<p>${LEVEL_TEXT[h.level]}${h.url ? ` <a href="${escapeHtml(h.url)}" target="_blank" rel="noopener">Catalog page</a>` : ""}</p>`
+                + (checks ? `<p>Failed automated checks:</p><ul>${checks}</ul>` : `<p>No automated check failed.</p>`) + off + `</div>`;
+        }
+        function notesHtml() {
+            const h = majorHealth();
+            if (!h || !h.notes.length) return "";
+            const units = u => u ? `${u[0] === u[1] ? u[0] : u[0] + "-" + u[1]} units` : "amount not given";
+            return `<p class="note req-notes">Not in the plan (the catalog gives these as text the parser does not read):<br>` + h.notes.map(n =>
+                `${escapeHtml(n.under || "Requirement")}: “${escapeHtml(n.text)}”, ${units(n.units)}`
+                + `${n.kind === "lost_amounts" ? " (amount not read)" : " (free text)"} <span class="grey">${lineOf(n.line)}</span>`).join("<br>") + `</p>`;
+        }
+        const canFill = () => !window.EXTRA_MAJOR;
+
         function planHtml() {
             const opts = planOpts();
             const r = buildPlan(opts);
             const regularTerms = r.terms.filter(t => t.season !== "SU").length;
             const starts = ["SP 2027", "F 2027", "SP 2028", "F 2028"];
-            let html = `<div class="plan-controls">
+            let html = bannerHtml() + `<div class="plan-controls">
                 <label>Start <select id="planStart">${starts.map(s => `<option value="${s}" ${s === opts.start ? "selected" : ""}>${SEASON_NAME[s.split(" ")[0]]} ${s.split(" ")[1]}</option>`).join("")}</select></label>
                 <label>Units per term <input id="planCap" type="number" min="4" max="24" value="${opts.cap}"></label>
                 <label class="check"><input type="checkbox" id="planSummer" ${opts.summer ? "checked" : ""}> Summers</label>
-                <label class="check"><input type="checkbox" id="planFill" ${opts.fillElectives ? "checked" : ""}> Auto-fill electives</label>` +
+                ${canFill() ? `<label class="check"><input type="checkbox" id="planFill" ${opts.fillElectives ? "checked" : ""}> Auto-fill electives</label>` : ""}` +
                 seniorGroups().map(g => {
                     const rule = ruleOption(g).join("+"), pick = chosenOption(g).join("+");
                     const name = /senior|capstone/i.test(g.label) ? g.label : "Senior project";
@@ -1679,7 +1766,7 @@
                         return `<option value="${v}" ${v === pick ? "selected" : ""}>${o.join(" + ")}${v === rule ? " (suggested)" : ""}</option>`;
                     }).join("") + `</select></label>`;
                 }).join("") + `</div>`;
-            if (r.terms.length === 0 && r.unscheduled.length === 0) return html + `<p class="grey">Nothing left to schedule</p>`;
+            if (r.terms.length === 0 && r.unscheduled.length === 0) return html + `<p class="grey">Nothing left to schedule</p>` + notesHtml();
 
             // What-if: compare with the same plan without any failure.
             const cost = delayCosts(opts);
@@ -1713,7 +1800,7 @@
             const tot = REQUIREMENTS.catalogTotal;
             // Suggested electives (the toggle): they fill only room the plan leaves, so the terms and the bounds
             // above are the required plan's.
-            const fill = opts.fillElectives ? fillElectives(r) : null;
+            const fill = opts.fillElectives && canFill() ? fillElectives(r) : null;
             const suggUnits = fill ? fill.terms.reduce((s, xs) => s + xs.reduce((a, x) => a + x.units, 0), 0) : 0;
             const shortRows = fill ? fill.rows.filter(row => row.short > 0) : [];
             if (tot) {
@@ -1783,6 +1870,7 @@
                 .map(g => [g, chosenOption(g), plusOf(g, chosenOption(g))]).filter(([, , t]) => t);
             if (free.length) html += `<p class="note">${free.map(([g, o, t]) =>
                 `${escapeHtml(g.label)}: ${o.join(" & ")} also needs ${escapeHtml(t)}, not placed in a term.`).join("<br>")}</p>`;
+            html += notesHtml();
             html += `<p class="note">Fail +N is how many terms you lose if you fail the course once. Required courses only.</p>`;
             return html;
         }
@@ -1990,7 +2078,9 @@
                 const parts = [];
                 if (needed.has(id)) parts.push(needed.get(id).section || needed.get(id).label);
                 const f = floats.get(id);
-                const timing = f === undefined ? "" : f === 0 ? "zero float: any delay delays graduation"
+                // A negative float is critical too: the forward pass took a quicker either/or branch than the one the
+                // plan takes (docs/report/limitations.md (c), "Negative float"); "can wait -1 terms" would be wrong.
+                const timing = f === undefined ? "" : f <= 0 ? "zero float: any delay delays graduation"
                     : `can wait ${word(f)} term${f === 1 ? "" : "s"}`;     // (V)
                 if (timing) parts.push(timing);
                 const n = unlocks(id);
@@ -2005,7 +2095,7 @@
             const others = allOpen.filter(id => !needed.has(id) && inSubject(id));
 
             const items = ids => ids.length
-                ? `<ul class="courses">${ids.map(id => `<li class="${floats.get(id) === 0 ? "crit" : ""}">${link(id)} ${byId[id].title}<br><span class="grey">${reason(id)}</span></li>`).join("")}</ul>`
+                ? `<ul class="courses">${ids.map(id => `<li class="${floats.get(id) <= 0 ? "crit" : ""}">${link(id)} ${byId[id].title}<br><span class="grey">${reason(id)}</span></li>`).join("")}</ul>`
                 : `<p class="grey">None</p>`;
             const section = (title, ids, open) =>
                 `<details class="section"${open ? " open" : ""}><summary>${title} <span class="count">${ids.length}</span></summary>${items(ids)}</details>`;
@@ -2096,15 +2186,25 @@
         }
 
         // Header and side panel: major names, and the subjects offered in "Show".
-        const majorName = code => (window.PROGRAMS && PROGRAMS[code] ? PROGRAMS[code].name : "Computer Science");
+        const majorName = code => (indexEntry(code) || {}).name || (window.PROGRAMS && PROGRAMS[code] ? PROGRAMS[code].name : "Computer Science");
+        // Every San Luis Obispo program (programs_index.js), by college; our 8 majors keep their codes (CS, ...).
+        const majorsByCollege = () => {
+            const by = new Map();
+            for (const p of (window.PROGRAM_INDEX ? PROGRAM_INDEX.programs : [{ code: "CS", name: "Computer Science", degree: "BS", college: "engineering" }]))
+                (by.get(p.college) || by.set(p.college, []).get(p.college)).push(p);
+            return [...by].map(([c, ps]) => [(window.PROGRAM_INDEX && PROGRAM_INDEX.colleges[c]) || c, ps]);
+        };
         function fillMajorControls() {
-            const codes = window.PROGRAMS ? Object.keys(PROGRAMS) : ["CS"];
-            document.getElementById("majorPick").innerHTML =
-                codes.map(c => `<option value="${c}" ${c === MAJOR ? "selected" : ""}>${majorName(c)}</option>`).join("");
-            // Concentration (CS, CPE, ME): the General Curriculum is the default, as in the catalog and the analyses.
-            const concs = (window.PROGRAMS && PROGRAMS[MAJOR] && PROGRAMS[MAJOR].concentrations) || [];
+            document.getElementById("majorPick").innerHTML = majorsByCollege().map(([college, ps]) => `<optgroup label="${escapeHtml(college)}">`
+                + ps.map(p => `<option value="${p.code}" ${p.code === MAJOR ? "selected" : ""}>${escapeHtml(p.name)} (${p.degree})</option>`).join("")
+                + `</optgroup>`).join("");
+            // Concentration: the General Curriculum is the default, as in the catalog and the analyses (CS, CPE, ME).
+            // A new major with no General Curriculum table plans its major courses only until one is chosen.
+            const P = window.PROGRAMS && PROGRAMS[MAJOR];
+            const concs = (P && P.concentrations) || [];
+            const none = window.EXTRA_MAJOR && !P.general_curriculum ? "None (major courses only)" : "General Curriculum";
             document.getElementById("concRow").hidden = concs.length === 0;
-            document.getElementById("concPick").innerHTML = `<option value="">General Curriculum</option>`
+            document.getElementById("concPick").innerHTML = `<option value="">${none}</option>`
                 + concs.map(c => `<option value="${c.key}" ${c.key === CONCENTRATION ? "selected" : ""}>${escapeHtml(c.name)}</option>`).join("");
             // Subjects that appear most in this degree, for the "Show" filter.
             const bySubject = {};
@@ -2190,10 +2290,9 @@
                     <div class="field"><input type="text" id="wzName" value="${escapeHtml(w.name)}" placeholder="Name" autocomplete="given-name"></div>
                     ${w.msg ? `<p class="no" role="alert">${w.msg}</p>` : ""}${nav("wizardNext")}`;
             } else if (w.step === 2) {
-                const codes = window.PROGRAMS ? Object.keys(PROGRAMS) : ["CS"];
                 body = `<h1>Major</h1>
-                    <div class="field"><div class="choices">${codes.map(c =>
-                        radio("wzMajor", c, `${majorName(c)} (${c})`, w.major === c)).join("")}</div></div>
+                    <div class="field">${majorsByCollege().map(([college, ps]) => `<fieldset class="choices"><legend>${escapeHtml(college)}</legend>`
+                        + ps.map(p => radio("wzMajor", p.code, `${escapeHtml(p.name)} (${p.degree})`, w.major === p.code)).join("") + `</fieldset>`).join("")}</div>
                     ${nav("wizardNext")}`;
             } else if (w.step === 3) {
                 body = `<h1>Catalog</h1>

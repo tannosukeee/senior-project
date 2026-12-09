@@ -884,17 +884,19 @@
   ],
   "health": {
    "status": "pass",
-   "reasons": [],
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
    "notes": [],
    "concentrations": {
     "aeronautics": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "astronautics": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -1273,41 +1275,67 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 98 of 120 units read",
-    "main table: 1 amount(s) lost: \"Select any 3000-4000 level AGB courses\" (12)",
-    "main table: 2 free-text row(s) not read as options: \"Select any 4000 level AGB course\"; \"Select any AG, AGC, AGED, ASCI, BRAE, DSCI, EIM, ERSC, ESCI, FSN, NR, PLSC, SS, or WVIT courses 2\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/agricultural-business-bs.html:575",
+     "text": "“Select any 3000-4000 level AGB courses” (12 units) in Agribusiness General Electives is free text, not read as courses"
+    },
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/agricultural-business-bs.html:575",
+     "text": "“Select any 4000 level AGB course” (3 units) in Major Courses is free text, not read as courses"
+    },
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/agricultural-business-bs.html:575",
+     "text": "“Select any AG, AGC, AGED, ASCI, BRAE, DSCI, EIM, ERSC, ESCI, FSN, NR, PLSC, SS, or WVIT courses 2” (6 units) in Support Courses is free text, not read as courses"
+    },
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/agricultural-business-bs.html:575",
+     "text": "Units in the degree requirements are given as ranges that add up to 119-121; the catalog total is 120 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any 3000-4000 level AGB courses",
      "units": [
       12,
       12
      ],
-     "line": "data/raw/programs-all/agricultural-business-bs.html:575",
-     "kind": "lost_amounts"
+     "under": "Agribusiness General Electives",
+     "line": "data/raw/programs-all/agricultural-business-bs.html:575"
     },
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any 4000 level AGB course",
      "units": [
       3,
       3
      ],
-     "line": "data/raw/programs-all/agricultural-business-bs.html:575",
-     "kind": "free_text"
+     "under": "Major Courses",
+     "line": "data/raw/programs-all/agricultural-business-bs.html:575"
     },
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any AG, AGC, AGED, ASCI, BRAE, DSCI, EIM, ERSC, ESCI, FSN, NR, PLSC, SS, or WVIT courses 2",
      "units": [
       6,
       6
      ],
-     "line": "data/raw/programs-all/agricultural-business-bs.html:575",
-     "kind": "free_text"
+     "under": "Support Courses",
+     "line": "data/raw/programs-all/agricultural-business-bs.html:575"
     }
    ],
    "concentrations": {}
@@ -1929,7 +1957,9 @@
   "dominance": null,
   "health": {
    "status": "pass",
-   "reasons": [],
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
    "notes": [],
    "concentrations": {}
   }
@@ -2653,31 +2683,50 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 95 of 120 units read",
-    "main table: 1 free-text row(s) not read as options: \"Select courses from the Guide to Approved Electives - Emphasis Areas below\"",
-    "Guide to Approved Agricultural Electives - Emphasis Areas: 1 free-text row(s) not read as options: \"Select Emphasis Area of choice:\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/agricultural-science-bs.html:575",
+     "text": "“Select courses from the Guide to Approved Electives - Emphasis Areas below” (18 units) in Approved Electives is free text, not read as courses"
+    },
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/agricultural-science-bs.html:575",
+     "text": "Units in the degree requirements are given as ranges that add up to 113-127; the catalog total is 120 (the plan counts the low end of each range)"
+    },
+    {
+     "table": "Guide to Approved Agricultural Electives - Emphasis Areas",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/agricultural-science-bs.html:575",
+     "text": "“Select Emphasis Area of choice:” (18 units) in Required Courses is free text, not read as courses"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select courses from the Guide to Approved Electives - Emphasis Areas below",
      "units": [
       18,
       18
      ],
-     "line": "data/raw/programs-all/agricultural-science-bs.html:575",
-     "kind": "free_text"
+     "under": "Approved Electives",
+     "line": "data/raw/programs-all/agricultural-science-bs.html:575"
     },
     {
      "table": "Guide to Approved Agricultural Electives - Emphasis Areas",
+     "kind": "free_text",
      "text": "Select Emphasis Area of choice:",
      "units": [
       18,
       18
      ],
-     "line": "data/raw/programs-all/agricultural-science-bs.html:575",
-     "kind": "free_text"
+     "under": "Required Courses",
+     "line": "data/raw/programs-all/agricultural-science-bs.html:575"
     }
    ],
    "concentrations": {}
@@ -3285,16 +3334,24 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "Approved Electives: 1 free-text row(s) not read as options: \"Select any ASCI, DSCI, PLSC course 1\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "Approved Electives",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/agricultural-systems-management-bs.html:575",
+     "text": "“Select any ASCI, DSCI, PLSC course 1” in Animal or Plant Production Course is free text, not read as courses"
+    }
    ],
    "notes": [
     {
      "table": "Approved Electives",
+     "kind": "free_text",
      "text": "Select any ASCI, DSCI, PLSC course 1",
      "units": null,
-     "line": "data/raw/programs-all/agricultural-systems-management-bs.html:575",
-     "kind": "free_text"
+     "under": "Animal or Plant Production Course",
+     "line": "data/raw/programs-all/agricultural-systems-management-bs.html:575"
     }
    ],
    "concentrations": {}
@@ -3884,20 +3941,33 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 105 of 120 units read",
-    "main table: 1 free-text row(s) not read as options: \"Select any 3000-5000 level ASCI or DSCI courses 3, 4\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/animal-science-bs.html:574",
+     "text": "“Select any 3000-5000 level ASCI or DSCI courses 3, 4” (12 units) in Approved Electives is free text, not read as courses"
+    },
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/animal-science-bs.html:574",
+     "text": "Units in the degree requirements are given as ranges that add up to 117-123; the catalog total is 120 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any 3000-5000 level ASCI or DSCI courses 3, 4",
      "units": [
       12,
       12
      ],
-     "line": "data/raw/programs-all/animal-science-bs.html:574",
-     "kind": "free_text"
+     "under": "Approved Electives",
+     "line": "data/raw/programs-all/animal-science-bs.html:574"
     }
    ],
    "concentrations": {}
@@ -4659,56 +4729,77 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 108 of 120 units read",
-    "main table: 3 amount(s) lost: \"Select any 3000-4000 level ANT courses\" (6); \"Select any 3000-4000 level GEOG course\" (3); \"Select any 3000-4000 level ANT, GEOG, or SOC course\" (3)"
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/anthropology-geography-bs.html:587",
+     "text": "“Select any 3000-4000 level ANT courses” (6 units) in Major Courses is free text, not read as courses"
+    },
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/anthropology-geography-bs.html:587",
+     "text": "“Select any 3000-4000 level GEOG course” (3 units) in Major Courses is free text, not read as courses"
+    },
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/anthropology-geography-bs.html:587",
+     "text": "“Select any 3000-4000 level ANT, GEOG, or SOC course” (3 units) in Major Courses is free text, not read as courses"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any 3000-4000 level ANT courses",
      "units": [
       6,
       6
      ],
-     "line": "data/raw/programs-all/anthropology-geography-bs.html:587",
-     "kind": "lost_amounts"
+     "under": "Major Courses",
+     "line": "data/raw/programs-all/anthropology-geography-bs.html:587"
     },
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any 3000-4000 level GEOG course",
      "units": [
       3,
       3
      ],
-     "line": "data/raw/programs-all/anthropology-geography-bs.html:587",
-     "kind": "lost_amounts"
+     "under": "Major Courses",
+     "line": "data/raw/programs-all/anthropology-geography-bs.html:587"
     },
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any 3000-4000 level ANT, GEOG, or SOC course",
      "units": [
       3,
       3
      ],
-     "line": "data/raw/programs-all/anthropology-geography-bs.html:587",
-     "kind": "lost_amounts"
+     "under": "Major Courses",
+     "line": "data/raw/programs-all/anthropology-geography-bs.html:587"
     }
    ],
    "concentrations": {
     "environmental-studies-and-sustainability": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "global-studies-and-international-development": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "human-ecology": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -5348,27 +5439,41 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 125 of 128 units read",
-    "main table: 2 free-text row(s) not read as options: \"Select any 3000-5000 level ARCE course\"; \"Select any 3000-5000-level ARCH, CM, CRP, or LA course up to 3 units\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/architectural-engineering-bs.html:575",
+     "text": "“Select any 3000-5000 level ARCE course” (3 units) in ARCE Electives is free text, not read as courses"
+    },
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/architectural-engineering-bs.html:575",
+     "text": "“Select any 3000-5000-level ARCH, CM, CRP, or LA course up to 3 units” in Support Courses is free text, not read as courses"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any 3000-5000 level ARCE course",
      "units": [
       3,
       3
      ],
-     "line": "data/raw/programs-all/architectural-engineering-bs.html:575",
-     "kind": "free_text"
+     "under": "ARCE Electives",
+     "line": "data/raw/programs-all/architectural-engineering-bs.html:575"
     },
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any 3000-5000-level ARCH, CM, CRP, or LA course up to 3 units",
      "units": null,
-     "line": "data/raw/programs-all/architectural-engineering-bs.html:575",
-     "kind": "free_text"
+     "under": "Support Courses",
+     "line": "data/raw/programs-all/architectural-engineering-bs.html:575"
     }
    ],
    "concentrations": {}
@@ -5901,28 +6006,61 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 139 of 150 units read",
-    "main table: 1 amount(s) lost: \"Select from the following: 2\" (10)",
-    "main table: 1 free-text row(s) not read as options: \"Select any courses included in any College of Architecture and Environmental Design minor or any ART minor\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "lost_amount",
+     "line": "data/raw/programs-all/architecture-barch.html:575",
+     "text": "10-11 units of Professional Electives not read (catalog line “Select from the following: 2”)"
+    },
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/architecture-barch.html:575",
+     "text": "“Select any ARCH, ARCE, ART, CM, CRP, EDES, or LA courses” in Support Courses is free text, not read as courses"
+    },
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/architecture-barch.html:575",
+     "text": "“Select any courses included in any College of Architecture and Environmental Design minor or any ART minor” in Support Courses is free text, not read as courses"
+    },
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/architecture-barch.html:575",
+     "text": "Units in the degree requirements are given as ranges that add up to 149-150; the catalog total is 150 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "lost_amounts",
      "text": "Select from the following: 2",
      "units": [
       10,
       11
      ],
-     "line": "data/raw/programs-all/architecture-barch.html:575",
-     "kind": "lost_amounts"
+     "under": "Professional Electives",
+     "line": "data/raw/programs-all/architecture-barch.html:575"
     },
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
+     "text": "Select any ARCH, ARCE, ART, CM, CRP, EDES, or LA courses",
+     "units": null,
+     "under": "Support Courses",
+     "line": "data/raw/programs-all/architecture-barch.html:575"
+    },
+    {
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any courses included in any College of Architecture and Environmental Design minor or any ART minor",
      "units": null,
-     "line": "data/raw/programs-all/architecture-barch.html:575",
-     "kind": "free_text"
+     "under": "Support Courses",
+     "line": "data/raw/programs-all/architecture-barch.html:575"
     }
    ],
    "concentrations": {}
@@ -6922,49 +7060,62 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 112 of 120 units read",
-    "main table: 1 free-text row(s) not read as options: \"Select any 3000 - 4000 level ART courses not already used to meet the Major or Concentration requirement 3\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/art-design-bfa.html:582",
+     "text": "“Select any 3000 - 4000 level ART courses not already used to meet the Major or Concentration requirement 3” (8 units) in Major Courses is free text, not read as courses"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any 3000 - 4000 level ART courses not already used to meet the Major or Concentration requirement 3",
      "units": [
       8,
       8
      ],
-     "line": "data/raw/programs-all/art-design-bfa.html:582",
-     "kind": "free_text"
+     "under": "Major Courses",
+     "line": "data/raw/programs-all/art-design-bfa.html:582"
     }
    ],
    "concentrations": {
     "graphic-design": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "photography-and-video": {
      "status": "needs work",
-     "reasons": [
-      "Photography and Video: 36 of 39 units read",
-      "Photography and Video: 1 free-text row(s) not read as options: \"Select any 3000-4000 level ART courses not already used to meet the Major or Concentration requirement\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/art-design-bfa.html:589",
+       "text": "“Select any 3000-4000 level ART courses not already used to meet the Major or Concentration requirement” (3 units) in Required Courses is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select any 3000-4000 level ART courses not already used to meet the Major or Concentration requirement",
        "units": [
         3,
         3
        ],
-       "line": "data/raw/programs-all/art-design-bfa.html:589",
-       "kind": "free_text"
+       "under": "Required Courses",
+       "line": "data/raw/programs-all/art-design-bfa.html:589"
       }
      ]
     },
     "studio-art": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -7702,14 +7853,21 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 101 of 120 units read"
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "units_short",
+     "line": "data/raw/programs-all/biochemistry-bs.html:578",
+     "text": "19 of the 120 units in the degree requirements are in no requirement read"
+    }
    ],
    "notes": [],
    "concentrations": {
     "polymers-and-coatings": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -8745,91 +8903,121 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 118 of 120 units read",
-    "general curriculum: 0 of 34 units read",
-    "general curriculum: 1 amount(s) lost: \"Select from the following:\" (16)",
-    "general curriculum: 3 free-text row(s) not read as options: \"Select any 4000-level BIO, BOT, MCRO, or MSCI courses except BIO 4400, BIO 4450, BIO 4461, BIO 4462, BIO 4463\"; \"Select any 3000-4000 level BIO, BOT, MCRO, or MSCI courses except BIO 3300, BIO 4400, BIO 4450, BIO 4461, BIO 4462, BIO 4463, and courses which are \"not open for major credit in Biological Sciences\"\"; \"Select any BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/biological-sciences-bs.html:584",
+     "text": "Units in the degree requirements are given as ranges that add up to 118-122; the catalog total is 120 (the plan counts the low end of each range)"
+    },
+    {
+     "table": "general curriculum",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/biological-sciences-bs.html:588",
+     "text": "“Select any 4000-level BIO, BOT, MCRO, or MSCI courses except BIO 4400, BIO 4450, BIO 4461, BIO 4462, BIO 4463” (9 units) in 4000-level Electives 1,2 is free text, not read as courses"
+    },
+    {
+     "table": "general curriculum",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/biological-sciences-bs.html:588",
+     "text": "“Select any 3000-4000 level BIO, BOT, MCRO, or MSCI courses except BIO 3300, BIO 4400, BIO 4450, BIO 4461, BIO 4462, BIO 4463, and courses which are \"not open for major credit in Biological Sciences\"” (9 units) in Bioscience Electives 1,2 is free text, not read as courses"
+    },
+    {
+     "table": "general curriculum",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/biological-sciences-bs.html:588",
+     "text": "“Select from the following: Select any BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences” (16 units) in A minimum of 3 units must be BIO, BOT, MCRO, or MSCI course(s) is free text, not read as courses"
+    }
    ],
    "notes": [
     {
      "table": "general curriculum",
-     "text": "Select from the following:",
-     "units": [
-      16,
-      16
-     ],
-     "line": "data/raw/programs-all/biological-sciences-bs.html:588",
-     "kind": "lost_amounts"
-    },
-    {
-     "table": "general curriculum",
+     "kind": "free_text",
      "text": "Select any 4000-level BIO, BOT, MCRO, or MSCI courses except BIO 4400, BIO 4450, BIO 4461, BIO 4462, BIO 4463",
      "units": [
       9,
       9
      ],
-     "line": "data/raw/programs-all/biological-sciences-bs.html:588",
-     "kind": "free_text"
+     "under": "4000-level Electives 1,2",
+     "line": "data/raw/programs-all/biological-sciences-bs.html:588"
     },
     {
      "table": "general curriculum",
+     "kind": "free_text",
      "text": "Select any 3000-4000 level BIO, BOT, MCRO, or MSCI courses except BIO 3300, BIO 4400, BIO 4450, BIO 4461, BIO 4462, BIO 4463, and courses which are \"not open for major credit in Biological Sciences\"",
      "units": [
       9,
       9
      ],
-     "line": "data/raw/programs-all/biological-sciences-bs.html:588",
-     "kind": "free_text"
+     "under": "Bioscience Electives 1,2",
+     "line": "data/raw/programs-all/biological-sciences-bs.html:588"
     },
     {
      "table": "general curriculum",
-     "text": "Select any BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences",
-     "units": null,
-     "line": "data/raw/programs-all/biological-sciences-bs.html:588",
-     "kind": "free_text"
+     "kind": "free_text",
+     "text": "Select from the following: Select any BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences",
+     "units": [
+      16,
+      16
+     ],
+     "under": "A minimum of 3 units must be BIO, BOT, MCRO, or MSCI course(s)",
+     "line": "data/raw/programs-all/biological-sciences-bs.html:588"
     }
    ],
    "concentrations": {
     "anatomy-and-physiology": {
      "status": "needs work",
-     "reasons": [
-      "Anatomy and Physiology: 23 of 34 units read",
-      "Anatomy and Physiology: 1 free-text row(s) not read as options: \"Select from the following (a minimum of 3 units must be 3000-4000 level):\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/biological-sciences-bs.html:591",
+       "text": "“Select from the following (a minimum of 3 units must be 3000-4000 level):” (11 units) in Approved Electives 2,3,4,5 is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select from the following (a minimum of 3 units must be 3000-4000 level):",
        "units": [
         11,
         11
        ],
-       "line": "data/raw/programs-all/biological-sciences-bs.html:591",
-       "kind": "free_text"
+       "under": "Approved Electives 2,3,4,5",
+       "line": "data/raw/programs-all/biological-sciences-bs.html:591"
       }
      ]
     },
     "ecology-evolution-biodiversity-and-conservation": {
      "status": "needs work",
-     "reasons": [
-      "Ecology, Evolution, Biodiversity, and Conservation: 22 of 34 units read",
-      "Ecology, Evolution, Biodiversity, and Conservation: 1 amount(s) lost: \"Select from the following:\" (12)"
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "lost_amount",
+       "line": "data/raw/programs-all/biological-sciences-bs.html:594",
+       "text": "12 units of Approved Electives 3,4,5,6,7 not read (catalog line “Select from the following:”)"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "lost_amounts",
        "text": "Select from the following:",
        "units": [
         12,
         12
        ],
-       "line": "data/raw/programs-all/biological-sciences-bs.html:594",
-       "kind": "lost_amounts"
+       "under": "Approved Electives 3,4,5,6,7",
+       "line": "data/raw/programs-all/biological-sciences-bs.html:594"
       }
      ]
     },
     "molecular-and-cellular-biology": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -9874,27 +10062,29 @@
   ],
   "health": {
    "status": "pass",
-   "reasons": [],
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
    "notes": [],
    "concentrations": {
     "bioinstrumentation": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "cell-therapy": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "mechanical-design": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "individualized-course-of-study": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -10515,7 +10705,9 @@
   "dominance": null,
   "health": {
    "status": "pass",
-   "reasons": [],
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
    "notes": [],
    "concentrations": {}
   }
@@ -12020,62 +12212,75 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 113 of 120 units read"
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/business-administration-bs.html:617",
+     "text": "Units in the degree requirements are given as ranges that add up to 113-127; the catalog total is 120 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [],
    "concentrations": {
     "accounting": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "consumer-packaging": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "entrepreneurship": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "financial-management": {
      "status": "needs work",
-     "reasons": [
-      "Financial Management: 13 of 22 units read",
-      "Financial Management: 1 free-text row(s) not read as options: \"Select one track from the following: 2\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/business-administration-bs.html:630",
+       "text": "“Select one track from the following: 2” (9-11 units) in Required Courses 1 is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select one track from the following: 2",
        "units": [
         9,
         11
        ],
-       "line": "data/raw/programs-all/business-administration-bs.html:630",
-       "kind": "free_text"
+       "under": "Required Courses 1",
+       "line": "data/raw/programs-all/business-administration-bs.html:630"
       }
      ]
     },
     "information-systems-and-analytics": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "management-and-human-resources": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "marketing-management": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "real-estate-finance": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -12792,26 +12997,39 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 94 of 120 units read",
-    "main table: 1 free-text row(s) not read as options: \"Select courses from two different subdisciplines from the following:\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/chemistry-bs.html:579",
+     "text": "“Select courses from two different subdisciplines from the following:” (8-10 units) in Advanced Lecture/Laboratory Subdiscipline Extension Electives is free text, not read as courses"
+    },
+    {
+     "table": "core",
+     "kind": "units_short",
+     "line": "data/raw/programs-all/chemistry-bs.html:579",
+     "text": "18 of the 120 units in the degree requirements are in no requirement read"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select courses from two different subdisciplines from the following:",
      "units": [
       8,
       10
      ],
-     "line": "data/raw/programs-all/chemistry-bs.html:579",
-     "kind": "free_text"
+     "under": "Advanced Lecture/Laboratory Subdiscipline Extension Electives",
+     "line": "data/raw/programs-all/chemistry-bs.html:579"
     }
    ],
    "concentrations": {
     "polymers-and-coatings": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -13211,20 +13429,33 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 101 of 120 units read",
-    "main table: 1 free-text row(s) not read as options: \"Select any 3000-4000 level CD courses\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/child-development-bs.html:575",
+     "text": "“Select any 3000-4000 level CD courses” (16 units) in Child Development Electives is free text, not read as courses"
+    },
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/child-development-bs.html:575",
+     "text": "Units in the degree requirements are given as ranges that add up to 117-123; the catalog total is 120 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any 3000-4000 level CD courses",
      "units": [
       16,
       16
      ],
-     "line": "data/raw/programs-all/child-development-bs.html:575",
-     "kind": "free_text"
+     "under": "Child Development Electives",
+     "line": "data/raw/programs-all/child-development-bs.html:575"
     }
    ],
    "concentrations": {}
@@ -13613,7 +13844,9 @@
   "dominance": null,
   "health": {
    "status": "pass",
-   "reasons": [],
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
    "notes": [],
    "concentrations": {}
   }
@@ -14088,28 +14321,27 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 114 of 132 units read",
-    "main table: 1 amount(s) lost: \"Select from the following:\" (18)",
-    "main table: 1 free-text row(s) not read as options: \"Select any 4000-5000 level CE or ENVE course not required in major\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/civil-engineering-bs.html:575",
+     "text": "“Select from the following: Select any 4000-5000 level CE or ENVE course not required in major” (18 units) in Technical Electives is free text, not read as courses"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
-     "text": "Select from the following:",
+     "table": "core",
+     "kind": "free_text",
+     "text": "Select from the following: Select any 4000-5000 level CE or ENVE course not required in major",
      "units": [
       18,
       18
      ],
-     "line": "data/raw/programs-all/civil-engineering-bs.html:575",
-     "kind": "lost_amounts"
-    },
-    {
-     "table": "main table",
-     "text": "Select any 4000-5000 level CE or ENVE course not required in major",
-     "units": null,
-     "line": "data/raw/programs-all/civil-engineering-bs.html:575",
-     "kind": "free_text"
+     "under": "Technical Electives",
+     "line": "data/raw/programs-all/civil-engineering-bs.html:575"
     }
    ],
    "concentrations": {}
@@ -14638,30 +14870,44 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 96 of 120 units read",
-    "main table: 2 free-text row(s) not read as options: \"Select from the following focus areas or any courses in the list below:\"; \"Select any 3000-4000 level COMS courses 4, 5\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/communication-studies-ba.html:575",
+     "text": "“Select from the following focus areas or any courses in the list below:” (18 units) in Focus Area is free text, not read as courses"
+    },
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/communication-studies-ba.html:575",
+     "text": "“Select any 3000-4000 level COMS courses 4, 5” (6 units) in COMS Electives is free text, not read as courses"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select from the following focus areas or any courses in the list below:",
      "units": [
       18,
       18
      ],
-     "line": "data/raw/programs-all/communication-studies-ba.html:575",
-     "kind": "free_text"
+     "under": "Focus Area",
+     "line": "data/raw/programs-all/communication-studies-ba.html:575"
     },
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any 3000-4000 level COMS courses 4, 5",
      "units": [
       6,
       6
      ],
-     "line": "data/raw/programs-all/communication-studies-ba.html:575",
-     "kind": "free_text"
+     "under": "COMS Electives",
+     "line": "data/raw/programs-all/communication-studies-ba.html:575"
     }
    ],
    "concentrations": {}
@@ -15017,20 +15263,27 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 108 of 120 units read",
-    "main table: 1 free-text row(s) not read as options: \"Select any 3000-4000 level ES courses\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/comparative-ethnic-studies-ba.html:575",
+     "text": "“Select any 3000-4000 level ES courses” (12 units) in Upper Division Ethnic Studies Electives is free text, not read as courses"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any 3000-4000 level ES courses",
      "units": [
       12,
       12
      ],
-     "line": "data/raw/programs-all/comparative-ethnic-studies-ba.html:575",
-     "kind": "free_text"
+     "under": "Upper Division Ethnic Studies Electives",
+     "line": "data/raw/programs-all/comparative-ethnic-studies-ba.html:575"
     }
    ],
    "concentrations": {}
@@ -15662,7 +15915,9 @@
   "dominance": null,
   "health": {
    "status": "pass",
-   "reasons": [],
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
    "notes": [],
    "concentrations": {}
   }
@@ -16179,20 +16434,27 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 102 of 120 units read",
-    "main table: 1 amount(s) lost: \"Select from the following: 2\" (18)"
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "lost_amount",
+     "line": "data/raw/programs-all/dairy-science-bs.html:575",
+     "text": "18 units of Approved Electives not read (catalog line “Select from the following: 2”)"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "lost_amounts",
      "text": "Select from the following: 2",
      "units": [
       18,
       18
      ],
-     "line": "data/raw/programs-all/dairy-science-bs.html:575",
-     "kind": "lost_amounts"
+     "under": "Approved Electives",
+     "line": "data/raw/programs-all/dairy-science-bs.html:575"
     }
    ],
    "concentrations": {}
@@ -16983,26 +17245,38 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 118 of 120 units read"
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/data-science-bs.html:579",
+     "text": "Units in the degree requirements are given as ranges that add up to 118-122; the catalog total is 120 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [],
    "concentrations": {
     "machine-learning-engineering": {
      "status": "needs work",
-     "reasons": [
-      "Machine Learning Engineering: 19 of 23 units read"
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "unit_ranges",
+       "line": "data/raw/programs-all/data-science-bs.html:582",
+       "text": "Units in “Machine Learning Engineering” are given as ranges that add up to 19-27; the catalog total is 23 (the plan counts the low end of each range)"
+      }
      ],
      "notes": []
     },
     "mathematical-foundations": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "statistical-modeling": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -18584,76 +18858,95 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 118 of 120 units read",
-    "main table: 1 free-text row(s) not read as options: \"Select any 3000-4000 level ECON course 10\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/economics-bs.html:619",
+     "text": "“Select any 3000-4000 level ECON course 10” in Support Courses is free text, not read as courses"
+    },
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/economics-bs.html:619",
+     "text": "Units in the degree requirements are given as ranges that add up to 118-122; the catalog total is 120 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any 3000-4000 level ECON course 10",
      "units": null,
-     "line": "data/raw/programs-all/economics-bs.html:619",
-     "kind": "free_text"
+     "under": "Support Courses",
+     "line": "data/raw/programs-all/economics-bs.html:619"
     }
    ],
    "concentrations": {
     "accounting": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "consumer-packaging": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "economics-for-data-science": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "entrepreneurship": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "financial-management": {
      "status": "needs work",
-     "reasons": [
-      "Financial Management: 13 of 22 units read",
-      "Financial Management: 1 free-text row(s) not read as options: \"Select one track from the following: 2\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/economics-bs.html:637",
+       "text": "“Select one track from the following: 2” (9-11 units) in Required Courses 1 is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select one track from the following: 2",
        "units": [
         9,
         11
        ],
-       "line": "data/raw/programs-all/economics-bs.html:637",
-       "kind": "free_text"
+       "under": "Required Courses 1",
+       "line": "data/raw/programs-all/economics-bs.html:637"
       }
      ]
     },
     "information-systems-and-analytics": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "management-and-human-resources": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "marketing-management": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "real-estate-finance": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -19093,20 +19386,33 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 116 of 120 units read",
-    "main table: 1 amount(s) lost: \"Select any GE 3B course in ENGL 1\" (3)"
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/english-ba.html:575",
+     "text": "“Select any GE 3B course in ENGL 1” (3 units) in Literature Elective is free text, not read as courses"
+    },
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/english-ba.html:575",
+     "text": "Units in the degree requirements are given as ranges that add up to 119-121; the catalog total is 120 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any GE 3B course in ENGL 1",
      "units": [
       3,
       3
      ],
-     "line": "data/raw/programs-all/english-ba.html:575",
-     "kind": "lost_amounts"
+     "under": "Literature Elective",
+     "line": "data/raw/programs-all/english-ba.html:575"
     }
    ],
    "concentrations": {}
@@ -20140,26 +20446,39 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 116 of 120 units read",
-    "Approved Electives: 1 free-text row(s) not read as options: \"Select from the following emphasis areas: 1, 2\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/environmental-earth-soil-sciences-bs.html:578",
+     "text": "Units in the degree requirements are given as ranges that add up to 116-128; the catalog total is 120 (the plan counts the low end of each range)"
+    },
+    {
+     "table": "Approved Electives",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/environmental-earth-soil-sciences-bs.html:578",
+     "text": "“Select from the following emphasis areas: 1, 2” (20-22 units) in Approved Electives is free text, not read as courses"
+    }
    ],
    "notes": [
     {
      "table": "Approved Electives",
+     "kind": "free_text",
      "text": "Select from the following emphasis areas: 1, 2",
      "units": [
       20,
       22
      ],
-     "line": "data/raw/programs-all/environmental-earth-soil-sciences-bs.html:578",
-     "kind": "free_text"
+     "under": "Approved Electives",
+     "line": "data/raw/programs-all/environmental-earth-soil-sciences-bs.html:578"
     }
    ],
    "concentrations": {
     "geology": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -20731,20 +21050,27 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 119 of 132 units read",
-    "main table: 1 free-text row(s) not read as options: \"Select from the following:\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/environmental-engineering-bs.html:575",
+     "text": "“Select from the following:” (13 units) in Technical Electives is free text, not read as courses"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select from the following:",
      "units": [
       13,
       13
      ],
-     "line": "data/raw/programs-all/environmental-engineering-bs.html:575",
-     "kind": "free_text"
+     "under": "Technical Electives",
+     "line": "data/raw/programs-all/environmental-engineering-bs.html:575"
     }
    ],
    "concentrations": {}
@@ -21740,44 +22066,51 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 113 of 120 units read"
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/environmental-management-protection-bs.html:590",
+     "text": "Units in the degree requirements are given as ranges that add up to 113-127; the catalog total is 120 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [],
    "concentrations": {
     "conservation-science-and-management": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "corporate-environmental-management": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "environmental-data-science": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "environmental-law-justice-and-policy": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "sustainable-agriculture": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "sustainable-urban-development-and-planning": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "water-science-and-management": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -23030,49 +23363,68 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 118 of 120 units read"
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/experience-and-event-management-bs.html:582",
+     "text": "Units in the degree requirements are given as ranges that add up to 118-122; the catalog total is 120 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [],
    "concentrations": {
     "event-planning-and-management": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "sport-and-recreation-management": {
      "status": "needs work",
-     "reasons": [
-      "Sport and Recreation Management: 9 of 18 units read",
-      "Sport and Recreation Management: 1 free-text row(s) not read as options: \"Select from the following:\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/experience-and-event-management-bs.html:589",
+       "text": "“Select from the following:” (9 units) in Approved Electives is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select from the following:",
        "units": [
         9,
         9
        ],
-       "line": "data/raw/programs-all/experience-and-event-management-bs.html:589",
-       "kind": "free_text"
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/experience-and-event-management-bs.html:589"
       }
      ]
     },
     "tourism-hospitality-and-destination-management": {
      "status": "needs work",
-     "reasons": [
-      "Tourism, Hospitality, and Destination Management: 12 of 18 units read",
-      "Tourism, Hospitality, and Destination Management: 1 free-text row(s) not read as options: \"Select from the following:\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/experience-and-event-management-bs.html:592",
+       "text": "“Select from the following:” (6 units) in Approved Electives is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select from the following:",
        "units": [
         6,
         6
        ],
-       "line": "data/raw/programs-all/experience-and-event-management-bs.html:592",
-       "kind": "free_text"
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/experience-and-event-management-bs.html:592"
       }
      ]
     }
@@ -23795,22 +24147,24 @@
   ],
   "health": {
    "status": "pass",
-   "reasons": [],
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
    "notes": [],
    "concentrations": {
     "culinology": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "food-safety": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "sustainable-food-technology": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -24587,22 +24941,24 @@
   ],
   "health": {
    "status": "pass",
-   "reasons": [],
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
    "notes": [],
    "concentrations": {
     "forest-resources": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "water-science": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "wildland-fire": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -25012,7 +25368,9 @@
   "dominance": null,
   "health": {
    "status": "pass",
-   "reasons": [],
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
    "notes": [],
    "concentrations": {}
   }
@@ -26114,32 +26472,34 @@
   ],
   "health": {
    "status": "pass",
-   "reasons": [],
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
    "notes": [],
    "concentrations": {
     "design-reproduction-technology": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "graphic-communication-management": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "graphics-for-packaging": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "immersive-experience-design": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "user-experience-user-interface": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -26472,41 +26832,61 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 103 of 120 units read",
-    "main table: 1 amount(s) lost: \"Select any 2000 level HIST courses\" (6)",
-    "main table: 2 free-text row(s) not read as options: \"Select any 3000-4000 level HIST courses 2, 3\"; \"Select any GE Upper-Division 4 course not in HIST 1\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/history-ba.html:575",
+     "text": "“Select any 2000 level HIST courses” (6 units) in History Electives is free text, not read as courses"
+    },
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/history-ba.html:575",
+     "text": "“Select any 3000-4000 level HIST courses 2, 3” (8 units) in Major Courses is free text, not read as courses"
+    },
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/history-ba.html:575",
+     "text": "“Select any GE Upper-Division 4 course not in HIST 1” (3 units) in Support Courses is free text, not read as courses"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any 2000 level HIST courses",
      "units": [
       6,
       6
      ],
-     "line": "data/raw/programs-all/history-ba.html:575",
-     "kind": "lost_amounts"
+     "under": "History Electives",
+     "line": "data/raw/programs-all/history-ba.html:575"
     },
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any 3000-4000 level HIST courses 2, 3",
      "units": [
       8,
       8
      ],
-     "line": "data/raw/programs-all/history-ba.html:575",
-     "kind": "free_text"
+     "under": "Major Courses",
+     "line": "data/raw/programs-all/history-ba.html:575"
     },
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any GE Upper-Division 4 course not in HIST 1",
      "units": [
       3,
       3
      ],
-     "line": "data/raw/programs-all/history-ba.html:575",
-     "kind": "free_text"
+     "under": "Support Courses",
+     "line": "data/raw/programs-all/history-ba.html:575"
     }
    ],
    "concentrations": {}
@@ -27179,7 +27559,9 @@
   "dominance": null,
   "health": {
    "status": "pass",
-   "reasons": [],
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
    "notes": [],
    "concentrations": {}
   }
@@ -28108,44 +28490,63 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 118 of 120 units read"
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:589",
+     "text": "Units in the degree requirements are given as ranges that add up to 118-122; the catalog total is 120 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [],
    "concentrations": {
     "industrial-technology": {
      "status": "needs work",
-     "reasons": [
-      "Industrial Technology: 24 of 30 units read",
-      "Industrial Technology: 1 free-text row(s) not read as options: \"Select from the following: 1\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:592",
+       "text": "“Select from the following: 1” (6-8 units) in Approved Electives is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select from the following: 1",
        "units": [
         6,
         8
        ],
-       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:592",
-       "kind": "free_text"
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:592"
       }
      ]
     },
     "packaging": {
      "status": "needs work",
-     "reasons": [
-      "Packaging: 21 of 30 units read",
-      "Packaging: 1 free-text row(s) not read as options: \"Select from the following: 1\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:595",
+       "text": "“Select from the following: 1” (9-11 units) in Approved Electives is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select from the following: 1",
        "units": [
         9,
         11
        ],
-       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:595",
-       "kind": "free_text"
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:595"
       }
      ]
     }
@@ -29357,75 +29758,118 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 118 of 120 units read"
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:586",
+     "text": "Units in the degree requirements are given as ranges that add up to 118-122; the catalog total is 120 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [],
    "concentrations": {
     "ethics-law-and-social-justice": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "global-citizenship-and-social-sustainability": {
      "status": "needs work",
-     "reasons": [
-      "Global Citizenship and Social Sustainability: 2 free-text row(s) not read as options: \"Select any 3000-4000 level CHIN, FR, GER, ITAL, JPNS, SPAN, or WLC courses\"; \"Select any course that was not taken to satisfy a requirement above\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:593",
+       "text": "“Select any 3000-4000 level CHIN, FR, GER, ITAL, JPNS, SPAN, or WLC courses” in Required Courses is free text, not read as courses"
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:593",
+       "text": "“Select any course that was not taken to satisfy a requirement above” in Required Courses is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select any 3000-4000 level CHIN, FR, GER, ITAL, JPNS, SPAN, or WLC courses",
        "units": null,
-       "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:593",
-       "kind": "free_text"
+       "under": "Required Courses",
+       "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:593"
       },
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select any course that was not taken to satisfy a requirement above",
        "units": null,
-       "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:593",
-       "kind": "free_text"
+       "under": "Required Courses",
+       "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:593"
       }
      ]
     },
     "health-and-society": {
      "status": "needs work",
-     "reasons": [
-      "Health and Society: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement above\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:596",
+       "text": "“Select any course that was not taken to satisfy a requirement above” in Required Courses is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select any course that was not taken to satisfy a requirement above",
        "units": null,
-       "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:596",
-       "kind": "free_text"
+       "under": "Required Courses",
+       "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:596"
       }
      ]
     },
     "science-technology-and-society": {
      "status": "needs work",
-     "reasons": [
-      "Science, Technology, and Society: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement above\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:599",
+       "text": "“Select any course that was not taken to satisfy a requirement above” in Required Courses is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select any course that was not taken to satisfy a requirement above",
        "units": null,
-       "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:599",
-       "kind": "free_text"
+       "under": "Required Courses",
+       "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:599"
       }
      ]
     },
     "visual-media-and-cultural-studies": {
      "status": "needs work",
-     "reasons": [
-      "Visual, Media, and Cultural Studies: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement listed above\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:602",
+       "text": "“Select any course that was not taken to satisfy a requirement listed above” in Required Courses is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select any course that was not taken to satisfy a requirement listed above",
        "units": null,
-       "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:602",
-       "kind": "free_text"
+       "under": "Required Courses",
+       "line": "data/raw/programs-all/interdisciplinary-studies-ba.html:602"
       }
      ]
     }
@@ -30154,54 +30598,67 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 111 of 120 units read",
-    "main table: 1 free-text row(s) not read as options: \"Select any JOUR courses 2\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/journalism-bs.html:584",
+     "text": "“Select any JOUR courses 2” (9 units) in Journalism Electives is free text, not read as courses"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any JOUR courses 2",
      "units": [
       9,
       9
      ],
-     "line": "data/raw/programs-all/journalism-bs.html:584",
-     "kind": "free_text"
+     "under": "Journalism Electives",
+     "line": "data/raw/programs-all/journalism-bs.html:584"
     }
    ],
    "concentrations": {
     "media-innovation": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "news": {
      "status": "needs work",
-     "reasons": [
-      "News: 6 of 15 units read",
-      "News: 1 free-text row(s) not read as options: \"Select from the following:\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/journalism-bs.html:591",
+       "text": "“Select from the following:” (9 units) in Required Courses is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select from the following:",
        "units": [
         9,
         9
        ],
-       "line": "data/raw/programs-all/journalism-bs.html:591",
-       "kind": "free_text"
+       "under": "Required Courses",
+       "line": "data/raw/programs-all/journalism-bs.html:591"
       }
      ]
     },
     "public-relations": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "individualized-course-of-study": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -30966,24 +31423,31 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 118 of 120 units read"
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/kinesiology-bs.html:582",
+     "text": "Units in the degree requirements are given as ranges that add up to 118-122; the catalog total is 120 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [],
    "concentrations": {
     "exercise-science": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "health-promotion": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "sport-science": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -31818,20 +32282,27 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 137 of 146 units read",
-    "main table: 1 free-text row(s) not read as options: \"Select from the following:\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/landscape-architecture-bla.html:575",
+     "text": "“Select from the following:” (9 units) in CAED Designated Electives is free text, not read as courses"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select from the following:",
      "units": [
       9,
       9
      ],
-     "line": "data/raw/programs-all/landscape-architecture-bla.html:575",
-     "kind": "free_text"
+     "under": "CAED Designated Electives",
+     "line": "data/raw/programs-all/landscape-architecture-bla.html:575"
     }
    ],
    "concentrations": {}
@@ -32531,57 +33002,70 @@
   ],
   "health": {
    "status": "pass",
-   "reasons": [],
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
    "notes": [],
    "concentrations": {
     "computer-science": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "electrical-engineering": {
      "status": "needs work",
-     "reasons": [
-      "Electrical Engineering: 25 of 26 units read"
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "unit_ranges",
+       "line": "data/raw/programs-all/liberal-arts-engineering-studies-bs.html:600",
+       "text": "Units in “Electrical Engineering” are given as ranges that add up to 25-27; the catalog total is 26 (the plan counts the low end of each range)"
+      }
      ],
      "notes": []
     },
     "industrial-engineering": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "engineering-individualized-course-of-study": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "liberal-arts-focused-course-of-study": {
      "status": "needs work",
-     "reasons": [
-      "Liberal Arts Focused Course of Study: 0 of 16 units read",
-      "Liberal Arts Focused Course of Study: 1 free-text row(s) not read as options: \"Select from the following: 1,2,3,4\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/liberal-arts-engineering-studies-bs.html:610",
+       "text": "“Select from the following: 1,2,3,4” (16 units) in College of Liberal Arts Minor Coursework is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select from the following: 1,2,3,4",
        "units": [
         16,
         16
        ],
-       "line": "data/raw/programs-all/liberal-arts-engineering-studies-bs.html:610",
-       "kind": "free_text"
+       "under": "College of Liberal Arts Minor Coursework",
+       "line": "data/raw/programs-all/liberal-arts-engineering-studies-bs.html:610"
       }
      ]
     },
     "technical-and-professional-communication": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "liberal-arts-individualized-course-of-study": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -34032,83 +34516,114 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 118 of 120 units read"
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/liberal-studies-bs.html:592",
+     "text": "Units in the degree requirements are given as ranges that add up to 118-122; the catalog total is 120 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [],
    "concentrations": {
     "environmental-education": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "human-development": {
      "status": "needs work",
-     "reasons": [
-      "Human Development: 10 of 12 units read",
-      "Human Development: 1 free-text row(s) not read as options: \"Select any CD course\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/liberal-studies-bs.html:599",
+       "text": "“Select any CD course” (2 units) in Child Development is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select any CD course",
        "units": [
         2,
         2
        ],
-       "line": "data/raw/programs-all/liberal-studies-bs.html:599",
-       "kind": "free_text"
+       "under": "Child Development",
+       "line": "data/raw/programs-all/liberal-studies-bs.html:599"
       }
      ]
     },
     "mathematics": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "english": {
      "status": "needs work",
-     "reasons": [
-      "English: 11 of 14 units read",
-      "English: 1 free-text row(s) not read as options: \"Select from the following:\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/liberal-studies-bs.html:605",
+       "text": "“Select from the following:” (3 units) in Approved Electives is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select from the following:",
        "units": [
         3,
         3
        ],
-       "line": "data/raw/programs-all/liberal-studies-bs.html:605",
-       "kind": "free_text"
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/liberal-studies-bs.html:605"
       }
      ]
     },
     "science": {
      "status": "needs work",
-     "reasons": [
-      "Science: 4 of 12 units read",
-      "Science: 1 free-text row(s) not read as options: \"Select from the following: 1, 2\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/liberal-studies-bs.html:608",
+       "text": "“Select from the following: 1, 2” (7-8 units) in Required Courses is free text, not read as courses"
+      },
+      {
+       "table": "concentration",
+       "kind": "unit_ranges",
+       "line": "data/raw/programs-all/liberal-studies-bs.html:608",
+       "text": "Units in “Science” are given as ranges that add up to 11-13; the catalog total is 12 (the plan counts the low end of each range)"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select from the following: 1, 2",
        "units": [
         7,
         8
        ],
-       "line": "data/raw/programs-all/liberal-studies-bs.html:608",
-       "kind": "free_text"
+       "under": "Required Courses",
+       "line": "data/raw/programs-all/liberal-studies-bs.html:608"
       }
      ]
     },
     "social-science": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "teaching-english-to-speakers-of-other-languages": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -34791,7 +35306,9 @@
   "dominance": null,
   "health": {
    "status": "pass",
-   "reasons": [],
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
    "notes": [],
    "concentrations": {}
   }
@@ -35422,8 +35939,15 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 119 of 120 units read"
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/marine-sciences-bs.html:575",
+     "text": "Units in the degree requirements are given as ranges that add up to 119-121; the catalog total is 120 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [],
    "concentrations": {}
@@ -36339,7 +36863,9 @@
   "dominance": null,
   "health": {
    "status": "pass",
-   "reasons": [],
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
    "notes": [],
    "concentrations": {}
   }
@@ -36871,8 +37397,15 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 119 of 120 units read"
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/microbiology-bs.html:575",
+     "text": "Units in the degree requirements are given as ranges that add up to 119-121; the catalog total is 120 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [],
    "concentrations": {}
@@ -37365,8 +37898,15 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 119 of 120 units read"
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/music-ba.html:575",
+     "text": "Units in the degree requirements are given as ranges that add up to 119-121; the catalog total is 120 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [],
    "concentrations": {}
@@ -37993,34 +38533,50 @@
   ],
   "health": {
    "status": "pass",
-   "reasons": [],
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
    "notes": [],
    "concentrations": {
     "dietetics": {
      "status": "needs work",
-     "reasons": [
-      "Dietetics: 1 free-text row(s) not read as options: \"Select any 3000-4000 level BIO, CHEM, HLTH, MATH, PHYS, or PSY course\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/nutrition-bs.html:584",
+       "text": "“Select any 3000-4000 level BIO, CHEM, HLTH, MATH, PHYS, or PSY course” in Approved Electives is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select any 3000-4000 level BIO, CHEM, HLTH, MATH, PHYS, or PSY course",
        "units": null,
-       "line": "data/raw/programs-all/nutrition-bs.html:584",
-       "kind": "free_text"
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/nutrition-bs.html:584"
       }
      ]
     },
     "nutrition-and-pre-health-sciences": {
      "status": "needs work",
-     "reasons": [
-      "Nutrition and Pre-Health Sciences: 1 free-text row(s) not read as options: \"Select any BIO, CHEM, MATH, PHYS, or PSY courses 2\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/nutrition-bs.html:587",
+       "text": "“Select any BIO, CHEM, MATH, PHYS, or PSY courses 2” in Approved Electives is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select any BIO, CHEM, MATH, PHYS, or PSY courses 2",
        "units": null,
-       "line": "data/raw/programs-all/nutrition-bs.html:587",
-       "kind": "free_text"
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/nutrition-bs.html:587"
       }
      ]
     }
@@ -38691,72 +39247,107 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 114 of 120 units read",
-    "main table: 2 free-text row(s) not read as options: \"Select any course not taken from History of Philosophy Electives or PHIL 4429\"; \"Select any GE Upper-Division 3 course not in PHIL 4\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/philosophy-ba.html:582",
+     "text": "“Select any course not taken from History of Philosophy Electives or PHIL 4429” (3 units) in Major Courses is free text, not read as courses"
+    },
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/philosophy-ba.html:582",
+     "text": "“Select any GE Upper-Division 3 course not in PHIL 4” (3 units) in Arts and Humanities Breadth is free text, not read as courses"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any course not taken from History of Philosophy Electives or PHIL 4429",
      "units": [
       3,
       3
      ],
-     "line": "data/raw/programs-all/philosophy-ba.html:582",
-     "kind": "free_text"
+     "under": "Major Courses",
+     "line": "data/raw/programs-all/philosophy-ba.html:582"
     },
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any GE Upper-Division 3 course not in PHIL 4",
      "units": [
       3,
       3
      ],
-     "line": "data/raw/programs-all/philosophy-ba.html:582",
-     "kind": "free_text"
+     "under": "Arts and Humanities Breadth",
+     "line": "data/raw/programs-all/philosophy-ba.html:582"
     }
    ],
    "concentrations": {
     "ethics-and-society": {
      "status": "needs work",
-     "reasons": [
-      "Ethics and Society: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement listed above\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/philosophy-ba.html:586",
+       "text": "“Select any course that was not taken to satisfy a requirement listed above” in Required Courses is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select any course that was not taken to satisfy a requirement listed above",
        "units": null,
-       "line": "data/raw/programs-all/philosophy-ba.html:586",
-       "kind": "free_text"
+       "under": "Required Courses",
+       "line": "data/raw/programs-all/philosophy-ba.html:586"
       }
      ]
     },
     "ethics-of-science-and-technology": {
      "status": "needs work",
-     "reasons": [
-      "Ethics of Science and Technology: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement listed above\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/philosophy-ba.html:589",
+       "text": "“Select any course that was not taken to satisfy a requirement listed above” in Required Courses is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select any course that was not taken to satisfy a requirement listed above",
        "units": null,
-       "line": "data/raw/programs-all/philosophy-ba.html:589",
-       "kind": "free_text"
+       "under": "Required Courses",
+       "line": "data/raw/programs-all/philosophy-ba.html:589"
       }
      ]
     },
     "philosophy-and-religion": {
      "status": "needs work",
-     "reasons": [
-      "Philosophy and Religion: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement listed above\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/philosophy-ba.html:592",
+       "text": "“Select any course that was not taken to satisfy a requirement listed above” in Required Courses is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select any course that was not taken to satisfy a requirement listed above",
        "units": null,
-       "line": "data/raw/programs-all/philosophy-ba.html:592",
-       "kind": "free_text"
+       "under": "Required Courses",
+       "line": "data/raw/programs-all/philosophy-ba.html:592"
       }
      ]
     }
@@ -39153,7 +39744,9 @@
   "dominance": null,
   "health": {
    "status": "pass",
-   "reasons": [],
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
    "notes": [],
    "concentrations": {}
   }
@@ -40059,60 +40652,206 @@
   ],
   "health": {
    "status": "pass",
-   "reasons": [],
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
    "notes": [],
    "concentrations": {
     "fruit-and-crop-science": {
      "status": "needs work",
-     "reasons": [
-      "Fruit and Crop Science: 20 of 37 units read",
-      "Fruit and Crop Science: 1 amount(s) lost: \"Select from the following: 1\" (17)"
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "lost_amount",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:585",
+       "text": "17 units of Approved Electives not read (catalog line “Select from the following: 1”)"
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:585",
+       "text": "“Select any AGB or ECON courses 2” in Approved Electives is free text, not read as courses"
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:585",
+       "text": "“Select any BRAE courses 2” in Approved Electives is free text, not read as courses"
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:585",
+       "text": "“Select any CHEM or MICRO courses 2” in Approved Electives is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "lost_amounts",
        "text": "Select from the following: 1",
        "units": [
         17,
         17
        ],
-       "line": "data/raw/programs-all/plant-sciences-bs.html:585",
-       "kind": "lost_amounts"
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:585"
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "text": "Select any AGB or ECON courses 2",
+       "units": null,
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:585"
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "text": "Select any BRAE courses 2",
+       "units": null,
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:585"
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "text": "Select any CHEM or MICRO courses 2",
+       "units": null,
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:585"
       }
      ]
     },
     "environmental-horticultural-science": {
      "status": "needs work",
-     "reasons": [
-      "Environmental Horticultural Science: 22 of 37 units read",
-      "Environmental Horticultural Science: 1 amount(s) lost: \"Select from the following:\" (15)"
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "lost_amount",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:588",
+       "text": "15 units of Approved Electives not read (catalog line “Select from the following:”)"
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:588",
+       "text": "“Select any AGB or ECON courses 1” in Approved Electives is free text, not read as courses"
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:588",
+       "text": "“Select any BRAE courses 1” in Approved Electives is free text, not read as courses"
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:588",
+       "text": "“Select any CHEM or MICRO courses 1” in Approved Electives is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "lost_amounts",
        "text": "Select from the following:",
        "units": [
         15,
         15
        ],
-       "line": "data/raw/programs-all/plant-sciences-bs.html:588",
-       "kind": "lost_amounts"
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:588"
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "text": "Select any AGB or ECON courses 1",
+       "units": null,
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:588"
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "text": "Select any BRAE courses 1",
+       "units": null,
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:588"
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "text": "Select any CHEM or MICRO courses 1",
+       "units": null,
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:588"
       }
      ]
     },
     "plant-protection-science": {
      "status": "needs work",
-     "reasons": [
-      "Plant Protection Science: 19 of 37 units read",
-      "Plant Protection Science: 1 amount(s) lost: \"Select from the following:\" (18)"
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "lost_amount",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:591",
+       "text": "18 units of Approved Electives not read (catalog line “Select from the following:”)"
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:591",
+       "text": "“Select any AGB or ECON courses 1” in Approved Electives is free text, not read as courses"
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:591",
+       "text": "“Select any BRAE courses 1” in Approved Electives is free text, not read as courses"
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:591",
+       "text": "“Select any CHEM or MCRO courses 1” in Approved Electives is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "lost_amounts",
        "text": "Select from the following:",
        "units": [
         18,
         18
        ],
-       "line": "data/raw/programs-all/plant-sciences-bs.html:591",
-       "kind": "lost_amounts"
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:591"
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "text": "Select any AGB or ECON courses 1",
+       "units": null,
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:591"
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "text": "Select any BRAE courses 1",
+       "units": null,
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:591"
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "text": "Select any CHEM or MCRO courses 1",
+       "units": null,
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:591"
       }
      ]
     }
@@ -40860,57 +41599,77 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 108 of 120 units read",
-    "main table: 1 free-text row(s) not read as options: \"Select any 3000-4000 level POLS courses 2, 3\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/political-science-ba.html:584",
+     "text": "“Select any 3000-4000 level POLS courses 2, 3” (12 units) in Upper-Division Electives is free text, not read as courses"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any 3000-4000 level POLS courses 2, 3",
      "units": [
       12,
       12
      ],
-     "line": "data/raw/programs-all/political-science-ba.html:584",
-     "kind": "free_text"
+     "under": "Upper-Division Electives",
+     "line": "data/raw/programs-all/political-science-ba.html:584"
     }
    ],
    "concentrations": {
     "global-politics": {
      "status": "needs work",
-     "reasons": [
-      "Global Politics: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement listed above\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/political-science-ba.html:588",
+       "text": "“Select any course that was not taken to satisfy a requirement listed above” in Approved Electives is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select any course that was not taken to satisfy a requirement listed above",
        "units": null,
-       "line": "data/raw/programs-all/political-science-ba.html:588",
-       "kind": "free_text"
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/political-science-ba.html:588"
       }
      ]
     },
     "pre-law": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "u-s-politics": {
      "status": "needs work",
-     "reasons": [
-      "U.S. Politics: 18 of 21 units read",
-      "U.S. Politics: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement listed above 1, 2, 3\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/political-science-ba.html:594",
+       "text": "“Select any course that was not taken to satisfy a requirement listed above 1, 2, 3” (3 units) in Approved Electives is free text, not read as courses"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select any course that was not taken to satisfy a requirement listed above 1, 2, 3",
        "units": [
         3,
         3
        ],
-       "line": "data/raw/programs-all/political-science-ba.html:594",
-       "kind": "free_text"
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/political-science-ba.html:594"
       }
      ]
     }
@@ -41350,20 +42109,33 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 109 of 120 units read",
-    "main table: 1 free-text row(s) not read as options: \"Select any 3000-4000 level PSY courses\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/psychology-bs.html:575",
+     "text": "“Select any 3000-4000 level PSY courses” (8 units) in Approved Electives is free text, not read as courses"
+    },
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/psychology-bs.html:575",
+     "text": "Units in the degree requirements are given as ranges that add up to 117-123; the catalog total is 120 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any 3000-4000 level PSY courses",
      "units": [
       8,
       8
      ],
-     "line": "data/raw/programs-all/psychology-bs.html:575",
-     "kind": "free_text"
+     "under": "Approved Electives",
+     "line": "data/raw/programs-all/psychology-bs.html:575"
     }
    ],
    "concentrations": {}
@@ -42112,22 +42884,24 @@
   ],
   "health": {
    "status": "pass",
-   "reasons": [],
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
    "notes": [],
    "concentrations": {
     "community-health-promotion": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "health-equity-and-global-health": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "health-management-and-administration": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -42867,61 +43641,92 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 105 of 120 units read",
-    "main table: 1 free-text row(s) not read as options: \"Select any SOC course 2\""
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "free_text",
+     "line": "data/raw/programs-all/sociology-ba.html:589",
+     "text": "“Select any SOC course 2” (15 units) in Sociology Electives is free text, not read as courses"
+    }
    ],
    "notes": [
     {
-     "table": "main table",
+     "table": "core",
+     "kind": "free_text",
      "text": "Select any SOC course 2",
      "units": [
       15,
       15
      ],
-     "line": "data/raw/programs-all/sociology-ba.html:589",
-     "kind": "free_text"
+     "under": "Sociology Electives",
+     "line": "data/raw/programs-all/sociology-ba.html:589"
     }
    ],
    "concentrations": {
     "criminal-justice": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "organizations": {
      "status": "needs work",
-     "reasons": [
-      "Organizations: 15 of 16 units read",
-      "Organizations: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement listed above\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/sociology-ba.html:596",
+       "text": "“Select any course that was not taken to satisfy a requirement listed above” in Approved Electives is free text, not read as courses"
+      },
+      {
+       "table": "concentration",
+       "kind": "unit_ranges",
+       "line": "data/raw/programs-all/sociology-ba.html:596",
+       "text": "Units in “Organizations” are given as ranges that add up to 15-17; the catalog total is 16 (the plan counts the low end of each range)"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select any course that was not taken to satisfy a requirement listed above",
        "units": null,
-       "line": "data/raw/programs-all/sociology-ba.html:596",
-       "kind": "free_text"
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/sociology-ba.html:596"
       }
      ]
     },
     "social-justice": {
      "status": "needs work",
-     "reasons": [
-      "Social Justice: 14 of 16 units read",
-      "Social Justice: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement listed above\""
+     "checks": [
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "line": "data/raw/programs-all/sociology-ba.html:599",
+       "text": "“Select any course that was not taken to satisfy a requirement listed above” in Approved Electives is free text, not read as courses"
+      },
+      {
+       "table": "concentration",
+       "kind": "unit_ranges",
+       "line": "data/raw/programs-all/sociology-ba.html:599",
+       "text": "Units in “Social Justice” are given as ranges that add up to 14-18; the catalog total is 16 (the plan counts the low end of each range)"
+      }
      ],
      "notes": [
       {
+       "table": "concentration",
+       "kind": "free_text",
        "text": "Select any course that was not taken to satisfy a requirement listed above",
        "units": null,
-       "line": "data/raw/programs-all/sociology-ba.html:599",
-       "kind": "free_text"
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/sociology-ba.html:599"
       }
      ]
     },
     "social-services": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }
@@ -43486,8 +44291,15 @@
   "dominance": null,
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 119 of 120 units read"
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/spanish-ba.html:575",
+     "text": "Units in the degree requirements are given as ranges that add up to 119-121; the catalog total is 120 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [],
    "concentrations": {}
@@ -43903,7 +44715,9 @@
   "dominance": null,
   "health": {
    "status": "pass",
-   "reasons": [],
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
    "notes": [],
    "concentrations": {}
   }
@@ -44840,24 +45654,31 @@
   ],
   "health": {
    "status": "needs work",
-   "reasons": [
-    "main table: 116 of 120 units read"
+   "level": 4,
+   "label": "Needs work",
+   "checks": [
+    {
+     "table": "core",
+     "kind": "unit_ranges",
+     "line": "data/raw/programs-all/wine-viticulture-bs.html:582",
+     "text": "Units in the degree requirements are given as ranges that add up to 116-124; the catalog total is 120 (the plan counts the low end of each range)"
+    }
    ],
    "notes": [],
    "concentrations": {
     "enology": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "viticulture": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     },
     "wine-business": {
      "status": "pass",
-     "reasons": [],
+     "checks": [],
      "notes": []
     }
    }

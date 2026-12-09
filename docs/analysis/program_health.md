@@ -40,8 +40,7 @@ Checks: parsed units against each table's "Total Units" (main table, General Cur
 
 [https://catalog.calpoly.edu/agriculture-food-environmental-sciences/agribusiness/agricultural-business-bs/](https://catalog.calpoly.edu/agriculture-food-environmental-sciences/agribusiness/agricultural-business-bs/), `data/raw/programs-all/agricultural-business-bs.html`
 - main table: 98 of 120 units read
-- main table: 1 amount(s) lost: "Select any 3000-4000 level AGB courses" (12)
-- main table: 2 free-text row(s) not read as options: "Select any 4000 level AGB course"; "Select any AG, AGC, AGED, ASCI, BRAE, DSCI, EIM, ERSC, ESCI, FSN, NR, PLSC, SS, or WVIT courses 2"
+- main table: 3 free-text row(s) not read as options: "Select any 3000-4000 level AGB courses"; "Select any 4000 level AGB course"; "Select any AG, AGC, AGED, ASCI, BRAE, DSCI, EIM, ERSC, ESCI, FSN, NR, PLSC, SS, or WVIT courses 2"
 
 ### Agricultural Communication (BS): pass
 
@@ -125,9 +124,9 @@ Checks: parsed units against each table's "Total Units" (main table, General Cur
 ### Plant Sciences (BS): pass
 
 [https://catalog.calpoly.edu/agriculture-food-environmental-sciences/plant-sciences/plant-sciences-bs/](https://catalog.calpoly.edu/agriculture-food-environmental-sciences/plant-sciences/plant-sciences-bs/), `data/raw/programs-all/plant-sciences-bs.html`
-- Concentration Fruit and Crop Science: needs work: Fruit and Crop Science: 20 of 37 units read; Fruit and Crop Science: 1 amount(s) lost: "Select from the following: 1" (17)
-- Concentration Environmental Horticultural Science: needs work: Environmental Horticultural Science: 22 of 37 units read; Environmental Horticultural Science: 1 amount(s) lost: "Select from the following:" (15)
-- Concentration Plant Protection Science: needs work: Plant Protection Science: 19 of 37 units read; Plant Protection Science: 1 amount(s) lost: "Select from the following:" (18)
+- Concentration Fruit and Crop Science: needs work: Fruit and Crop Science: 20 of 37 units read; Fruit and Crop Science: 1 amount(s) lost: "Select from the following: 1" (17); Fruit and Crop Science: 3 free-text row(s) not read as options: "Select any AGB or ECON courses 2"; "Select any BRAE courses 2"; "Select any CHEM or MICRO courses 2"
+- Concentration Environmental Horticultural Science: needs work: Environmental Horticultural Science: 22 of 37 units read; Environmental Horticultural Science: 1 amount(s) lost: "Select from the following:" (15); Environmental Horticultural Science: 3 free-text row(s) not read as options: "Select any AGB or ECON courses 1"; "Select any BRAE courses 1"; "Select any CHEM or MICRO courses 1"
+- Concentration Plant Protection Science: needs work: Plant Protection Science: 19 of 37 units read; Plant Protection Science: 1 amount(s) lost: "Select from the following:" (18); Plant Protection Science: 3 free-text row(s) not read as options: "Select any AGB or ECON courses 1"; "Select any BRAE courses 1"; "Select any CHEM or MCRO courses 1"
 
 ### Wine and Viticulture (BS): needs work
 
@@ -148,7 +147,7 @@ Checks: parsed units against each table's "Total Units" (main table, General Cur
 [https://catalog.calpoly.edu/architecture-environmental-design/architecture/architecture-barch/](https://catalog.calpoly.edu/architecture-environmental-design/architecture/architecture-barch/), `data/raw/programs-all/architecture-barch.html`
 - main table: 139 of 150 units read
 - main table: 1 amount(s) lost: "Select from the following: 2" (10)
-- main table: 1 free-text row(s) not read as options: "Select any courses included in any College of Architecture and Environmental Design minor or any ART minor"
+- main table: 2 free-text row(s) not read as options: "Select any ARCH, ARCE, ART, CM, CRP, EDES, or LA courses"; "Select any courses included in any College of Architecture and Environmental Design minor or any ART minor"
 
 ### City and Regional Planning (BS): pass
 
@@ -218,15 +217,14 @@ Checks: parsed units against each table's "Total Units" (main table, General Cur
 
 [https://catalog.calpoly.edu/engineering/civil-environmental/civil-engineering-bs/](https://catalog.calpoly.edu/engineering/civil-environmental/civil-engineering-bs/), `data/raw/programs-all/civil-engineering-bs.html`
 - main table: 114 of 132 units read
-- main table: 1 amount(s) lost: "Select from the following:" (18)
-- main table: 1 free-text row(s) not read as options: "Select any 4000-5000 level CE or ENVE course not required in major"
+- main table: 1 free-text row(s) not read as options: "Select from the following: Select any 4000-5000 level CE or ENVE course not required in major"
 
 ### Computer Engineering (BS) (ours: CPE, flowchart): needs work
 
 [https://catalog.calpoly.edu/engineering/computer-engineering/computer-engineering-bs/](https://catalog.calpoly.edu/engineering/computer-engineering/computer-engineering-bs/), `data/raw/programs/bs-cpe.html`
 - general curriculum: 11 of 28 units read
 - general curriculum: 1 amount(s) lost: "Select from the following: 2" (14)
-- general curriculum: 1 free-text row(s) not read as options: "Select any 3000-5000 level CPE, CSC, or EE courses"
+- general curriculum: 2 free-text row(s) not read as options: "Select any 2000-5000 level course offered by the College of Engineering or Bailey College of Science and Mathematics up to 4 units"; "Select any 3000-5000 level CPE, CSC, or EE courses"
 - Concentration Computer Architecture: pass
 - Concentration Computer Hardware Engineering: pass
 - Concentration Computer Systems: needs work: Computer Systems: 26 of 29 units read
@@ -305,7 +303,7 @@ Checks: parsed units against each table's "Total Units" (main table, General Cur
 
 [https://catalog.calpoly.edu/liberal-arts/social-sciences/anthropology-geography-bs/](https://catalog.calpoly.edu/liberal-arts/social-sciences/anthropology-geography-bs/), `data/raw/programs-all/anthropology-geography-bs.html`
 - main table: 108 of 120 units read
-- main table: 3 amount(s) lost: "Select any 3000-4000 level ANT courses" (6); "Select any 3000-4000 level GEOG course" (3); "Select any 3000-4000 level ANT, GEOG, or SOC course" (3)
+- main table: 3 free-text row(s) not read as options: "Select any 3000-4000 level ANT courses"; "Select any 3000-4000 level GEOG course"; "Select any 3000-4000 level ANT, GEOG, or SOC course"
 - Concentration Environmental Studies and Sustainability: pass
 - Concentration Global Studies and International Development: pass
 - Concentration Human Ecology: pass
@@ -341,7 +339,7 @@ Checks: parsed units against each table's "Total Units" (main table, General Cur
 
 [https://catalog.calpoly.edu/liberal-arts/english/english-ba/](https://catalog.calpoly.edu/liberal-arts/english/english-ba/), `data/raw/programs-all/english-ba.html`
 - main table: 116 of 120 units read
-- main table: 1 amount(s) lost: "Select any GE 3B course in ENGL 1" (3)
+- main table: 1 free-text row(s) not read as options: "Select any GE 3B course in ENGL 1"
 
 ### Graphic Communication (BS): pass
 
@@ -356,8 +354,7 @@ Checks: parsed units against each table's "Total Units" (main table, General Cur
 
 [https://catalog.calpoly.edu/liberal-arts/history/history-ba/](https://catalog.calpoly.edu/liberal-arts/history/history-ba/), `data/raw/programs-all/history-ba.html`
 - main table: 103 of 120 units read
-- main table: 1 amount(s) lost: "Select any 2000 level HIST courses" (6)
-- main table: 2 free-text row(s) not read as options: "Select any 3000-4000 level HIST courses 2, 3"; "Select any GE Upper-Division 4 course not in HIST 1"
+- main table: 3 free-text row(s) not read as options: "Select any 2000 level HIST courses"; "Select any 3000-4000 level HIST courses 2, 3"; "Select any GE Upper-Division 4 course not in HIST 1"
 
 ### Interdisciplinary Studies (BA): needs work
 
@@ -438,8 +435,7 @@ Checks: parsed units against each table's "Total Units" (main table, General Cur
 [https://catalog.calpoly.edu/science-mathematics/biological-sciences/biological-sciences-bs/](https://catalog.calpoly.edu/science-mathematics/biological-sciences/biological-sciences-bs/), `data/raw/programs-all/biological-sciences-bs.html`
 - main table: 118 of 120 units read
 - general curriculum: 0 of 34 units read
-- general curriculum: 1 amount(s) lost: "Select from the following:" (16)
-- general curriculum: 3 free-text row(s) not read as options: "Select any 4000-level BIO, BOT, MCRO, or MSCI courses except BIO 4400, BIO 4450, BIO 4461, BIO 4462, BIO 4463"; "Select any 3000-4000 level BIO, BOT, MCRO, or MSCI courses except BIO 3300, BIO 4400, BIO 4450, BIO 4461, BIO 4462, BIO 4463, and courses which are "not open for major credit in Biological Sciences""; "Select any BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences"
+- general curriculum: 3 free-text row(s) not read as options: "Select any 4000-level BIO, BOT, MCRO, or MSCI courses except BIO 4400, BIO 4450, BIO 4461, BIO 4462, BIO 4463"; "Select any 3000-4000 level BIO, BOT, MCRO, or MSCI courses except BIO 3300, BIO 4400, BIO 4450, BIO 4461, BIO 4462, BIO 4463, and courses which are "not open for major credit in Biological Sciences""; "Select from the following: Select any BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences"
 - Concentration Anatomy and Physiology: needs work: Anatomy and Physiology: 23 of 34 units read; Anatomy and Physiology: 1 free-text row(s) not read as options: "Select from the following (a minimum of 3 units must be 3000-4000 level):"
 - Concentration Ecology, Evolution, Biodiversity, and Conservation: needs work: Ecology, Evolution, Biodiversity, and Conservation: 22 of 34 units read; Ecology, Evolution, Biodiversity, and Conservation: 1 amount(s) lost: "Select from the following:" (12)
 - Concentration Molecular and Cellular Biology: pass

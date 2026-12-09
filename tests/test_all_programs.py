@@ -24,6 +24,8 @@ def test_outputs_match_a_fresh_run(fresh):
     assert json.loads(json.dumps(programs)) == load(A.OUT_PROGRAMS)
     assert json.loads(json.dumps(res)) == load(A.OUT_HEALTH)
     assert A.OUT_DOC.read_text(encoding="utf-8") == A.report(res, patch)
+    index = re.fullmatch(r"window\.PROGRAM_INDEX = (.*);\n", A.OUT_INDEX_JS.read_text(encoding="utf-8"), re.S)
+    assert index and json.loads(index.group(1)) == json.loads(json.dumps(A.program_index(res)))
     files = {p.stem for p in A.OUT_PROGRAM_JS.glob("*.js")}
     assert files == set(programs)
     for code, p in programs.items():
@@ -97,3 +99,63 @@ def test_manifest_has_one_entry_per_subject_page():
     for m in man:
         assert m["url"].startswith("https://catalog.calpoly.edu/courses/") and m["subjects"]
         assert m["fetched_at"] or m.get("first_committed")
+
+
+def index():
+    return json.loads(re.fullmatch(r"window\.PROGRAM_INDEX = (.*);\n", A.OUT_INDEX_JS.read_text(encoding="utf-8"), re.S).group(1))
+
+
+def test_the_four_labels():
+    """Flowchart: CS, SE, CPE, EE, ME. By hand, no flowchart: MATH, STAT, PHYS. A new major: "passed" only when
+    every automated check passed, else "Needs work"; never "verified"."""
+    idx = index()
+    assert idx["levels"] == {"1": "Checked against an example flowchart", "2": "Reviewed by hand, no example flowchart",
+                             "3": "Automated checks passed, not verified", "4": "Needs work"}
+    level = {p["code"]: p["level"] for p in idx["programs"]}
+    assert {c for c, l in level.items() if l == 1} == {"CS", "SE", "CPE", "EE", "ME"}
+    assert {c for c, l in level.items() if l == 2} == {"MATH", "STAT", "PHYS"}
+    health = {p["code"]: p for p in load(A.OUT_HEALTH)["programs"]}
+    for c, l in level.items():
+        if l >= 3:
+            assert l == (3 if health[c]["status"] == "pass" else 4), c
+    assert not any("verified" in v and "not verified" not in v for v in idx["levels"].values())
+
+
+def test_a_higher_label_never_hides_a_known_gap():
+    """Our 8 keep every failed check, in plain words, each linked to its limitations.md entry (the anchor exists)."""
+    doc = Path("docs/report/limitations.md").read_text(encoding="utf-8")
+    ours = {p["code"]: p for p in index()["programs"] if "health" in p}
+    assert set(ours) == {"CS", "SE", "CPE", "EE", "ME", "MATH", "STAT", "PHYS"} and not any("file" in p for p in ours.values())
+    health = {p["code"]: p for p in load(A.OUT_HEALTH)["programs"]}
+    for code, p in ours.items():
+        assert len(p["health"]["checks"]) == sum(len(t["checks"]) for t in health[code]["tables"]) > 0, code
+        for c in p["health"]["checks"] + [x for cc in p["health"]["concentrations"].values() for x in cc["checks"]]:
+            anchor = c["doc"].split("#")[1]
+            assert f'<a id="{anchor}"></a>' in doc, anchor
+    phys = [c["text"] for c in ours["PHYS"]["health"]["checks"]]
+    assert phys[0].startswith("19 units of Technical Electives not read")
+
+
+def test_requirements_not_read_are_notes_never_planned():
+    """Every lost amount and free-text "Select" row is a note with its catalog line; no group a plan schedules
+    (not a note, not an elective list) has a missing or zero amount."""
+    programs = load(A.OUT_PROGRAMS)
+    for code, p in programs.items():
+        for n in p["health"]["notes"] + [x for c in p["health"]["concentrations"].values() for x in c["notes"]]:
+            assert re.fullmatch(r"data/raw/programs-all/[\w-]+\.html:\d+", n["line"]) and n["text"].startswith("Select"), (code, n)
+        groups = p["groups"] + [g for c in p.get("concentrations", []) for g in c["groups"]]
+        for g in groups:
+            if g["kind"] != "note" and not g["elective"]:
+                assert g["units"] and g["units"][0] > 0, (code, g["id"])
+    civil = programs["civil-engineering-bs"]["health"]["notes"]
+    assert [(n["kind"], n["under"], n["units"]) for n in civil] == [("free_text", "Technical Electives", [18, 18])]
+
+
+def test_the_planner_loads_the_extra_graph_only_for_a_new_major():
+    """web/index.html writes the extra graph's script tag only for an index entry with a file (a new major),
+    and the program files and the extra graph are not among the page's static scripts."""
+    page = Path("web/index.html").read_text(encoding="utf-8")
+    static = re.findall(r'<script src="([^"]+)"></script>', page)
+    assert "programs_index.js" in static and not [s for s in static if "graph_extra" in s or s.startswith("programs/")]
+    assert page.count("graph_extra_data.js") == 1
+    assert 'if (entry && entry.file && !(window.PROGRAMS && PROGRAMS[code]))' in page

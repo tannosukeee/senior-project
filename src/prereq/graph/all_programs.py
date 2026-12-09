@@ -67,6 +67,16 @@ OUT_PROGRAMS = Path("data/processed/programs_extra.json")
 OUT_PROGRAM_JS = Path("web/programs")
 OUT_HEALTH = Path("data/processed/program_health.json")
 OUT_DOC = Path("docs/analysis/program_health.md")
+OUT_INDEX_JS = Path("web/programs_index.js")
+
+# What a major was checked with: the banner on the plan (docs/report/limitations.md, "Labels").
+LEVELS = {1: "Checked against an example flowchart", 2: "Reviewed by hand, no example flowchart",
+          3: "Automated checks passed, not verified", 4: "Needs work"}
+COLLEGES = {"agriculture-food-environmental-sciences": "Agriculture, Food and Environmental Sciences",
+            "architecture-environmental-design": "Architecture and Environmental Design", "business": "Business",
+            "engineering": "Engineering", "interdisciplinary-programs": "Interdisciplinary Programs",
+            "liberal-arts": "Liberal Arts", "science-mathematics": "Science and Mathematics"}
+LIMITATIONS = "../docs/report/limitations.md"
 
 # Our 8 majors: catalog URL slug -> (code, saved page). Their data stays in programs.json / programs_data.js.
 OURS = {"computer-science-bs": "CS", "software-engineering-bs": "SE", "computer-engineering-bs": "CPE",
@@ -201,33 +211,109 @@ def row_checks(table, catalog, page):
     is_select = lambda tr: tr.select_one("td.codecol") is None and text_of(tr).lower().startswith("select") \
         and not text_of(tr).lower().startswith("select from the list")
     where = lambda tr: f"{page.as_posix()}:{tr.sourceline}"
+    section = label = None                    # as parse_table: an areaheader, then a plain label row
+    is_free = lambda j: j + 1 >= len(trs) or "areaheader" in (trs[j + 1].get("class") or []) or (
+        trs[j + 1].select_one("td.codecol") is None and not is_select(trs[j + 1]) and not text_of(trs[j + 1]).startswith("&"))
+    units_of = lambda tr: units_range(tr.select_one("td.hourscol").get_text(" ", strip=True)) if tr.select_one("td.hourscol") else None
+    merged = set()
     for i, tr in enumerate(trs):
+        if i in merged:
+            continue
         code_td = tr.select_one("td.codecol")
         text = text_of(tr)
         hours = units_range(tr.select_one("td.hourscol").get_text(" ", strip=True)) if tr.select_one("td.hourscol") else None
+        if "areaheader" in (tr.get("class") or []):
+            section, label = text.title(), None
+            continue
         if code_td is not None and text and not codes_in(code_td.get_text(" ", strip=True), catalog):
             skipped.append({"text": text, "line": where(tr)})
+        if code_td is None and not is_select(tr) and hours is None and not text.startswith("&"):
+            label = text
         if not is_select(tr):
             continue
+        under = (label or section or "").rstrip(":") or None
         nxt = trs[i + 1] if i + 1 < len(trs) else None
-        if nxt is not None and is_select(nxt) and hours:
-            lost.append({"text": text, "units": hours, "line": where(tr)})
-        elif nxt is None or "areaheader" in (nxt.get("class") or []) or (
-                nxt.select_one("td.codecol") is None and not is_select(nxt) and not text_of(nxt).startswith("&")):
-            free.append({"text": text, "units": hours, "line": where(tr)})
+        if nxt is not None and is_select(nxt) and hours and is_free(i + 1) and units_of(nxt) is None:
+            # "Select from the following: 18" then "Select any 4000-5000 level CE or ENVE course ..." and no
+            # option (Civil Engineering): one free-text requirement with the first row's amount, not two checks
+            merged.add(i + 1)
+            free.append({"text": f"{text} {text_of(nxt)}", "units": hours, "under": under, "line": where(tr)})
+        elif nxt is not None and is_select(nxt) and hours and "following" in text.lower():
+            # "Select from the following: 19" whose options the parser gives to the next "Select" row
+            lost.append({"text": text, "units": hours, "under": under, "line": where(tr)})
+        elif is_free(i) or (nxt is not None and is_select(nxt)):
+            # a "Select any ..." row that names its courses in words ("Select any 3000-4000 level AGB courses")
+            free.append({"text": text, "units": hours, "under": under, "line": where(tr)})
+        label = None
     return skipped, lost, free
 
 
 def table_record(label, table, groups, catalog, nodes, page):
     total = total_of(table)
     parsed = sum(lo(g["units"]) for g in groups)
+    parsed_max = sum((g["units"] or [0, 0])[1] for g in groups)
     skipped, lost, free = row_checks(table, catalog, page)
     codes = sorted({c for g in groups for o in g["options"] for c in o})
     missing = [c for c in codes if c not in nodes or nodes[c].get("kind") != "catalog"]
-    return {"table": label, "line": f"{page.as_posix()}:{table.sourceline}", "total": total, "parsed_units": parsed,
-            "units_ok": total is None or parsed == total[0], "courses": len(codes), "missing": missing,
-            "lost_amounts": lost, "free_text": free, "skipped_rows": skipped,
-            "no_options": [g["label"] for g in groups if g["kind"] in ("required", "choose") and not g["options"]]}
+    rec = {"table": label, "line": f"{page.as_posix()}:{table.sourceline}", "total": total, "parsed_units": parsed,
+           "parsed_units_max": parsed_max, "units_ok": total is None or parsed == total[0], "courses": len(codes),
+           "missing": missing, "lost_amounts": lost, "free_text": free, "skipped_rows": skipped,
+           "no_options": [g["label"] for g in groups if g["kind"] in ("required", "choose") and not g["options"]]}
+    rec["checks"] = plain_checks(rec)
+    return rec
+
+
+def units_text(u):
+    return "" if not u else f"{u[0]}" if u[0] == u[1] else f"{u[0]}-{u[1]}"
+
+
+def where_text(table):
+    return {"main table": "the degree requirements", "general curriculum": "the General Curriculum"}.get(
+        table, f"\u201c{table}\u201d")
+
+
+# limitations.md entries that explain each kind of check (linked from the planner's banner for our 8 majors)
+DOC_ANCHOR = {"lost_amount": "lost-amounts", "free_text": "free-text-lists", "unit_ranges": "unit-ranges",
+              "units_short": "program-checks", "missing": "program-checks", "skipped_rows": "program-checks",
+              "no_options": "program-checks"}
+
+
+def plain_checks(r):
+    """The failed checks of one table, in plain words: [{kind, text, line}] (the planner's banner)."""
+    out, where = [], where_text(r["table"])
+    for x in r["lost_amounts"]:
+        out.append({"kind": "lost_amount", "line": x["line"],
+                    "text": f"{units_text(x['units'])} units of {x['under'] or where} not read "
+                            f"(catalog line \u201c{x['text']}\u201d)"})
+    for x in r["free_text"]:
+        out.append({"kind": "free_text", "line": x["line"],
+                    "text": f"\u201c{x['text']}\u201d" + (f" ({units_text(x['units'])} units)" if x["units"] else "")
+                            + f" in {x['under'] or where} is free text, not read as courses"})
+    if r["total"] is not None and not r["units_ok"]:
+        known = sum(x["units"][0] for x in r["lost_amounts"]) + sum((x["units"] or [0])[0] for x in r["free_text"])
+        short = r["total"][0] - r["parsed_units"] - known
+        if short and r["parsed_units"] + known <= r["total"][0] <= r["parsed_units_max"] + known:
+            out.append({"kind": "unit_ranges", "line": r["line"],
+                        "text": f"Units in {where} are given as ranges that add up to "
+                                f"{r['parsed_units'] + known}-{r['parsed_units_max'] + known}; the catalog total is "
+                                f"{r['total'][0]} (the plan counts the low end of each range)"})
+        elif short > 0:
+            out.append({"kind": "units_short", "line": r["line"],
+                        "text": f"{short} of the {r['total'][0]} units in {where} are in no requirement read"})
+        elif short < 0:
+            out.append({"kind": "units_short", "line": r["line"],
+                        "text": f"{-short} units more than the {r['total'][0]} in {where} read"})
+    if r["missing"]:
+        out.append({"kind": "missing", "line": r["line"],
+                    "text": f"{len(r['missing'])} course(s) in {where} have no catalog data: {', '.join(r['missing'][:6])}"})
+    if r["skipped_rows"]:
+        out.append({"kind": "skipped_rows", "line": r["skipped_rows"][0]["line"],
+                    "text": f"{len(r['skipped_rows'])} course row(s) in {where} have no readable course code: "
+                            + "; ".join(f"\u201c{x['text']}\u201d" for x in r["skipped_rows"][:3])})
+    if r["no_options"]:
+        out.append({"kind": "no_options", "line": r["line"],
+                    "text": f"{len(r['no_options'])} requirement(s) in {where} list no course: {'; '.join(r['no_options'][:3])}"})
+    return out
 
 
 def status_of(records, main):
@@ -326,6 +412,38 @@ def run():
         B.SCRAPED_SUBJECTS.clear(); B.SCRAPED_SUBJECTS.update(saved[1])
 
 
+def table_key(name):
+    """The table a check belongs to, as the planner selects them: "core", "general curriculum" or a concentration key."""
+    return {"main table": "core", "general curriculum": "general curriculum"}.get(name, name)
+
+
+def banner(h, ours):
+    """What the planner shows above the plan: the label level, every failed check in plain words, the notes.
+    checks / notes carry the table they come from ("core", "general curriculum", another table's heading);
+    a concentration's are under concentrations[key] and replace the General Curriculum's when it is chosen."""
+    def one(records, table=None):
+        checks, notes = [], []
+        for r in records:
+            t = table or table_key(r["table"])
+            for c in r["checks"]:
+                checks.append({"table": t, **c, **({"doc": f"{LIMITATIONS}#{DOC_ANCHOR[c['kind']]}"} if ours else {})})
+            for k in ("lost_amounts", "free_text"):
+                for x in r[k]:
+                    notes.append({"table": t, "kind": k, "text": x["text"], "units": x["units"], "under": x["under"], "line": x["line"]})
+        return checks, notes
+    checks, notes = one(h["tables"])
+    level = (1 if h["flowchart"] else 2) if ours else (3 if h["status"] == "pass" else 4)
+    out = {"level": level, "label": LEVELS[level], "checks": checks, "notes": notes, "concentrations": {}}
+    for c in h["concentrations"]:
+        cc, cn = one([c["table"]], "concentration")
+        out["concentrations"][c["key"]] = {"status": c["status"], "checks": cc, "notes": cn}
+    return out
+
+
+def short_name(name):
+    return re.sub(r"\s*\((?:BS|BA|BArch|BFA|BLA)\)$", "", name)
+
+
 def _run():
     patch, nodes, alias = graph_patch()
     base_rows = load(CLAUSES)
@@ -344,18 +462,15 @@ def _run():
             _, h = read_program(entry, code, base_catalog, base_nodes, OUR_PAGES / ours[code]["page"])
             h["ours"] = True
             h["flowchart"] = code in FLOWCHART
+            assert {c["key"] for c in h["concentrations"]} == {c["key"] for c in ours[code].get("concentrations", [])} \
+                or code == "EE", code      # EE's concentrations are not in programs.json (limitations.md)
         else:
             B.ALIAS.clear(); B.ALIAS.update(alias)
             p, h = read_program(entry, s, all_catalog, nodes, Path(entry["file"]))
             h["ours"] = False
             h["flowchart"] = False
             if p is not None:
-                p["health"] = {"status": h["status"], "reasons": h["reasons"],
-                               "notes": [{"table": r["table"], **x, "kind": k} for r in h["tables"]
-                                         for k in ("lost_amounts", "free_text") for x in r[k]],
-                               "concentrations": {c["key"]: {"status": c["status"], "reasons": c["reasons"],
-                                                             "notes": [{**x, "kind": k} for k in ("lost_amounts", "free_text") for x in c["table"][k]]}
-                                                  for c in h["concentrations"]}}
+                p["health"] = {"status": h["status"], **banner(h, False)}
                 programs[s] = p
         health.append(h)
     res = {"source": str(PAGES / "MANIFEST.json"), "excluded": manifest["excluded"],
@@ -363,6 +478,25 @@ def _run():
                     "needs work": "any check fails", "pass": "every automated check passes; not a verification"},
            "programs": health}
     return patch, programs, res
+
+
+def program_index(res):
+    """web/programs_index.js: every SLO program for the major picker (grouped by college), its label level and,
+    for a new major, the file the planner loads when it is chosen (only that one). Our 8 majors' banner data is
+    here, since their requirements stay in programs_data.js; a new major's is in its own file."""
+    ours = load(PROGRAMS)
+    health = res["programs"]
+    index = {"levels": LEVELS, "colleges": COLLEGES, "programs": []}
+    for h in health:
+        e = {"code": h["code"], "name": ours[h["code"]]["name"] if h["ours"] else short_name(h["name"]),
+             "degree": h["degree"], "college": h["college"], "url": h["url"], "level": banner(h, h["ours"])["level"]}
+        if h["ours"]:
+            e["health"] = banner(h, True)               # our 8 majors' data stays in programs_data.js
+        else:
+            e["file"] = f"programs/{h['code']}.js"
+        index["programs"].append(e)
+    index["programs"].sort(key=lambda e: (e["college"], e["name"], e["degree"]))
+    return index
 
 
 def write(patch, programs, res):
@@ -377,6 +511,8 @@ def write(patch, programs, res):
             "window.PROGRAMS = window.PROGRAMS || {};\nwindow.PROGRAMS[" + json.dumps(code) + "] = "
             + json.dumps(p, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     OUT_HEALTH.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    OUT_INDEX_JS.write_text("window.PROGRAM_INDEX = " + json.dumps(program_index(res), ensure_ascii=False, separators=(",", ":")) + ";\n",
+                            encoding="utf-8")
     OUT_DOC.write_text(report(res, patch), encoding="utf-8")
 
 
