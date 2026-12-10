@@ -55,9 +55,12 @@ LEVELS = ["freshman", "sophomore", "junior", "senior", "graduate"]
 PUBLISHER = "example flowcharts published by Cal Poly College of Engineering Student Services (2026-2028 semester catalog)"
 FULL_CHECK = ["4-Year/CSC/csc-general.json", "4-Year/CSC/csc-aiml.json"]
 SAMPLE_SEED = 2026
-# The author's result for the 26 sampled terms. None: not recorded when this was generated (the check result of
-# 2026-12-07 left that line as a template). A list of corrections, or [] for none, once recorded.
-SAMPLED_RESULT = None
+# Checked in full after the sample was drawn: every term checked by the second reader and confirmed by the author
+# (2026-12-09). Kept out of FULL_CHECK, which decides the draw: adding a file there would change the other samples.
+FULL_CHECK_LATER = ["4-Year/EE/ee-power.json"]
+# The author's result for the 26 sampled terms (after a first pass by a second reader), recorded 2026-12-09.
+# A list of corrections, or [] for none.
+SAMPLED_RESULT = []
 
 
 def load(p):
@@ -77,6 +80,14 @@ def sampled_terms():
     for f, d in charts():
         if f not in FULL_CHECK:
             out[f] = [rng.randrange(len(d["terms"]))]
+    return out
+
+
+def checked_terms():
+    """Every term checked against the images: the sample (sampled_terms) and every term of FULL_CHECK_LATER."""
+    out = sampled_terms()
+    for f in FULL_CHECK_LATER:
+        out[f] = list(range(len(load(CHARTS / f)["terms"])))
     return out
 
 
@@ -533,11 +544,13 @@ def run():
                   "transfer": pooled([r for r in mapped if r["kind"] == "transfer"])},
     }
     hand = sampled_terms()
+    checked = checked_terms()
     return {"source": PUBLISHER,
             "settings": {"start": START, "cap": CAP, "summer": False, "auto_fill": False,
                          "4-year": "freshman, no courses", "transfer": "junior, the panel's courses as completed (our assumption)"},
             "hand_check": {"full": FULL_CHECK, "sampled_terms": {f: v for f, v in hand.items() if f not in FULL_CHECK},
-                           "terms_checked": sum(len(v) for v in hand.values()),
+                           "full_later": FULL_CHECK_LATER,
+                           "terms_checked": sum(len(v) for v in checked.values()),
                            "terms_total": sum(len(d["terms"]) for _, d in charts())},
             "summary": summary, "charts": out}
 
@@ -581,7 +594,11 @@ def report(res):
       "by the author after a first pass by a second reader; no corrections.")
     w(f"- Sampled: one term in each of the other 26 files, drawn with `random.Random({SAMPLE_SEED})` over the files in "
       "sorted path order. " + ("Result: not recorded yet." if SAMPLED_RESULT is None else
-      "Result: no corrections." if not SAMPLED_RESULT else "Corrections: " + "; ".join(SAMPLED_RESULT) + "."))
+      "Result: checked against the images by the author after a first pass by a second reader; " +
+      ("no corrections." if not SAMPLED_RESULT else "corrections: " + "; ".join(SAMPLED_RESULT) + ".")))
+    if hc["full_later"]:
+        w(f"- Also in full: {', '.join(f.split('/')[-1].replace('.json', '') for f in hc['full_later'])} (every term, "
+          "including its sampled one), checked against the images by the second reader and confirmed by the author.")
     w(f"- Coverage: {hc['terms_checked']} of {hc['terms_total']} terms checked by hand; the rest is unchecked "
       "transcription. `tests/test_flowchart_check.py` pins the checked terms.")
     w("")
