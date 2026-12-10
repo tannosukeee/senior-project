@@ -192,7 +192,8 @@ def test_new_student_in_another_major(page, server, cases, major):
     page.press("#email", "Enter")
     page.fill("#wzName", "Test")
     page.click("button[data-act=wizardNext]")
-    page.check(f"input[name=wzMajor][value={major}]")
+    assert page.eval_on_selector_all("#wzMajor optgroup", "gs => gs.length") == 7
+    page.select_option("#wzMajor", major)
     page.click("button[data-act=wizardNext]")
     page.check("input[name=wzCatalog][value=semester]")
     page.click("button[data-act=wizardNext]")
@@ -228,3 +229,96 @@ def test_about_page(page, server):
     page.wait_for_timeout(500)
     page.watch.check()
     load(page, server + "/index.html")       # and the link back to the planner works
+
+
+# ---------------- every San Luis Obispo program (docs/report/limitations.md, "Every San Luis Obispo program")
+
+OURS = ["CS", "SE", "CPE", "EE", "ME", "MATH", "STAT", "PHYS"]
+INDEX = json.loads(re.fullmatch(r"window\.PROGRAM_INDEX = (.*);\n", (WEB / "programs_index.js").read_text(encoding="utf-8"), re.S).group(1))
+
+
+def switch_major(page, code):
+    reload_after(page, lambda: page.select_option("#majorPick", code))
+    assert page.input_value("#majorPick") == code
+
+
+def banner(page):
+    page.wait_for_selector("#panel .banner")
+    return page.inner_text("#panel .banner")
+
+
+def test_the_major_picker_lists_every_slo_program_by_college(page, server):
+    open_sample(page, server)
+    groups = page.eval_on_selector_all("#majorPick optgroup", "gs => gs.map(g => [g.label, g.querySelectorAll('option').length])")
+    assert len(groups) == 7 and sum(n for _, n in groups) == 67 == len(INDEX["programs"])
+    assert ["Engineering", 13] in groups and ["Science and Mathematics", 13] in groups
+
+
+def test_our_majors_never_load_the_extra_graph(page, server):
+    """Our 8 majors: no request for graph_extra_data.js or a program file, and the extra graph is not in the page."""
+    seen = []
+    page.on("request", lambda r: seen.append(r.url))
+    open_sample(page, server)
+    for code in OURS:
+        if page.input_value("#majorPick") != code:
+            switch_major(page, code)
+        assert page.evaluate("window.GRAPH_EXTRA === undefined && window.EXTRA_MAJOR === null")
+        assert page.evaluate("Object.keys(window.PROGRAMS).sort().join()") == ",".join(sorted(OURS))
+    assert not [u for u in seen if "graph_extra_data.js" in u or "/programs/" in u]
+    page.watch.check()
+
+
+@pytest.mark.parametrize("code, label, text, note", [
+    ("CPE", "Checked against an example flowchart", "14 units of Technical Electives not read",
+     "Technical Electives: “Select from the following: 2”, 14 units (amount not read)"),
+    ("PHYS", "Reviewed by hand, no example flowchart", "19 units of Technical Electives not read",
+     "Technical Electives: “Select from the following:”, 19 units (amount not read)"),
+    ("aerospace-engineering-bs", "Automated checks passed, not verified", "No automated check failed.", None),
+    ("civil-engineering-bs", "Needs work", "“Select from the following: Select any 4000-5000 level CE or ENVE course not required in major” (18 units)",
+     "Technical Electives: “Select from the following: Select any 4000-5000 level CE or ENVE course not required in major”, 18 units (free text)"),
+])
+def test_each_label_level_shows_its_banner_and_notes(page, server, code, label, text, note):
+    """One major per label: the label as text, the failed checks in plain words and a link to the major's catalog page
+    (never to limitations.md, a report document), and each requirement the parser did not read as a note with its
+    catalog line, not in a term."""
+    seen = []
+    page.on("request", lambda r: seen.append(r.url))
+    open_sample(page, server)
+    if code != "CS":
+        switch_major(page, code)
+    b = banner(page)
+    assert b.splitlines()[0] == label and text in b
+    ours = code in OURS
+    url = next(p["url"] for p in INDEX["programs"] if p["code"] == code)
+    link = page.locator("#panel .banner a.catalog")
+    assert link.get_attribute("href") == url and link.inner_text() == (
+        "Compare with the catalog page" if "No automated" in b else "Check these against the catalog page")
+    assert page.locator("#panel a[href*='limitations.md']").count() == 0
+    notes = page.locator("#panel .req-notes")
+    if note is None:
+        assert notes.count() == 0
+    else:
+        assert note in notes.inner_text() and re.search(r"\.html:\d+", notes.inner_text())
+    terms = " ".join(page.eval_on_selector_all("#panel .term-list li", "ls => ls.map(l => l.textContent)"))
+    assert "Select" not in terms
+    extra = any("graph_extra_data.js" in u for u in seen)
+    assert extra == (not ours)
+    if not ours:      # planner only: no auto-fill, no bottleneck analysis
+        assert page.locator("#planFill").count() == 0 and "Planner only" in b
+        assert page.evaluate("window.DOMINANCE === null")
+    page.watch.check()
+
+
+def test_every_new_major_renders_a_plan(page, server):
+    """Each of the 59 new majors (General Curriculum or none) loads its file and renders a plan or "Nothing left"."""
+    open_sample(page, server)
+    for p in INDEX["programs"]:
+        if "file" not in p:
+            continue
+        with page.expect_navigation(wait_until="load"):
+            page.select_option("#majorPick", p["code"])
+        page.wait_for_selector("#panel .banner")
+        assert page.evaluate("MAJOR") == p["code"], p["code"]
+        panel = page.inner_text("#panel")
+        assert "undefined" not in panel and "NaN" not in panel, p["code"]
+    page.watch.check()

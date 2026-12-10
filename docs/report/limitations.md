@@ -8,19 +8,19 @@ changed in.
 
 - **Only the degree's requirement groups are scheduled, one option per group.** The plan is the chosen
   option of every unfinished group that is not a note and not an elective list
-  (`web/index.html:1161-1170`, `plannedCourses`). GE courses and the elective lists are not placed in
-  terms; a term with no major courses says "No major courses this term." (`web/index.html:1762`), and
+  (`web/index.html:1204-1213`, `plannedCourses`). GE courses and the elective lists are not placed in
+  terms; a term with no major courses says "No major courses this term." (`web/index.html:1850`), and
   every term with units left under the cap says "Room for N more units: GE and electives"
-  (`web/index.html:1763`); with "Auto-fill electives" on and every elective minimum met, it says "GE" only
+  (`web/index.html:1851`); with "Auto-fill electives" on and every elective minimum met, it says "GE" only
   (below).
 - **GE and electives are assumed to fill each term.** Standing grows by `min(cap, 15)` units per term,
   whatever the plan puts in it: `const load = Math.min(cap, UNITS_PER_LEVEL / TERMS_PER_LEVEL)`
-  (`web/index.html:1435`), with `UNITS_PER_LEVEL = 30` (`:1394`) and `TERMS_PER_LEVEL = 2` (`:878`);
-  the comment at `:1433-1434` gives the reason. The simulation makes the same assumption
+  (`web/index.html:1478`), with `UNITS_PER_LEVEL = 30` (`:1437`) and `TERMS_PER_LEVEL = 2` (`:921`);
+  the comment at `:1476-1477` gives the reason. The simulation makes the same assumption
   (`FULL_LOAD = 15`, `src/prereq/analysis/simulate.py:64`; `:491`).
 - **Terms left is a lower bound.** The minimum terms assume every course is offered every term and no
-  unit limit (`web/index.html:887`, `:1205`). The plan view shows the larger of the chain bound and
-  units / cap and the terms lost to offerings (`web/index.html:1701-1711`). Term counts in the planner and
+  unit limit (`web/index.html:930`, `:1248`). The plan view shows the larger of the chain bound and
+  units / cap and the terms lost to offerings (`web/index.html:1789-1799`). Term counts in the planner and
   the simulation count required courses only, so they are lower bounds: with suggested electives (Fall 2027
   freshman, 16 units, no summers), the GE that does not fit in the same terms is 8 units for CS, 12 for CS
   Artificial Intelligence and Machine Learning, 0 for Electrical Engineering, 15 for Mathematics and 36 for
@@ -35,7 +35,7 @@ changed in.
   128" for Electrical Engineering (`bs-ee.html:576`); "Total Units 128-129" for Mechanical Engineering
   (`bs-me.html:580`). `prereq.graph.programs` reads these into `programs.json` (`<major>.catalog_total`,
   with the page and line), and the plan summary shows the total minus the units scheduled
-  (`web/index.html:1712-1725`). Each page also states "43 units required" for GE, part of them "specified in
+  (`web/index.html:1800-1813`). Each page also states "43 units required" for GE, part of them "specified in
   Major and/or Support" (`bs-cs.html:615`, `bs-cpe.html:615`, `bs-ee.html:589`, `bs-me.html:599`,
   `bs-math.html:572`, `bs-phys.html:572`, `bs-se.html:572`, `bs-stat.html:572`).
 - **The planner schedules only part of those units.** For a freshman with no courses starting Fall 2027
@@ -73,9 +73,9 @@ changed in.
   Curriculum (`src/prereq/graph/programs.py:69`, `concentration_tables`; `:93`, `read_concentrations`):
   5 for Computer Science (`bs-cs.html:600-612`), 6 for Computer Engineering (`bs-cpe.html:597-612`) and 4
   for Mechanical Engineering (`bs-me.html:587-596`), into `programs.json` `<major>.concentrations`, each with
-  its table's page and line in `source`. The planner's "Concentration" control (`web/index.html:552-554`,
-  filled at `:2105-2108`) defaults to "General Curriculum"; a concentration's groups replace the General
-  Curriculum groups at the end of the list (`web/index.html:586-609`), and its dominance results are
+  its table's page and line in `source`. The planner's "Concentration" control (`web/index.html:561-563`,
+  filled at `:2208-2211`) defaults to "General Curriculum"; a concentration's groups replace the General
+  Curriculum groups at the end of the list (`web/index.html:596-627`), and its dominance results are
   computed on that list (`src/prereq/web/export_programs.py:25`, `with_concentration`). A concentration
   group with the same options as a General Curriculum group (the CPE senior project, ME 3317, ME 4417,
   ME 4460, ME 4461) keeps that group's id, so it appears once and a choice made in it carries over
@@ -91,7 +91,7 @@ changed in.
   course", and Computer Hardware Engineering for "MATH 2341" with "& Select any MATH course"
   (`data/raw/programs/bs-cpe.html:606`, `:600`). The extra course has no code; it is kept in the group's
   `plus` field (`src/prereq/graph/requirements.py:101`), shown in the requirement's name
-  (`web/index.html:822`, `plusOf`) and under the plan when the plan takes that option (`:1782-1785`), but not
+  (`web/index.html:865`, `plusOf`) and under the plan when the plan takes that option (`:1870-1873`), but not
   placed in a term. The option rule does not count it (it counts only extra prerequisite units).
 - **Fixed: an either/or prerequisite takes the cheapest branch, with the option rule's keys.** When
   no branch of an either/or prerequisite is on the plan or done, the plan now takes the branch with the
@@ -102,8 +102,8 @@ changed in.
   `pick_branch`; `:91`, `branch_units`; `:54`, `pulled_courses`, which `extra_units` now uses too; the
   finish key is `finish.ready` of `finish_terms`, `:264-274`), used by the simulation (`simulate.py:231`,
   `State.used`) and the CPM of q2s and the cross-major comparison (`q2s.py:341`, `CPM.used`), and one in
-  the planner (`web/index.html:925`, `usedCourses`; `:1000`, `pulledCourses`; `:1017`, `branchUnits`;
-  `:1088`, `readyTerm`). Before, it was the quickest branch: for a CS Artificial Intelligence and Machine
+  the planner (`web/index.html:968`, `usedCourses`; `:1043`, `pulledCourses`; `:1060`, `branchUnits`;
+  `:1131`, `readyTerm`). Before, it was the quickest branch: for a CS Artificial Intelligence and Machine
   Learning freshman, MATH 2621 needs "One of the following: MATH 241, DATA/MATH 1265, or MATH 2263"
   (`graph.json`, node MATH 2621, `prereq_text`); none was on the plan, so the planner pulled in MATH 1264
   and MATH 1265 (8 units) although MATH 2263 (3 units, after the planned MATH 1262) would do. Now it takes
@@ -139,7 +139,7 @@ changed in.
   now nonzero for BIO 1111 and BIO 2213.
 - **GE-area prerequisites count as met.** "Completion of GE Area 2" and the like become a GE leaf
   (`src/prereq/parse/tree.py:93`), which the planner and the analyses treat as satisfied
-  (`web/index.html:1043-1059`, `makeFinish`; `src/prereq/analysis/choice.py:264-281`, `finish_terms`), as before.
+  (`web/index.html:1086-1102`, `makeFinish`; `src/prereq/analysis/choice.py:264-281`, `finish_terms`), as before.
   WGQS 3350 asks for GE Areas 1, 2 and 5B as well as junior standing (`wgqs.html:790`); only the standing
   is enforced.
 - **Fixed: a "<Name> major" prerequisite is met only for that major.** PHIL 3323 (CS, SE, CPE) needs "Junior
@@ -148,7 +148,7 @@ changed in.
   enforced. Now an OTHER leaf whose whole text is a major's name followed by "major" or "majors" is met only
   when it names the student's major (`programs.json` "name"): an either/or drops it for any other major and an
   AND with it is unmet (`for_major`, `src/prereq/analysis/choice.py:171`; `forMajor`,
-  `web/index.html:637`, applied once when the page loads a major). Planned courses it makes stricter: PHIL 3323
+  `web/index.html:680`, applied once when the page loads a major). Planned courses it makes stricter: PHIL 3323
   (required in CS, SE and CPE) and MATH 3051 and MATH 3111 ("Junior standing or Mathematics major", options
   of the CS Privacy and Security and the CPE Security concentrations, so planner only), which now need junior
   standing. Effect: Computer Science and Software Engineering move only through this rule (on time 0.788 ->
@@ -165,38 +165,38 @@ changed in.
   planned course depends on one: STAT 3210's list of majors (CPE, CSC, EE, ..., SE) is in an either/or with
   junior standing and names every major that plans it.
 - **GE courses in subjects with no catalog page are not in the course picker.** The picker lists catalog
-  courses (`web/index.html:2048`); GE courses in other subjects (HIST, SOC, ...) have no node, so they cannot
+  courses (`web/index.html:2139`); GE courses in other subjects (HIST, SOC, ...) have no node, so they cannot
   be added as taken. GE is not scheduled in any case (above).
 - **Suggested electives ("Auto-fill electives", off by default) fill only the room the required plan leaves.**
-  With `me.plan.fillElectives` on, `fillElectives` (`web/index.html:1519`, `fillElectives`) adds courses from
+  With `me.plan.fillElectives` on, `fillElectives` (`web/index.html:1562`, `fillElectives`) adds courses from
   the student's elective lists to the plan's terms; the required courses, their terms and the bounds are those
   of the toggle-off plan (`tests/test_elective_fill.py`, five cases in
   `data/processed/planner_cases_electives.json`). What each list asks is data, not code: the constraint rows of
   `data/processed/elective_fill.json` (a course set and a min and/or max on units or courses, each with the
   catalog's words and file:line), written by `src/prereq/graph/elective_fill.py`, which reads the catalog
   pages itself. Limits:
-  - A suggestion needs no extra prerequisite units (`web/index.html:1602`, `noExtra`) and goes only where it
-    fits in a term of the plan (`:1593`, `termFor`); the plan is never made longer. While a row with a min and
+  - A suggestion needs no extra prerequisite units (`web/index.html:1645`, `noExtra`) and goes only where it
+    fits in a term of the plan (`:1636`, `termFor`); the plan is never made longer. While a row with a min and
     no max is being filled (EE's 15-unit total, EE-g31's 8, the CS 23-unit table rows), an option that fits in
     what the row still needs comes first; if none fits, the one that passes it least; ties keep the option
     rule's order. A row with a range (CS-g24 9-16, the AI and ML list's 7-8) keeps the option rule's order. A
     row with no max can still pass its min when rows filled before it already did: in the CS Artificial
     Intelligence and Machine Learning case the two lists of the table reach 8 and 3 units, so the 23-unit table
     row has 24. A minimum that cannot be
-    met this way is shown as "Still missing N units" with the catalog's words (`:1775`).
+    met this way is shown as "Still missing N units" with the catalog's words (`:1863`).
   - Units are a course's minimum, as everywhere in the planner: "(1-4 units)" counts 1, toward both a list's
     amount and a term's room.
   - GE is still not placed. When the room left after the suggestions is smaller than the degree's GE note,
-    the summary says "N units of GE do not fit in these terms" (`:1732`); the counts for the five cases
+    the summary says "N units of GE do not fit in these terms" (`:1820`); the counts for the five cases
     are under "Terms left is a lower bound" above. In the Statistics case the plan leaves 4 units of room, so
     nothing is suggested and the summary shows "Still missing 9 units" for List B.
-  - Lists the catalog gives as free text are not filled, only shown as a note: the Computer Engineering General
+  - <a id="free-text-lists"></a>Lists the catalog gives as free text are not filled, only shown as a note: the Computer Engineering General
     Curriculum's Technical Electives and Math/Science Support Elective, Software Engineering's Technical
     Electives and Mathematics/Statistics/Science Electives, Physics' Technical Electives, the "Any ME 4000 or
     5000 level course" and College of Engineering parts of ME-g33 and the "up to 4 units" part of CPE Robotic
     Electives. Mathematics is filled for the General track only (7 courses from List A, labelled "assuming
     General track"); the Applied and Teaching tracks are notes, and the planner has no track choice.
-  - The requirements parser starts a new group at a "Select ..." row that follows a "Select from the
+  - <a id="lost-amounts"></a>The requirements parser starts a new group at a "Select ..." row that follows a "Select from the
     following: N" row, so `programs.json` has no amount for ME-g33, STAT-g14, PHYS-g14, EE-g31 to EE-g33 and
     the CPE General Curriculum lists. `elective_fill.py` reads those amounts from the catalog lines; the
     parser is unchanged.
@@ -220,13 +220,13 @@ changed in.
     page does not state.
   - Unparsed corequisites: for a required course a clause the parser could not read counts as met (above),
     because the course is required anyway and dropping it would leave the degree unplanned. For a suggestion
-    it counts as not met (`web/index.html:1584`, `coreqMet`), because a suggestion is optional and another
+    it counts as not met (`web/index.html:1627`, `coreqMet`), because a suggestion is optional and another
     option can take its place: otherwise ME 4435, a 1-unit laboratory whose corequisite is "BMED 434/EE
     423/MATE 430" (quarter codes, unparsed) or ME 4434, would be suggested without its lecture. In the
     Electrical Engineering case CPE 5350 (3 units) takes its place; EE-g31 to EE-g33 reach exactly 15 units,
     EE-g31 exactly 8. The prerequisite keeps the planner's reading. A course whose offering is
     "TBD" counts as offered every term, as for required courses (EE 4420 and CPE 5350 in the same case).
-- **The site needs three public CDNs:** cdnjs.cloudflare.com (cytoscape, dagre), cdn.jsdelivr.net (cytoscape-dagre, GSAP on the about page); without them the graph and the about page's animation do not load (`web/index.html:576-578`, `web/about.html:233-234`), and `tests/e2e` skips with "CDN unreachable".
+- **The site needs three public CDNs:** cdnjs.cloudflare.com (cytoscape, dagre), cdn.jsdelivr.net (cytoscape-dagre, GSAP on the about page); without them the graph and the about page's animation do not load (`web/index.html:585-587`, `web/about.html:233-234`), and `tests/e2e` skips with "CDN unreachable".
 
 ## (b) Rules the planner and the analyses share
 
@@ -237,7 +237,7 @@ changed in.
   per major. Each "Corequisite:" clause is now parsed into a `coreq` tree (`src/prereq/graph/build.py:152`). A
   corequisite neither done nor attempted comes into the same term as the course, with its own corequisites,
   or the course waits; if they do not fit together under the unit cap, all wait. Mutual corequisites
-  (ME 1148 and IME 1143) therefore land in one term (`withCoreqs`, `web/index.html:1355`;
+  (ME 1148 and IME 1143) therefore land in one term (`withCoreqs`, `web/index.html:1398`;
   `State.with_coreqs`, `src/prereq/analysis/simulate.py:318`). No catalog corequisite asks for a grade or a
   pass, so a failed attempt counts: the course that lists it may still be taken, in the same term or later
   (our reading of the catalog wording). `tests/test_coreqs.py` checks every planner case and every term of
@@ -258,7 +258,7 @@ changed in.
   (EE), and 18 of 200 Physics students' PHYS 3339 and PHYS 3340. One definition now: courses joined by a
   "concurrent" edge, both on the plan, form a bundle, a connected set, so EE 4461 ("Concurrent: EE 4463 or
   EE 4465") goes with both when a plan holds all three (`bundles`, `src/prereq/analysis/choice.py:204`;
-  `bundles`, `web/index.html:1269`; `concurrent_partner`, `src/prereq/analysis/choice.py:199`). A bundle goes
+  `bundles`, `web/index.html:1312`; `concurrent_partner`, `src/prereq/analysis/choice.py:199`). A bundle goes
   only if every member is ready, offered and fits; its members' corequisites come with it
   (`State.with_coreqs`, `src/prereq/analysis/simulate.py:318`); a failed course whose partner passed is retaken alone. The planner
   used to bundle pairs only, which left EE 4463 or EE 4465 out of the EE 4461 bundle; no planner case changed
@@ -274,7 +274,7 @@ changed in.
   steps as if every course were offered every term. The rule now compares the term in which each option
   would finish from the student's start term: prerequisites finished a term earlier, the class standing
   reached, and a term in which the course is offered, TBD counting as fall and spring
-  (`web/index.html:1043-1077`, `makeFinish`; `src/prereq/analysis/choice.py:264`, `finish_terms`, used by
+  (`web/index.html:1086-1120`, `makeFinish`; `src/prereq/analysis/choice.py:264`, `finish_terms`, used by
   the simulation at `simulate.py:171-176` and the CPM of q2s and the cross-major comparison at
   `q2s.py:256-261`). The finish term ignores the unit cap (`choice.py:17-20`), so it is a lower bound.
 - **Fixed: the choice is sticky.** The rule is applied again every term (the simulation) or at every
@@ -283,17 +283,17 @@ changed in.
   students ended in STAT 4770 and none in STAT 4790; Computer Science split 589 / 411 between CSC 4160 +
   CSC 4161 and CSC 4460 (`git show 9756fb2:data/processed/options_taken.json`,
   `results.<major>.groups.<group>.counts`). The rule is now (`choice.py:104-119`, `sticky_option`;
-  `web/index.html:1102-1113`, `ruleOption`):
+  `web/index.html:1145-1156`, `ruleOption`):
   1. an option with a course done or in progress wins over options with none (the simulation counts a
      failed course waiting for its retake as in progress; the planner records no courses in progress, so
      only done courses count);
   2. otherwise the option chosen before is kept unless the rule's pick finishes at least two terms
-     earlier (`SWITCH_TERMS`, `choice.py:121`, `web/index.html:1101`). With one term, two options offered
+     earlier (`SWITCH_TERMS`, `choice.py:121`, `web/index.html:1144`). With one term, two options offered
      in different seasons alternated every term until the student took one: in commit 85da0b3, PHYS-g15
      changed 3 to 7 times for 102 of 1000 simulated Physics students. The simulation keeps the choice in
      the student's state (`simulate.py:424`); the planner stores it in the plan settings as
      `me.plan.rule`, next to the student's own picks in `me.plan.choice`, each time the page refreshes
-     (`web/index.html:1126-1131`, `settleChoices`; called at `:2030`);
+     (`web/index.html:1169-1174`, `settleChoices`; called at `:2121`);
   3. catalog order stays the last tie-break.
 
   All 1000 simulated Computer Science students complete CSC 4460 and all 1000 Statistics students
@@ -306,9 +306,9 @@ changed in.
   students, CPE-g26 for 14 Computer Engineering students and EE-g15 for 4 Electrical Engineering students.
   `tests/test_web_planner.py:19` replans a Statistics and a Computer Science freshman term by term in the
   planner and checks that no choice changes.
-  Picks reset on a major or concentration change and when a completed course is removed: the planner clears `me.plan.rule` and `me.plan.choice` (`web/index.html:2405`, `resetPicks`; `web/index.html:2406`, `removeCourse`; and the major and concentration controls). Adding a course keeps them (the sticky rule). Reason: a pick computed from courses the student has since removed came from input that was wrong. The simulation never removes courses, so the planner and the analyses still agree. `tests/test_web_planner.py` (`test_removing_a_course_clears_the_picks_adding_one_keeps_them`) and `tests/e2e/test_user_flow.py` (`test_major_change_resets_the_picks`) check it.
+  Picks reset on a major or concentration change and when a completed course is removed: the planner clears `me.plan.rule` and `me.plan.choice` (`web/index.html:2508`, `resetPicks`; `web/index.html:2509`, `removeCourse`; and the major and concentration controls). Adding a course keeps them (the sticky rule). Reason: a pick computed from courses the student has since removed came from input that was wrong. The simulation never removes courses, so the planner and the analyses still agree. `tests/test_web_planner.py` (`test_removing_a_course_clears_the_picks_adding_one_keeps_them`) and `tests/e2e/test_user_flow.py` (`test_major_change_resets_the_picks`) check it.
 - **Catalog order is still the final tie-break.** An option is chosen by fewest extra prerequisite
-  units, then the earliest finish term, then the first listed (`web/index.html:1102-1113`,
+  units, then the earliest finish term, then the first listed (`web/index.html:1145-1156`,
   `src/prereq/analysis/choice.py:9-11`, `:98-101`). In CS-g23, CSC 4460 and CSC 4461 tie on both and
   CSC 4460 is listed first (`programs.json`, `CS-g23.options`). Their catalog data are the same
   (prerequisites, units, offerings; `graph.json`), so the sensitivity runs give the same numbers for
@@ -319,14 +319,14 @@ changed in.
   (`data/raw/programs/bs-cs.html:597`, footnote 3 on Technical Electives; the same rule for Software
   Engineering in `bs-se.html:569`). We apply it to every group: groups are visited in catalog order, each
   claims the courses it counts (its finished options, or the option planned for it), and a later group
-  can use only options with no claimed course (`web/index.html:1089-1114`, `usableOptions`, used by
+  can use only options with no claimed course (`web/index.html:1132-1157`, `usableOptions`, used by
   `groupDone` and `ruleOption`; `choice.py:237`, `claim_options`, used by the simulation at
   `simulate.py:259`). Planned groups share no course (`tests/test_requirements.py:61`), so the rule
   decides which courses count toward the elective lists, not which option a planned group takes; the CPM
   analyses (q2s, cross-major) therefore do not apply it. For a Statistics student STAT 3800 counts toward
   STAT-g8 and is no longer an option of the elective list STAT-g14 (`tests/test_web_planner.py`).
 - **Fixed: the web planner reads the elective flag.** `isElective` is now `Boolean(g.elective)`
-  (`web/index.html:860`), the flag `mark_electives` writes (`src/prereq/graph/requirements.py:39`, rule
+  (`web/index.html:903`), the flag `mark_electives` writes (`src/prereq/graph/requirements.py:39`, rule
   at `:52`) and every analysis reads; `tests/test_requirements.py:49` checks it. The 9 multi-course
   elective lists the planner used to plan (SE-g13, EE-g31, EE-g32, EE-g33, MATH-g17, MATH-g18, MATH-g19,
   STAT-g14, PHYS-g14) are left to the student, as in the analyses.
@@ -335,7 +335,7 @@ changed in.
   ME 4460/4461, ME 4465/4466 (HVAC&R concentration, planner only), MATH 4461/4462 or PHYS 4461/4462, the
   first course waits until the latest term it is offered before the second, if the plan still ends as
   early and the second course does not move (`choice.py:254-259`, `CAPSTONE_PAIRS`;
-  `web/index.html:1311-1316`, `CAPSTONE_PAIRS`, and `:1320-1347`, `buildPlan`; `simulate.py:344`,
+  `web/index.html:1354-1359`, `CAPSTONE_PAIRS`, and `:1363-1390`, `buildPlan`; `simulate.py:344`,
   `hold_back`; `tests/test_choice.py` checks that the two lists are the same). The catalog suggests this but does not require it: Software Engineering "culminates in a
   year-long capstone sequence" (`data/raw/programs/bs-se.html:562`); ME 4460 is the "First semester of a
   two-semester team project" and ME 4461 the "Completion of a two-semester team design project."
@@ -352,8 +352,8 @@ changed in.
 - **STAT-g13 needs three courses but is planned as one.** "Statistics Electives: List A — Select from
   the following: 9" (`data/raw/programs/bs-stat.html:569`); `units [9, 9]`, 10 options
   (`programs.json`, `STAT-g13`). A choice group with equal minimum and maximum units counts as done
-  when one option is done (`web/index.html:805`), and the plan takes one option
-  (`web/index.html:1120`); the analyses do the same through `sticky_option`
+  when one option is done (`web/index.html:848`), and the plan takes one option
+  (`web/index.html:1163`); the analyses do the same through `sticky_option`
   (`src/prereq/analysis/choice.py:104-119`).
 - **Fixed: bridge courses, one rule in the planner and the analyses.** A bridge course is a catalog
   course whose title starts with "Bridge" and whose prerequisite is only a placement. That is MATH 1263
@@ -363,18 +363,18 @@ changed in.
   that the first version of this rule ("title contains bridge") also caught; CE 4457 is in no
   requirement group and no prerequisite tree, so no output changed when it was dropped. Definition:
   `src/prereq/analysis/q2s.py:199-220` (`placement_only`, `transition_only`) and
-  `web/index.html:654-664` (`isBridge`, next to the consent rule;
+  `web/index.html:697-707` (`isBridge`, next to the consent rule;
   `tests/test_web_planner.py:73` checks that the two give the same set). For a student who has not
   taken one, a bridge course:
-  1. cannot meet another course's prerequisite (`web/index.html:900-902`, `usable`; `simulate.py:118`,
+  1. cannot meet another course's prerequisite (`web/index.html:943-945`, `usable`; `simulate.py:118`,
      `q2s.py:275`);
-  2. is never pulled in as one (`web/index.html:1246-1255`, `scheduleSet`; `simulate.py:313`,
+  2. is never pulled in as one (`web/index.html:1289-1298`, `scheduleSet`; `simulate.py:313`,
      `crossmajor.py:52`, `gnn.py:108`);
-  3. is not an option of a requirement group (`web/index.html:960`, `isKnown`; `simulate.py:262-268`,
+  3. is not an option of a requirement group (`web/index.html:1003`, `isKnown`; `simulate.py:262-268`,
      `q2s.py:307-310`).
 
   A student who has taken one gets credit for it as done: the group it belongs to is done and it meets
-  the prerequisites that list it (`web/index.html:900-902`; `simulate.py:189-195`, `State.args`). A
+  the prerequisites that list it (`web/index.html:943-945`; `simulate.py:189-195`, `State.args`). A
   transfer student may have one; simulated students start from zero, so none takes one. Tests:
   `tests/test_choice.py:276` (simulation) and `tests/test_web_planner.py:79` (planner).
 
@@ -395,6 +395,14 @@ changed in.
   iteration order over a set of strings depends on hash randomization
   (https://docs.python.org/3/using/cmdline.html#envvar-PYTHONHASHSEED). Comparing two runs needs a
   parsed comparison, not a byte comparison.
+- **Negative float.** The forward pass takes the quickest branch of an either/or (`web/index.html:988`,
+  `stepsTree`), but the backward pass follows the branch the plan takes (`:968`, `usedCourses`; `:1217`,
+  `latestFinish`). When the two differ, a planned course can get a float below zero: for the sample student
+  in Electrical Engineering, EE 2211, PHYS 1141 and PHYS 1143 get -1; for Aerospace Engineering (with the extra
+  graph, where ENGR 2212's "ARCE 1121" branch is a catalog course and quicker than ENGR 2211), ENGR 2211 and
+  PHYS 1141 get -1; Materials Engineering's MATE 1210 and Theatre Arts' TH 2201 get -2. The overview used to
+  print "can wait undefined terms"; it now says zero float and marks the course critical (`:2078`, `reason`).
+  The numbers are unchanged, and the analyses compute floats the same way.
 
 ## (d) Simulation and model assumptions
 
@@ -402,11 +410,11 @@ changed in.
   instructor is treated as needing senior standing as well; its prerequisite tree becomes AND(the
   consent, senior standing), so the consent is still shown. One definition in the analyses
   (`src/prereq/analysis/choice.py:138`, `consent_needs_senior`, applied by `load_graph`, which every
-  analysis uses to read `graph.json`) and one in the planner (`web/index.html:616-623`, applied to
+  analysis uses to read `graph.json`) and one in the planner (`web/index.html:658-665`, applied to
   `byId`). The catalog does not say this: EE 4465 "Senior Design: Individual Project I" lists only
   "Consent of instructor." (`data/processed/graph.json`, node EE 4465, `prereq_text`). It is the only
   such course in a planned group (`tests/test_choice.py:252`; 53 4000-level catalog courses qualify).
-  Without the assumption a consent leaf counts as no prerequisite (`web/index.html:900`,
+  Without the assumption a consent leaf counts as no prerequisite (`web/index.html:943`,
   `simulate.py:114`, `q2s.py:271`), so EE 4465 was the quickest Senior Project option: all 1000 simulated
   Electrical Engineering students took EE 4465 + EE 4466 (commit 85da0b3, `options_taken.json`). With it
   they take EE 4463 + EE 4464 (`options_taken.json`, `results.EE.groups.EE-g14.counts`, `EE-g15.counts`),
@@ -435,11 +443,81 @@ changed in.
 - **The rule uses AUC only.** Brier score and MAE are reported outside it
   (`docs/report/changes-after-fixes.md:132`; `gnn.json`, `decision_rule`).
 
+## (f) Every San Luis Obispo program (planner only)
+
+- <a id="extra-graph"></a>**The extra graph is planner-only.** The 59 San Luis Obispo bachelor's programs
+  beyond our 8 majors use 46 subjects the analyses never scraped. Their pages are in
+  `data/raw/semester-2026-extra/` (listed in `data/raw/semester-2026/MANIFEST.json`), which
+  `prereq.scrape.extract` does not read. `all_programs.py:117` (`graph_patch`) builds the graph twice:
+  from today's rows, which gives `graph.json` exactly, and from today's rows plus the new pages. The patch
+  is the difference: 1843 new nodes, 84 changed nodes, 2514 added edges, nothing removed
+  (`web/graph_extra_data.js`). `graph.json`, `graph_data.js`, `programs.json` and every analysis output are
+  byte-identical (sha256). So the analyses of our 8 majors still treat courses in the new subjects as outside
+  the graph. ENGR 2212 lists "ARCE 211, ARCE 1121, ENGR 2211, ME 211, or ME 2210"
+  (`data/raw/semester-2026/engr.html:606`): ARCE 1121 is kind "external" in `graph.json` and a catalog
+  course in the extra graph. EE 4420 lists "BRAE 216, BRAE 2216, EE 255, EE 3255, or EE 2115"
+  (`data/raw/semester-2026/ee.html:896`): both BRAE codes are "external" in `graph.json`; with the extra
+  graph, BRAE 2216 is a catalog course and BRAE 216 a legacy (quarter) code. The 84 changed nodes are all
+  such external codes in the new subjects (`tests/test_all_programs.py:54`,
+  `test_the_patch_never_changes_a_course_of_todays_graph`). The planner loads the extra graph and a new
+  major's own `programs/<code>.js` only when that major is chosen (`web/index.html:615`,
+  `window.EXTRA_MAJOR = { code, want }`) and then applies the patch (`:641`, `edges_remove`). Our 8 majors
+  never load it (`tests/e2e/test_user_flow.py:257`, `test_our_majors_never_load_the_extra_graph`). For a
+  new major, the forward pass can therefore use a branch our 8 majors cannot (Aerospace's ENGR 2212, see (c),
+  "Negative float").
+- **New majors: planner only.** Dominance is off (no "Bottleneck" in the course panel), auto-fill electives
+  is off (`web/index.html:1750`, `canFill`), and no analysis, simulation or report number covers them. Programs and
+  concentrations offered only at the Solano campus are left out ("Offered at: Solano Campus" on the catalog
+  page; `data/raw/programs-all/MANIFEST.json`, `excluded`; `docs/analysis/program_health.md`).
+- <a id="labels"></a>**Labels.** Every plan shows a banner with what its major was checked with, in words
+  (`:1730`, `bannerHtml`):
+  1. "Checked against an example flowchart": CS, SE, CPE, EE, ME. The plans were compared with the example
+     flowcharts published by Cal Poly College of Engineering Student Services (2026-2028 semester catalog;
+     `docs/analysis/flowchart_check.md`).
+  2. "Reviewed by hand, no example flowchart": MATH, STAT, PHYS.
+  3. "Automated checks passed, not verified": a new major (and, if chosen, its concentration) for which every
+     automated check below passed.
+  4. "Needs work": a new major for which a check failed.
+
+  "Not verified" means no person compared the plan with the catalog or an advisor's flowchart: a pass says
+  only that the checks found nothing, and the checks cannot see a requirement read wrongly into an existing
+  group, a footnote rule ("not used to meet another requirement", Credit/No Credit), or a prerequisite parsed
+  wrongly. At every level the banner lists each failed check in plain words
+  (`data/processed/program_health.json`), so a higher label never hides a known gap: PHYS shows "19 units of
+  Technical Electives not read". Every banner links to the major's catalog page ("Check these against the
+  catalog page"); the page does not link this report. For our 8 majors each check is mapped in the data
+  to its entry here (`web/programs_index.js`, `checks[].doc`: lost-amounts, free-text-lists, unit-ranges,
+  program-checks), and `tests/test_all_programs.py` checks that every such anchor exists. Counts: of the 59
+  new majors, 19 pass and 40 need work; of the 125 concentrations, 84 pass and 41 need work (`docs/analysis/program_health.md`).
+  A new major's label with a concentration covers the major courses and that concentration.
+- <a id="program-checks"></a>**The automated checks** (`all_programs.py:281`, `plain_checks`). For the main
+  table, the General Curriculum and each concentration:
+  - the units read against the table's "Total Units";
+  - a "Select from the following: N" amount the parser loses to the next "Select" row (see "lost amounts" above);
+  - a "Select any ..." row that names its courses in words (free text);
+  - a course row with no readable code;
+  - a requirement that lists no course;
+  - a course with no catalog data, even with the extra graph.
+
+  A lost amount or a free-text row is not planned: the plan shows it as a note with its catalog line
+  (`web/index.html:1742`, `notesHtml`), for example Civil Engineering's "Technical Electives: Select from the following:
+  Select any 4000-5000 level CE or ENVE course not required in major, 18 units". Catalog lines in
+  `data/raw/programs-all/` are the line of the requirements table, since each saved page holds a table on one
+  line.
+- <a id="unit-ranges"></a>**Unit ranges.** A table whose requirements give units as ranges ("2-8", "9-16") is
+  reported when the catalog's total is inside the range the planner reads but not at its low end. The plan
+  counts each range's low end: the CS General Curriculum reads 16-30 against 23, SE 116-124 against 120,
+  MATH 114-124 and STAT 119-121 against 120.
+- **Load cost.** Measured in headless Chromium against a local server, cache disabled, median of 7 loads
+  until the plan is shown: CS 429 ms, 24.0 MB JS heap after garbage collection, 2.4 MB of local files;
+  Business Administration (the largest program file, 18 KB) 639 ms, 34.5 MB, 3.1 MB, of which 0.7 MB is the
+  extra graph.
+
 ## Not included: claims I could not source
 
 1. **User testing in Chrome only, and the pickers differing in Safari and Firefox.** No file in the repo
    records the browser used in testing. What the code does show: the course pickers are `<datalist>`
-   and `<select>` elements (`web/index.html:519`, `:529`, `:549-554`), and a script replaces the
-   browser's datalist popup with its own list (`web/index.html:475-476`); `color-scheme: light` is set
+   and `<select>` elements (`web/index.html:528`, `:538`, `:558-563`), and a script replaces the
+   browser's datalist popup with its own list (`web/index.html:484-485`); `color-scheme: light` is set
    because native popups follow it (`web/index.html:30`). How Safari and Firefox draw them needs a test.
    This item will be added from the record of the December 7 user test.

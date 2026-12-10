@@ -1,0 +1,714 @@
+{
+  "source": "https://catalog.calpoly.edu/programs/ (2026-28 catalog), saved as data/raw/programs-all/index.html",
+  "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+  "excluded": [
+    {
+      "name": "Oceanography (BS)",
+      "url": "https://catalog.calpoly.edu/science-mathematics/oceanography-natural-sciences/oceanography-bs/",
+      "reason": "Offered at: Solano Campus only (catalog page); out of scope (San Luis Obispo programs only), future work"
+    },
+    {
+      "name": "Facilities Engineering Technology (BS)",
+      "url": "https://catalog.calpoly.edu/engineering/engineering-technology/facilities-engineering-technology-bs/",
+      "reason": "Offered at: Solano Campus only (catalog page); out of scope (San Luis Obispo programs only), future work"
+    },
+    {
+      "name": "International Strategy and Security (BA)",
+      "url": "https://catalog.calpoly.edu/liberal-arts/philosophy/international-strategy-security-ba/",
+      "reason": "Offered at: Solano Campus only (catalog page); out of scope (San Luis Obispo programs only), future work"
+    },
+    {
+      "name": "Marine Engineering Technology (BS)",
+      "url": "https://catalog.calpoly.edu/engineering/engineering-technology/marine-engineering-technology-bs/",
+      "reason": "Offered at: Solano Campus only (catalog page); out of scope (San Luis Obispo programs only), future work"
+    },
+    {
+      "name": "Marine Transportation (BS)",
+      "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/marine-transportation/marine-transportation-bs/",
+      "reason": "Offered at: Solano Campus only (catalog page); out of scope (San Luis Obispo programs only), future work"
+    },
+    {
+      "name": "Mechanical Engineering (BS) (Solano Campus)",
+      "url": "https://catalog.calpoly.edu/engineering/mechanical-engineering-bs-solano/",
+      "reason": "Offered at: Solano Campus only (catalog page); out of scope (San Luis Obispo programs only), future work"
+    }
+  ],
+  "programs": [
+    {
+      "name": "Aerospace Engineering (BS)",
+      "degree": "BS",
+      "college": "engineering",
+      "url": "https://catalog.calpoly.edu/engineering/aerospace/aerospace-engineering-bs/",
+      "file": "data/raw/programs-all/aerospace-engineering-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Agricultural Business (BS)",
+      "degree": "BS",
+      "college": "agriculture-food-environmental-sciences",
+      "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/agribusiness/agricultural-business-bs/",
+      "file": "data/raw/programs-all/agricultural-business-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Agricultural Communication (BS)",
+      "degree": "BS",
+      "college": "agriculture-food-environmental-sciences",
+      "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/agricultural-education-communication/agricultural-communication-bs/",
+      "file": "data/raw/programs-all/agricultural-communication-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Agricultural Science (BS)",
+      "degree": "BS",
+      "college": "agriculture-food-environmental-sciences",
+      "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/agricultural-education-communication/agricultural-science-bs/",
+      "file": "data/raw/programs-all/agricultural-science-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Agricultural Systems Management (BS)",
+      "degree": "BS",
+      "college": "agriculture-food-environmental-sciences",
+      "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/bioresource-agricultural-engineering/agricultural-systems-management-bs/",
+      "file": "data/raw/programs-all/agricultural-systems-management-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Animal Science (BS)",
+      "degree": "BS",
+      "college": "agriculture-food-environmental-sciences",
+      "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/animal-science/animal-science-bs/",
+      "file": "data/raw/programs-all/animal-science-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Anthropology and Geography (BS)",
+      "degree": "BS",
+      "college": "liberal-arts",
+      "url": "https://catalog.calpoly.edu/liberal-arts/social-sciences/anthropology-geography-bs/",
+      "file": "data/raw/programs-all/anthropology-geography-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Architectural Engineering (BS)",
+      "degree": "BS",
+      "college": "architecture-environmental-design",
+      "url": "https://catalog.calpoly.edu/architecture-environmental-design/architectural-engineering/architectural-engineering-bs/",
+      "file": "data/raw/programs-all/architectural-engineering-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Architecture (BArch)",
+      "degree": "BArch",
+      "college": "architecture-environmental-design",
+      "url": "https://catalog.calpoly.edu/architecture-environmental-design/architecture/architecture-barch/",
+      "file": "data/raw/programs-all/architecture-barch.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Art and Design (BFA)",
+      "degree": "BFA",
+      "college": "liberal-arts",
+      "url": "https://catalog.calpoly.edu/liberal-arts/art-design/art-design-bfa/",
+      "file": "data/raw/programs-all/art-design-bfa.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Biochemistry (BS)",
+      "degree": "BS",
+      "college": "science-mathematics",
+      "url": "https://catalog.calpoly.edu/science-mathematics/chemistry-biochemistry/biochemistry-bs/",
+      "file": "data/raw/programs-all/biochemistry-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Biological Sciences (BS)",
+      "degree": "BS",
+      "college": "science-mathematics",
+      "url": "https://catalog.calpoly.edu/science-mathematics/biological-sciences/biological-sciences-bs/",
+      "file": "data/raw/programs-all/biological-sciences-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Biomedical Engineering (BS)",
+      "degree": "BS",
+      "college": "engineering",
+      "url": "https://catalog.calpoly.edu/engineering/biomedical/biomedical-engineering-bs/",
+      "file": "data/raw/programs-all/biomedical-engineering-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "BioResource and Agricultural Engineering (BS)",
+      "degree": "BS",
+      "college": "agriculture-food-environmental-sciences",
+      "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/bioresource-agricultural-engineering/bioresource-agricultural-engineering-bs/",
+      "file": "data/raw/programs-all/bioresource-agricultural-engineering-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Business Administration (BS)",
+      "degree": "BS",
+      "college": "business",
+      "url": "https://catalog.calpoly.edu/business/undergraduate/business-administration-bs/",
+      "file": "data/raw/programs-all/business-administration-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus, Solano Campus, and Allan Hancock College"
+    },
+    {
+      "name": "Chemistry (BS)",
+      "degree": "BS",
+      "college": "science-mathematics",
+      "url": "https://catalog.calpoly.edu/science-mathematics/chemistry-biochemistry/chemistry-bs/",
+      "file": "data/raw/programs-all/chemistry-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Child Development (BS)",
+      "degree": "BS",
+      "college": "liberal-arts",
+      "url": "https://catalog.calpoly.edu/liberal-arts/psychology-child-development/child-development-bs/",
+      "file": "data/raw/programs-all/child-development-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "City and Regional Planning (BS)",
+      "degree": "BS",
+      "college": "architecture-environmental-design",
+      "url": "https://catalog.calpoly.edu/architecture-environmental-design/city-regional-planning/city-regional-planning-bs/",
+      "file": "data/raw/programs-all/city-regional-planning-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Civil Engineering (BS)",
+      "degree": "BS",
+      "college": "engineering",
+      "url": "https://catalog.calpoly.edu/engineering/civil-environmental/civil-engineering-bs/",
+      "file": "data/raw/programs-all/civil-engineering-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Communication Studies (BA)",
+      "degree": "BA",
+      "college": "liberal-arts",
+      "url": "https://catalog.calpoly.edu/liberal-arts/communication-studies/communication-studies-ba/",
+      "file": "data/raw/programs-all/communication-studies-ba.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Comparative Ethnic Studies (BA)",
+      "degree": "BA",
+      "college": "liberal-arts",
+      "url": "https://catalog.calpoly.edu/liberal-arts/ethnic-studies/comparative-ethnic-studies-ba/",
+      "file": "data/raw/programs-all/comparative-ethnic-studies-ba.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Computer Engineering (BS)",
+      "degree": "BS",
+      "college": "engineering",
+      "url": "https://catalog.calpoly.edu/engineering/computer-engineering/computer-engineering-bs/",
+      "file": "data/raw/programs-all/computer-engineering-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Computer Science (BS)",
+      "degree": "BS",
+      "college": "engineering",
+      "url": "https://catalog.calpoly.edu/engineering/computer-science-software/computer-science-bs/",
+      "file": "data/raw/programs-all/computer-science-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Construction Management (BS)",
+      "degree": "BS",
+      "college": "architecture-environmental-design",
+      "url": "https://catalog.calpoly.edu/architecture-environmental-design/construction-management/construction-management-bs/",
+      "file": "data/raw/programs-all/construction-management-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Dairy Science (BS)",
+      "degree": "BS",
+      "college": "agriculture-food-environmental-sciences",
+      "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/animal-science/dairy-science-bs/",
+      "file": "data/raw/programs-all/dairy-science-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Data Science (BS)",
+      "degree": "BS",
+      "college": "science-mathematics",
+      "url": "https://catalog.calpoly.edu/science-mathematics/data-science-bs/",
+      "file": "data/raw/programs-all/data-science-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Economics (BS)",
+      "degree": "BS",
+      "college": "business",
+      "url": "https://catalog.calpoly.edu/business/undergraduate/economics-bs/",
+      "file": "data/raw/programs-all/economics-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Electrical Engineering (BS)",
+      "degree": "BS",
+      "college": "engineering",
+      "url": "https://catalog.calpoly.edu/engineering/electrical/electrical-engineering-bs/",
+      "file": "data/raw/programs-all/electrical-engineering-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "English (BA)",
+      "degree": "BA",
+      "college": "liberal-arts",
+      "url": "https://catalog.calpoly.edu/liberal-arts/english/english-ba/",
+      "file": "data/raw/programs-all/english-ba.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Environmental Earth and Soil Sciences (BS)",
+      "degree": "BS",
+      "college": "agriculture-food-environmental-sciences",
+      "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/natural-resources-management-environmental-sciences/environmental-earth-soil-sciences-bs/",
+      "file": "data/raw/programs-all/environmental-earth-soil-sciences-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Environmental Engineering (BS)",
+      "degree": "BS",
+      "college": "engineering",
+      "url": "https://catalog.calpoly.edu/engineering/civil-environmental/environmental-engineering-bs/",
+      "file": "data/raw/programs-all/environmental-engineering-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Environmental Management and Protection (BS)",
+      "degree": "BS",
+      "college": "agriculture-food-environmental-sciences",
+      "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/natural-resources-management-environmental-sciences/environmental-management-protection-bs/",
+      "file": "data/raw/programs-all/environmental-management-protection-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Experience and Event Management (BS)",
+      "degree": "BS",
+      "college": "agriculture-food-environmental-sciences",
+      "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/experience-industry-management/experience-and-event-management-bs/",
+      "file": "data/raw/programs-all/experience-and-event-management-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Food Science (BS)",
+      "degree": "BS",
+      "college": "agriculture-food-environmental-sciences",
+      "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/food-science-nutrition/food-science-bs/",
+      "file": "data/raw/programs-all/food-science-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Forest and Fire Sciences (BS)",
+      "degree": "BS",
+      "college": "agriculture-food-environmental-sciences",
+      "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/natural-resources-management-environmental-sciences/forest-fire-sciences-bs/",
+      "file": "data/raw/programs-all/forest-fire-sciences-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "General Engineering (BS)",
+      "degree": "BS",
+      "college": "engineering",
+      "url": "https://catalog.calpoly.edu/engineering/general/engineering-bs/",
+      "file": "data/raw/programs-all/engineering-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Graphic Communication (BS)",
+      "degree": "BS",
+      "college": "liberal-arts",
+      "url": "https://catalog.calpoly.edu/liberal-arts/graphic-communication/graphic-communication-bs/",
+      "file": "data/raw/programs-all/graphic-communication-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "History (BA)",
+      "degree": "BA",
+      "college": "liberal-arts",
+      "url": "https://catalog.calpoly.edu/liberal-arts/history/history-ba/",
+      "file": "data/raw/programs-all/history-ba.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Industrial Engineering (BS)",
+      "degree": "BS",
+      "college": "engineering",
+      "url": "https://catalog.calpoly.edu/engineering/industrial-manufacturing/industrial-engineering-bs/",
+      "file": "data/raw/programs-all/industrial-engineering-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Industrial Technology and Packaging (BS)",
+      "degree": "BS",
+      "college": "business",
+      "url": "https://catalog.calpoly.edu/business/undergraduate/industrial-technology-packaging-bs/",
+      "file": "data/raw/programs-all/industrial-technology-packaging-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Interdisciplinary Studies (BA)",
+      "degree": "BA",
+      "college": "liberal-arts",
+      "url": "https://catalog.calpoly.edu/liberal-arts/interdisciplinary-studies/interdisciplinary-studies-ba/",
+      "file": "data/raw/programs-all/interdisciplinary-studies-ba.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Journalism (BS)",
+      "degree": "BS",
+      "college": "liberal-arts",
+      "url": "https://catalog.calpoly.edu/liberal-arts/journalism/journalism-bs/",
+      "file": "data/raw/programs-all/journalism-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Kinesiology (BS)",
+      "degree": "BS",
+      "college": "science-mathematics",
+      "url": "https://catalog.calpoly.edu/science-mathematics/kinesiology-public-health/kinesiology-bs/",
+      "file": "data/raw/programs-all/kinesiology-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Landscape Architecture (BLA)",
+      "degree": "BLA",
+      "college": "architecture-environmental-design",
+      "url": "https://catalog.calpoly.edu/architecture-environmental-design/landscape-architecture/landscape-architecture-bla/",
+      "file": "data/raw/programs-all/landscape-architecture-bla.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Liberal Arts and Engineering Studies (BS)",
+      "degree": "BS",
+      "college": "interdisciplinary-programs",
+      "url": "https://catalog.calpoly.edu/interdisciplinary-programs/liberal-arts-engineering-studies-bs/",
+      "file": "data/raw/programs-all/liberal-arts-engineering-studies-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Liberal Studies (BS)",
+      "degree": "BS",
+      "college": "science-mathematics",
+      "url": "https://catalog.calpoly.edu/science-mathematics/liberal-studies/liberal-studies-bs/",
+      "file": "data/raw/programs-all/liberal-studies-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus and Cuesta College"
+    },
+    {
+      "name": "Manufacturing Engineering (BS)",
+      "degree": "BS",
+      "college": "engineering",
+      "url": "https://catalog.calpoly.edu/engineering/industrial-manufacturing/manufacturing-engineering-bs/",
+      "file": "data/raw/programs-all/manufacturing-engineering-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Marine Sciences (BS)",
+      "degree": "BS",
+      "college": "science-mathematics",
+      "url": "https://catalog.calpoly.edu/science-mathematics/biological-sciences/marine-sciences-bs/",
+      "file": "data/raw/programs-all/marine-sciences-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Materials Engineering (BS)",
+      "degree": "BS",
+      "college": "engineering",
+      "url": "https://catalog.calpoly.edu/engineering/materials/materials-engineering-bs/",
+      "file": "data/raw/programs-all/materials-engineering-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Mathematics (BS)",
+      "degree": "BS",
+      "college": "science-mathematics",
+      "url": "https://catalog.calpoly.edu/science-mathematics/mathematics/mathematics-bs/",
+      "file": "data/raw/programs-all/mathematics-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Microbiology (BS)",
+      "degree": "BS",
+      "college": "science-mathematics",
+      "url": "https://catalog.calpoly.edu/science-mathematics/biological-sciences/microbiology-bs/",
+      "file": "data/raw/programs-all/microbiology-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Music (BA)",
+      "degree": "BA",
+      "college": "liberal-arts",
+      "url": "https://catalog.calpoly.edu/liberal-arts/music/music-ba/",
+      "file": "data/raw/programs-all/music-ba.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Nutrition (BS)",
+      "degree": "BS",
+      "college": "agriculture-food-environmental-sciences",
+      "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/food-science-nutrition/nutrition-bs/",
+      "file": "data/raw/programs-all/nutrition-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Philosophy (BA)",
+      "degree": "BA",
+      "college": "liberal-arts",
+      "url": "https://catalog.calpoly.edu/liberal-arts/philosophy/philosophy-ba/",
+      "file": "data/raw/programs-all/philosophy-ba.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Physics (BA)",
+      "degree": "BA",
+      "college": "science-mathematics",
+      "url": "https://catalog.calpoly.edu/science-mathematics/physics/physics-ba/",
+      "file": "data/raw/programs-all/physics-ba.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Physics (BS)",
+      "degree": "BS",
+      "college": "science-mathematics",
+      "url": "https://catalog.calpoly.edu/science-mathematics/physics/physics-bs/",
+      "file": "data/raw/programs-all/physics-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Plant Sciences (BS)",
+      "degree": "BS",
+      "college": "agriculture-food-environmental-sciences",
+      "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/plant-sciences/plant-sciences-bs/",
+      "file": "data/raw/programs-all/plant-sciences-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Political Science (BA)",
+      "degree": "BA",
+      "college": "liberal-arts",
+      "url": "https://catalog.calpoly.edu/liberal-arts/political-science/political-science-ba/",
+      "file": "data/raw/programs-all/political-science-ba.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Psychology (BS)",
+      "degree": "BS",
+      "college": "liberal-arts",
+      "url": "https://catalog.calpoly.edu/liberal-arts/psychology-child-development/psychology-bs/",
+      "file": "data/raw/programs-all/psychology-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Public Health (BS)",
+      "degree": "BS",
+      "college": "science-mathematics",
+      "url": "https://catalog.calpoly.edu/science-mathematics/kinesiology-public-health/public-health-bs/",
+      "file": "data/raw/programs-all/public-health-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Sociology (BA)",
+      "degree": "BA",
+      "college": "liberal-arts",
+      "url": "https://catalog.calpoly.edu/liberal-arts/social-sciences/sociology-ba/",
+      "file": "data/raw/programs-all/sociology-ba.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus and Allan Hancock College"
+    },
+    {
+      "name": "Software Engineering (BS)",
+      "degree": "BS",
+      "college": "engineering",
+      "url": "https://catalog.calpoly.edu/engineering/computer-science-software/software-engineering-bs/",
+      "file": "data/raw/programs-all/software-engineering-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Spanish (BA)",
+      "degree": "BA",
+      "college": "liberal-arts",
+      "url": "https://catalog.calpoly.edu/liberal-arts/world-languages-cultures/spanish-ba/",
+      "file": "data/raw/programs-all/spanish-ba.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Statistics (BS)",
+      "degree": "BS",
+      "college": "science-mathematics",
+      "url": "https://catalog.calpoly.edu/science-mathematics/statistics/statistics-bs/",
+      "file": "data/raw/programs-all/statistics-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Theatre Arts (BA)",
+      "degree": "BA",
+      "college": "liberal-arts",
+      "url": "https://catalog.calpoly.edu/liberal-arts/theatre-dance/theatre-arts-ba/",
+      "file": "data/raw/programs-all/theatre-arts-ba.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Wine and Viticulture (BS)",
+      "degree": "BS",
+      "college": "agriculture-food-environmental-sciences",
+      "url": "https://catalog.calpoly.edu/agriculture-food-environmental-sciences/wine-viticulture/wine-viticulture-bs/",
+      "file": "data/raw/programs-all/wine-viticulture-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    },
+    {
+      "name": "Mechanical Engineering (BS) (San Luis Obispo Campus)",
+      "degree": "BS",
+      "college": "engineering",
+      "url": "https://catalog.calpoly.edu/engineering/mechanical/mechanical-engineering-bs/",
+      "file": "data/raw/programs-all/mechanical-engineering-bs.html",
+      "fetched_at": "2026-12-09",
+      "status": 200,
+      "offered_at": "San Luis Obispo Campus"
+    }
+  ],
+  "index": {
+    "url": "https://catalog.calpoly.edu/programs/",
+    "file": "data/raw/programs-all/index.html",
+    "fetched_at": "2026-12-09",
+    "status": 200
+  }
+}

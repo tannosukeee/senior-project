@@ -4,13 +4,21 @@
     "url": "https://catalog.calpoly.edu/courses/csc/",
     "fetched_at": "2026-09-14",
     "method": "manual browser save",
-    "note": "Webpage HTML only"
+    "note": "Webpage HTML only",
+    "file": "data/raw/semester-2026/CS Catalog 2026-2028.html",
+    "subjects": [
+      "CSC"
+    ]
   },
   {
     "subject": "math",
     "url": "https://catalog.calpoly.edu/courses/math/",
     "fetched_at": "2026-09-14",
-    "method": "manual browser save"
+    "method": "manual browser save",
+    "file": "data/raw/semester-2026/Mathematics Catalog 2026-2028.html",
+    "subjects": [
+      "MATH"
+    ]
   },
   {
     "subject": "aero",
@@ -18,7 +26,11 @@
     "fetched_at": "2026-12-06",
     "status": 200,
     "method": "curl, one page at a time, 1.5 s apart",
-    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)",
+    "file": "data/raw/semester-2026/aero.html",
+    "subjects": [
+      "AERO"
+    ]
   },
   {
     "subject": "art",
@@ -26,7 +38,11 @@
     "fetched_at": "2026-12-06",
     "status": 200,
     "method": "curl, one page at a time, 1.5 s apart",
-    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)",
+    "file": "data/raw/semester-2026/art.html",
+    "subjects": [
+      "ART"
+    ]
   },
   {
     "subject": "bio",
@@ -34,7 +50,11 @@
     "fetched_at": "2026-12-06",
     "status": 200,
     "method": "curl, one page at a time, 1.5 s apart",
-    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)",
+    "file": "data/raw/semester-2026/bio.html",
+    "subjects": [
+      "BIO"
+    ]
   },
   {
     "subject": "bmed",
@@ -42,7 +62,11 @@
     "fetched_at": "2026-12-06",
     "status": 200,
     "method": "curl, one page at a time, 1.5 s apart",
-    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)",
+    "file": "data/raw/semester-2026/bmed.html",
+    "subjects": [
+      "BMED"
+    ]
   },
   {
     "subject": "bot",
@@ -50,7 +74,11 @@
     "fetched_at": "2026-12-06",
     "status": 200,
     "method": "curl, one page at a time, 1.5 s apart",
-    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)",
+    "file": "data/raw/semester-2026/bot.html",
+    "subjects": [
+      "BOT"
+    ]
   },
   {
     "subject": "bus",
@@ -58,7 +86,11 @@
     "fetched_at": "2026-12-06",
     "status": 200,
     "method": "curl, one page at a time, 1.5 s apart",
-    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)",
+    "file": "data/raw/semester-2026/bus.html",
+    "subjects": [
+      "BUS"
+    ]
   },
   {
     "subject": "coms",
@@ -66,7 +98,11 @@
     "fetched_at": "2026-12-06",
     "status": 200,
     "method": "curl, one page at a time, 1.5 s apart",
-    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)",
+    "file": "data/raw/semester-2026/coms.html",
+    "subjects": [
+      "COMS"
+    ]
   },
   {
     "subject": "econ",
@@ -74,7 +110,11 @@
     "fetched_at": "2026-12-06",
     "status": 200,
     "method": "curl, one page at a time, 1.5 s apart",
-    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)",
+    "file": "data/raw/semester-2026/econ.html",
+    "subjects": [
+      "ECON"
+    ]
   },
   {
     "subject": "engl",
@@ -82,7 +122,11 @@
     "fetched_at": "2026-12-06",
     "status": 200,
     "method": "curl, one page at a time, 1.5 s apart",
-    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)",
+    "file": "data/raw/semester-2026/engl.html",
+    "subjects": [
+      "ENGL"
+    ]
   },
   {
     "subject": "grc",
@@ -90,7 +134,11 @@
     "fetched_at": "2026-12-06",
     "status": 200,
     "method": "curl, one page at a time, 1.5 s apart",
-    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)",
+    "file": "data/raw/semester-2026/grc.html",
+    "subjects": [
+      "GRC"
+    ]
   },
   {
     "subject": "hlth",
@@ -98,7 +146,11 @@
     "fetched_at": "2026-12-06",
     "status": 200,
     "method": "curl, one page at a time, 1.5 s apart",
-    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)",
+    "file": "data/raw/semester-2026/hlth.html",
+    "subjects": [
+      "HLTH"
+    ]
   },
   {
     "subject": "isla",
@@ -106,7 +158,11 @@
     "fetched_at": "2026-12-06",
     "status": 200,
     "method": "curl, one page at a time, 1.5 s apart",
-    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)",
+    "file": "data/raw/semester-2026/isla.html",
+    "subjects": [
+      "ISLA"
+    ]
   },
   {
     "subject": "itp",
@@ -114,7 +170,11 @@
     "fetched_at": "2026-12-06",
     "status": 200,
     "method": "curl, one page at a time, 1.5 s apart",
-    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)",
+    "file": "data/raw/semester-2026/itp.html",
+    "subjects": [
+      "ITP"
+    ]
   },
   {
     "subject": "kine",
@@ -122,7 +182,11 @@
     "fetched_at": "2026-12-06",
     "status": 200,
     "method": "curl, one page at a time, 1.5 s apart",
-    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)",
+    "file": "data/raw/semester-2026/kine.html",
+    "subjects": [
+      "KINE"
+    ]
   },
   {
     "subject": "mcro",
@@ -130,7 +194,11 @@
     "fetched_at": "2026-12-06",
     "status": 200,
     "method": "curl, one page at a time, 1.5 s apart",
-    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)",
+    "file": "data/raw/semester-2026/mcro.html",
+    "subjects": [
+      "MCRO"
+    ]
   },
   {
     "subject": "msci",
@@ -138,7 +206,11 @@
     "fetched_at": "2026-12-06",
     "status": 200,
     "method": "curl, one page at a time, 1.5 s apart",
-    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)",
+    "file": "data/raw/semester-2026/msci.html",
+    "subjects": [
+      "MSCI"
+    ]
   },
   {
     "subject": "phil",
@@ -146,7 +218,11 @@
     "fetched_at": "2026-12-06",
     "status": 200,
     "method": "curl, one page at a time, 1.5 s apart",
-    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)",
+    "file": "data/raw/semester-2026/phil.html",
+    "subjects": [
+      "PHIL"
+    ]
   },
   {
     "subject": "psy",
@@ -154,7 +230,11 @@
     "fetched_at": "2026-12-06",
     "status": 200,
     "method": "curl, one page at a time, 1.5 s apart",
-    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)",
+    "file": "data/raw/semester-2026/psy.html",
+    "subjects": [
+      "PSY"
+    ]
   },
   {
     "subject": "wgqs",
@@ -162,6 +242,690 @@
     "fetched_at": "2026-12-06",
     "status": 200,
     "method": "curl, one page at a time, 1.5 s apart",
-    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)"
+    "note": "Webpage HTML only; subject with no catalog node before (docs/dev/handoff.md, step 2)",
+    "file": "data/raw/semester-2026/wgqs.html",
+    "subjects": [
+      "WGQS"
+    ]
+  },
+  {
+    "subject": "ce",
+    "url": "https://catalog.calpoly.edu/courses/ce/",
+    "fetched_at": null,
+    "first_committed": "2026-11-13",
+    "method": "not recorded",
+    "note": "Fetch date not recorded; the file was first committed on 2026-11-13 (git log). Entry added 2026-12-08.",
+    "file": "data/raw/semester-2026/ce.html",
+    "subjects": [
+      "CE",
+      "ENVE"
+    ]
+  },
+  {
+    "subject": "chem",
+    "url": "https://catalog.calpoly.edu/courses/chem/",
+    "fetched_at": null,
+    "first_committed": "2026-11-13",
+    "method": "not recorded",
+    "note": "Fetch date not recorded; the file was first committed on 2026-11-13 (git log). Entry added 2026-12-08.",
+    "file": "data/raw/semester-2026/chem.html",
+    "subjects": [
+      "CHE",
+      "CHEM"
+    ]
+  },
+  {
+    "subject": "cpe",
+    "url": "https://catalog.calpoly.edu/courses/cpe/",
+    "fetched_at": null,
+    "first_committed": "2026-11-13",
+    "method": "not recorded",
+    "note": "Fetch date not recorded; the file was first committed on 2026-11-13 (git log). Entry added 2026-12-08.",
+    "file": "data/raw/semester-2026/cpe.html",
+    "subjects": [
+      "CPE"
+    ]
+  },
+  {
+    "subject": "ee",
+    "url": "https://catalog.calpoly.edu/courses/ee/",
+    "fetched_at": null,
+    "first_committed": "2026-11-13",
+    "method": "not recorded",
+    "note": "Fetch date not recorded; the file was first committed on 2026-11-13 (git log). Entry added 2026-12-08.",
+    "file": "data/raw/semester-2026/ee.html",
+    "subjects": [
+      "EE"
+    ]
+  },
+  {
+    "subject": "engr",
+    "url": "https://catalog.calpoly.edu/courses/engr/",
+    "fetched_at": null,
+    "first_committed": "2026-11-13",
+    "method": "not recorded",
+    "note": "Fetch date not recorded; the file was first committed on 2026-11-13 (git log). Entry added 2026-12-08.",
+    "file": "data/raw/semester-2026/engr.html",
+    "subjects": [
+      "ENGR"
+    ]
+  },
+  {
+    "subject": "ime",
+    "url": "https://catalog.calpoly.edu/courses/ime/",
+    "fetched_at": null,
+    "first_committed": "2026-11-13",
+    "method": "not recorded",
+    "note": "Fetch date not recorded; the file was first committed on 2026-11-13 (git log). Entry added 2026-12-08.",
+    "file": "data/raw/semester-2026/ime.html",
+    "subjects": [
+      "IME"
+    ]
+  },
+  {
+    "subject": "mate",
+    "url": "https://catalog.calpoly.edu/courses/mate/",
+    "fetched_at": null,
+    "first_committed": "2026-11-13",
+    "method": "not recorded",
+    "note": "Fetch date not recorded; the file was first committed on 2026-11-13 (git log). Entry added 2026-12-08.",
+    "file": "data/raw/semester-2026/mate.html",
+    "subjects": [
+      "MATE"
+    ]
+  },
+  {
+    "subject": "me",
+    "url": "https://catalog.calpoly.edu/courses/me/",
+    "fetched_at": null,
+    "first_committed": "2026-11-13",
+    "method": "not recorded",
+    "note": "Fetch date not recorded; the file was first committed on 2026-11-13 (git log). Entry added 2026-12-08.",
+    "file": "data/raw/semester-2026/me.html",
+    "subjects": [
+      "ME"
+    ]
+  },
+  {
+    "subject": "phys",
+    "url": "https://catalog.calpoly.edu/courses/phys/",
+    "fetched_at": null,
+    "first_committed": "2026-11-13",
+    "method": "not recorded",
+    "note": "Fetch date not recorded; the file was first committed on 2026-11-13 (git log). Entry added 2026-12-08.",
+    "file": "data/raw/semester-2026/phys.html",
+    "subjects": [
+      "ASTR",
+      "GEOL",
+      "PHY",
+      "PHYS",
+      "PSC"
+    ]
+  },
+  {
+    "subject": "stat",
+    "url": "https://catalog.calpoly.edu/courses/stat/",
+    "fetched_at": null,
+    "first_committed": "2026-11-13",
+    "method": "not recorded",
+    "note": "Fetch date not recorded; the file was first committed on 2026-11-13 (git log). Entry added 2026-12-08.",
+    "file": "data/raw/semester-2026/stat.html",
+    "subjects": [
+      "DAT",
+      "DATA",
+      "STAT"
+    ]
+  },
+  {
+    "subject": "ag",
+    "url": "https://catalog.calpoly.edu/courses/ag/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/ag.html",
+    "subjects": [
+      "AG"
+    ]
+  },
+  {
+    "subject": "agb",
+    "url": "https://catalog.calpoly.edu/courses/agb/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/agb.html",
+    "subjects": [
+      "AGB"
+    ]
+  },
+  {
+    "subject": "agc",
+    "url": "https://catalog.calpoly.edu/courses/agc/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/agc.html",
+    "subjects": [
+      "AGC"
+    ]
+  },
+  {
+    "subject": "aged",
+    "url": "https://catalog.calpoly.edu/courses/aged/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/aged.html",
+    "subjects": [
+      "AGED"
+    ]
+  },
+  {
+    "subject": "ant",
+    "url": "https://catalog.calpoly.edu/courses/ant/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/ant.html",
+    "subjects": [
+      "ANT"
+    ]
+  },
+  {
+    "subject": "arce",
+    "url": "https://catalog.calpoly.edu/courses/arce/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/arce.html",
+    "subjects": [
+      "ARCE"
+    ]
+  },
+  {
+    "subject": "arch",
+    "url": "https://catalog.calpoly.edu/courses/arch/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/arch.html",
+    "subjects": [
+      "ARCH"
+    ]
+  },
+  {
+    "subject": "asci",
+    "url": "https://catalog.calpoly.edu/courses/asci/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/asci.html",
+    "subjects": [
+      "ASCI"
+    ]
+  },
+  {
+    "subject": "brae",
+    "url": "https://catalog.calpoly.edu/courses/brae/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/brae.html",
+    "subjects": [
+      "BRAE"
+    ]
+  },
+  {
+    "subject": "cd",
+    "url": "https://catalog.calpoly.edu/courses/cd/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/cd.html",
+    "subjects": [
+      "CD"
+    ]
+  },
+  {
+    "subject": "chin",
+    "url": "https://catalog.calpoly.edu/courses/chin/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/chin.html",
+    "subjects": [
+      "CHIN"
+    ]
+  },
+  {
+    "subject": "cm",
+    "url": "https://catalog.calpoly.edu/courses/cm/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/cm.html",
+    "subjects": [
+      "CM"
+    ]
+  },
+  {
+    "subject": "crp",
+    "url": "https://catalog.calpoly.edu/courses/crp/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/crp.html",
+    "subjects": [
+      "CRP"
+    ]
+  },
+  {
+    "subject": "danc",
+    "url": "https://catalog.calpoly.edu/courses/danc/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/danc.html",
+    "subjects": [
+      "DANC"
+    ]
+  },
+  {
+    "subject": "dsci",
+    "url": "https://catalog.calpoly.edu/courses/dsci/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/dsci.html",
+    "subjects": [
+      "DSCI"
+    ]
+  },
+  {
+    "subject": "edes",
+    "url": "https://catalog.calpoly.edu/courses/edes/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/edes.html",
+    "subjects": [
+      "EDES"
+    ]
+  },
+  {
+    "subject": "educ",
+    "url": "https://catalog.calpoly.edu/courses/educ/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/educ.html",
+    "subjects": [
+      "EDUC"
+    ]
+  },
+  {
+    "subject": "eim",
+    "url": "https://catalog.calpoly.edu/courses/eim/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/eim.html",
+    "subjects": [
+      "EIM"
+    ]
+  },
+  {
+    "subject": "ersc",
+    "url": "https://catalog.calpoly.edu/courses/ersc/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/ersc.html",
+    "subjects": [
+      "ERSC"
+    ]
+  },
+  {
+    "subject": "es",
+    "url": "https://catalog.calpoly.edu/courses/es/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/es.html",
+    "subjects": [
+      "ES"
+    ]
+  },
+  {
+    "subject": "fdsc",
+    "url": "https://catalog.calpoly.edu/courses/fdsc/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/fdsc.html",
+    "subjects": [
+      "FDSC"
+    ]
+  },
+  {
+    "subject": "fr",
+    "url": "https://catalog.calpoly.edu/courses/fr/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/fr.html",
+    "subjects": [
+      "FR"
+    ]
+  },
+  {
+    "subject": "fsn",
+    "url": "https://catalog.calpoly.edu/courses/fsn/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/fsn.html",
+    "subjects": [
+      "FSN"
+    ]
+  },
+  {
+    "subject": "geog",
+    "url": "https://catalog.calpoly.edu/courses/geog/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/geog.html",
+    "subjects": [
+      "GEOG"
+    ]
+  },
+  {
+    "subject": "ger",
+    "url": "https://catalog.calpoly.edu/courses/ger/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/ger.html",
+    "subjects": [
+      "GER"
+    ]
+  },
+  {
+    "subject": "hist",
+    "url": "https://catalog.calpoly.edu/courses/hist/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/hist.html",
+    "subjects": [
+      "HIST"
+    ]
+  },
+  {
+    "subject": "ital",
+    "url": "https://catalog.calpoly.edu/courses/ital/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/ital.html",
+    "subjects": [
+      "ITAL"
+    ]
+  },
+  {
+    "subject": "jour",
+    "url": "https://catalog.calpoly.edu/courses/jour/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/jour.html",
+    "subjects": [
+      "JOUR"
+    ]
+  },
+  {
+    "subject": "jpns",
+    "url": "https://catalog.calpoly.edu/courses/jpns/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/jpns.html",
+    "subjects": [
+      "JPNS"
+    ]
+  },
+  {
+    "subject": "la",
+    "url": "https://catalog.calpoly.edu/courses/la/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/la.html",
+    "subjects": [
+      "LA"
+    ]
+  },
+  {
+    "subject": "laes",
+    "url": "https://catalog.calpoly.edu/courses/laes/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/laes.html",
+    "subjects": [
+      "LAES"
+    ]
+  },
+  {
+    "subject": "ls",
+    "url": "https://catalog.calpoly.edu/courses/ls/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/ls.html",
+    "subjects": [
+      "LS"
+    ]
+  },
+  {
+    "subject": "msl",
+    "url": "https://catalog.calpoly.edu/courses/msl/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/msl.html",
+    "subjects": [
+      "MSL"
+    ]
+  },
+  {
+    "subject": "mu",
+    "url": "https://catalog.calpoly.edu/courses/mu/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/mu.html",
+    "subjects": [
+      "MU"
+    ]
+  },
+  {
+    "subject": "nr",
+    "url": "https://catalog.calpoly.edu/courses/nr/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/nr.html",
+    "subjects": [
+      "NR"
+    ]
+  },
+  {
+    "subject": "nutr",
+    "url": "https://catalog.calpoly.edu/courses/nutr/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/nutr.html",
+    "subjects": [
+      "NUTR"
+    ]
+  },
+  {
+    "subject": "plsc",
+    "url": "https://catalog.calpoly.edu/courses/plsc/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/plsc.html",
+    "subjects": [
+      "PLSC"
+    ]
+  },
+  {
+    "subject": "pols",
+    "url": "https://catalog.calpoly.edu/courses/pols/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/pols.html",
+    "subjects": [
+      "POLS"
+    ]
+  },
+  {
+    "subject": "rels",
+    "url": "https://catalog.calpoly.edu/courses/rels/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/rels.html",
+    "subjects": [
+      "RELS"
+    ]
+  },
+  {
+    "subject": "scm",
+    "url": "https://catalog.calpoly.edu/courses/scm/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/scm.html",
+    "subjects": [
+      "SCM"
+    ]
+  },
+  {
+    "subject": "soc",
+    "url": "https://catalog.calpoly.edu/courses/soc/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/soc.html",
+    "subjects": [
+      "SOC"
+    ]
+  },
+  {
+    "subject": "span",
+    "url": "https://catalog.calpoly.edu/courses/span/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/span.html",
+    "subjects": [
+      "SPAN"
+    ]
+  },
+  {
+    "subject": "ss",
+    "url": "https://catalog.calpoly.edu/courses/ss/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/ss.html",
+    "subjects": [
+      "SS"
+    ]
+  },
+  {
+    "subject": "th",
+    "url": "https://catalog.calpoly.edu/courses/th/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/th.html",
+    "subjects": [
+      "TH"
+    ]
+  },
+  {
+    "subject": "wlc",
+    "url": "https://catalog.calpoly.edu/courses/wlc/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/wlc.html",
+    "subjects": [
+      "WLC"
+    ]
+  },
+  {
+    "subject": "wvit",
+    "url": "https://catalog.calpoly.edu/courses/wvit/",
+    "fetched_at": "2026-12-09",
+    "status": 200,
+    "method": "curl, one page at a time, 1.5 s apart, User-Agent \"senior-project-course-planner/1.0 (Cal Poly student project; prerequisite planner; reads each catalog page once, 1.5 s apart)\"",
+    "note": "For the planner's extra graph only (all SLO majors); not read by prereq.scrape.extract",
+    "file": "data/raw/semester-2026-extra/wvit.html",
+    "subjects": [
+      "WVIT"
+    ]
   }
 ]
