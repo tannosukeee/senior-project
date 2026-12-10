@@ -44,7 +44,7 @@ from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from prereq.analysis.choice import load_graph
+from prereq.analysis.choice import bundles, load_graph
 from prereq.analysis.predict import FOLDS, SEED, folds_for, load, models
 from prereq.analysis.q2s import transition_only
 from prereq.analysis.simulate import (FEATURE_NAMES, FEATURES, FULL_LOAD, GRAPH, LEVELS, NOMINAL_TERMS,
@@ -209,14 +209,23 @@ def ready_courses(cur, s, plan, fl, season):
     return ready
 
 
-def fill(cur, ready, cap=UNIT_CAP, skip=()):
+def fill(cur, s, plan, ready, attempted, cap=UNIT_CAP, skip=()):
+    """The simulator's term rule (simulate_student): in priority order, each ready course comes with its
+    corequisites and its "Concurrent:" bundle (State.with_coreqs, choice.bundles); the whole group is taken if it
+    fits (one group always fits), else skipped. `attempted`: courses done or failed before. `skip` ("put it off")
+    drops every group that holds a skipped course. Before Dec 8 this was an older copy without corequisites and
+    bundles (docs/report/limitations.md); tests/test_explain.py checks it takes what the simulator takes."""
+    bundle_of = {x: g for g in bundles(sorted(plan), cur.partner) for x in g}
     taken, units = [], 0
     for c in ready:
-        if c in skip:
+        if c in taken or c in skip:
             continue
-        u = units_of(cur.byid.get(c))
+        group = s.with_coreqs(c, set(ready), set(attempted) | set(taken), lambda x: bundle_of.get(x, [x]))
+        if group is None or set(group) & set(skip):
+            continue
+        u = sum(units_of(cur.byid.get(x)) for x in group)
         if units + u <= cap or not taken:
-            taken.append(c)
+            taken += group
             units += u
     return taken, units
 
@@ -276,11 +285,12 @@ def advise(model, cur, crit, st, season, cap=UNIT_CAP):
     """Recommended load for next term, one sentence per course, most urgent first."""
     row, s, plan, total, fl = features(cur, crit, st, season)
     ready = ready_courses(cur, s, plan, fl, season)
-    load_, units = fill(cur, ready, cap)
+    attempted = st.done | st.failed_open
+    load_, units = fill(cur, s, plan, ready, attempted, cap)
     p_take = risk(model, cur, crit, after_term(st, load_, units, cap), other(season))
     items = []
     for c in load_:
-        alt, alt_units = fill(cur, ready, cap, skip={c})
+        alt, alt_units = fill(cur, s, plan, ready, attempted, cap, skip={c})
         p_skip = risk(model, cur, crit, after_term(st, alt, alt_units, cap), other(season))
         n = len(unlocks(cur, c, plan))
         items.append({"course": c, "float": int(fl.get(c, 0)), "unlocks": n,
@@ -306,7 +316,7 @@ def on_track(cur, crit, terms, cap=UNIT_CAP, fail=()):
     failed_once = set()
     for _ in range(terms):
         _, s, plan, _, fl = features(cur, crit, st, season)
-        taken, units = fill(cur, ready_courses(cur, s, plan, fl, season), cap)
+        taken, units = fill(cur, s, plan, ready_courses(cur, s, plan, fl, season), st.done | st.failed_open, cap)
         bad = [c for c in taken if c in fail and c not in failed_once]
         failed_once |= set(bad)
         good = [c for c in taken if c not in bad]
@@ -338,7 +348,7 @@ def scenarios(cur, crit, key):
                             last_load=SAMPLE["last_load"]),
                     SAMPLE["season"], None))
     _, s0, plan0, _, fl0 = features(cur, crit, Student(set()))
-    first = [c for c in fill(cur, ready_courses(cur, s0, plan0, fl0, "F"))[0] if c in crit]
+    first = [c for c in fill(cur, s0, plan0, ready_courses(cur, s0, plan0, fl0, "F"), set())[0] if c in crit]
     if first:
         f = first[0]
         st2, season2 = on_track(cur, crit, 2, fail={f})

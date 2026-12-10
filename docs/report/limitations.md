@@ -268,6 +268,21 @@ changed in.
   now waits 7.1 terms on average for EE 4461, EE 3302L 4.6 terms for EE 3302), Statistics 5.42 -> 5.53 (CSC
   1001L now joins CSC 1001 in the first term, so under the 16-unit cap STAT 1510 starts 1.9 terms later), and
   within ±0.04 elsewhere.
+- **Fixed (December 8, 2026): the advising recommendations fill a term the way the simulation does.** The advice
+  (`explain.json`, `explain.md`, "Next-term advice" in `results.md`) used its own copy of the simulator's term
+  fill, written before corequisites and "Concurrent:" bundles were added to the simulation; it took each ready
+  course on its own. 15 of the 17 advised scenarios were affected, in the advised load or in the two terms
+  before it: the about page's CS freshman was advised CSC 2001L without CSC 2001, EE students four labs
+  without their lectures (EE 3255L, EE 3302L, EE 3335L, EE 4314L), ME students EE 2115 and ME 3342 without
+  their corequisites. The simulation itself never split a bundle or a corequisite (0 of 67,873 simulated
+  terms, 1,000 students per major). The advice now uses the simulator's rule (`fill`,
+  `src/prereq/analysis/explain.py:212`; `bundle_of`, `src/prereq/analysis/simulate.py:458`; `with_coreqs`,
+  `:462`); the importance tables and risk models did not change. `test_fill_takes_what_the_simulator_takes`,
+  `tests/test_explain.py:75` replays simulated students in CS, CPE, EE and ME and checks that the advice fill
+  takes exactly the courses the simulator took in the same state (the old copy differed in 1,075 of 2,775 such
+  terms); `test_no_advised_load_misses_a_corequisite_or_concurrent_partner`, `:101` checks every advised load
+  in `explain.json` for a missing corequisite or concurrent partner. Future work: one shared term-fill function
+  for both, so the copy is gone rather than tested.
 - **Floats, the minimum terms and the option rule ignore corequisites.** Only placement enforces them; a course
   whose corequisite must wait can therefore have a float that is too large.
 - **Fixed: the option rule counts offerings and standing.** "Fewest terms" used to count prerequisite

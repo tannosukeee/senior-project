@@ -76,7 +76,7 @@ Risk model for Computer Science: logistic regression, cross-validated AUC 0.796,
 - Take CSC 3100 next term: can wait three terms, unlocks one downstream course. Putting it off one term does not change the predicted risk.
 - Take CSC 3001 next term: can wait four terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 
-**The about page's sample student.** Next term Fall, at least 7 terms left, 16 units recommended.
+**The about page's sample student.** Next term Fall, at least 7 terms left, 15 units recommended.
 
 - Take MATH 1261 next term: can wait two terms, unlocks one downstream course. Putting it off one term does not change the predicted risk.
 - Take CSC 1001 next term: can wait three terms, unlocks ten downstream courses. Putting it off one term does not change the predicted risk.
@@ -85,7 +85,6 @@ Risk model for Computer Science: logistic regression, cross-validated AUC 0.796,
 - Take CSC 1000 next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take CSC 1001L next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take CSC 1024 next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
-- Take CSC 2001L next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 
 **Failed MATH 1261 in the first term and retook it.** Next term Fall, at least 7 terms left, 15 units recommended.
 
@@ -118,43 +117,37 @@ Risk model for Computer Engineering: logistic regression, cross-validated AUC 0.
 
 **On track after two terms.** Next term Fall, at least 6 terms left, 14 units recommended.
 
-- ▲ Take EE 2241 next term: can wait five terms, nothing else depends on it. Putting it off raises the predicted chance of finishing late from 59% to 63%.
+- ▲ Take EE 2211 next term: can wait four terms, unlocks one downstream course. Putting it off raises the predicted chance of finishing late from 64% to 71%.
+- ▲ Take EE 2241 next term: can wait five terms, nothing else depends on it. Putting it off raises the predicted chance of finishing late from 64% to 68%.
 - Take CPE 3300 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take CSC 2050 next term: can wait four terms, unlocks four downstream courses. Putting it off one term does not change the predicted risk.
-- Take EE 2211 next term: can wait four terms, unlocks one downstream course. Putting it off one term does not change the predicted risk.
 - Take BIO 1111 next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 
-**Failed CSC 1001 in the first term and retook it.** Next term Fall, at least 8 terms left, 16 units recommended.
+**Failed CSC 1001 in the first term and retook it.** Next term Fall, at least 8 terms left, 15 units recommended.
 
 - Take CPE 2300 next term: can wait four terms, unlocks three downstream courses. Putting it off one term does not change the predicted risk.
+- Take CPE 2301 next term: can wait four terms, unlocks one downstream course. Putting it off one term does not change the predicted risk.
 - Take CSC 2001 next term: can wait five terms, unlocks five downstream courses. Putting it off one term does not change the predicted risk.
 - Take EE 2211 next term: can wait six terms, unlocks one downstream course. Putting it off one term does not change the predicted risk.
+- Take CSC 2001L next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take EE 2241 next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
-- Take MATH 1151 next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take STAT 3210 next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 
 ### Electrical Engineering
 
 Risk model for Electrical Engineering: logistic regression, cross-validated AUC 0.947, folds grouped by student.
 
-**On track after two terms.** Next term Fall, at least 6 terms left, 15 units recommended.
+**On track after two terms.** Next term Fall, at least 6 terms left, 11 units recommended.
 
-- Take EE 2211 next term: can wait one term, unlocks five downstream courses. Putting it off one term does not change the predicted risk.
+- ▲ Take EE 2211 next term: can wait one term, unlocks five downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 80% to 89%.
 - Take MATH 2263 next term: can wait three terms, unlocks one downstream course. Putting it off one term does not change the predicted risk.
 - Take MATH 2341 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take EE 2241 next term: can wait four terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
-- Take EE 3255L next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
-- Take EE 3302L next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
-- Take EE 3335L next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
-- Take EE 4314L next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 
 **Failed MATH 1261 in the first term and retook it.** Next term Fall, at least 8 terms left, 8 units recommended.
 
 - Take MATH 1262 next term: can wait two terms, unlocks 15 downstream courses. Putting it off one term does not change the predicted risk.
-- Take EE 3255L next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
-- Take EE 3302L next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
-- Take EE 3335L next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
-- Take EE 4314L next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
+- Take PHYS 1143 next term: can wait two terms, unlocks seven downstream courses. Putting it off one term does not change the predicted risk.
 
 ### Mechanical Engineering
 
@@ -162,11 +155,11 @@ Risk model for Mechanical Engineering: logistic regression, cross-validated AUC 
 
 **On track after two terms.** Next term Fall, at least 6 terms left, 16 units recommended.
 
-- ▲ Take ENGR 2211 next term: can wait one term, unlocks three downstream courses. Putting it off raises the predicted chance of finishing late from 73% to 79%.
-- ▲ Take MATH 2263 next term: can wait two terms, unlocks four downstream courses. Putting it off raises the predicted chance of finishing late from 73% to 76%.
-- ▲ Take EE 2115 next term: can wait three terms, nothing else depends on it. Putting it off raises the predicted chance of finishing late from 73% to 76%.
+- ▲ Take ENGR 2211 next term: can wait one term, unlocks three downstream courses. Putting it off raises the predicted chance of finishing late from 74% to 77%.
 - Take MATH 2341 next term: can wait two terms, unlocks five downstream courses. Putting it off one term does not change the predicted risk.
-- Take ME 3342 next term: can wait four terms, unlocks one downstream course. Putting it off one term does not change the predicted risk.
+- Take MATH 2263 next term: can wait two terms, unlocks four downstream courses. Putting it off one term does not change the predicted risk.
+- Take EE 2115 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
+- Take EE 2115L next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take MATE 1215 next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk.
 
 **Failed MATH 1261 in the first term and retook it.** Next term Fall, at least 8 terms left, 11 units recommended.
@@ -199,17 +192,17 @@ Risk model for Statistics: logistic regression, cross-validated AUC 0.782, folds
 **On track after two terms.** Next term Fall, at least 2 terms left, 16 units recommended.
 
 - Take STAT 4610 next term: zero float, unlocks one downstream course. The predicted risk is low either way, but any delay here delays graduation.
+- Take STAT 1510 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take STAT 3530 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk.
-- Take STAT 3540 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk.
-- Take STAT 4460 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk.
+- Take STAT 3800 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take STAT 4770 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk.
 
-**Failed CSC 1001 in the first term and retook it.** Next term Fall, at least 2 terms left, 16 units recommended.
+**Failed CSC 1001 in the first term and retook it.** Next term Fall, at least 2 terms left, 15 units recommended.
 
 - Take STAT 4610 next term: zero float, unlocks one downstream course. The predicted risk is low either way, but any delay here delays graduation.
 - Take MATH 1151 next term: zero float, nothing else depends on it. The predicted risk is low either way, but any delay here delays graduation.
+- Take STAT 1510 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take STAT 2610 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk.
-- Take STAT 3540 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take STAT 4770 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk.
 
 ### Physics
@@ -224,8 +217,8 @@ Risk model for Physics: logistic regression, cross-validated AUC 0.756, folds gr
 
 **Failed MATH 1261 in the first term and retook it.** Next term Fall, at least 7 terms left, 8 units recommended.
 
-- ▲ Take PHYS 3316 next term: can wait four terms, unlocks two downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 44% to 64%.
-- ▲ Take MATH 1262 next term: can wait two terms, unlocks nine downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 44% to 60%.
+- ▲ Take MATH 1262 next term: can wait two terms, unlocks nine downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 65% to 85%.
+- Take PHYS 1143 next term: can wait three terms, unlocks nine downstream courses. Putting it off one term does not change the predicted risk.
 
 ## Graph neural network
 
