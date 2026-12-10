@@ -151,3 +151,14 @@ def test_new_subject_courses_finish_in_the_same_term_in_the_planner_and_the_simu
         s = S.State(cur, set(), 0, "F")
         assert finish and {c: s.finish(c) for c in finish} == finish, m
     assert out["new_subjects"]["CS"]["WGQS 3350"] == 4
+
+
+def test_removing_a_course_clears_the_picks_adding_one_keeps_them(out):
+    """resetPicks: a pick computed from a course the student has since removed came from wrong input."""
+    p = out["picks"]
+    assert p["before"]["rule"] and p["before"]["choice"] == {"CPE-g27": "CPE 4460+CPE 4461"}
+    assert p["added"]["choice"] == p["before"]["choice"]
+    assert {g: p["added"]["rule"].get(g) for g in p["before"]["rule"]} == p["before"]["rule"]   # sticky: kept
+    assert p["removed"]["rule"] is None and p["removed"]["choice"] is None
+    assert "MATH 1262" not in p["removed"]["courses"] and "PHYS 1141" in p["removed"]["courses"]
+    assert p["after_refresh"]["rule"]                                                          # stored afresh

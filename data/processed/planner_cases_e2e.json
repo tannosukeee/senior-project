@@ -1,0 +1,766 @@
+{
+ "source": "web/index.html",
+ "cases": [
+  {
+   "id": "cs-aiml-sample",
+   "steps": [
+    {
+     "major": "CS",
+     "concentration": null,
+     "courses": [
+      "CSC 1001",
+      "CSC 1001L",
+      "CSC 2001",
+      "CSC 2001L",
+      "MATH 1261",
+      "MATH 1262"
+     ],
+     "standing": "sophomore",
+     "start": "SP 2027",
+     "fillElectives": false
+    },
+    {
+     "major": "CS",
+     "concentration": "artificial-intelligence-and-machine-learning",
+     "courses": [
+      "CSC 1001",
+      "CSC 1001L",
+      "CSC 2001",
+      "CSC 2001L",
+      "MATH 1261",
+      "MATH 1262"
+     ],
+     "standing": "sophomore",
+     "start": "SP 2027",
+     "fillElectives": false
+    },
+    {
+     "major": "CS",
+     "concentration": "artificial-intelligence-and-machine-learning",
+     "courses": [
+      "CSC 1001",
+      "CSC 1001L",
+      "CSC 2001",
+      "CSC 2001L",
+      "MATH 1261",
+      "MATH 1262"
+     ],
+     "standing": "sophomore",
+     "start": "F 2027",
+     "fillElectives": false
+    }
+   ],
+   "major": "CS",
+   "concentration": "artificial-intelligence-and-machine-learning",
+   "courses": [
+    "CSC 1001",
+    "CSC 1001L",
+    "CSC 2001",
+    "CSC 2001L",
+    "MATH 1261",
+    "MATH 1262"
+   ],
+   "standing": "sophomore",
+   "start": "F 2027",
+   "fill": false,
+   "rule": {
+    "CS-g13": "CHEM 1120",
+    "CS-g19": "WGQS 3350",
+    "CS-g20": "BIO 1111+BIO 1112",
+    "CS-artificial-intelligence-and-machine-learning-g0": "CSC 4460",
+    "CS-artificial-intelligence-and-machine-learning-g1": "CSC 4880"
+   },
+   "terms": [
+    {
+     "label": "Fall 2027",
+     "courses": [
+      "MATH 2031",
+      "CSC 2050",
+      "CPE 2300",
+      "CSC 3100",
+      "MATH 1151"
+     ],
+     "suggested": [],
+     "head": "16 / 16 units"
+    },
+    {
+     "label": "Spring 2028",
+     "courses": [
+      "CSC 3449",
+      "CSC 3201",
+      "CSC 4553",
+      "MATH 2263",
+      "STAT 3210"
+     ],
+     "suggested": [],
+     "head": "16 / 16 units"
+    },
+    {
+     "label": "Fall 2028",
+     "courses": [
+      "PHIL 3323",
+      "CSC 3300",
+      "WGQS 3350",
+      "DATA 3301",
+      "CSC 1000"
+     ],
+     "suggested": [],
+     "head": "15 / 16 units"
+    },
+    {
+     "label": "Spring 2029",
+     "courses": [
+      "MATH 2621",
+      "BIO 1111",
+      "BIO 1112",
+      "CSC 3001",
+      "CSC 4880"
+     ],
+     "suggested": [],
+     "head": "15 / 16 units"
+    },
+    {
+     "label": "Fall 2029",
+     "courses": [
+      "CSC 4460",
+      "CSC 1024",
+      "CHEM 1120"
+     ],
+     "suggested": [],
+     "head": "8 / 16 units"
+    }
+   ],
+   "unscheduled": []
+  },
+  {
+   "id": "cs-aiml-sample-fill",
+   "steps": [
+    {
+     "major": "CS",
+     "concentration": null,
+     "courses": [
+      "CSC 1001",
+      "CSC 1001L",
+      "CSC 2001",
+      "CSC 2001L",
+      "MATH 1261",
+      "MATH 1262"
+     ],
+     "standing": "sophomore",
+     "start": "SP 2027",
+     "fillElectives": false
+    },
+    {
+     "major": "CS",
+     "concentration": "artificial-intelligence-and-machine-learning",
+     "courses": [
+      "CSC 1001",
+      "CSC 1001L",
+      "CSC 2001",
+      "CSC 2001L",
+      "MATH 1261",
+      "MATH 1262"
+     ],
+     "standing": "sophomore",
+     "start": "SP 2027",
+     "fillElectives": false
+    },
+    {
+     "major": "CS",
+     "concentration": "artificial-intelligence-and-machine-learning",
+     "courses": [
+      "CSC 1001",
+      "CSC 1001L",
+      "CSC 2001",
+      "CSC 2001L",
+      "MATH 1261",
+      "MATH 1262"
+     ],
+     "standing": "sophomore",
+     "start": "F 2027",
+     "fillElectives": true
+    }
+   ],
+   "major": "CS",
+   "concentration": "artificial-intelligence-and-machine-learning",
+   "courses": [
+    "CSC 1001",
+    "CSC 1001L",
+    "CSC 2001",
+    "CSC 2001L",
+    "MATH 1261",
+    "MATH 1262"
+   ],
+   "standing": "sophomore",
+   "start": "F 2027",
+   "fill": true,
+   "rule": {
+    "CS-g13": "CHEM 1120",
+    "CS-g19": "WGQS 3350",
+    "CS-g20": "BIO 1111+BIO 1112",
+    "CS-artificial-intelligence-and-machine-learning-g0": "CSC 4460",
+    "CS-artificial-intelligence-and-machine-learning-g1": "CSC 4880"
+   },
+   "terms": [
+    {
+     "label": "Fall 2027",
+     "courses": [
+      "MATH 2031",
+      "CSC 2050",
+      "CPE 2300",
+      "CSC 3100",
+      "MATH 1151"
+     ],
+     "suggested": [],
+     "head": "16 / 16 units"
+    },
+    {
+     "label": "Spring 2028",
+     "courses": [
+      "CSC 3449",
+      "CSC 3201",
+      "CSC 4553",
+      "MATH 2263",
+      "STAT 3210"
+     ],
+     "suggested": [],
+     "head": "16 / 16 units"
+    },
+    {
+     "label": "Fall 2028",
+     "courses": [
+      "PHIL 3323",
+      "CSC 3300",
+      "WGQS 3350",
+      "DATA 3301",
+      "CSC 1000"
+     ],
+     "suggested": [
+      "IME 1140"
+     ],
+     "head": "16 / 16 units"
+    },
+    {
+     "label": "Spring 2029",
+     "courses": [
+      "MATH 2621",
+      "BIO 1111",
+      "BIO 1112",
+      "CSC 3001",
+      "CSC 4880"
+     ],
+     "suggested": [
+      "IME 1141"
+     ],
+     "head": "16 / 16 units"
+    },
+    {
+     "label": "Fall 2029",
+     "courses": [
+      "CSC 4460",
+      "CSC 1024",
+      "CHEM 1120"
+     ],
+     "suggested": [
+      "CSC 4820",
+      "CSC 4610"
+     ],
+     "head": "16 / 16 units"
+    }
+   ],
+   "unscheduled": []
+  },
+  {
+   "id": "se-freshman",
+   "steps": [
+    {
+     "major": "SE",
+     "concentration": null,
+     "courses": [],
+     "standing": "freshman",
+     "start": "SP 2027",
+     "fillElectives": false
+    },
+    {
+     "major": "SE",
+     "concentration": null,
+     "courses": [],
+     "standing": "freshman",
+     "start": "F 2027",
+     "fillElectives": false
+    }
+   ],
+   "major": "SE",
+   "concentration": null,
+   "courses": [],
+   "standing": "freshman",
+   "start": "F 2027",
+   "fill": false,
+   "rule": {
+    "SE-g10": "CSC 3660",
+    "SE-g15": "CHEM 1120",
+    "SE-g17": "MATH 1261+MATH 1262",
+    "SE-g21": "COMS 2217",
+    "SE-g23": "WGQS 3350",
+    "SE-g24": "BIO 1111+BIO 1112"
+   },
+   "terms": [
+    {
+     "label": "Fall 2027",
+     "courses": [
+      "CSC 1001",
+      "CSC 1001L",
+      "MATH 1261",
+      "CSC 1000",
+      "CSC 1024",
+      "BIO 1111",
+      "BIO 1112"
+     ],
+     "suggested": [],
+     "head": "15 / 16 units"
+    },
+    {
+     "label": "Spring 2028",
+     "courses": [
+      "CSC 2001",
+      "CSC 2001L",
+      "MATH 1262",
+      "MATH 1151",
+      "STAT 3210"
+     ],
+     "suggested": [],
+     "head": "14 / 16 units"
+    },
+    {
+     "label": "Fall 2028",
+     "courses": [
+      "CSC 3100",
+      "MATH 2031",
+      "CSC 2050",
+      "CSC 3001"
+     ],
+     "suggested": [],
+     "head": "14 / 16 units"
+    },
+    {
+     "label": "Spring 2029",
+     "courses": [
+      "CSC 3449",
+      "CSC 3201",
+      "CSC 3660",
+      "COMS 2217",
+      "PSY 2201"
+     ],
+     "suggested": [],
+     "head": "15 / 16 units"
+    },
+    {
+     "label": "Fall 2029",
+     "courses": [
+      "CSC 3300",
+      "WGQS 3350",
+      "PHIL 3323",
+      "CHEM 1120"
+     ],
+     "suggested": [],
+     "head": "14 / 16 units"
+    },
+    {
+     "label": "Spring 2030",
+     "courses": [],
+     "suggested": [],
+     "head": "0 / 16 units"
+    },
+    {
+     "label": "Fall 2030",
+     "courses": [
+      "CSC 4160"
+     ],
+     "suggested": [],
+     "head": "4 / 16 units"
+    },
+    {
+     "label": "Spring 2031",
+     "courses": [
+      "CSC 4161"
+     ],
+     "suggested": [],
+     "head": "4 / 16 units"
+    }
+   ],
+   "unscheduled": []
+  },
+  {
+   "id": "cpe-freshman",
+   "steps": [
+    {
+     "major": "CPE",
+     "concentration": null,
+     "courses": [],
+     "standing": "freshman",
+     "start": "SP 2027",
+     "fillElectives": false
+    },
+    {
+     "major": "CPE",
+     "concentration": null,
+     "courses": [],
+     "standing": "freshman",
+     "start": "F 2027",
+     "fillElectives": false
+    }
+   ],
+   "major": "CPE",
+   "concentration": null,
+   "courses": [],
+   "standing": "freshman",
+   "start": "F 2027",
+   "fill": false,
+   "rule": {
+    "CPE-g14": "BIO 1111",
+    "CPE-g21": "STAT 3210",
+    "CPE-g22": "WGQS 3350",
+    "CPE-g25": "MATH 1151",
+    "CPE-g26": "EE 3306+EE 3306L",
+    "CPE-g27": "CPE 4460+CPE 4461"
+   },
+   "terms": [
+    {
+     "label": "Fall 2027",
+     "courses": [
+      "CSC 1001",
+      "CSC 1001L",
+      "MATH 1261",
+      "PHYS 1141",
+      "CSC 1000",
+      "CSC 1024"
+     ],
+     "suggested": [],
+     "head": "15 / 16 units"
+    },
+    {
+     "label": "Spring 2028",
+     "courses": [
+      "CPE 2300",
+      "CSC 2001",
+      "CSC 2001L",
+      "CPE 2301",
+      "MATH 1262",
+      "PHYS 1143"
+     ],
+     "suggested": [],
+     "head": "16 / 16 units"
+    },
+    {
+     "label": "Fall 2028",
+     "courses": [
+      "CSC 2050",
+      "CPE 3300",
+      "EE 2211",
+      "EE 2241",
+      "MATH 2031"
+     ],
+     "suggested": [],
+     "head": "14 / 16 units"
+    },
+    {
+     "label": "Spring 2029",
+     "courses": [
+      "CPE 3160",
+      "CSC 3201",
+      "CPE 4464",
+      "CSC 4553",
+      "EE 3306",
+      "EE 3306L"
+     ],
+     "suggested": [],
+     "head": "16 / 16 units"
+    },
+    {
+     "label": "Fall 2029",
+     "courses": [
+      "WGQS 3350",
+      "PHIL 3323",
+      "MATH 1151",
+      "STAT 3210",
+      "BIO 1111"
+     ],
+     "suggested": [],
+     "head": "16 / 16 units"
+    },
+    {
+     "label": "Spring 2030",
+     "courses": [],
+     "suggested": [],
+     "head": "0 / 16 units"
+    },
+    {
+     "label": "Fall 2030",
+     "courses": [
+      "CPE 4460"
+     ],
+     "suggested": [],
+     "head": "3 / 16 units"
+    },
+    {
+     "label": "Spring 2031",
+     "courses": [
+      "CPE 4461"
+     ],
+     "suggested": [],
+     "head": "3 / 16 units"
+    }
+   ],
+   "unscheduled": []
+  },
+  {
+   "id": "ee-freshman",
+   "steps": [
+    {
+     "major": "EE",
+     "concentration": null,
+     "courses": [],
+     "standing": "freshman",
+     "start": "SP 2027",
+     "fillElectives": false
+    },
+    {
+     "major": "EE",
+     "concentration": null,
+     "courses": [],
+     "standing": "freshman",
+     "start": "F 2027",
+     "fillElectives": false
+    }
+   ],
+   "major": "EE",
+   "concentration": null,
+   "courses": [],
+   "standing": "freshman",
+   "start": "F 2027",
+   "fill": false,
+   "rule": {
+    "EE-g14": "EE 4463",
+    "EE-g15": "EE 4464"
+   },
+   "terms": [
+    {
+     "label": "Fall 2027",
+     "courses": [
+      "MATH 1261",
+      "PHYS 1141",
+      "CSC 1001",
+      "CSC 1001L",
+      "EE 1111",
+      "EE 1111L"
+     ],
+     "suggested": [],
+     "head": "14 / 16 units"
+    },
+    {
+     "label": "Spring 2028",
+     "courses": [
+      "MATH 1262",
+      "PHYS 1143",
+      "CPE 2300",
+      "CPE 2301",
+      "BIO 2213"
+     ],
+     "suggested": [],
+     "head": "15 / 16 units"
+    },
+    {
+     "label": "Fall 2028",
+     "courses": [
+      "EE 2211",
+      "MATH 2263",
+      "MATH 2341",
+      "EE 2241"
+     ],
+     "suggested": [],
+     "head": "11 / 16 units"
+    },
+    {
+     "label": "Spring 2029",
+     "courses": [
+      "EE 2328",
+      "EE 3306",
+      "EE 2212",
+      "EE 3335",
+      "EE 3306L",
+      "EE 3335L"
+     ],
+     "suggested": [],
+     "head": "15 / 16 units"
+    },
+    {
+     "label": "Fall 2029",
+     "courses": [
+      "EE 3302",
+      "EE 3302L",
+      "EE 3308",
+      "EE 3329",
+      "STAT 3310",
+      "EE 3308L"
+     ],
+     "suggested": [],
+     "head": "15 / 16 units"
+    },
+    {
+     "label": "Spring 2030",
+     "courses": [
+      "EE 4314",
+      "EE 3255",
+      "EE 3255L",
+      "EE 4314L"
+     ],
+     "suggested": [],
+     "head": "8 / 16 units"
+    },
+    {
+     "label": "Fall 2030",
+     "courses": [
+      "EE 4461",
+      "EE 4463",
+      "EE 4459"
+     ],
+     "suggested": [],
+     "head": "3 / 16 units"
+    },
+    {
+     "label": "Spring 2031",
+     "courses": [
+      "EE 4462",
+      "EE 4464"
+     ],
+     "suggested": [],
+     "head": "2 / 16 units"
+    }
+   ],
+   "unscheduled": []
+  },
+  {
+   "id": "me-freshman",
+   "steps": [
+    {
+     "major": "ME",
+     "concentration": null,
+     "courses": [],
+     "standing": "freshman",
+     "start": "SP 2027",
+     "fillElectives": false
+    },
+    {
+     "major": "ME",
+     "concentration": null,
+     "courses": [],
+     "standing": "freshman",
+     "start": "F 2027",
+     "fillElectives": false
+    }
+   ],
+   "major": "ME",
+   "concentration": null,
+   "courses": [],
+   "standing": "freshman",
+   "start": "F 2027",
+   "fill": false,
+   "rule": {
+    "ME-g14": "BIO 1111",
+    "ME-g18": "IME 1141"
+   },
+   "terms": [
+    {
+     "label": "Fall 2027",
+     "courses": [
+      "MATH 1261",
+      "PHYS 1141",
+      "CHEM 1120",
+      "ME 1148",
+      "IME 1143"
+     ],
+     "suggested": [],
+     "head": "16 / 16 units"
+    },
+    {
+     "label": "Spring 2028",
+     "courses": [
+      "MATH 1262",
+      "MATE 1220",
+      "ME 2240",
+      "ME 2248",
+      "PHYS 1143",
+      "BIO 1111",
+      "ME 1125"
+     ],
+     "suggested": [],
+     "head": "16 / 16 units"
+    },
+    {
+     "label": "Fall 2028",
+     "courses": [
+      "ENGR 2211",
+      "MATH 2341",
+      "MATH 2263",
+      "EE 2115",
+      "EE 2115L",
+      "IME 1141"
+     ],
+     "suggested": [],
+     "head": "16 / 16 units"
+    },
+    {
+     "label": "Spring 2029",
+     "courses": [
+      "ME 2212",
+      "ME 3328",
+      "ME 3302",
+      "ME 3236",
+      "MATE 1215"
+     ],
+     "suggested": [],
+     "head": "14 / 16 units"
+    },
+    {
+     "label": "Fall 2029",
+     "courses": [
+      "ME 3329",
+      "ME 3234",
+      "ME 3341",
+      "ME 3317",
+      "ME 3342"
+     ],
+     "suggested": [],
+     "head": "14 / 16 units"
+    },
+    {
+     "label": "Spring 2030",
+     "courses": [
+      "ME 3343",
+      "ME 4417"
+     ],
+     "suggested": [],
+     "head": "7 / 16 units"
+    },
+    {
+     "label": "Fall 2030",
+     "courses": [
+      "ME 4460",
+      "ME 4440"
+     ],
+     "suggested": [],
+     "head": "5 / 16 units"
+    },
+    {
+     "label": "Spring 2031",
+     "courses": [
+      "ME 4461"
+     ],
+     "suggested": [],
+     "head": "2 / 16 units"
+    }
+   ],
+   "unscheduled": []
+  }
+ ]
+}

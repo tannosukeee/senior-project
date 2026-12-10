@@ -1,0 +1,462 @@
+{
+ "file": "data/raw/flowcharts/2026-28/4-Year/EE/ee-power.png",
+ "source": "example flowchart published by Cal Poly College of Engineering Student Services (2026-2028 semester catalog)",
+ "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+ "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+ "title": "ELECTRICAL ENGINEERING",
+ "label": "Power",
+ "kind": "4-year",
+ "length": "4-Year Semester",
+ "catalog": "2026-2028 Semester Catalog",
+ "total_units": "128",
+ "major": "EE",
+ "concentration": null,
+ "maps": false,
+ "terms": [
+  {
+   "year": 1,
+   "season": "F",
+   "units": 16,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "EE 1111",
+      "EE 1111L"
+     ],
+     "units": [
+      1,
+      1
+     ],
+     "label": "Intro to Electrical Engineering"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "MATH 1261"
+     ],
+     "units": 4,
+     "label": "Calculus I",
+     "ge": "GE 2",
+     "mark": "*"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "PHYS 1141"
+     ],
+     "units": 4,
+     "label": "General Physics I",
+     "ge": "GE 5A & 5C"
+    },
+    {
+     "type": "ge",
+     "area": "1A",
+     "units": 3,
+     "label": "Written Communication",
+     "mark": "*"
+    },
+    {
+     "type": "ge",
+     "area": "6",
+     "units": 3,
+     "label": "Ethnic Studies",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 1,
+   "season": "SP",
+   "units": 15,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "CSC 1001",
+      "CSC 1001L"
+     ],
+     "units": [
+      3,
+      1
+     ],
+     "label": "Fundamentals of Computer Science"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "MATH 1262"
+     ],
+     "units": 4,
+     "label": "Calculus II"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "PHYS 1143"
+     ],
+     "units": 4,
+     "label": "General Physics II"
+    },
+    {
+     "type": "ge",
+     "area": "1B",
+     "units": 3,
+     "label": "Critical Thinking",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 2,
+   "season": "F",
+   "units": 18,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "EE 2211",
+      "EE 2241"
+     ],
+     "units": [
+      3,
+      1
+     ],
+     "label": "Electric Circuit Analysis I"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CPE 2300"
+     ],
+     "units": 3,
+     "label": "Intro to Computer Systems"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CPE 2301"
+     ],
+     "units": 1,
+     "label": "Intro to HDL and Digital Design"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "BIO 2213"
+     ],
+     "units": 3,
+     "label": "Life Science for Engineers",
+     "ge": "GE 5B"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "MATH 2341"
+     ],
+     "units": 4,
+     "label": "Linear Analysis"
+    },
+    {
+     "type": "ge",
+     "area": "1C",
+     "units": 3,
+     "label": "Oral Communication",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 2,
+   "season": "SP",
+   "units": 16,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "EE 2212"
+     ],
+     "units": 3,
+     "label": "Electric Circuit Analysis II"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "EE 2328"
+     ],
+     "units": 4,
+     "label": "Signals and Systems"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "MATH 2263"
+     ],
+     "units": 3,
+     "label": "Calculus III"
+    },
+    {
+     "type": "ge",
+     "area": "3B",
+     "units": 3,
+     "label": "Humanities: Literature, Philosophy, and Languages other than English",
+     "mark": "*"
+    },
+    {
+     "type": "ge",
+     "area": "4A",
+     "units": 3,
+     "label": "American Institutions",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 3,
+   "season": "F",
+   "units": 18,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "EE 3306",
+      "EE 3306L"
+     ],
+     "units": [
+      3,
+      1
+     ],
+     "label": "Electronics I"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "EE 3302",
+      "EE 3302L"
+     ],
+     "units": [
+      3,
+      1
+     ],
+     "label": "Classical Control Systems"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "EE 3335",
+      "EE 3335L"
+     ],
+     "units": [
+      3,
+      1
+     ],
+     "label": "EM Fields & Transmission"
+    },
+    {
+     "type": "ge",
+     "area": "4B",
+     "units": 3,
+     "label": "Social and Behavioral Science",
+     "mark": "*"
+    },
+    {
+     "type": "ge",
+     "area": "3A",
+     "units": 3,
+     "label": "Arts",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 3,
+   "season": "SP",
+   "units": 18,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "EE 3308",
+      "EE 3308L"
+     ],
+     "units": [
+      3,
+      1
+     ],
+     "label": "Electronics II"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "EE 3329"
+     ],
+     "units": 4,
+     "label": "Cyber-Physical Systems"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "EE 3255",
+      "EE 3255L"
+     ],
+     "units": [
+      3,
+      1
+     ],
+     "label": "Electrical Machines & Power Systems"
+    },
+    {
+     "type": "ge",
+     "area": "UD 4",
+     "units": 3,
+     "label": "Upper-Division Area 4: Social & Behavioral Sciences",
+     "mark": "*"
+    },
+    {
+     "type": "ge",
+     "area": "UD 3",
+     "units": 3,
+     "label": "Upper-Division Area 3: Arts & Humanities",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 4,
+   "season": "F",
+   "units": 13,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "EE 4461"
+     ],
+     "units": 1,
+     "label": "Senior Project I",
+     "mark": "*"
+    },
+    {
+     "type": "senior_project_choice",
+     "options": [
+      [
+       "EE 4463"
+      ],
+      [
+       "EE 4465"
+      ]
+     ],
+     "units": 1,
+     "label": "Senior Project Lab I",
+     "mark": "*"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "EE 4459"
+     ],
+     "units": 1,
+     "label": "EE Fundamentals of Engineering Exam"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "EE 4314",
+      "EE 4314L"
+     ],
+     "units": [
+      3,
+      1
+     ],
+     "label": "Communication Systems"
+    },
+    {
+     "type": "choice",
+     "options": [
+      [
+       "EE 4406"
+      ],
+      [
+       "EE 4410"
+      ]
+     ],
+     "units": 3,
+     "label": "EE 4406 -or- EE 4410",
+     "kind": "concentration",
+     "mark": "*"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "STAT 3310"
+     ],
+     "units": 3,
+     "label": "Probability & Random Processes for Engineers",
+     "ge": "GE UD 2/5",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 4,
+   "season": "SP",
+   "units": 14,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "EE 4462"
+     ],
+     "units": 1,
+     "label": "Senior Project II",
+     "mark": "*"
+    },
+    {
+     "type": "senior_project_choice",
+     "options": [
+      [
+       "EE 4464"
+      ],
+      [
+       "EE 4466"
+      ]
+     ],
+     "units": 1,
+     "label": "Senior Project Lab II",
+     "mark": "*"
+    },
+    {
+     "type": "elective",
+     "label": "EE Technical Elective",
+     "units": 3,
+     "kind": "concentration",
+     "mark": "*"
+    },
+    {
+     "type": "elective",
+     "label": "EE Technical Elective",
+     "units": 3,
+     "kind": "concentration",
+     "mark": "*"
+    },
+    {
+     "type": "elective",
+     "label": "EE Technical Elective",
+     "units": "2-3",
+     "kind": "concentration",
+     "mark": "*"
+    },
+    {
+     "type": "elective",
+     "label": "EE Tech Elective -or- Lower-Division Elective",
+     "units": "3-4",
+     "kind": "concentration",
+     "mark": "*"
+    }
+   ]
+  }
+ ],
+ "footnotes": [
+  "*Refer to current catalog for course requirements"
+ ],
+ "unit_mismatch": []
+}

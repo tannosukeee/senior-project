@@ -1,0 +1,464 @@
+{
+ "file": "data/raw/flowcharts/2026-28/4-Year/ME/me-sustainable.png",
+ "source": "example flowchart published by Cal Poly College of Engineering Student Services (2026-2028 semester catalog)",
+ "heading": "THIS IS AN UNOFFICIAL EXAMPLE",
+ "note": "Please Note: This flowchart is an example and not a template of your individualized plan. You will need to consult the Catalog and Degree Progress Report for detailed information about what you need to graduate. Engineering Student Services is available for assistance in this process.",
+ "title": "MECHANICAL ENGINEERING",
+ "label": "Sustainable Technology for the Built Environment (HVAC&R) Concentration",
+ "kind": "4-year",
+ "length": "4-Year Semester",
+ "catalog": "2026-2028 Semester Catalog",
+ "total_units": "129",
+ "major": "ME",
+ "concentration": "sustainable-technology-for-the-built-environment-hvac-r",
+ "maps": true,
+ "terms": [
+  {
+   "year": 1,
+   "season": "F",
+   "units": 16,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "ME 1125"
+     ],
+     "units": 1,
+     "label": "Introduction to Mechanical Engineering"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "ME 1148"
+     ],
+     "units": 2,
+     "label": "Engineering Design Communication"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "IME 1143"
+     ],
+     "units": 2,
+     "label": "Introduction to Design and Manufacturing"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "MATH 1261"
+     ],
+     "units": 4,
+     "label": "Calculus I",
+     "ge": "GE 2"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "CHEM 1120"
+     ],
+     "units": 4,
+     "label": "Fundamentals of Chemical Structure and Properties",
+     "ge": "GE 5A & 5C"
+    },
+    {
+     "type": "ge",
+     "area": "1A",
+     "units": 3,
+     "label": "Written Communication",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 1,
+   "season": "SP",
+   "units": 16,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "ME 2248"
+     ],
+     "units": 1,
+     "label": "Design Using Solid Modeling"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "MATH 1262"
+     ],
+     "units": 4,
+     "label": "Calculus II"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "PHYS 1141"
+     ],
+     "units": 4,
+     "label": "General Physics I"
+    },
+    {
+     "type": "ge",
+     "area": "1B",
+     "units": 3,
+     "label": "Critical Thinking",
+     "mark": "*"
+    },
+    {
+     "type": "ge",
+     "area": "1C",
+     "units": 3,
+     "label": "Oral Communication",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 2,
+   "season": "F",
+   "units": 16,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "ME 2240"
+     ],
+     "units": 1,
+     "label": "Applied Programming for Mechanical Engineering"
+    },
+    {
+     "type": "choice",
+     "options": [
+      [
+       "IME 1141"
+      ],
+      [
+       "IME 1142"
+      ],
+      [
+       "IME 1149"
+      ]
+     ],
+     "units": 1,
+     "label": "Choose one"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "ENGR 2211"
+     ],
+     "units": 4,
+     "label": "Introduction to Mechanics"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "MATH 2263"
+     ],
+     "units": 3,
+     "label": "Calculus III"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "PHYS 1143"
+     ],
+     "units": 4,
+     "label": "General Physics II"
+    },
+    {
+     "type": "ge",
+     "area": "4B",
+     "units": 3,
+     "label": "Social and Behavioral Science",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 2,
+   "season": "SP",
+   "units": 16,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "ME 2212"
+     ],
+     "units": 3,
+     "label": "Engineering Dynamics"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "ME 3236"
+     ],
+     "units": 3,
+     "label": "Engineering Measurement and Data Analysis",
+     "ge": "GE UD 2/5",
+     "mark": "*"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "MATE 1220",
+      "MATE 1215"
+     ],
+     "units": [
+      2,
+      1
+     ],
+     "label": "Principles of Materials Engineering Lecture for Non-Majors & Laboratory"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "MATH 2341"
+     ],
+     "units": 4,
+     "label": "Linear Analysis"
+    },
+    {
+     "type": "ge",
+     "area": "4A",
+     "units": 3,
+     "label": "American Institutions",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 3,
+   "season": "F",
+   "units": 17,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "ME 3302"
+     ],
+     "units": 3,
+     "label": "Thermodynamics"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "ME 3328"
+     ],
+     "units": 4,
+     "label": "Design for Strength and Stiffness"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "ME 3341",
+      "ME 3342"
+     ],
+     "units": [
+      3,
+      1
+     ],
+     "label": "Fluid Mechanics"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "ME 3234"
+     ],
+     "units": 3,
+     "label": "Design Thinking and Creativity",
+     "ge": "GE UD 4"
+    },
+    {
+     "type": "ge",
+     "area": "3A",
+     "units": 3,
+     "label": "Arts",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 3,
+   "season": "SP",
+   "units": 17,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "ME 3343"
+     ],
+     "units": 4,
+     "label": "Heat Transfer"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "ME 3329"
+     ],
+     "units": 3,
+     "label": "Mechanical Systems Design"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "ME 3355"
+     ],
+     "units": 3,
+     "label": "Introduction to Sustainable Energy Usage in Buildings",
+     "kind": "concentration"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "EE 2115",
+      "EE 2115L"
+     ],
+     "units": [
+      3,
+      1
+     ],
+     "label": "Circuits & Electronics for Non-Majors"
+    },
+    {
+     "type": "ge",
+     "area": "3B",
+     "units": 3,
+     "label": "Humanities: Literature, Philosophy, and Languages other than English",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 4,
+   "season": "F",
+   "units": 15,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "ME 4465"
+     ],
+     "units": 2,
+     "label": "HVAC&R Senior Project I",
+     "kind": "concentration"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "ME 4457"
+     ],
+     "units": 3,
+     "label": "Environmentally Efficient & Sustainable Refrigeration Systems",
+     "kind": "concentration"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "ME 3317"
+     ],
+     "units": 4,
+     "label": "Vibrations and System Modeling",
+     "kind": "concentration"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "ME 4456"
+     ],
+     "units": 3,
+     "label": "HVAC&R Air and Water Distribution for Sustainable Building Environments",
+     "kind": "concentration"
+    },
+    {
+     "type": "choice",
+     "options": [
+      [
+       "BIO 1111"
+      ],
+      [
+       "BIO 2213"
+      ],
+      [
+       "BIO 2215"
+      ],
+      [
+       "BIO 2217"
+      ]
+     ],
+     "units": 3,
+     "label": "Choose One",
+     "ge": "GE 5B",
+     "mark": "*"
+    }
+   ]
+  },
+  {
+   "year": 4,
+   "season": "SP",
+   "units": 17,
+   "slots": [
+    {
+     "type": "course",
+     "codes": [
+      "ME 4440"
+     ],
+     "units": 3,
+     "label": "Thermal System Design"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "ME 4466"
+     ],
+     "units": 2,
+     "label": "HVAC&R Senior Project II",
+     "kind": "concentration"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "ME 4455"
+     ],
+     "units": 3,
+     "label": "Building Energy",
+     "kind": "concentration"
+    },
+    {
+     "type": "course",
+     "codes": [
+      "ME 4417"
+     ],
+     "units": 3,
+     "label": "Mechanical Controls and Implementations",
+     "kind": "concentration"
+    },
+    {
+     "type": "ge",
+     "area": "UD 3",
+     "units": 3,
+     "label": "Upper-Division Area 3: Arts & Humanities",
+     "mark": "*"
+    },
+    {
+     "type": "ge",
+     "area": "6",
+     "units": 3,
+     "label": "Ethnic Studies",
+     "mark": "*"
+    }
+   ]
+  }
+ ],
+ "footnotes": [
+  "*Refer to current catalog for course requirements",
+  "^ Double counting opportunity. Free electives may be needed to meet unit total."
+ ],
+ "unit_mismatch": [
+  "Y1 SP: slots 15-15, chart says 16"
+ ],
+ "unit_mismatch_review": [
+  "(a) chart's own arithmetic: re-read on a zoomed crop 2026-12-07; the boxes as printed are transcribed correctly"
+ ]
+}

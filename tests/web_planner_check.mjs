@@ -4,6 +4,7 @@
 //            moves on a term, settleChoices stores the rule's choice) and the choice of every open group
 //            each term, for STAT and CS;
 //   cases:   single checks of the sticky rule, the elective flag and the one-group-per-course rule;
+//   picks:   adding a completed course keeps the stored picks, removing one clears them (removeCourse, resetPicks);
 //   concentrations: the groups the planner loads for each concentration of CS, CPE and ME, and by default.
 //   node tests/web_planner_check.mjs
 import fs from "node:fs";
@@ -20,6 +21,17 @@ const planner = scripts.find(s => /\bfunction buildPlan\(/.test(s));
 const pure = planner.slice(0, planner.search(/\bfunction planOpts\(/));
 const majorBlock = scripts.find(s => /window\.MAJOR\s*=/.test(s) && /window\.REQUIREMENTS\s*=/.test(s));
 
+// resetPicks and removeCourse sit with the page's event handlers, after planOpts: taken by name.
+const grab = name => {
+    const i = planner.search(new RegExp(`\\bfunction ${name}\\(`));
+    if (i < 0) throw new Error("no function " + name);
+    let d = 0;
+    for (let k = planner.indexOf("{", i); k < planner.length; k++) {
+        if (planner[k] === "{") d++;
+        else if (planner[k] === "}" && --d === 0) return planner.slice(i, k + 1);
+    }
+};
+
 function load(major, concentration) {
     const acct = JSON.stringify({ active: "x", accounts: { x: { me: concentration ? { major, concentration } : { major } } } });
     const ctx = { console, localStorage: { getItem: () => acct, setItem() { } } };
@@ -27,8 +39,8 @@ function load(major, concentration) {
     vm.createContext(ctx);
     for (const f of DATA) vm.runInContext(fs.readFileSync(path.join(WEB, f), "utf8"), ctx, { filename: f });
     vm.runInContext(majorBlock, ctx);
-    vm.runInContext(pure + `
-;globalThis.__p = { buildPlan, ruleOption, chosenOption, settleChoices, usableOptions, groupDone, isElective, termSequence,
+    vm.runInContext(pure + grab("resetPicks") + grab("removeCourse") + `
+;globalThis.__p = { buildPlan, resetPicks, removeCourse, ruleOption, chosenOption, settleChoices, usableOptions, groupDone, isElective, termSequence,
     finishOfOption, passTerm, byId, SWITCH_TERMS, isBridge, statusOf, scheduleSet, groupName, plannedCourses, usedCourses, REQUIREMENTS, LEVELS,
     forMajor, requiredMajor, withCoreqs, MAJOR_NAME, bundles,
     get CONCENTRATION() { return CONCENTRATION; }, set me(v) { me = v; }, get me() { return me; } };`, ctx);
@@ -124,6 +136,21 @@ const out = { replan: { STAT: replan("STAT", "F 2027"), CS: replan("CS", "F 2027
     out.bridge.done_group = P.groupDone(g2);
     out.bridge.done_2263_status = P.statusOf("MATH 2263");
     out.bridge.done_plan_has_1262 = P.scheduleSet().has("MATH 1262");
+}
+{   // Stored picks: a CPE sophomore with courses done; the refresh stores the rule's picks (settleChoices) and the
+    // student holds an own pick. Adding a course and refreshing keeps both; removing one clears both.
+    const P = load("CPE");
+    P.me = { courses: ["CSC 1001", "CSC 1001L", "CSC 2001", "CSC 2001L", "MATH 1261", "MATH 1262"], standing: "sophomore",
+             from: {}, major: "CPE", plan: { start: "SP 2027", cap: 16, summer: false, failed: [], choice: { "CPE-g27": "CPE 4460+CPE 4461" } } };
+    P.settleChoices(P.me.plan);
+    const before = { rule: { ...P.me.plan.rule }, choice: { ...P.me.plan.choice } };
+    P.me.courses.push("PHYS 1141");
+    P.settleChoices(P.me.plan);
+    const added = { rule: { ...P.me.plan.rule }, choice: P.me.plan.choice && { ...P.me.plan.choice } };
+    P.removeCourse("MATH 1262");
+    const removed = { rule: P.me.plan.rule ?? null, choice: P.me.plan.choice ?? null, courses: [...P.me.courses] };
+    P.settleChoices(P.me.plan);
+    out.picks = { before, added, removed, after_refresh: { rule: P.me.plan.rule } };
 }
 // Every major: a freshman's choice in every open choose-one group, for the comparison with the simulation.
 out.freshman = {};
