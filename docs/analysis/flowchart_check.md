@@ -17,8 +17,9 @@ So a difference between a chart and our plan is a difference from one example se
 ## Transcription check
 
 - In full: csc-general, csc-aiml, checked against the images by the author after a first pass by a second reader; no corrections.
-- Sampled: one term in each of the other 26 files, drawn with `random.Random(2026)` over the files in sorted path order. Result: not recorded yet.
-- Coverage: 42 of 201 terms checked by hand; the rest is unchecked transcription. `tests/test_flowchart_check.py` pins the checked terms.
+- Sampled: one term in each of the other 26 files, drawn with `random.Random(2026)` over the files in sorted path order. Result: checked against the images by the author after a first pass by a second reader; no corrections.
+- Also in full: ee-power (every term, including its sampled one), checked against the images by the second reader and confirmed by the author.
+- Coverage: 49 of 201 terms checked by hand; the rest is unchecked transcription. `tests/test_flowchart_check.py` pins the checked terms.
 
 ## Settings
 

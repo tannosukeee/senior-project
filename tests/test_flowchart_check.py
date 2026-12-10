@@ -3,8 +3,9 @@ by Cal Poly College of Engineering Student Services (2026-2028 semester catalog)
 hand, and the comparison outputs.
 
 PINS holds every term checked against the images: csc-general and csc-aiml in full (checked by the author after a
-first pass by a second reader, no corrections) and one term per other file, drawn with random.Random(2026) over the
-files in sorted path order. Each term: the units printed under it, then each box as "type: codes (units) [GE tag]".
+first pass by a second reader, no corrections), one term per other file, drawn with random.Random(2026) over the
+files in sorted path order (checked the same way, no corrections), and ee-power in full (checked by the second
+reader and confirmed by the author). Each term: the units printed under it, then each box as "type: codes (units) [GE tag]".
 A change to a pinned term must come with a new check against the image.
 """
 import json
@@ -244,6 +245,63 @@ PINS = {
         'course: PHYS 1143 (4)',
         'ge: 1B (3)',
     ],
+    '4-Year/EE/ee-power.json Y1 F': [
+        '16',
+        'course: EE 1111 & EE 1111L (1+1)',
+        'course: MATH 1261 (4) [GE 2]',
+        'course: PHYS 1141 (4) [GE 5A & 5C]',
+        'ge: 1A (3)',
+        'ge: 6 (3)',
+    ],
+    '4-Year/EE/ee-power.json Y1 SP': [
+        '15',
+        'course: CSC 1001 & CSC 1001L (3+1)',
+        'course: MATH 1262 (4)',
+        'course: PHYS 1143 (4)',
+        'ge: 1B (3)',
+    ],
+    '4-Year/EE/ee-power.json Y2 F': [
+        '18',
+        'course: EE 2211 & EE 2241 (3+1)',
+        'course: CPE 2300 (3)',
+        'course: CPE 2301 (1)',
+        'course: BIO 2213 (3) [GE 5B]',
+        'course: MATH 2341 (4)',
+        'ge: 1C (3)',
+    ],
+    '4-Year/EE/ee-power.json Y2 SP': [
+        '16',
+        'course: EE 2212 (3)',
+        'course: EE 2328 (4)',
+        'course: MATH 2263 (3)',
+        'ge: 3B (3)',
+        'ge: 4A (3)',
+    ],
+    '4-Year/EE/ee-power.json Y3 F': [
+        '18',
+        'course: EE 3306 & EE 3306L (3+1)',
+        'course: EE 3302 & EE 3302L (3+1)',
+        'course: EE 3335 & EE 3335L (3+1)',
+        'ge: 4B (3)',
+        'ge: 3A (3)',
+    ],
+    '4-Year/EE/ee-power.json Y3 SP': [
+        '18',
+        'course: EE 3308 & EE 3308L (3+1)',
+        'course: EE 3329 (4)',
+        'course: EE 3255 & EE 3255L (3+1)',
+        'ge: UD 4 (3)',
+        'ge: UD 3 (3)',
+    ],
+    '4-Year/EE/ee-power.json Y4 F': [
+        '13',
+        'course: EE 4461 (1)',
+        'senior_project_choice: EE 4463 / EE 4465 (1)',
+        'course: EE 4459 (1)',
+        'course: EE 4314 & EE 4314L (3+1)',
+        'choice: EE 4406 / EE 4410 (3)',
+        'course: STAT 3310 (3) [GE UD 2/5]',
+    ],
     '4-Year/EE/ee-power.json Y4 SP': [
         '14',
         'course: EE 4462 (1)',
@@ -391,14 +449,14 @@ def test_sample_is_the_one_printed_for_the_check():
 
 def test_checked_terms_are_pinned():
     seen = set()
-    for f, idx in F.sampled_terms().items():
+    for f, idx in F.checked_terms().items():
         d = F.load(F.CHARTS / f)
         for i in idx:
             t = d["terms"][i]
             key = f"{f} Y{t['year']} {t['season']}"
             assert [str(t["units"])] + [slot(s) for s in t["slots"]] == PINS[key], key
             seen.add(key)
-    assert seen == set(PINS) and len(PINS) == 42
+    assert seen == set(PINS) and len(PINS) == 49
 
 
 def test_each_chart_carries_its_own_disclaimer():

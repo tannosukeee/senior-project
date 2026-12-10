@@ -618,7 +618,7 @@
       {
         "season": "F",
         "terms_left_min": 5,
-        "risk_now": 0.04,
+        "risk_now": 0.043,
         "load_units": 14,
         "items": [
           {
@@ -662,71 +662,63 @@
         "season": "F",
         "terms_left_min": 7,
         "risk_now": 0.04,
-        "load_units": 16,
+        "load_units": 15,
         "items": [
           {
             "course": "MATH 1261",
             "float": 2,
             "unlocks": 1,
-            "risk_take": 0.098,
-            "risk_skip": 0.096,
+            "risk_take": 0.105,
+            "risk_skip": 0.103,
             "sentence": "Take MATH 1261 next term: can wait two terms, unlocks one downstream course. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 1001",
             "float": 3,
             "unlocks": 10,
-            "risk_take": 0.098,
-            "risk_skip": 0.091,
+            "risk_take": 0.105,
+            "risk_skip": 0.119,
             "sentence": "Take CSC 1001 next term: can wait three terms, unlocks ten downstream courses. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "BIO 1111",
             "float": 6,
             "unlocks": 0,
-            "risk_take": 0.098,
-            "risk_skip": 0.091,
+            "risk_take": 0.105,
+            "risk_skip": 0.119,
             "sentence": "Take BIO 1111 next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "BIO 1112",
             "float": 6,
             "unlocks": 0,
-            "risk_take": 0.098,
-            "risk_skip": 0.105,
+            "risk_take": 0.105,
+            "risk_skip": 0.111,
             "sentence": "Take BIO 1112 next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 1000",
             "float": 6,
             "unlocks": 0,
-            "risk_take": 0.098,
-            "risk_skip": 0.105,
+            "risk_take": 0.105,
+            "risk_skip": 0.111,
             "sentence": "Take CSC 1000 next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 1001L",
             "float": 6,
             "unlocks": 0,
-            "risk_take": 0.098,
-            "risk_skip": 0.105,
+            "risk_take": 0.105,
+            "risk_skip": 0.119,
             "sentence": "Take CSC 1001L next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 1024",
             "float": 6,
             "unlocks": 0,
-            "risk_take": 0.098,
-            "risk_skip": 0.098,
+            "risk_take": 0.105,
+            "risk_skip": 0.104,
             "sentence": "Take CSC 1024 next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
-          },
-          {
-            "course": "CSC 2001L",
-            "float": 6,
-            "unlocks": 0,
-            "risk_take": 0.098,
-            "risk_skip": 0.105,
-            "sentence": "Take CSC 2001L next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
         "student": "the about page's sample student",
@@ -736,7 +728,7 @@
       {
         "season": "F",
         "terms_left_min": 7,
-        "risk_now": 0.21,
+        "risk_now": 0.223,
         "load_units": 15,
         "items": [
           {
@@ -781,50 +773,50 @@
       {
         "season": "F",
         "terms_left_min": 5,
-        "risk_now": 0.117,
+        "risk_now": 0.125,
         "load_units": 14,
         "items": [
           {
             "course": "MATH 2031",
             "float": 2,
             "unlocks": 3,
-            "risk_take": 0.116,
-            "risk_skip": 0.099,
+            "risk_take": 0.131,
+            "risk_skip": 0.112,
             "sentence": "Take MATH 2031 next term: can wait two terms, unlocks three downstream courses. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 3100",
             "float": 2,
             "unlocks": 2,
-            "risk_take": 0.116,
-            "risk_skip": 0.116,
+            "risk_take": 0.131,
+            "risk_skip": 0.131,
             "sentence": "Take CSC 3100 next term: can wait two terms, unlocks two downstream courses. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 2050",
             "float": 3,
             "unlocks": 1,
-            "risk_take": 0.116,
-            "risk_skip": 0.122,
+            "risk_take": 0.131,
+            "risk_skip": 0.137,
             "sentence": "Take CSC 2050 next term: can wait three terms, unlocks one downstream course. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 3001",
             "float": 3,
             "unlocks": 0,
-            "risk_take": 0.116,
-            "risk_skip": 0.116,
+            "risk_take": 0.131,
+            "risk_skip": 0.131,
             "sentence": "Take CSC 3001 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
         "student": "on track after two terms",
-        "done": 13,
+        "done": 12,
         "failed_course": null
       },
       {
         "season": "F",
         "terms_left_min": 7,
-        "risk_now": 0.293,
+        "risk_now": 0.316,
         "load_units": 15,
         "items": [
           {
@@ -869,111 +861,119 @@
       {
         "season": "F",
         "terms_left_min": 6,
-        "risk_now": 0.705,
+        "risk_now": 0.749,
         "load_units": 14,
         "items": [
+          {
+            "course": "EE 2211",
+            "float": 4,
+            "unlocks": 1,
+            "risk_take": 0.643,
+            "risk_skip": 0.715,
+            "sentence": "Take EE 2211 next term: can wait four terms, unlocks one downstream course. Putting it off raises the predicted chance of finishing late from 64% to 71%."
+          },
           {
             "course": "EE 2241",
             "float": 5,
             "unlocks": 0,
-            "risk_take": 0.591,
-            "risk_skip": 0.628,
-            "sentence": "Take EE 2241 next term: can wait five terms, nothing else depends on it. Putting it off raises the predicted chance of finishing late from 59% to 63%."
+            "risk_take": 0.643,
+            "risk_skip": 0.678,
+            "sentence": "Take EE 2241 next term: can wait five terms, nothing else depends on it. Putting it off raises the predicted chance of finishing late from 64% to 68%."
           },
           {
             "course": "CPE 3300",
             "float": 3,
             "unlocks": 0,
-            "risk_take": 0.591,
-            "risk_skip": 0.574,
+            "risk_take": 0.643,
+            "risk_skip": 0.628,
             "sentence": "Take CPE 3300 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 2050",
             "float": 4,
             "unlocks": 4,
-            "risk_take": 0.591,
-            "risk_skip": 0.475,
+            "risk_take": 0.643,
+            "risk_skip": 0.53,
             "sentence": "Take CSC 2050 next term: can wait four terms, unlocks four downstream courses. Putting it off one term does not change the predicted risk."
-          },
-          {
-            "course": "EE 2211",
-            "float": 4,
-            "unlocks": 1,
-            "risk_take": 0.591,
-            "risk_skip": 0.591,
-            "sentence": "Take EE 2211 next term: can wait four terms, unlocks one downstream course. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "BIO 1111",
             "float": 5,
             "unlocks": 0,
-            "risk_take": 0.591,
-            "risk_skip": 0.591,
+            "risk_take": 0.643,
+            "risk_skip": 0.643,
             "sentence": "Take BIO 1111 next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
         "student": "on track after two terms",
-        "done": 13,
+        "done": 12,
         "failed_course": null
       },
       {
         "season": "F",
         "terms_left_min": 8,
-        "risk_now": 0.998,
-        "load_units": 16,
+        "risk_now": 0.999,
+        "load_units": 15,
         "items": [
           {
             "course": "CPE 2300",
             "float": 4,
             "unlocks": 3,
-            "risk_take": 0.993,
-            "risk_skip": 0.993,
+            "risk_take": 0.995,
+            "risk_skip": 0.996,
             "sentence": "Take CPE 2300 next term: can wait four terms, unlocks three downstream courses. Putting it off one term does not change the predicted risk."
+          },
+          {
+            "course": "CPE 2301",
+            "float": 4,
+            "unlocks": 1,
+            "risk_take": 0.995,
+            "risk_skip": 0.996,
+            "sentence": "Take CPE 2301 next term: can wait four terms, unlocks one downstream course. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "CSC 2001",
             "float": 5,
             "unlocks": 5,
-            "risk_take": 0.993,
-            "risk_skip": 0.99,
+            "risk_take": 0.995,
+            "risk_skip": 0.994,
             "sentence": "Take CSC 2001 next term: can wait five terms, unlocks five downstream courses. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "EE 2211",
             "float": 6,
             "unlocks": 1,
-            "risk_take": 0.993,
-            "risk_skip": 0.993,
+            "risk_take": 0.995,
+            "risk_skip": 0.998,
             "sentence": "Take EE 2211 next term: can wait six terms, unlocks one downstream course. Putting it off one term does not change the predicted risk."
+          },
+          {
+            "course": "CSC 2001L",
+            "float": 7,
+            "unlocks": 0,
+            "risk_take": 0.995,
+            "risk_skip": 0.994,
+            "sentence": "Take CSC 2001L next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "EE 2241",
             "float": 7,
             "unlocks": 0,
-            "risk_take": 0.993,
-            "risk_skip": 0.994,
+            "risk_take": 0.995,
+            "risk_skip": 0.996,
             "sentence": "Take EE 2241 next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
-          },
-          {
-            "course": "MATH 1151",
-            "float": 7,
-            "unlocks": 0,
-            "risk_take": 0.993,
-            "risk_skip": 0.993,
-            "sentence": "Take MATH 1151 next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "STAT 3210",
             "float": 7,
             "unlocks": 0,
-            "risk_take": 0.993,
-            "risk_skip": 0.993,
+            "risk_take": 0.995,
+            "risk_skip": 0.995,
             "sentence": "Take STAT 3210 next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
         "student": "failed CSC 1001 in the first term and retook it",
-        "done": 12,
+        "done": 9,
         "failed_course": "CSC 1001"
       }
     ],
@@ -981,76 +981,44 @@
       {
         "season": "F",
         "terms_left_min": 6,
-        "risk_now": 0.835,
-        "load_units": 15,
+        "risk_now": 0.865,
+        "load_units": 11,
         "items": [
           {
             "course": "EE 2211",
             "float": 1,
             "unlocks": 5,
-            "risk_take": 0.741,
-            "risk_skip": 0.728,
-            "sentence": "Take EE 2211 next term: can wait one term, unlocks five downstream courses. Putting it off one term does not change the predicted risk."
+            "risk_take": 0.802,
+            "risk_skip": 0.889,
+            "sentence": "Take EE 2211 next term: can wait one term, unlocks five downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 80% to 89%."
           },
           {
             "course": "MATH 2263",
             "float": 3,
             "unlocks": 1,
-            "risk_take": 0.741,
-            "risk_skip": 0.688,
+            "risk_take": 0.802,
+            "risk_skip": 0.757,
             "sentence": "Take MATH 2263 next term: can wait three terms, unlocks one downstream course. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "MATH 2341",
             "float": 3,
             "unlocks": 0,
-            "risk_take": 0.741,
-            "risk_skip": 0.66,
+            "risk_take": 0.802,
+            "risk_skip": 0.733,
             "sentence": "Take MATH 2341 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "EE 2241",
             "float": 4,
             "unlocks": 0,
-            "risk_take": 0.741,
-            "risk_skip": 0.74,
+            "risk_take": 0.802,
+            "risk_skip": 0.801,
             "sentence": "Take EE 2241 next term: can wait four terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
-          },
-          {
-            "course": "EE 3255L",
-            "float": 5,
-            "unlocks": 0,
-            "risk_take": 0.741,
-            "risk_skip": 0.74,
-            "sentence": "Take EE 3255L next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
-          },
-          {
-            "course": "EE 3302L",
-            "float": 5,
-            "unlocks": 0,
-            "risk_take": 0.741,
-            "risk_skip": 0.74,
-            "sentence": "Take EE 3302L next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
-          },
-          {
-            "course": "EE 3335L",
-            "float": 5,
-            "unlocks": 0,
-            "risk_take": 0.741,
-            "risk_skip": 0.74,
-            "sentence": "Take EE 3335L next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
-          },
-          {
-            "course": "EE 4314L",
-            "float": 5,
-            "unlocks": 0,
-            "risk_take": 0.741,
-            "risk_skip": 0.74,
-            "sentence": "Take EE 4314L next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
         "student": "on track after two terms",
-        "done": 14,
+        "done": 11,
         "failed_course": null
       },
       {
@@ -1064,44 +1032,20 @@
             "float": 2,
             "unlocks": 15,
             "risk_take": 0.999,
-            "risk_skip": 0.998,
+            "risk_skip": 0.999,
             "sentence": "Take MATH 1262 next term: can wait two terms, unlocks 15 downstream courses. Putting it off one term does not change the predicted risk."
           },
           {
-            "course": "EE 3255L",
-            "float": 7,
-            "unlocks": 0,
+            "course": "PHYS 1143",
+            "float": 2,
+            "unlocks": 7,
             "risk_take": 0.999,
             "risk_skip": 0.999,
-            "sentence": "Take EE 3255L next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
-          },
-          {
-            "course": "EE 3302L",
-            "float": 7,
-            "unlocks": 0,
-            "risk_take": 0.999,
-            "risk_skip": 0.999,
-            "sentence": "Take EE 3302L next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
-          },
-          {
-            "course": "EE 3335L",
-            "float": 7,
-            "unlocks": 0,
-            "risk_take": 0.999,
-            "risk_skip": 0.999,
-            "sentence": "Take EE 3335L next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
-          },
-          {
-            "course": "EE 4314L",
-            "float": 7,
-            "unlocks": 0,
-            "risk_take": 0.999,
-            "risk_skip": 0.999,
-            "sentence": "Take EE 4314L next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
+            "sentence": "Take PHYS 1143 next term: can wait two terms, unlocks seven downstream courses. Putting it off one term does not change the predicted risk."
           }
         ],
         "student": "failed MATH 1261 in the first term and retook it",
-        "done": 13,
+        "done": 9,
         "failed_course": "MATH 1261"
       }
     ],
@@ -1109,60 +1053,60 @@
       {
         "season": "F",
         "terms_left_min": 6,
-        "risk_now": 0.806,
+        "risk_now": 0.795,
         "load_units": 16,
         "items": [
           {
             "course": "ENGR 2211",
             "float": 1,
             "unlocks": 3,
-            "risk_take": 0.729,
-            "risk_skip": 0.789,
-            "sentence": "Take ENGR 2211 next term: can wait one term, unlocks three downstream courses. Putting it off raises the predicted chance of finishing late from 73% to 79%."
-          },
-          {
-            "course": "MATH 2263",
-            "float": 2,
-            "unlocks": 4,
-            "risk_take": 0.729,
-            "risk_skip": 0.76,
-            "sentence": "Take MATH 2263 next term: can wait two terms, unlocks four downstream courses. Putting it off raises the predicted chance of finishing late from 73% to 76%."
-          },
-          {
-            "course": "EE 2115",
-            "float": 3,
-            "unlocks": 0,
-            "risk_take": 0.729,
-            "risk_skip": 0.76,
-            "sentence": "Take EE 2115 next term: can wait three terms, nothing else depends on it. Putting it off raises the predicted chance of finishing late from 73% to 76%."
+            "risk_take": 0.738,
+            "risk_skip": 0.769,
+            "sentence": "Take ENGR 2211 next term: can wait one term, unlocks three downstream courses. Putting it off raises the predicted chance of finishing late from 74% to 77%."
           },
           {
             "course": "MATH 2341",
             "float": 2,
             "unlocks": 5,
-            "risk_take": 0.729,
-            "risk_skip": 0.729,
+            "risk_take": 0.738,
+            "risk_skip": 0.705,
             "sentence": "Take MATH 2341 next term: can wait two terms, unlocks five downstream courses. Putting it off one term does not change the predicted risk."
           },
           {
-            "course": "ME 3342",
-            "float": 4,
-            "unlocks": 1,
-            "risk_take": 0.729,
-            "risk_skip": 0.705,
-            "sentence": "Take ME 3342 next term: can wait four terms, unlocks one downstream course. Putting it off one term does not change the predicted risk."
+            "course": "MATH 2263",
+            "float": 2,
+            "unlocks": 4,
+            "risk_take": 0.738,
+            "risk_skip": 0.738,
+            "sentence": "Take MATH 2263 next term: can wait two terms, unlocks four downstream courses. Putting it off one term does not change the predicted risk."
+          },
+          {
+            "course": "EE 2115",
+            "float": 3,
+            "unlocks": 0,
+            "risk_take": 0.738,
+            "risk_skip": 0.738,
+            "sentence": "Take EE 2115 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
+          },
+          {
+            "course": "EE 2115L",
+            "float": 3,
+            "unlocks": 0,
+            "risk_take": 0.738,
+            "risk_skip": 0.738,
+            "sentence": "Take EE 2115L next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "MATE 1215",
             "float": 5,
             "unlocks": 0,
-            "risk_take": 0.729,
-            "risk_skip": 0.729,
+            "risk_take": 0.738,
+            "risk_skip": 0.738,
             "sentence": "Take MATE 1215 next term: can wait five terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
         "student": "on track after two terms",
-        "done": 13,
+        "done": 12,
         "failed_course": null
       },
       {
@@ -1175,7 +1119,7 @@
             "course": "MATH 1262",
             "float": 2,
             "unlocks": 13,
-            "risk_take": 0.998,
+            "risk_take": 0.999,
             "risk_skip": 0.998,
             "sentence": "Take MATH 1262 next term: can wait two terms, unlocks 13 downstream courses. Putting it off one term does not change the predicted risk."
           },
@@ -1183,21 +1127,21 @@
             "course": "ME 3236",
             "float": 5,
             "unlocks": 3,
-            "risk_take": 0.998,
-            "risk_skip": 0.997,
+            "risk_take": 0.999,
+            "risk_skip": 0.998,
             "sentence": "Take ME 3236 next term: can wait five terms, unlocks three downstream courses. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "PHYS 1143",
             "float": 7,
             "unlocks": 0,
-            "risk_take": 0.998,
-            "risk_skip": 0.997,
+            "risk_take": 0.999,
+            "risk_skip": 0.998,
             "sentence": "Take PHYS 1143 next term: can wait seven terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
         "student": "failed MATH 1261 in the first term and retook it",
-        "done": 13,
+        "done": 12,
         "failed_course": "MATH 1261"
       }
     ],
@@ -1205,7 +1149,7 @@
       {
         "season": "F",
         "terms_left_min": 4,
-        "risk_now": 0.022,
+        "risk_now": 0.023,
         "load_units": 13,
         "items": [
           {
@@ -1256,7 +1200,7 @@
       {
         "season": "F",
         "terms_left_min": 5,
-        "risk_now": 0.186,
+        "risk_now": 0.195,
         "load_units": 7,
         "items": [
           {
@@ -1285,66 +1229,66 @@
       {
         "season": "F",
         "terms_left_min": 2,
-        "risk_now": 0.005,
+        "risk_now": 0.006,
         "load_units": 16,
         "items": [
           {
             "course": "STAT 4610",
             "float": 0,
             "unlocks": 1,
-            "risk_take": 0.004,
-            "risk_skip": 0.006,
+            "risk_take": 0.007,
+            "risk_skip": 0.007,
             "sentence": "Take STAT 4610 next term: zero float, unlocks one downstream course. The predicted risk is low either way, but any delay here delays graduation."
+          },
+          {
+            "course": "STAT 1510",
+            "float": 1,
+            "unlocks": 0,
+            "risk_take": 0.007,
+            "risk_skip": 0.004,
+            "sentence": "Take STAT 1510 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "STAT 3530",
             "float": 1,
             "unlocks": 0,
-            "risk_take": 0.004,
-            "risk_skip": 0.004,
+            "risk_take": 0.007,
+            "risk_skip": 0.007,
             "sentence": "Take STAT 3530 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
-            "course": "STAT 3540",
+            "course": "STAT 3800",
             "float": 1,
             "unlocks": 0,
-            "risk_take": 0.004,
+            "risk_take": 0.007,
             "risk_skip": 0.004,
-            "sentence": "Take STAT 3540 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
-          },
-          {
-            "course": "STAT 4460",
-            "float": 1,
-            "unlocks": 0,
-            "risk_take": 0.004,
-            "risk_skip": 0.007,
-            "sentence": "Take STAT 4460 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
+            "sentence": "Take STAT 3800 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "STAT 4770",
             "float": 1,
             "unlocks": 0,
-            "risk_take": 0.004,
+            "risk_take": 0.007,
             "risk_skip": 0.004,
             "sentence": "Take STAT 4770 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
         "student": "on track after two terms",
-        "done": 10,
+        "done": 9,
         "failed_course": null
       },
       {
         "season": "F",
         "terms_left_min": 2,
-        "risk_now": 0.009,
-        "load_units": 16,
+        "risk_now": 0.01,
+        "load_units": 15,
         "items": [
           {
             "course": "STAT 4610",
             "float": 0,
             "unlocks": 1,
             "risk_take": 0.005,
-            "risk_skip": 0.008,
+            "risk_skip": 0.009,
             "sentence": "Take STAT 4610 next term: zero float, unlocks one downstream course. The predicted risk is low either way, but any delay here delays graduation."
           },
           {
@@ -1352,24 +1296,24 @@
             "float": 0,
             "unlocks": 0,
             "risk_take": 0.005,
-            "risk_skip": 0.006,
+            "risk_skip": 0.007,
             "sentence": "Take MATH 1151 next term: zero float, nothing else depends on it. The predicted risk is low either way, but any delay here delays graduation."
+          },
+          {
+            "course": "STAT 1510",
+            "float": 1,
+            "unlocks": 0,
+            "risk_take": 0.005,
+            "risk_skip": 0.005,
+            "sentence": "Take STAT 1510 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "STAT 2610",
             "float": 1,
             "unlocks": 0,
             "risk_take": 0.005,
-            "risk_skip": 0.006,
+            "risk_skip": 0.007,
             "sentence": "Take STAT 2610 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
-          },
-          {
-            "course": "STAT 3540",
-            "float": 1,
-            "unlocks": 0,
-            "risk_take": 0.005,
-            "risk_skip": 0.005,
-            "sentence": "Take STAT 3540 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "STAT 4770",
@@ -1381,7 +1325,7 @@
           }
         ],
         "student": "failed CSC 1001 in the first term and retook it",
-        "done": 9,
+        "done": 8,
         "failed_course": "CSC 1001"
       }
     ],
@@ -1424,28 +1368,28 @@
       {
         "season": "F",
         "terms_left_min": 7,
-        "risk_now": 0.577,
+        "risk_now": 0.679,
         "load_units": 8,
         "items": [
-          {
-            "course": "PHYS 3316",
-            "float": 4,
-            "unlocks": 2,
-            "risk_take": 0.438,
-            "risk_skip": 0.644,
-            "sentence": "Take PHYS 3316 next term: can wait four terms, unlocks two downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 44% to 64%."
-          },
           {
             "course": "MATH 1262",
             "float": 2,
             "unlocks": 9,
-            "risk_take": 0.438,
-            "risk_skip": 0.604,
-            "sentence": "Take MATH 1262 next term: can wait two terms, unlocks nine downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 44% to 60%."
+            "risk_take": 0.653,
+            "risk_skip": 0.851,
+            "sentence": "Take MATH 1262 next term: can wait two terms, unlocks nine downstream courses. Putting it off leaves a lighter load and raises the predicted chance of finishing late from 65% to 85%."
+          },
+          {
+            "course": "PHYS 1143",
+            "float": 3,
+            "unlocks": 9,
+            "risk_take": 0.653,
+            "risk_skip": 0.661,
+            "sentence": "Take PHYS 1143 next term: can wait three terms, unlocks nine downstream courses. Putting it off one term does not change the predicted risk."
           }
         ],
         "student": "failed MATH 1261 in the first term and retook it",
-        "done": 7,
+        "done": 6,
         "failed_course": "MATH 1261"
       }
     ]
