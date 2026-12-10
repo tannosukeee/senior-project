@@ -5,11 +5,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>About: Course Planner</title>
-    <meta name="description" content="A prerequisite-graph course planner for Cal Poly students. It reads the 2026-28 catalog for 8 majors and shows what to take next and which courses are critical.">
+    <meta name="description" content="A prerequisite-graph course planner for Cal Poly students, read from the 2026-28 catalog. Every San Luis Obispo bachelor's program; 8 with full analyses.">
     <meta name="theme-color" content="#f2ebdb">
     <meta property="og:type" content="website">
     <meta property="og:title" content="About: Course Planner">
-    <meta property="og:description" content="A prerequisite-graph course planner for 8 Cal Poly majors, read from the 2026-28 catalog.">
+    <meta property="og:description" content="A prerequisite-graph course planner for Cal Poly, read from the 2026-28 catalog. Every San Luis Obispo bachelor's program; 8 with full analyses.">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='1' y='1' width='10' height='6' rx='1.5' fill='%23154734'/%3E%3Crect x='7.75' y='10.75' width='9.5' height='6.5' rx='1.5' fill='%23bd8b13' stroke='%23154734' stroke-width='1.5'/%3E%3Cpath d='M4 7v7h3.75' fill='none' stroke='%23154734' stroke-width='1.5'/%3E%3C/svg%3E">
     <link rel="preload" href="fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
     <script>
@@ -80,15 +80,19 @@
         .intro h1 { font: 900 clamp(52px, 7.4vw, 120px)/0.88 var(--display); text-transform: uppercase; letter-spacing: -0.005em; }
         .intro h1 .line { display: block; }
         .intro .lead { max-width: 34em; font-size: 19px; line-height: 28px; }
+        .intro .scope { font-size: 15px; line-height: 22px; font-weight: 600; }
         .count { grid-column: 9 / span 4; align-self: end; justify-self: end; text-align: right; display: grid; gap: 8px; }
-        .num { font: 900 clamp(160px, 20vw, 320px)/0.8 var(--display); }
+        /* ".count .num", not ".num": ".count p" (17px) is more specific and used to shrink the numeral to text size */
+        .count .num { font: 900 clamp(160px, 20vw, 320px)/0.8 var(--display); }
         .numhide .num { visibility: hidden; }
         .count p { font-size: 17px; line-height: 24px; max-width: 16em; justify-self: end; }
 
         .board { grid-column: 1 / -1; position: relative; }
         .wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
         .wires path { fill: none; stroke: var(--ink); stroke-width: 2.5; opacity: 0; }
-        .cols { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px 16px; }
+        /* one column per term of the plan (--cols is set from about_whatif.js) */
+        .cols { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--cols, 7), minmax(0, 1fr)); gap: 24px 16px; }
+        .col .none { font-size: 15px; line-height: 20px; }
         .col h2 { font: 800 22px/1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; padding-top: 12px; border-top: 3px solid var(--ink); margin-bottom: 16px; }
         .col.grad h2 { border-top-color: var(--gold); }   /* the graduation term */
         .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -125,12 +129,12 @@
         .band figcaption { max-width: 46em; font-size: 14px; line-height: 20px; }
         .colophon { padding: 24px var(--side) 32px; border-top: 3px solid var(--ink); font-size: 14px; line-height: 20px; }
 
-        /* where the six columns no longer fit, each term becomes a row */
+        /* where the term columns no longer fit, each term becomes a row */
         @media (max-width: 960px) {
             .intro, .count { grid-column: 1 / -1; }
             .count { justify-self: start; text-align: left; grid-template-columns: auto 1fr; align-items: end; column-gap: 24px; }
             .count p { justify-self: start; }
-            .num { font-size: clamp(120px, 30vw, 200px); }
+            .count .num { font-size: clamp(120px, 30vw, 200px); }
             .cols { grid-template-columns: 1fr; gap: 20px; }
             .col { display: grid; grid-template-columns: 112px 1fr; column-gap: 16px; align-items: start; }
             .col h2 { margin: 0; font-size: 20px; }
@@ -157,8 +161,9 @@
     <a class="skip" href="#main">Skip to the plan</a>
 
     <main id="main">
-        <!-- The sample student's real plan. Terms come from about_whatif.js (buildPlan, written by
-             scripts/export_about_whatif.mjs); "unlocks" is the planner's own dominator count. -->
+        <!-- The about page's student (a CS freshman from Fall 2027; not the planner's "Open the sample student") and
+             the real plan. Terms come from about_whatif.js (buildPlan, written by scripts/export_about_whatif.mjs);
+             "unlocks" is the planner's own dominator count. -->
         <section class="hero" id="hero" aria-labelledby="h1">
             <svg class="bg" id="bg" aria-hidden="true" focusable="false"></svg>
 
@@ -167,12 +172,14 @@
             <div class="intro">
                 <h1 id="h1"><span class="line">Plan your next term</span> <span class="line">from the prerequisite graph</span></h1>
                 <p class="lead" id="lead"></p>
+                <p class="scope">Every San Luis Obispo bachelor's program; 8 with full analyses.</p>
                 <p class="act"><a class="cta solid" href="index.html" data-signin>Sign in</a></p>
             </div>
 
             <div class="count">
                 <p class="num" id="num" aria-hidden="true"></p>
                 <p id="span"></p>
+                <p id="bound"></p>
             </div>
 
             <div class="board" id="board">
@@ -236,7 +243,7 @@
     <script src="programs_data.js"></script>
     <script src="about_whatif.js"></script>
     <script>
-        // The about page: the sample student's plan, the chain each course unlocks, and three planner readouts.
+        // The about page: its student's plan, the chain each course unlocks, and three planner readouts.
         // Every figure is read from about_whatif.js, graph_data.js and programs_data.js; the counts and
         // reason strings follow index.html's showOverview exactly.
         (function () {
@@ -288,11 +295,18 @@
                 + `<span>${byId[id] ? byId[id].title : ""}</span><span class="why">${why(id)}</span></li>`;
 
             // ---- copy from data ----
-            $("lead").textContent = `The sample student is a ${CS.name} ${W.student.standing}, planned from ${termNames[0]} at `
+            const conc = W.student.concentration ? (CS.concentrations || []).find(c => c.key === W.student.concentration).name : "General Curriculum";
+            const courses = done.length ? `${done.length} course${done.length > 1 ? "s" : ""} done` : "no courses yet";
+            $("lead").textContent = `The sample student is a ${CS.name} ${W.student.standing} (${conc}, ${courses}), planned from ${termNames[0]} at `
                 + `${W.opts.cap} units a term${W.opts.summer ? "" : " with no summers"}.`;
-            $("num").textContent = nTerms;
-            $("left").textContent = nTerms;
-            $("span").textContent = `${nTerms} terms left, ${termNames[0]} to ${termNames[nTerms - 1]}.`;
+            // "terms left at minimum" is the planner's chain bound (floatTable's total); the plan has as many terms here.
+            $("num").textContent = W.chainBound;
+            $("left").textContent = W.chainBound;
+            $("span").textContent = `${nTerms} terms, ${termNames[0]} to ${termNames[nTerms - 1]}.`;
+            // The plan holds required courses only (the planner places no GE); with GE and the suggested electives the
+            // same student needs more (planner_cases_electives.json, via about_whatif.js withGe).
+            $("bound").textContent = `Required courses only, so ${W.chainBound} is a lower bound: with GE and electives, at least `
+                + `${W.withGe.terms} terms (${W.withGe.short} units of GE do not fit in these ${nTerms}).`;
 
             // Take next: the first term's courses, sorted as the planner sorts (float, then unlocks, then code); top three.
             const first = planned.filter(c => W.base.at[c] === 0)
@@ -301,12 +315,13 @@
             $("takeNext").innerHTML = first.map(id => takeItem(id, W.floats[id] === 0)).join("");
             $("cantWait").innerHTML = planned.filter(c => W.floats[c] === 0).map(id => takeItem(id, true, urgency)).join("");
 
-            // ---- the board: Done, then one column per term of the base plan ----
-            const cols = [{ name: "Done", codes: done, done: true }]
+            // ---- the board: a Done column if the student has done any course, then one column per term of the plan ----
+            const cols = (done.length ? [{ name: "Done", codes: done, done: true }] : [])
                 .concat(termNames.map((name, i) => ({ name, codes: planned.filter(c => W.base.at[c] === i) })));
+            $("cols").style.setProperty("--cols", cols.length);
             $("cols").innerHTML = cols.map((c, ci) => `<section class="col${ci === cols.length - 1 ? " grad" : ""}" aria-labelledby="t${ci}">
                     <h2 id="t${ci}">${c.name}</h2>
-                    <ul class="chips">${c.codes.map((code, ri) => `<li><button type="button" class="chip${c.done ? " done" : ""}" data-code="${code}" data-col="${ci}" data-row="${ri}" aria-pressed="false" tabindex="-1">${code}<span class="lit" aria-hidden="true">${code}</span><span class="ring" aria-hidden="true"></span></button></li>`).join("")}</ul>
+                    ${c.codes.length ? "" : `<p class="none">No major courses this term.</p>`}<ul class="chips">${c.codes.map((code, ri) => `<li><button type="button" class="chip${c.done ? " done" : ""}" data-code="${code}" data-col="${ci}" data-row="${ri}" aria-pressed="false" tabindex="-1">${code}<span class="lit" aria-hidden="true">${code}</span><span class="ring" aria-hidden="true"></span></button></li>`).join("")}</ul>
                 </section>`).join("");
             const chips = [...document.querySelectorAll(".chip")];
             const chipOf = code => chips.find(c => c.dataset.code === code);
@@ -371,7 +386,10 @@
                 const step = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key];
                 if (!step) return;
                 e.preventDefault();
-                const nc = Math.min(cols.length - 1, Math.max(0, col + step[0]));
+                // left and right skip a term with no course (the freshman's Spring 2030)
+                let nc = col + step[0];
+                while (step[0] && nc > 0 && nc < cols.length - 1 && !cols[nc].codes.length) nc += step[0];
+                nc = Math.min(cols.length - 1, Math.max(0, nc));
                 const list = chips.filter(c => +c.dataset.col === nc);
                 const next = list[Math.min(list.length - 1, Math.max(0, (step[0] ? row : row + step[1])))];
                 if (next) { b.tabIndex = -1; next.tabIndex = 0; next.focus(); }
@@ -428,16 +446,19 @@
                     .from([".intro .lead", ".intro .act"], { y: 16, opacity: 0, duration: 0.6, stagger: 0.06 }, 0.2)
                     .from(".col h2", { y: 10, opacity: 0, duration: 0.5, stagger: 0.05 }, 0.3)
                     .from(".chip.done", { opacity: 0, duration: 0.4, stagger: 0.03 }, 0.4);
-                // the plan assembles: each course flies out of the Done column into its term, term by term
+                // the plan assembles term by term: out of the Done column into its term when there is one, else each
+                // term's courses rise into place
+                const first = done.length ? 1 : 0;
                 const start = $("cols").querySelector(".col").getBoundingClientRect();
                 const ox = start.left + start.width / 2, oy = start.top + start.height / 2;
-                for (let t = 1; t < cols.length; t++) {
+                for (let t = first; t < cols.length; t++) {
                     const list = chips.filter(c => +c.dataset.col === t);
-                    tl.from(list, {
+                    if (!list.length) continue;
+                    tl.from(list, first ? {
                         x: (i, el) => { const r = el.getBoundingClientRect(); return ox - (r.left + r.width / 2); },
                         y: (i, el) => { const r = el.getBoundingClientRect(); return oy - (r.top + r.height / 2); },
                         scale: 0.92, opacity: 0, duration: 0.75, stagger: 0.035
-                    }, 0.6 + (t - 1) * 0.2);
+                    } : { y: 24, opacity: 0, duration: 0.6, stagger: 0.035 }, 0.6 + (t - first) * 0.2);
                 }
                 tl.from([".count .num", ".count p"], { y: 24, opacity: 0, duration: 0.6, stagger: 0.08 }, ">-0.35")
                     .from(".readout", { opacity: 0, duration: 0.4 }, "<");

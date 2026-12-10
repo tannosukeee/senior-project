@@ -231,6 +231,52 @@ def test_about_page(page, server):
     load(page, server + "/index.html")       # and the link back to the planner works
 
 
+ABOUT = json.loads(re.search(r"window\.ABOUT_WHATIF = (.*);\n$", (WEB / "about_whatif.js").read_text(encoding="utf-8"), re.S).group(1))
+
+
+def test_about_page_shows_the_freshman_plan(page, server):
+    """The about page's student (a CS freshman from Fall 2027): one column per plan term and no Done column, every
+    planned course once in its term, the planner's text in the empty term, the chain bound as "terms left at
+    minimum", and the lower-bound sentence with N from the electives case (about_whatif.js withGe)."""
+    W = ABOUT
+    load(page, server + "/about.html")
+    terms = W["terms"][:W["base"]["terms"]]
+    assert page.eval_on_selector_all(".col h2", "hs => hs.map(h => h.textContent)") == terms
+    cols = page.eval_on_selector_all(".col", "cs => cs.map(c => [...c.querySelectorAll('.chip')].map(b => b.dataset.code))")
+    assert cols == [[c for c in W["planned"] if W["base"]["at"][c] == i] for i in range(len(terms))]
+    assert sorted(sum(cols, [])) == sorted(W["planned"])
+    empty = [i for i, c in enumerate(cols) if not c]
+    assert empty and all(page.locator(".col").nth(i).locator(".none").inner_text() == "No major courses this term." for i in empty)
+    assert "freshman" in page.inner_text("#lead") and "no courses yet" in page.inner_text("#lead")
+    assert page.inner_text("#num") == page.inner_text("#left") == str(W["chainBound"])
+    bound = page.inner_text("#bound")
+    m = re.fullmatch(r"Required courses only, so (\d+) is a lower bound: with GE and electives, at least (\d+) terms "
+                     r"\((\d+) units of GE do not fit in these (\d+)\)\.", bound)
+    assert m and int(m.group(1)) == W["chainBound"] and int(m.group(2)) == W["withGe"]["terms"] == 8
+    assert page.locator("p.scope").inner_text() == "Every San Luis Obispo bachelor's program; 8 with full analyses."
+    page.click(".chip[data-code='CSC 1001']")
+    assert re.fullmatch(r"CSC 1001 unlocks \w+ downstream courses?", page.text_content("#readout"))
+    text = page.inner_text("body")
+    assert "undefined" not in text and "NaN" not in text
+    page.watch.check()
+
+
+@pytest.mark.parametrize("width", [1440, 1024, 800])
+def test_about_board_fits(browser, server, width):
+    """At 1440 and 1024 px the term columns sit side by side inside the board; below 960 px each term is a row."""
+    ctx = browser.new_context(viewport={"width": width, "height": 1000})
+    pg = ctx.new_page()
+    pg.watch = Watch(pg)
+    load(pg, server + "/about.html")
+    board = pg.eval_on_selector("#cols", "e => { const r = e.getBoundingClientRect(); return [r.left, r.right]; }")
+    boxes = pg.eval_on_selector_all(".col", "cs => cs.map(c => { const r = c.getBoundingClientRect(); return [r.left, r.right, r.top]; })")
+    assert all(board[0] - 0.5 <= l and r <= board[1] + 0.5 for l, r, _ in boxes)
+    tops = {round(t) for _, _, t in boxes}
+    assert (len(tops) == 1) == (width > 960)            # one row of columns, or one row per term
+    pg.watch.check()
+    ctx.close()
+
+
 # ---------------- every San Luis Obispo program (docs/report/limitations.md, "Every San Luis Obispo program")
 
 OURS = ["CS", "SE", "CPE", "EE", "ME", "MATH", "STAT", "PHYS"]

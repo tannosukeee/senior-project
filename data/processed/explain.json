@@ -659,54 +659,78 @@
         "failed_course": null
       },
       {
-        "season": "SP",
-        "terms_left_min": 5,
-        "risk_now": 0.097,
-        "load_units": 15,
+        "season": "F",
+        "terms_left_min": 7,
+        "risk_now": 0.04,
+        "load_units": 16,
         "items": [
           {
-            "course": "CSC 3100",
+            "course": "MATH 1261",
             "float": 2,
-            "unlocks": 2,
-            "risk_take": 0.094,
-            "risk_skip": 0.1,
-            "sentence": "Take CSC 3100 next term: can wait two terms, unlocks two downstream courses. Putting it off one term does not change the predicted risk."
+            "unlocks": 1,
+            "risk_take": 0.098,
+            "risk_skip": 0.096,
+            "sentence": "Take MATH 1261 next term: can wait two terms, unlocks one downstream course. Putting it off one term does not change the predicted risk."
           },
           {
-            "course": "MATH 2031",
-            "float": 2,
-            "unlocks": 2,
-            "risk_take": 0.094,
-            "risk_skip": 0.092,
-            "sentence": "Take MATH 2031 next term: can wait two terms, unlocks two downstream courses. Putting it off one term does not change the predicted risk."
-          },
-          {
-            "course": "CSC 2050",
+            "course": "CSC 1001",
             "float": 3,
-            "unlocks": 2,
-            "risk_take": 0.094,
-            "risk_skip": 0.094,
-            "sentence": "Take CSC 2050 next term: can wait three terms, unlocks two downstream courses. Putting it off one term does not change the predicted risk."
+            "unlocks": 10,
+            "risk_take": 0.098,
+            "risk_skip": 0.091,
+            "sentence": "Take CSC 1001 next term: can wait three terms, unlocks ten downstream courses. Putting it off one term does not change the predicted risk."
           },
           {
-            "course": "CSC 3001",
-            "float": 3,
+            "course": "BIO 1111",
+            "float": 6,
             "unlocks": 0,
-            "risk_take": 0.094,
-            "risk_skip": 0.1,
-            "sentence": "Take CSC 3001 next term: can wait three terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
+            "risk_take": 0.098,
+            "risk_skip": 0.091,
+            "sentence": "Take BIO 1111 next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "BIO 1112",
-            "float": 4,
+            "float": 6,
             "unlocks": 0,
-            "risk_take": 0.094,
-            "risk_skip": 0.1,
-            "sentence": "Take BIO 1112 next term: can wait four terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
+            "risk_take": 0.098,
+            "risk_skip": 0.105,
+            "sentence": "Take BIO 1112 next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
+          },
+          {
+            "course": "CSC 1000",
+            "float": 6,
+            "unlocks": 0,
+            "risk_take": 0.098,
+            "risk_skip": 0.105,
+            "sentence": "Take CSC 1000 next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
+          },
+          {
+            "course": "CSC 1001L",
+            "float": 6,
+            "unlocks": 0,
+            "risk_take": 0.098,
+            "risk_skip": 0.105,
+            "sentence": "Take CSC 1001L next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
+          },
+          {
+            "course": "CSC 1024",
+            "float": 6,
+            "unlocks": 0,
+            "risk_take": 0.098,
+            "risk_skip": 0.098,
+            "sentence": "Take CSC 1024 next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
+          },
+          {
+            "course": "CSC 2001L",
+            "float": 6,
+            "unlocks": 0,
+            "risk_take": 0.098,
+            "risk_skip": 0.105,
+            "sentence": "Take CSC 2001L next term: can wait six terms, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
-        "student": "the web app's sample student",
-        "done": 6,
+        "student": "the about page's sample student",
+        "done": 0,
         "failed_course": null
       },
       {

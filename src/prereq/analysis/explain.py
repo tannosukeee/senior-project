@@ -321,20 +321,21 @@ def on_track(cur, crit, terms, cap=UNIT_CAP, fail=()):
     return st, season
 
 
-# The web app's sample student: CS sophomore with these six courses, planning from Spring.
-SAMPLE = {"courses": ["CSC 1001", "CSC 1001L", "CSC 2001", "CSC 2001L", "MATH 1261", "MATH 1262"],
-          "level": 1, "terms_used": 2, "units": 30, "season": "SP"}
+# The about page's sample student (scripts/export_about_whatif.mjs, ABOUT_STUDENT): a CS freshman, General
+# Curriculum, no courses, starting in Fall (Fall 2027 there). No term before it, so no last load. The planner's own
+# "Open the sample student" is a CS sophomore and is not this student. tests/test_about_page.py checks the two agree.
+SAMPLE = {"courses": [], "level": 0, "terms_used": 0, "units": 0, "last_load": 0, "season": "F"}
 
 
 def scenarios(cur, crit, key):
     """Two students per major after two terms: on track, and one who failed a critical course
-    (and retook it in the second term). For CS, also the web app's sample student."""
+    (and retook it in the second term). For CS, also the about page's sample student."""
     st, season = on_track(cur, crit, 2)
     out = [("on track after two terms", st, season, None)]
     if key == "CS":
-        out.append(("the web app's sample student",
+        out.append(("the about page's sample student",
                     Student(SAMPLE["courses"], SAMPLE["level"], SAMPLE["terms_used"], units=SAMPLE["units"],
-                            last_load=FULL_LOAD),
+                            last_load=SAMPLE["last_load"]),
                     SAMPLE["season"], None))
     _, s0, plan0, _, fl0 = features(cur, crit, Student(set()))
     first = [c for c in fill(cur, ready_courses(cur, s0, plan0, fl0, "F"))[0] if c in crit]

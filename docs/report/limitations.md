@@ -226,7 +226,7 @@ changed in.
     Electrical Engineering case CPE 5350 (3 units) takes its place; EE-g31 to EE-g33 reach exactly 15 units,
     EE-g31 exactly 8. The prerequisite keeps the planner's reading. A course whose offering is
     "TBD" counts as offered every term, as for required courses (EE 4420 and CPE 5350 in the same case).
-- **The site needs three public CDNs:** cdnjs.cloudflare.com (cytoscape, dagre), cdn.jsdelivr.net (cytoscape-dagre, GSAP on the about page); without them the graph and the about page's animation do not load (`web/index.html:585-587`, `web/about.html:233-234`), and `tests/e2e` skips with "CDN unreachable".
+- **The site needs three public CDNs:** cdnjs.cloudflare.com (cytoscape, dagre), cdn.jsdelivr.net (cytoscape-dagre, GSAP on the about page); without them the graph and the about page's animation do not load (`web/index.html:585-587`, `web/about.html:240-241`), and `tests/e2e` skips with "CDN unreachable".
 
 ## (b) Rules the planner and the analyses share
 
@@ -462,7 +462,7 @@ changed in.
   `test_the_patch_never_changes_a_course_of_todays_graph`). The planner loads the extra graph and a new
   major's own `programs/<code>.js` only when that major is chosen (`web/index.html:615`,
   `window.EXTRA_MAJOR = { code, want }`) and then applies the patch (`:641`, `edges_remove`). Our 8 majors
-  never load it (`tests/e2e/test_user_flow.py:257`, `test_our_majors_never_load_the_extra_graph`). For a
+  never load it (`tests/e2e/test_user_flow.py:303`, `test_our_majors_never_load_the_extra_graph`). For a
   new major, the forward pass can therefore use a branch our 8 majors cannot (Aerospace's ENGR 2212, see (c),
   "Negative float").
 - **New majors: planner only.** Dominance is off (no "Bottleneck" in the course panel), auto-fill electives

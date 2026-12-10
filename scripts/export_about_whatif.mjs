@@ -3,8 +3,13 @@
 //   node scripts/export_about_whatif.mjs
 //
 // Loads web/index.html's planner functions (found by name, never by line number) in a Node sandbox,
-// with the same data files the planner loads, then runs buildPlan for the sample student with every
-// planned course failed once, with keepStanding off (the planner) and on (failed units still count).
+// with the same data files the planner loads, then runs buildPlan for the about page's student (ABOUT_STUDENT
+// below: a CS freshman, General Curriculum, no courses, from Fall 2027; the planner's own "Open the sample
+// student" is a different student, a CS sophomore) with every planned course failed once, with keepStanding off
+// (the planner) and on (failed units still count). Also writes the chain bound (floatTable's total, what the
+// planner calls "terms left at minimum") and the terms with GE and electives, from the same freshman's case in
+// data/processed/planner_cases_electives.json (scripts/planner_cases_electives.mjs): GE units minus the room the
+// required plan and the suggested electives leave, over the unit cap, rounded up, added to the plan's terms.
 // Writes web/about_whatif.js; the about page reads its outcomes only from that file.
 
 import fs from "node:fs";
@@ -14,7 +19,13 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const WEB = path.join(ROOT, "web");
-const OUT = path.join(WEB, "about_whatif.js");
+const OUT = process.argv.includes("--out") ? process.argv[process.argv.indexOf("--out") + 1] : path.join(WEB, "about_whatif.js");
+const ELECTIVES = path.join(ROOT, "data", "processed", "planner_cases_electives.json");
+
+// The about page's student. src/prereq/analysis/explain.py (SAMPLE) has the same student; tests/test_about_page.py
+// checks that the two agree.
+const ABOUT_STUDENT = { major: "CS", concentration: null, standing: "freshman", courses: [], start: "F 2027" };
+const ELECTIVES_CASE = "CS freshman, F 2027";
 const DATA = ["graph_data.js", "quarter_data.js", "requirements_data.js", "dominance_data.js", "programs_data.js"];
 
 function fail(msg) {
@@ -36,7 +47,7 @@ const pure = planner.slice(0, cut);
 // Every name this export uses must be declared in that part.
 const NEEDED = {
     function: ["buildPlan", "floatTable", "passTerm", "usedCourses", "reach", "seasonsOf", "planUnits", "termSequence"],
-    const: ["SAMPLE_COURSES", "LEVELS", "prereqOut", "byId"],
+    const: ["LEVELS", "prereqOut", "byId"],
     let: ["me"],
 };
 const missing = [];
@@ -50,15 +61,13 @@ for (const [kind, names] of Object.entries(NEEDED)) {
 // The block that loads the major (REQUIREMENTS) before the planner starts.
 const majorBlock = scripts.find(s => /window\.MAJOR\s*=/.test(s) && /window\.REQUIREMENTS\s*=/.test(s));
 if (!majorBlock) missing.push("the script that sets window.MAJOR and window.REQUIREMENTS");
-// The sample student and the plan settings, as the planner writes them.
-const sample = planner.match(/name:\s*"Sample student",\s*me:\s*\{\s*courses:\s*\[\.\.\.SAMPLE_COURSES\],\s*standing:\s*"(\w+)".*?major:\s*"(\w+)"/);
-if (!sample) missing.push('the sample account ({ name: "Sample student", me: { courses, standing, major } })');
+// The plan settings, as the planner writes them (the start is the about page's own).
 const optsSrc = planner.slice(cut).match(/function planOpts\(\)\s*\{[\s\S]*?me\.plan\s*=\s*me\.plan\s*\|\|\s*(\{[^}]*\})/);
 if (!optsSrc) missing.push("the default plan settings in planOpts");
 if (missing.length) fail("missing from web/index.html:\n  " + missing.join("\n  "));
 
-const [, standing, major] = sample;
-const opts = Function(`return (${optsSrc[1]});`)();      // { start: "SP 2027", cap: 16, summer: false }
+const { standing, major } = ABOUT_STUDENT;
+const opts = { ...Function(`return (${optsSrc[1]});`)(), start: ABOUT_STUDENT.start };      // { start: "F 2027", cap: 16, summer: false }
 
 const ctx = { console, localStorage: { getItem: () => null, setItem() { } } };
 ctx.window = ctx;
@@ -66,17 +75,19 @@ vm.createContext(ctx);
 for (const f of DATA) vm.runInContext(fs.readFileSync(path.join(WEB, f), "utf8"), ctx, { filename: f });
 vm.runInContext(majorBlock, ctx, { filename: "index.html (major)" });
 vm.runInContext(pure + `
-;me = { courses: [...SAMPLE_COURSES], standing: ${JSON.stringify(standing)}, from: {}, major: ${JSON.stringify(major)}, plan: ${JSON.stringify({ ...opts, failed: [] })} };
-globalThis.__planner = { buildPlan, floatTable, passTerm, usedCourses, reach, seasonsOf, planUnits, termSequence, prereqOut, byId, SAMPLE_COURSES, LEVELS };
+;me = { courses: ${JSON.stringify(ABOUT_STUDENT.courses)}, standing: ${JSON.stringify(standing)}, from: {}, major: ${JSON.stringify(major)}, plan: ${JSON.stringify({ ...opts, failed: [] })} };
+globalThis.__planner = { buildPlan, floatTable, passTerm, usedCourses, reach, seasonsOf, planUnits, termSequence, prereqOut, byId, LEVELS };
 `, ctx, { filename: "index.html (planner)" });
 const P = ctx.__planner;
-if (ctx.MAJOR !== major) fail(`the planner loaded major ${ctx.MAJOR}, the sample student is ${major}`);
+if (ctx.MAJOR !== major) fail(`the planner loaded major ${ctx.MAJOR}, the about page's student is ${major}`);
+if ((ctx.CONCENTRATION || null) !== ABOUT_STUDENT.concentration) fail(`the planner loaded concentration ${ctx.CONCENTRATION}`);
 
 const run = (failed, keepStanding) => P.buildPlan({ ...opts, failed, keepStanding });
 const base = run([], false);
 const baseAt = P.passTerm(base);
 const planned = base.terms.flatMap(t => t.courses);
-const done = [...P.SAMPLE_COURSES];
+const done = [...ABOUT_STUDENT.courses];
+const chainBound = P.floatTable().total;
 if (base.unscheduled.length) fail("the base plan leaves courses unscheduled: " + base.unscheduled.join(", "));
 
 const hasStanding = t => t.leaf ? t.leaf === "STANDING" : t.args.some(hasStanding);
@@ -127,12 +138,25 @@ const RULE = {
     room: "Moved to make room: every other move. No prerequisite holds it back; the retake takes its place under the 16-unit cap and the planner's ordering.",
 };
 
+// With GE and electives: the same freshman's case with "Auto-fill electives" on. Its required plan must be this one.
+const ecase = JSON.parse(fs.readFileSync(ELECTIVES, "utf8")).cases.find(c => c.label === ELECTIVES_CASE);
+if (!ecase) fail(`no case "${ELECTIVES_CASE}" in ${path.relative(ROOT, ELECTIVES)}`);
+if (ecase.major !== major || (ecase.concentration || null) !== ABOUT_STUDENT.concentration
+    || JSON.stringify(ecase.off.map(t => [t.label, t.courses])) !== JSON.stringify(base.terms.map((t, i) => [termLabels[i], t.courses])))
+    fail(`"${ELECTIVES_CASE}" in ${path.relative(ROOT, ELECTIVES)} is not this student's plan: rerun scripts/planner_cases_electives.mjs`);
+const room = ecase.terms.reduce((s, t) => s + Math.max(0, t.cap - t.units), 0);
+const geShort = Math.max(0, ecase.ge - room);
+const withGe = { ge: ecase.ge, room, short: geShort, cap: opts.cap, terms: base.terms.length + Math.ceil(geShort / opts.cap),
+    source: `${path.relative(ROOT, ELECTIVES)}, "${ELECTIVES_CASE}": terms + ceil((ge - room left) / cap)` };
+
 const data = {
     source: "scripts/export_about_whatif.mjs: buildPlan from web/index.html",
-    student: { courses: done, standing, major },
+    student: { courses: done, standing, major, concentration: ABOUT_STUDENT.concentration },
     opts: { start: opts.start, cap: opts.cap, summer: opts.summer },
     terms: termLabels,
     base: { terms: base.terms.length, at: baseAt },
+    chainBound,
+    withGe,
     planned,
     floats,
     rule: RULE,
@@ -145,7 +169,8 @@ fs.writeFileSync(OUT, "// Generated by scripts/export_about_whatif.mjs from the 
 const L = i => termLabels[i];
 const why = { prerequisite: "waits for a prerequisite", standing: "waits for senior standing", pair: "kept with its capstone partner", room: "moved to make room", earlier: "moved earlier" };
 const movedText = m => Object.entries(m).map(([c, v]) => `${c} ${v.by > 0 ? "+" : "−"}${Math.abs(v.by)} (${why[v.why]})`).join("; ") || "nothing";
-console.log(`Sample student: ${major}, ${standing}, completed ${done.join(", ")}`);
+console.log(`About page's student: ${major}, ${standing}, completed ${done.join(", ") || "nothing"}`);
+console.log(`Chain bound ${chainBound}; with GE and electives at least ${withGe.terms} terms (GE ${withGe.ge}, room ${withGe.room}, short ${withGe.short})`);
 console.log(`Plan: start ${opts.start}, ${opts.cap} units, summers ${opts.summer ? "on" : "off"}; ${base.terms.length} terms without a failure\n`);
 console.log("| Course | Float | Planned | Toggle off | Toggle on | Moves, toggle off | Moves, toggle on |");
 console.log("|---|---|---|---|---|---|---|");
