@@ -7,3 +7,5 @@ data/processed/features_*.csv
 .DS_Store
 .taste-skill/
 .claude/settings.local.json
+data/raw/polyratings/*
+!data/raw/polyratings/SOURCE.md

@@ -1,0 +1,639 @@
+"""Polyratings reviews per elective course: coverage, reported grades and student rating (stage 1: data only).
+
+Source: the Polyratings dump (AGPL-3.0), downloaded at a pinned commit by scripts/fetch_polyratings.py into
+data/raw/polyratings/ (gitignored). Polyratings rates professors; each review is filed under a course code.
+
+Privacy: everything written is per course. Professor ids are used in memory to count distinct professors and
+are never written; names and review text are never read into the output.
+
+Words: "reported grades" is the grade a reviewer self-reports; "student rating" is the review's overallRating
+(0-4). No number here is a difficulty.
+
+Scope: every course in a group flagged `elective` in programs.json, in a major's groups or in one of its
+concentrations, for the 8 majors.
+
+Reviews to semester courses:
+  - a semester code (4 digits) counts for its course (cross-listed codes resolved as in the graph);
+  - a quarter code counts only if the quarter-to-semester mapping gives exactly one semester course and no
+    other quarter course maps to that semester course. The mapping is q2s's consolidated alignment (official
+    mapping, then Formerly notes, then requirement text: prereq.analysis.q2s.alignment, "aligned") applied to
+    every subject, not only CSC and MATH. Quarter codes joined by a slash in one note ("CPE/CSC 357") are one
+    cross-listed course, not a merge.
+  - excluded and counted: one quarter course to several semester courses (one_to_many), several quarter courses
+    to one semester course (merged, reported per semester course, not pooled), "no semester equivalent"
+    (no_equivalent), and codes no source maps (missing).
+
+Copied-average reviews: a review whose three ratings equal its professor's averages exactly ("copied"). A
+review form gives whole numbers 0-4, so a rating with a fraction is also noted ("fractional"). Every number
+is given for three review sets (VARIANTS); this module does not choose between them.
+
+Shrinkage, per signal, n = reviews with a usable value (A-share: a letter grade A-F; student rating: a number):
+    shrunk = (sum + C * prior) / (n + C),  C = 10,  prior = the mean over every counted in-scope review.
+
+Run from the repo root (after scripts/fetch_polyratings.py):
+    PYTHONPATH=src .venv/bin/python -m prereq.analysis.polyratings
+
+Writes: data/processed/polyratings/electives.json, docs/analysis/polyratings.md
+"""
+import hashlib
+import json
+import re
+from collections import Counter, defaultdict
+from pathlib import Path
+from statistics import median
+
+from bs4 import BeautifulSoup
+
+from prereq.analysis.choice import load_graph
+from prereq.analysis.q2s import canonical_semester, source_text_pairs
+from prereq.graph.build import crosslist_aliases
+from prereq.graph.quarter import NOTE_RE, QUARTER_DIR, REF_RE, build_mapping
+from prereq.parse.normalize import normalize
+
+DUMP = Path("data/raw/polyratings/professor-dump.json")
+PROGRAMS = Path("data/processed/programs.json")
+SEM_GRAPH = Path("data/processed/graph.json")
+SEM_ROWS = Path("data/interim/courses_raw.json")
+OFFICIAL = Path("data/processed/official_mapping.json")
+OUT_DIR = Path("data/processed/polyratings")
+OUT_JSON = OUT_DIR / "electives.json"
+OUT_MD = Path("docs/analysis/polyratings.md")
+
+# Same pin as scripts/fetch_polyratings.py (tests/test_polyratings.py checks they agree).
+REPO = "Polyratings/polyratings-data"
+BRANCH = "data"
+SHA = "d17883428713b458a15d26a362d0f2994c12e888"
+DUMP_BLOB = "dd71db8bcbb0105fad1f757e92385405fb98eabf"
+
+MAJORS = ["CS", "SE", "CPE", "EE", "ME", "MATH", "STAT", "PHYS"]
+C = 10
+LETTERS = ["A", "B", "C", "D", "F"]
+RATINGS = ["overallRating", "presentsMaterialClearly", "recognizesStudentDifficulties"]   # review
+AVERAGES = ["overallRating", "materialClear", "studentDifficulties"]                     # professor
+VARIANTS = {
+    "all": "every review",
+    "excl_copied": "without reviews whose three ratings equal the professor's averages exactly",
+    "excl_copied_or_fractional": "without copied reviews and without reviews with a fractional rating",
+}
+SEMESTER_RE = re.compile(r"^[A-Z]{2,5} \d{4}[A-Z]?$")
+QUARTER_RE = re.compile(r"^[A-Z]{2,5} \d{3}[A-Z]?$")
+YEAR_BUCKETS = [(0, 0, "0"), (1, 4, "1-4"), (5, 9, "5-9"), (10, None, "10+")]
+STATUSES = ["counted", "one_to_many", "merged", "no_equivalent", "missing"]
+
+
+# ======================= scope =======================
+
+def elective_scope(programs):
+    """course -> sorted majors listing it in an elective group; and per major the course counts."""
+    courses, per_major = defaultdict(set), {}
+    for major in MAJORS:
+        m = programs[major]
+        general = {c for g in m["groups"] if g.get("elective") for o in g["options"] for c in o}
+        conc = {c for k in m.get("concentrations", []) for g in k["groups"] if g.get("elective")
+                for o in g["options"] for c in o}
+        per_major[major] = {"general": len(general), "concentrations_only": len(conc - general),
+                            "total": len(general | conc)}
+        for c in general | conc:
+            courses[c].add(major)
+    return {c: sorted(v) for c, v in courses.items()}, per_major
+
+
+# ======================= mapping =======================
+
+QUARTER_CROSSLIST_RE = re.compile(r"Crosslisted as ((?:[A-Z]{2,4}\s*/\s*)+[A-Z]{2,4})\s*(\d{3}[A-Z]?)\b")
+
+
+def quarter_crosslistings(quarter_dir=QUARTER_DIR):
+    """'Crosslisted as CPE/CSC 357' in the quarter catalog pages (CSC and MATH only) -> lists of codes."""
+    out = []
+    for path in sorted(quarter_dir.glob("*.html")):
+        soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+        for block in soup.select("div.courseblock"):
+            m = QUARTER_CROSSLIST_RE.search(normalize(block.get_text(" ", strip=True)))
+            if m:
+                out.append([f"{p.strip()} {m.group(2)}" for p in m.group(1).split("/")])
+    return out
+
+
+def quarter_alias_groups(sem_rows, crosslistings=()):
+    """Quarter codes of one cross-listed course -> one key (the smallest code). Two sources: codes joined by a
+    slash in one Formerly/Replaced note ("Formerly CPE/CSC 357"), and the quarter catalog's own
+    "Crosslisted as" notes (crosslistings)."""
+    parent = {}
+
+    def find(x):
+        while parent.setdefault(x, x) != x:
+            x = parent[x]
+        return x
+
+    for r in sem_rows:
+        for m in NOTE_RE.finditer(normalize(r["description"] or "")):
+            prefixes = None
+            for ref in REF_RE.finditer(m.group(2)):
+                if ref.group(1):
+                    prefixes, number = ref.group(1).split("/"), ref.group(2)
+                elif prefixes:
+                    number = ref.group(3)
+                else:
+                    continue
+                codes = [f"{p} {number}" for p in prefixes]
+                for c in codes[1:]:
+                    parent[find(c)] = find(codes[0])
+    for codes in crosslistings:
+        for c in codes[1:]:
+            parent[find(c)] = find(codes[0])
+    members = defaultdict(list)
+    for c in parent:
+        members[find(c)].append(c)
+    return {c: min(group) for group in members.values() if len(group) > 1 for c in group}
+
+
+def quarter_mapping(sem_rows, sem_graph, official):
+    """quarter code -> (sorted semester targets, source), every subject; q2s's precedence and canonical ids."""
+    sem_ids = {n["id"] for n in sem_graph["nodes"]}
+    alias = crosslist_aliases(sem_rows)
+    canon = lambda m: {q: sorted({canonical_semester(alias.get(s, s), sem_ids) for s in v}) for q, v in m.items()}
+    sources = [("official", canon(official["mapping"])),
+               ("formerly", canon(build_mapping(sem_rows))),
+               ("req-text", canon(source_text_pairs(sem_graph)[0]))]
+    out = {}
+    for name, src in sources:
+        for q, targets in src.items():
+            out.setdefault(q, (targets, name))
+    return out
+
+
+def semester_canon(sem_rows, sem_graph):
+    sem_ids = {n["id"] for n in sem_graph["nodes"]}
+    alias = crosslist_aliases(sem_rows)
+    return lambda code: canonical_semester(alias.get(code, code), sem_ids)
+
+
+def predecessors(qmap, groups):
+    """semester course -> the quarter codes whose only target it is. A quarter course that splits into several
+    semester courses is a one-to-many case, so it does not make a merge."""
+    preds = defaultdict(list)
+    for q, targets in sorted(qmap.items()):
+        if len(targets) == 1:
+            preds[targets[0]].append(q)
+    return preds
+
+
+def quarter_status(qmap, groups):
+    """quarter code -> (status, semester targets) under the rule above."""
+    preds = {s: {groups.get(q, q) for q in qs} for s, qs in predecessors(qmap, groups).items()}
+    out = {}
+    for q, targets in qmap.items():
+        if not targets:
+            out[q] = ("no_equivalent", [])
+        elif len(targets) > 1:
+            out[q] = ("one_to_many", targets)
+        elif len(preds[targets[0]]) > 1:
+            out[q] = ("merged", targets)
+        else:
+            out[q] = ("counted", targets)
+    return out
+
+
+def classify(code, qstatus, canon):
+    """A review's course code -> (status, semester targets)."""
+    if SEMESTER_RE.match(code):
+        return "counted", [canon(code)]
+    if QUARTER_RE.match(code) and code in qstatus:
+        return qstatus[code]
+    return "missing", []
+
+
+# ======================= reviews =======================
+
+def post_year(text):
+    """'2014-03-01T08:00:00.000Z' or 'Wed Mar 11 2026 01:13:11 GMT+0000 (...)' -> the year."""
+    m = re.match(r"^(\d{4})-\d\d-\d\d", text) or re.match(r"^[A-Z][a-z]{2} [A-Z][a-z]{2} \d\d (\d{4}) ", text)
+    if not m:
+        raise ValueError(f"unknown postDate format: {text!r}")
+    return int(m.group(1))
+
+
+def is_number(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def reviews_of(professors):
+    """Flatten the dump to the fields used. The professor id stays in memory only (distinct counts)."""
+    out = []
+    for p in professors:
+        for code, rs in p["reviews"].items():
+            for r in rs:
+                ratings = [r.get(f) for f in RATINGS]
+                out.append({
+                    "code": code.strip(),
+                    "prof": p["id"],
+                    "year": post_year(r["postDate"]),
+                    "grade": r.get("grade"),
+                    "rating": r["overallRating"] if is_number(r.get("overallRating")) else None,
+                    "triple": tuple(ratings),
+                    "copied": all(is_number(x) and x == p.get(a) for x, a in zip(ratings, AVERAGES)),
+                    "fractional": any(is_number(x) and not float(x).is_integer() for x in ratings),
+                })
+    return out
+
+
+def in_variant(r, variant):
+    if variant == "excl_copied":
+        return not r["copied"]
+    if variant == "excl_copied_or_fractional":
+        return not r["copied"] and not r["fractional"]
+    return True
+
+
+def shrink(total, n, prior, c=C):
+    return (total + c * prior) / (n + c)
+
+
+def r4(x):
+    return None if x is None else round(x, 4)
+
+
+def grade_bucket(g):
+    return g if g in LETTERS else "other"
+
+
+def course_signals(rs, priors):
+    years = sorted(r["year"] for r in rs)
+    grades = Counter(grade_bucket(r["grade"]) for r in rs)
+    graded = sum(grades[g] for g in LETTERS)
+    rated = [r["rating"] for r in rs if r["rating"] is not None]
+    return {
+        "n_reviews": len(rs),
+        "n_professors": len({r["prof"] for r in rs}),
+        "first_year": years[0] if years else None,
+        "last_year": years[-1] if years else None,
+        "median_year": (float(median(years)) if years else None),
+        "grades": {g: grades[g] for g in LETTERS + ["other"]},
+        "n_graded": graded,
+        "a_share": r4(grades["A"] / graded) if graded else None,
+        "a_share_shrunk": r4(shrink(grades["A"], graded, priors["a_share"])),
+        "n_rated": len(rated),
+        "mean_rating": r4(sum(rated) / len(rated)) if rated else None,
+        "mean_rating_shrunk": r4(shrink(sum(rated), len(rated), priors["student_rating"])),
+    }
+
+
+def pool_priors(rs):
+    graded = [r for r in rs if r["grade"] in LETTERS]
+    rated = [r["rating"] for r in rs if r["rating"] is not None]
+    return {"a_share": sum(r["grade"] == "A" for r in graded) / len(graded) if graded else 0.0,
+            "student_rating": sum(rated) / len(rated) if rated else 0.0}
+
+
+def bucket(n):
+    for lo, hi, name in YEAR_BUCKETS:
+        if n >= lo and (hi is None or n <= hi):
+            return name
+
+
+def shares(counter):
+    total = sum(counter.values())
+    return {k: {"n": v, "share": r4(v / total) if total else None} for k, v in sorted(counter.items())}
+
+
+def analyse(professors, scope, per_major, qmap, groups, canon, titles=None, sources=None):
+    """Everything written, as one dict. Pure: the tests call it on hand-made fixtures.
+
+    qmap: quarter code -> semester targets; groups: quarter code -> cross-listing key; canon: semester code ->
+    graph id; sources: quarter code -> which mapping source gave it (for the report)."""
+    titles, sources = titles or {}, sources or {}
+    qstatus = quarter_status(qmap, groups)
+    preds = predecessors(qmap, groups)
+    reviews = reviews_of(professors)
+    for r in reviews:
+        r["status"], r["targets"] = classify(r["code"], qstatus, canon)
+    in_scope = lambda r: r["status"] == "counted" and r["targets"][0] in scope
+    scope_subjects = sorted({c.split()[0] for c in scope})
+
+    courses = {c: {"title": titles.get(c), "majors": scope[c], "variants": {}} for c in sorted(scope)}
+    priors, coverage, exclusions, years, single_prof = {}, {}, {}, {}, {}
+    for v in VARIANTS:
+        rs = [r for r in reviews if in_variant(r, v)]
+        counted = [r for r in rs if in_scope(r)]
+        priors[v] = {k: r4(x) for k, x in pool_priors(counted).items()}
+        by_course = defaultdict(list)
+        for r in counted:
+            by_course[r["targets"][0]].append(r)
+        for c in courses:
+            courses[c]["variants"][v] = course_signals(by_course[c], priors[v])
+        coverage[v] = {}
+        for major in MAJORS:
+            mine = [c for c in courses if major in scope[c]]
+            b = Counter(bucket(courses[c]["variants"][v]["n_reviews"]) for c in mine)
+            coverage[v][major] = {"courses": len(mine), **{name: b[name] for _, _, name in YEAR_BUCKETS}}
+        single_prof[v] = sum(1 for c in courses if courses[c]["variants"][v]["n_professors"] == 1)
+        years[v] = {str(y): n for y, n in sorted(Counter(r["year"] for r in counted).items())}
+        exclusions[v] = exclusion_report(rs, scope, scope_subjects, preds, sources)
+
+    return {
+        "meta": {
+            "source": {"repo": f"https://github.com/{REPO}", "branch": BRANCH, "commit": SHA,
+                       "file": "professor-dump.json", "blob": DUMP_BLOB, "licence": "AGPL-3.0"},
+            "C": C,
+            "priors": priors,
+            "variants": VARIANTS,
+            "grade_buckets": LETTERS + ["other"],
+            "other_grade_values": sorted({r["grade"] for r in reviews if grade_bucket(r["grade"]) == "other"},
+                                         key=str),
+            "signals": {"a_share": "A / (A+B+C+D+F) among reported grades",
+                        "mean_rating": "mean student rating (overallRating, 0-4)",
+                        "shrunk": "(sum + C * prior) / (n + C); n = reviews with a usable value; "
+                                  "prior = mean over every counted in-scope review of the variant"},
+        },
+        "scope": {"per_major": per_major, "courses": len(scope)},
+        "courses": courses,
+        "summary": {
+            "dump": {"professors": len(professors), "reviews": len(reviews)},
+            "coverage": coverage,
+            "single_professor_courses": single_prof,
+            "exclusions": exclusions,
+            "copied": copied_report(reviews, in_scope),
+            "years": years,
+        },
+    }
+
+
+def exclusion_report(rs, scope, scope_subjects, preds, sources):
+    status = Counter(r["status"] for r in rs)
+    counted_in = sum(1 for r in rs if r["status"] == "counted" and r["targets"][0] in scope)
+    one_to_many = defaultdict(lambda: {"targets": None, "reviews": 0})
+    merged = defaultdict(lambda: defaultdict(int))
+    missing = Counter()
+    no_eq = Counter()
+    for r in rs:
+        subject = r["code"].split()[0] if r["code"].split() else ""
+        if r["status"] == "one_to_many" and set(r["targets"]) & set(scope):
+            e = one_to_many[r["code"]]
+            e["targets"] = r["targets"]
+            e["in_scope_targets"] = sorted(set(r["targets"]) & set(scope))
+            e["labs_only_extra"] = len([t for t in r["targets"] if not t.endswith("L")]) == 1
+            e["reviews"] += 1
+        elif r["status"] == "merged" and r["targets"][0] in scope:
+            merged[r["targets"][0]][r["code"]] += 1
+        if r["status"] == "one_to_many" and r["code"] in one_to_many:
+            one_to_many[r["code"]]["source"] = sources.get(r["code"])
+        elif r["status"] == "missing" and subject in scope_subjects:
+            missing[r["code"]] += 1
+        elif r["status"] == "no_equivalent" and subject in scope_subjects:
+            no_eq[r["code"]] += 1
+    return {
+        "all_reviews_by_status": {s: status[s] for s in STATUSES},
+        "counted_in_scope": counted_in,
+        "counted_out_of_scope": status["counted"] - counted_in,
+        "one_to_many": {q: dict(e) for q, e in sorted(one_to_many.items())},
+        "one_to_many_reviews": sum(e["reviews"] for e in one_to_many.values()),
+        # every quarter predecessor of a merged in-scope course, with or without reviews, and its source
+        "merged": {s: {q: {"reviews": merged[s].get(q, 0), "source": sources.get(q)} for q in preds[s]}
+                   for s in sorted(merged)},
+        "merged_reviews": sum(n for qs in merged.values() for n in qs.values()),
+        "merged_courses_without_reviews": sorted(s for s in scope if len({q for q in preds.get(s, [])}) > 1
+                                                 and s not in merged),
+        "missing_in_scope_subjects": {"reviews": sum(missing.values()), "codes": len(missing),
+                                      "top": dict(sorted(missing.items(), key=lambda x: (-x[1], x[0]))[:25])},
+        "no_equivalent_in_scope_subjects": {"reviews": sum(no_eq.values()), "codes": dict(sorted(no_eq.items()))},
+    }
+
+
+def copied_report(reviews, in_scope):
+    """Rule 6: copied-average reviews among the counted in-scope reviews, and what their grade field looks like."""
+    mine = [r for r in reviews if in_scope(r)]
+    kind = lambda r: "copied" if r["copied"] else "fractional_not_copied" if r["fractional"] else "whole_not_copied"
+    period = lambda y: "before 2020" if y < 2020 else "2020-2021" if y < 2022 else "2022 and later"
+    by_kind = defaultdict(Counter)
+    for r in mine:
+        by_kind[kind(r)][grade_bucket(r["grade"])] += 1
+    by_period = defaultdict(Counter)
+    for r in mine:
+        by_period[period(r["year"])][kind(r)] += 1
+    # Dump-wide, aggregated over professors (counts of professors only, no professor's own numbers).
+    per_prof = defaultdict(list)
+    for r in reviews:
+        per_prof[r["prof"]].append(r)
+    prof_kinds = Counter()
+    for rs in per_prof.values():
+        k = sum(r["copied"] for r in rs)
+        prof_kinds["all copied" if k == len(rs) else "none copied" if k == 0 else "some copied"] += 1
+    old_same, old_many, old_same_grades_vary = 0, 0, 0
+    for rs in per_prof.values():
+        old = [r for r in rs if r["year"] < 2020]
+        if len(old) < 2:
+            continue
+        if len({r["triple"] for r in old}) == 1:
+            old_same += 1
+            old_same_grades_vary += len({r["grade"] for r in old}) > 1
+        else:
+            old_many += 1
+    total = len(mine)
+    return {
+        "in_scope_reviews": total,
+        "by_kind": {k: sum(by_kind[k].values()) for k in ["copied", "fractional_not_copied", "whole_not_copied"]},
+        "grades_by_kind": {k: shares(by_kind[k]) for k in sorted(by_kind)},
+        "kind_by_period": {p: dict(sorted(c.items())) for p, c in sorted(by_period.items())},
+        "dump_professors": dict(sorted(prof_kinds.items())),
+        "dump_professors_2plus_reviews_before_2020": {
+            "one_rating_triple_for_all": old_same, "more_than_one": old_many,
+            "one_triple_but_grades_vary": old_same_grades_vary},
+    }
+
+
+# ======================= report =======================
+
+def pct(a, b):
+    return f"{100 * a / b:.1f}%" if b else "-"
+
+
+def fmt(x, digits=3):
+    return "-" if x is None else f"{x:.{digits}f}"
+
+
+def report_text(res):
+    """The report, from the result as written (sorted keys), so it reads the same in memory or from the file."""
+    res = json.loads(dump_json(res))
+    m, s = res["meta"], res["summary"]
+    vs = list(VARIANTS)
+    L = ["# Polyratings reviews of elective courses: coverage (stage 1)", "",
+         "Generated by `prereq.analysis.polyratings` from `data/processed/polyratings/electives.json`; do not edit by hand.", "",
+         f"Source: Polyratings data dump, {m['source']['repo']}, branch `{m['source']['branch']}`, commit "
+         f"`{m['source']['commit']}` (AGPL-3.0). Per course only: no professor names, ids or per-professor numbers.", "",
+         "\"Reported grades\" are the grades reviewers report for themselves; \"student rating\" is a review's overall "
+         "rating (0-4). Neither is a measure of difficulty.", "",
+         "Every number is given for three review sets; this report does not choose between them:", ""]
+    L += [f"- `{v}`: {d}." for v, d in VARIANTS.items()]
+    d = s["dump"]
+    L += ["", f"The dump holds {d['reviews']:,} reviews of {d['professors']:,} professors.", "",
+          "## Scope", "",
+          "Courses in a group flagged `elective` in `programs.json`, in a major's groups or in a concentration's "
+          "groups. A course listed by several majors counts once in the course table and once per major below.", "",
+          "| Major | Courses (major groups) | Added by concentrations only | Total |", "|---|---|---|---|"]
+    for major in MAJORS:
+        x = res["scope"]["per_major"][major]
+        L.append(f"| {major} | {x['general']} | {x['concentrations_only']} | {x['total']} |")
+    L += ["", f"Distinct courses in scope: {res['scope']['courses']}.", "",
+          "## Coverage per major", "",
+          "Courses by the number of usable reviews: reviews counted for the course after the mapping below.", ""]
+    for v in vs:
+        L += [f"**`{v}`**", "", "| Major | Courses | 0 | 1-4 | 5-9 | 10+ |", "|---|---|---|---|---|---|"]
+        for major in MAJORS:
+            x = s["coverage"][v][major]
+            L.append(f"| {major} | {x['courses']} | {x['0']} | {x['1-4']} | {x['5-9']} | {x['10+']} |")
+        L.append("")
+    L += ["In-scope courses whose counted reviews all concern one professor (so their numbers are that one "
+          "professor's): " + ", ".join(f"`{v}` {s['single_professor_courses'][v]}" for v in vs) + ".", "",
+          "## Mapping reviews to semester courses", "",
+          "A semester code counts for its course. A quarter code counts only if the quarter-to-semester mapping "
+          "(q2s's order: official mapping, Formerly notes, requirement text; here for every subject) gives exactly "
+          "one semester course and no other quarter course has that course as its only target (a quarter course "
+          "that splits into several semester courses is a one-to-many case, not a merge). Quarter codes of one "
+          "cross-listed course are one quarter course: joined by a slash in a Formerly note (\"Formerly CPE/CSC "
+          "357\") or in the quarter catalog's \"Crosslisted as\" note (CSC and MATH pages only).", "",
+          "| | " + " | ".join(f"`{v}`" for v in vs) + " |", "|---" * (len(vs) + 1) + "|"]
+    ex = s["exclusions"]
+    rows = [("Reviews in the set", lambda e: sum(e["all_reviews_by_status"].values())),
+            ("Counted, in scope", lambda e: e["counted_in_scope"]),
+            ("Counted, course not in scope", lambda e: e["counted_out_of_scope"]),
+            ("Excluded, one-to-many with an in-scope target", lambda e: e["one_to_many_reviews"]),
+            ("Excluded, merged into an in-scope course", lambda e: e["merged_reviews"]),
+            ("Excluded, no semester equivalent (in-scope subjects)",
+             lambda e: e["no_equivalent_in_scope_subjects"]["reviews"]),
+            ("Excluded, no mapping (in-scope subjects)", lambda e: e["missing_in_scope_subjects"]["reviews"])]
+    for name, f in rows:
+        L.append(f"| {name} | " + " | ".join(f"{f(ex[v]):,}" for v in vs) + " |")
+    L += ["", "All reviews in the dump by mapping status (`all`): " +
+          ", ".join(f"{k} {n:,}" for k, n in ex["all"]["all_reviews_by_status"].items()) + ".", "",
+          "### One quarter course to several semester courses (`all`)", "",
+          "| Quarter code | Mapping source | Semester courses | In scope | Extra targets are labs only | Reviews |",
+          "|---|---|---|---|---|---|"]
+    for q, e in ex["all"]["one_to_many"].items():
+        L.append(f"| {q} | {e['source']} | {', '.join(e['targets'])} | {', '.join(e['in_scope_targets'])} | "
+                 f"{'yes' if e['labs_only_extra'] else 'no'} | {e['reviews']} |")
+    L += ["", "### Several quarter courses merged into one semester course (`all`, not pooled)", "",
+          "Every quarter code whose only semester course is the one shown, with its mapping source and its reviews. "
+          "Quarter codes of one cross-listed course count as one quarter course.", "",
+          "| Semester course | Quarter codes (source: reviews) |", "|---|---|"]
+    for sem, qs in ex["all"]["merged"].items():
+        L.append(f"| {sem} | " + ", ".join(f"{q} ({e['source']}: {e['reviews']})" for q, e in qs.items()) + " |")
+    miss = ex["all"]["missing_in_scope_subjects"]
+    L += ["", f"### No mapping (`all`)", "",
+          f"{miss['reviews']:,} reviews under {miss['codes']} codes in subjects that have an in-scope course. "
+          "Most reviewed:", "", "| Code | Reviews |", "|---|---|"]
+    L += [f"| {q} | {n} |" for q, n in miss["top"].items()]
+    noeq = ex["all"]["no_equivalent_in_scope_subjects"]
+    L += ["", f"No semester equivalent (official mapping), in-scope subjects: {noeq['reviews']:,} reviews "
+          f"({', '.join(f'{q}: {n}' for q, n in noeq['codes'].items()) or 'none'}).", ""]
+
+    cp = s["copied"]
+    t = cp["in_scope_reviews"]
+    k = cp["by_kind"]
+    L += ["## Copied-average reviews", "",
+          "A review is \"copied\" when its three ratings equal its professor's averages exactly. A review form gives "
+          "whole numbers 0-4, so a rating with a fraction is noted too (\"fractional\"). Counted in-scope reviews "
+          f"(`all`): {t:,}.", "",
+          "| Kind | Reviews | Share |", "|---|---|---|"]
+    names = {"copied": "Copied", "fractional_not_copied": "Fractional, not copied",
+             "whole_not_copied": "Whole numbers, not copied"}
+    L += [f"| {names[x]} | {k[x]:,} | {pct(k[x], t)} |" for x in names]
+    L += ["", "By posting period:", "", "| Period | Copied | Fractional, not copied | Whole numbers, not copied |",
+          "|---|---|---|---|"]
+    for p in ["before 2020", "2020-2021", "2022 and later"]:
+        c = cp["kind_by_period"].get(p, {})
+        L.append(f"| {p} | {c.get('copied', 0):,} | {c.get('fractional_not_copied', 0):,} | "
+                 f"{c.get('whole_not_copied', 0):,} |")
+    dp = cp["dump_professors"]
+    old = cp["dump_professors_2plus_reviews_before_2020"]
+    L += ["", "Whole dump, professors with at least one review: " + ", ".join(f"{k2} {n:,}" for k2, n in dp.items()) + ". "
+          f"Of the professors with two or more reviews posted before 2020, {old['one_rating_triple_for_all']:,} have "
+          f"the same three ratings on every one of those reviews and {old['more_than_one']:,} do not; of the first "
+          f"group, {old['one_triple_but_grades_vary']:,} have more than one reported grade among those reviews.", "",
+          "Reported grades by kind (share of the kind's reviews):", "",
+          "| Kind | " + " | ".join(LETTERS + ["other"]) + " |", "|---" * 7 + "|"]
+    for x in names:
+        g = cp["grades_by_kind"].get(x, {})
+        L.append(f"| {names[x]} | " + " | ".join(pct(g.get(b, {}).get("n", 0), k[x]) for b in LETTERS + ["other"]) + " |")
+    L += ["", f"Raw grade values in \"other\": {', '.join(m['other_grade_values'])}.", "",
+          "## Posting years of counted in-scope reviews", "",
+          "| Year | " + " | ".join(f"`{v}`" for v in vs) + " |", "|---" * (len(vs) + 1) + "|"]
+    all_years = sorted({y for v in vs for y in s["years"][v]})
+    for y in all_years:
+        L.append(f"| {y} | " + " | ".join(str(s["years"][v].get(y, 0)) for v in vs) + " |")
+    L += ["", "## Courses", "",
+          f"Shrunk signals: (sum + C x prior) / (n + C), C = {m['C']}, n = reviews with a usable value (a letter "
+          "grade A-F for the A-share, a number for the student rating), prior = the mean over every counted "
+          "in-scope review of the set. Priors: " +
+          "; ".join(f"`{v}` A-share {fmt(m['priors'][v]['a_share'])}, student rating "
+                    f"{fmt(m['priors'][v]['student_rating'])}" for v in vs) + ".", "",
+          "| Course | Majors | " + " | ".join(f"n `{v}` | A-share shrunk | Rating shrunk" for v in vs) + " |",
+          "|---|---" + "|---|---|---" * len(vs) + "|"]
+    for c, x in res["courses"].items():
+        cells = []
+        for v in vs:
+            y = x["variants"][v]
+            cells += [str(y["n_reviews"]), fmt(y["a_share_shrunk"]), fmt(y["mean_rating_shrunk"], 2)]
+        L.append(f"| {c} | {', '.join(x['majors'])} | " + " | ".join(cells) + " |")
+    L.append("")
+    return "\n".join(L)
+
+
+NOTICE = f"""Polyratings per-course aggregates (electives.json)
+
+Derived from the Polyratings data dump, https://github.com/{REPO}, branch `{BRANCH}`,
+commit {SHA}, file professor-dump.json. Polyratings (https://polyratings.dev) and its
+data are published under the GNU Affero General Public License v3.0; this derived data is distributed under
+the same licence (see LICENSE in this folder).
+
+Produced by src/prereq/analysis/polyratings.py in this repository. Changes from the source: reviews were
+mapped to semester course codes and aggregated per course; no professor names or ids, no review text and no
+per-professor numbers are included.
+"""
+
+
+def dump_json(res):
+    return json.dumps(res, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def check_blob(data):
+    got = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+    if got != DUMP_BLOB:
+        raise SystemExit(f"{DUMP} is not the pinned dump (blob {got}); run scripts/fetch_polyratings.py")
+
+
+def build():
+    data = DUMP.read_bytes()
+    check_blob(data)
+    professors = json.loads(data)
+    programs = json.loads(PROGRAMS.read_text(encoding="utf-8"))
+    sem_graph = load_graph(SEM_GRAPH)
+    sem_rows = json.loads(SEM_ROWS.read_text(encoding="utf-8"))
+    official = json.loads(OFFICIAL.read_text(encoding="utf-8"))
+    scope, per_major = elective_scope(programs)
+    qmap = quarter_mapping(sem_rows, sem_graph, official)
+    titles = {n["id"]: n.get("title") for n in sem_graph["nodes"]}
+    return analyse(professors, scope, per_major, {q: t for q, (t, _) in qmap.items()}, quarter_alias_groups(sem_rows, quarter_crosslistings()),
+                   semester_canon(sem_rows, sem_graph), titles, {q: src for q, (_, src) in qmap.items()})
+
+
+def main():
+    res = build()
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    OUT_JSON.write_text(dump_json(res), encoding="utf-8")
+    licence = DUMP.parent / "LICENSE"
+    if licence.exists():
+        (OUT_DIR / "LICENSE").write_bytes(licence.read_bytes())
+    (OUT_DIR / "NOTICE").write_text(NOTICE, encoding="utf-8")
+    OUT_MD.parent.mkdir(parents=True, exist_ok=True)
+    OUT_MD.write_text(report_text(res), encoding="utf-8")
+    s = res["summary"]
+    for v in VARIANTS:
+        e = s["exclusions"][v]
+        print(f"{v}: {e['counted_in_scope']} counted in scope; one-to-many {e['one_to_many_reviews']}, "
+              f"merged {e['merged_reviews']}, missing {e['missing_in_scope_subjects']['reviews']}")
+    print(f"-> {OUT_JSON}, {OUT_MD}")
+
+
+if __name__ == "__main__":
+    main()
