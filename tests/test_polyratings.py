@@ -4,6 +4,7 @@ Fixture tests always run. Tests that read the dump (data/raw/polyratings/profess
 scripts/fetch_polyratings.py) skip when it is absent."""
 import json
 import re
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import pytest
@@ -141,24 +142,26 @@ def test_shrink_formula():
 
 def test_signals_use_per_signal_n_and_pool_prior():
     res = fixture_result()
-    v = res["courses"]["CSC 5000"]["variants"]["all"]                       # one review, grade N/A, rating 0
+    v = res["courses"]["CSC 5000"]["variants"]["all"]                       # one review, one professor: counts only
     pri = res["meta"]["priors"]["all"]
-    assert v["n_graded"] == 0 and v["a_share"] is None and v["a_share_shrunk"] == pri["a_share"]
-    assert v["grades"]["other"] == 1 and v["n_rated"] == 1
-    assert v["mean_rating_shrunk"] == pytest.approx(P.shrink(0, 1, pri["student_rating"]), abs=1e-4)
+    assert v["n_graded"] == 0 and v["n_rated"] == 1 and v["values"] is False
+    assert not set(v) & (VALUE_KEYS | {"grades"})
     # prior: pooled over every counted in-scope review (9: 8 letter grades, 5 of them A)
     assert pri["a_share"] == pytest.approx(5 / 8, abs=1e-4)
     ratings = [4, 2, 3.5, 3.5, 1.5, 1, 3, 3, 0]
     assert pri["student_rating"] == pytest.approx(sum(ratings) / len(ratings), abs=1e-4)
-    w = res["courses"]["CSC 1001"]["variants"]["all"]
-    assert w["a_share_shrunk"] == pytest.approx(P.shrink(3, 5, 5 / 8), abs=1e-4)
+    w = res["courses"]["CSC 1001"]["variants"]["all"]                       # 2-2-1 over 3 professors: values
+    assert w["values"] and w["a_share_shrunk"] == pytest.approx(P.shrink(3, 5, 5 / 8), abs=1e-4)
+    assert w["mean_rating_shrunk"] == pytest.approx(P.shrink(14.5, 5, pri["student_rating"]), abs=1e-4)
 
 
 # ---------------------------------------------------------------- determinism and privacy
 
 ALLOWED_COURSE_KEYS = {"title", "majors", "variants"}
-ALLOWED_SIGNAL_KEYS = {"n_reviews", "n_professors", "first_year", "last_year", "median_year", "grades", "n_graded",
-                       "a_share", "a_share_shrunk", "n_rated", "mean_rating", "mean_rating_shrunk"}
+VALUE_KEYS = set(P.VALUE_KEYS)
+SIGNAL_COUNT_KEYS = {"n_reviews", "n_professors", "first_year", "last_year", "median_year", "n_graded", "n_rated",
+                     "values"}
+ALLOWED_SIGNAL_KEYS = SIGNAL_COUNT_KEYS | VALUE_KEYS | {"grades"}
 # dump fields that identify a professor or carry a review's own words
 FORBIDDEN_KEYS = {"id", "professor", "prof", "firstName", "lastName", "name", "department", "tags", "rating",
                   "triple", "numEvals", "materialClear", "studentDifficulties", "overallRating"}
@@ -174,8 +177,9 @@ def keys_of(o, path=""):
             yield from keys_of(x, path)
 
 
-DISPLAY_COUNT_KEYS = {"title", "majors", "groups", "n_reviews", "n_graded", "n_rated", "n_professors", "shown"}
-DISPLAY_VALUE_KEYS = {"first_year", "last_year", "a_share", "a_share_shrunk", "mean_rating", "mean_rating_shrunk"}
+DISPLAY_COUNT_KEYS = {"title", "majors", "groups", "n_reviews", "n_graded", "n_rated", "n_professors", "first_year",
+                      "last_year", "shown", "shown_without_share_rule"}
+DISPLAY_VALUE_KEYS = {"a_share", "a_share_shrunk", "mean_rating", "mean_rating_shrunk"}
 
 
 def check_display(d):
@@ -194,7 +198,7 @@ def check_private(res, text, professors):
     for c in res["courses"].values():
         assert set(c) == ALLOWED_COURSE_KEYS
         for v in c["variants"].values():
-            assert set(v) == ALLOWED_SIGNAL_KEYS
+            assert set(v) == (ALLOWED_SIGNAL_KEYS if v["values"] else SIGNAL_COUNT_KEYS)
     for k in keys_of(res):
         assert k.rsplit(".", 1)[1] not in FORBIDDEN_KEYS, k
     # A last name may also be an ordinary word: allowed only where the same word is in a course title or in the
@@ -307,6 +311,11 @@ def rv(year, grade, prof="p1"):
     return {"year": year, "grade": grade, "prof": prof}
 
 
+def spread(rs):
+    """The same reviews, alternating between two professors (passes the privacy rule)."""
+    return [dict(r, prof=f"p{i % 2}") for i, r in enumerate(rs)]
+
+
 def test_era_split_boundary():
     before, after = P.era_split([rv(2020, "A"), rv(2021, "B"), rv(2022, "C"), rv(2026, "A")])
     assert [r["year"] for r in before] == [2020, 2021] and [r["year"] for r in after] == [2022, 2026]
@@ -314,7 +323,7 @@ def test_era_split_boundary():
 
 
 def test_era_report_counts_only_letter_grades_and_needs_both_periods():
-    by_course = {
+    by_course = {c: spread(rs) for c, rs in {
         # before: 10 letter grades, 4 A (N/A not counted); after: 10, 8 A  -> rose by 0.4
         "X 1000": [rv(2010, "A")] * 4 + [rv(2010, "B")] * 6 + [rv(2010, "N/A")] * 5
                   + [rv(2023, "A")] * 8 + [rv(2023, "C")] * 2,
@@ -324,10 +333,17 @@ def test_era_report_counts_only_letter_grades_and_needs_both_periods():
         "Z 1000": [rv(2001, "A")] * 5 + [rv(2001, "B")] * 5 + [rv(2025, "A")] * 5 + [rv(2025, "B")] * 5,
         # only 9 letter grades after 2022 (one CR): left out
         "W 1000": [rv(2001, "A")] * 10 + [rv(2025, "A")] * 9 + [rv(2025, "CR")],
-    }
+    }.items()}
+    # one professor before 2022: qualifies, but no values and not in the statistics
+    by_course["V 1000"] = [rv(2001, "A", "p9")] * 10 + spread([rv(2025, "A")] * 10)
+    e = P.era_report(by_course)
+    assert e["n_qualifying"] == 4 and e["n_courses"] == 3
+    assert e["courses"]["V 1000"] == {"before": {"n_graded": 10}, "after": {"n_graded": 10}, "values": False}
+    del by_course["V 1000"]
     e = P.era_report(by_course)
     assert sorted(e["courses"]) == ["X 1000", "Y 1000", "Z 1000"]
-    assert e["courses"]["X 1000"] == {"before": {"n_graded": 10, "a_share": 0.4}, "after": {"n_graded": 10, "a_share": 0.8}}
+    assert e["courses"]["X 1000"] == {"before": {"n_graded": 10, "a_share": 0.4},
+                                      "after": {"n_graded": 10, "a_share": 0.8}, "values": True}
     assert (e["rose"], e["fell"], e["same"]) == (1, 1, 1)
     assert e["mean_difference"] == pytest.approx((0.4 - 0.2 + 0) / 3, abs=1e-4)
     # before: X .4, Y .5, Z .5 ; after: X .8, Y .3, Z .5  -> ranks (1, 2.5, 2.5) vs (3, 1, 2)
@@ -481,8 +497,8 @@ def test_recent_set():
 
 
 def test_display_report_counts_only_when_not_shown():
-    by_course = {"A 1000": [dict(rv(2024, "A", "p1"), rating=4)] * 4 + [dict(rv(2025, "B", "p2"), rating=2)],
-                 "B 1000": [dict(rv(2024, "A", "p1"), rating=4)] * 9}
+    by_course = {"A 1000": [dict(rv(2024, "A", "p1"), rating=4)] * 7 + [dict(rv(2025, "B", "p2"), rating=2)] * 3,
+                 "B 1000": [dict(rv(2024, "A", "p1"), rating=4)] * 9 + [dict(rv(2025, "B", "p2"), rating=2)]}
     scope = {"A 1000": ["CS"], "B 1000": ["CS"], "C 1000": ["EE"]}
     groups = [{"major": "CS", "group": "CS-g1", "label": "Technical Electives", "where": "major groups",
                "kept": True, "codes": ["A 1000", "B 1000"]},
@@ -491,13 +507,15 @@ def test_display_report_counts_only_when_not_shown():
     d = P.display_report(by_course, scope, groups, {"a_share": 0.5, "student_rating": 3.0}, {})
     check_display(d)
     a, b = d["courses"]["A 1000"], d["courses"]["B 1000"]
-    assert a["shown"] and a["n_graded"] == 5 and a["n_professors"] == 2 and a["groups"] == ["CS-g1"]
-    assert a["a_share"] == 0.8 and a["a_share_shrunk"] == pytest.approx(P.shrink(4, 5, 0.5), abs=1e-4)
-    assert a["mean_rating_shrunk"] == pytest.approx(P.shrink(18, 5, 3.0), abs=1e-4)
+    assert a["shown"] and a["n_graded"] == 10 and a["n_professors"] == 2 and a["groups"] == ["CS-g1"]
+    assert a["a_share"] == 0.7 and a["a_share_shrunk"] == pytest.approx(P.shrink(7, 10, 0.5), abs=1e-4)
+    assert a["mean_rating_shrunk"] == pytest.approx(P.shrink(34, 10, 3.0), abs=1e-4)
     assert (a["first_year"], a["last_year"]) == (2024, 2025)
-    assert not b["shown"] and "a_share" not in b and "mean_rating" not in b and b["n_professors"] == 1
+    # 9-1: two professors and 5+ letter grades (shown before the share rule), but fails it
+    assert b["shown_without_share_rule"] and not b["shown"]
+    assert not set(b) & DISPLAY_VALUE_KEYS and b["n_professors"] == 2
     assert d["courses"]["C 1000"]["groups"] == []
-    assert d["coverage"]["per_major"]["CS"] == {"courses": 2, "shown": 1}
+    assert d["coverage"]["per_major"]["CS"] == {"courses": 2, "shown": 1, "shown_without_share_rule": 2}
     assert d["coverage"]["per_group"] == [{"major": "CS", "group": "CS-g1", "label": "Technical Electives",
                                            "where": "major groups", "courses": 2, "shown": 1}]
     assert d["meta"]["C"] == 10 and d["meta"]["priors"] == {"a_share": 0.5, "student_rating": 3.0}
@@ -513,3 +531,108 @@ def test_q2s_outputs_unchanged():
         except (OSError, subprocess.CalledProcessError):
             pytest.skip("not a git checkout")
         assert (ROOT / path).read_bytes() == head, path
+
+
+# ---------------------------------------------------------------- stage 1d: one privacy rule for every output
+
+
+def reviews_by_prof(counts):
+    return [rv(2024, "A", f"p{i}") for i, n in enumerate(counts) for _ in range(n)]
+
+
+def test_privacy_rule_fixtures():
+    assert P.MAX_PROFESSOR_SHARE == 0.75 and P.MIN_PROFESSORS == 2
+    assert not P.values_allowed(reviews_by_prof([9, 1]))          # top professor 90%
+    assert P.values_allowed(reviews_by_prof([7, 3]))              # 70%
+    assert not P.values_allowed(reviews_by_prof([12]))            # one professor
+    assert P.values_allowed(reviews_by_prof([3, 1]))              # exactly 75%: passes
+    assert not P.values_allowed(reviews_by_prof([4, 1]))          # 80%
+    assert P.values_allowed(reviews_by_prof([1, 1]))
+
+
+def test_course_signals_follow_the_rule():
+    pri = {"a_share": 0.5, "student_rating": 3.0}
+    for counts, ok in [([9, 1], False), ([7, 3], True), ([5], False)]:
+        rs = [dict(r, rating=3) for r in reviews_by_prof(counts)]
+        sig = P.course_signals(rs, pri)
+        assert sig["values"] is ok
+        assert bool(set(sig) & (VALUE_KEYS | {"grades"})) is ok
+        assert sig["n_reviews"] == sum(counts) and sig["n_professors"] == len(counts)
+    assert P.course_signals([], pri)["values"] is False
+    assert P.shown_rule([dict(r, grade="N/A") for r in reviews_by_prof([3, 3])]) is False   # no letter grades
+    assert P.shown_rule(reviews_by_prof([3, 2])) and not P.shown_rule(reviews_by_prof([3, 1]))  # 4 graded
+
+
+def check_rule_in_outputs(electives, display, md):
+    """No course failing the rule carries a value key, in any output; the report shows "-" for it."""
+    failing = defaultdict(set)
+    for c, x in electives["courses"].items():
+        for v, y in x["variants"].items():
+            if not y["values"]:
+                assert not set(y) & (VALUE_KEYS | {"grades"}), (c, v)
+                failing[v].add(c)
+            else:
+                assert y["n_professors"] >= P.MIN_PROFESSORS
+    for v, e in electives["summary"]["era"].items():
+        for c, row in e["courses"].items():
+            if not row["values"]:
+                assert "a_share" not in row["before"] and "a_share" not in row["after"], (c, v)
+    for c, x in display["courses"].items():
+        if not x["shown"]:
+            assert not set(x) & DISPLAY_VALUE_KEYS, c
+    assert display["meta"]["max_professor_share"] == electives["meta"]["max_professor_share"] == 0.75
+    # report: the course table cells (n, A-share shrunk, rating shrunk per set) are "-" for a failing set
+    section = md.split("\n## Courses\n", 1)[1]
+    variants = list(P.VARIANTS)
+    checked = 0
+    for line in section.splitlines():
+        cells = [x.strip() for x in line.strip("|").split("|")]
+        if len(cells) != 2 + 3 * len(variants) or cells[0] not in electives["courses"]:
+            continue
+        checked += 1
+        for i, v in enumerate(variants):
+            if cells[0] in failing[v]:
+                assert cells[3 + 3 * i] == cells[4 + 3 * i] == "-", (cells[0], v)
+    assert checked == len(electives["courses"]), checked
+    # report: shown courses only in the shown lists
+    shown_part = md.split("### Shown courses by major", 1)[1].split("\n## ", 1)[0]
+    for code in re.findall(r"^\| ([A-Z]{2,5} \d{4}[A-Z]?) \|", shown_part, re.M):
+        assert display["courses"][code]["shown"], code
+
+
+def test_rule_in_fixture_outputs():
+    res = fixture_result()
+    e = json.loads(P.electives_json(res))
+    check_rule_in_outputs(e, json.loads(P.display_json(res)), P.report_text(res))
+    assert e["courses"]["CSC 3001"]["variants"]["all"]["values"] is False       # both reviews from p1
+    assert e["courses"]["CSC 1001"]["variants"]["all"]["values"] is True        # 2-2-1
+
+
+@needs_dump
+def test_rule_in_every_output_file(monkeypatch):
+    """Recompute every course's verdict from the dump, independently of course_signals, and check the files."""
+    monkeypatch.chdir(ROOT)
+    electives = json.loads(P.OUT_JSON.read_text(encoding="utf-8"))
+    display = json.loads(P.OUT_DISPLAY.read_text(encoding="utf-8"))
+    check_rule_in_outputs(electives, display, P.OUT_MD.read_text(encoding="utf-8"))
+    rows = json.loads(P.SEM_ROWS.read_text(encoding="utf-8"))
+    graph = load_graph(P.SEM_GRAPH)
+    qmap, _, weak, _ = P.corrected_mapping(
+        P.mapping_sources(rows, graph, json.loads(P.OFFICIAL.read_text(encoding="utf-8"))))
+    qstatus = P.quarter_status(qmap, P.quarter_alias_groups(rows, P.quarter_crosslistings()), weak)
+    canon = P.semester_canon(rows, graph)
+    scope = set(electives["courses"])
+    per_course = defaultdict(lambda: defaultdict(Counter))
+    for r in P.reviews_of(json.loads(P.DUMP.read_text(encoding="utf-8"))):
+        status, targets = P.classify(r["code"], qstatus, canon)
+        if status == "counted" and targets[0] in scope:
+            for v in P.VARIANTS:
+                if P.in_variant(r, v):
+                    per_course[targets[0]][v][r["prof"]] += 1
+    for c, x in electives["courses"].items():
+        for v, y in x["variants"].items():
+            profs = per_course[c][v]
+            ok = len(profs) >= 2 and max(profs.values()) / sum(profs.values()) <= 0.75 if profs else False
+            assert y["values"] is ok, (c, v)
+            if v == P.DISPLAY_SET:
+                assert display["courses"][c]["shown"] is (ok and y["n_graded"] >= 5), c

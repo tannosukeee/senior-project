@@ -1,9 +1,11 @@
 {
  "courses": {
   "ART 3332": {
+   "first_year": null,
    "groups": [
     "CS-graphics-g3"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -12,12 +14,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Three-dimensional Design and Modeling for Animation and Interactive Art"
   },
   "ART 4433": {
+   "first_year": null,
    "groups": [
     "CS-graphics-g3"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -26,12 +31,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "The Art of Mixed Reality"
   },
   "BMED 3410": {
+   "first_year": null,
    "groups": [
     "CPE-robotics-and-autonomous-systems-g4"
    ],
+   "last_year": null,
    "majors": [
     "CPE"
    ],
@@ -40,6 +48,7 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Biomechanics"
   },
   "CHEM 1120": {
@@ -56,10 +65,11 @@
    "mean_rating": 2.5519,
    "mean_rating_shrunk": 2.5596,
    "n_graded": 206,
-   "n_professors": 37,
+   "n_professors": 38,
    "n_rated": 308,
    "n_reviews": 308,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Fundamentals of Chemical Structure and Properties"
   },
   "CHEM 1122": {
@@ -76,10 +86,11 @@
    "mean_rating": 2.6239,
    "mean_rating_shrunk": 2.6383,
    "n_graded": 78,
-   "n_professors": 27,
+   "n_professors": 28,
    "n_rated": 109,
    "n_reviews": 109,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Fundamentals of Chemical Reactivity"
   },
   "CPE 2301": {
@@ -97,10 +108,11 @@
    "mean_rating": 1.25,
    "mean_rating_shrunk": 1.4709,
    "n_graded": 26,
-   "n_professors": 8,
+   "n_professors": 9,
    "n_rated": 60,
    "n_reviews": 60,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Introduction to HDL and Digital Design Laboratory"
   },
   "CPE 3160": {
@@ -121,6 +133,7 @@
    "n_rated": 9,
    "n_reviews": 9,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Microcontrollers and Embedded Applications"
   },
   "CPE 3300": {
@@ -144,13 +157,16 @@
    "n_rated": 12,
    "n_reviews": 12,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Computer Architecture"
   },
   "CPE 4140": {
+   "first_year": null,
    "groups": [
     "CPE-robotics-and-autonomous-systems-g4",
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -160,13 +176,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Robotic Systems Integration"
   },
   "CPE 4160": {
+   "first_year": null,
    "groups": [
     "CPE-robotics-and-autonomous-systems-g4",
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -176,14 +195,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Autonomous Mobile Robotics"
   },
   "CPE 4180": {
+   "first_year": null,
    "groups": [
     "CPE-robotics-and-autonomous-systems-g4",
     "CS-g24",
     "EE-g32"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS",
@@ -194,12 +216,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Microcontrollers and Embedded Applications"
   },
   "CPE 4190": {
+   "first_year": 2025,
    "groups": [
     "CS-g24"
    ],
+   "last_year": 2025,
    "majors": [
     "CS"
    ],
@@ -208,14 +233,17 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Applied Parallel Computing"
   },
   "CPE 4220": {
+   "first_year": null,
    "groups": [
     "CPE-security-g5",
     "CS-g24",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -225,14 +253,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Network Security"
   },
   "CPE 4250": {
+   "first_year": null,
    "groups": [
     "CPE-security-g5",
     "CS-g24",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -242,9 +273,11 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Wireless Security"
   },
   "CPE 4280": {
+   "first_year": 2022,
    "groups": [
     "CPE-computer-hardware-engineering-g3",
     "CPE-robotics-and-autonomous-systems-g4",
@@ -252,6 +285,7 @@
     "CS-g24",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": 2022,
    "majors": [
     "CPE",
     "CS"
@@ -261,6 +295,7 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Introduction to Hardware Security"
   },
   "CPE 4300": {
@@ -283,14 +318,17 @@
    "n_rated": 10,
    "n_reviews": 10,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Advanced Computer Architecture"
   },
   "CPE 4390": {
+   "first_year": 2026,
    "groups": [
     "CPE-robotics-and-autonomous-systems-g4",
     "CS-g24",
     "EE-g32"
    ],
+   "last_year": 2026,
    "majors": [
     "CPE",
     "CS",
@@ -301,12 +339,15 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Introduction to Real-Time Operating Systems"
   },
   "CPE 4400": {
+   "first_year": null,
    "groups": [
     "CPE-computer-hardware-engineering-g3"
    ],
+   "last_year": null,
    "majors": [
     "CPE"
    ],
@@ -315,14 +356,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Problems for Undergraduates"
   },
   "CPE 4420": {
+   "first_year": 2026,
    "groups": [
     "CPE-robotics-and-autonomous-systems-g4",
     "CS-g24",
     "EE-g32"
    ],
+   "last_year": 2026,
    "majors": [
     "CPE",
     "CS",
@@ -333,15 +377,18 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "High-Performance Embedded Systems"
   },
   "CPE 4455": {
+   "first_year": null,
    "groups": [
     "CPE-computer-hardware-engineering-g3",
     "CPE-robotics-and-autonomous-systems-g4",
     "CS-g24",
     "EE-g32"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS",
@@ -352,13 +399,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Design of Fault-Tolerant Systems"
   },
   "CPE 4464": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -367,12 +417,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Introduction to Computer Networks"
   },
   "CPE 4465": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -381,12 +434,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Computer Networks"
   },
   "CPE 4470": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -395,12 +451,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Topics"
   },
   "CPE 4471": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -409,12 +468,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Laboratory"
   },
   "CPE 4472": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -423,14 +485,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Activity"
   },
   "CPE 4491": {
+   "first_year": null,
    "groups": [
     "CPE-computer-hardware-engineering-g3",
     "CPE-robotics-and-autonomous-systems-g4",
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -440,14 +505,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Seminar in Computer Engineering"
   },
   "CPE 4492": {
+   "first_year": null,
    "groups": [
     "CPE-computer-hardware-engineering-g3",
     "CPE-robotics-and-autonomous-systems-g4",
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -457,14 +525,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Research Experience in Computer Engineering"
   },
   "CPE 4493": {
+   "first_year": null,
    "groups": [
     "CPE-computer-hardware-engineering-g3",
     "CPE-robotics-and-autonomous-systems-g4",
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -474,12 +545,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Projects in Computer Engineering"
   },
   "CPE 4495": {
+   "first_year": null,
    "groups": [
     "CPE-security-g5"
    ],
+   "last_year": null,
    "majors": [
     "CPE"
    ],
@@ -488,12 +562,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Cooperative Education Experience"
   },
   "CPE 4650": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -502,12 +579,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Scalable Server Implementation and Testing"
   },
   "CPE 5300": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -516,12 +596,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Computer Microarchitecture"
   },
   "CPE 5350": {
+   "first_year": 2026,
    "groups": [
     "EE-g32"
    ],
+   "last_year": 2026,
    "majors": [
     "EE"
    ],
@@ -530,12 +613,15 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Digital Systems Design"
   },
   "CPE 5420": {
+   "first_year": 2025,
    "groups": [
     "CS-g24"
    ],
+   "last_year": 2025,
    "majors": [
     "CS"
    ],
@@ -544,12 +630,15 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced High-Performance Embedded Systems"
   },
   "CPE 5564": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -558,12 +647,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Research Topics in Computer Networks"
   },
   "CPE 5660": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -572,6 +664,7 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Computer Systems"
   },
   "CSC 2001": {
@@ -594,13 +687,16 @@
    "n_rated": 111,
    "n_reviews": 111,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Data Structures"
   },
   "CSC 2001L": {
+   "first_year": null,
    "groups": [
     "EE-g33",
     "STAT-g14"
    ],
+   "last_year": null,
    "majors": [
     "EE",
     "STAT"
@@ -610,12 +706,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Data Structures Laboratory"
   },
   "CSC 2600": {
+   "first_year": null,
    "groups": [
     "PHYS-g14"
    ],
+   "last_year": null,
    "majors": [
     "PHYS"
    ],
@@ -624,12 +723,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Computing with Data"
   },
   "CSC 3001": {
+   "first_year": null,
    "groups": [
     "CPE-security-g5"
    ],
+   "last_year": null,
    "majors": [
     "CPE"
    ],
@@ -638,12 +740,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Modern Application Development"
   },
   "CSC 3100": {
+   "first_year": 2026,
    "groups": [
     "CPE-security-g5"
    ],
+   "last_year": 2026,
    "majors": [
     "CPE"
    ],
@@ -652,12 +757,15 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Software Engineering"
   },
   "CSC 3113": {
+   "first_year": 2022,
    "groups": [
     "CS-g24"
    ],
+   "last_year": 2026,
    "majors": [
     "CS"
    ],
@@ -666,14 +774,17 @@
    "n_rated": 2,
    "n_reviews": 2,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Teaching Computing"
   },
   "CSC 3203": {
+   "first_year": 2023,
    "groups": [
     "CPE-security-g5",
     "CS-g24",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": 2023,
    "majors": [
     "CPE",
     "CS"
@@ -683,13 +794,16 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Cryptography Engineering and Applications"
   },
   "CSC 3250": {
+   "first_year": null,
    "groups": [
     "CPE-security-g5",
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -699,6 +813,7 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Introduction to Privacy: Policy and Technology"
   },
   "CSC 3445": {
@@ -719,6 +834,7 @@
    "n_rated": 13,
    "n_reviews": 13,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Theory of Computation"
   },
   "CSC 3449": {
@@ -737,16 +853,19 @@
    "mean_rating": 2.9833,
    "mean_rating_shrunk": 2.9566,
    "n_graded": 41,
-   "n_professors": 6,
+   "n_professors": 7,
    "n_rated": 60,
    "n_reviews": 60,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Algorithms and Complexity"
   },
   "CSC 3660": {
+   "first_year": 2026,
    "groups": [
     "CS-g24"
    ],
+   "last_year": 2026,
    "majors": [
     "CS"
    ],
@@ -755,12 +874,15 @@
    "n_rated": 2,
    "n_reviews": 2,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Introduction to Databases"
   },
   "CSC 3662": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -769,6 +891,7 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Introduction to Non-Relational Database Systems"
   },
   "CSC 3665": {
@@ -793,13 +916,16 @@
    "n_rated": 22,
    "n_reviews": 22,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Introduction to Database Management Systems"
   },
   "CSC 3710": {
+   "first_year": 2026,
    "groups": [
     "CS-g24",
     "CS-graphics-g3"
    ],
+   "last_year": 2026,
    "majors": [
     "CS"
    ],
@@ -808,14 +934,17 @@
    "n_rated": 3,
    "n_reviews": 3,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Game Design and Development"
   },
   "CSC 3760": {
+   "first_year": 2026,
    "groups": [
     "CS-g24",
     "CS-game-development-g4",
     "CS-graphics-g3"
    ],
+   "last_year": 2026,
    "majors": [
     "CS"
    ],
@@ -824,13 +953,16 @@
    "n_rated": 2,
    "n_reviews": 2,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Introduction to Mixed Reality"
   },
   "CSC 3780": {
+   "first_year": 2022,
    "groups": [
     "CS-g24",
     "CS-graphics-g3"
    ],
+   "last_year": 2026,
    "majors": [
     "CS"
    ],
@@ -839,13 +971,16 @@
    "n_rated": 10,
    "n_reviews": 10,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Game Engineering and Critical Analysis"
   },
   "CSC 4036": {
+   "first_year": 2024,
    "groups": [
     "CS-g24",
     "CS-game-development-g4"
    ],
+   "last_year": 2024,
    "majors": [
     "CS"
    ],
@@ -854,27 +989,33 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Mobile Application Development"
   },
   "CSC 4037": {
+   "first_year": 2024,
    "groups": [
     "CS-g24",
     "CS-game-development-g4"
    ],
+   "last_year": 2025,
    "majors": [
     "CS"
    ],
    "n_graded": 0,
-   "n_professors": 0,
+   "n_professors": 1,
    "n_rated": 2,
    "n_reviews": 2,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Web Development"
   },
   "CSC 4091": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -883,12 +1024,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Seminars in Computer Science"
   },
   "CSC 4092": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -897,12 +1041,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Research Experience in Computer Science"
   },
   "CSC 4093": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -911,13 +1058,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Projects in Computer Science"
   },
   "CSC 4100": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "SE-g13"
    ],
+   "last_year": null,
    "majors": [
     "CS",
     "SE"
@@ -927,12 +1077,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Software Evaluation"
   },
   "CSC 4160": {
+   "first_year": 2023,
    "groups": [
     "CS-g24"
    ],
+   "last_year": 2023,
    "majors": [
     "CS"
    ],
@@ -941,12 +1094,15 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Software Engineering Capstone I"
   },
   "CSC 4161": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -955,13 +1111,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Senior Project - Software Engineering Capstone II"
   },
   "CSC 4170": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "SE-g13"
    ],
+   "last_year": null,
    "majors": [
     "CS",
     "SE"
@@ -971,6 +1130,7 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Topics in Software Engineering"
   },
   "CSC 4184": {
@@ -994,30 +1154,36 @@
    "n_rated": 7,
    "n_reviews": 7,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "User-Centered UI/UX Design"
   },
   "CSC 4186": {
+   "first_year": 2026,
    "groups": [
     "CS-g24",
     "CS-game-development-g4",
     "SE-g13"
    ],
+   "last_year": 2026,
    "majors": [
     "CS",
     "SE"
    ],
    "n_graded": 1,
-   "n_professors": 1,
+   "n_professors": 2,
    "n_rated": 7,
    "n_reviews": 7,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Human-Computer Interaction"
   },
   "CSC 4191": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "SE-g13"
    ],
+   "last_year": null,
    "majors": [
     "CS",
     "SE"
@@ -1027,13 +1193,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Seminars in Software Engineering"
   },
   "CSC 4192": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "SE-g13"
    ],
+   "last_year": null,
    "majors": [
     "CS",
     "SE"
@@ -1043,13 +1212,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Research Experience in Software Engineering"
   },
   "CSC 4193": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "SE-g13"
    ],
+   "last_year": null,
    "majors": [
     "CS",
     "SE"
@@ -1059,15 +1231,18 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Projects in Software Engineering"
   },
   "CSC 4210": {
+   "first_year": null,
    "groups": [
     "CPE-security-g5",
     "CS-g24",
     "CS-privacy-and-security-g3",
     "SE-g13"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS",
@@ -1078,14 +1253,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Software Security"
   },
   "CSC 4212": {
+   "first_year": null,
    "groups": [
     "CPE-security-g5",
     "CS-g24",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -1095,14 +1273,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Malware Design and Analysis"
   },
   "CSC 4214": {
+   "first_year": null,
    "groups": [
     "CPE-security-g5",
     "CS-g24",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -1112,14 +1293,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Binary Exploitation: Tools and Techniques"
   },
   "CSC 4230": {
+   "first_year": null,
    "groups": [
     "CPE-security-g5",
     "CS-g24",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -1129,12 +1313,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Web and Cloud Security"
   },
   "CSC 4260": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1143,12 +1330,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Interdisciplinary Privacy and Security Capstone I"
   },
   "CSC 4261": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1157,14 +1347,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Senior Project - Privacy and Security Capstone II"
   },
   "CSC 4270": {
+   "first_year": null,
    "groups": [
     "CPE-security-g5",
     "CS-g24",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -1174,15 +1367,18 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Topics in Computer Security"
   },
   "CSC 4291": {
+   "first_year": null,
    "groups": [
     "CPE-robotics-and-autonomous-systems-g4",
     "CPE-security-g5",
     "CS-g24",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -1192,15 +1388,18 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Seminars in Privacy and Security"
   },
   "CSC 4292": {
+   "first_year": null,
    "groups": [
     "CPE-robotics-and-autonomous-systems-g4",
     "CPE-security-g5",
     "CS-g24",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -1210,15 +1409,18 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Research Experience in Privacy and Security"
   },
   "CSC 4293": {
+   "first_year": null,
    "groups": [
     "CPE-robotics-and-autonomous-systems-g4",
     "CPE-security-g5",
     "CS-g24",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -1228,14 +1430,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Projects in Privacy and Security"
   },
   "CSC 4310": {
+   "first_year": 2022,
    "groups": [
     "CPE-security-g5",
     "CS-g24",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": 2022,
    "majors": [
     "CPE",
     "CS"
@@ -1245,12 +1450,15 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Compiler Construction"
   },
   "CSC 4400": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1259,26 +1467,32 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Problems"
   },
   "CSC 4448": {
+   "first_year": 2023,
    "groups": [
     "CS-g24"
    ],
+   "last_year": 2025,
    "majors": [
     "CS"
    ],
    "n_graded": 1,
-   "n_professors": 1,
+   "n_professors": 2,
    "n_rated": 2,
    "n_reviews": 2,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Bioinformatics Algorithms"
   },
   "CSC 4470": {
+   "first_year": 2025,
    "groups": [
     "CS-g24"
    ],
+   "last_year": 2026,
    "majors": [
     "CS"
    ],
@@ -1287,9 +1501,11 @@
    "n_rated": 3,
    "n_reviews": 3,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Topics"
   },
   "CSC 4471": {
+   "first_year": null,
    "groups": [
     "CPE-security-g5",
     "CS-g24",
@@ -1299,6 +1515,7 @@
     "CS-privacy-and-security-g3",
     "SE-g13"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS",
@@ -1309,9 +1526,11 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Laboratory"
   },
   "CSC 4472": {
+   "first_year": null,
    "groups": [
     "CPE-security-g5",
     "CS-g24",
@@ -1321,6 +1540,7 @@
     "CS-privacy-and-security-g3",
     "SE-g13"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS",
@@ -1331,12 +1551,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Activity"
   },
   "CSC 4495": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1345,12 +1568,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Cooperative Education Experience"
   },
   "CSC 4554": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1359,12 +1585,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Implementation of Operating Systems"
   },
   "CSC 4570": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1373,14 +1602,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Topics in Computer Systems"
   },
   "CSC 4610": {
+   "first_year": null,
    "groups": [
     "CS-artificial-intelligence-and-machine-learning-g4",
     "CS-g24",
     "STAT-g14"
    ],
+   "last_year": null,
    "majors": [
     "CS",
     "STAT"
@@ -1390,14 +1622,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Fundamentals of Machine Learning"
   },
   "CSC 4620": {
+   "first_year": null,
    "groups": [
     "CS-artificial-intelligence-and-machine-learning-g4",
     "CS-g24",
     "STAT-g14"
    ],
+   "last_year": null,
    "majors": [
     "CS",
     "STAT"
@@ -1407,12 +1642,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Foundations and Applications of Deep Learning"
   },
   "CSC 4665": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1421,13 +1659,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Database Management Systems Organization"
   },
   "CSC 4667": {
+   "first_year": 2024,
    "groups": [
     "CS-artificial-intelligence-and-machine-learning-g4",
     "CS-g24"
    ],
+   "last_year": 2024,
    "majors": [
     "CS"
    ],
@@ -1436,12 +1677,15 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Deep Learning"
   },
   "CSC 4669": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1450,12 +1694,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Distributed Systems"
   },
   "CSC 4691": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1464,12 +1711,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Seminars in Data Engineering"
   },
   "CSC 4692": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1478,12 +1728,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Research Experience in Data Engineering"
   },
   "CSC 4693": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1492,30 +1745,36 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Projects in Data Engineering"
   },
   "CSC 4710": {
+   "first_year": 2025,
    "groups": [
     "CS-g24",
     "CS-game-development-g4"
    ],
+   "last_year": 2025,
    "majors": [
     "CS"
    ],
    "n_graded": 0,
-   "n_professors": 0,
+   "n_professors": 1,
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Introduction to Computer Graphics"
   },
   "CSC 4730": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "CS-game-development-g4",
     "CS-graphics-g2",
     "CS-graphics-g3"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1524,15 +1783,18 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Rendering Techniques"
   },
   "CSC 4740": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "CS-game-development-g4",
     "CS-graphics-g2",
     "CS-graphics-g3"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1541,15 +1803,18 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Computer Animation"
   },
   "CSC 4760": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "CS-game-development-g4",
     "CS-graphics-g2",
     "CS-graphics-g3"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1558,15 +1823,18 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Real-Time 3D Computer Graphics Software"
   },
   "CSC 4770": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "CS-game-development-g4",
     "CS-graphics-g2",
     "CS-graphics-g3"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1575,14 +1843,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Topics in Computer Graphics"
   },
   "CSC 4791": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "CS-game-development-g4",
     "CS-graphics-g3"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1591,14 +1862,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Seminars in Graphics"
   },
   "CSC 4792": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "CS-game-development-g4",
     "CS-graphics-g3"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1607,14 +1881,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Research Experience in Graphics"
   },
   "CSC 4793": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "CS-game-development-g4",
     "CS-graphics-g3"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1623,21 +1900,25 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Projects in Graphics"
   },
   "CSC 4820": {
+   "first_year": 2025,
    "groups": [
     "CS-artificial-intelligence-and-machine-learning-g4",
     "CS-g24"
    ],
+   "last_year": 2025,
    "majors": [
     "CS"
    ],
    "n_graded": 0,
-   "n_professors": 0,
+   "n_professors": 1,
    "n_rated": 3,
    "n_reviews": 3,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Natural Language Processing"
   },
   "CSC 4880": {
@@ -1656,17 +1937,20 @@
    "mean_rating": 1.4118,
    "mean_rating_shrunk": 1.9245,
    "n_graded": 9,
-   "n_professors": 4,
+   "n_professors": 5,
    "n_rated": 17,
    "n_reviews": 17,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Artificial Intelligence"
   },
   "CSC 4881": {
+   "first_year": null,
    "groups": [
     "CS-artificial-intelligence-and-machine-learning-g4",
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1675,14 +1959,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Semantic Computing"
   },
   "CSC 4888": {
+   "first_year": null,
    "groups": [
     "CPE-robotics-and-autonomous-systems-g4",
     "CS-artificial-intelligence-and-machine-learning-g4",
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -1692,13 +1979,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Computer Vision"
   },
   "CSC 4891": {
+   "first_year": null,
    "groups": [
     "CS-artificial-intelligence-and-machine-learning-g4",
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1707,13 +1997,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Seminars in Artificial Intelligence and Machine Learning"
   },
   "CSC 4892": {
+   "first_year": null,
    "groups": [
     "CS-artificial-intelligence-and-machine-learning-g4",
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1722,13 +2015,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Research Experience in Artificial Intelligence and Machine Learning"
   },
   "CSC 4893": {
+   "first_year": null,
    "groups": [
     "CS-artificial-intelligence-and-machine-learning-g4",
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1737,14 +2033,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Projects in Artificial Intelligence and Machine Learning"
   },
   "CSC 4991": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "CS-game-development-g4",
     "CS-graphics-g3"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1753,14 +2052,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Seminars in Game Development"
   },
   "CSC 4992": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "CS-game-development-g4",
     "CS-graphics-g3"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1769,14 +2071,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Research Experience in Game Development"
   },
   "CSC 4993": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "CS-game-development-g4",
     "CS-graphics-g3"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1785,13 +2090,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Projects in Game Development"
   },
   "CSC 5100": {
+   "first_year": 2025,
    "groups": [
     "CS-g24",
     "SE-g13"
    ],
+   "last_year": 2026,
    "majors": [
     "CS",
     "SE"
@@ -1801,12 +2109,15 @@
    "n_rated": 4,
    "n_reviews": 4,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Modern Software Engineering"
   },
   "CSC 5113": {
+   "first_year": 2023,
    "groups": [
     "CS-g24"
    ],
+   "last_year": 2023,
    "majors": [
     "CS"
    ],
@@ -1815,13 +2126,16 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Computing Education Research and Practice"
   },
   "CSC 5170": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "SE-g13"
    ],
+   "last_year": null,
    "majors": [
     "CS",
     "SE"
@@ -1831,14 +2145,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Topics in Software Engineering"
   },
   "CSC 5201": {
+   "first_year": null,
    "groups": [
     "CPE-security-g5",
     "CS-g24",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -1848,14 +2165,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Computer Security and Privacy"
   },
   "CSC 5210": {
+   "first_year": null,
    "groups": [
     "CPE-security-g5",
     "CS-g24",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -1865,14 +2185,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Software Security"
   },
   "CSC 5220": {
+   "first_year": null,
    "groups": [
     "CPE-security-g5",
     "CS-g24",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -1882,14 +2205,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Network Security and Privacy"
   },
   "CSC 5270": {
+   "first_year": null,
    "groups": [
     "CPE-security-g5",
     "CS-g24",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -1899,13 +2225,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Topics in Computer Security"
   },
   "CSC 5281": {
+   "first_year": 2022,
    "groups": [
     "CS-g24",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": 2022,
    "majors": [
     "CS"
    ],
@@ -1914,12 +2243,15 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "System Security"
   },
   "CSC 5370": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1928,12 +2260,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Topics in Programming Languages"
   },
   "CSC 5445": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1942,12 +2277,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Theory of Decidability and Reducibility"
   },
   "CSC 5447": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1956,26 +2294,32 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Algorithmic Graph Theory"
   },
   "CSC 5449": {
+   "first_year": 2024,
    "groups": [
     "CS-g24"
    ],
+   "last_year": 2026,
    "majors": [
     "CS"
    ],
    "n_graded": 1,
-   "n_professors": 1,
+   "n_professors": 2,
    "n_rated": 2,
    "n_reviews": 2,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Algorithm Design and Analysis"
   },
   "CSC 5550": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1984,12 +2328,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Research in Operating Systems"
   },
   "CSC 5570": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -1998,9 +2345,11 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Topics"
   },
   "CSC 5571": {
+   "first_year": null,
    "groups": [
     "CPE-security-g5",
     "CS-artificial-intelligence-and-machine-learning-g4",
@@ -2010,6 +2359,7 @@
     "CS-privacy-and-security-g3",
     "SE-g13"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS",
@@ -2020,9 +2370,11 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Laboratory"
   },
   "CSC 5572": {
+   "first_year": null,
    "groups": [
     "CPE-security-g5",
     "CS-artificial-intelligence-and-machine-learning-g4",
@@ -2032,6 +2384,7 @@
     "CS-privacy-and-security-g3",
     "SE-g13"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS",
@@ -2042,12 +2395,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Activity"
   },
   "CSC 5660": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -2056,13 +2412,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Database Management Systems"
   },
   "CSC 5666": {
+   "first_year": null,
    "groups": [
     "CS-artificial-intelligence-and-machine-learning-g4",
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -2071,12 +2430,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Machine Learning"
   },
   "CSC 5669": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -2085,12 +2447,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Distributed Computing"
   },
   "CSC 5670": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -2099,14 +2464,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Topics in Computer Systems"
   },
   "CSC 5710": {
+   "first_year": 2026,
    "groups": [
     "CS-g24",
     "CS-game-development-g4",
     "CS-graphics-g3"
    ],
+   "last_year": 2026,
    "majors": [
     "CS"
    ],
@@ -2115,14 +2483,17 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Computer Graphics"
   },
   "CSC 5740": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "CS-game-development-g4",
     "CS-graphics-g3"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -2131,14 +2502,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Compute Shaders in Computer Graphics"
   },
   "CSC 5770": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "CS-game-development-g4",
     "CS-graphics-g3"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -2147,13 +2521,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Topics in Computer Graphics"
   },
   "CSC 5820": {
+   "first_year": null,
    "groups": [
     "CS-artificial-intelligence-and-machine-learning-g4",
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -2162,14 +2539,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Computational Linguistics"
   },
   "CSC 5870": {
+   "first_year": null,
    "groups": [
     "CS-artificial-intelligence-and-machine-learning-g4",
     "CS-g24",
     "CS-game-development-g4"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -2178,14 +2558,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Topics in Artificial Intelligence"
   },
   "CSC 5880": {
+   "first_year": 2023,
    "groups": [
     "CS-artificial-intelligence-and-machine-learning-g4",
     "CS-g24",
     "CS-game-development-g4"
    ],
+   "last_year": 2026,
    "majors": [
     "CS"
    ],
@@ -2194,13 +2577,16 @@
    "n_rated": 2,
    "n_reviews": 2,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Artificial Intelligence"
   },
   "CSC 5887": {
+   "first_year": null,
    "groups": [
     "CS-artificial-intelligence-and-machine-learning-g4",
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -2209,6 +2595,7 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Deep Learning"
   },
   "DATA 3301": {
@@ -2231,13 +2618,16 @@
    "n_rated": 24,
    "n_reviews": 24,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Introduction to Data Science"
   },
   "DATA 3302": {
+   "first_year": null,
    "groups": [
     "CS-g24",
     "STAT-g14"
    ],
+   "last_year": null,
    "majors": [
     "CS",
     "STAT"
@@ -2247,28 +2637,34 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Data Visualization"
   },
   "DATA 4401": {
+   "first_year": 2026,
    "groups": [
     "CS-g24",
     "STAT-g14"
    ],
+   "last_year": 2026,
    "majors": [
     "CS",
     "STAT"
    ],
    "n_graded": 0,
-   "n_professors": 0,
+   "n_professors": 1,
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Data Science Process and Ethics"
   },
   "DATA 4632": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -2277,12 +2673,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Graph Mining"
   },
   "DATA 4720": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -2291,6 +2690,7 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Data Science Seminar"
   },
   "ECON 3030": {
@@ -2311,12 +2711,15 @@
    "n_rated": 19,
    "n_reviews": 19,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Intermediate Microeconomics"
   },
   "ECON 4010": {
+   "first_year": 2025,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": 2026,
    "majors": [
     "MATH"
    ],
@@ -2325,12 +2728,15 @@
    "n_rated": 4,
    "n_reviews": 4,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Mathematical Economics"
   },
   "ECON 4012": {
+   "first_year": 2025,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": 2025,
    "majors": [
     "MATH"
    ],
@@ -2339,6 +2745,7 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Probability Models for Economic Decisions"
   },
   "EE 2212": {
@@ -2359,12 +2766,15 @@
    "n_rated": 18,
    "n_reviews": 18,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Electric Circuit Analysis II"
   },
   "EE 2261": {
+   "first_year": null,
    "groups": [
     "EE-g33"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2373,12 +2783,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Introduction to C Programming with a Hardware Emphasis"
   },
   "EE 2262": {
+   "first_year": null,
    "groups": [
     "EE-g33"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2387,20 +2800,24 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Object-Oriented Programming with a Hardware Emphasis"
   },
   "EE 2328": {
+   "first_year": 2026,
    "groups": [
     "CPE-computer-hardware-engineering-g3"
    ],
+   "last_year": 2026,
    "majors": [
     "CPE"
    ],
    "n_graded": 2,
-   "n_professors": 1,
+   "n_professors": 3,
    "n_rated": 11,
    "n_reviews": 11,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Signals and Systems"
   },
   "EE 3255": {
@@ -2421,6 +2838,7 @@
    "n_rated": 15,
    "n_reviews": 15,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Electric Machines and Power Systems"
   },
   "EE 3255L": {
@@ -2437,10 +2855,11 @@
    "mean_rating": 3.2727,
    "mean_rating_shrunk": 3.0458,
    "n_graded": 9,
-   "n_professors": 3,
+   "n_professors": 4,
    "n_rated": 11,
    "n_reviews": 11,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Electric Machines and Power Systems Laboratory"
   },
   "EE 3302": {
@@ -2462,11 +2881,10 @@
    "n_rated": 19,
    "n_reviews": 19,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Classical Control Systems"
   },
   "EE 3302L": {
-   "a_share": 0.6,
-   "a_share_shrunk": 0.6051,
    "first_year": 2024,
    "groups": [
     "CPE-computer-hardware-engineering-g3",
@@ -2476,33 +2894,37 @@
    "majors": [
     "CPE"
    ],
-   "mean_rating": 3.8,
-   "mean_rating_shrunk": 3.1308,
    "n_graded": 5,
    "n_professors": 2,
    "n_rated": 5,
    "n_reviews": 5,
-   "shown": true,
+   "shown": false,
+   "shown_without_share_rule": true,
    "title": "Classical Control Systems Laboratory"
   },
   "EE 3308": {
+   "first_year": 2025,
    "groups": [
     "CPE-computer-hardware-engineering-g3"
    ],
+   "last_year": 2026,
    "majors": [
     "CPE"
    ],
    "n_graded": 2,
-   "n_professors": 1,
+   "n_professors": 2,
    "n_rated": 6,
    "n_reviews": 6,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Electronics II"
   },
   "EE 3308L": {
+   "first_year": 2025,
    "groups": [
     "CPE-computer-hardware-engineering-g3"
    ],
+   "last_year": 2026,
    "majors": [
     "CPE"
    ],
@@ -2511,6 +2933,7 @@
    "n_rated": 3,
    "n_reviews": 3,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Electronics Laboratory II"
   },
   "EE 3335": {
@@ -2531,6 +2954,7 @@
    "n_rated": 41,
    "n_reviews": 41,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Electromagnetic Fields and Transmission"
   },
   "EE 3335L": {
@@ -2547,30 +2971,36 @@
    "mean_rating": 2.75,
    "mean_rating_shrunk": 2.771,
    "n_graded": 7,
-   "n_professors": 3,
+   "n_professors": 4,
    "n_rated": 12,
    "n_reviews": 12,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Electromagnetic Fields and Transmission Laboratory"
   },
   "EE 4406": {
+   "first_year": 2026,
    "groups": [
     "EE-g31"
    ],
+   "last_year": 2026,
    "majors": [
     "EE"
    ],
    "n_graded": 0,
-   "n_professors": 0,
+   "n_professors": 1,
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Power System Analysis I"
   },
   "EE 4407": {
+   "first_year": 2025,
    "groups": [
     "EE-g31"
    ],
+   "last_year": 2026,
    "majors": [
     "EE"
    ],
@@ -2579,12 +3009,15 @@
    "n_rated": 3,
    "n_reviews": 3,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Power System Analysis II"
   },
   "EE 4410": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2593,13 +3026,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Fundamentals of Power Electronics"
   },
   "EE 4412": {
+   "first_year": 2025,
    "groups": [
     "CPE-computer-hardware-engineering-g3",
     "EE-g31"
    ],
+   "last_year": 2025,
    "majors": [
     "CPE",
     "EE"
@@ -2609,12 +3045,15 @@
    "n_rated": 2,
    "n_reviews": 2,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Analog and Mixed-Signal Electronics"
   },
   "EE 4416": {
+   "first_year": 2026,
    "groups": [
     "EE-g31"
    ],
+   "last_year": 2026,
    "majors": [
     "EE"
    ],
@@ -2623,26 +3062,32 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Digital Communication Systems"
   },
   "EE 4417": {
+   "first_year": 2025,
    "groups": [
     "EE-g31"
    ],
+   "last_year": 2025,
    "majors": [
     "EE"
    ],
    "n_graded": 0,
-   "n_professors": 0,
+   "n_professors": 1,
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Electric Machines"
   },
   "EE 4418": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2651,12 +3096,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Photonic Component and System Engineering"
   },
   "EE 4418L": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2665,13 +3113,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Photonic Engineering Laboratory"
   },
   "EE 4419": {
+   "first_year": null,
    "groups": [
     "CPE-robotics-and-autonomous-systems-g4",
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "EE"
@@ -2681,13 +3132,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Digital Signal Processing"
   },
   "EE 4420": {
+   "first_year": null,
    "groups": [
     "EE-g31",
     "ME-energy-resources-g5"
    ],
+   "last_year": null,
    "majors": [
     "EE",
     "ME"
@@ -2697,12 +3151,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Sustainable Energy Generation"
   },
   "EE 4422": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2711,12 +3168,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Polymer Electronics Laboratory"
   },
   "EE 4425": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2725,12 +3185,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Signal Integrity Electronics and Test Automation"
   },
   "EE 4425L": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2739,12 +3202,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Signal Integrity Electronics and Test Automation Laboratory"
   },
   "EE 4431": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2753,12 +3219,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Computer-Aided Design of VLSI Devices"
   },
   "EE 4433": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2767,12 +3236,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Magnetic Apparatus Design"
   },
   "EE 4434": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2781,12 +3253,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Transportation Electrification and Energy Storage Systems"
   },
   "EE 4435": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2795,12 +3270,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Industrial Power Control and Automation"
   },
   "EE 4440": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2809,12 +3287,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Wireless Communications"
   },
   "EE 4440L": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2823,12 +3304,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Wireless Communications Laboratory"
   },
   "EE 4450": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2837,13 +3321,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Solar Photovoltaic System Engineering I"
   },
   "EE 4452": {
+   "first_year": null,
    "groups": [
     "CPE-computer-hardware-engineering-g3",
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "EE"
@@ -2853,12 +3340,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Analog and Mixed-Signal Electronics Laboratory"
   },
   "EE 4456": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2867,12 +3357,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Modern Communication Systems Laboratory"
   },
   "EE 4470": {
+   "first_year": 2025,
    "groups": [
     "EE-g31"
    ],
+   "last_year": 2025,
    "majors": [
     "EE"
    ],
@@ -2881,12 +3374,15 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Topics"
   },
   "EE 4471": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2895,14 +3391,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Laboratory"
   },
   "EE 4528": {
+   "first_year": null,
    "groups": [
     "CPE-computer-hardware-engineering-g3",
     "CPE-robotics-and-autonomous-systems-g4",
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "EE"
@@ -2912,12 +3411,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Digital Image Processing"
   },
   "EE 5344": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2926,12 +3428,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Phased Array Antennas"
   },
   "EE 5424": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2940,12 +3445,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Principles of Remote Sensing and Radar"
   },
   "EE 5428": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2954,12 +3462,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Computer Vision"
   },
   "EE 5500": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -2968,26 +3479,32 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Individual Study"
   },
   "EE 5502": {
+   "first_year": 2026,
    "groups": [
     "EE-g31"
    ],
+   "last_year": 2026,
    "majors": [
     "EE"
    ],
    "n_graded": 0,
-   "n_professors": 0,
+   "n_professors": 1,
    "n_rated": 2,
    "n_reviews": 2,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Microwave and Millimeter Wave Device and System Electronics"
   },
   "EE 5504": {
+   "first_year": 2022,
    "groups": [
     "EE-g31"
    ],
+   "last_year": 2026,
    "majors": [
     "EE"
    ],
@@ -2996,12 +3513,15 @@
    "n_rated": 3,
    "n_reviews": 3,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Software Defined Radio"
   },
   "EE 5509": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3010,12 +3530,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Computational Intelligence"
   },
   "EE 5510": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3024,12 +3547,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Power Electronics"
   },
   "EE 5511": {
+   "first_year": 2025,
    "groups": [
     "EE-g31"
    ],
+   "last_year": 2026,
    "majors": [
     "EE"
    ],
@@ -3038,12 +3564,15 @@
    "n_rated": 2,
    "n_reviews": 2,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Electric Machines and Design"
   },
   "EE 5512": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3052,12 +3581,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Control Techniques in Modern Power Systems"
   },
   "EE 5513": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3066,12 +3598,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Modern Control Systems"
   },
   "EE 5514": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3080,12 +3615,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Modern Control Systems"
   },
   "EE 5515": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3094,12 +3632,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Digital Signal Processing"
   },
   "EE 5517": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3108,12 +3649,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Data Analytics for Cyber-Physical Systems"
   },
   "EE 5518": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3122,12 +3666,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Power System Protection"
   },
   "EE 5519": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3136,26 +3683,32 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Electric Power Distribution and Microgrids"
   },
   "EE 5520": {
+   "first_year": 2025,
    "groups": [
     "EE-g31"
    ],
+   "last_year": 2025,
    "majors": [
     "EE"
    ],
    "n_graded": 0,
-   "n_professors": 0,
+   "n_professors": 1,
    "n_rated": 2,
    "n_reviews": 2,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Solar-Photovoltaic Systems Design"
   },
   "EE 5524": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3164,12 +3717,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Solid State Electronics"
   },
   "EE 5525": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3178,12 +3734,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Stochastic Processes"
   },
   "EE 5526": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3192,12 +3751,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Digital Communications"
   },
   "EE 5530": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3206,12 +3768,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Photonic Systems"
   },
   "EE 5531": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3220,12 +3785,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced VLSI Design and Validation"
   },
   "EE 5532": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3234,12 +3802,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "VLSI Test Laboratory"
   },
   "EE 5533": {
+   "first_year": 2025,
    "groups": [
     "EE-g31"
    ],
+   "last_year": 2026,
    "majors": [
     "EE"
    ],
@@ -3248,12 +3819,15 @@
    "n_rated": 2,
    "n_reviews": 2,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Antennas"
   },
   "EE 5535": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3262,12 +3836,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Utility Applications of Power Electronics and Power Quality"
   },
   "EE 5541": {
+   "first_year": 2022,
    "groups": [
     "EE-g31"
    ],
+   "last_year": 2022,
    "majors": [
     "EE"
    ],
@@ -3276,12 +3853,15 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Microwave and Millimeter-Wave Laboratory"
   },
   "EE 5544": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3290,12 +3870,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Solid-state Electronics Laboratory"
   },
   "EE 5563": {
+   "first_year": 2025,
    "groups": [
     "EE-g31"
    ],
+   "last_year": 2025,
    "majors": [
     "EE"
    ],
@@ -3304,12 +3887,15 @@
    "n_rated": 2,
    "n_reviews": 2,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Graduate Seminar"
   },
   "EE 5570": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3318,12 +3904,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Topics"
   },
   "EE 5571": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3332,12 +3921,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Special Advanced Laboratory"
   },
   "EE 5594": {
+   "first_year": null,
    "groups": [
     "EE-g31"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -3346,6 +3938,7 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Professional Engineer Examination"
   },
   "ENGR 2211": {
@@ -3362,13 +3955,15 @@
    "mean_rating": 2.3571,
    "mean_rating_shrunk": 2.5401,
    "n_graded": 5,
-   "n_professors": 2,
+   "n_professors": 4,
    "n_rated": 14,
    "n_reviews": 14,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Introduction to Mechanics"
   },
   "ENGR 2995": {
+   "first_year": null,
    "groups": [
     "CPE-computer-hardware-engineering-g3",
     "CPE-security-g5",
@@ -3376,6 +3971,7 @@
     "CS-graphics-g3",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -3385,12 +3981,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Vertically Integrated Project Experience I"
   },
   "ENGR 4460": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -3399,12 +3998,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Interdisciplinary Senior Project I"
   },
   "ENGR 4461": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -3413,12 +4015,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Interdisciplinary Senior Project II"
   },
   "ENGR 4463": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -3427,12 +4032,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Interdisciplinary Entrepreneurial Senior Project I"
   },
   "ENGR 4464": {
+   "first_year": null,
    "groups": [
     "CS-g24"
    ],
+   "last_year": null,
    "majors": [
     "CS"
    ],
@@ -3441,9 +4049,11 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Interdisciplinary Entrepreneurial Senior Project II"
   },
   "ENGR 4995": {
+   "first_year": null,
    "groups": [
     "CPE-computer-hardware-engineering-g3",
     "CPE-security-g5",
@@ -3451,6 +4061,7 @@
     "CS-graphics-g3",
     "CS-privacy-and-security-g3"
    ],
+   "last_year": null,
    "majors": [
     "CPE",
     "CS"
@@ -3460,13 +4071,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Vertically Integrated Project Experience II"
   },
   "ENGR 5995": {
+   "first_year": null,
    "groups": [
     "CPE-computer-hardware-engineering-g3",
     "CPE-security-g5"
    ],
+   "last_year": null,
    "majors": [
     "CPE"
    ],
@@ -3475,6 +4089,7 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Vertically Integrated Project Experience III"
   },
   "IME 1140": {
@@ -3495,6 +4110,7 @@
    "n_rated": 28,
    "n_reviews": 28,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Technical Graphics Communication for Design and Manufacturing"
   },
   "IME 1143": {
@@ -3515,12 +4131,15 @@
    "n_rated": 9,
    "n_reviews": 9,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Introduction to Design and Manufacturing"
   },
   "IME 1156": {
+   "first_year": 2025,
    "groups": [
     "CPE-computer-hardware-engineering-g3"
    ],
+   "last_year": 2025,
    "majors": [
     "CPE"
    ],
@@ -3529,12 +4148,15 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Introduction to Modern Electronics Manufacturing"
   },
   "IME 3331": {
+   "first_year": null,
    "groups": [
     "ME-manufacturing-g6"
    ],
+   "last_year": null,
    "majors": [
     "ME"
    ],
@@ -3543,12 +4165,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Intermediate Metal Casting"
   },
   "IME 3336": {
+   "first_year": null,
    "groups": [
     "ME-manufacturing-g6"
    ],
+   "last_year": null,
    "majors": [
     "ME"
    ],
@@ -3557,12 +4182,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Computer Aided Manufacturing"
   },
   "IME 3356": {
+   "first_year": null,
    "groups": [
     "ME-manufacturing-g6"
    ],
+   "last_year": null,
    "majors": [
     "ME"
    ],
@@ -3571,12 +4199,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Manufacturing and Process Automation"
   },
   "IME 4418": {
+   "first_year": 2025,
    "groups": [
     "ME-manufacturing-g6"
    ],
+   "last_year": 2025,
    "majors": [
     "ME"
    ],
@@ -3585,12 +4216,15 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Product and Process Development"
   },
   "IME 4428": {
+   "first_year": null,
    "groups": [
     "ME-manufacturing-g6"
    ],
+   "last_year": null,
    "majors": [
     "ME"
    ],
@@ -3599,12 +4233,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Engineering Metrology"
   },
   "IME 4432": {
+   "first_year": null,
    "groups": [
     "ME-manufacturing-g6"
    ],
+   "last_year": null,
    "majors": [
     "ME"
    ],
@@ -3613,12 +4250,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Additive Manufacturing"
   },
   "IME 4435": {
+   "first_year": null,
    "groups": [
     "ME-manufacturing-g6"
    ],
+   "last_year": null,
    "majors": [
     "ME"
    ],
@@ -3627,12 +4267,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Reliability for Design and Testing"
   },
   "IME 4450": {
+   "first_year": null,
    "groups": [
     "ME-manufacturing-g6"
    ],
+   "last_year": null,
    "majors": [
     "ME"
    ],
@@ -3641,12 +4284,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Computer-Aided Manufacturing and Process Analysis"
   },
   "IME 4456": {
+   "first_year": null,
    "groups": [
     "CPE-robotics-and-autonomous-systems-g4"
    ],
+   "last_year": null,
    "majors": [
     "CPE"
    ],
@@ -3655,12 +4301,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Sensing Systems and the Industrial Internet of Things"
   },
   "IME 5543": {
+   "first_year": null,
    "groups": [
     "ME-manufacturing-g6"
    ],
+   "last_year": null,
    "majors": [
     "ME"
    ],
@@ -3669,6 +4318,7 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Applied Human Factors"
   },
   "ITP 3303": {
@@ -3685,10 +4335,11 @@
    "mean_rating": 1.9167,
    "mean_rating_shrunk": 2.1754,
    "n_graded": 14,
-   "n_professors": 4,
+   "n_professors": 5,
    "n_rated": 24,
    "n_reviews": 24,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Lean Six Sigma Green Belt"
   },
   "MATE 1220": {
@@ -3705,16 +4356,19 @@
    "mean_rating": 2.9737,
    "mean_rating_shrunk": 2.953,
    "n_graded": 60,
-   "n_professors": 12,
+   "n_professors": 13,
    "n_rated": 76,
    "n_reviews": 76,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Principles of Materials Engineering for Non-Majors"
   },
   "MATE 3340": {
+   "first_year": 2026,
    "groups": [
     "CPE-computer-hardware-engineering-g3"
    ],
+   "last_year": 2026,
    "majors": [
     "CPE"
    ],
@@ -3723,20 +4377,24 @@
    "n_rated": 2,
    "n_reviews": 2,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Electronic Materials Systems"
   },
   "MATH 2031": {
+   "first_year": 2026,
    "groups": [
     "STAT-g14"
    ],
+   "last_year": 2026,
    "majors": [
     "STAT"
    ],
    "n_graded": 1,
-   "n_professors": 1,
+   "n_professors": 2,
    "n_rated": 5,
    "n_reviews": 5,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Transition to Advanced Mathematics"
   },
   "MATH 2343": {
@@ -3753,16 +4411,19 @@
    "mean_rating": 3.6667,
    "mean_rating_shrunk": 3.1226,
    "n_graded": 5,
-   "n_professors": 2,
+   "n_professors": 3,
    "n_rated": 6,
    "n_reviews": 6,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Differential Equations"
   },
   "MATH 2621": {
+   "first_year": null,
    "groups": [
     "STAT-g14"
    ],
+   "last_year": null,
    "majors": [
     "STAT"
    ],
@@ -3771,12 +4432,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Introduction to Mathematical Optimization"
   },
   "MATH 3011": {
+   "first_year": null,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -3785,14 +4449,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "History of Mathematics"
   },
   "MATH 3051": {
+   "first_year": 2023,
    "groups": [
     "CPE-security-g5",
     "MATH-g17",
     "STAT-g14"
    ],
+   "last_year": 2025,
    "majors": [
     "CPE",
     "MATH",
@@ -3803,15 +4470,18 @@
    "n_rated": 4,
    "n_reviews": 4,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Combinatorics I"
   },
   "MATH 3055": {
+   "first_year": 2025,
    "groups": [
     "CPE-security-g5",
     "MATH-g17",
     "MATH-g18",
     "STAT-g14"
    ],
+   "last_year": 2025,
    "majors": [
     "CPE",
     "MATH",
@@ -3822,13 +4492,16 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Graph Theory"
   },
   "MATH 3111": {
+   "first_year": 2022,
    "groups": [
     "CPE-security-g5",
     "MATH-g17"
    ],
+   "last_year": 2023,
    "majors": [
     "CPE",
     "MATH"
@@ -3838,6 +4511,7 @@
    "n_rated": 2,
    "n_reviews": 2,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Number Theory"
   },
   "MATH 3152": {
@@ -3858,12 +4532,15 @@
    "n_rated": 16,
    "n_reviews": 16,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Advanced Linear Algebra"
   },
   "MATH 3301": {
+   "first_year": 2025,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": 2025,
    "majors": [
     "MATH"
    ],
@@ -3872,6 +4549,7 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Complex Analysis"
   },
   "MATH 3351": {
@@ -3888,17 +4566,20 @@
    "mean_rating": 2.8696,
    "mean_rating_shrunk": 2.8565,
    "n_graded": 33,
-   "n_professors": 13,
+   "n_professors": 14,
    "n_rated": 46,
    "n_reviews": 46,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Differential Equations and Boundary Value Problems"
   },
   "MATH 3511": {
+   "first_year": 2025,
    "groups": [
     "MATH-g17",
     "MATH-g19"
    ],
+   "last_year": 2025,
    "majors": [
     "MATH"
    ],
@@ -3907,12 +4588,15 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Euclidean Geometry"
   },
   "MATH 3622": {
+   "first_year": null,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -3921,13 +4605,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Mathematics of Data Science"
   },
   "MATH 3651": {
+   "first_year": 2025,
    "groups": [
     "MATH-g17",
     "STAT-g14"
    ],
+   "last_year": 2025,
    "majors": [
     "MATH",
     "STAT"
@@ -3937,12 +4624,15 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Introduction to Numerical Analysis"
   },
   "MATH 3681": {
+   "first_year": null,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -3951,12 +4641,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Mathematical Programming"
   },
   "MATH 3971": {
+   "first_year": null,
    "groups": [
     "MATH-g19"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -3965,12 +4658,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Technology in Mathematics Education"
   },
   "MATH 4052": {
+   "first_year": null,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -3979,12 +4675,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Combinatorics II"
   },
   "MATH 4202": {
+   "first_year": null,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -3993,12 +4692,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Abstract Algebra II"
   },
   "MATH 4264": {
+   "first_year": 2023,
    "groups": [
     "STAT-g14"
    ],
+   "last_year": 2025,
    "majors": [
     "STAT"
    ],
@@ -4007,12 +4709,15 @@
    "n_rated": 3,
    "n_reviews": 3,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Real Analysis I"
   },
   "MATH 4265": {
+   "first_year": null,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -4021,13 +4726,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Real Analysis II"
   },
   "MATH 4342": {
+   "first_year": null,
    "groups": [
     "MATH-g17",
     "MATH-g18"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -4036,13 +4744,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Nonlinear Dynamical Systems"
   },
   "MATH 4352": {
+   "first_year": null,
    "groups": [
     "MATH-g17",
     "MATH-g18"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -4051,12 +4762,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Partial Differential Equations"
   },
   "MATH 4461": {
+   "first_year": null,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -4065,27 +4779,33 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Senior Project I"
   },
   "MATH 4462": {
+   "first_year": 2026,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": 2026,
    "majors": [
     "MATH"
    ],
    "n_graded": 0,
-   "n_professors": 0,
+   "n_professors": 1,
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Senior Project II"
   },
   "MATH 4512": {
+   "first_year": null,
    "groups": [
     "MATH-g17",
     "MATH-g19"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -4094,12 +4814,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Non-Euclidean Geometry"
   },
   "MATH 4531": {
+   "first_year": 2026,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": 2026,
    "majors": [
     "MATH"
    ],
@@ -4108,12 +4831,15 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Differential Geometry"
   },
   "MATH 4541": {
+   "first_year": null,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -4122,13 +4848,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Introduction to Topology"
   },
   "MATH 4652": {
+   "first_year": null,
    "groups": [
     "MATH-g17",
     "MATH-g18"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -4137,14 +4866,17 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Numerical Differential Equations"
   },
   "MATH 4653": {
+   "first_year": null,
    "groups": [
     "MATH-g17",
     "MATH-g18",
     "STAT-g14"
    ],
+   "last_year": null,
    "majors": [
     "MATH",
     "STAT"
@@ -4154,15 +4886,18 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Numerical Optimization"
   },
   "MATH 4911": {
+   "first_year": 2024,
    "groups": [
     "CPE-security-g5",
     "MATH-g17",
     "MATH-g18",
     "STAT-g14"
    ],
+   "last_year": 2024,
    "majors": [
     "CPE",
     "MATH",
@@ -4173,12 +4908,15 @@
    "n_rated": 2,
    "n_reviews": 2,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Game Theory"
   },
   "MATH 4972": {
+   "first_year": null,
    "groups": [
     "MATH-g19"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -4187,12 +4925,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Mathematics for Teaching"
   },
   "MATH 4981": {
+   "first_year": null,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -4201,12 +4942,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Topics in Mathematics"
   },
   "MATH 4982": {
+   "first_year": null,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -4215,6 +4959,7 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Topics in Applied Mathematics"
   },
   "ME 2210": {
@@ -4231,10 +4976,11 @@
    "mean_rating": 3.1748,
    "mean_rating_shrunk": 3.1413,
    "n_graded": 71,
-   "n_professors": 17,
+   "n_professors": 18,
    "n_rated": 103,
    "n_reviews": 103,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Engineering Statics"
   },
   "ME 3302": {
@@ -4255,13 +5001,16 @@
    "n_rated": 34,
    "n_reviews": 34,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Thermodynamics"
   },
   "ME 3305": {
+   "first_year": 2024,
    "groups": [
     "ME-g33",
     "ME-manufacturing-g6"
    ],
+   "last_year": 2025,
    "majors": [
     "ME"
    ],
@@ -4270,6 +5019,7 @@
    "n_rated": 3,
    "n_reviews": 3,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Mechatronics I"
   },
   "ME 3313": {
@@ -4288,16 +5038,19 @@
    "mean_rating": 2.75,
    "mean_rating_shrunk": 2.7757,
    "n_graded": 5,
-   "n_professors": 3,
+   "n_professors": 4,
    "n_rated": 8,
    "n_reviews": 8,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Intermediate Dynamics"
   },
   "ME 3315": {
+   "first_year": 2025,
    "groups": [
     "ME-g33"
    ],
+   "last_year": 2026,
    "majors": [
     "ME"
    ],
@@ -4306,20 +5059,24 @@
    "n_rated": 4,
    "n_reviews": 4,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Energy Conversion"
   },
   "ME 3317": {
+   "first_year": 2026,
    "groups": [
     "CPE-robotics-and-autonomous-systems-g4"
    ],
+   "last_year": 2026,
    "majors": [
     "CPE"
    ],
    "n_graded": 0,
-   "n_professors": 0,
+   "n_professors": 1,
    "n_rated": 3,
    "n_reviews": 3,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Vibrations and System Modeling"
   },
   "ME 3318": {
@@ -4336,16 +5093,19 @@
    "mean_rating": 3.4,
    "mean_rating_shrunk": 3.1585,
    "n_graded": 9,
-   "n_professors": 3,
+   "n_professors": 4,
    "n_rated": 15,
    "n_reviews": 15,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Mechanical Vibrations"
   },
   "ME 3355": {
+   "first_year": null,
    "groups": [
     "ME-g33"
    ],
+   "last_year": null,
    "majors": [
     "ME"
    ],
@@ -4354,12 +5114,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Introduction to Sustainable Energy Usage in Buildings"
   },
   "ME 4305": {
+   "first_year": null,
    "groups": [
     "EE-g32"
    ],
+   "last_year": null,
    "majors": [
     "EE"
    ],
@@ -4368,12 +5131,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Mechatronics II"
   },
   "ME 4380": {
+   "first_year": 2023,
    "groups": [
     "ME-manufacturing-g6"
    ],
+   "last_year": 2026,
    "majors": [
     "ME"
    ],
@@ -4382,12 +5148,15 @@
    "n_rated": 5,
    "n_reviews": 5,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Composites Manufacturing, Machining, and Testing"
   },
   "ME 4416": {
+   "first_year": null,
    "groups": [
     "CPE-robotics-and-autonomous-systems-g4"
    ],
+   "last_year": null,
    "majors": [
     "CPE"
    ],
@@ -4396,12 +5165,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Ground Vehicle Dynamics and Design"
   },
   "ME 4417": {
+   "first_year": 2026,
    "groups": [
     "CPE-robotics-and-autonomous-systems-g4"
    ],
+   "last_year": 2026,
    "majors": [
     "CPE"
    ],
@@ -4410,12 +5182,15 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Mechanical Controls and Implementations"
   },
   "ME 4423": {
+   "first_year": null,
    "groups": [
     "CPE-robotics-and-autonomous-systems-g4"
    ],
+   "last_year": null,
    "majors": [
     "CPE"
    ],
@@ -4424,13 +5199,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Robotics: Fundamentals and Applications"
   },
   "ME 4434": {
+   "first_year": null,
    "groups": [
     "EE-g32",
     "ME-manufacturing-g6"
    ],
+   "last_year": null,
    "majors": [
     "EE",
     "ME"
@@ -4440,13 +5218,16 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Micro/Nano Fabrication"
   },
   "ME 4435": {
+   "first_year": null,
    "groups": [
     "EE-g32",
     "ME-manufacturing-g6"
    ],
+   "last_year": null,
    "majors": [
     "EE",
     "ME"
@@ -4456,12 +5237,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Micro/Nano Fabrication Laboratory"
   },
   "ME 4437": {
+   "first_year": 2024,
    "groups": [
     "ME-energy-resources-g5"
    ],
+   "last_year": 2024,
    "majors": [
     "ME"
    ],
@@ -4470,12 +5254,15 @@
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Nuclear Energy Power Generation"
   },
   "ME 4438": {
+   "first_year": null,
    "groups": [
     "ME-energy-resources-g5"
    ],
+   "last_year": null,
    "majors": [
     "ME"
    ],
@@ -4484,12 +5271,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Nuclear Power Plant Design and Operation"
   },
   "ME 4439": {
+   "first_year": null,
    "groups": [
     "ME-energy-resources-g5"
    ],
+   "last_year": null,
    "majors": [
     "ME"
    ],
@@ -4498,12 +5288,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Nuclear Energy Resources"
   },
   "ME 4443": {
+   "first_year": null,
    "groups": [
     "ME-energy-resources-g5"
    ],
+   "last_year": null,
    "majors": [
     "ME"
    ],
@@ -4512,12 +5305,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Turbomachinery"
   },
   "ME 4444": {
+   "first_year": null,
    "groups": [
     "ME-energy-resources-g5"
    ],
+   "last_year": null,
    "majors": [
     "ME"
    ],
@@ -4526,12 +5322,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Design and Analysis of Internal Combustion Engines"
   },
   "ME 4450": {
+   "first_year": null,
    "groups": [
     "ME-energy-resources-g5"
    ],
+   "last_year": null,
    "majors": [
     "ME"
    ],
@@ -4540,12 +5339,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Solar Thermal Power Systems"
   },
   "ME 4455": {
+   "first_year": null,
    "groups": [
     "ME-energy-resources-g5"
    ],
+   "last_year": null,
    "majors": [
     "ME"
    ],
@@ -4554,12 +5356,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Building Energy Performance and Modeling"
   },
   "ME 4480": {
+   "first_year": null,
    "groups": [
     "ME-manufacturing-g6"
    ],
+   "last_year": null,
    "majors": [
     "ME"
    ],
@@ -4568,12 +5373,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Composite Materials Analysis and Design"
   },
   "ME 4488": {
+   "first_year": null,
    "groups": [
     "ME-energy-resources-g5"
    ],
+   "last_year": null,
    "majors": [
     "ME"
    ],
@@ -4582,12 +5390,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Wind Power Engineering"
   },
   "ME 5541": {
+   "first_year": null,
    "groups": [
     "ME-energy-resources-g5"
    ],
+   "last_year": null,
    "majors": [
     "ME"
    ],
@@ -4596,20 +5407,24 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Advanced Thermodynamics"
   },
   "PHYS 1143": {
+   "first_year": 2026,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": 2026,
    "majors": [
     "MATH"
    ],
    "n_graded": 3,
-   "n_professors": 3,
+   "n_professors": 4,
    "n_rated": 4,
    "n_reviews": 4,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "General Physics II"
   },
   "PHYS 2211": {
@@ -4632,26 +5447,32 @@
    "n_rated": 20,
    "n_reviews": 20,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "General Physics III: Modern Physics"
   },
   "PHYS 3301": {
+   "first_year": 2024,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": 2024,
    "majors": [
     "MATH"
    ],
    "n_graded": 0,
-   "n_professors": 0,
+   "n_professors": 1,
    "n_rated": 1,
    "n_reviews": 1,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Statistical Mechanics"
   },
   "PHYS 3305": {
+   "first_year": null,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -4660,12 +5481,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Classical Mechanics I"
   },
   "PHYS 3306": {
+   "first_year": null,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -4674,12 +5498,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Classical Mechanics II"
   },
   "PHYS 3314": {
+   "first_year": 2025,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": 2025,
    "majors": [
     "MATH"
    ],
@@ -4688,12 +5515,15 @@
    "n_rated": 2,
    "n_reviews": 2,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Ocean Dynamics"
   },
   "PHYS 3323": {
+   "first_year": null,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -4702,12 +5532,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Optics"
   },
   "PHYS 4425": {
+   "first_year": null,
    "groups": [
     "CPE-computer-hardware-engineering-g3"
    ],
+   "last_year": null,
    "majors": [
     "CPE"
    ],
@@ -4716,6 +5549,7 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Solid State Physics"
   },
   "STAT 3520": {
@@ -4736,6 +5570,7 @@
    "n_rated": 16,
    "n_reviews": 16,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Statistics II"
   },
   "STAT 3530": {
@@ -4756,12 +5591,15 @@
    "n_rated": 17,
    "n_reviews": 17,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Applied Linear Models"
   },
   "STAT 3710": {
+   "first_year": null,
    "groups": [
     "STAT-g14"
    ],
+   "last_year": null,
    "majors": [
     "STAT"
    ],
@@ -4770,6 +5608,7 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Teaching Statistics: Pedagogy, Content, Technology, and Assessment"
   },
   "STAT 3800": {
@@ -4790,6 +5629,7 @@
    "n_rated": 11,
    "n_reviews": 11,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Introduction to Statistical Computing with SAS and SQL"
   },
   "STAT 4610": {
@@ -4810,12 +5650,15 @@
    "n_rated": 16,
    "n_reviews": 16,
    "shown": true,
+   "shown_without_share_rule": true,
    "title": "Probability Theory"
   },
   "STAT 4620": {
+   "first_year": 2024,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": 2026,
    "majors": [
     "MATH"
    ],
@@ -4824,12 +5667,15 @@
    "n_rated": 6,
    "n_reviews": 6,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Statistical Theory"
   },
   "STAT 4750": {
+   "first_year": null,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": null,
    "majors": [
     "MATH"
    ],
@@ -4838,12 +5684,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Bayesian Reasoning and Methods"
   },
   "STAT 4770": {
+   "first_year": 2024,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": 2026,
    "majors": [
     "MATH"
    ],
@@ -4852,12 +5701,15 @@
    "n_rated": 3,
    "n_reviews": 3,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Survival Analysis Methods"
   },
   "STAT 4790": {
+   "first_year": 2024,
    "groups": [
     "MATH-g17"
    ],
+   "last_year": 2026,
    "majors": [
     "MATH"
    ],
@@ -4866,12 +5718,15 @@
    "n_rated": 2,
    "n_reviews": 2,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "Applied Multivariate Statistics"
   },
   "STAT 4810": {
+   "first_year": null,
    "groups": [
     "STAT-g14"
    ],
+   "last_year": null,
    "majors": [
     "STAT"
    ],
@@ -4880,12 +5735,15 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "SAS Certification Preparation: Base Programming"
   },
   "STAT 4820": {
+   "first_year": null,
    "groups": [
     "STAT-g14"
    ],
+   "last_year": null,
    "majors": [
     "STAT"
    ],
@@ -4894,6 +5752,7 @@
    "n_rated": 0,
    "n_reviews": 0,
    "shown": false,
+   "shown_without_share_rule": false,
    "title": "SAS Certification Preparation: Advanced Programming"
   }
  },
@@ -4960,7 +5819,7 @@
     "group": "CPE-computer-hardware-engineering-g3",
     "label": "Technical Electives",
     "major": "CPE",
-    "shown": 7,
+    "shown": 6,
     "where": "Computer Hardware Engineering"
    },
    {
@@ -4968,7 +5827,7 @@
     "group": "CPE-robotics-and-autonomous-systems-g4",
     "label": "Robotic Electives",
     "major": "CPE",
-    "shown": 4,
+    "shown": 3,
     "where": "Robotics and Autonomous Systems"
    },
    {
@@ -5071,50 +5930,61 @@
   "per_major": {
    "CPE": {
     "courses": 68,
-    "shown": 9
+    "shown": 8,
+    "shown_without_share_rule": 9
    },
    "CS": {
     "courses": 136,
-    "shown": 9
+    "shown": 9,
+    "shown_without_share_rule": 9
    },
    "EE": {
     "courses": 75,
-    "shown": 8
+    "shown": 8,
+    "shown_without_share_rule": 8
    },
    "MATH": {
     "courses": 47,
-    "shown": 9
+    "shown": 9,
+    "shown_without_share_rule": 9
    },
    "ME": {
     "courses": 29,
-    "shown": 3
+    "shown": 3,
+    "shown_without_share_rule": 3
    },
    "PHYS": {
     "courses": 2,
-    "shown": 1
+    "shown": 1,
+    "shown_without_share_rule": 1
    },
    "SE": {
     "courses": 14,
-    "shown": 1
+    "shown": 1,
+    "shown_without_share_rule": 1
    },
    "STAT": {
     "courses": 24,
-    "shown": 8
+    "shown": 8,
+    "shown_without_share_rule": 8
    }
   }
  },
  "meta": {
   "C": 10,
-  "n_professors": "distinct professors among the letter-graded reviews (a count only)",
+  "max_professor_share": 0.75,
+  "min_professors": 2,
+  "n_professors": "distinct professors among the course's reviews in the set (a count only)",
   "not_shown": "counts only: no A-share or student rating values",
   "prior_rule": "mean over every counted in-scope review of `recent`",
   "priors": {
    "a_share": 0.6076,
    "student_rating": 2.7962
   },
+  "privacy_rule": "A course's A-share and student rating (raw and shrunk) are written only if, in that review set, it has at least 2 distinct professors and the professor with the most reviews has at most 75% of the course's reviews; otherwise only its counts (reviews, letter-graded reviews, professors, years) are written.",
   "set": "recent",
   "set_rule": "posted in 2022 or later, not copied, no fractional rating",
-  "shown_rule": "at least 5 letter-graded reviews from at least 2 distinct professors",
+  "shown_rule": "the privacy rule and at least 5 letter-graded reviews",
   "source": {
    "branch": "data",
    "commit": "d17883428713b458a15d26a362d0f2994c12e888",

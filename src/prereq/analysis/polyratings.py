@@ -33,9 +33,13 @@ Copied-average reviews: a review whose three ratings equal its professor's avera
 review form gives whole numbers 0-4, so a rating with a fraction is also noted ("fractional"). Every number
 is given for every review set (VARIANTS); this module does not choose between them.
 
-Display set: `recent` (posted 2022 or later, not copied, no fractional rating). A course is shown when it has
-at least 5 letter-graded reviews from at least 2 distinct professors; display.json carries A-share and student
-rating values only for shown courses, counts only for the rest.
+Privacy rule, for every output: a course's A-share and student rating (raw and shrunk) are written only if, in
+that review set, it has at least 2 distinct professors and the professor with the most reviews has at most 75%
+of its reviews (values_allowed, MAX_PROFESSOR_SHARE). Otherwise counts only; no professor's share is written.
+
+Display set: `recent` (posted 2022 or later, not copied, no fractional rating). A course is shown when it passes
+the privacy rule and has at least 5 letter-graded reviews; display.json carries A-share and student rating
+values only for shown courses, counts only for the rest.
 
 Shrinkage, per signal, n = reviews with a usable value (A-share: a letter grade A-F; student rating: a number):
     shrunk = (sum + C * prior) / (n + C),  C = 10,  prior = the mean over every counted in-scope review.
@@ -98,6 +102,16 @@ ERA_MIN_GRADED = 10        # era comparison: letter-graded reviews needed in eac
 SHOW_MIN_GRADED = 5        # display threshold: letter-graded reviews ...
 SHOW_MIN_PROFESSORS = 2    # ... from at least this many distinct professors
 AUDIT_SUBJECTS = ("CSC", "CPE", "DATA", "EE")
+# Privacy rule for every output: a course's A-share and student rating (raw and shrunk) are written only if, in
+# that review set, it has at least MIN_PROFESSORS distinct professors and the professor with the most reviews has
+# at most MAX_PROFESSOR_SHARE of its reviews. Otherwise the course carries counts only. No share is written.
+MIN_PROFESSORS = 2
+MAX_PROFESSOR_SHARE = 0.75
+VALUE_KEYS = ("a_share", "a_share_shrunk", "mean_rating", "mean_rating_shrunk")
+PRIVACY_RULE = (f"A course's A-share and student rating (raw and shrunk) are written only if, in that review set, "
+                f"it has at least {MIN_PROFESSORS} distinct professors and the professor with the most reviews has "
+                f"at most {MAX_PROFESSOR_SHARE:.0%} of the course's reviews; otherwise only its counts (reviews, "
+                f"letter-graded reviews, professors, years) are written.")
 YEAR_BUCKETS = [(0, 0, "0"), (1, 4, "1-4"), (5, 9, "5-9"), (10, None, "10+")]
 STATUSES = ["counted", "one_to_many", "merged", "no_equivalent", "missing"]
 
@@ -338,25 +352,39 @@ def grade_bucket(g):
     return g if g in LETTERS else "other"
 
 
+def values_allowed(rs, min_professors=MIN_PROFESSORS, max_share=MAX_PROFESSOR_SHARE):
+    """The privacy rule: at least min_professors distinct professors, and no professor has more than max_share of
+    the reviews. Only the verdict leaves this function."""
+    per_prof = Counter(r["prof"] for r in rs)
+    return len(per_prof) >= min_professors and max(per_prof.values()) <= max_share * len(rs)
+
+
 def course_signals(rs, priors):
+    """Counts always; grade counts, A-share and student rating only if the course passes values_allowed (the grade
+    counts give the A-share away)."""
     years = sorted(r["year"] for r in rs)
     grades = Counter(grade_bucket(r["grade"]) for r in rs)
     graded = sum(grades[g] for g in LETTERS)
     rated = [r["rating"] for r in rs if r["rating"] is not None]
-    return {
+    out = {
         "n_reviews": len(rs),
         "n_professors": len({r["prof"] for r in rs}),
         "first_year": years[0] if years else None,
         "last_year": years[-1] if years else None,
         "median_year": (float(median(years)) if years else None),
-        "grades": {g: grades[g] for g in LETTERS + ["other"]},
         "n_graded": graded,
-        "a_share": r4(grades["A"] / graded) if graded else None,
-        "a_share_shrunk": r4(shrink(grades["A"], graded, priors["a_share"])),
         "n_rated": len(rated),
-        "mean_rating": r4(sum(rated) / len(rated)) if rated else None,
-        "mean_rating_shrunk": r4(shrink(sum(rated), len(rated), priors["student_rating"])),
+        "values": bool(rs) and values_allowed(rs),
     }
+    if out["values"]:
+        out.update({
+            "grades": {g: grades[g] for g in LETTERS + ["other"]},
+            "a_share": r4(grades["A"] / graded) if graded else None,
+            "a_share_shrunk": r4(shrink(grades["A"], graded, priors["a_share"])),
+            "mean_rating": r4(sum(rated) / len(rated)) if rated else None,
+            "mean_rating_shrunk": r4(shrink(sum(rated), len(rated), priors["student_rating"])),
+        })
+    return out
 
 
 def pool_priors(rs):
@@ -397,7 +425,7 @@ def analyse(professors, scope, per_major, qmap, groups, canon, titles=None, sour
     scope_subjects = sorted({c.split()[0] for c in scope})
 
     courses = {c: {"title": titles.get(c), "majors": scope[c], "variants": {}} for c in sorted(scope)}
-    priors, coverage, exclusions, years, single_prof, era, shown = {}, {}, {}, {}, {}, {}, {}
+    priors, coverage, exclusions, years, single_prof, era, shown, privacy = {}, {}, {}, {}, {}, {}, {}, {}
     for v in VARIANTS:
         rs = [r for r in reviews if in_variant(r, v)]
         counted = [r for r in rs if in_scope(r)]
@@ -413,6 +441,12 @@ def analyse(professors, scope, per_major, qmap, groups, canon, titles=None, sour
             b = Counter(bucket(courses[c]["variants"][v]["n_reviews"]) for c in mine)
             coverage[v][major] = {"courses": len(mine), **{name: b[name] for _, _, name in YEAR_BUCKETS}}
         single_prof[v] = sum(1 for c in courses if courses[c]["variants"][v]["n_professors"] == 1)
+        sig = {c: courses[c]["variants"][v] for c in courses}
+        privacy[v] = {m: {"courses": sum(m in scope[c] for c in courses),
+                          "with_reviews": sum(m in scope[c] and sig[c]["n_reviews"] > 0 for c in courses),
+                          "two_professors": sum(m in scope[c] and sig[c]["n_professors"] >= MIN_PROFESSORS
+                                                for c in courses),
+                          "values": sum(m in scope[c] and sig[c]["values"] for c in courses)} for m in MAJORS}
         years[v] = {str(y): n for y, n in sorted(Counter(r["year"] for r in counted).items())}
         exclusions[v] = exclusion_report(rs, scope, scope_subjects, preds, sources)
         era[v] = era_report(by_course)
@@ -430,6 +464,9 @@ def analyse(professors, scope, per_major, qmap, groups, canon, titles=None, sour
             "source": {"repo": f"https://github.com/{REPO}", "branch": BRANCH, "commit": SHA,
                        "file": "professor-dump.json", "blob": DUMP_BLOB, "licence": "AGPL-3.0"},
             "C": C,
+            "privacy_rule": PRIVACY_RULE,
+            "min_professors": MIN_PROFESSORS,
+            "max_professor_share": MAX_PROFESSOR_SHARE,
             "priors": priors,
             "variants": VARIANTS,
             "grade_buckets": LETTERS + ["other"],
@@ -446,6 +483,7 @@ def analyse(professors, scope, per_major, qmap, groups, canon, titles=None, sour
             "dump": {"professors": len(professors), "reviews": len(reviews)},
             "coverage": coverage,
             "single_professor_courses": single_prof,
+            "privacy": privacy,
             "exclusions": exclusions,
             "copied": copied_report(reviews, in_scope),
             "years": years,
@@ -503,30 +541,36 @@ def display_report(by_course, scope, group_list, priors, titles):
         rs = by_course.get(c, [])
         graded = [r for r in rs if r["grade"] in LETTERS]
         rated = [r["rating"] for r in rs if r["rating"] is not None]
+        years = sorted(r["year"] for r in rs)
         e = {"title": titles.get(c), "majors": scope[c], "groups": sorted(set(groups_of[c])),
              "n_reviews": len(rs), "n_graded": len(graded), "n_rated": len(rated),
-             "n_professors": len({r["prof"] for r in graded}), "shown": passes_threshold(rs)}
+             "n_professors": len({r["prof"] for r in rs}),
+             "first_year": years[0] if years else None, "last_year": years[-1] if years else None,
+             "shown": shown_rule(rs),
+             # before the share rule (stage 1c): at least 5 letter grades from at least 2 professors
+             "shown_without_share_rule": passes_threshold(rs)}
         if e["shown"]:
-            years = sorted(r["year"] for r in rs)
             n_a = sum(r["grade"] == "A" for r in graded)
-            e.update({"first_year": years[0], "last_year": years[-1],
-                      "a_share": r4(n_a / len(graded)),
+            e.update({"a_share": r4(n_a / len(graded)),
                       "a_share_shrunk": r4(shrink(n_a, len(graded), priors["a_share"])),
                       "mean_rating": r4(sum(rated) / len(rated)) if rated else None,
                       "mean_rating_shrunk": r4(shrink(sum(rated), len(rated), priors["student_rating"]))})
         courses[c] = e
     per_major = {m: {"courses": sum(m in courses[c]["majors"] for c in courses),
-                     "shown": sum(m in courses[c]["majors"] and courses[c]["shown"] for c in courses)} for m in MAJORS}
+                     "shown": sum(m in courses[c]["majors"] and courses[c]["shown"] for c in courses),
+                     "shown_without_share_rule": sum(m in courses[c]["majors"] and courses[c]["shown_without_share_rule"]
+                                                     for c in courses)} for m in MAJORS}
     per_group = [{"major": g["major"], "group": g["group"], "label": g["label"], "where": g["where"],
                   "courses": len(g["codes"]), "shown": sum(courses[c]["shown"] for c in g["codes"] if c in courses)}
                  for g in kept_groups]
     return {
         "meta": {"set": DISPLAY_SET, "set_rule": VARIANTS[DISPLAY_SET],
-                 "shown_rule": f"at least {SHOW_MIN_GRADED} letter-graded reviews from at least "
-                               f"{SHOW_MIN_PROFESSORS} distinct professors",
+                 "shown_rule": f"the privacy rule and at least {SHOW_MIN_GRADED} letter-graded reviews",
+                 "privacy_rule": PRIVACY_RULE, "min_professors": MIN_PROFESSORS,
+                 "max_professor_share": MAX_PROFESSOR_SHARE,
                  "C": C, "priors": priors,
                  "prior_rule": f"mean over every counted in-scope review of `{DISPLAY_SET}`",
-                 "n_professors": "distinct professors among the letter-graded reviews (a count only)",
+                 "n_professors": "distinct professors among the course's reviews in the set (a count only)",
                  "not_shown": "counts only: no A-share or student rating values",
                  "source": {"repo": f"https://github.com/{REPO}", "branch": BRANCH, "commit": SHA,
                             "file": "professor-dump.json", "licence": "AGPL-3.0"}},
@@ -536,6 +580,11 @@ def display_report(by_course, scope, group_list, priors, titles):
 
 
 # ======================= stage 1b: era, display threshold, zero-review audit =======================
+
+def shown_rule(rs):
+    """display.json `shown`: the privacy rule and at least SHOW_MIN_GRADED letter-graded reviews."""
+    return bool(rs) and values_allowed(rs) and sum(r["grade"] in LETTERS for r in rs) >= SHOW_MIN_GRADED
+
 
 def era_split(rs, year=ERA_YEAR):
     """(reviews posted before `year`, reviews posted in `year` or later)."""
@@ -548,21 +597,29 @@ def a_share_of(rs):
 
 
 def era_report(by_course, min_graded=ERA_MIN_GRADED):
-    """Courses with at least min_graded letter-graded reviews in both periods: A-share in each, and how they move."""
+    """Courses with at least min_graded letter-graded reviews in both periods: A-share in each, and how they move.
+
+    A course's A-shares are written, and enter the statistics, only if it passes the privacy rule in both periods
+    (the statistics over all qualifying courses would give a lone hidden course's difference away)."""
     rows = {}
     for c in sorted(by_course):
         before, after = era_split(by_course[c])
         (nb, ab), (na, aa) = a_share_of(before), a_share_of(after)
         if nb >= min_graded and na >= min_graded:
-            rows[c] = {"before": {"n_graded": nb, "a_share": r4(ab)}, "after": {"n_graded": na, "a_share": r4(aa)}}
-    diffs = [rows[c]["after"]["a_share"] - rows[c]["before"]["a_share"] for c in rows]
-    xs = [rows[c]["before"]["a_share"] for c in rows]
-    ys = [rows[c]["after"]["a_share"] for c in rows]
+            ok = values_allowed(before) and values_allowed(after)
+            rows[c] = {"before": {"n_graded": nb}, "after": {"n_graded": na}, "values": ok}
+            if ok:
+                rows[c]["before"]["a_share"], rows[c]["after"]["a_share"] = r4(ab), r4(aa)
+    shown = [c for c in rows if rows[c]["values"]]
+    diffs = [rows[c]["after"]["a_share"] - rows[c]["before"]["a_share"] for c in shown]
+    xs = [rows[c]["before"]["a_share"] for c in shown]
+    ys = [rows[c]["after"]["a_share"] for c in shown]
     return {
         "periods": {"before": f"posted before {ERA_YEAR}", "after": f"posted in {ERA_YEAR} or later"},
         "min_graded_each_period": min_graded,
         "courses": rows,
-        "n_courses": len(rows),
+        "n_qualifying": len(rows),
+        "n_courses": len(shown),
         "mean_difference": r4(sum(diffs) / len(diffs)) if diffs else None,
         "rose": sum(d > 0 for d in diffs), "fell": sum(d < 0 for d in diffs), "same": sum(d == 0 for d in diffs),
         "spearman": r4(spearman(xs, ys)) if len(rows) >= 3 else None,
@@ -722,6 +779,26 @@ def report_text(res):
          "rating (0-4). Neither is a measure of difficulty.", "",
          "Every number is given for each review set; this report does not choose between them:", ""]
     L += [f"- `{v}`: {d}." for v, d in VARIANTS.items()]
+    L += ["", f"**Privacy rule.** {PRIVACY_RULE} The same rule applies to `electives.json` (per review set), "
+          "`display.json` and this report; a course that fails it shows \"-\" for every A-share and student "
+          "rating below. No professor's share is written anywhere, only whether a course passes.", "",
+          "Courses per major: in scope; with at least one review; with at least two professors; with values "
+          "(passing the rule, which adds the share condition). Before stage 1d every course with a review carried "
+          "values.", "",
+          "| Major | Courses | " + " | ".join(f"`{v}` reviewed / 2+ professors / values" for v in vs) + " |",
+          "|---|---" + "|---" * len(vs) + "|"]
+    for major in MAJORS:
+        x = s["privacy"]
+        L.append(f"| {major} | {x['all'][major]['courses']} | " + " | ".join(
+            f"{x[v][major]['with_reviews']} / {x[v][major]['two_professors']} / {x[v][major]['values']}" for v in vs)
+            + " |")
+    dm = res["display"]["coverage"]["per_major"]
+    L += ["", f"Display set `{DISPLAY_SET}`, courses shown per major before the share rule (at least "
+          f"{SHOW_MIN_GRADED} letter grades from at least {SHOW_MIN_PROFESSORS} professors) and after (the privacy "
+          f"rule and at least {SHOW_MIN_GRADED} letter grades):", "",
+          "| Major | Courses | Shown before | Shown after |", "|---|---|---|---|"]
+    for major in MAJORS:
+        L.append(f"| {major} | {dm[major]['courses']} | {dm[major]['shown_without_share_rule']} | {dm[major]['shown']} |")
     d = s["dump"]
     L += ["", f"The dump holds {d['reviews']:,} reviews of {d['professors']:,} professors.", "",
           "## Scope", "",
@@ -871,19 +948,22 @@ def report_text(res):
     L += ["", "## Reported grades before and after " + str(ERA_YEAR), "",
           f"In-scope courses with at least {ERA_MIN_GRADED} letter-graded reviews posted before {ERA_YEAR} and at "
           f"least {ERA_MIN_GRADED} posted in {ERA_YEAR} or later. Difference = A-share from {ERA_YEAR} on minus "
-          f"A-share before {ERA_YEAR}; Spearman = rank correlation of the courses' A-shares in the two periods.", "",
-          "| | Courses | Mean difference | Rose | Fell | Same | Spearman |", "|---|---|---|---|---|---|---|"]
+          f"A-share before {ERA_YEAR}; Spearman = rank correlation of the courses' A-shares in the two periods. Only "
+          "courses passing the privacy rule in both periods have values and enter the statistics.", "",
+          "| | Qualifying | Courses with values | Mean difference | Rose | Fell | Same | Spearman |",
+          "|---|---|---|---|---|---|---|---|"]
     for v in vs:
         e = era[v]
-        L.append(f"| `{v}` | {e['n_courses']} | {fmt(e['mean_difference'])} | {e['rose']} | {e['fell']} | "
+        L.append(f"| `{v}` | {e['n_qualifying']} | {e['n_courses']} | {fmt(e['mean_difference'])} | {e['rose']} | {e['fell']} | "
                  f"{e['same']} | {fmt(e['spearman'])} |")
     L += ["", "Per course (`all`):", "",
           f"| Course | n before | A-share before | n {ERA_YEAR}+ | A-share {ERA_YEAR}+ | Difference |",
           "|---|---|---|---|---|---|"]
     for c, x in era["all"]["courses"].items():
         b, a = x["before"], x["after"]
-        L.append(f"| {c} | {b['n_graded']} | {fmt(b['a_share'])} | {a['n_graded']} | {fmt(a['a_share'])} | "
-                 f"{a['a_share'] - b['a_share']:+.3f} |")
+        diff = f"{a['a_share'] - b['a_share']:+.3f}" if x["values"] else "-"
+        L.append(f"| {c} | {b['n_graded']} | {fmt(b.get('a_share'))} | {a['n_graded']} | {fmt(a.get('a_share'))} | "
+                 f"{diff} |")
     L += ["", "## Courses", "",
           f"Shrunk signals: (sum + C x prior) / (n + C), C = {m['C']}, n = reviews with a usable value (a letter "
           "grade A-F for the A-share, a number for the student rating), prior = the mean over every counted "
@@ -896,7 +976,7 @@ def report_text(res):
         cells = []
         for v in vs:
             y = x["variants"][v]
-            cells += [str(y["n_reviews"]), fmt(y["a_share_shrunk"]), fmt(y["mean_rating_shrunk"], 2)]
+            cells += [str(y["n_reviews"]), fmt(y.get("a_share_shrunk")), fmt(y.get("mean_rating_shrunk"), 2)]
         L.append(f"| {c} | {', '.join(x['majors'])} | " + " | ".join(cells) + " |")
     L.append("")
     return "\n".join(L)
