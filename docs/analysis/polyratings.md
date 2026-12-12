@@ -6,21 +6,22 @@ Source: Polyratings data dump, https://github.com/Polyratings/polyratings-data, 
 
 "Reported grades" are the grades reviewers report for themselves; "student rating" is a review's overall rating (0-4). Neither is a measure of difficulty.
 
-Every number is given for three review sets; this report does not choose between them:
+Every number is given for each review set; this report does not choose between them:
 
 - `all`: every review.
 - `excl_copied`: without reviews whose three ratings equal the professor's averages exactly.
 - `excl_copied_or_fractional`: without copied reviews and without reviews with a fractional rating.
+- `recent`: posted in 2022 or later, not copied, no fractional rating.
 
 The dump holds 65,501 reviews of 2,514 professors.
 
 ## Scope
 
-Courses in a group flagged `elective` in `programs.json`, in a major's groups or in a concentration's groups. A course listed by several majors counts once in the course table and once per major below.
+Courses in a group flagged `elective` in `programs.json`, in a major's groups or in a concentration's groups, except groups whose label contains "External" (any case). A course listed by several majors counts once in the course table and once per major below.
 
 | Major | Courses (major groups) | Added by concentrations only | Total |
 |---|---|---|---|
-| CS | 267 | 2 | 269 |
+| CS | 134 | 2 | 136 |
 | SE | 14 | 0 | 14 |
 | CPE | 0 | 68 | 68 |
 | EE | 75 | 0 | 75 |
@@ -29,41 +30,183 @@ Courses in a group flagged `elective` in `programs.json`, in a major's groups or
 | STAT | 24 | 0 | 24 |
 | PHYS | 2 | 0 | 2 |
 
-Distinct courses in scope: 415.
+Distinct courses in scope: 313.
 
 ### Elective groups
 
-Every group flagged `elective`, as `programs.json` reads it from the catalog: the group's label, the section it sits in, where it comes from (the major's own groups or a concentration), its number of distinct courses and the subjects of those courses (courses per subject).
+Every group flagged `elective`, as `programs.json` reads it from the catalog: where it comes from (the major's own groups or a concentration), its label, its number of distinct courses and their subjects (courses per subject).
 
-| Major | From | Group | Label | Section | Courses | Subjects |
+**Kept: 21 groups**
+
+| Major | From | Group | Label | Courses | Subjects |
+|---|---|---|---|---|---|
+| CS | major groups | CS-g24 | Technical Electives | 134 | CPE 27, CSC 96, DATA 5, ENGR 6 |
+| CS | Artificial Intelligence and Machine Learning | CS-artificial-intelligence-and-machine-learning-g4 | Concentration Electives | 17 | CSC 17 |
+| CS | Game Development | CS-game-development-g4 | Computer Science Electives | 26 | CSC 26 |
+| CS | Graphics | CS-graphics-g2 | Graphics Electives | 6 | CSC 6 |
+| CS | Graphics | CS-graphics-g3 | Concentration Electives | 24 | ART 2, CSC 20, ENGR 2 |
+| CS | Privacy and Security | CS-privacy-and-security-g3 | Concentration Electives | 27 | CPE 6, CSC 19, ENGR 2 |
+| SE | major groups | SE-g13 | Software Engineering Electives | 14 | CSC 14 |
+| CPE | Computer Hardware Engineering | CPE-computer-hardware-engineering-g3 | Technical Electives | 25 | CPE 6, EE 11, ENGR 3, IME 1, MATE 2, PHYS 2 |
+| CPE | Robotics and Autonomous Systems | CPE-robotics-and-autonomous-systems-g4 | Robotic Electives | 26 | BMED 1, CPE 10, CSC 4, EE 4, IME 1, ME 6 |
+| CPE | Security | CPE-security-g5 | Concentration Elective | 32 | CPE 4, CSC 21, ENGR 3, MATH 4 |
+| EE | major groups | EE-g31 | EE Technical Electives 1 | 56 | EE 56 |
+| EE | major groups | EE-g32 | Non-EE Electives 2 | 10 | CPE 7, ME 3 |
+| EE | major groups | EE-g33 | Lower-Division Electives 2 | 9 | CHEM 1, CSC 2, EE 2, IME 2, ME 1, PHYS 1 |
+| ME | major groups | ME-g33 | Technical Electives | 4 | ME 4 |
+| ME | Energy Resources | ME-energy-resources-g5 | Technical Electives | 12 | EE 3, ME 9 |
+| ME | Manufacturing | ME-manufacturing-g6 | Manufacturing Electives | 14 | IME 9, ME 5 |
+| MATH | major groups | MATH-g17 | List A - General Mathematics Electives | 45 | CSC 2, ECON 3, ENGR 1, MATH 25, ME 1, PHYS 6, STAT 7 |
+| MATH | major groups | MATH-g18 | List B - Applied Mathematics Electives | 6 | MATH 6 |
+| MATH | major groups | MATH-g19 | List C - Teaching Mathematics Electives | 4 | MATH 4 |
+| STAT | major groups | STAT-g14 | Statistics Electives: | 24 | CSC 6, DATA 3, ITP 1, MATH 10, STAT 4 |
+| PHYS | major groups | PHYS-g14 | Major Courses | 2 | CHEM 1, CSC 1 |
+
+**Dropped (label contains "External"): 6 groups**
+
+| Major | From | Group | Label | Courses | Subjects |
+|---|---|---|---|---|---|
+| CS | major groups | CS-g25 | Approved External Electives | 134 | AERO 2, ART 6, ASTR 2, BIO 8, BMED 2, BOT 1, BUS 3, CHEM 4, COMS 11, CSC 1, EE 5, ENGL 2, ENGR 4, ENVE 2, GEOL 3, GRC 1, HLTH 3, IME 17, ISLA 2, KINE 2, MATE 1, MATH 15, MCRO 4, ME 3, MSCI 2, PHIL 10, PHYS 3, PSY 3, STAT 12 |
+| CS | Artificial Intelligence and Machine Learning | CS-artificial-intelligence-and-machine-learning-g5 | External Electives | 82 | ART 6, ASTR 1, BIO 5, BUS 2, CHEM 2, COMS 11, CSC 1, ENGL 2, ENGR 1, GEOL 1, GRC 1, HLTH 3, IME 10, KINE 2, MATE 1, MATH 10, MCRO 2, ME 1, MSCI 1, PHIL 10, STAT 9 |
+| CS | Data Engineering | CS-data-engineering-g5 | External Electives | 132 | ART 6, ASTR 2, BIO 9, BMED 2, BOT 1, BUS 3, CHEM 4, COMS 11, CSC 1, EE 5, ENGL 2, ENGR 4, GEOL 3, GRC 1, HLTH 3, IME 17, ISLA 2, KINE 2, MATE 1, MATH 16, MCRO 4, ME 3, MSCI 2, PHIL 10, PHYS 3, PSY 3, STAT 12 |
+| CS | Game Development | CS-game-development-g5 | External Electives | 81 | ART 6, ASTR 1, BIO 5, BUS 2, CHEM 2, COMS 10, CSC 1, ENGL 2, ENGR 1, GEOL 1, GRC 1, HLTH 3, IME 10, KINE 2, MATE 1, MATH 10, MCRO 2, ME 1, MSCI 1, PHIL 10, STAT 9 |
+| CS | Graphics | CS-graphics-g4 | External Electives | 132 | ART 6, ASTR 2, BIO 9, BMED 2, BOT 1, BUS 3, CHEM 4, COMS 11, CSC 1, EE 5, ENGL 2, ENGR 4, GEOL 3, GRC 1, HLTH 3, IME 17, ISLA 2, KINE 2, MATE 1, MATH 16, MCRO 4, ME 3, MSCI 2, PHIL 10, PHYS 3, PSY 3, STAT 12 |
+| CS | Privacy and Security | CS-privacy-and-security-g5 | External Electives | 84 | ART 6, ASTR 1, BIO 5, BUS 2, CHEM 2, COMS 11, CSC 1, ENGL 2, ENGR 1, GEOL 1, GRC 1, HLTH 3, IME 9, KINE 2, MATE 1, MATH 13, MCRO 2, ME 1, MSCI 1, PHIL 10, STAT 9 |
+
+## Display set (`recent`)
+
+Review set `recent`: posted in 2022 or later, not copied, no fractional rating. A course is shown with at least 5 letter-graded reviews from at least 2 distinct professors; display.json carries A-share and student rating values only for shown courses, counts only for the others. Shrunk values: (sum + C x prior) / (n + C), C = 10, prior = mean over every counted in-scope review of `recent` (A-share 0.608, student rating 2.796).
+
+Shown: 38 of 313 in-scope courses.
+
+| Major | Courses | Shown |
+|---|---|---|
+| CS | 136 | 9 |
+| SE | 14 | 1 |
+| CPE | 68 | 9 |
+| EE | 75 | 8 |
+| ME | 29 | 3 |
+| MATH | 47 | 9 |
+| STAT | 24 | 8 |
+| PHYS | 2 | 1 |
+
+Per kept group:
+
+| Major | Group | Label | Courses | Shown |
+|---|---|---|---|---|
+| CS | CS-g24 | Technical Electives | 134 | 9 |
+| CS | CS-artificial-intelligence-and-machine-learning-g4 | Concentration Electives | 17 | 1 |
+| CS | CS-game-development-g4 | Computer Science Electives | 26 | 2 |
+| CS | CS-graphics-g2 | Graphics Electives | 6 | 0 |
+| CS | CS-graphics-g3 | Concentration Electives | 24 | 0 |
+| CS | CS-privacy-and-security-g3 | Concentration Electives | 27 | 2 |
+| SE | SE-g13 | Software Engineering Electives | 14 | 1 |
+| CPE | CPE-computer-hardware-engineering-g3 | Technical Electives | 25 | 7 |
+| CPE | CPE-robotics-and-autonomous-systems-g4 | Robotic Electives | 26 | 4 |
+| CPE | CPE-security-g5 | Concentration Elective | 32 | 0 |
+| EE | EE-g31 | EE Technical Electives 1 | 56 | 0 |
+| EE | EE-g32 | Non-EE Electives 2 | 10 | 2 |
+| EE | EE-g33 | Lower-Division Electives 2 | 9 | 6 |
+| ME | ME-g33 | Technical Electives | 4 | 1 |
+| ME | ME-energy-resources-g5 | Technical Electives | 12 | 2 |
+| ME | ME-manufacturing-g6 | Manufacturing Electives | 14 | 0 |
+| MATH | MATH-g17 | List A - General Mathematics Electives | 45 | 9 |
+| MATH | MATH-g18 | List B - Applied Mathematics Electives | 6 | 0 |
+| MATH | MATH-g19 | List C - Teaching Mathematics Electives | 4 | 0 |
+| STAT | STAT-g14 | Statistics Electives: | 24 | 8 |
+| PHYS | PHYS-g14 | Major Courses | 2 | 1 |
+
+### Shown courses by major
+
+n = letter-graded reviews; professors = distinct professors among them.
+
+**CS** (9)
+
+| Course | Title | n | Professors | Years | A-share shrunk | Student rating shrunk |
 |---|---|---|---|---|---|---|
-| CS | major groups | CS-g24 | Technical Electives | Required Courses | 134 | CPE 27, CSC 96, DATA 5, ENGR 6 |
-| CS | major groups | CS-g25 | Approved External Electives | Approved External Electives | 134 | AERO 2, ART 6, ASTR 2, BIO 8, BMED 2, BOT 1, BUS 3, CHEM 4, COMS 11, CSC 1, EE 5, ENGL 2, ENGR 4, ENVE 2, GEOL 3, GRC 1, HLTH 3, IME 17, ISLA 2, KINE 2, MATE 1, MATH 15, MCRO 4, ME 3, MSCI 2, PHIL 10, PHYS 3, PSY 3, STAT 12 |
-| CS | Artificial Intelligence and Machine Learning | CS-artificial-intelligence-and-machine-learning-g4 | Concentration Electives | Required Courses | 17 | CSC 17 |
-| CS | Artificial Intelligence and Machine Learning | CS-artificial-intelligence-and-machine-learning-g5 | External Electives | Required Courses | 82 | ART 6, ASTR 1, BIO 5, BUS 2, CHEM 2, COMS 11, CSC 1, ENGL 2, ENGR 1, GEOL 1, GRC 1, HLTH 3, IME 10, KINE 2, MATE 1, MATH 10, MCRO 2, ME 1, MSCI 1, PHIL 10, STAT 9 |
-| CS | Data Engineering | CS-data-engineering-g5 | External Electives | Required Courses | 132 | ART 6, ASTR 2, BIO 9, BMED 2, BOT 1, BUS 3, CHEM 4, COMS 11, CSC 1, EE 5, ENGL 2, ENGR 4, GEOL 3, GRC 1, HLTH 3, IME 17, ISLA 2, KINE 2, MATE 1, MATH 16, MCRO 4, ME 3, MSCI 2, PHIL 10, PHYS 3, PSY 3, STAT 12 |
-| CS | Game Development | CS-game-development-g4 | Computer Science Electives | Required Courses | 26 | CSC 26 |
-| CS | Game Development | CS-game-development-g5 | External Electives | Required Courses | 81 | ART 6, ASTR 1, BIO 5, BUS 2, CHEM 2, COMS 10, CSC 1, ENGL 2, ENGR 1, GEOL 1, GRC 1, HLTH 3, IME 10, KINE 2, MATE 1, MATH 10, MCRO 2, ME 1, MSCI 1, PHIL 10, STAT 9 |
-| CS | Graphics | CS-graphics-g2 | Graphics Electives | Required Courses | 6 | CSC 6 |
-| CS | Graphics | CS-graphics-g3 | Concentration Electives | Required Courses | 24 | ART 2, CSC 20, ENGR 2 |
-| CS | Graphics | CS-graphics-g4 | External Electives | Required Courses | 132 | ART 6, ASTR 2, BIO 9, BMED 2, BOT 1, BUS 3, CHEM 4, COMS 11, CSC 1, EE 5, ENGL 2, ENGR 4, GEOL 3, GRC 1, HLTH 3, IME 17, ISLA 2, KINE 2, MATE 1, MATH 16, MCRO 4, ME 3, MSCI 2, PHIL 10, PHYS 3, PSY 3, STAT 12 |
-| CS | Privacy and Security | CS-privacy-and-security-g3 | Concentration Electives | Required Courses | 27 | CPE 6, CSC 19, ENGR 2 |
-| CS | Privacy and Security | CS-privacy-and-security-g5 | External Electives | Required Courses | 84 | ART 6, ASTR 1, BIO 5, BUS 2, CHEM 2, COMS 11, CSC 1, ENGL 2, ENGR 1, GEOL 1, GRC 1, HLTH 3, IME 9, KINE 2, MATE 1, MATH 13, MCRO 2, ME 1, MSCI 1, PHIL 10, STAT 9 |
-| SE | major groups | SE-g13 | Software Engineering Electives | Major Courses | 14 | CSC 14 |
-| CPE | Computer Hardware Engineering | CPE-computer-hardware-engineering-g3 | Technical Electives | Required Courses | 25 | CPE 6, EE 11, ENGR 3, IME 1, MATE 2, PHYS 2 |
-| CPE | Robotics and Autonomous Systems | CPE-robotics-and-autonomous-systems-g4 | Robotic Electives | Required Courses | 26 | BMED 1, CPE 10, CSC 4, EE 4, IME 1, ME 6 |
-| CPE | Security | CPE-security-g5 | Concentration Elective | Required Courses | 32 | CPE 4, CSC 21, ENGR 3, MATH 4 |
-| EE | major groups | EE-g31 | EE Technical Electives 1 | Approved Electrical Engineering Electives | 56 | EE 56 |
-| EE | major groups | EE-g32 | Non-EE Electives 2 | Approved Electrical Engineering Electives | 10 | CPE 7, ME 3 |
-| EE | major groups | EE-g33 | Lower-Division Electives 2 | Approved Electrical Engineering Electives | 9 | CHEM 1, CSC 2, EE 2, IME 2, ME 1, PHYS 1 |
-| ME | major groups | ME-g33 | Technical Electives | Technical Electives | 4 | ME 4 |
-| ME | Energy Resources | ME-energy-resources-g5 | Technical Electives | Technical Electives | 12 | EE 3, ME 9 |
-| ME | Manufacturing | ME-manufacturing-g6 | Manufacturing Electives | Required Courses | 14 | IME 9, ME 5 |
-| MATH | major groups | MATH-g17 | List A - General Mathematics Electives | Required Courses | 45 | CSC 2, ECON 3, ENGR 1, MATH 25, ME 1, PHYS 6, STAT 7 |
-| MATH | major groups | MATH-g18 | List B - Applied Mathematics Electives | Required Courses | 6 | MATH 6 |
-| MATH | major groups | MATH-g19 | List C - Teaching Mathematics Electives | Required Courses | 4 | MATH 4 |
-| STAT | major groups | STAT-g14 | Statistics Electives: | Statistics Electives: | 24 | CSC 6, DATA 3, ITP 1, MATH 10, STAT 4 |
-| PHYS | major groups | PHYS-g14 | Major Courses | Major Courses | 2 | CHEM 1, CSC 1 |
+| CPE 2301 | Introduction to HDL and Digital Design Laboratory | 26 | 8 | 2023-2026 | 0.752 | 1.47 |
+| CPE 3160 | Microcontrollers and Embedded Applications | 8 | 3 | 2022-2025 | 0.615 | 3.16 |
+| CPE 3300 | Computer Architecture | 11 | 3 | 2023-2026 | 0.813 | 3.13 |
+| CPE 4300 | Advanced Computer Architecture | 10 | 4 | 2022-2026 | 0.704 | 3.15 |
+| CSC 3445 | Theory of Computation | 10 | 4 | 2024-2026 | 0.504 | 3.04 |
+| CSC 3665 | Introduction to Database Management Systems | 19 | 6 | 2022-2026 | 0.589 | 3.28 |
+| CSC 4184 | User-Centered UI/UX Design | 6 | 3 | 2023-2026 | 0.755 | 3.00 |
+| CSC 4880 | Artificial Intelligence | 9 | 4 | 2024-2026 | 0.741 | 1.92 |
+| DATA 3301 | Introduction to Data Science | 20 | 7 | 2023-2026 | 0.703 | 3.18 |
+
+**SE** (1)
+
+| Course | Title | n | Professors | Years | A-share shrunk | Student rating shrunk |
+|---|---|---|---|---|---|---|
+| CSC 4184 | User-Centered UI/UX Design | 6 | 3 | 2023-2026 | 0.755 | 3.00 |
+
+**CPE** (9)
+
+| Course | Title | n | Professors | Years | A-share shrunk | Student rating shrunk |
+|---|---|---|---|---|---|---|
+| EE 2212 | Electric Circuit Analysis II | 15 | 5 | 2023-2026 | 0.643 | 3.00 |
+| EE 3302 | Classical Control Systems | 15 | 3 | 2022-2026 | 0.603 | 3.45 |
+| EE 3302L | Classical Control Systems Laboratory | 5 | 2 | 2024-2026 | 0.605 | 3.13 |
+| EE 3335 | Electromagnetic Fields and Transmission | 27 | 6 | 2022-2026 | 0.516 | 2.80 |
+| EE 3335L | Electromagnetic Fields and Transmission Laboratory | 7 | 3 | 2022-2026 | 0.710 | 2.77 |
+| MATE 1220 | Principles of Materials Engineering for Non-Majors | 60 | 12 | 2022-2026 | 0.701 | 2.95 |
+| ME 3313 | Intermediate Dynamics | 5 | 3 | 2022-2026 | 0.738 | 2.78 |
+| ME 3318 | Mechanical Vibrations | 9 | 3 | 2023-2026 | 0.583 | 3.16 |
+| PHYS 2211 | General Physics III: Modern Physics | 15 | 6 | 2022-2026 | 0.643 | 3.33 |
+
+**EE** (8)
+
+| Course | Title | n | Professors | Years | A-share shrunk | Student rating shrunk |
+|---|---|---|---|---|---|---|
+| CHEM 1120 | Fundamentals of Chemical Structure and Properties | 206 | 37 | 2022-2026 | 0.449 | 2.56 |
+| CPE 3300 | Computer Architecture | 11 | 3 | 2023-2026 | 0.813 | 3.13 |
+| CPE 4300 | Advanced Computer Architecture | 10 | 4 | 2022-2026 | 0.704 | 3.15 |
+| CSC 2001 | Data Structures | 79 | 14 | 2022-2026 | 0.686 | 2.88 |
+| IME 1140 | Technical Graphics Communication for Design and Manufacturing | 24 | 6 | 2023-2026 | 0.679 | 3.31 |
+| IME 1143 | Introduction to Design and Manufacturing | 5 | 3 | 2025-2026 | 0.738 | 3.10 |
+| ME 2210 | Engineering Statics | 71 | 17 | 2022-2026 | 0.581 | 3.14 |
+| PHYS 2211 | General Physics III: Modern Physics | 15 | 6 | 2022-2026 | 0.643 | 3.33 |
+
+**ME** (3)
+
+| Course | Title | n | Professors | Years | A-share shrunk | Student rating shrunk |
+|---|---|---|---|---|---|---|
+| EE 3255 | Electric Machines and Power Systems | 10 | 5 | 2022-2026 | 0.754 | 2.76 |
+| EE 3255L | Electric Machines and Power Systems Laboratory | 9 | 3 | 2025-2026 | 0.793 | 3.05 |
+| ME 3313 | Intermediate Dynamics | 5 | 3 | 2022-2026 | 0.738 | 2.78 |
+
+**MATH** (9)
+
+| Course | Title | n | Professors | Years | A-share shrunk | Student rating shrunk |
+|---|---|---|---|---|---|---|
+| CSC 3449 | Algorithms and Complexity | 41 | 6 | 2022-2026 | 0.668 | 2.96 |
+| CSC 3665 | Introduction to Database Management Systems | 19 | 6 | 2022-2026 | 0.589 | 3.28 |
+| ECON 3030 | Intermediate Microeconomics | 17 | 4 | 2023-2026 | 0.669 | 2.65 |
+| ENGR 2211 | Introduction to Mechanics | 5 | 2 | 2026-2026 | 0.605 | 2.54 |
+| MATH 3351 | Differential Equations and Boundary Value Problems | 33 | 13 | 2022-2026 | 0.513 | 2.86 |
+| ME 3302 | Thermodynamics | 17 | 7 | 2022-2026 | 0.595 | 2.59 |
+| STAT 3520 | Statistics II | 12 | 4 | 2023-2026 | 0.503 | 2.96 |
+| STAT 3530 | Applied Linear Models | 7 | 2 | 2024-2026 | 0.651 | 3.29 |
+| STAT 4610 | Probability Theory | 8 | 2 | 2023-2026 | 0.615 | 2.54 |
+
+**STAT** (8)
+
+| Course | Title | n | Professors | Years | A-share shrunk | Student rating shrunk |
+|---|---|---|---|---|---|---|
+| CSC 2001 | Data Structures | 79 | 14 | 2022-2026 | 0.686 | 2.88 |
+| CSC 3449 | Algorithms and Complexity | 41 | 6 | 2022-2026 | 0.668 | 2.96 |
+| CSC 3665 | Introduction to Database Management Systems | 19 | 6 | 2022-2026 | 0.589 | 3.28 |
+| DATA 3301 | Introduction to Data Science | 20 | 7 | 2023-2026 | 0.703 | 3.18 |
+| ITP 3303 | Lean Six Sigma Green Belt | 14 | 4 | 2024-2026 | 0.587 | 2.18 |
+| MATH 2343 | Differential Equations | 5 | 2 | 2024-2026 | 0.672 | 3.12 |
+| MATH 3152 | Advanced Linear Algebra | 13 | 5 | 2023-2026 | 0.612 | 3.31 |
+| STAT 3800 | Introduction to Statistical Computing with SAS and SQL | 10 | 3 | 2022-2026 | 0.604 | 3.14 |
+
+**PHYS** (1)
+
+| Course | Title | n | Professors | Years | A-share shrunk | Student rating shrunk |
+|---|---|---|---|---|---|---|
+| CHEM 1122 | Fundamentals of Chemical Reactivity | 78 | 27 | 2022-2026 | 0.410 | 2.64 |
 
 ## Coverage per major
 
@@ -73,12 +216,12 @@ Courses by the number of usable reviews: reviews counted for the course after th
 
 | Major | Courses | 0 | 1-4 | 5-9 | 10+ |
 |---|---|---|---|---|---|
-| CS | 269 | 110 | 75 | 30 | 54 |
+| CS | 136 | 75 | 42 | 7 | 12 |
 | SE | 14 | 10 | 1 | 2 | 1 |
-| CPE | 68 | 34 | 14 | 4 | 16 |
-| EE | 75 | 37 | 24 | 7 | 7 |
-| ME | 29 | 12 | 10 | 5 | 2 |
-| MATH | 47 | 11 | 15 | 7 | 14 |
+| CPE | 68 | 32 | 16 | 4 | 16 |
+| EE | 75 | 37 | 24 | 6 | 8 |
+| ME | 29 | 11 | 10 | 5 | 3 |
+| MATH | 47 | 10 | 15 | 7 | 15 |
 | STAT | 24 | 7 | 5 | 2 | 10 |
 | PHYS | 2 | 1 | 0 | 0 | 1 |
 
@@ -86,12 +229,12 @@ Courses by the number of usable reviews: reviews counted for the course after th
 
 | Major | Courses | 0 | 1-4 | 5-9 | 10+ |
 |---|---|---|---|---|---|
-| CS | 269 | 130 | 76 | 18 | 45 |
+| CS | 136 | 87 | 36 | 2 | 11 |
 | SE | 14 | 11 | 1 | 1 | 1 |
-| CPE | 68 | 38 | 11 | 6 | 13 |
-| EE | 75 | 42 | 19 | 7 | 7 |
-| ME | 29 | 16 | 7 | 4 | 2 |
-| MATH | 47 | 12 | 17 | 7 | 11 |
+| CPE | 68 | 36 | 13 | 6 | 13 |
+| EE | 75 | 42 | 19 | 6 | 8 |
+| ME | 29 | 15 | 7 | 4 | 3 |
+| MATH | 47 | 11 | 17 | 7 | 12 |
 | STAT | 24 | 7 | 6 | 2 | 9 |
 | PHYS | 2 | 1 | 0 | 0 | 1 |
 
@@ -99,12 +242,25 @@ Courses by the number of usable reviews: reviews counted for the course after th
 
 | Major | Courses | 0 | 1-4 | 5-9 | 10+ |
 |---|---|---|---|---|---|
-| CS | 269 | 154 | 68 | 14 | 33 |
+| CS | 136 | 99 | 26 | 3 | 8 |
 | SE | 14 | 11 | 1 | 2 | 0 |
-| CPE | 68 | 42 | 15 | 3 | 8 |
+| CPE | 68 | 41 | 16 | 3 | 8 |
 | EE | 75 | 51 | 16 | 1 | 7 |
-| ME | 29 | 22 | 4 | 2 | 1 |
-| MATH | 47 | 22 | 16 | 1 | 8 |
+| ME | 29 | 21 | 4 | 2 | 2 |
+| MATH | 47 | 21 | 16 | 1 | 9 |
+| STAT | 24 | 9 | 6 | 2 | 7 |
+| PHYS | 2 | 1 | 0 | 0 | 1 |
+
+**`recent`**
+
+| Major | Courses | 0 | 1-4 | 5-9 | 10+ |
+|---|---|---|---|---|---|
+| CS | 136 | 99 | 26 | 3 | 8 |
+| SE | 14 | 11 | 1 | 2 | 0 |
+| CPE | 68 | 41 | 16 | 3 | 8 |
+| EE | 75 | 51 | 16 | 1 | 7 |
+| ME | 29 | 21 | 4 | 2 | 2 |
+| MATH | 47 | 21 | 16 | 1 | 9 |
 | STAT | 24 | 9 | 6 | 2 | 7 |
 | PHYS | 2 | 1 | 0 | 0 | 1 |
 
@@ -112,79 +268,135 @@ Courses by the number of usable reviews: reviews counted for the course after th
 
 In-scope courses per major with at least 5 letter-graded reviews from at least 2 distinct professors, counting reviews posted in 2022 or later only, and counting every year.
 
-| Major | Courses | `all` 2022+ | `all` all years | `excl_copied` 2022+ | `excl_copied` all years | `excl_copied_or_fractional` 2022+ | `excl_copied_or_fractional` all years |
-|---|---|---|---|---|---|---|---|
-| CS | 269 | 38 | 66 | 37 | 50 | 37 | 37 |
-| SE | 14 | 1 | 2 | 1 | 1 | 1 | 1 |
-| CPE | 68 | 9 | 19 | 9 | 18 | 9 | 9 |
-| EE | 75 | 7 | 12 | 7 | 11 | 7 | 7 |
-| ME | 29 | 2 | 3 | 2 | 3 | 2 | 2 |
-| MATH | 47 | 8 | 18 | 8 | 14 | 8 | 8 |
-| STAT | 24 | 8 | 11 | 8 | 10 | 8 | 8 |
-| PHYS | 2 | 1 | 1 | 1 | 1 | 1 | 1 |
+| Major | Courses | `all` 2022+ | `all` all years | `excl_copied` 2022+ | `excl_copied` all years | `excl_copied_or_fractional` 2022+ | `excl_copied_or_fractional` all years | `recent` 2022+ | `recent` all years |
+|---|---|---|---|---|---|---|---|---|---|
+| CS | 136 | 9 | 15 | 9 | 11 | 9 | 9 | 9 | 9 |
+| SE | 14 | 1 | 2 | 1 | 1 | 1 | 1 | 1 | 1 |
+| CPE | 68 | 9 | 19 | 9 | 18 | 9 | 9 | 9 | 9 |
+| EE | 75 | 8 | 13 | 8 | 12 | 8 | 8 | 8 | 8 |
+| ME | 29 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 |
+| MATH | 47 | 9 | 19 | 9 | 15 | 9 | 9 | 9 | 9 |
+| STAT | 24 | 8 | 11 | 8 | 10 | 8 | 8 | 8 | 8 |
+| PHYS | 2 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 
-Distinct in-scope courses that pass: `all` 54 (2022+) and 97 (all years); `excl_copied` 53 (2022+) and 78 (all years); `excl_copied_or_fractional` 53 (2022+) and 53 (all years).
+Distinct in-scope courses that pass: `all` 38 (2022+) and 65 (all years); `excl_copied` 38 (2022+) and 56 (all years); `excl_copied_or_fractional` 38 (2022+) and 38 (all years); `recent` 38 (2022+) and 38 (all years).
 
-In-scope courses whose counted reviews all concern one professor (so their numbers are that one professor's): `all` 101, `excl_copied` 98, `excl_copied_or_fractional` 84.
+In-scope courses whose counted reviews all concern one professor (so their numbers are that one professor's): `all` 81, `excl_copied` 71, `excl_copied_or_fractional` 58, `recent` 58.
 
 ## Mapping reviews to semester courses
 
-A semester code counts for its course. A quarter code counts only if the quarter-to-semester mapping (q2s's order: official mapping, Formerly notes, requirement text; here for every subject) gives exactly one semester course and no other quarter course has that course as its only target (a quarter course that splits into several semester courses is a one-to-many case, not a merge). Quarter codes of one cross-listed course are one quarter course: joined by a slash in a Formerly note ("Formerly CPE/CSC 357") or in the quarter catalog's "Crosslisted as" note (CSC and MATH pages only).
+A semester code counts for its course. A quarter code counts only if the quarter-to-semester mapping (q2s's order: official mapping, Formerly notes, requirement text; here for every subject) gives exactly one semester course and no other quarter course has that course as its only target (a quarter course that splits into several semester courses is a one-to-many case, not a merge). Quarter codes of one cross-listed course are one quarter course: joined by a slash in a Formerly note ("Formerly CPE/CSC 357") or in the quarter catalog's "Crosslisted as" note (CSC and MATH pages only). Every number below uses the corrected mapping.
 
-| | `all` | `excl_copied` | `excl_copied_or_fractional` |
+| | `all` | `excl_copied` | `excl_copied_or_fractional` | `recent` |
+|---|---|---|---|---|
+### Corrections to the mapping (here only)
+
+q2s ranks the official mapping first. The official CSC document is a requirement-equivalence table (one row: "CSC 321 OR CSC 323 OR CSC 325 -> CSC 3201"), not a list of which course became which, and the requirement-text source pairs prerequisite alternatives ("EE 225 or EE 3255"). This module corrects the mapping for reviews only; `q2s.json`, `q2s.py` and the embedding evaluation are unchanged. Rules:
+
+- `formerly-over-official`: Formerly note wins where it shares no target with the official mapping.
+- `lecture-lab`: a lecture's own lab dropped from its targets.
+- `requirement-text-no-merge`: a code known only from requirement text does not make a merge.
+- `follows from another change`: no rule applies to this code; another code's change made it its course's only predecessor.
+
+Every quarter code whose status or targets change, with the reviews filed under it in the dump (all reviews):
+
+| Quarter code | Before | After | Rule | Reviews |
+|---|---|---|---|---|
+| ART 201 | merged ART 2281 | counted ART 2281 | requirement-text-no-merge | 2 |
+| BIO 150 | merged BIO 1150 | counted BIO 1150 | requirement-text-no-merge | 35 |
+| BIO 161 | no_equivalent - | counted BIO 1151 | formerly-over-official | 385 |
+| BIO 213 | no_equivalent - | counted BIO 2213 | formerly-over-official | 148 |
+| BMED 213 | no_equivalent - | counted BIO 2213 | formerly-over-official | 31 |
+| BOT 121 | no_equivalent - | counted BOT 1121 | formerly-over-official | 103 |
+| CE 337 | merged CE 3337 | counted CE 3337 | requirement-text-no-merge | 9 |
+| CHEM 124 | merged CHEM 1120 | counted CHEM 1120 | requirement-text-no-merge | 732 |
+| COMS 206 | merged COMS 2206 | counted COMS 2206 | requirement-text-no-merge | 8 |
+| CPE 225 | merged CPE 2300 | counted CPE 2300 | requirement-text-no-merge | 77 |
+| CPE 321 | merged CSC 3201 | counted CSC 3201 | follows from another change | 1 |
+| CSC 101 | one_to_many CSC 1001/CSC 1001L | counted CSC 1001 | lecture-lab | 294 |
+| CSC 202 | one_to_many CSC 2001/CSC 2001L | counted CSC 2001 | lecture-lab | 102 |
+| CSC 225 | merged CPE 2300 | counted CPE 2300 | requirement-text-no-merge | 83 |
+| CSC 321 | merged CSC 3201 | counted CSC 3201 | follows from another change | 25 |
+| CSC 323 | merged CSC 3201 | counted CSC 3203 | formerly-over-official | 3 |
+| CSC 325 | merged CSC 3201 | counted CSC 3250 | formerly-over-official | 2 |
+| EE 255 | merged EE 3255 | counted EE 3255 | requirement-text-no-merge | 52 |
+| EE 306 | merged EE 3306 | counted EE 3306 | requirement-text-no-merge | 82 |
+| EE 346 | merged EE 3306L | counted EE 3306L | requirement-text-no-merge | 18 |
+| GEOL 201 | merged GEOL 2240 | counted GEOL 2240 | requirement-text-no-merge | 146 |
+| GRC 318 | merged GRC 2050 | counted GRC 2050 | requirement-text-no-merge | 1 |
+| IME 143 | merged IME 1143 | counted IME 1143 | requirement-text-no-merge | 39 |
+| IME 301 | merged IME 3302 | counted IME 3302 | requirement-text-no-merge | 23 |
+| IME 315 | merged IME 2315 | counted IME 2315 | requirement-text-no-merge | 9 |
+| MATE 280 | merged MATE 2280 | counted MATE 2280 | requirement-text-no-merge | 0 |
+| MATH 206 | merged MATH 1151 | counted MATH 1151 | follows from another change | 101 |
+| MATH 244 | merged MATH 1151 | counted MATH 2341 | formerly-over-official | 590 |
+| MATH 413 | no_equivalent - | one_to_many MATH 4264/MATH 4265 | formerly-over-official | 5 |
+| MATH 482 | no_equivalent - | one_to_many MATH 4201/MATH 4202 | formerly-over-official | 7 |
+| MCRO 221 | no_equivalent - | counted MCRO 2221 | formerly-over-official | 24 |
+| ME 129 | merged ME 1148 | counted ME 1148 | requirement-text-no-merge | 37 |
+| PHYS 141 | merged PHYS 1141 | counted PHYS 1141 | requirement-text-no-merge | 786 |
+| PHYS 142 | no_equivalent - | one_to_many PHYS 1141/PHYS 1143 | formerly-over-official | 229 |
+| PHYS 143 | no_equivalent - | one_to_many PHYS 1141/PHYS 1143 | formerly-over-official | 197 |
+| STAT 218 | merged STAT 1110 | counted STAT 1110 | requirement-text-no-merge | 274 |
+| STAT 302 | merged STAT 3520 | counted STAT 3520 | requirement-text-no-merge | 23 |
+| STAT 312 | merged STAT 3210 | counted STAT 3210 | requirement-text-no-merge | 213 |
+
+Per rule (all reviews): codes changed, and reviews that become counted for an in-scope course.
+
+| Rule | Codes | Reviews into in-scope courses | Reviews out of in-scope courses |
 |---|---|---|---|
-| Reviews in the set | 65,501 | 42,531 | 16,656 |
-| Counted, in scope | 5,903 | 4,224 | 1,784 |
-| Counted, course not in scope | 22,648 | 15,306 | 6,276 |
-| Excluded, one-to-many with an in-scope target | 468 | 401 | 231 |
-| Excluded, merged into an in-scope course | 3,780 | 2,746 | 1,242 |
-| Excluded, no semester equivalent (in-scope subjects) | 2,170 | 1,730 | 931 |
-| Excluded, no mapping (in-scope subjects) | 8,132 | 4,379 | 940 |
+| follows from another change | 3 | 0 | 0 |
+| formerly-over-official | 12 | 5 | 0 |
+| lecture-lab | 2 | 102 | 0 |
+| requirement-text-no-merge | 21 | 846 | 0 |
 
-All reviews in the dump by mapping status (`all`): counted 28,551, merged 6,799, missing 22,554, no_equivalent 2,170, one_to_many 5,427.
+| Reviews in the set | 65,501 | 42,531 | 16,656 | 16,634 |
+| Counted, in scope | 4,454 | 3,293 | 1,531 | 1,531 |
+| Counted, course not in scope | 28,555 | 19,579 | 8,139 | 8,123 |
+| Excluded, one-to-many with an in-scope target | 777 | 706 | 536 | 536 |
+| Excluded, merged into an in-scope course | 1,285 | 873 | 432 | 432 |
+| Excluded, no semester equivalent (in-scope subjects) | 739 | 545 | 217 | 217 |
+| Excluded, no mapping (in-scope subjects) | 5,337 | 2,825 | 612 | 612 |
+
+All reviews in the dump by mapping status (`all`): counted 33,009, merged 3,428, missing 22,554, no_equivalent 1,041, one_to_many 5,469.
 
 ### One quarter course to several semester courses (`all`)
 
 | Quarter code | Mapping source | Semester courses | In scope | Extra targets are labs only | Reviews |
 |---|---|---|---|---|---|
 | ARCE 223 | req-text | ARCE 2211, ENGR 2211 | ENGR 2211 | no | 13 |
-| BUS 310 | formerly | BUS 3310, BUS 3312 | BUS 3310 | no | 27 |
-| CE 204 | req-text | ENGR 2211, ME 2204 | ENGR 2211, ME 2204 | no | 304 |
-| CSC 202 | official | CSC 2001, CSC 2001L | CSC 2001, CSC 2001L | yes | 102 |
-| EE 215 | req-text | EE 2115, EE 2328 | EE 2115, EE 2328 | no | 12 |
+| CE 204 | req-text | ENGR 2211, ME 2204 | ENGR 2211 | no | 304 |
+| EE 215 | req-text | EE 2115, EE 2328 | EE 2328 | no | 12 |
+| MATH 413 | formerly | MATH 4264, MATH 4265 | MATH 4264, MATH 4265 | no | 5 |
+| MATH 482 | formerly | MATH 4201, MATH 4202 | MATH 4202 | no | 7 |
 | ME 405 | formerly | ME 4305, ME 4405 | ME 4305 | no | 6 |
 | ME 444 | formerly | ME 4444, ME 4447 | ME 4444 | no | 4 |
+| PHYS 142 | formerly | PHYS 1141, PHYS 1143 | PHYS 1143 | no | 229 |
+| PHYS 143 | formerly | PHYS 1141, PHYS 1143 | PHYS 1143 | no | 197 |
 
 ### Several quarter courses merged into one semester course (`all`, not pooled)
 
-Every quarter code whose only semester course is the one shown, with its mapping source and its reviews. Quarter codes of one cross-listed course count as one quarter course.
+Every quarter code whose only semester course is the one shown, with its mapping source, the reviews excluded under it and whether it is itself counted (a code from requirement text only is excluded when the course has another predecessor). Quarter codes of one cross-listed course count as one quarter course.
 
-| Semester course | Quarter codes (source: reviews) |
+| Semester course | Quarter codes (source: excluded reviews, status) |
 |---|---|
-| BIO 1150 | BIO 150 (formerly: 35), BIO 162 (req-text: 96) |
-| CHEM 1120 | CHEM 111 (req-text: 117), CHEM 124 (official: 732), CHEM 127 (req-text: 759) |
-| CSC 3001 | CSC 364 (official: 5), CSC 464 (official: 12) |
-| CSC 3100 | CSC 307 (official: 26), CSC 308 (official: 24), CSC 309 (official: 18) |
-| EE 2328 | EE 145 (req-text: 6), EE 228 (req-text: 66), EE 327 (req-text: 3), EE 328 (req-text: 36) |
-| EE 3255 | EE 225 (req-text: 0), EE 255 (formerly: 52) |
-| EE 4431 | CPE 441 (formerly: 0), EE 431 (formerly: 1) |
-| GEOL 2240 | GEOL 201 (formerly: 146), GEOL 301 (req-text: 0) |
-| IME 1143 | IME 143 (formerly: 39), IME 146 (req-text: 15) |
-| IME 2315 | IME 314 (req-text: 126), IME 315 (formerly: 9) |
-| MATH 2031 | CSC 248 (official: 59), MATH 248 (official: 113) |
-| ME 2212 | HNRS 214 (formerly: 0), ME 212 (official: 451) |
-| ME 4434 | BMED 434 (formerly: 2), EE 423 (formerly: 0), MATE 430 (formerly: 0) |
-| ME 4435 | BMED 435 (formerly: 1), EE 473 (formerly: 0), MATE 435 (formerly: 0) |
-| PHYS 1141 | PHYS 141 (official: 786), PHYS 142C (req-text: 0) |
-| STAT 3520 | STAT 302 (official: 23), STAT 313 (req-text: 22) |
+| CHEM 1120 | CHEM 111 (req-text: 117, merged), CHEM 124 (official: 0, counted), CHEM 127 (req-text: 759, merged) |
+| CSC 3001 | CSC 364 (official: 5, merged), CSC 464 (official: 12, merged) |
+| CSC 3100 | CSC 307 (official: 26, merged), CSC 308 (official: 24, merged), CSC 309 (official: 18, merged) |
+| EE 2328 | EE 145 (req-text: 6, merged), EE 228 (req-text: 66, merged), EE 327 (req-text: 3, merged), EE 328 (req-text: 36, merged) |
+| EE 4431 | CPE 441 (formerly: 0, merged), EE 431 (formerly: 1, merged) |
+| IME 1143 | IME 143 (formerly: 0, counted), IME 146 (req-text: 15, merged) |
+| MATH 2031 | CSC 248 (official: 59, merged), MATH 248 (official: 113, merged) |
+| ME 4434 | BMED 434 (formerly: 2, merged), EE 423 (formerly: 0, merged), MATE 430 (formerly: 0, merged) |
+| ME 4435 | BMED 435 (formerly: 1, merged), EE 473 (formerly: 0, merged), MATE 435 (formerly: 0, merged) |
+| STAT 3520 | STAT 302 (official: 0, counted), STAT 313 (req-text: 22, merged) |
 
 ### No mapping (`all`)
 
-8,132 reviews under 805 codes in subjects that have an in-scope course. Most reviewed:
+5,337 reviews under 459 codes in subjects that have an in-scope course. Most reviewed:
 
 | Code | Reviews |
 |---|---|
-| BIO 160 | 81 |
 | CHEM 129 | 236 |
 | CHEM 313 | 64 |
 | CHEM 316 | 119 |
@@ -192,31 +404,32 @@ Every quarter code whose only semester course is the one shown, with its mapping
 | CPE 102 | 111 |
 | CPE 103 | 89 |
 | CPE 129 | 69 |
+| CPE 229 | 44 |
 | CSC 102 | 142 |
 | CSC 103 | 104 |
 | CSC 141 | 189 |
 | ECON 303 | 181 |
 | EE 112 | 131 |
-| ENGL 114 | 60 |
-| ENGL 148 | 97 |
-| ENGL 149 | 330 |
-| ENGL 240 | 80 |
-| GEOL 102 | 70 |
+| EE 251 | 44 |
+| EE 402 | 47 |
+| ENGR 213 | 50 |
 | IME 312 | 57 |
-| KINE 250 | 161 |
-| KINE 255 | 66 |
+| MATH 116 | 49 |
 | MATH 161 | 153 |
+| ME 134 | 57 |
+| ME 151 | 54 |
 | PHYS 131 | 138 |
 | PHYS 132 | 463 |
 | PHYS 133 | 500 |
+| STAT 221 | 56 |
 
-No semester equivalent (official mapping), in-scope subjects: 2,170 reviews (ASTR 302: 3, BIO 111: 299, BIO 161: 385, BIO 213: 148, BMED 213: 31, BOT 121: 103, CHEM 125: 335, CHEM 126: 39, CSC 203: 47, MATH 304: 24, MATH 406: 11, MATH 413: 5, MATH 482: 7, MCRO 221: 24, ME 302: 264, PHYS 142: 229, PHYS 143: 197, PHYS 313: 1, PHYS 318: 1, STAT 421: 13, STAT 427: 4).
+No semester equivalent (official mapping), in-scope subjects: 739 reviews (CHEM 125: 335, CHEM 126: 39, CSC 203: 47, MATH 304: 24, MATH 406: 11, ME 302: 264, PHYS 313: 1, PHYS 318: 1, STAT 421: 13, STAT 427: 4).
 
 ## Zero-review audit (CSC, CPE, DATA, EE)
 
-In-scope CSC, CPE, DATA, EE courses with no counted review in `all`: 108. For each, every quarter code that any mapping source (official, Formerly notes, requirement text) maps to the course, the reviews filed under that code in the whole dump, and what the consolidated mapping did with the code ("counted for X": the source order gives the code to another course).
+In-scope CSC, CPE, DATA, EE courses with no counted review in `all`: 104. For each, every quarter code that any mapping source (official, Formerly notes, requirement text) maps to the course, the reviews filed under that code in the whole dump, and what the consolidated mapping did with the code ("counted for X": the source order gives the code to another course).
 
-By reason: no predecessor found 59, predecessors have no reviews in the dump 41, reviews excluded: counted for CSC 4667 1, reviews excluded: counted for EE 2241 1, reviews excluded: merged 3, reviews excluded: merged into CSC 3201 2, reviews excluded: one_to_many 1.
+By reason: no predecessor found 59, predecessors have no reviews in the dump 41, reviews excluded: counted for CSC 2001 1, reviews excluded: counted for CSC 4667 1, reviews excluded: merged 2.
 
 | Course | Title | Reason | Quarter predecessors (sources -> targets; dump reviews; status) |
 |---|---|---|---|
@@ -234,11 +447,9 @@ By reason: no predecessor found 59, predecessors have no reviews in the dump 41,
 | CPE 4495 | Cooperative Education Experience | predecessors have no reviews in the dump | CPE 493 (formerly -> CPE 4495; 0 reviews; counted) |
 | CPE 4650 | Scalable Server Implementation and Testing | no predecessor found | - |
 | CPE 5300 | Computer Microarchitecture | predecessors have no reviews in the dump | CPE 515 (formerly -> CPE 5300; 0 reviews; counted); CSC 515 (formerly -> CPE 5300; 0 reviews; counted) |
-| CSC 2001L | Data Structures Laboratory | reviews excluded: one_to_many | CSC 202 (official -> CSC 2001/CSC 2001L; 102 reviews; one_to_many) |
+| CSC 2001L | Data Structures Laboratory | reviews excluded: counted for CSC 2001 | CSC 202 (official -> CSC 2001/CSC 2001L; 102 reviews; counted for CSC 2001) |
 | CSC 2600 | Computing with Data | no predecessor found | - |
 | CSC 3001 | Modern Application Development | reviews excluded: merged | CSC 364 (formerly -> CSC 3001, official -> CSC 3001, req-text -> CSC 3001; 5 reviews; merged); CSC 464 (official -> CSC 3001; 12 reviews; merged) |
-| CSC 3203 | Cryptography Engineering and Applications | reviews excluded: merged into CSC 3201 | CSC 323 (formerly -> CSC 3203; 3 reviews; merged into CSC 3201) |
-| CSC 3250 | Introduction to Privacy: Policy and Technology | reviews excluded: merged into CSC 3201 | CSC 325 (formerly -> CSC 3250; 2 reviews; merged into CSC 3201) |
 | CSC 3662 | Introduction to Non-Relational Database Systems | no predecessor found | - |
 | CSC 4091 | Seminars in Computer Science | no predecessor found | - |
 | CSC 4092 | Research Experience in Computer Science | no predecessor found | - |
@@ -295,10 +506,8 @@ By reason: no predecessor found 59, predecessors have no reviews in the dump 41,
 | DATA 3302 | Data Visualization | no predecessor found | - |
 | DATA 4632 | Graph Mining | no predecessor found | - |
 | DATA 4720 | Data Science Seminar | predecessors have no reviews in the dump | DATA 472 (formerly -> DATA 4720; 0 reviews; counted) |
-| EE 2115L | Circuits & Electronics Laboratory for Non-Majors | reviews excluded: counted for EE 2241 | EE 241 (req-text -> EE 2115L/EE 2241; 35 reviews; counted for EE 2241) |
 | EE 2261 | Introduction to C Programming with a Hardware Emphasis | predecessors have no reviews in the dump | EE 261 (formerly -> EE 2261; 0 reviews; counted) |
 | EE 2262 | Object-Oriented Programming with a Hardware Emphasis | predecessors have no reviews in the dump | EE 262 (formerly -> EE 2262; 0 reviews; counted) |
-| EE 3255 | Electric Machines and Power Systems | reviews excluded: merged | EE 225 (req-text -> EE 3255; 0 reviews; merged); EE 255 (formerly -> EE 3255, req-text -> EE 3255; 52 reviews; merged) |
 | EE 4418L | Photonic Engineering Laboratory | predecessors have no reviews in the dump | EE 458 (formerly -> EE 4418L; 0 reviews; counted) |
 | EE 4425L | Signal Integrity Electronics and Test Automation Laboratory | no predecessor found | - |
 | EE 4431 | Computer-Aided Design of VLSI Devices | reviews excluded: merged | CPE 441 (formerly -> EE 4431; 0 reviews; merged); EE 431 (formerly -> EE 4431, req-text -> EE 4431; 1 reviews; merged) |
@@ -331,21 +540,21 @@ By reason: no predecessor found 59, predecessors have no reviews in the dump 41,
 
 ## Copied-average reviews
 
-A review is "copied" when its three ratings equal its professor's averages exactly. A review form gives whole numbers 0-4, so a rating with a fraction is noted too ("fractional"). Counted in-scope reviews (`all`): 5,903.
+A review is "copied" when its three ratings equal its professor's averages exactly. A review form gives whole numbers 0-4, so a rating with a fraction is noted too ("fractional"). Counted in-scope reviews (`all`): 4,454.
 
 | Kind | Reviews | Share |
 |---|---|---|
-| Copied | 1,679 | 28.4% |
-| Fractional, not copied | 2,440 | 41.3% |
-| Whole numbers, not copied | 1,784 | 30.2% |
+| Copied | 1,161 | 26.1% |
+| Fractional, not copied | 1,762 | 39.6% |
+| Whole numbers, not copied | 1,531 | 34.4% |
 
 By posting period:
 
 | Period | Copied | Fractional, not copied | Whole numbers, not copied |
 |---|---|---|---|
-| before 2020 | 1,588 | 2,406 | 0 |
-| 2020-2021 | 2 | 34 | 0 |
-| 2022 and later | 89 | 0 | 1,784 |
+| before 2020 | 1,107 | 1,733 | 0 |
+| 2020-2021 | 0 | 29 | 0 |
+| 2022 and later | 54 | 0 | 1,531 |
 
 Whole dump, professors with at least one review: all copied 1,194, none copied 1,310, some copied 7. Of the professors with two or more reviews posted before 2020, 1,385 have the same three ratings on every one of those reviews and 37 do not; of the first group, 1,330 have more than one reported grade among those reviews.
 
@@ -353,43 +562,43 @@ Reported grades by kind (share of the kind's reviews):
 
 | Kind | A | B | C | D | F | other |
 |---|---|---|---|---|---|---|
-| Copied | 38.5% | 31.0% | 11.0% | 2.9% | 1.6% | 15.0% |
-| Fractional, not copied | 38.7% | 30.8% | 10.7% | 2.7% | 1.8% | 15.3% |
-| Whole numbers, not copied | 45.0% | 18.6% | 4.3% | 1.0% | 0.5% | 30.7% |
+| Copied | 34.7% | 32.6% | 12.9% | 3.0% | 1.8% | 14.9% |
+| Fractional, not copied | 35.9% | 30.4% | 12.7% | 2.7% | 2.4% | 15.9% |
+| Whole numbers, not copied | 41.7% | 19.6% | 5.5% | 1.0% | 0.8% | 31.4% |
 
 Raw grade values in "other": CR, N/A, NC, W.
 
 ## Posting years of counted in-scope reviews
 
-| Year | `all` | `excl_copied` | `excl_copied_or_fractional` |
-|---|---|---|---|
-| 1999 | 22 | 6 | 0 |
-| 2000 | 55 | 17 | 0 |
-| 2001 | 128 | 38 | 0 |
-| 2002 | 163 | 45 | 0 |
-| 2003 | 200 | 84 | 0 |
-| 2004 | 215 | 100 | 0 |
-| 2005 | 238 | 119 | 0 |
-| 2006 | 185 | 97 | 0 |
-| 2007 | 158 | 92 | 0 |
-| 2008 | 197 | 114 | 0 |
-| 2009 | 169 | 103 | 0 |
-| 2010 | 194 | 125 | 0 |
-| 2011 | 231 | 175 | 0 |
-| 2012 | 227 | 150 | 0 |
-| 2013 | 218 | 165 | 0 |
-| 2014 | 231 | 172 | 0 |
-| 2015 | 308 | 207 | 0 |
-| 2016 | 264 | 178 | 0 |
-| 2017 | 231 | 165 | 0 |
-| 2018 | 267 | 195 | 0 |
-| 2019 | 93 | 59 | 0 |
-| 2020 | 36 | 34 | 0 |
-| 2022 | 74 | 68 | 68 |
-| 2023 | 150 | 144 | 144 |
-| 2024 | 283 | 273 | 273 |
-| 2025 | 648 | 619 | 619 |
-| 2026 | 718 | 680 | 680 |
+| Year | `all` | `excl_copied` | `excl_copied_or_fractional` | `recent` |
+|---|---|---|---|---|
+| 1999 | 14 | 5 | 0 | 0 |
+| 2000 | 36 | 6 | 0 | 0 |
+| 2001 | 101 | 21 | 0 | 0 |
+| 2002 | 95 | 22 | 0 | 0 |
+| 2003 | 136 | 61 | 0 | 0 |
+| 2004 | 189 | 89 | 0 | 0 |
+| 2005 | 168 | 87 | 0 | 0 |
+| 2006 | 121 | 60 | 0 | 0 |
+| 2007 | 92 | 60 | 0 | 0 |
+| 2008 | 125 | 88 | 0 | 0 |
+| 2009 | 108 | 79 | 0 | 0 |
+| 2010 | 127 | 85 | 0 | 0 |
+| 2011 | 173 | 144 | 0 | 0 |
+| 2012 | 153 | 104 | 0 | 0 |
+| 2013 | 149 | 116 | 0 | 0 |
+| 2014 | 164 | 109 | 0 | 0 |
+| 2015 | 214 | 145 | 0 | 0 |
+| 2016 | 221 | 113 | 0 | 0 |
+| 2017 | 187 | 135 | 0 | 0 |
+| 2018 | 201 | 151 | 0 | 0 |
+| 2019 | 66 | 53 | 0 | 0 |
+| 2020 | 29 | 29 | 0 | 0 |
+| 2022 | 67 | 62 | 62 | 62 |
+| 2023 | 134 | 131 | 131 | 131 |
+| 2024 | 260 | 253 | 253 | 253 |
+| 2025 | 540 | 523 | 523 | 523 |
+| 2026 | 584 | 562 | 562 | 562 |
 
 ## Reported grades before and after 2022
 
@@ -397,464 +606,354 @@ In-scope courses with at least 10 letter-graded reviews posted before 2022 and a
 
 | | Courses | Mean difference | Rose | Fell | Same | Spearman |
 |---|---|---|---|---|---|---|
-| `all` | 31 | 0.172 | 26 | 4 | 1 | 0.374 |
-| `excl_copied` | 28 | 0.183 | 22 | 5 | 1 | 0.346 |
+| `all` | 22 | 0.213 | 21 | 1 | 0 | 0.387 |
+| `excl_copied` | 20 | 0.224 | 18 | 2 | 0 | 0.270 |
 | `excl_copied_or_fractional` | 0 | - | 0 | 0 | 0 | - |
+| `recent` | 0 | - | 0 | 0 | 0 | - |
 
 Per course (`all`):
 
 | Course | n before | A-share before | n 2022+ | A-share 2022+ | Difference |
 |---|---|---|---|---|---|
-| BIO 1113 | 12 | 0.500 | 14 | 0.357 | -0.143 |
-| BIO 1114 | 38 | 0.342 | 15 | 0.533 | +0.191 |
-| BIO 2217 | 44 | 0.455 | 23 | 0.696 | +0.241 |
+| CHEM 1120 | 399 | 0.336 | 206 | 0.442 | +0.106 |
 | CHEM 1122 | 234 | 0.291 | 80 | 0.388 | +0.097 |
 | CPE 2301 | 61 | 0.459 | 26 | 0.808 | +0.349 |
 | CPE 4300 | 43 | 0.372 | 11 | 0.818 | +0.446 |
-| CSC 2001 | 12 | 0.667 | 15 | 0.667 | +0.000 |
+| CSC 2001 | 18 | 0.556 | 79 | 0.696 | +0.141 |
 | CSC 3445 | 30 | 0.367 | 10 | 0.400 | +0.033 |
 | CSC 3449 | 84 | 0.333 | 41 | 0.683 | +0.350 |
 | CSC 3665 | 20 | 0.450 | 19 | 0.579 | +0.129 |
 | ECON 3030 | 56 | 0.446 | 17 | 0.706 | +0.259 |
-| EE 2115 | 68 | 0.426 | 15 | 0.733 | +0.307 |
-| EE 2201 | 116 | 0.552 | 34 | 0.824 | +0.272 |
-| EE 2211 | 95 | 0.421 | 14 | 0.714 | +0.293 |
 | EE 2212 | 69 | 0.406 | 18 | 0.722 | +0.316 |
-| EE 2241 | 15 | 0.667 | 12 | 0.750 | +0.083 |
+| EE 3255 | 30 | 0.500 | 11 | 0.909 | +0.409 |
 | EE 3302 | 17 | 0.471 | 16 | 0.625 | +0.154 |
 | EE 3335 | 17 | 0.529 | 27 | 0.481 | -0.048 |
 | IME 1140 | 67 | 0.642 | 30 | 0.767 | +0.125 |
-| IME 1141 | 56 | 0.982 | 19 | 0.947 | -0.035 |
-| IME 1142 | 51 | 0.961 | 21 | 1.000 | +0.039 |
 | MATE 1220 | 135 | 0.430 | 63 | 0.730 | +0.301 |
-| MATH 2263 | 535 | 0.419 | 136 | 0.574 | +0.155 |
 | MATH 3152 | 26 | 0.462 | 13 | 0.615 | +0.154 |
 | MATH 3351 | 85 | 0.412 | 36 | 0.528 | +0.116 |
 | ME 2210 | 257 | 0.381 | 72 | 0.583 | +0.202 |
 | ME 3302 | 48 | 0.292 | 17 | 0.588 | +0.296 |
 | ME 3318 | 51 | 0.333 | 10 | 0.600 | +0.267 |
 | PHYS 2211 | 51 | 0.333 | 15 | 0.667 | +0.333 |
-| STAT 1510 | 25 | 0.600 | 22 | 0.500 | -0.100 |
 | STAT 3800 | 29 | 0.448 | 10 | 0.600 | +0.152 |
 
 ## Courses
 
-Shrunk signals: (sum + C x prior) / (n + C), C = 10, n = reviews with a usable value (a letter grade A-F for the A-share, a number for the student rating), prior = the mean over every counted in-scope review of the set. Priors: `all` A-share 0.506, student rating 2.849; `excl_copied` A-share 0.529, student rating 2.918; `excl_copied_or_fractional` A-share 0.649, student rating 2.934.
+Shrunk signals: (sum + C x prior) / (n + C), C = 10, n = reviews with a usable value (a letter grade A-F for the A-share, a number for the student rating), prior = the mean over every counted in-scope review of the set. Priors: `all` A-share 0.475, student rating 2.724; `excl_copied` A-share 0.502, student rating 2.794; `excl_copied_or_fractional` A-share 0.608, student rating 2.796; `recent` A-share 0.608, student rating 2.796.
 
-| Course | Majors | n `all` | A-share shrunk | Rating shrunk | n `excl_copied` | A-share shrunk | Rating shrunk | n `excl_copied_or_fractional` | A-share shrunk | Rating shrunk |
-|---|---|---|---|---|---|---|---|---|---|---|
-| AERO 2220 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| AERO 4450 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ART 1102 | CS | 10 | 0.687 | 3.22 | 4 | 0.663 | 3.16 | 4 | 0.749 | 3.17 |
-| ART 1103 | CS | 4 | 0.504 | 2.82 | 4 | 0.521 | 2.87 | 4 | 0.607 | 2.88 |
-| ART 1104 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ART 1141 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ART 3332 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ART 4433 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ASTR 3301 | CS | 7 | 0.533 | 3.08 | 3 | 0.561 | 3.05 | 0 | 0.649 | 2.93 |
-| ASTR 3302 | CS | 2 | 0.460 | 2.65 | 2 | 0.481 | 2.71 | 0 | 0.649 | 2.93 |
-| BIO 1113 | CS | 34 | 0.446 | 3.17 | 34 | 0.453 | 3.19 | 22 | 0.479 | 3.07 |
-| BIO 1114 | CS | 63 | 0.414 | 3.68 | 57 | 0.436 | 3.67 | 18 | 0.642 | 3.58 |
-| BIO 1150 | CS | 2 | 0.460 | 3.04 | 2 | 0.481 | 3.10 | 2 | 0.590 | 3.11 |
-| BIO 2213 | CS | 1 | 0.506 | 2.86 | 1 | 0.529 | 2.93 | 1 | 0.649 | 2.94 |
-| BIO 2217 | CS | 91 | 0.533 | 2.32 | 45 | 0.550 | 2.53 | 30 | 0.682 | 2.86 |
-| BIO 3312 | CS | 52 | 0.410 | 2.65 | 44 | 0.457 | 2.64 | 5 | 0.678 | 2.82 |
-| BIO 3315 | CS | 4 | 0.620 | 3.05 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| BIO 3323 | CS | 5 | 0.504 | 2.89 | 5 | 0.521 | 2.94 | 2 | 0.708 | 3.11 |
-| BIO 3351 | CS | 72 | 0.374 | 3.00 | 46 | 0.362 | 3.09 | 8 | 0.678 | 3.02 |
-| BMED 2310 | CS | 6 | 0.566 | 2.96 | 5 | 0.619 | 3.02 | 4 | 0.678 | 3.02 |
-| BMED 2311 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| BMED 3410 | CPE | 4 | 0.505 | 3.09 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| BOT 3313 | CS | 2 | 0.505 | 3.03 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| BUS 2212 | CS | 64 | 0.485 | 2.88 | 9 | 0.449 | 2.44 | 8 | 0.576 | 2.41 |
-| BUS 3302 | CS | 30 | 0.449 | 2.71 | 2 | 0.607 | 3.10 | 2 | 0.708 | 3.11 |
-| BUS 3310 | CS | 4 | 0.422 | 2.98 | 3 | 0.441 | 2.95 | 0 | 0.649 | 2.93 |
-| CHEM 1120 | CS, EE | 45 | 0.302 | 1.77 | 40 | 0.310 | 1.56 | 40 | 0.350 | 1.57 |
-| CHEM 1122 | CS, PHYS | 406 | 0.321 | 2.62 | 292 | 0.321 | 2.57 | 109 | 0.415 | 2.65 |
-| CHEM 2252 | CS | 6 | 0.504 | 2.83 | 2 | 0.524 | 3.02 | 1 | 0.590 | 3.03 |
-| CHEM 3318 | CS | 1 | 0.551 | 2.83 | 1 | 0.572 | 2.89 | 0 | 0.649 | 2.93 |
-| COMS 2213 | CS | 11 | 0.582 | 3.01 | 9 | 0.605 | 3.04 | 6 | 0.700 | 2.96 |
-| COMS 2226 | CS | 1 | 0.551 | 2.92 | 1 | 0.572 | 2.98 | 0 | 0.649 | 2.93 |
-| COMS 2250 | CS | 2 | 0.588 | 2.54 | 2 | 0.607 | 2.60 | 2 | 0.708 | 2.61 |
-| COMS 3301 | CS | 5 | 0.537 | 2.79 | 2 | 0.524 | 3.02 | 2 | 0.624 | 3.03 |
-| COMS 3302 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| COMS 3395 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| COMS 4402 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| COMS 4404 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| COMS 4421 | CS | 6 | 0.543 | 3.02 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| COMS 4430 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| COMS 4435 | CS | 5 | 0.504 | 3.02 | 3 | 0.441 | 2.92 | 1 | 0.590 | 2.94 |
-| CPE 2301 | CS | 136 | 0.557 | 2.20 | 98 | 0.589 | 2.17 | 60 | 0.764 | 1.49 |
-| CPE 3160 | CS | 22 | 0.569 | 3.20 | 13 | 0.585 | 3.29 | 9 | 0.638 | 3.23 |
-| CPE 3300 | CS, EE | 13 | 0.775 | 3.15 | 12 | 0.776 | 3.19 | 12 | 0.833 | 3.20 |
-| CPE 4140 | CPE, CS | 2 | 0.588 | 2.58 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CPE 4160 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CPE 4180 | CPE, CS, EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CPE 4190 | CS | 1 | 0.551 | 2.86 | 1 | 0.572 | 2.93 | 1 | 0.681 | 2.94 |
-| CPE 4220 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CPE 4250 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CPE 4280 | CPE, CS | 1 | 0.551 | 2.95 | 1 | 0.572 | 3.02 | 1 | 0.681 | 3.03 |
-| CPE 4300 | CS, EE | 62 | 0.470 | 3.16 | 26 | 0.478 | 3.22 | 10 | 0.725 | 3.22 |
-| CPE 4390 | CPE, CS, EE | 3 | 0.620 | 3.04 | 3 | 0.638 | 3.10 | 1 | 0.681 | 3.03 |
-| CPE 4400 | CPE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CPE 4420 | CPE, CS, EE | 2 | 0.588 | 2.90 | 2 | 0.607 | 2.96 | 1 | 0.681 | 3.03 |
-| CPE 4455 | CPE, CS, EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CPE 4464 | CS | 29 | 0.446 | 3.00 | 27 | 0.465 | 2.96 | 0 | 0.649 | 2.93 |
-| CPE 4465 | CS | 2 | 0.588 | 2.92 | 2 | 0.607 | 2.98 | 0 | 0.649 | 2.93 |
-| CPE 4470 | CS | 1 | 0.506 | 2.95 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CPE 4471 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CPE 4472 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CPE 4491 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CPE 4492 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CPE 4493 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CPE 4495 | CPE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CPE 4650 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CPE 5300 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CPE 5350 | EE | 2 | 0.588 | 2.78 | 2 | 0.607 | 2.84 | 1 | 0.681 | 2.85 |
-| CPE 5420 | CS | 1 | 0.551 | 2.86 | 1 | 0.572 | 2.93 | 1 | 0.681 | 2.94 |
-| CPE 5564 | CS | 1 | 0.551 | 2.89 | 1 | 0.572 | 2.95 | 0 | 0.649 | 2.93 |
-| CPE 5660 | CS | 1 | 0.551 | 2.85 | 1 | 0.572 | 2.91 | 0 | 0.649 | 2.93 |
-| CSC 2001 | EE, STAT | 32 | 0.623 | 3.12 | 32 | 0.629 | 3.13 | 19 | 0.660 | 3.43 |
-| CSC 2001L | EE, STAT | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 2600 | PHYS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 3001 | CPE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 3100 | CPE | 1 | 0.551 | 2.95 | 1 | 0.572 | 3.02 | 1 | 0.681 | 3.03 |
-| CSC 3113 | CS | 2 | 0.460 | 3.04 | 2 | 0.481 | 3.10 | 2 | 0.590 | 3.11 |
-| CSC 3203 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 3250 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 3445 | CS | 45 | 0.401 | 2.39 | 37 | 0.370 | 2.23 | 13 | 0.525 | 3.10 |
-| CSC 3449 | MATH, STAT | 152 | 0.452 | 2.37 | 100 | 0.486 | 2.56 | 60 | 0.676 | 2.98 |
-| CSC 3660 | CS | 2 | 0.588 | 3.04 | 2 | 0.607 | 3.10 | 2 | 0.708 | 3.11 |
-| CSC 3662 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 3665 | CS, MATH, STAT | 47 | 0.511 | 2.91 | 28 | 0.551 | 3.10 | 22 | 0.603 | 3.32 |
-| CSC 3710 | CS | 3 | 0.588 | 2.81 | 3 | 0.607 | 2.86 | 3 | 0.708 | 2.87 |
-| CSC 3760 | CS | 2 | 0.588 | 3.04 | 2 | 0.607 | 3.10 | 2 | 0.708 | 3.11 |
-| CSC 3780 | CS | 10 | 0.670 | 2.62 | 10 | 0.683 | 2.66 | 10 | 0.750 | 2.67 |
-| CSC 4036 | CS | 8 | 0.710 | 3.04 | 1 | 0.572 | 3.02 | 1 | 0.681 | 3.03 |
-| CSC 4037 | CS | 2 | 0.506 | 2.96 | 2 | 0.529 | 3.02 | 2 | 0.649 | 3.03 |
-| CSC 4091 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4092 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4093 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4100 | CS, SE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4160 | CS | 6 | 0.504 | 3.01 | 1 | 0.572 | 3.02 | 1 | 0.681 | 3.03 |
-| CSC 4161 | CS | 1 | 0.551 | 2.86 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4170 | CS, SE | 2 | 0.505 | 2.86 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4184 | CS, SE | 13 | 0.635 | 2.88 | 10 | 0.647 | 3.08 | 7 | 0.781 | 3.08 |
-| CSC 4186 | CS, SE | 8 | 0.505 | 2.76 | 8 | 0.524 | 2.80 | 7 | 0.681 | 2.78 |
-| CSC 4191 | CS, SE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4192 | CS, SE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4193 | CS, SE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4210 | CPE, CS, SE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4212 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4214 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4230 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4260 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4261 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4270 | CPE, CS | 1 | 0.551 | 2.90 | 1 | 0.572 | 2.96 | 0 | 0.649 | 2.93 |
-| CSC 4291 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4292 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4293 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4310 | CPE, CS | 6 | 0.504 | 2.92 | 6 | 0.518 | 2.96 | 1 | 0.590 | 3.03 |
-| CSC 4400 | CS | 1 | 0.506 | 2.93 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4448 | CS | 2 | 0.551 | 2.87 | 2 | 0.572 | 2.93 | 2 | 0.681 | 2.95 |
-| CSC 4470 | CS | 7 | 0.504 | 2.93 | 3 | 0.638 | 3.17 | 3 | 0.730 | 3.18 |
-| CSC 4471 | CPE, CS, SE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4472 | CPE, CS, SE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4495 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4554 | CS | 6 | 0.566 | 3.11 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4570 | CS | 3 | 0.588 | 2.94 | 2 | 0.572 | 2.94 | 0 | 0.649 | 2.93 |
-| CSC 4610 | CS, STAT | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4620 | CS, STAT | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4665 | CS | 1 | 0.460 | 2.86 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4667 | CS | 2 | 0.551 | 3.04 | 1 | 0.572 | 3.02 | 1 | 0.681 | 3.03 |
-| CSC 4669 | CS | 4 | 0.647 | 2.75 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4691 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4692 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4693 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4710 | CS | 32 | 0.727 | 3.30 | 1 | 0.529 | 2.93 | 1 | 0.649 | 2.94 |
-| CSC 4730 | CS | 1 | 0.460 | 2.91 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4740 | CS | 4 | 0.576 | 2.99 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4760 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4770 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4791 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4792 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4793 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4820 | CS | 3 | 0.506 | 2.50 | 3 | 0.529 | 2.55 | 3 | 0.649 | 2.56 |
-| CSC 4880 | CS | 31 | 0.702 | 2.28 | 30 | 0.700 | 2.28 | 17 | 0.763 | 1.98 |
-| CSC 4881 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4888 | CPE, CS | 1 | 0.551 | 2.95 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4891 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4892 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4893 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4991 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4992 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 4993 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 5100 | CS, SE | 7 | 0.441 | 2.79 | 4 | 0.484 | 2.80 | 4 | 0.576 | 2.81 |
-| CSC 5113 | CS | 1 | 0.551 | 2.95 | 1 | 0.572 | 3.02 | 1 | 0.681 | 3.03 |
-| CSC 5170 | CS, SE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 5201 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 5210 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 5220 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 5270 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 5281 | CS | 1 | 0.551 | 2.95 | 1 | 0.572 | 3.02 | 1 | 0.681 | 3.03 |
-| CSC 5370 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 5445 | CS | 1 | 0.551 | 2.72 | 1 | 0.572 | 2.78 | 0 | 0.649 | 2.93 |
-| CSC 5447 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 5449 | CS | 2 | 0.551 | 3.04 | 2 | 0.572 | 3.10 | 2 | 0.681 | 3.11 |
-| CSC 5550 | CS | 1 | 0.551 | 2.75 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 5570 | CS | 1 | 0.506 | 2.76 | 1 | 0.529 | 2.82 | 0 | 0.649 | 2.93 |
-| CSC 5571 | CPE, CS, SE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 5572 | CPE, CS, SE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 5660 | CS | 1 | 0.551 | 2.78 | 1 | 0.572 | 2.84 | 0 | 0.649 | 2.93 |
-| CSC 5666 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 5669 | CS | 2 | 0.505 | 2.79 | 1 | 0.481 | 2.88 | 0 | 0.649 | 2.93 |
-| CSC 5670 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 5710 | CS | 1 | 0.551 | 2.95 | 1 | 0.572 | 3.02 | 1 | 0.681 | 3.03 |
-| CSC 5740 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 5770 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 5820 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 5870 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| CSC 5880 | CS | 4 | 0.647 | 3.06 | 4 | 0.663 | 3.11 | 2 | 0.708 | 3.11 |
-| CSC 5887 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| DATA 3301 | CS, STAT | 25 | 0.679 | 3.21 | 24 | 0.676 | 3.21 | 24 | 0.716 | 3.22 |
-| DATA 3302 | CS, STAT | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| DATA 4401 | CS, STAT | 1 | 0.506 | 2.95 | 1 | 0.529 | 3.02 | 1 | 0.649 | 3.03 |
-| DATA 4632 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| DATA 4720 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ECON 3030 | MATH | 81 | 0.507 | 2.78 | 79 | 0.522 | 2.80 | 19 | 0.685 | 2.70 |
-| ECON 4010 | MATH | 10 | 0.635 | 3.08 | 10 | 0.647 | 3.12 | 4 | 0.749 | 3.24 |
-| ECON 4012 | MATH | 3 | 0.543 | 2.95 | 3 | 0.561 | 3.00 | 1 | 0.681 | 3.03 |
-| EE 2115 | CS | 115 | 0.484 | 2.84 | 91 | 0.566 | 2.95 | 33 | 0.700 | 2.12 |
-| EE 2115L | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 2201 | CS | 182 | 0.607 | 2.84 | 120 | 0.660 | 3.16 | 47 | 0.784 | 3.02 |
-| EE 2211 | CS | 127 | 0.463 | 2.72 | 76 | 0.561 | 3.12 | 25 | 0.687 | 3.10 |
-| EE 2212 | CPE | 99 | 0.475 | 2.64 | 57 | 0.505 | 2.90 | 18 | 0.660 | 3.05 |
-| EE 2241 | CS | 36 | 0.650 | 2.78 | 28 | 0.610 | 2.88 | 19 | 0.704 | 3.12 |
-| EE 2261 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 2262 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 2328 | CPE | 11 | 0.505 | 1.69 | 11 | 0.524 | 1.72 | 11 | 0.624 | 1.73 |
-| EE 3255 | ME | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 3255L | ME | 23 | 0.679 | 2.91 | 18 | 0.742 | 3.03 | 11 | 0.815 | 3.11 |
-| EE 3302 | CPE | 41 | 0.536 | 3.23 | 38 | 0.507 | 3.25 | 19 | 0.620 | 3.49 |
-| EE 3302L | CPE | 12 | 0.622 | 3.00 | 9 | 0.572 | 3.13 | 5 | 0.633 | 3.22 |
-| EE 3308 | CPE | 32 | 0.561 | 2.86 | 30 | 0.540 | 2.87 | 6 | 0.708 | 2.77 |
-| EE 3308L | CPE | 15 | 0.503 | 2.55 | 12 | 0.489 | 2.53 | 3 | 0.681 | 2.87 |
-| EE 3335 | CPE | 65 | 0.501 | 2.43 | 56 | 0.495 | 2.63 | 41 | 0.527 | 2.83 |
-| EE 3335L | CPE | 30 | 0.554 | 2.35 | 28 | 0.562 | 2.37 | 12 | 0.735 | 2.83 |
-| EE 4406 | EE | 6 | 0.604 | 2.94 | 6 | 0.619 | 2.98 | 1 | 0.649 | 3.03 |
-| EE 4407 | EE | 5 | 0.504 | 3.17 | 5 | 0.521 | 3.21 | 3 | 0.624 | 3.18 |
-| EE 4410 | EE | 2 | 0.588 | 3.04 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 4412 | CPE, EE | 7 | 0.537 | 2.79 | 7 | 0.553 | 2.83 | 2 | 0.624 | 2.70 |
-| EE 4416 | EE | 2 | 0.505 | 2.90 | 2 | 0.524 | 2.96 | 1 | 0.681 | 3.03 |
-| EE 4417 | EE | 1 | 0.506 | 2.86 | 1 | 0.529 | 2.93 | 1 | 0.649 | 2.94 |
-| EE 4418 | EE | 1 | 0.506 | 2.70 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 4418L | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 4419 | CPE, EE | 9 | 0.615 | 3.18 | 9 | 0.627 | 3.22 | 0 | 0.649 | 2.93 |
-| EE 4420 | EE, ME | 1 | 0.506 | 2.78 | 1 | 0.529 | 2.85 | 0 | 0.649 | 2.93 |
-| EE 4422 | EE | 2 | 0.588 | 2.72 | 2 | 0.607 | 2.78 | 0 | 0.649 | 2.93 |
-| EE 4425 | EE | 1 | 0.551 | 2.80 | 1 | 0.572 | 2.86 | 0 | 0.649 | 2.93 |
-| EE 4425L | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 4431 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 4433 | EE | 1 | 0.551 | 2.95 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 4434 | EE | 2 | 0.460 | 2.70 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 4435 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 4440 | EE | 3 | 0.422 | 2.57 | 3 | 0.441 | 2.62 | 0 | 0.649 | 2.93 |
-| EE 4440L | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 4450 | EE | 2 | 0.460 | 2.70 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 4452 | CPE, EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 4456 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 4470 | EE | 1 | 0.460 | 2.95 | 1 | 0.481 | 3.02 | 1 | 0.590 | 3.03 |
-| EE 4471 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 4528 | CPE, EE | 1 | 0.551 | 2.83 | 1 | 0.572 | 2.90 | 0 | 0.649 | 2.93 |
-| EE 5344 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5424 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5428 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5500 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5502 | EE | 2 | 0.506 | 2.46 | 2 | 0.529 | 2.52 | 2 | 0.649 | 2.53 |
-| EE 5504 | EE | 3 | 0.505 | 2.73 | 3 | 0.524 | 2.78 | 3 | 0.624 | 2.80 |
-| EE 5509 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5510 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5511 | EE | 3 | 0.505 | 2.97 | 3 | 0.524 | 3.02 | 2 | 0.624 | 3.03 |
-| EE 5512 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5513 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5514 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5515 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5517 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5518 | EE | 1 | 0.460 | 2.92 | 1 | 0.481 | 2.98 | 0 | 0.649 | 2.93 |
-| EE 5519 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5520 | EE | 2 | 0.506 | 2.37 | 2 | 0.529 | 2.43 | 2 | 0.649 | 2.45 |
-| EE 5524 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5525 | EE | 6 | 0.629 | 2.95 | 6 | 0.643 | 2.99 | 0 | 0.649 | 2.93 |
-| EE 5526 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5530 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5531 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5532 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5533 | EE | 6 | 0.379 | 2.42 | 5 | 0.419 | 2.54 | 2 | 0.541 | 2.78 |
-| EE 5535 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5541 | EE | 1 | 0.551 | 2.95 | 1 | 0.572 | 3.02 | 1 | 0.681 | 3.03 |
-| EE 5544 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5563 | EE | 2 | 0.588 | 3.04 | 2 | 0.607 | 3.10 | 2 | 0.708 | 3.11 |
-| EE 5570 | EE | 2 | 0.588 | 2.74 | 2 | 0.607 | 2.80 | 0 | 0.649 | 2.93 |
-| EE 5571 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| EE 5594 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ENGL 3387 | CS | 30 | 0.531 | 3.23 | 8 | 0.663 | 3.40 | 8 | 0.749 | 3.41 |
-| ENGL 3390 | CS | 10 | 0.337 | 2.28 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ENGR 2211 | CS, MATH | 16 | 0.504 | 2.67 | 14 | 0.553 | 2.59 | 14 | 0.633 | 2.60 |
-| ENGR 2212 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ENGR 2234 | CS | 1 | 0.506 | 2.68 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ENGR 2995 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ENGR 3302 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ENGR 4460 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ENGR 4461 | CS | 3 | 0.505 | 2.74 | 3 | 0.524 | 2.79 | 0 | 0.649 | 2.93 |
-| ENGR 4463 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ENGR 4464 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ENGR 4995 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ENGR 5995 | CPE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ENVE 3323 | CS | 3 | 0.620 | 3.07 | 3 | 0.638 | 3.12 | 0 | 0.649 | 2.93 |
-| ENVE 3324 | CS | 4 | 0.588 | 2.94 | 4 | 0.607 | 2.99 | 1 | 0.681 | 3.03 |
-| GEOL 2240 | CS | 1 | 0.506 | 2.68 | 1 | 0.529 | 2.74 | 1 | 0.649 | 2.76 |
-| GEOL 2241 | CS | 4 | 0.576 | 2.82 | 4 | 0.592 | 2.87 | 1 | 0.681 | 2.94 |
-| GEOL 3330 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| GRC 4290 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| HLTH 2281 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| HLTH 2297 | CS | 3 | 0.620 | 2.96 | 3 | 0.638 | 3.01 | 3 | 0.730 | 3.03 |
-| HLTH 3337 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| IME 1140 | CS, EE | 106 | 0.664 | 3.36 | 47 | 0.679 | 3.44 | 28 | 0.691 | 3.35 |
-| IME 1141 | CS | 82 | 0.918 | 3.54 | 80 | 0.919 | 3.54 | 21 | 0.833 | 3.24 |
-| IME 1142 | CS | 77 | 0.915 | 3.47 | 55 | 0.906 | 3.68 | 23 | 0.883 | 3.62 |
-| IME 1143 | CS, EE | 5 | 0.647 | 3.03 | 5 | 0.663 | 3.08 | 5 | 0.749 | 3.09 |
-| IME 1156 | CPE, CS | 74 | 0.526 | 3.38 | 71 | 0.543 | 3.40 | 1 | 0.681 | 3.03 |
-| IME 1223 | CS | 51 | 0.614 | 2.34 | 20 | 0.689 | 2.42 | 11 | 0.763 | 2.54 |
-| IME 2212 | CS | 3 | 0.620 | 3.04 | 2 | 0.607 | 3.02 | 2 | 0.708 | 3.03 |
-| IME 2243 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| IME 2315 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| IME 3303 | CS | 8 | 0.566 | 2.74 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| IME 3326 | CS | 24 | 0.402 | 2.49 | 15 | 0.490 | 2.77 | 3 | 0.541 | 3.03 |
-| IME 3327 | CS | 4 | 0.460 | 3.04 | 4 | 0.481 | 3.08 | 2 | 0.649 | 3.03 |
-| IME 3331 | ME | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| IME 3336 | ME | 1 | 0.460 | 2.87 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| IME 3356 | ME | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| IME 4403 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| IME 4408 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| IME 4418 | ME | 4 | 0.576 | 2.72 | 2 | 0.524 | 2.62 | 1 | 0.590 | 2.67 |
-| IME 4421 | CS | 6 | 0.620 | 2.94 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| IME 4428 | ME | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| IME 4432 | ME | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| IME 4435 | CS, ME | 1 | 0.506 | 2.87 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| IME 4450 | ME | 2 | 0.460 | 2.90 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| IME 4456 | CPE, CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| IME 5543 | ME | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ISLA 3340 | CS | 2 | 0.460 | 2.79 | 2 | 0.481 | 2.85 | 2 | 0.590 | 2.86 |
-| ISLA 3341 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ITP 3303 | STAT | 24 | 0.544 | 2.19 | 24 | 0.554 | 2.21 | 24 | 0.604 | 2.22 |
-| KINE 1181 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| KINE 2266 | CS | 15 | 0.730 | 3.20 | 15 | 0.740 | 3.23 | 7 | 0.766 | 3.20 |
-| MATE 1220 | CPE, CS | 251 | 0.524 | 2.44 | 160 | 0.610 | 2.84 | 76 | 0.707 | 2.97 |
-| MATE 3340 | CPE | 11 | 0.503 | 2.71 | 7 | 0.605 | 3.16 | 2 | 0.708 | 3.11 |
-| MATH 2031 | STAT | 5 | 0.460 | 1.90 | 5 | 0.481 | 1.95 | 5 | 0.590 | 1.96 |
-| MATH 2263 | CS | 787 | 0.451 | 3.15 | 567 | 0.455 | 3.15 | 175 | 0.574 | 3.41 |
-| MATH 2341 | CS | 4 | 0.505 | 2.96 | 4 | 0.524 | 3.01 | 4 | 0.624 | 3.02 |
-| MATH 2343 | CS, STAT | 63 | 0.401 | 2.82 | 18 | 0.511 | 3.19 | 6 | 0.700 | 3.21 |
-| MATH 2621 | CS, STAT | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| MATH 3011 | CS, MATH | 4 | 0.504 | 3.00 | 3 | 0.484 | 3.01 | 0 | 0.649 | 2.93 |
-| MATH 3051 | CPE, CS, MATH, STAT | 4 | 0.576 | 2.82 | 4 | 0.592 | 2.87 | 4 | 0.678 | 2.88 |
-| MATH 3055 | CPE, CS, MATH, STAT | 5 | 0.471 | 3.03 | 4 | 0.521 | 3.07 | 1 | 0.681 | 3.03 |
-| MATH 3111 | CPE, CS, MATH | 18 | 0.574 | 3.17 | 16 | 0.615 | 3.20 | 2 | 0.624 | 3.11 |
-| MATH 3152 | STAT | 46 | 0.511 | 3.22 | 33 | 0.469 | 3.15 | 16 | 0.630 | 3.36 |
-| MATH 3301 | MATH | 1 | 0.460 | 2.86 | 1 | 0.481 | 2.93 | 1 | 0.590 | 2.94 |
-| MATH 3351 | MATH | 159 | 0.451 | 2.96 | 121 | 0.463 | 3.08 | 46 | 0.523 | 2.88 |
-| MATH 3511 | CS, MATH | 6 | 0.504 | 3.09 | 5 | 0.553 | 3.23 | 1 | 0.681 | 3.03 |
-| MATH 3622 | CS, MATH | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| MATH 3651 | CS, MATH, STAT | 3 | 0.422 | 2.50 | 3 | 0.441 | 2.56 | 1 | 0.590 | 2.76 |
-| MATH 3680 | CS | 4 | 0.506 | 2.91 | 3 | 0.529 | 2.92 | 2 | 0.649 | 3.03 |
-| MATH 3681 | CS, MATH | 5 | 0.404 | 2.51 | 5 | 0.419 | 2.56 | 0 | 0.649 | 2.93 |
-| MATH 3971 | MATH | 11 | 0.289 | 3.13 | 11 | 0.299 | 3.16 | 0 | 0.649 | 2.93 |
-| MATH 4052 | CS, MATH | 1 | 0.460 | 2.94 | 1 | 0.481 | 3.00 | 0 | 0.649 | 2.93 |
-| MATH 4202 | MATH | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| MATH 4264 | STAT | 26 | 0.381 | 2.84 | 15 | 0.395 | 2.72 | 3 | 0.624 | 2.87 |
-| MATH 4265 | MATH | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| MATH 4342 | MATH | 1 | 0.460 | 2.87 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| MATH 4352 | MATH | 10 | 0.504 | 2.60 | 5 | 0.484 | 2.67 | 0 | 0.649 | 2.93 |
-| MATH 4461 | MATH | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| MATH 4462 | MATH | 1 | 0.506 | 2.59 | 1 | 0.529 | 2.65 | 1 | 0.649 | 2.67 |
-| MATH 4512 | MATH | 5 | 0.466 | 2.92 | 4 | 0.524 | 3.06 | 0 | 0.649 | 2.93 |
-| MATH 4531 | CS, MATH | 1 | 0.551 | 2.95 | 1 | 0.572 | 3.02 | 1 | 0.681 | 3.03 |
-| MATH 4541 | MATH | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| MATH 4652 | MATH | 2 | 0.460 | 2.63 | 2 | 0.481 | 2.69 | 0 | 0.649 | 2.93 |
-| MATH 4653 | MATH, STAT | 1 | 0.460 | 2.86 | 1 | 0.481 | 2.92 | 0 | 0.649 | 2.93 |
-| MATH 4911 | CPE, CS, MATH, STAT | 12 | 0.424 | 2.99 | 9 | 0.429 | 3.00 | 2 | 0.541 | 2.78 |
-| MATH 4972 | MATH | 1 | 0.551 | 2.90 | 1 | 0.572 | 2.96 | 0 | 0.649 | 2.93 |
-| MATH 4981 | MATH | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| MATH 4982 | MATH | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| MCRO 2227 | CS | 4 | 0.389 | 3.18 | 4 | 0.407 | 3.23 | 4 | 0.499 | 3.24 |
-| MCRO 3301 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| MCRO 3342 | CS | 6 | 0.466 | 2.66 | 6 | 0.484 | 2.71 | 4 | 0.681 | 2.60 |
-| MCRO 4421 | CS | 5 | 0.361 | 2.76 | 5 | 0.378 | 2.81 | 1 | 0.590 | 3.03 |
-| ME 2204 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ME 2210 | CS, EE | 394 | 0.428 | 2.75 | 328 | 0.463 | 2.84 | 103 | 0.586 | 3.15 |
-| ME 2212 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ME 3302 | MATH | 90 | 0.388 | 2.58 | 85 | 0.398 | 2.54 | 34 | 0.611 | 2.62 |
-| ME 3305 | ME | 9 | 0.504 | 3.02 | 8 | 0.518 | 3.00 | 3 | 0.541 | 3.03 |
-| ME 3313 | CPE, ME | 83 | 0.393 | 2.54 | 57 | 0.469 | 2.59 | 8 | 0.766 | 2.85 |
-| ME 3315 | ME | 6 | 0.422 | 2.67 | 6 | 0.441 | 2.71 | 4 | 0.541 | 2.67 |
-| ME 3317 | CPE | 4 | 0.506 | 2.89 | 3 | 0.529 | 2.86 | 3 | 0.649 | 2.87 |
-| ME 3318 | CPE | 76 | 0.395 | 2.75 | 46 | 0.518 | 2.99 | 15 | 0.605 | 3.21 |
-| ME 3355 | ME | 1 | 0.551 | 2.93 | 1 | 0.572 | 3.00 | 0 | 0.649 | 2.93 |
-| ME 4305 | EE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ME 4380 | ME | 5 | 0.604 | 3.17 | 5 | 0.619 | 3.21 | 5 | 0.700 | 3.22 |
-| ME 4416 | CPE | 1 | 0.460 | 2.83 | 1 | 0.481 | 2.89 | 0 | 0.649 | 2.93 |
-| ME 4417 | CPE | 1 | 0.460 | 2.77 | 1 | 0.481 | 2.83 | 1 | 0.590 | 2.85 |
-| ME 4423 | CPE | 2 | 0.551 | 2.68 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ME 4434 | EE, ME | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ME 4435 | EE, ME | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ME 4437 | ME | 1 | 0.551 | 2.95 | 1 | 0.572 | 3.02 | 1 | 0.681 | 3.03 |
-| ME 4438 | ME | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ME 4439 | ME | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ME 4443 | ME | 5 | 0.466 | 2.73 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ME 4444 | ME | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ME 4450 | ME | 4 | 0.505 | 2.95 | 4 | 0.524 | 3.00 | 0 | 0.649 | 2.93 |
-| ME 4455 | ME | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| ME 4480 | ME | 5 | 0.504 | 3.02 | 5 | 0.521 | 3.06 | 0 | 0.649 | 2.93 |
-| ME 4488 | ME | 4 | 0.505 | 2.40 | 4 | 0.524 | 2.45 | 0 | 0.649 | 2.93 |
-| ME 5541 | ME | 2 | 0.588 | 2.76 | 1 | 0.572 | 3.01 | 0 | 0.649 | 2.93 |
-| MSCI 1111 | CS | 1 | 0.460 | 2.77 | 1 | 0.481 | 2.83 | 1 | 0.590 | 2.85 |
-| MSCI 1112 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| PHIL 2241 | CS | 5 | 0.576 | 3.23 | 5 | 0.592 | 3.28 | 5 | 0.678 | 3.29 |
-| PHIL 3321 | CS | 8 | 0.533 | 2.96 | 7 | 0.546 | 2.93 | 1 | 0.681 | 3.03 |
-| PHIL 3322 | CS | 6 | 0.504 | 3.16 | 6 | 0.521 | 3.21 | 0 | 0.649 | 2.93 |
-| PHIL 3327 | CS | 3 | 0.506 | 2.68 | 3 | 0.529 | 2.73 | 2 | 0.649 | 2.78 |
-| PHIL 3328 | CS | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| PHIL 3331 | CS | 79 | 0.466 | 2.94 | 10 | 0.605 | 3.02 | 2 | 0.708 | 3.11 |
-| PHIL 3341 | CS | 5 | 0.537 | 2.44 | 4 | 0.521 | 2.42 | 0 | 0.649 | 2.93 |
-| PHIL 4412 | CS | 2 | 0.460 | 2.75 | 2 | 0.481 | 2.81 | 1 | 0.649 | 2.85 |
-| PHIL 4422 | CS | 4 | 0.576 | 2.73 | 4 | 0.592 | 2.78 | 0 | 0.649 | 2.93 |
-| PHIL 4423 | CS | 2 | 0.551 | 2.80 | 2 | 0.572 | 2.86 | 0 | 0.649 | 2.93 |
-| PHYS 1141 | CS | 11 | 0.441 | 2.93 | 10 | 0.419 | 2.91 | 10 | 0.499 | 2.92 |
-| PHYS 1143 | CS, MATH | 4 | 0.543 | 3.18 | 4 | 0.561 | 3.23 | 4 | 0.653 | 3.24 |
-| PHYS 2211 | CPE, CS, EE | 78 | 0.422 | 2.91 | 66 | 0.411 | 3.00 | 20 | 0.660 | 3.38 |
-| PHYS 3301 | MATH | 6 | 0.504 | 2.66 | 3 | 0.572 | 2.82 | 1 | 0.649 | 2.94 |
-| PHYS 3305 | MATH | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| PHYS 3306 | MATH | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| PHYS 3314 | MATH | 2 | 0.588 | 2.96 | 2 | 0.607 | 3.02 | 2 | 0.708 | 3.03 |
-| PHYS 3323 | MATH | 9 | 0.424 | 2.77 | 6 | 0.456 | 2.92 | 0 | 0.649 | 2.93 |
-| PHYS 4425 | CPE | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| PSY 3302 | CS | 10 | 0.653 | 3.04 | 2 | 0.607 | 3.07 | 1 | 0.681 | 3.03 |
-| PSY 3350 | CS | 7 | 0.651 | 2.69 | 4 | 0.663 | 2.66 | 4 | 0.749 | 2.67 |
-| PSY 3357 | CS | 5 | 0.466 | 3.03 | 2 | 0.481 | 2.85 | 2 | 0.590 | 2.86 |
-| STAT 1510 | CS | 61 | 0.545 | 3.01 | 61 | 0.549 | 3.02 | 35 | 0.547 | 2.87 |
-| STAT 1810 | CS | 30 | 0.596 | 3.08 | 30 | 0.602 | 3.10 | 23 | 0.597 | 3.28 |
-| STAT 2610 | CS | 18 | 0.695 | 3.29 | 18 | 0.703 | 3.32 | 13 | 0.841 | 3.36 |
-| STAT 3430 | CS | 30 | 0.384 | 2.99 | 29 | 0.403 | 3.01 | 9 | 0.676 | 2.81 |
-| STAT 3520 | CS, MATH | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| STAT 3530 | MATH | 17 | 0.592 | 3.31 | 17 | 0.605 | 3.34 | 17 | 0.676 | 3.35 |
-| STAT 3540 | CS | 22 | 0.602 | 2.86 | 18 | 0.588 | 2.90 | 14 | 0.704 | 2.89 |
-| STAT 3710 | STAT | 1 | 0.460 | 2.90 | 1 | 0.481 | 2.96 | 0 | 0.649 | 2.93 |
-| STAT 3800 | CS, STAT | 43 | 0.491 | 3.21 | 32 | 0.495 | 3.24 | 11 | 0.625 | 3.21 |
-| STAT 3820 | CS | 5 | 0.588 | 2.77 | 5 | 0.607 | 2.81 | 5 | 0.708 | 2.82 |
-| STAT 4610 | CS, MATH | 20 | 0.574 | 2.66 | 20 | 0.585 | 2.69 | 16 | 0.638 | 2.59 |
-| STAT 4620 | MATH | 10 | 0.537 | 2.86 | 9 | 0.521 | 2.89 | 6 | 0.624 | 2.77 |
-| STAT 4750 | CS, MATH | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| STAT 4770 | CS, MATH | 4 | 0.576 | 3.09 | 3 | 0.561 | 3.17 | 3 | 0.653 | 3.18 |
-| STAT 4790 | CS, MATH | 5 | 0.471 | 2.77 | 5 | 0.486 | 2.81 | 2 | 0.708 | 2.70 |
-| STAT 4810 | STAT | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
-| STAT 4820 | STAT | 0 | 0.506 | 2.85 | 0 | 0.529 | 2.92 | 0 | 0.649 | 2.93 |
+| Course | Majors | n `all` | A-share shrunk | Rating shrunk | n `excl_copied` | A-share shrunk | Rating shrunk | n `excl_copied_or_fractional` | A-share shrunk | Rating shrunk | n `recent` | A-share shrunk | Rating shrunk |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ART 3332 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ART 4433 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| BMED 3410 | CPE | 4 | 0.479 | 3.00 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CHEM 1120 | EE | 777 | 0.374 | 2.55 | 544 | 0.431 | 2.68 | 308 | 0.449 | 2.56 | 308 | 0.449 | 2.56 |
+| CHEM 1122 | PHYS | 406 | 0.320 | 2.61 | 292 | 0.320 | 2.57 | 109 | 0.410 | 2.64 | 109 | 0.410 | 2.64 |
+| CPE 2301 | CS | 136 | 0.554 | 2.19 | 98 | 0.585 | 2.16 | 60 | 0.752 | 1.47 | 60 | 0.752 | 1.47 |
+| CPE 3160 | CS | 22 | 0.558 | 3.16 | 13 | 0.572 | 3.24 | 9 | 0.615 | 3.16 | 9 | 0.615 | 3.16 |
+| CPE 3300 | CS, EE | 13 | 0.761 | 3.10 | 12 | 0.763 | 3.13 | 12 | 0.813 | 3.13 | 12 | 0.813 | 3.13 |
+| CPE 4140 | CPE, CS | 2 | 0.563 | 2.47 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CPE 4160 | CPE, CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CPE 4180 | CPE, CS, EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CPE 4190 | CS | 1 | 0.523 | 2.75 | 1 | 0.547 | 2.81 | 1 | 0.643 | 2.81 | 1 | 0.643 | 2.81 |
+| CPE 4220 | CPE, CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CPE 4250 | CPE, CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CPE 4280 | CPE, CS | 1 | 0.523 | 2.84 | 1 | 0.547 | 2.90 | 1 | 0.643 | 2.91 | 1 | 0.643 | 2.91 |
+| CPE 4300 | CS, EE | 62 | 0.465 | 3.14 | 26 | 0.469 | 3.19 | 10 | 0.704 | 3.15 | 10 | 0.704 | 3.15 |
+| CPE 4390 | CPE, CS, EE | 3 | 0.596 | 2.95 | 3 | 0.617 | 3.00 | 1 | 0.643 | 2.91 | 1 | 0.643 | 2.91 |
+| CPE 4400 | CPE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CPE 4420 | CPE, CS, EE | 2 | 0.563 | 2.80 | 2 | 0.585 | 2.86 | 1 | 0.643 | 2.91 | 1 | 0.643 | 2.91 |
+| CPE 4455 | CPE, CS, EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CPE 4464 | CS | 29 | 0.438 | 2.97 | 27 | 0.458 | 2.93 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CPE 4465 | CS | 2 | 0.563 | 2.82 | 2 | 0.585 | 2.87 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CPE 4470 | CS | 1 | 0.475 | 2.84 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CPE 4471 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CPE 4472 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CPE 4491 | CPE, CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CPE 4492 | CPE, CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CPE 4493 | CPE, CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CPE 4495 | CPE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CPE 4650 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CPE 5300 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CPE 5350 | EE | 2 | 0.563 | 2.67 | 2 | 0.585 | 2.73 | 1 | 0.643 | 2.72 | 1 | 0.643 | 2.72 |
+| CPE 5420 | CS | 1 | 0.523 | 2.75 | 1 | 0.547 | 2.81 | 1 | 0.643 | 2.81 | 1 | 0.643 | 2.81 |
+| CPE 5564 | CS | 1 | 0.523 | 2.77 | 1 | 0.547 | 2.84 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CPE 5660 | CS | 1 | 0.523 | 2.73 | 1 | 0.547 | 2.80 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 2001 | EE, STAT | 134 | 0.652 | 2.82 | 132 | 0.654 | 2.82 | 111 | 0.686 | 2.88 | 111 | 0.686 | 2.88 |
+| CSC 2001L | EE, STAT | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 2600 | PHYS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 3001 | CPE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 3100 | CPE | 1 | 0.523 | 2.84 | 1 | 0.547 | 2.90 | 1 | 0.643 | 2.91 | 1 | 0.643 | 2.91 |
+| CSC 3113 | CS | 2 | 0.432 | 2.94 | 2 | 0.456 | 2.99 | 2 | 0.552 | 3.00 | 2 | 0.552 | 3.00 |
+| CSC 3203 | CPE, CS | 3 | 0.479 | 2.96 | 3 | 0.501 | 3.02 | 1 | 0.643 | 2.91 | 1 | 0.643 | 2.91 |
+| CSC 3250 | CPE, CS | 2 | 0.479 | 2.89 | 1 | 0.456 | 2.85 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 3445 | CS | 45 | 0.395 | 2.37 | 37 | 0.364 | 2.20 | 13 | 0.504 | 3.04 | 13 | 0.504 | 3.04 |
+| CSC 3449 | MATH, STAT | 152 | 0.450 | 2.36 | 100 | 0.482 | 2.55 | 60 | 0.668 | 2.96 | 60 | 0.668 | 2.96 |
+| CSC 3660 | CS | 2 | 0.563 | 2.94 | 2 | 0.585 | 2.99 | 2 | 0.673 | 3.00 | 2 | 0.673 | 3.00 |
+| CSC 3662 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 3665 | CS, MATH, STAT | 47 | 0.505 | 2.89 | 28 | 0.543 | 3.07 | 22 | 0.589 | 3.28 | 22 | 0.589 | 3.28 |
+| CSC 3710 | CS | 3 | 0.563 | 2.71 | 3 | 0.585 | 2.76 | 3 | 0.673 | 2.77 | 3 | 0.673 | 2.77 |
+| CSC 3760 | CS | 2 | 0.563 | 2.94 | 2 | 0.585 | 2.99 | 2 | 0.673 | 3.00 | 2 | 0.673 | 3.00 |
+| CSC 3780 | CS | 10 | 0.653 | 2.56 | 10 | 0.668 | 2.60 | 10 | 0.726 | 2.60 | 10 | 0.726 | 2.60 |
+| CSC 4036 | CS | 8 | 0.691 | 2.97 | 1 | 0.547 | 2.90 | 1 | 0.643 | 2.91 | 1 | 0.643 | 2.91 |
+| CSC 4037 | CS | 2 | 0.475 | 2.85 | 2 | 0.502 | 2.91 | 2 | 0.608 | 2.91 | 2 | 0.608 | 2.91 |
+| CSC 4091 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4092 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4093 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4100 | CS, SE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4160 | CS | 6 | 0.482 | 2.93 | 1 | 0.547 | 2.90 | 1 | 0.643 | 2.91 | 1 | 0.643 | 2.91 |
+| CSC 4161 | CS | 1 | 0.523 | 2.74 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4170 | CS, SE | 2 | 0.479 | 2.76 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4184 | CS, SE | 13 | 0.619 | 2.82 | 10 | 0.632 | 3.02 | 7 | 0.755 | 3.00 | 7 | 0.755 | 3.00 |
+| CSC 4186 | CS, SE | 8 | 0.479 | 2.69 | 8 | 0.501 | 2.73 | 7 | 0.643 | 2.70 | 7 | 0.643 | 2.70 |
+| CSC 4191 | CS, SE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4192 | CS, SE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4193 | CS, SE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4210 | CPE, CS, SE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4212 | CPE, CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4214 | CPE, CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4230 | CPE, CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4260 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4261 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4270 | CPE, CS | 1 | 0.523 | 2.79 | 1 | 0.547 | 2.85 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4291 | CPE, CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4292 | CPE, CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4293 | CPE, CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4310 | CPE, CS | 6 | 0.485 | 2.84 | 6 | 0.501 | 2.88 | 1 | 0.552 | 2.91 | 1 | 0.552 | 2.91 |
+| CSC 4400 | CS | 1 | 0.475 | 2.81 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4448 | CS | 2 | 0.523 | 2.77 | 2 | 0.547 | 2.83 | 2 | 0.643 | 2.83 | 2 | 0.643 | 2.83 |
+| CSC 4470 | CS | 7 | 0.485 | 2.85 | 3 | 0.617 | 3.07 | 3 | 0.698 | 3.07 | 3 | 0.698 | 3.07 |
+| CSC 4471 | CPE, CS, SE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4472 | CPE, CS, SE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4495 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4554 | CS | 6 | 0.547 | 3.03 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4570 | CS | 3 | 0.563 | 2.85 | 2 | 0.547 | 2.84 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4610 | CS, STAT | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4620 | CS, STAT | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4665 | CS | 1 | 0.432 | 2.75 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4667 | CS | 2 | 0.523 | 2.94 | 1 | 0.547 | 2.90 | 1 | 0.643 | 2.91 | 1 | 0.643 | 2.91 |
+| CSC 4669 | CS | 4 | 0.625 | 2.67 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4691 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4692 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4693 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4710 | CS | 32 | 0.719 | 3.27 | 1 | 0.502 | 2.81 | 1 | 0.608 | 2.81 | 1 | 0.608 | 2.81 |
+| CSC 4730 | CS | 1 | 0.432 | 2.79 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4740 | CS | 4 | 0.554 | 2.90 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4760 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4770 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4791 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4792 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4793 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4820 | CS | 3 | 0.475 | 2.40 | 3 | 0.502 | 2.46 | 3 | 0.608 | 2.46 | 3 | 0.608 | 2.46 |
+| CSC 4880 | CS | 31 | 0.692 | 2.25 | 30 | 0.690 | 2.25 | 17 | 0.741 | 1.92 | 17 | 0.741 | 1.92 |
+| CSC 4881 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4888 | CPE, CS | 1 | 0.523 | 2.84 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4891 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4892 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4893 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4991 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4992 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 4993 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5100 | CS, SE | 7 | 0.422 | 2.71 | 4 | 0.463 | 2.71 | 4 | 0.544 | 2.71 | 4 | 0.544 | 2.71 |
+| CSC 5113 | CS | 1 | 0.523 | 2.84 | 1 | 0.547 | 2.90 | 1 | 0.643 | 2.91 | 1 | 0.643 | 2.91 |
+| CSC 5170 | CS, SE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5201 | CPE, CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5210 | CPE, CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5220 | CPE, CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5270 | CPE, CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5281 | CS | 1 | 0.523 | 2.84 | 1 | 0.547 | 2.90 | 1 | 0.643 | 2.91 | 1 | 0.643 | 2.91 |
+| CSC 5370 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5445 | CS | 1 | 0.523 | 2.60 | 1 | 0.547 | 2.67 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5447 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5449 | CS | 2 | 0.523 | 2.94 | 2 | 0.547 | 2.99 | 2 | 0.643 | 3.00 | 2 | 0.643 | 3.00 |
+| CSC 5550 | CS | 1 | 0.523 | 2.64 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5570 | CS | 1 | 0.475 | 2.64 | 1 | 0.502 | 2.71 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5571 | CPE, CS, SE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5572 | CPE, CS, SE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5660 | CS | 1 | 0.523 | 2.66 | 1 | 0.547 | 2.73 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5666 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5669 | CS | 2 | 0.479 | 2.69 | 1 | 0.456 | 2.77 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5670 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5710 | CS | 1 | 0.523 | 2.84 | 1 | 0.547 | 2.90 | 1 | 0.643 | 2.91 | 1 | 0.643 | 2.91 |
+| CSC 5740 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5770 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5820 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5870 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| CSC 5880 | CS | 4 | 0.625 | 2.97 | 4 | 0.644 | 3.02 | 2 | 0.673 | 3.00 | 2 | 0.673 | 3.00 |
+| CSC 5887 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| DATA 3301 | CS, STAT | 25 | 0.669 | 3.18 | 24 | 0.667 | 3.17 | 24 | 0.703 | 3.18 | 24 | 0.703 | 3.18 |
+| DATA 3302 | CS, STAT | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| DATA 4401 | CS, STAT | 1 | 0.475 | 2.84 | 1 | 0.502 | 2.90 | 1 | 0.608 | 2.91 | 1 | 0.608 | 2.91 |
+| DATA 4632 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| DATA 4720 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ECON 3030 | MATH | 81 | 0.503 | 2.76 | 79 | 0.519 | 2.79 | 19 | 0.669 | 2.65 | 19 | 0.669 | 2.65 |
+| ECON 4010 | MATH | 10 | 0.619 | 3.02 | 10 | 0.632 | 3.06 | 4 | 0.720 | 3.14 | 4 | 0.720 | 3.14 |
+| ECON 4012 | MATH | 3 | 0.519 | 2.85 | 3 | 0.540 | 2.91 | 1 | 0.643 | 2.91 | 1 | 0.643 | 2.91 |
+| EE 2212 | CPE | 99 | 0.472 | 2.63 | 57 | 0.500 | 2.88 | 18 | 0.643 | 3.00 | 18 | 0.643 | 3.00 |
+| EE 2261 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 2262 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 2328 | CPE | 11 | 0.479 | 1.63 | 11 | 0.501 | 1.66 | 11 | 0.590 | 1.66 | 11 | 0.590 | 1.66 |
+| EE 3255 | ME | 52 | 0.583 | 3.03 | 50 | 0.580 | 3.04 | 15 | 0.754 | 2.76 | 15 | 0.754 | 2.76 |
+| EE 3255L | ME | 23 | 0.669 | 2.88 | 18 | 0.731 | 2.98 | 11 | 0.793 | 3.05 | 11 | 0.793 | 3.05 |
+| EE 3302 | CPE | 41 | 0.529 | 3.20 | 38 | 0.500 | 3.22 | 19 | 0.603 | 3.45 | 19 | 0.603 | 3.45 |
+| EE 3302L | CPE | 12 | 0.607 | 2.94 | 9 | 0.556 | 3.06 | 5 | 0.605 | 3.13 | 5 | 0.605 | 3.13 |
+| EE 3308 | CPE | 32 | 0.552 | 2.83 | 30 | 0.532 | 2.84 | 6 | 0.673 | 2.69 | 6 | 0.673 | 2.69 |
+| EE 3308L | CPE | 15 | 0.489 | 2.50 | 12 | 0.474 | 2.47 | 3 | 0.643 | 2.77 | 3 | 0.643 | 2.77 |
+| EE 3335 | CPE | 65 | 0.495 | 2.41 | 56 | 0.490 | 2.61 | 41 | 0.516 | 2.80 | 41 | 0.516 | 2.80 |
+| EE 3335L | CPE | 30 | 0.543 | 2.32 | 28 | 0.552 | 2.33 | 12 | 0.710 | 2.77 | 12 | 0.710 | 2.77 |
+| EE 4406 | EE | 6 | 0.584 | 2.86 | 6 | 0.601 | 2.91 | 1 | 0.608 | 2.91 | 1 | 0.608 | 2.91 |
+| EE 4407 | EE | 5 | 0.482 | 3.08 | 5 | 0.501 | 3.13 | 3 | 0.590 | 3.07 | 3 | 0.590 | 3.07 |
+| EE 4410 | EE | 2 | 0.563 | 2.94 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 4412 | CPE, EE | 7 | 0.517 | 2.72 | 7 | 0.534 | 2.76 | 2 | 0.590 | 2.58 | 2 | 0.590 | 2.58 |
+| EE 4416 | EE | 2 | 0.479 | 2.80 | 2 | 0.501 | 2.85 | 1 | 0.643 | 2.91 | 1 | 0.643 | 2.91 |
+| EE 4417 | EE | 1 | 0.475 | 2.75 | 1 | 0.502 | 2.81 | 1 | 0.608 | 2.81 | 1 | 0.608 | 2.81 |
+| EE 4418 | EE | 1 | 0.475 | 2.59 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 4418L | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 4419 | CPE, EE | 9 | 0.597 | 3.12 | 9 | 0.612 | 3.15 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 4420 | EE, ME | 1 | 0.475 | 2.67 | 1 | 0.502 | 2.73 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 4422 | EE | 2 | 0.563 | 2.62 | 2 | 0.585 | 2.68 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 4425 | EE | 1 | 0.523 | 2.69 | 1 | 0.547 | 2.75 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 4425L | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 4431 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 4433 | EE | 1 | 0.523 | 2.84 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 4434 | EE | 2 | 0.432 | 2.59 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 4435 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 4440 | EE | 3 | 0.396 | 2.47 | 3 | 0.418 | 2.52 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 4440L | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 4450 | EE | 2 | 0.432 | 2.59 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 4452 | CPE, EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 4456 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 4470 | EE | 1 | 0.432 | 2.84 | 1 | 0.456 | 2.90 | 1 | 0.552 | 2.91 | 1 | 0.552 | 2.91 |
+| EE 4471 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 4528 | CPE, EE | 1 | 0.523 | 2.72 | 1 | 0.547 | 2.78 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5344 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5424 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5428 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5500 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5502 | EE | 2 | 0.475 | 2.35 | 2 | 0.502 | 2.41 | 2 | 0.608 | 2.41 | 2 | 0.608 | 2.41 |
+| EE 5504 | EE | 3 | 0.479 | 2.63 | 3 | 0.501 | 2.69 | 3 | 0.590 | 2.69 | 3 | 0.590 | 2.69 |
+| EE 5509 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5510 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5511 | EE | 3 | 0.479 | 2.87 | 3 | 0.501 | 2.93 | 2 | 0.590 | 2.91 | 2 | 0.590 | 2.91 |
+| EE 5512 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5513 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5514 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5515 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5517 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5518 | EE | 1 | 0.432 | 2.80 | 1 | 0.456 | 2.87 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5519 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5520 | EE | 2 | 0.475 | 2.27 | 2 | 0.502 | 2.33 | 2 | 0.608 | 2.33 | 2 | 0.608 | 2.33 |
+| EE 5524 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5525 | EE | 6 | 0.610 | 2.87 | 6 | 0.626 | 2.92 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5526 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5530 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5531 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5532 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5533 | EE | 6 | 0.360 | 2.34 | 5 | 0.401 | 2.45 | 2 | 0.506 | 2.66 | 2 | 0.506 | 2.66 |
+| EE 5535 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5541 | EE | 1 | 0.523 | 2.84 | 1 | 0.547 | 2.90 | 1 | 0.643 | 2.91 | 1 | 0.643 | 2.91 |
+| EE 5544 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5563 | EE | 2 | 0.563 | 2.94 | 2 | 0.585 | 2.99 | 2 | 0.673 | 3.00 | 2 | 0.673 | 3.00 |
+| EE 5570 | EE | 2 | 0.563 | 2.63 | 2 | 0.585 | 2.69 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5571 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| EE 5594 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ENGR 2211 | MATH | 16 | 0.485 | 2.62 | 14 | 0.534 | 2.54 | 14 | 0.605 | 2.54 | 14 | 0.605 | 2.54 |
+| ENGR 2995 | CPE, CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ENGR 4460 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ENGR 4461 | CS | 3 | 0.479 | 2.64 | 3 | 0.501 | 2.70 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ENGR 4463 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ENGR 4464 | CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ENGR 4995 | CPE, CS | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ENGR 5995 | CPE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| IME 1140 | EE | 106 | 0.661 | 3.35 | 47 | 0.673 | 3.42 | 28 | 0.679 | 3.31 | 28 | 0.679 | 3.31 |
+| IME 1143 | EE | 44 | 0.728 | 3.19 | 22 | 0.741 | 3.33 | 9 | 0.738 | 3.10 | 9 | 0.738 | 3.10 |
+| IME 1156 | CPE | 74 | 0.522 | 3.37 | 71 | 0.540 | 3.39 | 1 | 0.643 | 2.91 | 1 | 0.643 | 2.91 |
+| IME 3331 | ME | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| IME 3336 | ME | 1 | 0.432 | 2.76 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| IME 3356 | ME | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| IME 4418 | ME | 4 | 0.554 | 2.63 | 2 | 0.501 | 2.51 | 1 | 0.552 | 2.54 | 1 | 0.552 | 2.54 |
+| IME 4428 | ME | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| IME 4432 | ME | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| IME 4435 | ME | 1 | 0.475 | 2.76 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| IME 4450 | ME | 2 | 0.432 | 2.79 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| IME 4456 | CPE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| IME 5543 | ME | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ITP 3303 | STAT | 24 | 0.531 | 2.15 | 24 | 0.542 | 2.17 | 24 | 0.587 | 2.18 | 24 | 0.587 | 2.18 |
+| MATE 1220 | CPE | 251 | 0.523 | 2.44 | 160 | 0.608 | 2.83 | 76 | 0.701 | 2.95 | 76 | 0.701 | 2.95 |
+| MATE 3340 | CPE | 11 | 0.488 | 2.65 | 7 | 0.589 | 3.09 | 2 | 0.673 | 3.00 | 2 | 0.673 | 3.00 |
+| MATH 2031 | STAT | 5 | 0.432 | 1.82 | 5 | 0.456 | 1.86 | 5 | 0.552 | 1.86 | 5 | 0.552 | 1.86 |
+| MATH 2343 | STAT | 63 | 0.397 | 2.80 | 18 | 0.501 | 3.14 | 6 | 0.672 | 3.12 | 6 | 0.672 | 3.12 |
+| MATH 2621 | STAT | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| MATH 3011 | MATH | 4 | 0.482 | 2.92 | 3 | 0.463 | 2.91 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| MATH 3051 | CPE, MATH, STAT | 4 | 0.554 | 2.73 | 4 | 0.573 | 2.78 | 4 | 0.648 | 2.78 | 4 | 0.648 | 2.78 |
+| MATH 3055 | CPE, MATH, STAT | 5 | 0.450 | 2.94 | 4 | 0.501 | 2.98 | 1 | 0.643 | 2.91 | 1 | 0.643 | 2.91 |
+| MATH 3111 | CPE, MATH | 18 | 0.560 | 3.12 | 16 | 0.601 | 3.15 | 2 | 0.590 | 3.00 | 2 | 0.590 | 3.00 |
+| MATH 3152 | STAT | 46 | 0.505 | 3.20 | 33 | 0.462 | 3.12 | 16 | 0.612 | 3.31 | 16 | 0.612 | 3.31 |
+| MATH 3301 | MATH | 1 | 0.432 | 2.75 | 1 | 0.456 | 2.81 | 1 | 0.552 | 2.81 | 1 | 0.552 | 2.81 |
+| MATH 3351 | MATH | 159 | 0.449 | 2.95 | 121 | 0.460 | 3.07 | 46 | 0.513 | 2.86 | 46 | 0.513 | 2.86 |
+| MATH 3511 | MATH | 6 | 0.485 | 3.01 | 5 | 0.534 | 3.15 | 1 | 0.643 | 2.91 | 1 | 0.643 | 2.91 |
+| MATH 3622 | MATH | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| MATH 3651 | MATH, STAT | 3 | 0.396 | 2.41 | 3 | 0.418 | 2.46 | 1 | 0.552 | 2.63 | 1 | 0.552 | 2.63 |
+| MATH 3681 | MATH | 5 | 0.384 | 2.43 | 5 | 0.401 | 2.48 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| MATH 3971 | MATH | 11 | 0.274 | 3.07 | 11 | 0.286 | 3.10 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| MATH 4052 | MATH | 1 | 0.432 | 2.82 | 1 | 0.456 | 2.89 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| MATH 4202 | MATH | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| MATH 4264 | STAT | 26 | 0.371 | 2.81 | 15 | 0.382 | 2.67 | 3 | 0.590 | 2.77 | 3 | 0.590 | 2.77 |
+| MATH 4265 | MATH | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| MATH 4342 | MATH | 1 | 0.432 | 2.76 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| MATH 4352 | MATH | 10 | 0.485 | 2.54 | 5 | 0.463 | 2.59 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| MATH 4461 | MATH | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| MATH 4462 | MATH | 1 | 0.475 | 2.48 | 1 | 0.502 | 2.54 | 1 | 0.608 | 2.54 | 1 | 0.608 | 2.54 |
+| MATH 4512 | MATH | 5 | 0.443 | 2.83 | 4 | 0.501 | 2.97 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| MATH 4531 | MATH | 1 | 0.523 | 2.84 | 1 | 0.547 | 2.90 | 1 | 0.643 | 2.91 | 1 | 0.643 | 2.91 |
+| MATH 4541 | MATH | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| MATH 4652 | MATH | 2 | 0.432 | 2.52 | 2 | 0.456 | 2.58 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| MATH 4653 | MATH, STAT | 1 | 0.432 | 2.75 | 1 | 0.456 | 2.81 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| MATH 4911 | CPE, MATH, STAT | 12 | 0.408 | 2.93 | 9 | 0.413 | 2.93 | 2 | 0.506 | 2.66 | 2 | 0.506 | 2.66 |
+| MATH 4972 | MATH | 1 | 0.523 | 2.79 | 1 | 0.547 | 2.85 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| MATH 4981 | MATH | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| MATH 4982 | MATH | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ME 2210 | EE | 394 | 0.427 | 2.75 | 328 | 0.462 | 2.83 | 103 | 0.581 | 3.14 | 103 | 0.581 | 3.14 |
+| ME 3302 | MATH | 90 | 0.383 | 2.57 | 85 | 0.395 | 2.53 | 34 | 0.595 | 2.59 | 34 | 0.595 | 2.59 |
+| ME 3305 | ME | 9 | 0.485 | 2.95 | 8 | 0.501 | 2.93 | 3 | 0.506 | 2.92 | 3 | 0.506 | 2.92 |
+| ME 3313 | CPE, ME | 83 | 0.389 | 2.53 | 57 | 0.465 | 2.57 | 8 | 0.738 | 2.78 | 8 | 0.738 | 2.78 |
+| ME 3315 | ME | 6 | 0.396 | 2.59 | 6 | 0.418 | 2.64 | 4 | 0.506 | 2.57 | 4 | 0.506 | 2.57 |
+| ME 3317 | CPE | 4 | 0.475 | 2.80 | 3 | 0.502 | 2.76 | 3 | 0.608 | 2.77 | 3 | 0.608 | 2.77 |
+| ME 3318 | CPE | 76 | 0.391 | 2.73 | 46 | 0.512 | 2.97 | 15 | 0.583 | 3.16 | 15 | 0.583 | 3.16 |
+| ME 3355 | ME | 1 | 0.523 | 2.82 | 1 | 0.547 | 2.88 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ME 4305 | EE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ME 4380 | ME | 5 | 0.584 | 3.08 | 5 | 0.601 | 3.13 | 5 | 0.672 | 3.13 | 5 | 0.672 | 3.13 |
+| ME 4416 | CPE | 1 | 0.432 | 2.71 | 1 | 0.456 | 2.78 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ME 4417 | CPE | 1 | 0.432 | 2.66 | 1 | 0.456 | 2.72 | 1 | 0.552 | 2.72 | 1 | 0.552 | 2.72 |
+| ME 4423 | CPE | 2 | 0.523 | 2.58 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ME 4434 | EE, ME | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ME 4435 | EE, ME | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ME 4437 | ME | 1 | 0.523 | 2.84 | 1 | 0.547 | 2.90 | 1 | 0.643 | 2.91 | 1 | 0.643 | 2.91 |
+| ME 4438 | ME | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ME 4439 | ME | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ME 4443 | ME | 5 | 0.443 | 2.65 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ME 4444 | ME | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ME 4450 | ME | 4 | 0.479 | 2.86 | 4 | 0.501 | 2.91 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ME 4455 | ME | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ME 4480 | ME | 5 | 0.482 | 2.93 | 5 | 0.501 | 2.98 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ME 4488 | ME | 4 | 0.479 | 2.32 | 4 | 0.501 | 2.37 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| ME 5541 | ME | 2 | 0.563 | 2.66 | 1 | 0.547 | 2.89 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| PHYS 1143 | MATH | 4 | 0.519 | 3.09 | 4 | 0.540 | 3.14 | 4 | 0.621 | 3.14 | 4 | 0.621 | 3.14 |
+| PHYS 2211 | CPE, EE | 78 | 0.418 | 2.89 | 66 | 0.406 | 2.98 | 20 | 0.643 | 3.33 | 20 | 0.643 | 3.33 |
+| PHYS 3301 | MATH | 6 | 0.482 | 2.58 | 3 | 0.547 | 2.72 | 1 | 0.608 | 2.81 | 1 | 0.608 | 2.81 |
+| PHYS 3305 | MATH | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| PHYS 3306 | MATH | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| PHYS 3314 | MATH | 2 | 0.563 | 2.85 | 2 | 0.585 | 2.91 | 2 | 0.673 | 2.91 | 2 | 0.673 | 2.91 |
+| PHYS 3323 | MATH | 9 | 0.408 | 2.70 | 6 | 0.439 | 2.84 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| PHYS 4425 | CPE | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| STAT 3520 | MATH | 23 | 0.361 | 2.94 | 23 | 0.371 | 2.97 | 16 | 0.503 | 2.96 | 16 | 0.503 | 2.96 |
+| STAT 3530 | MATH | 17 | 0.574 | 3.27 | 17 | 0.589 | 3.29 | 17 | 0.651 | 3.29 | 17 | 0.651 | 3.29 |
+| STAT 3710 | STAT | 1 | 0.432 | 2.78 | 1 | 0.456 | 2.85 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| STAT 3800 | STAT | 43 | 0.485 | 3.19 | 32 | 0.488 | 3.21 | 11 | 0.604 | 3.14 | 11 | 0.604 | 3.14 |
+| STAT 4610 | MATH | 20 | 0.560 | 2.62 | 20 | 0.572 | 2.65 | 16 | 0.615 | 2.54 | 16 | 0.615 | 2.54 |
+| STAT 4620 | MATH | 10 | 0.517 | 2.80 | 9 | 0.501 | 2.82 | 6 | 0.590 | 2.69 | 6 | 0.590 | 2.69 |
+| STAT 4750 | MATH | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| STAT 4770 | MATH | 4 | 0.554 | 3.00 | 3 | 0.540 | 3.07 | 3 | 0.621 | 3.07 | 3 | 0.621 | 3.07 |
+| STAT 4790 | MATH | 5 | 0.450 | 2.68 | 5 | 0.468 | 2.73 | 2 | 0.673 | 2.58 | 2 | 0.673 | 2.58 |
+| STAT 4810 | STAT | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |
+| STAT 4820 | STAT | 0 | 0.475 | 2.72 | 0 | 0.502 | 2.79 | 0 | 0.608 | 2.80 | 0 | 0.608 | 2.80 |

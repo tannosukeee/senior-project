@@ -1,4 +1,4 @@
-Polyratings per-course aggregates (electives.json)
+Polyratings per-course aggregates (electives.json, display.json)
 
 Derived from the Polyratings data dump, https://github.com/Polyratings/polyratings-data, branch `data`,
 commit d17883428713b458a15d26a362d0f2994c12e888, file professor-dump.json. Polyratings (https://polyratings.dev) and its

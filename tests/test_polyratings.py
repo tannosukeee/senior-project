@@ -102,8 +102,8 @@ def test_fixture_counts_and_exclusions():
     assert c["CSC 1002"]["variants"]["all"]["n_reviews"] == 0                # one-to-many: not counted
     assert ex["one_to_many"]["CSC 102"]["reviews"] == 1 and ex["one_to_many_reviews"] == 1
     assert ex["one_to_many"]["CSC 102"]["in_scope_targets"] == ["CSC 1002"]
-    assert ex["merged"]["CSC 2000"] == {"CSC 201": {"reviews": 2, "source": "formerly"},
-                                        "CSC 202": {"reviews": 1, "source": "formerly"}}
+    assert ex["merged"]["CSC 2000"] == {"CSC 201": {"reviews": 2, "source": "formerly", "status": "merged"},
+                                        "CSC 202": {"reviews": 1, "source": "formerly", "status": "merged"}}
     assert ex["merged_reviews"] == 3
     assert ex["no_equivalent_in_scope_subjects"]["reviews"] == 1
     assert ex["missing_in_scope_subjects"]["reviews"] == 1
@@ -116,7 +116,7 @@ def test_fixture_counts_and_exclusions():
 def test_variants_copied_and_fractional():
     res = fixture_result()
     n = {v: res["courses"]["CSC 1001"]["variants"][v]["n_reviews"] for v in P.VARIANTS}
-    assert n == {"all": 5, "excl_copied": 3, "excl_copied_or_fractional": 2}
+    assert n == {"all": 5, "excl_copied": 3, "excl_copied_or_fractional": 2, "recent": 2}
     cp = res["summary"]["copied"]
     assert cp["by_kind"] == {"copied": 2, "fractional_not_copied": 1, "whole_not_copied": 6}
 
@@ -174,6 +174,22 @@ def keys_of(o, path=""):
             yield from keys_of(x, path)
 
 
+DISPLAY_COUNT_KEYS = {"title", "majors", "groups", "n_reviews", "n_graded", "n_rated", "n_professors", "shown"}
+DISPLAY_VALUE_KEYS = {"first_year", "last_year", "a_share", "a_share_shrunk", "mean_rating", "mean_rating_shrunk"}
+
+
+def check_display(d):
+    """Not shown: counts only. Shown: passes the rule, so never one professor's numbers alone."""
+    for c, x in d["courses"].items():
+        if x["shown"]:
+            assert set(x) == DISPLAY_COUNT_KEYS | DISPLAY_VALUE_KEYS, c
+            assert x["n_graded"] >= P.SHOW_MIN_GRADED and x["n_professors"] >= P.SHOW_MIN_PROFESSORS, c
+        else:
+            assert set(x) == DISPLAY_COUNT_KEYS, c
+    for k in keys_of(d):
+        assert k.rsplit(".", 1)[1] not in FORBIDDEN_KEYS, k
+
+
 def check_private(res, text, professors):
     for c in res["courses"].values():
         assert set(c) == ALLOWED_COURSE_KEYS
@@ -212,14 +228,16 @@ def test_fixture_deterministic_and_private():
 @needs_dump
 def test_outputs_match_fresh_run_and_are_private(monkeypatch):
     monkeypatch.chdir(ROOT)
-    first = P.build()
-    j1, j2 = P.dump_json(first), P.dump_json(P.build())
-    assert j1 == j2
+    first, second = P.build(), P.build()
+    j1, d1 = P.electives_json(first), P.display_json(first)
+    assert j1 == P.electives_json(second) and d1 == P.display_json(second)
     assert (ROOT / P.OUT_JSON).read_text(encoding="utf-8") == j1, "rerun prereq.analysis.polyratings"
+    assert (ROOT / P.OUT_DISPLAY).read_text(encoding="utf-8") == d1, "rerun prereq.analysis.polyratings"
     md = P.report_text(first)
     assert (ROOT / P.OUT_MD).read_text(encoding="utf-8") == md
     professors = json.loads((ROOT / P.DUMP).read_text(encoding="utf-8"))
-    check_private(json.loads(j1), j1 + md, professors)
+    check_private(json.loads(j1), j1 + d1 + md, professors)
+    check_display(json.loads(d1))
 
 
 # ---------------------------------------------------------------- inputs, scope, licence
@@ -382,8 +400,116 @@ def test_elective_groups_listing(monkeypatch):
     assert by_id["CS-g24"]["label"] == "Technical Electives" and by_id["CS-g24"]["where"] == "major groups"
     assert by_id["CPE-security-g5"]["where"] == "Security"
     assert all(sum(g["subjects"].values()) == g["courses"] for g in groups)
-    # the groups cover the scope exactly
-    listed = {c for m in P.MAJORS for k in [programs[m]] for g in k["groups"] + [x for c in k.get("concentrations", [])
-              for x in c["groups"]] if g.get("elective") for o in g["options"] for c in o}
-    assert listed == set(scope)
+    # the kept groups cover the scope exactly; dropped groups are the "External" ones
+    assert {c for g in groups if g["kept"] for c in g["codes"]} == set(scope)
+    dropped = [g for g in groups if not g["kept"]]
+    assert dropped and all("external" in g["label"].lower() for g in dropped)
+    assert all("external" not in g["label"].lower() for g in groups if g["kept"])
+    assert by_id["CS-g25"]["kept"] is False and by_id["CS-g24"]["kept"] is True
     assert {g["major"] for g in groups} == set(P.MAJORS)
+
+
+# ---------------------------------------------------------------- stage 1c: scope filter, corrections, display set
+
+
+def test_kept_group_drops_external_any_case():
+    assert P.kept_group({"elective": True, "label": "Technical Electives"})
+    assert not P.kept_group({"elective": True, "label": "Approved External Electives"})
+    assert not P.kept_group({"elective": True, "label": "EXTERNAL electives"})
+    assert not P.kept_group({"elective": False, "label": "Technical Electives"})
+
+
+def test_correction_formerly_over_official():
+    maps = {"official": {"CSC 323": ["CSC 3201"], "CSC 101": ["CSC 1001"], "BIO 213": []},
+            "formerly": {"CSC 323": ["CSC 3203"], "CSC 101": ["CSC 1001", "CSC 1002"], "BIO 213": ["BIO 2213"]},
+            "req-text": {}}
+    qmap, src, weak, changes = P.corrected_mapping(maps)
+    assert qmap["CSC 323"] == ["CSC 3203"] and src["CSC 323"] == "formerly"        # no shared target
+    assert qmap["BIO 213"] == ["BIO 2213"]                                         # official "no equivalent"
+    assert qmap["CSC 101"] == ["CSC 1001"] and src["CSC 101"] == "official"        # they share CSC 1001: official kept
+    assert [(c["code"], c["rule"]) for c in changes] == [("BIO 213", "formerly-over-official"),
+                                                         ("CSC 323", "formerly-over-official")]
+
+
+def test_correction_lecture_lab():
+    maps = {"official": {"CSC 202": ["CSC 2001", "CSC 2001L"], "EE 241": ["EE 2115L", "EE 2241"]},
+            "formerly": {}, "req-text": {}}
+    qmap, _, _, changes = P.corrected_mapping(maps)
+    assert qmap["CSC 202"] == ["CSC 2001"]
+    assert qmap["EE 241"] == ["EE 2115L", "EE 2241"]                               # EE 2115 not a target: lab kept
+    assert changes == [{"code": "CSC 202", "before": ["CSC 2001", "CSC 2001L"], "after": ["CSC 2001"],
+                        "rule": "lecture-lab"}]
+
+
+def test_correction_requirement_text_makes_no_merge():
+    maps = {"official": {"CHEM 124": ["CHEM 1120"], "CSC 308": ["CSC 3100"], "CSC 309": ["CSC 3100"]},
+            "formerly": {"EE 255": ["EE 3255"]},
+            "req-text": {"EE 225": ["EE 3255"], "CHEM 111": ["CHEM 1120"], "CHEM 127": ["CHEM 1120"],
+                         "GEOL 301": ["GEOL 2240"], "X 101": ["X 1000"], "X 102": ["X 1000"]}}
+    qmap, _, weak, _ = P.corrected_mapping(maps)
+    assert weak == {"EE 225", "CHEM 111", "CHEM 127", "GEOL 301", "X 101", "X 102"}
+    st = P.quarter_status(qmap, {}, weak)
+    assert st["EE 255"] == ("counted", ["EE 3255"]) and st["EE 225"][0] == "merged"
+    assert st["CHEM 124"] == ("counted", ["CHEM 1120"])
+    assert st["CHEM 111"][0] == st["CHEM 127"][0] == "merged"                       # excluded, not pooled
+    assert st["GEOL 301"] == ("counted", ["GEOL 2240"])                           # its course's only predecessor
+    assert st["CSC 308"][0] == st["CSC 309"][0] == "merged"                       # two strong codes: still a merge
+    assert st["X 101"][0] == st["X 102"][0] == "merged"                           # weak codes alone still merge
+    assert P.quarter_status(qmap, {})["EE 255"][0] == "merged"                     # without the rule
+
+
+def test_correction_report_rules_and_follow_on():
+    raw = {"CSC 321": ["CSC 3201"], "CSC 323": ["CSC 3201"], "EE 255": ["EE 3255"], "EE 225": ["EE 3255"]}
+    maps = {"official": {"CSC 321": ["CSC 3201"], "CSC 323": ["CSC 3201"]}, "formerly": {"CSC 323": ["CSC 3203"],
+            "EE 255": ["EE 3255"]}, "req-text": {"EE 225": ["EE 3255"]}}
+    qmap, _, weak, changes = P.corrected_mapping(maps)
+    assert {q: t for q, (t, _) in P.consolidate(maps).items()} == raw
+    rep = P.correction_report(raw, qmap, {}, weak, changes, {"CSC 321": 4, "CSC 323": 3, "EE 255": 52},
+                              {"CSC 3201", "CSC 3203", "EE 3255"})
+    rules = {q: r["rules"] for q, r in rep["codes"].items()}
+    assert rules == {"CSC 321": ["follows from another change"], "CSC 323": ["formerly-over-official"],
+                     "EE 255": ["requirement-text-no-merge"]}
+    assert rep["by_rule"]["requirement-text-no-merge"]["reviews_into_scope"] == 52
+    assert rep["by_rule"]["formerly-over-official"]["reviews_into_scope"] == 3
+
+
+def test_recent_set():
+    assert P.in_variant({"year": 2022, "copied": False, "fractional": False}, "recent")
+    assert not P.in_variant({"year": 2021, "copied": False, "fractional": False}, "recent")
+    assert not P.in_variant({"year": 2025, "copied": True, "fractional": False}, "recent")
+    assert not P.in_variant({"year": 2025, "copied": False, "fractional": True}, "recent")
+
+
+def test_display_report_counts_only_when_not_shown():
+    by_course = {"A 1000": [dict(rv(2024, "A", "p1"), rating=4)] * 4 + [dict(rv(2025, "B", "p2"), rating=2)],
+                 "B 1000": [dict(rv(2024, "A", "p1"), rating=4)] * 9}
+    scope = {"A 1000": ["CS"], "B 1000": ["CS"], "C 1000": ["EE"]}
+    groups = [{"major": "CS", "group": "CS-g1", "label": "Technical Electives", "where": "major groups",
+               "kept": True, "codes": ["A 1000", "B 1000"]},
+              {"major": "CS", "group": "CS-g2", "label": "External", "where": "major groups", "kept": False,
+               "codes": ["C 1000"]}]
+    d = P.display_report(by_course, scope, groups, {"a_share": 0.5, "student_rating": 3.0}, {})
+    check_display(d)
+    a, b = d["courses"]["A 1000"], d["courses"]["B 1000"]
+    assert a["shown"] and a["n_graded"] == 5 and a["n_professors"] == 2 and a["groups"] == ["CS-g1"]
+    assert a["a_share"] == 0.8 and a["a_share_shrunk"] == pytest.approx(P.shrink(4, 5, 0.5), abs=1e-4)
+    assert a["mean_rating_shrunk"] == pytest.approx(P.shrink(18, 5, 3.0), abs=1e-4)
+    assert (a["first_year"], a["last_year"]) == (2024, 2025)
+    assert not b["shown"] and "a_share" not in b and "mean_rating" not in b and b["n_professors"] == 1
+    assert d["courses"]["C 1000"]["groups"] == []
+    assert d["coverage"]["per_major"]["CS"] == {"courses": 2, "shown": 1}
+    assert d["coverage"]["per_group"] == [{"major": "CS", "group": "CS-g1", "label": "Technical Electives",
+                                           "where": "major groups", "courses": 2, "shown": 1}]
+    assert d["meta"]["C"] == 10 and d["meta"]["priors"] == {"a_share": 0.5, "student_rating": 3.0}
+
+
+def test_q2s_outputs_unchanged():
+    """The correction layer lives in polyratings.py only: q2s.json and the modules it comes from match git HEAD."""
+    import subprocess
+    for path in ["data/processed/q2s.json", "src/prereq/analysis/q2s.py", "src/prereq/graph/quarter.py",
+                 "data/processed/embed_mapping.json"]:
+        try:
+            head = subprocess.run(["git", "show", f"HEAD:{path}"], cwd=ROOT, capture_output=True, check=True).stdout
+        except (OSError, subprocess.CalledProcessError):
+            pytest.skip("not a git checkout")
+        assert (ROOT / path).read_bytes() == head, path

@@ -457,6 +457,29 @@ changed in.
   (`src/prereq/analysis/gnn.py:11`; `docs/report/changes-after-fixes.md:132`).
 - **The rule uses AUC only.** Brier score and MAE are reported outside it
   (`docs/report/changes-after-fixes.md:132`; `gnn.json`, `decision_rule`).
+- **The official CSC quarter-to-semester document is a requirement-equivalence table, not a succession list.**
+  A row such as "CSC 321 OR CSC 323 OR CSC 325 -> CSC 3201" says which old courses satisfy the new requirement,
+  not which course became which; q2s ranks this document first, and its requirement-text source pairs
+  prerequisite alternatives ("EE 225 or EE 3255"). Mapping Polyratings reviews to semester courses showed three
+  effects (counts over every review in the pinned dump; "into scope" = reviews that become counted for an
+  in-scope elective):
+  1. *Wrong or missing successor.* For 12 quarter codes the official mapping shares no target with the
+     course's own "Formerly" note: CSC 323 and CSC 325 go to CSC 3201 although CSC 3203 and CSC 3250 say
+     "Formerly CSC 323" and "Formerly CSC 325"; MATH 244 goes to MATH 1151 instead of MATH 2341; BIO 161,
+     BIO 213, BMED 213, BOT 121, MCRO 221, MATH 413, MATH 482, PHYS 142 and PHYS 143 are "no semester
+     equivalent" although a Formerly note names one. 5 reviews into scope (CSC 3203, CSC 3250).
+  2. *False merges from requirement text.* 21 quarter codes were excluded as merged only because a code that
+     appears in requirement text alone ("EE 225 or EE 3255") counted as a second predecessor (PHYS 141 alone
+     has 786 reviews). 846 reviews into scope: CHEM 124 (732, to CHEM 1120), EE 255 (52, EE 3255), IME 143
+     (39, IME 1143), STAT 302 (23, STAT 3520).
+  3. *A lecture mapped to itself and its lab.* CSC 101 -> CSC 1001, CSC 1001L and CSC 202 -> CSC 2001,
+     CSC 2001L made one-to-many cases. 102 reviews into scope (CSC 2001).
+
+  Three further codes (CSC 321, CPE 321, MATH 206) become their course's only predecessor as a result.
+  Polyratings uses a corrected mapping (`corrected_mapping` and the `weak` codes of `quarter_status` in
+  `src/prereq/analysis/polyratings.py`; every changed code is listed in `docs/analysis/polyratings.md`).
+  `q2s.json`, `q2s.py`, `quarter.py` and the embedding evaluation (`embed_mapping.json`, which scores
+  against the Formerly notes) are unchanged; `tests/test_polyratings.py` checks them against git.
 
 ## (f) Every San Luis Obispo program (planner only)
 

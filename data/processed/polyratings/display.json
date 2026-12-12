@@ -1,0 +1,5126 @@
+{
+ "courses": {
+  "ART 3332": {
+   "groups": [
+    "CS-graphics-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Three-dimensional Design and Modeling for Animation and Interactive Art"
+  },
+  "ART 4433": {
+   "groups": [
+    "CS-graphics-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "The Art of Mixed Reality"
+  },
+  "BMED 3410": {
+   "groups": [
+    "CPE-robotics-and-autonomous-systems-g4"
+   ],
+   "majors": [
+    "CPE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Biomechanics"
+  },
+  "CHEM 1120": {
+   "a_share": 0.4417,
+   "a_share_shrunk": 0.4494,
+   "first_year": 2022,
+   "groups": [
+    "EE-g33"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "EE"
+   ],
+   "mean_rating": 2.5519,
+   "mean_rating_shrunk": 2.5596,
+   "n_graded": 206,
+   "n_professors": 37,
+   "n_rated": 308,
+   "n_reviews": 308,
+   "shown": true,
+   "title": "Fundamentals of Chemical Structure and Properties"
+  },
+  "CHEM 1122": {
+   "a_share": 0.3846,
+   "a_share_shrunk": 0.41,
+   "first_year": 2022,
+   "groups": [
+    "PHYS-g14"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "PHYS"
+   ],
+   "mean_rating": 2.6239,
+   "mean_rating_shrunk": 2.6383,
+   "n_graded": 78,
+   "n_professors": 27,
+   "n_rated": 109,
+   "n_reviews": 109,
+   "shown": true,
+   "title": "Fundamentals of Chemical Reactivity"
+  },
+  "CPE 2301": {
+   "a_share": 0.8077,
+   "a_share_shrunk": 0.7521,
+   "first_year": 2023,
+   "groups": [
+    "CS-g24",
+    "CS-privacy-and-security-g3"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "CS"
+   ],
+   "mean_rating": 1.25,
+   "mean_rating_shrunk": 1.4709,
+   "n_graded": 26,
+   "n_professors": 8,
+   "n_rated": 60,
+   "n_reviews": 60,
+   "shown": true,
+   "title": "Introduction to HDL and Digital Design Laboratory"
+  },
+  "CPE 3160": {
+   "a_share": 0.625,
+   "a_share_shrunk": 0.6153,
+   "first_year": 2022,
+   "groups": [
+    "CS-g24"
+   ],
+   "last_year": 2025,
+   "majors": [
+    "CS"
+   ],
+   "mean_rating": 3.5556,
+   "mean_rating_shrunk": 3.1559,
+   "n_graded": 8,
+   "n_professors": 3,
+   "n_rated": 9,
+   "n_reviews": 9,
+   "shown": true,
+   "title": "Microcontrollers and Embedded Applications"
+  },
+  "CPE 3300": {
+   "a_share": 1.0,
+   "a_share_shrunk": 0.8131,
+   "first_year": 2023,
+   "groups": [
+    "CS-g24",
+    "CS-privacy-and-security-g3",
+    "EE-g32"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "CS",
+    "EE"
+   ],
+   "mean_rating": 3.4167,
+   "mean_rating_shrunk": 3.1346,
+   "n_graded": 11,
+   "n_professors": 3,
+   "n_rated": 12,
+   "n_reviews": 12,
+   "shown": true,
+   "title": "Computer Architecture"
+  },
+  "CPE 4140": {
+   "groups": [
+    "CPE-robotics-and-autonomous-systems-g4",
+    "CS-g24"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Robotic Systems Integration"
+  },
+  "CPE 4160": {
+   "groups": [
+    "CPE-robotics-and-autonomous-systems-g4",
+    "CS-g24"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Autonomous Mobile Robotics"
+  },
+  "CPE 4180": {
+   "groups": [
+    "CPE-robotics-and-autonomous-systems-g4",
+    "CS-g24",
+    "EE-g32"
+   ],
+   "majors": [
+    "CPE",
+    "CS",
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Microcontrollers and Embedded Applications"
+  },
+  "CPE 4190": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Applied Parallel Computing"
+  },
+  "CPE 4220": {
+   "groups": [
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Network Security"
+  },
+  "CPE 4250": {
+   "groups": [
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Wireless Security"
+  },
+  "CPE 4280": {
+   "groups": [
+    "CPE-computer-hardware-engineering-g3",
+    "CPE-robotics-and-autonomous-systems-g4",
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Introduction to Hardware Security"
+  },
+  "CPE 4300": {
+   "a_share": 0.8,
+   "a_share_shrunk": 0.7038,
+   "first_year": 2022,
+   "groups": [
+    "CS-g24",
+    "EE-g32"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "CS",
+    "EE"
+   ],
+   "mean_rating": 3.5,
+   "mean_rating_shrunk": 3.1481,
+   "n_graded": 10,
+   "n_professors": 4,
+   "n_rated": 10,
+   "n_reviews": 10,
+   "shown": true,
+   "title": "Advanced Computer Architecture"
+  },
+  "CPE 4390": {
+   "groups": [
+    "CPE-robotics-and-autonomous-systems-g4",
+    "CS-g24",
+    "EE-g32"
+   ],
+   "majors": [
+    "CPE",
+    "CS",
+    "EE"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Introduction to Real-Time Operating Systems"
+  },
+  "CPE 4400": {
+   "groups": [
+    "CPE-computer-hardware-engineering-g3"
+   ],
+   "majors": [
+    "CPE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Problems for Undergraduates"
+  },
+  "CPE 4420": {
+   "groups": [
+    "CPE-robotics-and-autonomous-systems-g4",
+    "CS-g24",
+    "EE-g32"
+   ],
+   "majors": [
+    "CPE",
+    "CS",
+    "EE"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "High-Performance Embedded Systems"
+  },
+  "CPE 4455": {
+   "groups": [
+    "CPE-computer-hardware-engineering-g3",
+    "CPE-robotics-and-autonomous-systems-g4",
+    "CS-g24",
+    "EE-g32"
+   ],
+   "majors": [
+    "CPE",
+    "CS",
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Design of Fault-Tolerant Systems"
+  },
+  "CPE 4464": {
+   "groups": [
+    "CS-g24",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Introduction to Computer Networks"
+  },
+  "CPE 4465": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Computer Networks"
+  },
+  "CPE 4470": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Topics"
+  },
+  "CPE 4471": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Laboratory"
+  },
+  "CPE 4472": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Activity"
+  },
+  "CPE 4491": {
+   "groups": [
+    "CPE-computer-hardware-engineering-g3",
+    "CPE-robotics-and-autonomous-systems-g4",
+    "CS-g24"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Seminar in Computer Engineering"
+  },
+  "CPE 4492": {
+   "groups": [
+    "CPE-computer-hardware-engineering-g3",
+    "CPE-robotics-and-autonomous-systems-g4",
+    "CS-g24"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Research Experience in Computer Engineering"
+  },
+  "CPE 4493": {
+   "groups": [
+    "CPE-computer-hardware-engineering-g3",
+    "CPE-robotics-and-autonomous-systems-g4",
+    "CS-g24"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Projects in Computer Engineering"
+  },
+  "CPE 4495": {
+   "groups": [
+    "CPE-security-g5"
+   ],
+   "majors": [
+    "CPE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Cooperative Education Experience"
+  },
+  "CPE 4650": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Scalable Server Implementation and Testing"
+  },
+  "CPE 5300": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Computer Microarchitecture"
+  },
+  "CPE 5350": {
+   "groups": [
+    "EE-g32"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Digital Systems Design"
+  },
+  "CPE 5420": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Advanced High-Performance Embedded Systems"
+  },
+  "CPE 5564": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Research Topics in Computer Networks"
+  },
+  "CPE 5660": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Computer Systems"
+  },
+  "CSC 2001": {
+   "a_share": 0.6962,
+   "a_share_shrunk": 0.6862,
+   "first_year": 2022,
+   "groups": [
+    "EE-g33",
+    "STAT-g14"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "EE",
+    "STAT"
+   ],
+   "mean_rating": 2.8919,
+   "mean_rating_shrunk": 2.884,
+   "n_graded": 79,
+   "n_professors": 14,
+   "n_rated": 111,
+   "n_reviews": 111,
+   "shown": true,
+   "title": "Data Structures"
+  },
+  "CSC 2001L": {
+   "groups": [
+    "EE-g33",
+    "STAT-g14"
+   ],
+   "majors": [
+    "EE",
+    "STAT"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Data Structures Laboratory"
+  },
+  "CSC 2600": {
+   "groups": [
+    "PHYS-g14"
+   ],
+   "majors": [
+    "PHYS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Computing with Data"
+  },
+  "CSC 3001": {
+   "groups": [
+    "CPE-security-g5"
+   ],
+   "majors": [
+    "CPE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Modern Application Development"
+  },
+  "CSC 3100": {
+   "groups": [
+    "CPE-security-g5"
+   ],
+   "majors": [
+    "CPE"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Software Engineering"
+  },
+  "CSC 3113": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 2,
+   "n_reviews": 2,
+   "shown": false,
+   "title": "Teaching Computing"
+  },
+  "CSC 3203": {
+   "groups": [
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Cryptography Engineering and Applications"
+  },
+  "CSC 3250": {
+   "groups": [
+    "CPE-security-g5",
+    "CS-g24"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Introduction to Privacy: Policy and Technology"
+  },
+  "CSC 3445": {
+   "a_share": 0.4,
+   "a_share_shrunk": 0.5038,
+   "first_year": 2024,
+   "groups": [
+    "CS-g24"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "CS"
+   ],
+   "mean_rating": 3.2308,
+   "mean_rating_shrunk": 3.0418,
+   "n_graded": 10,
+   "n_professors": 4,
+   "n_rated": 13,
+   "n_reviews": 13,
+   "shown": true,
+   "title": "Theory of Computation"
+  },
+  "CSC 3449": {
+   "a_share": 0.6829,
+   "a_share_shrunk": 0.6682,
+   "first_year": 2022,
+   "groups": [
+    "MATH-g17",
+    "STAT-g14"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "MATH",
+    "STAT"
+   ],
+   "mean_rating": 2.9833,
+   "mean_rating_shrunk": 2.9566,
+   "n_graded": 41,
+   "n_professors": 6,
+   "n_rated": 60,
+   "n_reviews": 60,
+   "shown": true,
+   "title": "Algorithms and Complexity"
+  },
+  "CSC 3660": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 2,
+   "n_professors": 1,
+   "n_rated": 2,
+   "n_reviews": 2,
+   "shown": false,
+   "title": "Introduction to Databases"
+  },
+  "CSC 3662": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Introduction to Non-Relational Database Systems"
+  },
+  "CSC 3665": {
+   "a_share": 0.5789,
+   "a_share_shrunk": 0.5888,
+   "first_year": 2022,
+   "groups": [
+    "CS-g24",
+    "MATH-g17",
+    "STAT-g14"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "CS",
+    "MATH",
+    "STAT"
+   ],
+   "mean_rating": 3.5,
+   "mean_rating_shrunk": 3.2801,
+   "n_graded": 19,
+   "n_professors": 6,
+   "n_rated": 22,
+   "n_reviews": 22,
+   "shown": true,
+   "title": "Introduction to Database Management Systems"
+  },
+  "CSC 3710": {
+   "groups": [
+    "CS-g24",
+    "CS-graphics-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 2,
+   "n_professors": 2,
+   "n_rated": 3,
+   "n_reviews": 3,
+   "shown": false,
+   "title": "Game Design and Development"
+  },
+  "CSC 3760": {
+   "groups": [
+    "CS-g24",
+    "CS-game-development-g4",
+    "CS-graphics-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 2,
+   "n_professors": 1,
+   "n_rated": 2,
+   "n_reviews": 2,
+   "shown": false,
+   "title": "Introduction to Mixed Reality"
+  },
+  "CSC 3780": {
+   "groups": [
+    "CS-g24",
+    "CS-graphics-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 8,
+   "n_professors": 1,
+   "n_rated": 10,
+   "n_reviews": 10,
+   "shown": false,
+   "title": "Game Engineering and Critical Analysis"
+  },
+  "CSC 4036": {
+   "groups": [
+    "CS-g24",
+    "CS-game-development-g4"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Mobile Application Development"
+  },
+  "CSC 4037": {
+   "groups": [
+    "CS-g24",
+    "CS-game-development-g4"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 2,
+   "n_reviews": 2,
+   "shown": false,
+   "title": "Web Development"
+  },
+  "CSC 4091": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Seminars in Computer Science"
+  },
+  "CSC 4092": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Research Experience in Computer Science"
+  },
+  "CSC 4093": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Projects in Computer Science"
+  },
+  "CSC 4100": {
+   "groups": [
+    "CS-g24",
+    "SE-g13"
+   ],
+   "majors": [
+    "CS",
+    "SE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Software Evaluation"
+  },
+  "CSC 4160": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Software Engineering Capstone I"
+  },
+  "CSC 4161": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Senior Project - Software Engineering Capstone II"
+  },
+  "CSC 4170": {
+   "groups": [
+    "CS-g24",
+    "SE-g13"
+   ],
+   "majors": [
+    "CS",
+    "SE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Topics in Software Engineering"
+  },
+  "CSC 4184": {
+   "a_share": 1.0,
+   "a_share_shrunk": 0.7548,
+   "first_year": 2023,
+   "groups": [
+    "CS-g24",
+    "CS-game-development-g4",
+    "SE-g13"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "CS",
+    "SE"
+   ],
+   "mean_rating": 3.2857,
+   "mean_rating_shrunk": 2.9978,
+   "n_graded": 6,
+   "n_professors": 3,
+   "n_rated": 7,
+   "n_reviews": 7,
+   "shown": true,
+   "title": "User-Centered UI/UX Design"
+  },
+  "CSC 4186": {
+   "groups": [
+    "CS-g24",
+    "CS-game-development-g4",
+    "SE-g13"
+   ],
+   "majors": [
+    "CS",
+    "SE"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 7,
+   "n_reviews": 7,
+   "shown": false,
+   "title": "Human-Computer Interaction"
+  },
+  "CSC 4191": {
+   "groups": [
+    "CS-g24",
+    "SE-g13"
+   ],
+   "majors": [
+    "CS",
+    "SE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Seminars in Software Engineering"
+  },
+  "CSC 4192": {
+   "groups": [
+    "CS-g24",
+    "SE-g13"
+   ],
+   "majors": [
+    "CS",
+    "SE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Research Experience in Software Engineering"
+  },
+  "CSC 4193": {
+   "groups": [
+    "CS-g24",
+    "SE-g13"
+   ],
+   "majors": [
+    "CS",
+    "SE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Projects in Software Engineering"
+  },
+  "CSC 4210": {
+   "groups": [
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-privacy-and-security-g3",
+    "SE-g13"
+   ],
+   "majors": [
+    "CPE",
+    "CS",
+    "SE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Software Security"
+  },
+  "CSC 4212": {
+   "groups": [
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Malware Design and Analysis"
+  },
+  "CSC 4214": {
+   "groups": [
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Binary Exploitation: Tools and Techniques"
+  },
+  "CSC 4230": {
+   "groups": [
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Web and Cloud Security"
+  },
+  "CSC 4260": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Interdisciplinary Privacy and Security Capstone I"
+  },
+  "CSC 4261": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Senior Project - Privacy and Security Capstone II"
+  },
+  "CSC 4270": {
+   "groups": [
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Topics in Computer Security"
+  },
+  "CSC 4291": {
+   "groups": [
+    "CPE-robotics-and-autonomous-systems-g4",
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Seminars in Privacy and Security"
+  },
+  "CSC 4292": {
+   "groups": [
+    "CPE-robotics-and-autonomous-systems-g4",
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Research Experience in Privacy and Security"
+  },
+  "CSC 4293": {
+   "groups": [
+    "CPE-robotics-and-autonomous-systems-g4",
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Projects in Privacy and Security"
+  },
+  "CSC 4310": {
+   "groups": [
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Compiler Construction"
+  },
+  "CSC 4400": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Problems"
+  },
+  "CSC 4448": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 2,
+   "n_reviews": 2,
+   "shown": false,
+   "title": "Bioinformatics Algorithms"
+  },
+  "CSC 4470": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 3,
+   "n_professors": 1,
+   "n_rated": 3,
+   "n_reviews": 3,
+   "shown": false,
+   "title": "Special Advanced Topics"
+  },
+  "CSC 4471": {
+   "groups": [
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-game-development-g4",
+    "CS-graphics-g2",
+    "CS-graphics-g3",
+    "CS-privacy-and-security-g3",
+    "SE-g13"
+   ],
+   "majors": [
+    "CPE",
+    "CS",
+    "SE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Laboratory"
+  },
+  "CSC 4472": {
+   "groups": [
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-game-development-g4",
+    "CS-graphics-g2",
+    "CS-graphics-g3",
+    "CS-privacy-and-security-g3",
+    "SE-g13"
+   ],
+   "majors": [
+    "CPE",
+    "CS",
+    "SE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Activity"
+  },
+  "CSC 4495": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Cooperative Education Experience"
+  },
+  "CSC 4554": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Implementation of Operating Systems"
+  },
+  "CSC 4570": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Topics in Computer Systems"
+  },
+  "CSC 4610": {
+   "groups": [
+    "CS-artificial-intelligence-and-machine-learning-g4",
+    "CS-g24",
+    "STAT-g14"
+   ],
+   "majors": [
+    "CS",
+    "STAT"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Fundamentals of Machine Learning"
+  },
+  "CSC 4620": {
+   "groups": [
+    "CS-artificial-intelligence-and-machine-learning-g4",
+    "CS-g24",
+    "STAT-g14"
+   ],
+   "majors": [
+    "CS",
+    "STAT"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Foundations and Applications of Deep Learning"
+  },
+  "CSC 4665": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Database Management Systems Organization"
+  },
+  "CSC 4667": {
+   "groups": [
+    "CS-artificial-intelligence-and-machine-learning-g4",
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Deep Learning"
+  },
+  "CSC 4669": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Distributed Systems"
+  },
+  "CSC 4691": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Seminars in Data Engineering"
+  },
+  "CSC 4692": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Research Experience in Data Engineering"
+  },
+  "CSC 4693": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Projects in Data Engineering"
+  },
+  "CSC 4710": {
+   "groups": [
+    "CS-g24",
+    "CS-game-development-g4"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Introduction to Computer Graphics"
+  },
+  "CSC 4730": {
+   "groups": [
+    "CS-g24",
+    "CS-game-development-g4",
+    "CS-graphics-g2",
+    "CS-graphics-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Rendering Techniques"
+  },
+  "CSC 4740": {
+   "groups": [
+    "CS-g24",
+    "CS-game-development-g4",
+    "CS-graphics-g2",
+    "CS-graphics-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Computer Animation"
+  },
+  "CSC 4760": {
+   "groups": [
+    "CS-g24",
+    "CS-game-development-g4",
+    "CS-graphics-g2",
+    "CS-graphics-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Real-Time 3D Computer Graphics Software"
+  },
+  "CSC 4770": {
+   "groups": [
+    "CS-g24",
+    "CS-game-development-g4",
+    "CS-graphics-g2",
+    "CS-graphics-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Topics in Computer Graphics"
+  },
+  "CSC 4791": {
+   "groups": [
+    "CS-g24",
+    "CS-game-development-g4",
+    "CS-graphics-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Seminars in Graphics"
+  },
+  "CSC 4792": {
+   "groups": [
+    "CS-g24",
+    "CS-game-development-g4",
+    "CS-graphics-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Research Experience in Graphics"
+  },
+  "CSC 4793": {
+   "groups": [
+    "CS-g24",
+    "CS-game-development-g4",
+    "CS-graphics-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Projects in Graphics"
+  },
+  "CSC 4820": {
+   "groups": [
+    "CS-artificial-intelligence-and-machine-learning-g4",
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 3,
+   "n_reviews": 3,
+   "shown": false,
+   "title": "Natural Language Processing"
+  },
+  "CSC 4880": {
+   "a_share": 0.8889,
+   "a_share_shrunk": 0.7408,
+   "first_year": 2024,
+   "groups": [
+    "CS-artificial-intelligence-and-machine-learning-g4",
+    "CS-g24",
+    "CS-game-development-g4"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "CS"
+   ],
+   "mean_rating": 1.4118,
+   "mean_rating_shrunk": 1.9245,
+   "n_graded": 9,
+   "n_professors": 4,
+   "n_rated": 17,
+   "n_reviews": 17,
+   "shown": true,
+   "title": "Artificial Intelligence"
+  },
+  "CSC 4881": {
+   "groups": [
+    "CS-artificial-intelligence-and-machine-learning-g4",
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Semantic Computing"
+  },
+  "CSC 4888": {
+   "groups": [
+    "CPE-robotics-and-autonomous-systems-g4",
+    "CS-artificial-intelligence-and-machine-learning-g4",
+    "CS-g24"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Computer Vision"
+  },
+  "CSC 4891": {
+   "groups": [
+    "CS-artificial-intelligence-and-machine-learning-g4",
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Seminars in Artificial Intelligence and Machine Learning"
+  },
+  "CSC 4892": {
+   "groups": [
+    "CS-artificial-intelligence-and-machine-learning-g4",
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Research Experience in Artificial Intelligence and Machine Learning"
+  },
+  "CSC 4893": {
+   "groups": [
+    "CS-artificial-intelligence-and-machine-learning-g4",
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Projects in Artificial Intelligence and Machine Learning"
+  },
+  "CSC 4991": {
+   "groups": [
+    "CS-g24",
+    "CS-game-development-g4",
+    "CS-graphics-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Seminars in Game Development"
+  },
+  "CSC 4992": {
+   "groups": [
+    "CS-g24",
+    "CS-game-development-g4",
+    "CS-graphics-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Research Experience in Game Development"
+  },
+  "CSC 4993": {
+   "groups": [
+    "CS-g24",
+    "CS-game-development-g4",
+    "CS-graphics-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Projects in Game Development"
+  },
+  "CSC 5100": {
+   "groups": [
+    "CS-g24",
+    "SE-g13"
+   ],
+   "majors": [
+    "CS",
+    "SE"
+   ],
+   "n_graded": 3,
+   "n_professors": 2,
+   "n_rated": 4,
+   "n_reviews": 4,
+   "shown": false,
+   "title": "Modern Software Engineering"
+  },
+  "CSC 5113": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Computing Education Research and Practice"
+  },
+  "CSC 5170": {
+   "groups": [
+    "CS-g24",
+    "SE-g13"
+   ],
+   "majors": [
+    "CS",
+    "SE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Topics in Software Engineering"
+  },
+  "CSC 5201": {
+   "groups": [
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Computer Security and Privacy"
+  },
+  "CSC 5210": {
+   "groups": [
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Software Security"
+  },
+  "CSC 5220": {
+   "groups": [
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Network Security and Privacy"
+  },
+  "CSC 5270": {
+   "groups": [
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Topics in Computer Security"
+  },
+  "CSC 5281": {
+   "groups": [
+    "CS-g24",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "System Security"
+  },
+  "CSC 5370": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Topics in Programming Languages"
+  },
+  "CSC 5445": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Theory of Decidability and Reducibility"
+  },
+  "CSC 5447": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Algorithmic Graph Theory"
+  },
+  "CSC 5449": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 2,
+   "n_reviews": 2,
+   "shown": false,
+   "title": "Advanced Algorithm Design and Analysis"
+  },
+  "CSC 5550": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Research in Operating Systems"
+  },
+  "CSC 5570": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Topics"
+  },
+  "CSC 5571": {
+   "groups": [
+    "CPE-security-g5",
+    "CS-artificial-intelligence-and-machine-learning-g4",
+    "CS-g24",
+    "CS-game-development-g4",
+    "CS-graphics-g3",
+    "CS-privacy-and-security-g3",
+    "SE-g13"
+   ],
+   "majors": [
+    "CPE",
+    "CS",
+    "SE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Laboratory"
+  },
+  "CSC 5572": {
+   "groups": [
+    "CPE-security-g5",
+    "CS-artificial-intelligence-and-machine-learning-g4",
+    "CS-g24",
+    "CS-game-development-g4",
+    "CS-graphics-g3",
+    "CS-privacy-and-security-g3",
+    "SE-g13"
+   ],
+   "majors": [
+    "CPE",
+    "CS",
+    "SE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Activity"
+  },
+  "CSC 5660": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Database Management Systems"
+  },
+  "CSC 5666": {
+   "groups": [
+    "CS-artificial-intelligence-and-machine-learning-g4",
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Machine Learning"
+  },
+  "CSC 5669": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Distributed Computing"
+  },
+  "CSC 5670": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Topics in Computer Systems"
+  },
+  "CSC 5710": {
+   "groups": [
+    "CS-g24",
+    "CS-game-development-g4",
+    "CS-graphics-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Computer Graphics"
+  },
+  "CSC 5740": {
+   "groups": [
+    "CS-g24",
+    "CS-game-development-g4",
+    "CS-graphics-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Compute Shaders in Computer Graphics"
+  },
+  "CSC 5770": {
+   "groups": [
+    "CS-g24",
+    "CS-game-development-g4",
+    "CS-graphics-g3"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Topics in Computer Graphics"
+  },
+  "CSC 5820": {
+   "groups": [
+    "CS-artificial-intelligence-and-machine-learning-g4",
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Computational Linguistics"
+  },
+  "CSC 5870": {
+   "groups": [
+    "CS-artificial-intelligence-and-machine-learning-g4",
+    "CS-g24",
+    "CS-game-development-g4"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Topics in Artificial Intelligence"
+  },
+  "CSC 5880": {
+   "groups": [
+    "CS-artificial-intelligence-and-machine-learning-g4",
+    "CS-g24",
+    "CS-game-development-g4"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 2,
+   "n_professors": 2,
+   "n_rated": 2,
+   "n_reviews": 2,
+   "shown": false,
+   "title": "Artificial Intelligence"
+  },
+  "CSC 5887": {
+   "groups": [
+    "CS-artificial-intelligence-and-machine-learning-g4",
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Deep Learning"
+  },
+  "DATA 3301": {
+   "a_share": 0.75,
+   "a_share_shrunk": 0.7025,
+   "first_year": 2023,
+   "groups": [
+    "CS-g24",
+    "STAT-g14"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "CS",
+    "STAT"
+   ],
+   "mean_rating": 3.3333,
+   "mean_rating_shrunk": 3.1754,
+   "n_graded": 20,
+   "n_professors": 7,
+   "n_rated": 24,
+   "n_reviews": 24,
+   "shown": true,
+   "title": "Introduction to Data Science"
+  },
+  "DATA 3302": {
+   "groups": [
+    "CS-g24",
+    "STAT-g14"
+   ],
+   "majors": [
+    "CS",
+    "STAT"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Data Visualization"
+  },
+  "DATA 4401": {
+   "groups": [
+    "CS-g24",
+    "STAT-g14"
+   ],
+   "majors": [
+    "CS",
+    "STAT"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Data Science Process and Ethics"
+  },
+  "DATA 4632": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Graph Mining"
+  },
+  "DATA 4720": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Data Science Seminar"
+  },
+  "ECON 3030": {
+   "a_share": 0.7059,
+   "a_share_shrunk": 0.6695,
+   "first_year": 2023,
+   "groups": [
+    "MATH-g17"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "MATH"
+   ],
+   "mean_rating": 2.5789,
+   "mean_rating_shrunk": 2.6539,
+   "n_graded": 17,
+   "n_professors": 4,
+   "n_rated": 19,
+   "n_reviews": 19,
+   "shown": true,
+   "title": "Intermediate Microeconomics"
+  },
+  "ECON 4010": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 4,
+   "n_professors": 1,
+   "n_rated": 4,
+   "n_reviews": 4,
+   "shown": false,
+   "title": "Mathematical Economics"
+  },
+  "ECON 4012": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Probability Models for Economic Decisions"
+  },
+  "EE 2212": {
+   "a_share": 0.6667,
+   "a_share_shrunk": 0.643,
+   "first_year": 2023,
+   "groups": [
+    "CPE-computer-hardware-engineering-g3"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "CPE"
+   ],
+   "mean_rating": 3.1111,
+   "mean_rating_shrunk": 2.9986,
+   "n_graded": 15,
+   "n_professors": 5,
+   "n_rated": 18,
+   "n_reviews": 18,
+   "shown": true,
+   "title": "Electric Circuit Analysis II"
+  },
+  "EE 2261": {
+   "groups": [
+    "EE-g33"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Introduction to C Programming with a Hardware Emphasis"
+  },
+  "EE 2262": {
+   "groups": [
+    "EE-g33"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Object-Oriented Programming with a Hardware Emphasis"
+  },
+  "EE 2328": {
+   "groups": [
+    "CPE-computer-hardware-engineering-g3"
+   ],
+   "majors": [
+    "CPE"
+   ],
+   "n_graded": 2,
+   "n_professors": 1,
+   "n_rated": 11,
+   "n_reviews": 11,
+   "shown": false,
+   "title": "Signals and Systems"
+  },
+  "EE 3255": {
+   "a_share": 0.9,
+   "a_share_shrunk": 0.7538,
+   "first_year": 2022,
+   "groups": [
+    "ME-energy-resources-g5"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "ME"
+   ],
+   "mean_rating": 2.7333,
+   "mean_rating_shrunk": 2.7585,
+   "n_graded": 10,
+   "n_professors": 5,
+   "n_rated": 15,
+   "n_reviews": 15,
+   "shown": true,
+   "title": "Electric Machines and Power Systems"
+  },
+  "EE 3255L": {
+   "a_share": 1.0,
+   "a_share_shrunk": 0.7935,
+   "first_year": 2025,
+   "groups": [
+    "ME-energy-resources-g5"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "ME"
+   ],
+   "mean_rating": 3.2727,
+   "mean_rating_shrunk": 3.0458,
+   "n_graded": 9,
+   "n_professors": 3,
+   "n_rated": 11,
+   "n_reviews": 11,
+   "shown": true,
+   "title": "Electric Machines and Power Systems Laboratory"
+  },
+  "EE 3302": {
+   "a_share": 0.6,
+   "a_share_shrunk": 0.603,
+   "first_year": 2022,
+   "groups": [
+    "CPE-computer-hardware-engineering-g3",
+    "CPE-robotics-and-autonomous-systems-g4"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "CPE"
+   ],
+   "mean_rating": 3.7895,
+   "mean_rating_shrunk": 3.447,
+   "n_graded": 15,
+   "n_professors": 3,
+   "n_rated": 19,
+   "n_reviews": 19,
+   "shown": true,
+   "title": "Classical Control Systems"
+  },
+  "EE 3302L": {
+   "a_share": 0.6,
+   "a_share_shrunk": 0.6051,
+   "first_year": 2024,
+   "groups": [
+    "CPE-computer-hardware-engineering-g3",
+    "CPE-robotics-and-autonomous-systems-g4"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "CPE"
+   ],
+   "mean_rating": 3.8,
+   "mean_rating_shrunk": 3.1308,
+   "n_graded": 5,
+   "n_professors": 2,
+   "n_rated": 5,
+   "n_reviews": 5,
+   "shown": true,
+   "title": "Classical Control Systems Laboratory"
+  },
+  "EE 3308": {
+   "groups": [
+    "CPE-computer-hardware-engineering-g3"
+   ],
+   "majors": [
+    "CPE"
+   ],
+   "n_graded": 2,
+   "n_professors": 1,
+   "n_rated": 6,
+   "n_reviews": 6,
+   "shown": false,
+   "title": "Electronics II"
+  },
+  "EE 3308L": {
+   "groups": [
+    "CPE-computer-hardware-engineering-g3"
+   ],
+   "majors": [
+    "CPE"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 3,
+   "n_reviews": 3,
+   "shown": false,
+   "title": "Electronics Laboratory II"
+  },
+  "EE 3335": {
+   "a_share": 0.4815,
+   "a_share_shrunk": 0.5156,
+   "first_year": 2022,
+   "groups": [
+    "CPE-computer-hardware-engineering-g3"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "CPE"
+   ],
+   "mean_rating": 2.8049,
+   "mean_rating_shrunk": 2.8032,
+   "n_graded": 27,
+   "n_professors": 6,
+   "n_rated": 41,
+   "n_reviews": 41,
+   "shown": true,
+   "title": "Electromagnetic Fields and Transmission"
+  },
+  "EE 3335L": {
+   "a_share": 0.8571,
+   "a_share_shrunk": 0.7104,
+   "first_year": 2022,
+   "groups": [
+    "CPE-computer-hardware-engineering-g3"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "CPE"
+   ],
+   "mean_rating": 2.75,
+   "mean_rating_shrunk": 2.771,
+   "n_graded": 7,
+   "n_professors": 3,
+   "n_rated": 12,
+   "n_reviews": 12,
+   "shown": true,
+   "title": "Electromagnetic Fields and Transmission Laboratory"
+  },
+  "EE 4406": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Power System Analysis I"
+  },
+  "EE 4407": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 2,
+   "n_professors": 1,
+   "n_rated": 3,
+   "n_reviews": 3,
+   "shown": false,
+   "title": "Power System Analysis II"
+  },
+  "EE 4410": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Fundamentals of Power Electronics"
+  },
+  "EE 4412": {
+   "groups": [
+    "CPE-computer-hardware-engineering-g3",
+    "EE-g31"
+   ],
+   "majors": [
+    "CPE",
+    "EE"
+   ],
+   "n_graded": 2,
+   "n_professors": 1,
+   "n_rated": 2,
+   "n_reviews": 2,
+   "shown": false,
+   "title": "Advanced Analog and Mixed-Signal Electronics"
+  },
+  "EE 4416": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Digital Communication Systems"
+  },
+  "EE 4417": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Electric Machines"
+  },
+  "EE 4418": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Photonic Component and System Engineering"
+  },
+  "EE 4418L": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Photonic Engineering Laboratory"
+  },
+  "EE 4419": {
+   "groups": [
+    "CPE-robotics-and-autonomous-systems-g4",
+    "EE-g31"
+   ],
+   "majors": [
+    "CPE",
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Digital Signal Processing"
+  },
+  "EE 4420": {
+   "groups": [
+    "EE-g31",
+    "ME-energy-resources-g5"
+   ],
+   "majors": [
+    "EE",
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Sustainable Energy Generation"
+  },
+  "EE 4422": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Polymer Electronics Laboratory"
+  },
+  "EE 4425": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Signal Integrity Electronics and Test Automation"
+  },
+  "EE 4425L": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Signal Integrity Electronics and Test Automation Laboratory"
+  },
+  "EE 4431": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Computer-Aided Design of VLSI Devices"
+  },
+  "EE 4433": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Magnetic Apparatus Design"
+  },
+  "EE 4434": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Transportation Electrification and Energy Storage Systems"
+  },
+  "EE 4435": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Industrial Power Control and Automation"
+  },
+  "EE 4440": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Wireless Communications"
+  },
+  "EE 4440L": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Wireless Communications Laboratory"
+  },
+  "EE 4450": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Solar Photovoltaic System Engineering I"
+  },
+  "EE 4452": {
+   "groups": [
+    "CPE-computer-hardware-engineering-g3",
+    "EE-g31"
+   ],
+   "majors": [
+    "CPE",
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Analog and Mixed-Signal Electronics Laboratory"
+  },
+  "EE 4456": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Modern Communication Systems Laboratory"
+  },
+  "EE 4470": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Special Advanced Topics"
+  },
+  "EE 4471": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Laboratory"
+  },
+  "EE 4528": {
+   "groups": [
+    "CPE-computer-hardware-engineering-g3",
+    "CPE-robotics-and-autonomous-systems-g4",
+    "EE-g31"
+   ],
+   "majors": [
+    "CPE",
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Digital Image Processing"
+  },
+  "EE 5344": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Phased Array Antennas"
+  },
+  "EE 5424": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Principles of Remote Sensing and Radar"
+  },
+  "EE 5428": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Computer Vision"
+  },
+  "EE 5500": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Individual Study"
+  },
+  "EE 5502": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 2,
+   "n_reviews": 2,
+   "shown": false,
+   "title": "Microwave and Millimeter Wave Device and System Electronics"
+  },
+  "EE 5504": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 2,
+   "n_professors": 2,
+   "n_rated": 3,
+   "n_reviews": 3,
+   "shown": false,
+   "title": "Software Defined Radio"
+  },
+  "EE 5509": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Computational Intelligence"
+  },
+  "EE 5510": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Power Electronics"
+  },
+  "EE 5511": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 2,
+   "n_professors": 2,
+   "n_rated": 2,
+   "n_reviews": 2,
+   "shown": false,
+   "title": "Advanced Electric Machines and Design"
+  },
+  "EE 5512": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Control Techniques in Modern Power Systems"
+  },
+  "EE 5513": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Modern Control Systems"
+  },
+  "EE 5514": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Modern Control Systems"
+  },
+  "EE 5515": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Digital Signal Processing"
+  },
+  "EE 5517": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Data Analytics for Cyber-Physical Systems"
+  },
+  "EE 5518": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Power System Protection"
+  },
+  "EE 5519": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Electric Power Distribution and Microgrids"
+  },
+  "EE 5520": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 2,
+   "n_reviews": 2,
+   "shown": false,
+   "title": "Advanced Solar-Photovoltaic Systems Design"
+  },
+  "EE 5524": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Solid State Electronics"
+  },
+  "EE 5525": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Stochastic Processes"
+  },
+  "EE 5526": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Digital Communications"
+  },
+  "EE 5530": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Photonic Systems"
+  },
+  "EE 5531": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced VLSI Design and Validation"
+  },
+  "EE 5532": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "VLSI Test Laboratory"
+  },
+  "EE 5533": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 2,
+   "n_professors": 1,
+   "n_rated": 2,
+   "n_reviews": 2,
+   "shown": false,
+   "title": "Antennas"
+  },
+  "EE 5535": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Utility Applications of Power Electronics and Power Quality"
+  },
+  "EE 5541": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Advanced Microwave and Millimeter-Wave Laboratory"
+  },
+  "EE 5544": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Solid-state Electronics Laboratory"
+  },
+  "EE 5563": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 2,
+   "n_professors": 1,
+   "n_rated": 2,
+   "n_reviews": 2,
+   "shown": false,
+   "title": "Graduate Seminar"
+  },
+  "EE 5570": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Topics"
+  },
+  "EE 5571": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Special Advanced Laboratory"
+  },
+  "EE 5594": {
+   "groups": [
+    "EE-g31"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Professional Engineer Examination"
+  },
+  "ENGR 2211": {
+   "a_share": 0.6,
+   "a_share_shrunk": 0.6051,
+   "first_year": 2026,
+   "groups": [
+    "MATH-g17"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "MATH"
+   ],
+   "mean_rating": 2.3571,
+   "mean_rating_shrunk": 2.5401,
+   "n_graded": 5,
+   "n_professors": 2,
+   "n_rated": 14,
+   "n_reviews": 14,
+   "shown": true,
+   "title": "Introduction to Mechanics"
+  },
+  "ENGR 2995": {
+   "groups": [
+    "CPE-computer-hardware-engineering-g3",
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-graphics-g3",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Vertically Integrated Project Experience I"
+  },
+  "ENGR 4460": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Interdisciplinary Senior Project I"
+  },
+  "ENGR 4461": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Interdisciplinary Senior Project II"
+  },
+  "ENGR 4463": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Interdisciplinary Entrepreneurial Senior Project I"
+  },
+  "ENGR 4464": {
+   "groups": [
+    "CS-g24"
+   ],
+   "majors": [
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Interdisciplinary Entrepreneurial Senior Project II"
+  },
+  "ENGR 4995": {
+   "groups": [
+    "CPE-computer-hardware-engineering-g3",
+    "CPE-security-g5",
+    "CS-g24",
+    "CS-graphics-g3",
+    "CS-privacy-and-security-g3"
+   ],
+   "majors": [
+    "CPE",
+    "CS"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Vertically Integrated Project Experience II"
+  },
+  "ENGR 5995": {
+   "groups": [
+    "CPE-computer-hardware-engineering-g3",
+    "CPE-security-g5"
+   ],
+   "majors": [
+    "CPE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Vertically Integrated Project Experience III"
+  },
+  "IME 1140": {
+   "a_share": 0.7083,
+   "a_share_shrunk": 0.6787,
+   "first_year": 2023,
+   "groups": [
+    "EE-g33"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "EE"
+   ],
+   "mean_rating": 3.5,
+   "mean_rating_shrunk": 3.3148,
+   "n_graded": 24,
+   "n_professors": 6,
+   "n_rated": 28,
+   "n_reviews": 28,
+   "shown": true,
+   "title": "Technical Graphics Communication for Design and Manufacturing"
+  },
+  "IME 1143": {
+   "a_share": 1.0,
+   "a_share_shrunk": 0.7384,
+   "first_year": 2025,
+   "groups": [
+    "EE-g33"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "EE"
+   ],
+   "mean_rating": 3.4444,
+   "mean_rating_shrunk": 3.1033,
+   "n_graded": 5,
+   "n_professors": 3,
+   "n_rated": 9,
+   "n_reviews": 9,
+   "shown": true,
+   "title": "Introduction to Design and Manufacturing"
+  },
+  "IME 1156": {
+   "groups": [
+    "CPE-computer-hardware-engineering-g3"
+   ],
+   "majors": [
+    "CPE"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Introduction to Modern Electronics Manufacturing"
+  },
+  "IME 3331": {
+   "groups": [
+    "ME-manufacturing-g6"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Intermediate Metal Casting"
+  },
+  "IME 3336": {
+   "groups": [
+    "ME-manufacturing-g6"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Computer Aided Manufacturing"
+  },
+  "IME 3356": {
+   "groups": [
+    "ME-manufacturing-g6"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Manufacturing and Process Automation"
+  },
+  "IME 4418": {
+   "groups": [
+    "ME-manufacturing-g6"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Product and Process Development"
+  },
+  "IME 4428": {
+   "groups": [
+    "ME-manufacturing-g6"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Engineering Metrology"
+  },
+  "IME 4432": {
+   "groups": [
+    "ME-manufacturing-g6"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Additive Manufacturing"
+  },
+  "IME 4435": {
+   "groups": [
+    "ME-manufacturing-g6"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Reliability for Design and Testing"
+  },
+  "IME 4450": {
+   "groups": [
+    "ME-manufacturing-g6"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Computer-Aided Manufacturing and Process Analysis"
+  },
+  "IME 4456": {
+   "groups": [
+    "CPE-robotics-and-autonomous-systems-g4"
+   ],
+   "majors": [
+    "CPE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Sensing Systems and the Industrial Internet of Things"
+  },
+  "IME 5543": {
+   "groups": [
+    "ME-manufacturing-g6"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Applied Human Factors"
+  },
+  "ITP 3303": {
+   "a_share": 0.5714,
+   "a_share_shrunk": 0.5865,
+   "first_year": 2024,
+   "groups": [
+    "STAT-g14"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "STAT"
+   ],
+   "mean_rating": 1.9167,
+   "mean_rating_shrunk": 2.1754,
+   "n_graded": 14,
+   "n_professors": 4,
+   "n_rated": 24,
+   "n_reviews": 24,
+   "shown": true,
+   "title": "Lean Six Sigma Green Belt"
+  },
+  "MATE 1220": {
+   "a_share": 0.7167,
+   "a_share_shrunk": 0.7011,
+   "first_year": 2022,
+   "groups": [
+    "CPE-computer-hardware-engineering-g3"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "CPE"
+   ],
+   "mean_rating": 2.9737,
+   "mean_rating_shrunk": 2.953,
+   "n_graded": 60,
+   "n_professors": 12,
+   "n_rated": 76,
+   "n_reviews": 76,
+   "shown": true,
+   "title": "Principles of Materials Engineering for Non-Majors"
+  },
+  "MATE 3340": {
+   "groups": [
+    "CPE-computer-hardware-engineering-g3"
+   ],
+   "majors": [
+    "CPE"
+   ],
+   "n_graded": 2,
+   "n_professors": 1,
+   "n_rated": 2,
+   "n_reviews": 2,
+   "shown": false,
+   "title": "Electronic Materials Systems"
+  },
+  "MATH 2031": {
+   "groups": [
+    "STAT-g14"
+   ],
+   "majors": [
+    "STAT"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 5,
+   "n_reviews": 5,
+   "shown": false,
+   "title": "Transition to Advanced Mathematics"
+  },
+  "MATH 2343": {
+   "a_share": 0.8,
+   "a_share_shrunk": 0.6717,
+   "first_year": 2024,
+   "groups": [
+    "STAT-g14"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "STAT"
+   ],
+   "mean_rating": 3.6667,
+   "mean_rating_shrunk": 3.1226,
+   "n_graded": 5,
+   "n_professors": 2,
+   "n_rated": 6,
+   "n_reviews": 6,
+   "shown": true,
+   "title": "Differential Equations"
+  },
+  "MATH 2621": {
+   "groups": [
+    "STAT-g14"
+   ],
+   "majors": [
+    "STAT"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Introduction to Mathematical Optimization"
+  },
+  "MATH 3011": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "History of Mathematics"
+  },
+  "MATH 3051": {
+   "groups": [
+    "CPE-security-g5",
+    "MATH-g17",
+    "STAT-g14"
+   ],
+   "majors": [
+    "CPE",
+    "MATH",
+    "STAT"
+   ],
+   "n_graded": 4,
+   "n_professors": 1,
+   "n_rated": 4,
+   "n_reviews": 4,
+   "shown": false,
+   "title": "Combinatorics I"
+  },
+  "MATH 3055": {
+   "groups": [
+    "CPE-security-g5",
+    "MATH-g17",
+    "MATH-g18",
+    "STAT-g14"
+   ],
+   "majors": [
+    "CPE",
+    "MATH",
+    "STAT"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Graph Theory"
+  },
+  "MATH 3111": {
+   "groups": [
+    "CPE-security-g5",
+    "MATH-g17"
+   ],
+   "majors": [
+    "CPE",
+    "MATH"
+   ],
+   "n_graded": 2,
+   "n_professors": 2,
+   "n_rated": 2,
+   "n_reviews": 2,
+   "shown": false,
+   "title": "Number Theory"
+  },
+  "MATH 3152": {
+   "a_share": 0.6154,
+   "a_share_shrunk": 0.612,
+   "first_year": 2023,
+   "groups": [
+    "STAT-g14"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "STAT"
+   ],
+   "mean_rating": 3.625,
+   "mean_rating_shrunk": 3.3062,
+   "n_graded": 13,
+   "n_professors": 5,
+   "n_rated": 16,
+   "n_reviews": 16,
+   "shown": true,
+   "title": "Advanced Linear Algebra"
+  },
+  "MATH 3301": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Complex Analysis"
+  },
+  "MATH 3351": {
+   "a_share": 0.4848,
+   "a_share_shrunk": 0.5134,
+   "first_year": 2022,
+   "groups": [
+    "MATH-g17"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "MATH"
+   ],
+   "mean_rating": 2.8696,
+   "mean_rating_shrunk": 2.8565,
+   "n_graded": 33,
+   "n_professors": 13,
+   "n_rated": 46,
+   "n_reviews": 46,
+   "shown": true,
+   "title": "Differential Equations and Boundary Value Problems"
+  },
+  "MATH 3511": {
+   "groups": [
+    "MATH-g17",
+    "MATH-g19"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Euclidean Geometry"
+  },
+  "MATH 3622": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Mathematics of Data Science"
+  },
+  "MATH 3651": {
+   "groups": [
+    "MATH-g17",
+    "STAT-g14"
+   ],
+   "majors": [
+    "MATH",
+    "STAT"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Introduction to Numerical Analysis"
+  },
+  "MATH 3681": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Mathematical Programming"
+  },
+  "MATH 3971": {
+   "groups": [
+    "MATH-g19"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Technology in Mathematics Education"
+  },
+  "MATH 4052": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Combinatorics II"
+  },
+  "MATH 4202": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Abstract Algebra II"
+  },
+  "MATH 4264": {
+   "groups": [
+    "STAT-g14"
+   ],
+   "majors": [
+    "STAT"
+   ],
+   "n_graded": 2,
+   "n_professors": 2,
+   "n_rated": 3,
+   "n_reviews": 3,
+   "shown": false,
+   "title": "Real Analysis I"
+  },
+  "MATH 4265": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Real Analysis II"
+  },
+  "MATH 4342": {
+   "groups": [
+    "MATH-g17",
+    "MATH-g18"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Nonlinear Dynamical Systems"
+  },
+  "MATH 4352": {
+   "groups": [
+    "MATH-g17",
+    "MATH-g18"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Partial Differential Equations"
+  },
+  "MATH 4461": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Senior Project I"
+  },
+  "MATH 4462": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Senior Project II"
+  },
+  "MATH 4512": {
+   "groups": [
+    "MATH-g17",
+    "MATH-g19"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Non-Euclidean Geometry"
+  },
+  "MATH 4531": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Differential Geometry"
+  },
+  "MATH 4541": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Introduction to Topology"
+  },
+  "MATH 4652": {
+   "groups": [
+    "MATH-g17",
+    "MATH-g18"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Numerical Differential Equations"
+  },
+  "MATH 4653": {
+   "groups": [
+    "MATH-g17",
+    "MATH-g18",
+    "STAT-g14"
+   ],
+   "majors": [
+    "MATH",
+    "STAT"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Numerical Optimization"
+  },
+  "MATH 4911": {
+   "groups": [
+    "CPE-security-g5",
+    "MATH-g17",
+    "MATH-g18",
+    "STAT-g14"
+   ],
+   "majors": [
+    "CPE",
+    "MATH",
+    "STAT"
+   ],
+   "n_graded": 2,
+   "n_professors": 1,
+   "n_rated": 2,
+   "n_reviews": 2,
+   "shown": false,
+   "title": "Game Theory"
+  },
+  "MATH 4972": {
+   "groups": [
+    "MATH-g19"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Mathematics for Teaching"
+  },
+  "MATH 4981": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Topics in Mathematics"
+  },
+  "MATH 4982": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Topics in Applied Mathematics"
+  },
+  "ME 2210": {
+   "a_share": 0.5775,
+   "a_share_shrunk": 0.5812,
+   "first_year": 2022,
+   "groups": [
+    "EE-g33"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "EE"
+   ],
+   "mean_rating": 3.1748,
+   "mean_rating_shrunk": 3.1413,
+   "n_graded": 71,
+   "n_professors": 17,
+   "n_rated": 103,
+   "n_reviews": 103,
+   "shown": true,
+   "title": "Engineering Statics"
+  },
+  "ME 3302": {
+   "a_share": 0.5882,
+   "a_share_shrunk": 0.5954,
+   "first_year": 2022,
+   "groups": [
+    "MATH-g17"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "MATH"
+   ],
+   "mean_rating": 2.5294,
+   "mean_rating_shrunk": 2.59,
+   "n_graded": 17,
+   "n_professors": 7,
+   "n_rated": 34,
+   "n_reviews": 34,
+   "shown": true,
+   "title": "Thermodynamics"
+  },
+  "ME 3305": {
+   "groups": [
+    "ME-g33",
+    "ME-manufacturing-g6"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 2,
+   "n_professors": 2,
+   "n_rated": 3,
+   "n_reviews": 3,
+   "shown": false,
+   "title": "Mechatronics I"
+  },
+  "ME 3313": {
+   "a_share": 1.0,
+   "a_share_shrunk": 0.7384,
+   "first_year": 2022,
+   "groups": [
+    "CPE-robotics-and-autonomous-systems-g4",
+    "ME-g33"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "CPE",
+    "ME"
+   ],
+   "mean_rating": 2.75,
+   "mean_rating_shrunk": 2.7757,
+   "n_graded": 5,
+   "n_professors": 3,
+   "n_rated": 8,
+   "n_reviews": 8,
+   "shown": true,
+   "title": "Intermediate Dynamics"
+  },
+  "ME 3315": {
+   "groups": [
+    "ME-g33"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 2,
+   "n_professors": 1,
+   "n_rated": 4,
+   "n_reviews": 4,
+   "shown": false,
+   "title": "Energy Conversion"
+  },
+  "ME 3317": {
+   "groups": [
+    "CPE-robotics-and-autonomous-systems-g4"
+   ],
+   "majors": [
+    "CPE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 3,
+   "n_reviews": 3,
+   "shown": false,
+   "title": "Vibrations and System Modeling"
+  },
+  "ME 3318": {
+   "a_share": 0.5556,
+   "a_share_shrunk": 0.5829,
+   "first_year": 2023,
+   "groups": [
+    "CPE-robotics-and-autonomous-systems-g4"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "CPE"
+   ],
+   "mean_rating": 3.4,
+   "mean_rating_shrunk": 3.1585,
+   "n_graded": 9,
+   "n_professors": 3,
+   "n_rated": 15,
+   "n_reviews": 15,
+   "shown": true,
+   "title": "Mechanical Vibrations"
+  },
+  "ME 3355": {
+   "groups": [
+    "ME-g33"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Introduction to Sustainable Energy Usage in Buildings"
+  },
+  "ME 4305": {
+   "groups": [
+    "EE-g32"
+   ],
+   "majors": [
+    "EE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Mechatronics II"
+  },
+  "ME 4380": {
+   "groups": [
+    "ME-manufacturing-g6"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 5,
+   "n_professors": 1,
+   "n_rated": 5,
+   "n_reviews": 5,
+   "shown": false,
+   "title": "Composites Manufacturing, Machining, and Testing"
+  },
+  "ME 4416": {
+   "groups": [
+    "CPE-robotics-and-autonomous-systems-g4"
+   ],
+   "majors": [
+    "CPE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Ground Vehicle Dynamics and Design"
+  },
+  "ME 4417": {
+   "groups": [
+    "CPE-robotics-and-autonomous-systems-g4"
+   ],
+   "majors": [
+    "CPE"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Mechanical Controls and Implementations"
+  },
+  "ME 4423": {
+   "groups": [
+    "CPE-robotics-and-autonomous-systems-g4"
+   ],
+   "majors": [
+    "CPE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Robotics: Fundamentals and Applications"
+  },
+  "ME 4434": {
+   "groups": [
+    "EE-g32",
+    "ME-manufacturing-g6"
+   ],
+   "majors": [
+    "EE",
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Micro/Nano Fabrication"
+  },
+  "ME 4435": {
+   "groups": [
+    "EE-g32",
+    "ME-manufacturing-g6"
+   ],
+   "majors": [
+    "EE",
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Micro/Nano Fabrication Laboratory"
+  },
+  "ME 4437": {
+   "groups": [
+    "ME-energy-resources-g5"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 1,
+   "n_professors": 1,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Nuclear Energy Power Generation"
+  },
+  "ME 4438": {
+   "groups": [
+    "ME-energy-resources-g5"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Nuclear Power Plant Design and Operation"
+  },
+  "ME 4439": {
+   "groups": [
+    "ME-energy-resources-g5"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Nuclear Energy Resources"
+  },
+  "ME 4443": {
+   "groups": [
+    "ME-energy-resources-g5"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Turbomachinery"
+  },
+  "ME 4444": {
+   "groups": [
+    "ME-energy-resources-g5"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Design and Analysis of Internal Combustion Engines"
+  },
+  "ME 4450": {
+   "groups": [
+    "ME-energy-resources-g5"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Solar Thermal Power Systems"
+  },
+  "ME 4455": {
+   "groups": [
+    "ME-energy-resources-g5"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Building Energy Performance and Modeling"
+  },
+  "ME 4480": {
+   "groups": [
+    "ME-manufacturing-g6"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Composite Materials Analysis and Design"
+  },
+  "ME 4488": {
+   "groups": [
+    "ME-energy-resources-g5"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Wind Power Engineering"
+  },
+  "ME 5541": {
+   "groups": [
+    "ME-energy-resources-g5"
+   ],
+   "majors": [
+    "ME"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Advanced Thermodynamics"
+  },
+  "PHYS 1143": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 3,
+   "n_professors": 3,
+   "n_rated": 4,
+   "n_reviews": 4,
+   "shown": false,
+   "title": "General Physics II"
+  },
+  "PHYS 2211": {
+   "a_share": 0.6667,
+   "a_share_shrunk": 0.643,
+   "first_year": 2022,
+   "groups": [
+    "CPE-computer-hardware-engineering-g3",
+    "EE-g33"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "CPE",
+    "EE"
+   ],
+   "mean_rating": 3.6,
+   "mean_rating_shrunk": 3.3321,
+   "n_graded": 15,
+   "n_professors": 6,
+   "n_rated": 20,
+   "n_reviews": 20,
+   "shown": true,
+   "title": "General Physics III: Modern Physics"
+  },
+  "PHYS 3301": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 1,
+   "n_reviews": 1,
+   "shown": false,
+   "title": "Statistical Mechanics"
+  },
+  "PHYS 3305": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Classical Mechanics I"
+  },
+  "PHYS 3306": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Classical Mechanics II"
+  },
+  "PHYS 3314": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 2,
+   "n_professors": 1,
+   "n_rated": 2,
+   "n_reviews": 2,
+   "shown": false,
+   "title": "Ocean Dynamics"
+  },
+  "PHYS 3323": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Optics"
+  },
+  "PHYS 4425": {
+   "groups": [
+    "CPE-computer-hardware-engineering-g3"
+   ],
+   "majors": [
+    "CPE"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Solid State Physics"
+  },
+  "STAT 3520": {
+   "a_share": 0.4167,
+   "a_share_shrunk": 0.5035,
+   "first_year": 2023,
+   "groups": [
+    "MATH-g17"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "MATH"
+   ],
+   "mean_rating": 3.0625,
+   "mean_rating_shrunk": 2.9601,
+   "n_graded": 12,
+   "n_professors": 4,
+   "n_rated": 16,
+   "n_reviews": 16,
+   "shown": true,
+   "title": "Statistics II"
+  },
+  "STAT 3530": {
+   "a_share": 0.7143,
+   "a_share_shrunk": 0.6515,
+   "first_year": 2024,
+   "groups": [
+    "MATH-g17"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "MATH"
+   ],
+   "mean_rating": 3.5882,
+   "mean_rating_shrunk": 3.2949,
+   "n_graded": 7,
+   "n_professors": 2,
+   "n_rated": 17,
+   "n_reviews": 17,
+   "shown": true,
+   "title": "Applied Linear Models"
+  },
+  "STAT 3710": {
+   "groups": [
+    "STAT-g14"
+   ],
+   "majors": [
+    "STAT"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Teaching Statistics: Pedagogy, Content, Technology, and Assessment"
+  },
+  "STAT 3800": {
+   "a_share": 0.6,
+   "a_share_shrunk": 0.6038,
+   "first_year": 2022,
+   "groups": [
+    "STAT-g14"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "STAT"
+   ],
+   "mean_rating": 3.4545,
+   "mean_rating_shrunk": 3.141,
+   "n_graded": 10,
+   "n_professors": 3,
+   "n_rated": 11,
+   "n_reviews": 11,
+   "shown": true,
+   "title": "Introduction to Statistical Computing with SAS and SQL"
+  },
+  "STAT 4610": {
+   "a_share": 0.625,
+   "a_share_shrunk": 0.6153,
+   "first_year": 2023,
+   "groups": [
+    "MATH-g17"
+   ],
+   "last_year": 2026,
+   "majors": [
+    "MATH"
+   ],
+   "mean_rating": 2.375,
+   "mean_rating_shrunk": 2.537,
+   "n_graded": 8,
+   "n_professors": 2,
+   "n_rated": 16,
+   "n_reviews": 16,
+   "shown": true,
+   "title": "Probability Theory"
+  },
+  "STAT 4620": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 2,
+   "n_professors": 1,
+   "n_rated": 6,
+   "n_reviews": 6,
+   "shown": false,
+   "title": "Statistical Theory"
+  },
+  "STAT 4750": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "Bayesian Reasoning and Methods"
+  },
+  "STAT 4770": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 3,
+   "n_professors": 1,
+   "n_rated": 3,
+   "n_reviews": 3,
+   "shown": false,
+   "title": "Survival Analysis Methods"
+  },
+  "STAT 4790": {
+   "groups": [
+    "MATH-g17"
+   ],
+   "majors": [
+    "MATH"
+   ],
+   "n_graded": 2,
+   "n_professors": 2,
+   "n_rated": 2,
+   "n_reviews": 2,
+   "shown": false,
+   "title": "Applied Multivariate Statistics"
+  },
+  "STAT 4810": {
+   "groups": [
+    "STAT-g14"
+   ],
+   "majors": [
+    "STAT"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "SAS Certification Preparation: Base Programming"
+  },
+  "STAT 4820": {
+   "groups": [
+    "STAT-g14"
+   ],
+   "majors": [
+    "STAT"
+   ],
+   "n_graded": 0,
+   "n_professors": 0,
+   "n_rated": 0,
+   "n_reviews": 0,
+   "shown": false,
+   "title": "SAS Certification Preparation: Advanced Programming"
+  }
+ },
+ "coverage": {
+  "per_group": [
+   {
+    "courses": 134,
+    "group": "CS-g24",
+    "label": "Technical Electives",
+    "major": "CS",
+    "shown": 9,
+    "where": "major groups"
+   },
+   {
+    "courses": 17,
+    "group": "CS-artificial-intelligence-and-machine-learning-g4",
+    "label": "Concentration Electives",
+    "major": "CS",
+    "shown": 1,
+    "where": "Artificial Intelligence and Machine Learning"
+   },
+   {
+    "courses": 26,
+    "group": "CS-game-development-g4",
+    "label": "Computer Science Electives",
+    "major": "CS",
+    "shown": 2,
+    "where": "Game Development"
+   },
+   {
+    "courses": 6,
+    "group": "CS-graphics-g2",
+    "label": "Graphics Electives",
+    "major": "CS",
+    "shown": 0,
+    "where": "Graphics"
+   },
+   {
+    "courses": 24,
+    "group": "CS-graphics-g3",
+    "label": "Concentration Electives",
+    "major": "CS",
+    "shown": 0,
+    "where": "Graphics"
+   },
+   {
+    "courses": 27,
+    "group": "CS-privacy-and-security-g3",
+    "label": "Concentration Electives",
+    "major": "CS",
+    "shown": 2,
+    "where": "Privacy and Security"
+   },
+   {
+    "courses": 14,
+    "group": "SE-g13",
+    "label": "Software Engineering Electives",
+    "major": "SE",
+    "shown": 1,
+    "where": "major groups"
+   },
+   {
+    "courses": 25,
+    "group": "CPE-computer-hardware-engineering-g3",
+    "label": "Technical Electives",
+    "major": "CPE",
+    "shown": 7,
+    "where": "Computer Hardware Engineering"
+   },
+   {
+    "courses": 26,
+    "group": "CPE-robotics-and-autonomous-systems-g4",
+    "label": "Robotic Electives",
+    "major": "CPE",
+    "shown": 4,
+    "where": "Robotics and Autonomous Systems"
+   },
+   {
+    "courses": 32,
+    "group": "CPE-security-g5",
+    "label": "Concentration Elective",
+    "major": "CPE",
+    "shown": 0,
+    "where": "Security"
+   },
+   {
+    "courses": 56,
+    "group": "EE-g31",
+    "label": "EE Technical Electives 1",
+    "major": "EE",
+    "shown": 0,
+    "where": "major groups"
+   },
+   {
+    "courses": 10,
+    "group": "EE-g32",
+    "label": "Non-EE Electives 2",
+    "major": "EE",
+    "shown": 2,
+    "where": "major groups"
+   },
+   {
+    "courses": 9,
+    "group": "EE-g33",
+    "label": "Lower-Division Electives 2",
+    "major": "EE",
+    "shown": 6,
+    "where": "major groups"
+   },
+   {
+    "courses": 4,
+    "group": "ME-g33",
+    "label": "Technical Electives",
+    "major": "ME",
+    "shown": 1,
+    "where": "major groups"
+   },
+   {
+    "courses": 12,
+    "group": "ME-energy-resources-g5",
+    "label": "Technical Electives",
+    "major": "ME",
+    "shown": 2,
+    "where": "Energy Resources"
+   },
+   {
+    "courses": 14,
+    "group": "ME-manufacturing-g6",
+    "label": "Manufacturing Electives",
+    "major": "ME",
+    "shown": 0,
+    "where": "Manufacturing"
+   },
+   {
+    "courses": 45,
+    "group": "MATH-g17",
+    "label": "List A - General Mathematics Electives",
+    "major": "MATH",
+    "shown": 9,
+    "where": "major groups"
+   },
+   {
+    "courses": 6,
+    "group": "MATH-g18",
+    "label": "List B - Applied Mathematics Electives",
+    "major": "MATH",
+    "shown": 0,
+    "where": "major groups"
+   },
+   {
+    "courses": 4,
+    "group": "MATH-g19",
+    "label": "List C - Teaching Mathematics Electives",
+    "major": "MATH",
+    "shown": 0,
+    "where": "major groups"
+   },
+   {
+    "courses": 24,
+    "group": "STAT-g14",
+    "label": "Statistics Electives:",
+    "major": "STAT",
+    "shown": 8,
+    "where": "major groups"
+   },
+   {
+    "courses": 2,
+    "group": "PHYS-g14",
+    "label": "Major Courses",
+    "major": "PHYS",
+    "shown": 1,
+    "where": "major groups"
+   }
+  ],
+  "per_major": {
+   "CPE": {
+    "courses": 68,
+    "shown": 9
+   },
+   "CS": {
+    "courses": 136,
+    "shown": 9
+   },
+   "EE": {
+    "courses": 75,
+    "shown": 8
+   },
+   "MATH": {
+    "courses": 47,
+    "shown": 9
+   },
+   "ME": {
+    "courses": 29,
+    "shown": 3
+   },
+   "PHYS": {
+    "courses": 2,
+    "shown": 1
+   },
+   "SE": {
+    "courses": 14,
+    "shown": 1
+   },
+   "STAT": {
+    "courses": 24,
+    "shown": 8
+   }
+  }
+ },
+ "meta": {
+  "C": 10,
+  "n_professors": "distinct professors among the letter-graded reviews (a count only)",
+  "not_shown": "counts only: no A-share or student rating values",
+  "prior_rule": "mean over every counted in-scope review of `recent`",
+  "priors": {
+   "a_share": 0.6076,
+   "student_rating": 2.7962
+  },
+  "set": "recent",
+  "set_rule": "posted in 2022 or later, not copied, no fractional rating",
+  "shown_rule": "at least 5 letter-graded reviews from at least 2 distinct professors",
+  "source": {
+   "branch": "data",
+   "commit": "d17883428713b458a15d26a362d0f2994c12e888",
+   "file": "professor-dump.json",
+   "licence": "AGPL-3.0",
+   "repo": "https://github.com/Polyratings/polyratings-data"
+  }
+ }
+}

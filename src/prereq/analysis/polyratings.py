@@ -10,7 +10,7 @@ Words: "reported grades" is the grade a reviewer self-reports; "student rating" 
 (0-4). No number here is a difficulty.
 
 Scope: every course in a group flagged `elective` in programs.json, in a major's groups or in one of its
-concentrations, for the 8 majors.
+concentrations, for the 8 majors, except groups whose label contains "External" (EXTERNAL_RE).
 
 Reviews to semester courses:
   - a semester code (4 digits) counts for its course (cross-listed codes resolved as in the graph);
@@ -22,10 +22,20 @@ Reviews to semester courses:
   - excluded and counted: one quarter course to several semester courses (one_to_many), several quarter courses
     to one semester course (merged, reported per semester course, not pooled), "no semester equivalent"
     (no_equivalent), and codes no source maps (missing).
+  - a correction layer, here only (q2s.json and q2s.py are not touched; the embedding evaluation uses q2s as
+    its truth). The official CSC document is a requirement-equivalence table, not a succession list, so:
+      formerly-over-official      where a Formerly note shares no target with the official mapping, the note wins;
+      lecture-lab                 a lecture's own lab is dropped from its targets (CSC 1001, CSC 1001L -> CSC 1001);
+      requirement-text-no-merge   a code known only from requirement text ("EE 225 or EE 3255") does not make
+                                  a merge: it is excluded itself when its course has another predecessor.
 
 Copied-average reviews: a review whose three ratings equal its professor's averages exactly ("copied"). A
 review form gives whole numbers 0-4, so a rating with a fraction is also noted ("fractional"). Every number
-is given for three review sets (VARIANTS); this module does not choose between them.
+is given for every review set (VARIANTS); this module does not choose between them.
+
+Display set: `recent` (posted 2022 or later, not copied, no fractional rating). A course is shown when it has
+at least 5 letter-graded reviews from at least 2 distinct professors; display.json carries A-share and student
+rating values only for shown courses, counts only for the rest.
 
 Shrinkage, per signal, n = reviews with a usable value (A-share: a letter grade A-F; student rating: a number):
     shrunk = (sum + C * prior) / (n + C),  C = 10,  prior = the mean over every counted in-scope review.
@@ -33,7 +43,8 @@ Shrinkage, per signal, n = reviews with a usable value (A-share: a letter grade 
 Run from the repo root (after scripts/fetch_polyratings.py):
     PYTHONPATH=src .venv/bin/python -m prereq.analysis.polyratings
 
-Writes: data/processed/polyratings/electives.json, docs/analysis/polyratings.md
+Writes: data/processed/polyratings/electives.json, data/processed/polyratings/display.json,
+        docs/analysis/polyratings.md
 """
 import hashlib
 import json
@@ -58,6 +69,7 @@ SEM_ROWS = Path("data/interim/courses_raw.json")
 OFFICIAL = Path("data/processed/official_mapping.json")
 OUT_DIR = Path("data/processed/polyratings")
 OUT_JSON = OUT_DIR / "electives.json"
+OUT_DISPLAY = OUT_DIR / "display.json"
 OUT_MD = Path("docs/analysis/polyratings.md")
 
 # Same pin as scripts/fetch_polyratings.py (tests/test_polyratings.py checks they agree).
@@ -75,7 +87,10 @@ VARIANTS = {
     "all": "every review",
     "excl_copied": "without reviews whose three ratings equal the professor's averages exactly",
     "excl_copied_or_fractional": "without copied reviews and without reviews with a fractional rating",
+    "recent": "posted in 2022 or later, not copied, no fractional rating",
 }
+DISPLAY_SET = "recent"
+EXTERNAL_RE = re.compile(r"external", re.I)     # elective groups with this in the label are out of scope
 SEMESTER_RE = re.compile(r"^[A-Z]{2,5} \d{4}[A-Z]?$")
 QUARTER_RE = re.compile(r"^[A-Z]{2,5} \d{3}[A-Z]?$")
 ERA_YEAR = 2022            # periods: posted before ERA_YEAR, and from ERA_YEAR on
@@ -89,13 +104,18 @@ STATUSES = ["counted", "one_to_many", "merged", "no_equivalent", "missing"]
 
 # ======================= scope =======================
 
+def kept_group(g):
+    """An elective group in scope: flagged `elective` and no "External" in its label."""
+    return bool(g.get("elective")) and not EXTERNAL_RE.search(g.get("label") or "")
+
+
 def elective_scope(programs):
-    """course -> sorted majors listing it in an elective group; and per major the course counts."""
+    """course -> sorted majors listing it in a kept elective group; and per major the course counts."""
     courses, per_major = defaultdict(set), {}
     for major in MAJORS:
         m = programs[major]
-        general = {c for g in m["groups"] if g.get("elective") for o in g["options"] for c in o}
-        conc = {c for k in m.get("concentrations", []) for g in k["groups"] if g.get("elective")
+        general = {c for g in m["groups"] if kept_group(g) for o in g["options"] for c in o}
+        conc = {c for k in m.get("concentrations", []) for g in k["groups"] if kept_group(g)
                 for o in g["options"] for c in o}
         per_major[major] = {"general": len(general), "concentrations_only": len(conc - general),
                             "total": len(general | conc)}
@@ -105,7 +125,8 @@ def elective_scope(programs):
 
 
 def elective_groups(programs):
-    """Every group flagged `elective`, major groups first, then each concentration's, in catalog order."""
+    """Every group flagged `elective` (kept or not), major groups first, then each concentration's, in catalog
+    order."""
     out = []
     for major in MAJORS:
         m = programs[major]
@@ -116,7 +137,7 @@ def elective_groups(programs):
                     continue
                 codes = sorted({c for o in g["options"] for c in o})
                 out.append({"major": major, "where": where, "group": g["id"], "label": g.get("label"),
-                            "section": g.get("section"), "courses": len(codes),
+                            "section": g.get("section"), "kept": kept_group(g), "codes": codes, "courses": len(codes),
                             "subjects": dict(sorted(Counter(c.split()[0] for c in codes).items()))})
     return out
 
@@ -190,6 +211,29 @@ def consolidate(sources):
     return out
 
 
+def corrected_mapping(source_maps):
+    """The consolidated mapping with the correction layer's two target rules applied.
+
+    Returns (quarter code -> targets, quarter code -> source, weak codes, target changes). Weak codes are known
+    from requirement text only; quarter_status keeps them from making a merge (requirement-text-no-merge)."""
+    base = consolidate(source_maps)
+    qmap = {q: list(t) for q, (t, _) in base.items()}
+    src = {q: name for q, (_, name) in base.items()}
+    official, formerly = source_maps.get("official", {}), source_maps.get("formerly", {})
+    changes = []
+    for q in sorted(formerly):
+        if src.get(q) == "official" and not set(official[q]) & set(formerly[q]):
+            changes.append({"code": q, "before": qmap[q], "after": formerly[q], "rule": "formerly-over-official"})
+            qmap[q], src[q] = list(formerly[q]), "formerly"
+    for q in sorted(qmap):
+        kept = [c for c in qmap[q] if not (c.endswith("L") and c[:-1] in qmap[q])]
+        if kept != qmap[q]:
+            changes.append({"code": q, "before": qmap[q], "after": kept, "rule": "lecture-lab"})
+            qmap[q] = kept
+    weak = {q for q in qmap if q not in official and q not in formerly}
+    return qmap, src, weak, changes
+
+
 def quarter_mapping(sem_rows, sem_graph, official):
     """quarter code -> (sorted semester targets, source), every subject; q2s's precedence and canonical ids."""
     return consolidate(mapping_sources(sem_rows, sem_graph, official))
@@ -211,16 +255,18 @@ def predecessors(qmap, groups):
     return preds
 
 
-def quarter_status(qmap, groups):
-    """quarter code -> (status, semester targets) under the rule above."""
+def quarter_status(qmap, groups, weak=frozenset()):
+    """quarter code -> (status, semester targets) under the rule above. A weak code (requirement text only) does
+    not make a merge for the others; it counts itself only if it is its course's one predecessor."""
     preds = {s: {groups.get(q, q) for q in qs} for s, qs in predecessors(qmap, groups).items()}
+    strong = {s: {groups.get(q, q) for q in qs if q not in weak} for s, qs in predecessors(qmap, groups).items()}
     out = {}
     for q, targets in qmap.items():
         if not targets:
             out[q] = ("no_equivalent", [])
         elif len(targets) > 1:
             out[q] = ("one_to_many", targets)
-        elif len(preds[targets[0]]) > 1:
+        elif len((preds if q in weak else strong)[targets[0]]) > 1:
             out[q] = ("merged", targets)
         else:
             out[q] = ("counted", targets)
@@ -271,6 +317,8 @@ def reviews_of(professors):
 
 
 def in_variant(r, variant):
+    if variant == "recent":
+        return r["year"] >= ERA_YEAR and not r["copied"] and not r["fractional"]
     if variant == "excl_copied":
         return not r["copied"]
     if variant == "excl_copied_or_fractional":
@@ -330,15 +378,17 @@ def shares(counter):
 
 
 def analyse(professors, scope, per_major, qmap, groups, canon, titles=None, sources=None, source_maps=None,
-            elective_group_list=None):
+            elective_group_list=None, weak=frozenset(), raw_qmap=None, target_changes=()):
     """Everything written, as one dict. Pure: the tests call it on hand-made fixtures.
 
     qmap: quarter code -> semester targets; groups: quarter code -> cross-listing key; canon: semester code ->
     graph id; sources: quarter code -> which mapping source gave it (for the report); source_maps: each
-    source's own map (for the zero-review audit); elective_group_list: elective_groups(programs)."""
+    source's own map (for the zero-review audit); elective_group_list: elective_groups(programs); weak, raw_qmap,
+    target_changes: the correction layer (corrected_mapping) and the mapping before it."""
     titles, sources = titles or {}, sources or {}
     source_maps = source_maps or {"given": qmap}
-    qstatus = quarter_status(qmap, groups)
+    elective_group_list = elective_group_list or []
+    qstatus = quarter_status(qmap, groups, weak)
     preds = predecessors(qmap, groups)
     reviews = reviews_of(professors)
     for r in reviews:
@@ -367,7 +417,11 @@ def analyse(professors, scope, per_major, qmap, groups, canon, titles=None, sour
         exclusions[v] = exclusion_report(rs, scope, scope_subjects, preds, sources)
         era[v] = era_report(by_course)
         shown[v] = threshold_report(by_course, scope)
+        if v == DISPLAY_SET:
+            display = display_report(by_course, scope, elective_group_list, priors[v], titles)
     code_counts = Counter(r["code"] for r in reviews)
+    corrections = correction_report(raw_qmap, qmap, groups, weak, target_changes, code_counts, scope) \
+        if raw_qmap is not None else {"codes": {}, "by_rule": {}}
     audit = zero_review_audit({c: courses[c]["variants"]["all"]["n_reviews"] for c in courses}, source_maps, qstatus,
                               code_counts, titles)
 
@@ -398,7 +452,86 @@ def analyse(professors, scope, per_major, qmap, groups, canon, titles=None, sour
             "era": era,
             "display_threshold": shown,
             "zero_review_audit": audit,
+            "corrections": corrections,
         },
+        "display": display,
+    }
+
+
+def correction_report(raw_qmap, qmap, groups, weak, target_changes, code_counts, scope):
+    """Every quarter code whose (status, targets) the correction layer changes, the rule behind it, its reviews
+    in the dump, and per rule the reviews it moves into or out of counted in-scope courses."""
+    before, after = quarter_status(raw_qmap, groups), quarter_status(qmap, groups, weak)
+    no_weak = quarter_status(qmap, groups)
+    rules = defaultdict(list)
+    for ch in target_changes:
+        rules[ch["code"]].append(ch["rule"])
+    rows = {}
+    for q in sorted(set(before) | set(after)):
+        b, a = before.get(q, ("missing", [])), after.get(q, ("missing", []))
+        if b == a:
+            continue
+        rule = rules.get(q) or (["requirement-text-no-merge"] if no_weak.get(q) != a else ["follows from another change"])
+        counted_in = lambda st: st[0] == "counted" and st[1][0] in scope
+        rows[q] = {"before": {"status": b[0], "targets": b[1]}, "after": {"status": a[0], "targets": a[1]},
+                   "rules": rule, "dump_reviews": code_counts.get(q, 0),
+                   "in_scope_counted_before": counted_in(b), "in_scope_counted_after": counted_in(a)}
+    by_rule = {}
+    for name in ["formerly-over-official", "lecture-lab", "requirement-text-no-merge", "follows from another change"]:
+        mine = {q: r for q, r in rows.items() if name in r["rules"]}
+        by_rule[name] = {
+            "codes": len(mine),
+            "reviews_into_scope": sum(r["dump_reviews"] for r in mine.values()
+                                      if r["in_scope_counted_after"] and not r["in_scope_counted_before"]),
+            "reviews_out_of_scope": sum(r["dump_reviews"] for r in mine.values()
+                                        if r["in_scope_counted_before"] and not r["in_scope_counted_after"]),
+            "reviews_moved_between_in_scope_courses": sum(
+                r["dump_reviews"] for r in mine.values() if r["in_scope_counted_before"] and r["in_scope_counted_after"]),
+        }
+    return {"codes": rows, "by_rule": by_rule}
+
+
+def display_report(by_course, scope, group_list, priors, titles):
+    """display.json: per in-scope course, counts always; A-share and student rating only when it is shown."""
+    kept_groups = [g for g in group_list if g["kept"]]
+    groups_of = defaultdict(list)
+    for g in kept_groups:
+        for c in g["codes"]:
+            groups_of[c].append(g["group"])
+    courses = {}
+    for c in sorted(scope):
+        rs = by_course.get(c, [])
+        graded = [r for r in rs if r["grade"] in LETTERS]
+        rated = [r["rating"] for r in rs if r["rating"] is not None]
+        e = {"title": titles.get(c), "majors": scope[c], "groups": sorted(set(groups_of[c])),
+             "n_reviews": len(rs), "n_graded": len(graded), "n_rated": len(rated),
+             "n_professors": len({r["prof"] for r in graded}), "shown": passes_threshold(rs)}
+        if e["shown"]:
+            years = sorted(r["year"] for r in rs)
+            n_a = sum(r["grade"] == "A" for r in graded)
+            e.update({"first_year": years[0], "last_year": years[-1],
+                      "a_share": r4(n_a / len(graded)),
+                      "a_share_shrunk": r4(shrink(n_a, len(graded), priors["a_share"])),
+                      "mean_rating": r4(sum(rated) / len(rated)) if rated else None,
+                      "mean_rating_shrunk": r4(shrink(sum(rated), len(rated), priors["student_rating"]))})
+        courses[c] = e
+    per_major = {m: {"courses": sum(m in courses[c]["majors"] for c in courses),
+                     "shown": sum(m in courses[c]["majors"] and courses[c]["shown"] for c in courses)} for m in MAJORS}
+    per_group = [{"major": g["major"], "group": g["group"], "label": g["label"], "where": g["where"],
+                  "courses": len(g["codes"]), "shown": sum(courses[c]["shown"] for c in g["codes"] if c in courses)}
+                 for g in kept_groups]
+    return {
+        "meta": {"set": DISPLAY_SET, "set_rule": VARIANTS[DISPLAY_SET],
+                 "shown_rule": f"at least {SHOW_MIN_GRADED} letter-graded reviews from at least "
+                               f"{SHOW_MIN_PROFESSORS} distinct professors",
+                 "C": C, "priors": priors,
+                 "prior_rule": f"mean over every counted in-scope review of `{DISPLAY_SET}`",
+                 "n_professors": "distinct professors among the letter-graded reviews (a count only)",
+                 "not_shown": "counts only: no A-share or student rating values",
+                 "source": {"repo": f"https://github.com/{REPO}", "branch": BRANCH, "commit": SHA,
+                            "file": "professor-dump.json", "licence": "AGPL-3.0"}},
+        "courses": courses,
+        "coverage": {"per_major": per_major, "per_group": per_group},
     }
 
 
@@ -483,6 +616,7 @@ def zero_review_audit(n_all, source_maps, qstatus, code_counts, titles, subjects
 
 def exclusion_report(rs, scope, scope_subjects, preds, sources):
     status = Counter(r["status"] for r in rs)
+    counted_codes = Counter(r["code"] for r in rs if r["status"] == "counted")
     counted_in = sum(1 for r in rs if r["status"] == "counted" and r["targets"][0] in scope)
     one_to_many = defaultdict(lambda: {"targets": None, "reviews": 0})
     merged = defaultdict(lambda: defaultdict(int))
@@ -511,8 +645,9 @@ def exclusion_report(rs, scope, scope_subjects, preds, sources):
         "one_to_many": {q: dict(e) for q, e in sorted(one_to_many.items())},
         "one_to_many_reviews": sum(e["reviews"] for e in one_to_many.values()),
         # every quarter predecessor of a merged in-scope course, with or without reviews, and its source
-        "merged": {s: {q: {"reviews": merged[s].get(q, 0), "source": sources.get(q)} for q in preds[s]}
-                   for s in sorted(merged)},
+        "merged": {s: {q: {"reviews": merged[s].get(q, 0), "source": sources.get(q),
+                           "status": "merged" if q in merged[s] or not counted_codes.get(q) else "counted"}
+                       for q in preds[s]} for s in sorted(merged)},
         "merged_reviews": sum(n for qs in merged.values() for n in qs.values()),
         "merged_courses_without_reviews": sorted(s for s in scope if len({q for q in preds.get(s, [])}) > 1
                                                  and s not in merged),
@@ -585,28 +720,34 @@ def report_text(res):
          f"`{m['source']['commit']}` (AGPL-3.0). Per course only: no professor names, ids or per-professor numbers.", "",
          "\"Reported grades\" are the grades reviewers report for themselves; \"student rating\" is a review's overall "
          "rating (0-4). Neither is a measure of difficulty.", "",
-         "Every number is given for three review sets; this report does not choose between them:", ""]
+         "Every number is given for each review set; this report does not choose between them:", ""]
     L += [f"- `{v}`: {d}." for v, d in VARIANTS.items()]
     d = s["dump"]
     L += ["", f"The dump holds {d['reviews']:,} reviews of {d['professors']:,} professors.", "",
           "## Scope", "",
           "Courses in a group flagged `elective` in `programs.json`, in a major's groups or in a concentration's "
-          "groups. A course listed by several majors counts once in the course table and once per major below.", "",
+          "groups, except groups whose label contains \"External\" (any case). A course listed by several majors "
+          "counts once in the course table and once per major below.", "",
           "| Major | Courses (major groups) | Added by concentrations only | Total |", "|---|---|---|---|"]
     for major in MAJORS:
         x = res["scope"]["per_major"][major]
         L.append(f"| {major} | {x['general']} | {x['concentrations_only']} | {x['total']} |")
     L += ["", f"Distinct courses in scope: {res['scope']['courses']}.", "",
           "### Elective groups", "",
-          "Every group flagged `elective`, as `programs.json` reads it from the catalog: the group's label, the "
-          "section it sits in, where it comes from (the major's own groups or a concentration), its number of "
-          "distinct courses and the subjects of those courses (courses per subject).", "",
-          "| Major | From | Group | Label | Section | Courses | Subjects |", "|---|---|---|---|---|---|---|"]
-    for g in res["scope"]["groups"]:
-        subjects = ", ".join(f"{k} {n}" for k, n in g["subjects"].items())
-        L.append(f"| {g['major']} | {g['where']} | {g['group']} | {g['label'] or '-'} | {g['section'] or '-'} | "
-                 f"{g['courses']} | {subjects} |")
-    L += ["", "## Coverage per major", "",
+          "Every group flagged `elective`, as `programs.json` reads it from the catalog: where it comes from (the "
+          "major's own groups or a concentration), its label, its number of distinct courses and their subjects "
+          "(courses per subject).", ""]
+    for kept, title in [(True, "Kept"), (False, "Dropped (label contains \"External\")")]:
+        mine = [g for g in res["scope"]["groups"] if g["kept"] == kept]
+        L += [f"**{title}: {len(mine)} groups**", "", "| Major | From | Group | Label | Courses | Subjects |",
+              "|---|---|---|---|---|---|"]
+        for g in mine:
+            subjects = ", ".join(f"{k} {n}" for k, n in g["subjects"].items())
+            L.append(f"| {g['major']} | {g['where']} | {g['group']} | {g['label'] or '-'} | {g['courses']} | {subjects} |")
+        L.append("")
+    L += ["## Display set (`recent`)", ""]
+    L += display_section(res["display"])
+    L += ["## Coverage per major", "",
           "Courses by the number of usable reviews: reviews counted for the course after the mapping below.", ""]
     for v in vs:
         L += [f"**`{v}`**", "", "| Major | Courses | 0 | 1-4 | 5-9 | 10+ |", "|---|---|---|---|---|---|"]
@@ -634,8 +775,10 @@ def report_text(res):
           "one semester course and no other quarter course has that course as its only target (a quarter course "
           "that splits into several semester courses is a one-to-many case, not a merge). Quarter codes of one "
           "cross-listed course are one quarter course: joined by a slash in a Formerly note (\"Formerly CPE/CSC "
-          "357\") or in the quarter catalog's \"Crosslisted as\" note (CSC and MATH pages only).", "",
+          "357\") or in the quarter catalog's \"Crosslisted as\" note (CSC and MATH pages only). Every number below "
+          "uses the corrected mapping.", "",
           "| | " + " | ".join(f"`{v}`" for v in vs) + " |", "|---" * (len(vs) + 1) + "|"]
+    L += correction_section(s["corrections"])
     ex = s["exclusions"]
     rows = [("Reviews in the set", lambda e: sum(e["all_reviews_by_status"].values())),
             ("Counted, in scope", lambda e: e["counted_in_scope"]),
@@ -656,11 +799,14 @@ def report_text(res):
         L.append(f"| {q} | {e['source']} | {', '.join(e['targets'])} | {', '.join(e['in_scope_targets'])} | "
                  f"{'yes' if e['labs_only_extra'] else 'no'} | {e['reviews']} |")
     L += ["", "### Several quarter courses merged into one semester course (`all`, not pooled)", "",
-          "Every quarter code whose only semester course is the one shown, with its mapping source and its reviews. "
-          "Quarter codes of one cross-listed course count as one quarter course.", "",
-          "| Semester course | Quarter codes (source: reviews) |", "|---|---|"]
+          "Every quarter code whose only semester course is the one shown, with its mapping source, the reviews "
+          "excluded under it and whether it is itself counted (a code from requirement text only is excluded when "
+          "the course has another predecessor). Quarter codes of one cross-listed course count as one quarter "
+          "course.", "",
+          "| Semester course | Quarter codes (source: excluded reviews, status) |", "|---|---|"]
     for sem, qs in ex["all"]["merged"].items():
-        L.append(f"| {sem} | " + ", ".join(f"{q} ({e['source']}: {e['reviews']})" for q, e in qs.items()) + " |")
+        L.append(f"| {sem} | " + ", ".join(f"{q} ({e['source']}: {e['reviews']}, {e['status']})"
+                                          for q, e in qs.items()) + " |")
     miss = ex["all"]["missing_in_scope_subjects"]
     L += ["", f"### No mapping (`all`)", "",
           f"{miss['reviews']:,} reviews under {miss['codes']} codes in subjects that have an in-scope course. "
@@ -756,7 +902,69 @@ def report_text(res):
     return "\n".join(L)
 
 
-NOTICE = f"""Polyratings per-course aggregates (electives.json)
+RULE_TEXT = {
+    "formerly-over-official": "Formerly note wins where it shares no target with the official mapping",
+    "lecture-lab": "a lecture's own lab dropped from its targets",
+    "requirement-text-no-merge": "a code known only from requirement text does not make a merge",
+    "follows from another change": "no rule applies to this code; another code's change made it its course's "
+                                   "only predecessor",
+}
+
+
+def correction_section(corr):
+    L = ["### Corrections to the mapping (here only)", "",
+         "q2s ranks the official mapping first. The official CSC document is a requirement-equivalence table (one "
+         "row: \"CSC 321 OR CSC 323 OR CSC 325 -> CSC 3201\"), not a list of which course became which, and the "
+         "requirement-text source pairs prerequisite alternatives (\"EE 225 or EE 3255\"). This module corrects "
+         "the mapping for reviews only; `q2s.json`, `q2s.py` and the embedding evaluation are unchanged. Rules:", ""]
+    L += [f"- `{k}`: {v}." for k, v in RULE_TEXT.items()]
+    L += ["", "Every quarter code whose status or targets change, with the reviews filed under it in the dump (all "
+          "reviews):", "",
+          "| Quarter code | Before | After | Rule | Reviews |", "|---|---|---|---|---|"]
+    show = lambda x: f"{x['status']} {'/'.join(x['targets']) or '-'}"
+    for q, r in corr["codes"].items():
+        L.append(f"| {q} | {show(r['before'])} | {show(r['after'])} | {', '.join(r['rules'])} | {r['dump_reviews']} |")
+    L += ["", "Per rule (all reviews): codes changed, and reviews that become counted for an in-scope course.", "",
+          "| Rule | Codes | Reviews into in-scope courses | Reviews out of in-scope courses |", "|---|---|---|---|"]
+    for k, x in corr["by_rule"].items():
+        L.append(f"| {k} | {x['codes']} | {x['reviews_into_scope']} | {x['reviews_out_of_scope']} |")
+    return L + [""]
+
+
+def display_section(d):
+    m = d["meta"]
+    shown = [c for c, x in d["courses"].items() if x["shown"]]
+    L = [f"Review set `{m['set']}`: {m['set_rule']}. A course is shown with {m['shown_rule']}; display.json carries "
+         "A-share and student rating values only for shown courses, counts only for the others. Shrunk values: "
+         f"(sum + C x prior) / (n + C), C = {m['C']}, prior = {m['prior_rule']} (A-share "
+         f"{fmt(m['priors']['a_share'])}, student rating {fmt(m['priors']['student_rating'])}).", "",
+         f"Shown: {len(shown)} of {len(d['courses'])} in-scope courses.", "",
+         "| Major | Courses | Shown |", "|---|---|---|"]
+    for major in MAJORS:
+        x = d["coverage"]["per_major"][major]
+        L.append(f"| {major} | {x['courses']} | {x['shown']} |")
+    L += ["", "Per kept group:", "", "| Major | Group | Label | Courses | Shown |", "|---|---|---|---|---|"]
+    for g in d["coverage"]["per_group"]:
+        L.append(f"| {g['major']} | {g['group']} | {g['label'] or '-'} | {g['courses']} | {g['shown']} |")
+    L += ["", "### Shown courses by major", "",
+          "n = letter-graded reviews; professors = distinct professors among them.", ""]
+    for major in MAJORS:
+        mine = [c for c in shown if major in d["courses"][c]["majors"]]
+        if not mine:
+            continue
+        L += [f"**{major}** ({len(mine)})", "",
+              "| Course | Title | n | Professors | Years | A-share shrunk | Student rating shrunk |",
+              "|---|---|---|---|---|---|---|"]
+        for c in mine:
+            x = d["courses"][c]
+            L.append(f"| {c} | {x['title'] or '-'} | {x['n_graded']} | {x['n_professors']} | "
+                     f"{x['first_year']}-{x['last_year']} | {fmt(x['a_share_shrunk'])} | "
+                     f"{fmt(x['mean_rating_shrunk'], 2)} |")
+        L.append("")
+    return L
+
+
+NOTICE = f"""Polyratings per-course aggregates (electives.json, display.json)
 
 Derived from the Polyratings data dump, https://github.com/{REPO}, branch `{BRANCH}`,
 commit {SHA}, file professor-dump.json. Polyratings (https://polyratings.dev) and its
@@ -771,6 +979,14 @@ per-professor numbers are included.
 
 def dump_json(res):
     return json.dumps(res, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def electives_json(res):
+    return dump_json({k: v for k, v in res.items() if k != "display"})
+
+
+def display_json(res):
+    return dump_json(res["display"])
 
 
 def check_blob(data):
@@ -789,17 +1005,19 @@ def build():
     official = json.loads(OFFICIAL.read_text(encoding="utf-8"))
     scope, per_major = elective_scope(programs)
     source_maps = mapping_sources(sem_rows, sem_graph, official)
-    qmap = consolidate(source_maps)
+    raw = {q: t for q, (t, _) in consolidate(source_maps).items()}
+    qmap, sources, weak, changes = corrected_mapping(source_maps)
     titles = {n["id"]: n.get("title") for n in sem_graph["nodes"]}
-    return analyse(professors, scope, per_major, {q: t for q, (t, _) in qmap.items()},
-                   quarter_alias_groups(sem_rows, quarter_crosslistings()), semester_canon(sem_rows, sem_graph), titles,
-                   {q: src for q, (_, src) in qmap.items()}, source_maps, elective_groups(programs))
+    return analyse(professors, scope, per_major, qmap, quarter_alias_groups(sem_rows, quarter_crosslistings()),
+                   semester_canon(sem_rows, sem_graph), titles, sources, source_maps, elective_groups(programs),
+                   weak=weak, raw_qmap=raw, target_changes=changes)
 
 
 def main():
     res = build()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(dump_json(res), encoding="utf-8")
+    OUT_JSON.write_text(electives_json(res), encoding="utf-8")
+    OUT_DISPLAY.write_text(display_json(res), encoding="utf-8")
     licence = DUMP.parent / "LICENSE"
     if licence.exists():
         (OUT_DIR / "LICENSE").write_bytes(licence.read_bytes())
