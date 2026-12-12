@@ -45,6 +45,7 @@ from statistics import median
 from bs4 import BeautifulSoup
 
 from prereq.analysis.choice import load_graph
+from prereq.analysis.dominance import spearman
 from prereq.analysis.q2s import canonical_semester, source_text_pairs
 from prereq.graph.build import crosslist_aliases
 from prereq.graph.quarter import NOTE_RE, QUARTER_DIR, REF_RE, build_mapping
@@ -77,6 +78,11 @@ VARIANTS = {
 }
 SEMESTER_RE = re.compile(r"^[A-Z]{2,5} \d{4}[A-Z]?$")
 QUARTER_RE = re.compile(r"^[A-Z]{2,5} \d{3}[A-Z]?$")
+ERA_YEAR = 2022            # periods: posted before ERA_YEAR, and from ERA_YEAR on
+ERA_MIN_GRADED = 10        # era comparison: letter-graded reviews needed in each period
+SHOW_MIN_GRADED = 5        # display threshold: letter-graded reviews ...
+SHOW_MIN_PROFESSORS = 2    # ... from at least this many distinct professors
+AUDIT_SUBJECTS = ("CSC", "CPE", "DATA", "EE")
 YEAR_BUCKETS = [(0, 0, "0"), (1, 4, "1-4"), (5, 9, "5-9"), (10, None, "10+")]
 STATUSES = ["counted", "one_to_many", "merged", "no_equivalent", "missing"]
 
@@ -96,6 +102,23 @@ def elective_scope(programs):
         for c in general | conc:
             courses[c].add(major)
     return {c: sorted(v) for c, v in courses.items()}, per_major
+
+
+def elective_groups(programs):
+    """Every group flagged `elective`, major groups first, then each concentration's, in catalog order."""
+    out = []
+    for major in MAJORS:
+        m = programs[major]
+        places = [("major groups", m["groups"])] + [(k["name"], k["groups"]) for k in m.get("concentrations", [])]
+        for where, groups in places:
+            for g in groups:
+                if not g.get("elective"):
+                    continue
+                codes = sorted({c for o in g["options"] for c in o})
+                out.append({"major": major, "where": where, "group": g["id"], "label": g.get("label"),
+                            "section": g.get("section"), "courses": len(codes),
+                            "subjects": dict(sorted(Counter(c.split()[0] for c in codes).items()))})
+    return out
 
 
 # ======================= mapping =======================
@@ -148,19 +171,28 @@ def quarter_alias_groups(sem_rows, crosslistings=()):
     return {c: min(group) for group in members.values() if len(group) > 1 for c in group}
 
 
-def quarter_mapping(sem_rows, sem_graph, official):
-    """quarter code -> (sorted semester targets, source), every subject; q2s's precedence and canonical ids."""
+def mapping_sources(sem_rows, sem_graph, official):
+    """The three sources, in q2s's order, each quarter code -> sorted canonical semester targets."""
     sem_ids = {n["id"] for n in sem_graph["nodes"]}
     alias = crosslist_aliases(sem_rows)
     canon = lambda m: {q: sorted({canonical_semester(alias.get(s, s), sem_ids) for s in v}) for q, v in m.items()}
-    sources = [("official", canon(official["mapping"])),
-               ("formerly", canon(build_mapping(sem_rows))),
-               ("req-text", canon(source_text_pairs(sem_graph)[0]))]
+    return {"official": canon(official["mapping"]),
+            "formerly": canon(build_mapping(sem_rows)),
+            "req-text": canon(source_text_pairs(sem_graph)[0])}
+
+
+def consolidate(sources):
+    """quarter code -> (targets, source): the first source in q2s's order that names the code."""
     out = {}
-    for name, src in sources:
+    for name, src in sources.items():
         for q, targets in src.items():
             out.setdefault(q, (targets, name))
     return out
+
+
+def quarter_mapping(sem_rows, sem_graph, official):
+    """quarter code -> (sorted semester targets, source), every subject; q2s's precedence and canonical ids."""
+    return consolidate(mapping_sources(sem_rows, sem_graph, official))
 
 
 def semester_canon(sem_rows, sem_graph):
@@ -297,12 +329,15 @@ def shares(counter):
     return {k: {"n": v, "share": r4(v / total) if total else None} for k, v in sorted(counter.items())}
 
 
-def analyse(professors, scope, per_major, qmap, groups, canon, titles=None, sources=None):
+def analyse(professors, scope, per_major, qmap, groups, canon, titles=None, sources=None, source_maps=None,
+            elective_group_list=None):
     """Everything written, as one dict. Pure: the tests call it on hand-made fixtures.
 
     qmap: quarter code -> semester targets; groups: quarter code -> cross-listing key; canon: semester code ->
-    graph id; sources: quarter code -> which mapping source gave it (for the report)."""
+    graph id; sources: quarter code -> which mapping source gave it (for the report); source_maps: each
+    source's own map (for the zero-review audit); elective_group_list: elective_groups(programs)."""
     titles, sources = titles or {}, sources or {}
+    source_maps = source_maps or {"given": qmap}
     qstatus = quarter_status(qmap, groups)
     preds = predecessors(qmap, groups)
     reviews = reviews_of(professors)
@@ -312,7 +347,7 @@ def analyse(professors, scope, per_major, qmap, groups, canon, titles=None, sour
     scope_subjects = sorted({c.split()[0] for c in scope})
 
     courses = {c: {"title": titles.get(c), "majors": scope[c], "variants": {}} for c in sorted(scope)}
-    priors, coverage, exclusions, years, single_prof = {}, {}, {}, {}, {}
+    priors, coverage, exclusions, years, single_prof, era, shown = {}, {}, {}, {}, {}, {}, {}
     for v in VARIANTS:
         rs = [r for r in reviews if in_variant(r, v)]
         counted = [r for r in rs if in_scope(r)]
@@ -330,6 +365,11 @@ def analyse(professors, scope, per_major, qmap, groups, canon, titles=None, sour
         single_prof[v] = sum(1 for c in courses if courses[c]["variants"][v]["n_professors"] == 1)
         years[v] = {str(y): n for y, n in sorted(Counter(r["year"] for r in counted).items())}
         exclusions[v] = exclusion_report(rs, scope, scope_subjects, preds, sources)
+        era[v] = era_report(by_course)
+        shown[v] = threshold_report(by_course, scope)
+    code_counts = Counter(r["code"] for r in reviews)
+    audit = zero_review_audit({c: courses[c]["variants"]["all"]["n_reviews"] for c in courses}, source_maps, qstatus,
+                              code_counts, titles)
 
     return {
         "meta": {
@@ -346,7 +386,7 @@ def analyse(professors, scope, per_major, qmap, groups, canon, titles=None, sour
                         "shrunk": "(sum + C * prior) / (n + C); n = reviews with a usable value; "
                                   "prior = mean over every counted in-scope review of the variant"},
         },
-        "scope": {"per_major": per_major, "courses": len(scope)},
+        "scope": {"per_major": per_major, "courses": len(scope), "groups": elective_group_list or []},
         "courses": courses,
         "summary": {
             "dump": {"professors": len(professors), "reviews": len(reviews)},
@@ -355,8 +395,90 @@ def analyse(professors, scope, per_major, qmap, groups, canon, titles=None, sour
             "exclusions": exclusions,
             "copied": copied_report(reviews, in_scope),
             "years": years,
+            "era": era,
+            "display_threshold": shown,
+            "zero_review_audit": audit,
         },
     }
+
+
+# ======================= stage 1b: era, display threshold, zero-review audit =======================
+
+def era_split(rs, year=ERA_YEAR):
+    """(reviews posted before `year`, reviews posted in `year` or later)."""
+    return [r for r in rs if r["year"] < year], [r for r in rs if r["year"] >= year]
+
+
+def a_share_of(rs):
+    graded = [r for r in rs if r["grade"] in LETTERS]
+    return len(graded), (sum(r["grade"] == "A" for r in graded) / len(graded) if graded else None)
+
+
+def era_report(by_course, min_graded=ERA_MIN_GRADED):
+    """Courses with at least min_graded letter-graded reviews in both periods: A-share in each, and how they move."""
+    rows = {}
+    for c in sorted(by_course):
+        before, after = era_split(by_course[c])
+        (nb, ab), (na, aa) = a_share_of(before), a_share_of(after)
+        if nb >= min_graded and na >= min_graded:
+            rows[c] = {"before": {"n_graded": nb, "a_share": r4(ab)}, "after": {"n_graded": na, "a_share": r4(aa)}}
+    diffs = [rows[c]["after"]["a_share"] - rows[c]["before"]["a_share"] for c in rows]
+    xs = [rows[c]["before"]["a_share"] for c in rows]
+    ys = [rows[c]["after"]["a_share"] for c in rows]
+    return {
+        "periods": {"before": f"posted before {ERA_YEAR}", "after": f"posted in {ERA_YEAR} or later"},
+        "min_graded_each_period": min_graded,
+        "courses": rows,
+        "n_courses": len(rows),
+        "mean_difference": r4(sum(diffs) / len(diffs)) if diffs else None,
+        "rose": sum(d > 0 for d in diffs), "fell": sum(d < 0 for d in diffs), "same": sum(d == 0 for d in diffs),
+        "spearman": r4(spearman(xs, ys)) if len(rows) >= 3 else None,
+    }
+
+
+def passes_threshold(rs, min_graded=SHOW_MIN_GRADED, min_professors=SHOW_MIN_PROFESSORS):
+    """At least min_graded letter-graded reviews, written about at least min_professors distinct professors."""
+    graded = [r for r in rs if r["grade"] in LETTERS]
+    return len(graded) >= min_graded and len({r["prof"] for r in graded}) >= min_professors
+
+
+def threshold_report(by_course, scope):
+    passing = {"from_2022": sorted(c for c in scope if passes_threshold(era_split(by_course.get(c, []))[1])),
+               "all_years": sorted(c for c in scope if passes_threshold(by_course.get(c, [])))}
+    per_major = {m: {"courses": sum(m in scope[c] for c in scope),
+                     **{k: sum(m in scope[c] for c in cs) for k, cs in passing.items()}} for m in MAJORS}
+    return {"rule": f"at least {SHOW_MIN_GRADED} letter-graded reviews from at least {SHOW_MIN_PROFESSORS} "
+                    f"distinct professors",
+            "per_major": per_major, "courses": passing}
+
+
+def zero_review_audit(n_all, source_maps, qstatus, code_counts, titles, subjects=AUDIT_SUBJECTS):
+    """In-scope courses of `subjects` with no counted review (`all`): each quarter predecessor any source names,
+    the dump reviews filed under it, and what the consolidated mapping did with it."""
+    out = {}
+    for s in sorted(c for c, n in n_all.items() if n == 0 and c.split()[0] in subjects):
+        preds = defaultdict(dict)
+        for name, m in source_maps.items():
+            for q, targets in m.items():
+                if s in targets:
+                    preds[q][name] = targets
+        rows = {}
+        for q in sorted(preds):
+            status, targets = qstatus.get(q, ("missing", []))
+            if status == "counted":
+                status = "counted" if targets == [s] else f"counted for {targets[0]}"
+            elif status == "merged" and targets != [s]:
+                status = f"merged into {targets[0]}"
+            rows[q] = {"sources": preds[q], "dump_reviews": code_counts.get(q, 0), "status": status,
+                       "consolidated_targets": targets}
+        if not rows:
+            why = "no predecessor found"
+        elif not any(r["dump_reviews"] for r in rows.values()):
+            why = "predecessors have no reviews in the dump"
+        else:
+            why = "reviews excluded: " + ", ".join(sorted({r["status"] for r in rows.values() if r["dump_reviews"]}))
+        out[s] = {"title": titles.get(s), "predecessors": rows, "why": why}
+    return out
 
 
 def exclusion_report(rs, scope, scope_subjects, preds, sources):
@@ -475,7 +597,16 @@ def report_text(res):
         x = res["scope"]["per_major"][major]
         L.append(f"| {major} | {x['general']} | {x['concentrations_only']} | {x['total']} |")
     L += ["", f"Distinct courses in scope: {res['scope']['courses']}.", "",
-          "## Coverage per major", "",
+          "### Elective groups", "",
+          "Every group flagged `elective`, as `programs.json` reads it from the catalog: the group's label, the "
+          "section it sits in, where it comes from (the major's own groups or a concentration), its number of "
+          "distinct courses and the subjects of those courses (courses per subject).", "",
+          "| Major | From | Group | Label | Section | Courses | Subjects |", "|---|---|---|---|---|---|---|"]
+    for g in res["scope"]["groups"]:
+        subjects = ", ".join(f"{k} {n}" for k, n in g["subjects"].items())
+        L.append(f"| {g['major']} | {g['where']} | {g['group']} | {g['label'] or '-'} | {g['section'] or '-'} | "
+                 f"{g['courses']} | {subjects} |")
+    L += ["", "## Coverage per major", "",
           "Courses by the number of usable reviews: reviews counted for the course after the mapping below.", ""]
     for v in vs:
         L += [f"**`{v}`**", "", "| Major | Courses | 0 | 1-4 | 5-9 | 10+ |", "|---|---|---|---|---|---|"]
@@ -483,6 +614,18 @@ def report_text(res):
             x = s["coverage"][v][major]
             L.append(f"| {major} | {x['courses']} | {x['0']} | {x['1-4']} | {x['5-9']} | {x['10+']} |")
         L.append("")
+    dt = s["display_threshold"]
+    L += ["## Coverage under a display threshold", "",
+          f"In-scope courses per major with {dt['all']['rule']}, counting reviews posted in {ERA_YEAR} or later only, "
+          "and counting every year.", "",
+          "| Major | Courses | " + " | ".join(f"`{v}` {ERA_YEAR}+ | `{v}` all years" for v in vs) + " |",
+          "|---|---" + "|---|---" * len(vs) + "|"]
+    for major in MAJORS:
+        cells = [str(dt[v]["per_major"][major][k]) for v in vs for k in ("from_2022", "all_years")]
+        L.append(f"| {major} | {dt['all']['per_major'][major]['courses']} | " + " | ".join(cells) + " |")
+    L += ["", "Distinct in-scope courses that pass: " + "; ".join(
+        f"`{v}` {len(dt[v]['courses']['from_2022'])} ({ERA_YEAR}+) and {len(dt[v]['courses']['all_years'])} "
+        "(all years)" for v in vs) + ".", ""]
     L += ["In-scope courses whose counted reviews all concern one professor (so their numbers are that one "
           "professor's): " + ", ".join(f"`{v}` {s['single_professor_courses'][v]}" for v in vs) + ".", "",
           "## Mapping reviews to semester courses", "",
@@ -527,6 +670,23 @@ def report_text(res):
     L += ["", f"No semester equivalent (official mapping), in-scope subjects: {noeq['reviews']:,} reviews "
           f"({', '.join(f'{q}: {n}' for q, n in noeq['codes'].items()) or 'none'}).", ""]
 
+    au = s["zero_review_audit"]
+    why = Counter(x["why"] for x in au.values())
+    L += [f"## Zero-review audit ({', '.join(AUDIT_SUBJECTS)})", "",
+          f"In-scope {', '.join(AUDIT_SUBJECTS)} courses with no counted review in `all`: {len(au)}. For each, every "
+          "quarter code that any mapping source (official, Formerly notes, requirement text) maps to the course, "
+          "the reviews filed under that code in the whole dump, and what the consolidated mapping did with the "
+          "code (\"counted for X\": the source order gives the code to another course).", "",
+          "By reason: " + ", ".join(f"{k} {n}" for k, n in sorted(why.items())) + ".", "",
+          "| Course | Title | Reason | Quarter predecessors (sources -> targets; dump reviews; status) |",
+          "|---|---|---|---|"]
+    for c, x in au.items():
+        preds = "; ".join(
+            f"{q} ({', '.join(f'{n} -> ' + '/'.join(t) for n, t in e['sources'].items())}; {e['dump_reviews']} "
+            f"reviews; {e['status']})" for q, e in x["predecessors"].items()) or "-"
+        L.append(f"| {c} | {x['title'] or '-'} | {x['why']} | {preds} |")
+    L.append("")
+
     cp = s["copied"]
     t = cp["in_scope_reviews"]
     k = cp["by_kind"]
@@ -561,6 +721,23 @@ def report_text(res):
     all_years = sorted({y for v in vs for y in s["years"][v]})
     for y in all_years:
         L.append(f"| {y} | " + " | ".join(str(s["years"][v].get(y, 0)) for v in vs) + " |")
+    era = s["era"]
+    L += ["", "## Reported grades before and after " + str(ERA_YEAR), "",
+          f"In-scope courses with at least {ERA_MIN_GRADED} letter-graded reviews posted before {ERA_YEAR} and at "
+          f"least {ERA_MIN_GRADED} posted in {ERA_YEAR} or later. Difference = A-share from {ERA_YEAR} on minus "
+          f"A-share before {ERA_YEAR}; Spearman = rank correlation of the courses' A-shares in the two periods.", "",
+          "| | Courses | Mean difference | Rose | Fell | Same | Spearman |", "|---|---|---|---|---|---|---|"]
+    for v in vs:
+        e = era[v]
+        L.append(f"| `{v}` | {e['n_courses']} | {fmt(e['mean_difference'])} | {e['rose']} | {e['fell']} | "
+                 f"{e['same']} | {fmt(e['spearman'])} |")
+    L += ["", "Per course (`all`):", "",
+          f"| Course | n before | A-share before | n {ERA_YEAR}+ | A-share {ERA_YEAR}+ | Difference |",
+          "|---|---|---|---|---|---|"]
+    for c, x in era["all"]["courses"].items():
+        b, a = x["before"], x["after"]
+        L.append(f"| {c} | {b['n_graded']} | {fmt(b['a_share'])} | {a['n_graded']} | {fmt(a['a_share'])} | "
+                 f"{a['a_share'] - b['a_share']:+.3f} |")
     L += ["", "## Courses", "",
           f"Shrunk signals: (sum + C x prior) / (n + C), C = {m['C']}, n = reviews with a usable value (a letter "
           "grade A-F for the A-share, a number for the student rating), prior = the mean over every counted "
@@ -611,10 +788,12 @@ def build():
     sem_rows = json.loads(SEM_ROWS.read_text(encoding="utf-8"))
     official = json.loads(OFFICIAL.read_text(encoding="utf-8"))
     scope, per_major = elective_scope(programs)
-    qmap = quarter_mapping(sem_rows, sem_graph, official)
+    source_maps = mapping_sources(sem_rows, sem_graph, official)
+    qmap = consolidate(source_maps)
     titles = {n["id"]: n.get("title") for n in sem_graph["nodes"]}
-    return analyse(professors, scope, per_major, {q: t for q, (t, _) in qmap.items()}, quarter_alias_groups(sem_rows, quarter_crosslistings()),
-                   semester_canon(sem_rows, sem_graph), titles, {q: src for q, (_, src) in qmap.items()})
+    return analyse(professors, scope, per_major, {q: t for q, (t, _) in qmap.items()},
+                   quarter_alias_groups(sem_rows, quarter_crosslistings()), semester_canon(sem_rows, sem_graph), titles,
+                   {q: src for q, (_, src) in qmap.items()}, source_maps, elective_groups(programs))
 
 
 def main():

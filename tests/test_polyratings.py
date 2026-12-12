@@ -280,3 +280,110 @@ def test_no_difficulty_wording():
                 assert "Neither is a measure of difficulty" in line, line
     res_text = (ROOT / P.OUT_JSON).read_text(encoding="utf-8").lower()
     assert "difficult" not in res_text
+
+
+# ---------------------------------------------------------------- stage 1b: era, display threshold, audit, groups
+
+
+def rv(year, grade, prof="p1"):
+    return {"year": year, "grade": grade, "prof": prof}
+
+
+def test_era_split_boundary():
+    before, after = P.era_split([rv(2020, "A"), rv(2021, "B"), rv(2022, "C"), rv(2026, "A")])
+    assert [r["year"] for r in before] == [2020, 2021] and [r["year"] for r in after] == [2022, 2026]
+    assert P.ERA_YEAR == 2022
+
+
+def test_era_report_counts_only_letter_grades_and_needs_both_periods():
+    by_course = {
+        # before: 10 letter grades, 4 A (N/A not counted); after: 10, 8 A  -> rose by 0.4
+        "X 1000": [rv(2010, "A")] * 4 + [rv(2010, "B")] * 6 + [rv(2010, "N/A")] * 5
+                  + [rv(2023, "A")] * 8 + [rv(2023, "C")] * 2,
+        # before 10 (5 A), after 10 (3 A) -> fell by 0.2
+        "Y 1000": [rv(2005, "A")] * 5 + [rv(2005, "B")] * 5 + [rv(2024, "A")] * 3 + [rv(2024, "F")] * 7,
+        # same share both periods
+        "Z 1000": [rv(2001, "A")] * 5 + [rv(2001, "B")] * 5 + [rv(2025, "A")] * 5 + [rv(2025, "B")] * 5,
+        # only 9 letter grades after 2022 (one CR): left out
+        "W 1000": [rv(2001, "A")] * 10 + [rv(2025, "A")] * 9 + [rv(2025, "CR")],
+    }
+    e = P.era_report(by_course)
+    assert sorted(e["courses"]) == ["X 1000", "Y 1000", "Z 1000"]
+    assert e["courses"]["X 1000"] == {"before": {"n_graded": 10, "a_share": 0.4}, "after": {"n_graded": 10, "a_share": 0.8}}
+    assert (e["rose"], e["fell"], e["same"]) == (1, 1, 1)
+    assert e["mean_difference"] == pytest.approx((0.4 - 0.2 + 0) / 3, abs=1e-4)
+    # before: X .4, Y .5, Z .5 ; after: X .8, Y .3, Z .5  -> ranks (1, 2.5, 2.5) vs (3, 1, 2)
+    assert e["spearman"] == pytest.approx(P.spearman([0.4, 0.5, 0.5], [0.8, 0.3, 0.5]), abs=1e-4)
+    assert e["spearman"] < 0
+    assert P.era_report({})["spearman"] is None and P.era_report({})["mean_difference"] is None
+
+
+def test_display_threshold():
+    two_profs = [rv(2024, "A", "p1")] * 4 + [rv(2024, "B", "p2")]
+    assert P.passes_threshold(two_profs)
+    assert not P.passes_threshold([rv(2024, "A", "p1")] * 9)                  # one professor
+    assert not P.passes_threshold(two_profs[:4] + [rv(2024, "N/A", "p2")])     # 4 letter grades; N/A's professor not counted
+    assert not P.passes_threshold([rv(2024, "A", "p1")] * 3 + [rv(2024, "B", "p2")])  # 4 letter grades
+    scope = {"A 1000": ["CS", "SE"], "B 1000": ["CS"], "C 1000": ["EE"]}
+    by_course = {
+        "A 1000": two_profs,                                                    # passes 2022+ and all years
+        "B 1000": [rv(2010, "A", "p1")] * 3 + [rv(2024, "A", "p2")] * 2,        # passes only all years
+        "C 1000": [rv(2010, "A", "p1")],
+    }
+    t = P.threshold_report(by_course, scope)
+    assert t["courses"] == {"from_2022": ["A 1000"], "all_years": ["A 1000", "B 1000"]}
+    assert t["per_major"]["CS"] == {"courses": 2, "from_2022": 1, "all_years": 2}
+    assert t["per_major"]["SE"] == {"courses": 1, "from_2022": 1, "all_years": 1}
+    assert t["per_major"]["EE"] == {"courses": 1, "from_2022": 0, "all_years": 0}
+    assert t["per_major"]["ME"] == {"courses": 0, "from_2022": 0, "all_years": 0}
+
+
+def test_threshold_and_era_in_fixture_result():
+    res = fixture_result()
+    t = res["summary"]["display_threshold"]["all"]
+    # CSC 1001 has 5 letter grades from 3 professors over all years, 1 of them from 2022 on
+    assert "CSC 1001" in t["courses"]["all_years"] and "CSC 1001" not in t["courses"]["from_2022"]
+    assert res["summary"]["era"]["all"]["n_courses"] == 0
+
+
+def test_zero_review_audit_reasons():
+    source_maps = {"official": {"CSC 300": ["CSC 3000"], "CSC 600": ["CSC 6000", "CSC 6000L"]},
+                   "formerly": {"CSC 301": ["CSC 3001"], "CSC 500": ["CSC 5001"], "CSC 501": ["CSC 5001"]},
+                   "req-text": {"CSC 300": ["CSC 3001", "CSC 3000"], "CSC 400": ["CSC 4000"]}}
+    qmap = {q: t for q, (t, _) in P.consolidate(source_maps).items()}
+    assert qmap["CSC 300"] == ["CSC 3000"]                                      # official comes first
+    st = P.quarter_status(qmap, {})
+    n_all = {"CSC 3001": 0, "CSC 4000": 0, "CSC 5001": 0, "CSC 6000L": 0, "CSC 7000": 0, "CSC 3000": 4,
+             "MATH 9000": 0}
+    counts = {"CSC 300": 4, "CSC 301": 0, "CSC 500": 6, "CSC 600": 3}
+    a = P.zero_review_audit(n_all, source_maps, st, counts, {"CSC 3001": "T"})
+    assert sorted(a) == ["CSC 3001", "CSC 4000", "CSC 5001", "CSC 6000L", "CSC 7000"]   # MATH not audited
+    assert a["CSC 3001"]["why"] == "reviews excluded: counted for CSC 3000"
+    assert a["CSC 3001"]["predecessors"]["CSC 300"]["sources"] == {"req-text": ["CSC 3001", "CSC 3000"]}
+    assert a["CSC 3001"]["predecessors"]["CSC 301"] == {
+        "sources": {"formerly": ["CSC 3001"]}, "dump_reviews": 0, "status": "counted",
+        "consolidated_targets": ["CSC 3001"]}
+    assert a["CSC 4000"]["why"] == "predecessors have no reviews in the dump"
+    assert a["CSC 5001"]["why"] == "reviews excluded: merged"
+    assert a["CSC 6000L"]["why"] == "reviews excluded: one_to_many"
+    assert a["CSC 7000"] == {"title": None, "predecessors": {}, "why": "no predecessor found"}
+    # a merge into another course names it
+    st2 = P.quarter_status({"CSC 800": ["CSC 8000"], "CSC 801": ["CSC 8000"]}, {})
+    b = P.zero_review_audit({"CSC 8001": 0}, {"formerly": {"CSC 800": ["CSC 8001"]}}, st2, {"CSC 800": 2}, {})
+    assert b["CSC 8001"]["predecessors"]["CSC 800"]["status"] == "merged into CSC 8000"
+
+
+def test_elective_groups_listing(monkeypatch):
+    monkeypatch.chdir(ROOT)
+    programs = json.loads(P.PROGRAMS.read_text(encoding="utf-8"))
+    groups = P.elective_groups(programs)
+    scope, _ = P.elective_scope(programs)
+    by_id = {g["group"]: g for g in groups}
+    assert by_id["CS-g24"]["label"] == "Technical Electives" and by_id["CS-g24"]["where"] == "major groups"
+    assert by_id["CPE-security-g5"]["where"] == "Security"
+    assert all(sum(g["subjects"].values()) == g["courses"] for g in groups)
+    # the groups cover the scope exactly
+    listed = {c for m in P.MAJORS for k in [programs[m]] for g in k["groups"] + [x for c in k.get("concentrations", [])
+              for x in c["groups"]] if g.get("elective") for o in g["options"] for c in o}
+    assert listed == set(scope)
+    assert {g["major"] for g in groups} == set(P.MAJORS)

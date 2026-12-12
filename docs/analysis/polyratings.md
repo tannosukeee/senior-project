@@ -31,6 +31,40 @@ Courses in a group flagged `elective` in `programs.json`, in a major's groups or
 
 Distinct courses in scope: 415.
 
+### Elective groups
+
+Every group flagged `elective`, as `programs.json` reads it from the catalog: the group's label, the section it sits in, where it comes from (the major's own groups or a concentration), its number of distinct courses and the subjects of those courses (courses per subject).
+
+| Major | From | Group | Label | Section | Courses | Subjects |
+|---|---|---|---|---|---|---|
+| CS | major groups | CS-g24 | Technical Electives | Required Courses | 134 | CPE 27, CSC 96, DATA 5, ENGR 6 |
+| CS | major groups | CS-g25 | Approved External Electives | Approved External Electives | 134 | AERO 2, ART 6, ASTR 2, BIO 8, BMED 2, BOT 1, BUS 3, CHEM 4, COMS 11, CSC 1, EE 5, ENGL 2, ENGR 4, ENVE 2, GEOL 3, GRC 1, HLTH 3, IME 17, ISLA 2, KINE 2, MATE 1, MATH 15, MCRO 4, ME 3, MSCI 2, PHIL 10, PHYS 3, PSY 3, STAT 12 |
+| CS | Artificial Intelligence and Machine Learning | CS-artificial-intelligence-and-machine-learning-g4 | Concentration Electives | Required Courses | 17 | CSC 17 |
+| CS | Artificial Intelligence and Machine Learning | CS-artificial-intelligence-and-machine-learning-g5 | External Electives | Required Courses | 82 | ART 6, ASTR 1, BIO 5, BUS 2, CHEM 2, COMS 11, CSC 1, ENGL 2, ENGR 1, GEOL 1, GRC 1, HLTH 3, IME 10, KINE 2, MATE 1, MATH 10, MCRO 2, ME 1, MSCI 1, PHIL 10, STAT 9 |
+| CS | Data Engineering | CS-data-engineering-g5 | External Electives | Required Courses | 132 | ART 6, ASTR 2, BIO 9, BMED 2, BOT 1, BUS 3, CHEM 4, COMS 11, CSC 1, EE 5, ENGL 2, ENGR 4, GEOL 3, GRC 1, HLTH 3, IME 17, ISLA 2, KINE 2, MATE 1, MATH 16, MCRO 4, ME 3, MSCI 2, PHIL 10, PHYS 3, PSY 3, STAT 12 |
+| CS | Game Development | CS-game-development-g4 | Computer Science Electives | Required Courses | 26 | CSC 26 |
+| CS | Game Development | CS-game-development-g5 | External Electives | Required Courses | 81 | ART 6, ASTR 1, BIO 5, BUS 2, CHEM 2, COMS 10, CSC 1, ENGL 2, ENGR 1, GEOL 1, GRC 1, HLTH 3, IME 10, KINE 2, MATE 1, MATH 10, MCRO 2, ME 1, MSCI 1, PHIL 10, STAT 9 |
+| CS | Graphics | CS-graphics-g2 | Graphics Electives | Required Courses | 6 | CSC 6 |
+| CS | Graphics | CS-graphics-g3 | Concentration Electives | Required Courses | 24 | ART 2, CSC 20, ENGR 2 |
+| CS | Graphics | CS-graphics-g4 | External Electives | Required Courses | 132 | ART 6, ASTR 2, BIO 9, BMED 2, BOT 1, BUS 3, CHEM 4, COMS 11, CSC 1, EE 5, ENGL 2, ENGR 4, GEOL 3, GRC 1, HLTH 3, IME 17, ISLA 2, KINE 2, MATE 1, MATH 16, MCRO 4, ME 3, MSCI 2, PHIL 10, PHYS 3, PSY 3, STAT 12 |
+| CS | Privacy and Security | CS-privacy-and-security-g3 | Concentration Electives | Required Courses | 27 | CPE 6, CSC 19, ENGR 2 |
+| CS | Privacy and Security | CS-privacy-and-security-g5 | External Electives | Required Courses | 84 | ART 6, ASTR 1, BIO 5, BUS 2, CHEM 2, COMS 11, CSC 1, ENGL 2, ENGR 1, GEOL 1, GRC 1, HLTH 3, IME 9, KINE 2, MATE 1, MATH 13, MCRO 2, ME 1, MSCI 1, PHIL 10, STAT 9 |
+| SE | major groups | SE-g13 | Software Engineering Electives | Major Courses | 14 | CSC 14 |
+| CPE | Computer Hardware Engineering | CPE-computer-hardware-engineering-g3 | Technical Electives | Required Courses | 25 | CPE 6, EE 11, ENGR 3, IME 1, MATE 2, PHYS 2 |
+| CPE | Robotics and Autonomous Systems | CPE-robotics-and-autonomous-systems-g4 | Robotic Electives | Required Courses | 26 | BMED 1, CPE 10, CSC 4, EE 4, IME 1, ME 6 |
+| CPE | Security | CPE-security-g5 | Concentration Elective | Required Courses | 32 | CPE 4, CSC 21, ENGR 3, MATH 4 |
+| EE | major groups | EE-g31 | EE Technical Electives 1 | Approved Electrical Engineering Electives | 56 | EE 56 |
+| EE | major groups | EE-g32 | Non-EE Electives 2 | Approved Electrical Engineering Electives | 10 | CPE 7, ME 3 |
+| EE | major groups | EE-g33 | Lower-Division Electives 2 | Approved Electrical Engineering Electives | 9 | CHEM 1, CSC 2, EE 2, IME 2, ME 1, PHYS 1 |
+| ME | major groups | ME-g33 | Technical Electives | Technical Electives | 4 | ME 4 |
+| ME | Energy Resources | ME-energy-resources-g5 | Technical Electives | Technical Electives | 12 | EE 3, ME 9 |
+| ME | Manufacturing | ME-manufacturing-g6 | Manufacturing Electives | Required Courses | 14 | IME 9, ME 5 |
+| MATH | major groups | MATH-g17 | List A - General Mathematics Electives | Required Courses | 45 | CSC 2, ECON 3, ENGR 1, MATH 25, ME 1, PHYS 6, STAT 7 |
+| MATH | major groups | MATH-g18 | List B - Applied Mathematics Electives | Required Courses | 6 | MATH 6 |
+| MATH | major groups | MATH-g19 | List C - Teaching Mathematics Electives | Required Courses | 4 | MATH 4 |
+| STAT | major groups | STAT-g14 | Statistics Electives: | Statistics Electives: | 24 | CSC 6, DATA 3, ITP 1, MATH 10, STAT 4 |
+| PHYS | major groups | PHYS-g14 | Major Courses | Major Courses | 2 | CHEM 1, CSC 1 |
+
 ## Coverage per major
 
 Courses by the number of usable reviews: reviews counted for the course after the mapping below.
@@ -73,6 +107,23 @@ Courses by the number of usable reviews: reviews counted for the course after th
 | MATH | 47 | 22 | 16 | 1 | 8 |
 | STAT | 24 | 9 | 6 | 2 | 7 |
 | PHYS | 2 | 1 | 0 | 0 | 1 |
+
+## Coverage under a display threshold
+
+In-scope courses per major with at least 5 letter-graded reviews from at least 2 distinct professors, counting reviews posted in 2022 or later only, and counting every year.
+
+| Major | Courses | `all` 2022+ | `all` all years | `excl_copied` 2022+ | `excl_copied` all years | `excl_copied_or_fractional` 2022+ | `excl_copied_or_fractional` all years |
+|---|---|---|---|---|---|---|---|
+| CS | 269 | 38 | 66 | 37 | 50 | 37 | 37 |
+| SE | 14 | 1 | 2 | 1 | 1 | 1 | 1 |
+| CPE | 68 | 9 | 19 | 9 | 18 | 9 | 9 |
+| EE | 75 | 7 | 12 | 7 | 11 | 7 | 7 |
+| ME | 29 | 2 | 3 | 2 | 3 | 2 | 2 |
+| MATH | 47 | 8 | 18 | 8 | 14 | 8 | 8 |
+| STAT | 24 | 8 | 11 | 8 | 10 | 8 | 8 |
+| PHYS | 2 | 1 | 1 | 1 | 1 | 1 | 1 |
+
+Distinct in-scope courses that pass: `all` 54 (2022+) and 97 (all years); `excl_copied` 53 (2022+) and 78 (all years); `excl_copied_or_fractional` 53 (2022+) and 53 (all years).
 
 In-scope courses whose counted reviews all concern one professor (so their numbers are that one professor's): `all` 101, `excl_copied` 98, `excl_copied_or_fractional` 84.
 
@@ -161,6 +212,123 @@ Every quarter code whose only semester course is the one shown, with its mapping
 
 No semester equivalent (official mapping), in-scope subjects: 2,170 reviews (ASTR 302: 3, BIO 111: 299, BIO 161: 385, BIO 213: 148, BMED 213: 31, BOT 121: 103, CHEM 125: 335, CHEM 126: 39, CSC 203: 47, MATH 304: 24, MATH 406: 11, MATH 413: 5, MATH 482: 7, MCRO 221: 24, ME 302: 264, PHYS 142: 229, PHYS 143: 197, PHYS 313: 1, PHYS 318: 1, STAT 421: 13, STAT 427: 4).
 
+## Zero-review audit (CSC, CPE, DATA, EE)
+
+In-scope CSC, CPE, DATA, EE courses with no counted review in `all`: 108. For each, every quarter code that any mapping source (official, Formerly notes, requirement text) maps to the course, the reviews filed under that code in the whole dump, and what the consolidated mapping did with the code ("counted for X": the source order gives the code to another course).
+
+By reason: no predecessor found 59, predecessors have no reviews in the dump 41, reviews excluded: counted for CSC 4667 1, reviews excluded: counted for EE 2241 1, reviews excluded: merged 3, reviews excluded: merged into CSC 3201 2, reviews excluded: one_to_many 1.
+
+| Course | Title | Reason | Quarter predecessors (sources -> targets; dump reviews; status) |
+|---|---|---|---|
+| CPE 4160 | Autonomous Mobile Robotics | predecessors have no reviews in the dump | CPE 416 (formerly -> CPE 4160; 0 reviews; counted) |
+| CPE 4180 | Advanced Microcontrollers and Embedded Applications | predecessors have no reviews in the dump | CPE 522 (formerly -> CPE 4180; 0 reviews; counted); EE 522 (formerly -> CPE 4180; 0 reviews; counted) |
+| CPE 4220 | Network Security | predecessors have no reviews in the dump | CPE 422 (formerly -> CPE 4220; 0 reviews; counted); CSC 422 (formerly -> CPE 4220; 0 reviews; counted) |
+| CPE 4250 | Wireless Security | predecessors have no reviews in the dump | CPE 425 (formerly -> CPE 4250; 0 reviews; counted); CSC 425 (formerly -> CPE 4250; 0 reviews; counted) |
+| CPE 4400 | Special Problems for Undergraduates | predecessors have no reviews in the dump | CPE 400 (formerly -> CPE 4400; 0 reviews; counted) |
+| CPE 4455 | Design of Fault-Tolerant Systems | predecessors have no reviews in the dump | CPE 446 (formerly -> CPE 4455; 0 reviews; counted); EE 446 (formerly -> CPE 4455; 0 reviews; counted) |
+| CPE 4471 | Special Advanced Laboratory | predecessors have no reviews in the dump | CPE 479 (formerly -> CPE 4471; 0 reviews; counted) |
+| CPE 4472 | Special Advanced Activity | no predecessor found | - |
+| CPE 4491 | Seminar in Computer Engineering | no predecessor found | - |
+| CPE 4492 | Research Experience in Computer Engineering | no predecessor found | - |
+| CPE 4493 | Projects in Computer Engineering | no predecessor found | - |
+| CPE 4495 | Cooperative Education Experience | predecessors have no reviews in the dump | CPE 493 (formerly -> CPE 4495; 0 reviews; counted) |
+| CPE 4650 | Scalable Server Implementation and Testing | no predecessor found | - |
+| CPE 5300 | Computer Microarchitecture | predecessors have no reviews in the dump | CPE 515 (formerly -> CPE 5300; 0 reviews; counted); CSC 515 (formerly -> CPE 5300; 0 reviews; counted) |
+| CSC 2001L | Data Structures Laboratory | reviews excluded: one_to_many | CSC 202 (official -> CSC 2001/CSC 2001L; 102 reviews; one_to_many) |
+| CSC 2600 | Computing with Data | no predecessor found | - |
+| CSC 3001 | Modern Application Development | reviews excluded: merged | CSC 364 (formerly -> CSC 3001, official -> CSC 3001, req-text -> CSC 3001; 5 reviews; merged); CSC 464 (official -> CSC 3001; 12 reviews; merged) |
+| CSC 3203 | Cryptography Engineering and Applications | reviews excluded: merged into CSC 3201 | CSC 323 (formerly -> CSC 3203; 3 reviews; merged into CSC 3201) |
+| CSC 3250 | Introduction to Privacy: Policy and Technology | reviews excluded: merged into CSC 3201 | CSC 325 (formerly -> CSC 3250; 2 reviews; merged into CSC 3201) |
+| CSC 3662 | Introduction to Non-Relational Database Systems | no predecessor found | - |
+| CSC 4091 | Seminars in Computer Science | no predecessor found | - |
+| CSC 4092 | Research Experience in Computer Science | no predecessor found | - |
+| CSC 4093 | Projects in Computer Science | no predecessor found | - |
+| CSC 4100 | Software Evaluation | predecessors have no reviews in the dump | CSC 410 (formerly -> CSC 4100; 0 reviews; counted) |
+| CSC 4191 | Seminars in Software Engineering | no predecessor found | - |
+| CSC 4192 | Research Experience in Software Engineering | no predecessor found | - |
+| CSC 4193 | Projects in Software Engineering | no predecessor found | - |
+| CSC 4210 | Software Security | predecessors have no reviews in the dump | CSC 424 (formerly -> CSC 4210; 0 reviews; counted) |
+| CSC 4212 | Malware Design and Analysis | no predecessor found | - |
+| CSC 4214 | Binary Exploitation: Tools and Techniques | predecessors have no reviews in the dump | CSC 421 (formerly -> CSC 4214; 0 reviews; counted) |
+| CSC 4230 | Web and Cloud Security | no predecessor found | - |
+| CSC 4260 | Interdisciplinary Privacy and Security Capstone I | no predecessor found | - |
+| CSC 4261 | Senior Project - Privacy and Security Capstone II | no predecessor found | - |
+| CSC 4291 | Seminars in Privacy and Security | no predecessor found | - |
+| CSC 4292 | Research Experience in Privacy and Security | no predecessor found | - |
+| CSC 4293 | Projects in Privacy and Security | no predecessor found | - |
+| CSC 4471 | Special Advanced Laboratory | predecessors have no reviews in the dump | CSC 496 (formerly -> CSC 4471; 0 reviews; counted) |
+| CSC 4472 | Special Advanced Activity | no predecessor found | - |
+| CSC 4495 | Cooperative Education Experience | predecessors have no reviews in the dump | CSC 493 (formerly -> CSC 4495; 0 reviews; counted) |
+| CSC 4610 | Fundamentals of Machine Learning | reviews excluded: counted for CSC 4667 | CSC 487 (req-text -> CSC 4610/CSC 4667; 2 reviews; counted for CSC 4667) |
+| CSC 4620 | Foundations and Applications of Deep Learning | no predecessor found | - |
+| CSC 4691 | Seminars in Data Engineering | no predecessor found | - |
+| CSC 4692 | Research Experience in Data Engineering | no predecessor found | - |
+| CSC 4693 | Projects in Data Engineering | no predecessor found | - |
+| CSC 4760 | Real-Time 3D Computer Graphics Software | predecessors have no reviews in the dump | CPE 476 (formerly -> CSC 4760; 0 reviews; counted); CSC 476 (formerly -> CSC 4760; 0 reviews; counted) |
+| CSC 4770 | Special Advanced Topics in Computer Graphics | predecessors have no reviews in the dump | CSC 478 (formerly -> CSC 4770; 0 reviews; counted) |
+| CSC 4791 | Seminars in Graphics | no predecessor found | - |
+| CSC 4792 | Research Experience in Graphics | no predecessor found | - |
+| CSC 4793 | Projects in Graphics | no predecessor found | - |
+| CSC 4881 | Semantic Computing | no predecessor found | - |
+| CSC 4891 | Seminars in Artificial Intelligence and Machine Learning | no predecessor found | - |
+| CSC 4892 | Research Experience in Artificial Intelligence and Machine Learning | no predecessor found | - |
+| CSC 4893 | Projects in Artificial Intelligence and Machine Learning | no predecessor found | - |
+| CSC 4991 | Seminars in Game Development | no predecessor found | - |
+| CSC 4992 | Research Experience in Game Development | no predecessor found | - |
+| CSC 4993 | Projects in Game Development | no predecessor found | - |
+| CSC 5170 | Special Advanced Topics in Software Engineering | no predecessor found | - |
+| CSC 5201 | Computer Security and Privacy | predecessors have no reviews in the dump | CSC 521 (formerly -> CSC 5201; 0 reviews; counted) |
+| CSC 5210 | Software Security | no predecessor found | - |
+| CSC 5220 | Advanced Network Security and Privacy | predecessors have no reviews in the dump | CSC 522 (formerly -> CSC 5220; 0 reviews; counted) |
+| CSC 5270 | Special Advanced Topics in Computer Security | no predecessor found | - |
+| CSC 5370 | Special Advanced Topics in Programming Languages | no predecessor found | - |
+| CSC 5447 | Advanced Algorithmic Graph Theory | no predecessor found | - |
+| CSC 5571 | Special Advanced Laboratory | no predecessor found | - |
+| CSC 5572 | Special Advanced Activity | no predecessor found | - |
+| CSC 5666 | Advanced Machine Learning | predecessors have no reviews in the dump | CSC 566 (formerly -> CSC 5666; 0 reviews; counted) |
+| CSC 5670 | Special Advanced Topics in Computer Systems | no predecessor found | - |
+| CSC 5740 | Advanced Compute Shaders in Computer Graphics | predecessors have no reviews in the dump | CSC 574 (formerly -> CSC 5740; 0 reviews; counted) |
+| CSC 5770 | Special Advanced Topics in Computer Graphics | no predecessor found | - |
+| CSC 5820 | Computational Linguistics | predecessors have no reviews in the dump | CSC 582 (formerly -> CSC 5820; 0 reviews; counted) |
+| CSC 5870 | Special Advanced Topics in Artificial Intelligence | no predecessor found | - |
+| CSC 5887 | Advanced Deep Learning | predecessors have no reviews in the dump | CSC 587 (formerly -> CSC 5887; 0 reviews; counted) |
+| DATA 3302 | Data Visualization | no predecessor found | - |
+| DATA 4632 | Graph Mining | no predecessor found | - |
+| DATA 4720 | Data Science Seminar | predecessors have no reviews in the dump | DATA 472 (formerly -> DATA 4720; 0 reviews; counted) |
+| EE 2115L | Circuits & Electronics Laboratory for Non-Majors | reviews excluded: counted for EE 2241 | EE 241 (req-text -> EE 2115L/EE 2241; 35 reviews; counted for EE 2241) |
+| EE 2261 | Introduction to C Programming with a Hardware Emphasis | predecessors have no reviews in the dump | EE 261 (formerly -> EE 2261; 0 reviews; counted) |
+| EE 2262 | Object-Oriented Programming with a Hardware Emphasis | predecessors have no reviews in the dump | EE 262 (formerly -> EE 2262; 0 reviews; counted) |
+| EE 3255 | Electric Machines and Power Systems | reviews excluded: merged | EE 225 (req-text -> EE 3255; 0 reviews; merged); EE 255 (formerly -> EE 3255, req-text -> EE 3255; 52 reviews; merged) |
+| EE 4418L | Photonic Engineering Laboratory | predecessors have no reviews in the dump | EE 458 (formerly -> EE 4418L; 0 reviews; counted) |
+| EE 4425L | Signal Integrity Electronics and Test Automation Laboratory | no predecessor found | - |
+| EE 4431 | Computer-Aided Design of VLSI Devices | reviews excluded: merged | CPE 441 (formerly -> EE 4431; 0 reviews; merged); EE 431 (formerly -> EE 4431, req-text -> EE 4431; 1 reviews; merged) |
+| EE 4435 | Industrial Power Control and Automation | predecessors have no reviews in the dump | EE 435 (formerly -> EE 4435; 0 reviews; counted) |
+| EE 4440L | Wireless Communications Laboratory | predecessors have no reviews in the dump | EE 480 (formerly -> EE 4440L; 0 reviews; counted) |
+| EE 4452 | Advanced Analog and Mixed-Signal Electronics Laboratory | predecessors have no reviews in the dump | EE 452 (formerly -> EE 4452; 0 reviews; counted) |
+| EE 4456 | Modern Communication Systems Laboratory | predecessors have no reviews in the dump | EE 456 (formerly -> EE 4456; 0 reviews; counted) |
+| EE 4471 | Special Advanced Laboratory | predecessors have no reviews in the dump | EE 471 (formerly -> EE 4471; 0 reviews; counted) |
+| EE 5344 | Phased Array Antennas | no predecessor found | - |
+| EE 5424 | Principles of Remote Sensing and Radar | no predecessor found | - |
+| EE 5428 | Computer Vision | no predecessor found | - |
+| EE 5500 | Individual Study | predecessors have no reviews in the dump | EE 500 (formerly -> EE 5500; 0 reviews; counted) |
+| EE 5509 | Computational Intelligence | predecessors have no reviews in the dump | EE 509 (formerly -> EE 5509; 0 reviews; counted) |
+| EE 5510 | Advanced Power Electronics | predecessors have no reviews in the dump | EE 527 (formerly -> EE 5510; 0 reviews; counted) |
+| EE 5512 | Advanced Control Techniques in Modern Power Systems | no predecessor found | - |
+| EE 5513 | Modern Control Systems | no predecessor found | - |
+| EE 5514 | Advanced Modern Control Systems | no predecessor found | - |
+| EE 5515 | Advanced Digital Signal Processing | no predecessor found | - |
+| EE 5517 | Data Analytics for Cyber-Physical Systems | no predecessor found | - |
+| EE 5519 | Electric Power Distribution and Microgrids | no predecessor found | - |
+| EE 5524 | Solid State Electronics | predecessors have no reviews in the dump | EE 524 (formerly -> EE 5524; 0 reviews; counted) |
+| EE 5526 | Advanced Digital Communications | predecessors have no reviews in the dump | EE 526 (formerly -> EE 5526; 0 reviews; counted) |
+| EE 5530 | Advanced Photonic Systems | predecessors have no reviews in the dump | EE 530 (formerly -> EE 5530; 0 reviews; counted) |
+| EE 5531 | Advanced VLSI Design and Validation | predecessors have no reviews in the dump | CPE 541 (formerly -> EE 5531; 0 reviews; merged); EE 531 (formerly -> EE 5531; 0 reviews; merged) |
+| EE 5532 | VLSI Test Laboratory | predecessors have no reviews in the dump | CPE 532 (formerly -> EE 5532; 0 reviews; counted); EE 532 (formerly -> EE 5532; 0 reviews; counted) |
+| EE 5535 | Utility Applications of Power Electronics and Power Quality | no predecessor found | - |
+| EE 5544 | Solid-state Electronics Laboratory | predecessors have no reviews in the dump | EE 544 (formerly -> EE 5544; 0 reviews; counted) |
+| EE 5571 | Special Advanced Laboratory | predecessors have no reviews in the dump | EE 571 (formerly -> EE 5571; 0 reviews; counted) |
+| EE 5594 | Professional Engineer Examination | no predecessor found | - |
+
 ## Copied-average reviews
 
 A review is "copied" when its three ratings equal its professor's averages exactly. A review form gives whole numbers 0-4, so a rating with a fraction is noted too ("fractional"). Counted in-scope reviews (`all`): 5,903.
@@ -222,6 +390,52 @@ Raw grade values in "other": CR, N/A, NC, W.
 | 2024 | 283 | 273 | 273 |
 | 2025 | 648 | 619 | 619 |
 | 2026 | 718 | 680 | 680 |
+
+## Reported grades before and after 2022
+
+In-scope courses with at least 10 letter-graded reviews posted before 2022 and at least 10 posted in 2022 or later. Difference = A-share from 2022 on minus A-share before 2022; Spearman = rank correlation of the courses' A-shares in the two periods.
+
+| | Courses | Mean difference | Rose | Fell | Same | Spearman |
+|---|---|---|---|---|---|---|
+| `all` | 31 | 0.172 | 26 | 4 | 1 | 0.374 |
+| `excl_copied` | 28 | 0.183 | 22 | 5 | 1 | 0.346 |
+| `excl_copied_or_fractional` | 0 | - | 0 | 0 | 0 | - |
+
+Per course (`all`):
+
+| Course | n before | A-share before | n 2022+ | A-share 2022+ | Difference |
+|---|---|---|---|---|---|
+| BIO 1113 | 12 | 0.500 | 14 | 0.357 | -0.143 |
+| BIO 1114 | 38 | 0.342 | 15 | 0.533 | +0.191 |
+| BIO 2217 | 44 | 0.455 | 23 | 0.696 | +0.241 |
+| CHEM 1122 | 234 | 0.291 | 80 | 0.388 | +0.097 |
+| CPE 2301 | 61 | 0.459 | 26 | 0.808 | +0.349 |
+| CPE 4300 | 43 | 0.372 | 11 | 0.818 | +0.446 |
+| CSC 2001 | 12 | 0.667 | 15 | 0.667 | +0.000 |
+| CSC 3445 | 30 | 0.367 | 10 | 0.400 | +0.033 |
+| CSC 3449 | 84 | 0.333 | 41 | 0.683 | +0.350 |
+| CSC 3665 | 20 | 0.450 | 19 | 0.579 | +0.129 |
+| ECON 3030 | 56 | 0.446 | 17 | 0.706 | +0.259 |
+| EE 2115 | 68 | 0.426 | 15 | 0.733 | +0.307 |
+| EE 2201 | 116 | 0.552 | 34 | 0.824 | +0.272 |
+| EE 2211 | 95 | 0.421 | 14 | 0.714 | +0.293 |
+| EE 2212 | 69 | 0.406 | 18 | 0.722 | +0.316 |
+| EE 2241 | 15 | 0.667 | 12 | 0.750 | +0.083 |
+| EE 3302 | 17 | 0.471 | 16 | 0.625 | +0.154 |
+| EE 3335 | 17 | 0.529 | 27 | 0.481 | -0.048 |
+| IME 1140 | 67 | 0.642 | 30 | 0.767 | +0.125 |
+| IME 1141 | 56 | 0.982 | 19 | 0.947 | -0.035 |
+| IME 1142 | 51 | 0.961 | 21 | 1.000 | +0.039 |
+| MATE 1220 | 135 | 0.430 | 63 | 0.730 | +0.301 |
+| MATH 2263 | 535 | 0.419 | 136 | 0.574 | +0.155 |
+| MATH 3152 | 26 | 0.462 | 13 | 0.615 | +0.154 |
+| MATH 3351 | 85 | 0.412 | 36 | 0.528 | +0.116 |
+| ME 2210 | 257 | 0.381 | 72 | 0.583 | +0.202 |
+| ME 3302 | 48 | 0.292 | 17 | 0.588 | +0.296 |
+| ME 3318 | 51 | 0.333 | 10 | 0.600 | +0.267 |
+| PHYS 2211 | 51 | 0.333 | 15 | 0.667 | +0.333 |
+| STAT 1510 | 25 | 0.600 | 22 | 0.500 | -0.100 |
+| STAT 3800 | 29 | 0.448 | 10 | 0.600 | +0.152 |
 
 ## Courses
 

@@ -29630,6 +29630,484 @@
  },
  "scope": {
   "courses": 415,
+  "groups": [
+   {
+    "courses": 134,
+    "group": "CS-g24",
+    "label": "Technical Electives",
+    "major": "CS",
+    "section": "Required Courses",
+    "subjects": {
+     "CPE": 27,
+     "CSC": 96,
+     "DATA": 5,
+     "ENGR": 6
+    },
+    "where": "major groups"
+   },
+   {
+    "courses": 134,
+    "group": "CS-g25",
+    "label": "Approved External Electives",
+    "major": "CS",
+    "section": "Approved External Electives",
+    "subjects": {
+     "AERO": 2,
+     "ART": 6,
+     "ASTR": 2,
+     "BIO": 8,
+     "BMED": 2,
+     "BOT": 1,
+     "BUS": 3,
+     "CHEM": 4,
+     "COMS": 11,
+     "CSC": 1,
+     "EE": 5,
+     "ENGL": 2,
+     "ENGR": 4,
+     "ENVE": 2,
+     "GEOL": 3,
+     "GRC": 1,
+     "HLTH": 3,
+     "IME": 17,
+     "ISLA": 2,
+     "KINE": 2,
+     "MATE": 1,
+     "MATH": 15,
+     "MCRO": 4,
+     "ME": 3,
+     "MSCI": 2,
+     "PHIL": 10,
+     "PHYS": 3,
+     "PSY": 3,
+     "STAT": 12
+    },
+    "where": "major groups"
+   },
+   {
+    "courses": 17,
+    "group": "CS-artificial-intelligence-and-machine-learning-g4",
+    "label": "Concentration Electives",
+    "major": "CS",
+    "section": "Required Courses",
+    "subjects": {
+     "CSC": 17
+    },
+    "where": "Artificial Intelligence and Machine Learning"
+   },
+   {
+    "courses": 82,
+    "group": "CS-artificial-intelligence-and-machine-learning-g5",
+    "label": "External Electives",
+    "major": "CS",
+    "section": "Required Courses",
+    "subjects": {
+     "ART": 6,
+     "ASTR": 1,
+     "BIO": 5,
+     "BUS": 2,
+     "CHEM": 2,
+     "COMS": 11,
+     "CSC": 1,
+     "ENGL": 2,
+     "ENGR": 1,
+     "GEOL": 1,
+     "GRC": 1,
+     "HLTH": 3,
+     "IME": 10,
+     "KINE": 2,
+     "MATE": 1,
+     "MATH": 10,
+     "MCRO": 2,
+     "ME": 1,
+     "MSCI": 1,
+     "PHIL": 10,
+     "STAT": 9
+    },
+    "where": "Artificial Intelligence and Machine Learning"
+   },
+   {
+    "courses": 132,
+    "group": "CS-data-engineering-g5",
+    "label": "External Electives",
+    "major": "CS",
+    "section": "Required Courses",
+    "subjects": {
+     "ART": 6,
+     "ASTR": 2,
+     "BIO": 9,
+     "BMED": 2,
+     "BOT": 1,
+     "BUS": 3,
+     "CHEM": 4,
+     "COMS": 11,
+     "CSC": 1,
+     "EE": 5,
+     "ENGL": 2,
+     "ENGR": 4,
+     "GEOL": 3,
+     "GRC": 1,
+     "HLTH": 3,
+     "IME": 17,
+     "ISLA": 2,
+     "KINE": 2,
+     "MATE": 1,
+     "MATH": 16,
+     "MCRO": 4,
+     "ME": 3,
+     "MSCI": 2,
+     "PHIL": 10,
+     "PHYS": 3,
+     "PSY": 3,
+     "STAT": 12
+    },
+    "where": "Data Engineering"
+   },
+   {
+    "courses": 26,
+    "group": "CS-game-development-g4",
+    "label": "Computer Science Electives",
+    "major": "CS",
+    "section": "Required Courses",
+    "subjects": {
+     "CSC": 26
+    },
+    "where": "Game Development"
+   },
+   {
+    "courses": 81,
+    "group": "CS-game-development-g5",
+    "label": "External Electives",
+    "major": "CS",
+    "section": "Required Courses",
+    "subjects": {
+     "ART": 6,
+     "ASTR": 1,
+     "BIO": 5,
+     "BUS": 2,
+     "CHEM": 2,
+     "COMS": 10,
+     "CSC": 1,
+     "ENGL": 2,
+     "ENGR": 1,
+     "GEOL": 1,
+     "GRC": 1,
+     "HLTH": 3,
+     "IME": 10,
+     "KINE": 2,
+     "MATE": 1,
+     "MATH": 10,
+     "MCRO": 2,
+     "ME": 1,
+     "MSCI": 1,
+     "PHIL": 10,
+     "STAT": 9
+    },
+    "where": "Game Development"
+   },
+   {
+    "courses": 6,
+    "group": "CS-graphics-g2",
+    "label": "Graphics Electives",
+    "major": "CS",
+    "section": "Required Courses",
+    "subjects": {
+     "CSC": 6
+    },
+    "where": "Graphics"
+   },
+   {
+    "courses": 24,
+    "group": "CS-graphics-g3",
+    "label": "Concentration Electives",
+    "major": "CS",
+    "section": "Required Courses",
+    "subjects": {
+     "ART": 2,
+     "CSC": 20,
+     "ENGR": 2
+    },
+    "where": "Graphics"
+   },
+   {
+    "courses": 132,
+    "group": "CS-graphics-g4",
+    "label": "External Electives",
+    "major": "CS",
+    "section": "Required Courses",
+    "subjects": {
+     "ART": 6,
+     "ASTR": 2,
+     "BIO": 9,
+     "BMED": 2,
+     "BOT": 1,
+     "BUS": 3,
+     "CHEM": 4,
+     "COMS": 11,
+     "CSC": 1,
+     "EE": 5,
+     "ENGL": 2,
+     "ENGR": 4,
+     "GEOL": 3,
+     "GRC": 1,
+     "HLTH": 3,
+     "IME": 17,
+     "ISLA": 2,
+     "KINE": 2,
+     "MATE": 1,
+     "MATH": 16,
+     "MCRO": 4,
+     "ME": 3,
+     "MSCI": 2,
+     "PHIL": 10,
+     "PHYS": 3,
+     "PSY": 3,
+     "STAT": 12
+    },
+    "where": "Graphics"
+   },
+   {
+    "courses": 27,
+    "group": "CS-privacy-and-security-g3",
+    "label": "Concentration Electives",
+    "major": "CS",
+    "section": "Required Courses",
+    "subjects": {
+     "CPE": 6,
+     "CSC": 19,
+     "ENGR": 2
+    },
+    "where": "Privacy and Security"
+   },
+   {
+    "courses": 84,
+    "group": "CS-privacy-and-security-g5",
+    "label": "External Electives",
+    "major": "CS",
+    "section": "Required Courses",
+    "subjects": {
+     "ART": 6,
+     "ASTR": 1,
+     "BIO": 5,
+     "BUS": 2,
+     "CHEM": 2,
+     "COMS": 11,
+     "CSC": 1,
+     "ENGL": 2,
+     "ENGR": 1,
+     "GEOL": 1,
+     "GRC": 1,
+     "HLTH": 3,
+     "IME": 9,
+     "KINE": 2,
+     "MATE": 1,
+     "MATH": 13,
+     "MCRO": 2,
+     "ME": 1,
+     "MSCI": 1,
+     "PHIL": 10,
+     "STAT": 9
+    },
+    "where": "Privacy and Security"
+   },
+   {
+    "courses": 14,
+    "group": "SE-g13",
+    "label": "Software Engineering Electives",
+    "major": "SE",
+    "section": "Major Courses",
+    "subjects": {
+     "CSC": 14
+    },
+    "where": "major groups"
+   },
+   {
+    "courses": 25,
+    "group": "CPE-computer-hardware-engineering-g3",
+    "label": "Technical Electives",
+    "major": "CPE",
+    "section": "Required Courses",
+    "subjects": {
+     "CPE": 6,
+     "EE": 11,
+     "ENGR": 3,
+     "IME": 1,
+     "MATE": 2,
+     "PHYS": 2
+    },
+    "where": "Computer Hardware Engineering"
+   },
+   {
+    "courses": 26,
+    "group": "CPE-robotics-and-autonomous-systems-g4",
+    "label": "Robotic Electives",
+    "major": "CPE",
+    "section": "Required Courses",
+    "subjects": {
+     "BMED": 1,
+     "CPE": 10,
+     "CSC": 4,
+     "EE": 4,
+     "IME": 1,
+     "ME": 6
+    },
+    "where": "Robotics and Autonomous Systems"
+   },
+   {
+    "courses": 32,
+    "group": "CPE-security-g5",
+    "label": "Concentration Elective",
+    "major": "CPE",
+    "section": "Required Courses",
+    "subjects": {
+     "CPE": 4,
+     "CSC": 21,
+     "ENGR": 3,
+     "MATH": 4
+    },
+    "where": "Security"
+   },
+   {
+    "courses": 56,
+    "group": "EE-g31",
+    "label": "EE Technical Electives 1",
+    "major": "EE",
+    "section": "Approved Electrical Engineering Electives",
+    "subjects": {
+     "EE": 56
+    },
+    "where": "major groups"
+   },
+   {
+    "courses": 10,
+    "group": "EE-g32",
+    "label": "Non-EE Electives 2",
+    "major": "EE",
+    "section": "Approved Electrical Engineering Electives",
+    "subjects": {
+     "CPE": 7,
+     "ME": 3
+    },
+    "where": "major groups"
+   },
+   {
+    "courses": 9,
+    "group": "EE-g33",
+    "label": "Lower-Division Electives 2",
+    "major": "EE",
+    "section": "Approved Electrical Engineering Electives",
+    "subjects": {
+     "CHEM": 1,
+     "CSC": 2,
+     "EE": 2,
+     "IME": 2,
+     "ME": 1,
+     "PHYS": 1
+    },
+    "where": "major groups"
+   },
+   {
+    "courses": 4,
+    "group": "ME-g33",
+    "label": "Technical Electives",
+    "major": "ME",
+    "section": "Technical Electives",
+    "subjects": {
+     "ME": 4
+    },
+    "where": "major groups"
+   },
+   {
+    "courses": 12,
+    "group": "ME-energy-resources-g5",
+    "label": "Technical Electives",
+    "major": "ME",
+    "section": "Technical Electives",
+    "subjects": {
+     "EE": 3,
+     "ME": 9
+    },
+    "where": "Energy Resources"
+   },
+   {
+    "courses": 14,
+    "group": "ME-manufacturing-g6",
+    "label": "Manufacturing Electives",
+    "major": "ME",
+    "section": "Required Courses",
+    "subjects": {
+     "IME": 9,
+     "ME": 5
+    },
+    "where": "Manufacturing"
+   },
+   {
+    "courses": 45,
+    "group": "MATH-g17",
+    "label": "List A - General Mathematics Electives",
+    "major": "MATH",
+    "section": "Required Courses",
+    "subjects": {
+     "CSC": 2,
+     "ECON": 3,
+     "ENGR": 1,
+     "MATH": 25,
+     "ME": 1,
+     "PHYS": 6,
+     "STAT": 7
+    },
+    "where": "major groups"
+   },
+   {
+    "courses": 6,
+    "group": "MATH-g18",
+    "label": "List B - Applied Mathematics Electives",
+    "major": "MATH",
+    "section": "Required Courses",
+    "subjects": {
+     "MATH": 6
+    },
+    "where": "major groups"
+   },
+   {
+    "courses": 4,
+    "group": "MATH-g19",
+    "label": "List C - Teaching Mathematics Electives",
+    "major": "MATH",
+    "section": "Required Courses",
+    "subjects": {
+     "MATH": 4
+    },
+    "where": "major groups"
+   },
+   {
+    "courses": 24,
+    "group": "STAT-g14",
+    "label": "Statistics Electives:",
+    "major": "STAT",
+    "section": "Statistics Electives:",
+    "subjects": {
+     "CSC": 6,
+     "DATA": 3,
+     "ITP": 1,
+     "MATH": 10,
+     "STAT": 4
+    },
+    "where": "major groups"
+   },
+   {
+    "courses": 2,
+    "group": "PHYS-g14",
+    "label": "Major Courses",
+    "major": "PHYS",
+    "section": "Major Courses",
+    "subjects": {
+     "CHEM": 1,
+     "CSC": 1
+    },
+    "where": "major groups"
+   }
+  ],
   "per_major": {
    "CPE": {
     "concentrations_only": 68,
@@ -29962,9 +30440,1188 @@
     }
    }
   },
+  "display_threshold": {
+   "all": {
+    "courses": {
+     "all_years": [
+      "ART 1102",
+      "ASTR 3301",
+      "BIO 1113",
+      "BIO 1114",
+      "BIO 2217",
+      "BIO 3312",
+      "BIO 3351",
+      "BMED 2310",
+      "BUS 2212",
+      "BUS 3302",
+      "CHEM 1120",
+      "CHEM 1122",
+      "COMS 2213",
+      "COMS 3301",
+      "CPE 2301",
+      "CPE 3160",
+      "CPE 3300",
+      "CPE 4300",
+      "CPE 4464",
+      "CSC 2001",
+      "CSC 3445",
+      "CSC 3449",
+      "CSC 3665",
+      "CSC 4036",
+      "CSC 4184",
+      "CSC 4310",
+      "CSC 4470",
+      "CSC 4710",
+      "CSC 4880",
+      "CSC 5100",
+      "DATA 3301",
+      "ECON 3030",
+      "ECON 4010",
+      "EE 2115",
+      "EE 2201",
+      "EE 2211",
+      "EE 2212",
+      "EE 2241",
+      "EE 3255L",
+      "EE 3302",
+      "EE 3302L",
+      "EE 3308",
+      "EE 3308L",
+      "EE 3335",
+      "EE 3335L",
+      "EE 4406",
+      "EE 4412",
+      "EE 4419",
+      "EE 5525",
+      "EE 5533",
+      "ENGL 3387",
+      "ENGR 2211",
+      "IME 1140",
+      "IME 1141",
+      "IME 1142",
+      "IME 1156",
+      "IME 1223",
+      "IME 3303",
+      "IME 3326",
+      "ITP 3303",
+      "KINE 2266",
+      "MATE 1220",
+      "MATE 3340",
+      "MATH 2263",
+      "MATH 2343",
+      "MATH 3055",
+      "MATH 3111",
+      "MATH 3152",
+      "MATH 3351",
+      "MATH 3511",
+      "MATH 3971",
+      "MATH 4264",
+      "MATH 4352",
+      "MATH 4911",
+      "ME 2210",
+      "ME 3302",
+      "ME 3305",
+      "ME 3313",
+      "ME 3318",
+      "PHIL 3321",
+      "PHIL 3331",
+      "PHIL 3341",
+      "PHYS 1141",
+      "PHYS 2211",
+      "PHYS 3323",
+      "PSY 3302",
+      "PSY 3350",
+      "STAT 1510",
+      "STAT 1810",
+      "STAT 2610",
+      "STAT 3430",
+      "STAT 3530",
+      "STAT 3540",
+      "STAT 3800",
+      "STAT 4610",
+      "STAT 4620",
+      "STAT 4790"
+     ],
+     "from_2022": [
+      "ART 1102",
+      "BIO 1113",
+      "BIO 1114",
+      "BIO 2217",
+      "CHEM 1120",
+      "CHEM 1122",
+      "COMS 2213",
+      "CPE 2301",
+      "CPE 3160",
+      "CPE 3300",
+      "CPE 4300",
+      "CSC 2001",
+      "CSC 3445",
+      "CSC 3449",
+      "CSC 3665",
+      "CSC 4184",
+      "CSC 4880",
+      "DATA 3301",
+      "ECON 3030",
+      "EE 2115",
+      "EE 2201",
+      "EE 2211",
+      "EE 2212",
+      "EE 2241",
+      "EE 3255L",
+      "EE 3302",
+      "EE 3302L",
+      "EE 3335",
+      "EE 3335L",
+      "ENGR 2211",
+      "IME 1140",
+      "IME 1141",
+      "IME 1142",
+      "ITP 3303",
+      "KINE 2266",
+      "MATE 1220",
+      "MATH 2263",
+      "MATH 2343",
+      "MATH 3152",
+      "MATH 3351",
+      "ME 2210",
+      "ME 3302",
+      "ME 3313",
+      "ME 3318",
+      "PHYS 1141",
+      "PHYS 2211",
+      "STAT 1510",
+      "STAT 1810",
+      "STAT 2610",
+      "STAT 3430",
+      "STAT 3530",
+      "STAT 3540",
+      "STAT 3800",
+      "STAT 4610"
+     ]
+    },
+    "per_major": {
+     "CPE": {
+      "all_years": 19,
+      "courses": 68,
+      "from_2022": 9
+     },
+     "CS": {
+      "all_years": 66,
+      "courses": 269,
+      "from_2022": 38
+     },
+     "EE": {
+      "all_years": 12,
+      "courses": 75,
+      "from_2022": 7
+     },
+     "MATH": {
+      "all_years": 18,
+      "courses": 47,
+      "from_2022": 8
+     },
+     "ME": {
+      "all_years": 3,
+      "courses": 29,
+      "from_2022": 2
+     },
+     "PHYS": {
+      "all_years": 1,
+      "courses": 2,
+      "from_2022": 1
+     },
+     "SE": {
+      "all_years": 2,
+      "courses": 14,
+      "from_2022": 1
+     },
+     "STAT": {
+      "all_years": 11,
+      "courses": 24,
+      "from_2022": 8
+     }
+    },
+    "rule": "at least 5 letter-graded reviews from at least 2 distinct professors"
+   },
+   "excl_copied": {
+    "courses": {
+     "all_years": [
+      "BIO 1113",
+      "BIO 1114",
+      "BIO 2217",
+      "BIO 3312",
+      "BIO 3351",
+      "BMED 2310",
+      "CHEM 1120",
+      "CHEM 1122",
+      "COMS 2213",
+      "CPE 2301",
+      "CPE 3160",
+      "CPE 3300",
+      "CPE 4300",
+      "CPE 4464",
+      "CSC 2001",
+      "CSC 3445",
+      "CSC 3449",
+      "CSC 3665",
+      "CSC 4184",
+      "CSC 4310",
+      "CSC 4880",
+      "DATA 3301",
+      "ECON 3030",
+      "ECON 4010",
+      "EE 2115",
+      "EE 2201",
+      "EE 2211",
+      "EE 2212",
+      "EE 2241",
+      "EE 3255L",
+      "EE 3302",
+      "EE 3302L",
+      "EE 3308",
+      "EE 3308L",
+      "EE 3335",
+      "EE 3335L",
+      "EE 4406",
+      "EE 4412",
+      "EE 4419",
+      "EE 5525",
+      "ENGR 2211",
+      "IME 1140",
+      "IME 1141",
+      "IME 1142",
+      "IME 1156",
+      "IME 1223",
+      "IME 3326",
+      "ITP 3303",
+      "KINE 2266",
+      "MATE 1220",
+      "MATE 3340",
+      "MATH 2263",
+      "MATH 2343",
+      "MATH 3111",
+      "MATH 3152",
+      "MATH 3351",
+      "MATH 3971",
+      "MATH 4264",
+      "MATH 4911",
+      "ME 2210",
+      "ME 3302",
+      "ME 3305",
+      "ME 3313",
+      "ME 3318",
+      "PHIL 3321",
+      "PHIL 3331",
+      "PHYS 1141",
+      "PHYS 2211",
+      "PHYS 3323",
+      "STAT 1510",
+      "STAT 1810",
+      "STAT 2610",
+      "STAT 3430",
+      "STAT 3530",
+      "STAT 3540",
+      "STAT 3800",
+      "STAT 4610",
+      "STAT 4790"
+     ],
+     "from_2022": [
+      "BIO 1113",
+      "BIO 1114",
+      "BIO 2217",
+      "CHEM 1120",
+      "CHEM 1122",
+      "COMS 2213",
+      "CPE 2301",
+      "CPE 3160",
+      "CPE 3300",
+      "CPE 4300",
+      "CSC 2001",
+      "CSC 3445",
+      "CSC 3449",
+      "CSC 3665",
+      "CSC 4184",
+      "CSC 4880",
+      "DATA 3301",
+      "ECON 3030",
+      "EE 2115",
+      "EE 2201",
+      "EE 2211",
+      "EE 2212",
+      "EE 2241",
+      "EE 3255L",
+      "EE 3302",
+      "EE 3302L",
+      "EE 3335",
+      "EE 3335L",
+      "ENGR 2211",
+      "IME 1140",
+      "IME 1141",
+      "IME 1142",
+      "ITP 3303",
+      "KINE 2266",
+      "MATE 1220",
+      "MATH 2263",
+      "MATH 2343",
+      "MATH 3152",
+      "MATH 3351",
+      "ME 2210",
+      "ME 3302",
+      "ME 3313",
+      "ME 3318",
+      "PHYS 1141",
+      "PHYS 2211",
+      "STAT 1510",
+      "STAT 1810",
+      "STAT 2610",
+      "STAT 3430",
+      "STAT 3530",
+      "STAT 3540",
+      "STAT 3800",
+      "STAT 4610"
+     ]
+    },
+    "per_major": {
+     "CPE": {
+      "all_years": 18,
+      "courses": 68,
+      "from_2022": 9
+     },
+     "CS": {
+      "all_years": 50,
+      "courses": 269,
+      "from_2022": 37
+     },
+     "EE": {
+      "all_years": 11,
+      "courses": 75,
+      "from_2022": 7
+     },
+     "MATH": {
+      "all_years": 14,
+      "courses": 47,
+      "from_2022": 8
+     },
+     "ME": {
+      "all_years": 3,
+      "courses": 29,
+      "from_2022": 2
+     },
+     "PHYS": {
+      "all_years": 1,
+      "courses": 2,
+      "from_2022": 1
+     },
+     "SE": {
+      "all_years": 1,
+      "courses": 14,
+      "from_2022": 1
+     },
+     "STAT": {
+      "all_years": 10,
+      "courses": 24,
+      "from_2022": 8
+     }
+    },
+    "rule": "at least 5 letter-graded reviews from at least 2 distinct professors"
+   },
+   "excl_copied_or_fractional": {
+    "courses": {
+     "all_years": [
+      "BIO 1113",
+      "BIO 1114",
+      "BIO 2217",
+      "CHEM 1120",
+      "CHEM 1122",
+      "COMS 2213",
+      "CPE 2301",
+      "CPE 3160",
+      "CPE 3300",
+      "CPE 4300",
+      "CSC 2001",
+      "CSC 3445",
+      "CSC 3449",
+      "CSC 3665",
+      "CSC 4184",
+      "CSC 4880",
+      "DATA 3301",
+      "ECON 3030",
+      "EE 2115",
+      "EE 2201",
+      "EE 2211",
+      "EE 2212",
+      "EE 2241",
+      "EE 3255L",
+      "EE 3302",
+      "EE 3302L",
+      "EE 3335",
+      "EE 3335L",
+      "ENGR 2211",
+      "IME 1140",
+      "IME 1141",
+      "IME 1142",
+      "ITP 3303",
+      "KINE 2266",
+      "MATE 1220",
+      "MATH 2263",
+      "MATH 2343",
+      "MATH 3152",
+      "MATH 3351",
+      "ME 2210",
+      "ME 3302",
+      "ME 3313",
+      "ME 3318",
+      "PHYS 1141",
+      "PHYS 2211",
+      "STAT 1510",
+      "STAT 1810",
+      "STAT 2610",
+      "STAT 3430",
+      "STAT 3530",
+      "STAT 3540",
+      "STAT 3800",
+      "STAT 4610"
+     ],
+     "from_2022": [
+      "BIO 1113",
+      "BIO 1114",
+      "BIO 2217",
+      "CHEM 1120",
+      "CHEM 1122",
+      "COMS 2213",
+      "CPE 2301",
+      "CPE 3160",
+      "CPE 3300",
+      "CPE 4300",
+      "CSC 2001",
+      "CSC 3445",
+      "CSC 3449",
+      "CSC 3665",
+      "CSC 4184",
+      "CSC 4880",
+      "DATA 3301",
+      "ECON 3030",
+      "EE 2115",
+      "EE 2201",
+      "EE 2211",
+      "EE 2212",
+      "EE 2241",
+      "EE 3255L",
+      "EE 3302",
+      "EE 3302L",
+      "EE 3335",
+      "EE 3335L",
+      "ENGR 2211",
+      "IME 1140",
+      "IME 1141",
+      "IME 1142",
+      "ITP 3303",
+      "KINE 2266",
+      "MATE 1220",
+      "MATH 2263",
+      "MATH 2343",
+      "MATH 3152",
+      "MATH 3351",
+      "ME 2210",
+      "ME 3302",
+      "ME 3313",
+      "ME 3318",
+      "PHYS 1141",
+      "PHYS 2211",
+      "STAT 1510",
+      "STAT 1810",
+      "STAT 2610",
+      "STAT 3430",
+      "STAT 3530",
+      "STAT 3540",
+      "STAT 3800",
+      "STAT 4610"
+     ]
+    },
+    "per_major": {
+     "CPE": {
+      "all_years": 9,
+      "courses": 68,
+      "from_2022": 9
+     },
+     "CS": {
+      "all_years": 37,
+      "courses": 269,
+      "from_2022": 37
+     },
+     "EE": {
+      "all_years": 7,
+      "courses": 75,
+      "from_2022": 7
+     },
+     "MATH": {
+      "all_years": 8,
+      "courses": 47,
+      "from_2022": 8
+     },
+     "ME": {
+      "all_years": 2,
+      "courses": 29,
+      "from_2022": 2
+     },
+     "PHYS": {
+      "all_years": 1,
+      "courses": 2,
+      "from_2022": 1
+     },
+     "SE": {
+      "all_years": 1,
+      "courses": 14,
+      "from_2022": 1
+     },
+     "STAT": {
+      "all_years": 8,
+      "courses": 24,
+      "from_2022": 8
+     }
+    },
+    "rule": "at least 5 letter-graded reviews from at least 2 distinct professors"
+   }
+  },
   "dump": {
    "professors": 2514,
    "reviews": 65501
+  },
+  "era": {
+   "all": {
+    "courses": {
+     "BIO 1113": {
+      "after": {
+       "a_share": 0.3571,
+       "n_graded": 14
+      },
+      "before": {
+       "a_share": 0.5,
+       "n_graded": 12
+      }
+     },
+     "BIO 1114": {
+      "after": {
+       "a_share": 0.5333,
+       "n_graded": 15
+      },
+      "before": {
+       "a_share": 0.3421,
+       "n_graded": 38
+      }
+     },
+     "BIO 2217": {
+      "after": {
+       "a_share": 0.6957,
+       "n_graded": 23
+      },
+      "before": {
+       "a_share": 0.4545,
+       "n_graded": 44
+      }
+     },
+     "CHEM 1122": {
+      "after": {
+       "a_share": 0.3875,
+       "n_graded": 80
+      },
+      "before": {
+       "a_share": 0.2906,
+       "n_graded": 234
+      }
+     },
+     "CPE 2301": {
+      "after": {
+       "a_share": 0.8077,
+       "n_graded": 26
+      },
+      "before": {
+       "a_share": 0.459,
+       "n_graded": 61
+      }
+     },
+     "CPE 4300": {
+      "after": {
+       "a_share": 0.8182,
+       "n_graded": 11
+      },
+      "before": {
+       "a_share": 0.3721,
+       "n_graded": 43
+      }
+     },
+     "CSC 2001": {
+      "after": {
+       "a_share": 0.6667,
+       "n_graded": 15
+      },
+      "before": {
+       "a_share": 0.6667,
+       "n_graded": 12
+      }
+     },
+     "CSC 3445": {
+      "after": {
+       "a_share": 0.4,
+       "n_graded": 10
+      },
+      "before": {
+       "a_share": 0.3667,
+       "n_graded": 30
+      }
+     },
+     "CSC 3449": {
+      "after": {
+       "a_share": 0.6829,
+       "n_graded": 41
+      },
+      "before": {
+       "a_share": 0.3333,
+       "n_graded": 84
+      }
+     },
+     "CSC 3665": {
+      "after": {
+       "a_share": 0.5789,
+       "n_graded": 19
+      },
+      "before": {
+       "a_share": 0.45,
+       "n_graded": 20
+      }
+     },
+     "ECON 3030": {
+      "after": {
+       "a_share": 0.7059,
+       "n_graded": 17
+      },
+      "before": {
+       "a_share": 0.4464,
+       "n_graded": 56
+      }
+     },
+     "EE 2115": {
+      "after": {
+       "a_share": 0.7333,
+       "n_graded": 15
+      },
+      "before": {
+       "a_share": 0.4265,
+       "n_graded": 68
+      }
+     },
+     "EE 2201": {
+      "after": {
+       "a_share": 0.8235,
+       "n_graded": 34
+      },
+      "before": {
+       "a_share": 0.5517,
+       "n_graded": 116
+      }
+     },
+     "EE 2211": {
+      "after": {
+       "a_share": 0.7143,
+       "n_graded": 14
+      },
+      "before": {
+       "a_share": 0.4211,
+       "n_graded": 95
+      }
+     },
+     "EE 2212": {
+      "after": {
+       "a_share": 0.7222,
+       "n_graded": 18
+      },
+      "before": {
+       "a_share": 0.4058,
+       "n_graded": 69
+      }
+     },
+     "EE 2241": {
+      "after": {
+       "a_share": 0.75,
+       "n_graded": 12
+      },
+      "before": {
+       "a_share": 0.6667,
+       "n_graded": 15
+      }
+     },
+     "EE 3302": {
+      "after": {
+       "a_share": 0.625,
+       "n_graded": 16
+      },
+      "before": {
+       "a_share": 0.4706,
+       "n_graded": 17
+      }
+     },
+     "EE 3335": {
+      "after": {
+       "a_share": 0.4815,
+       "n_graded": 27
+      },
+      "before": {
+       "a_share": 0.5294,
+       "n_graded": 17
+      }
+     },
+     "IME 1140": {
+      "after": {
+       "a_share": 0.7667,
+       "n_graded": 30
+      },
+      "before": {
+       "a_share": 0.6418,
+       "n_graded": 67
+      }
+     },
+     "IME 1141": {
+      "after": {
+       "a_share": 0.9474,
+       "n_graded": 19
+      },
+      "before": {
+       "a_share": 0.9821,
+       "n_graded": 56
+      }
+     },
+     "IME 1142": {
+      "after": {
+       "a_share": 1.0,
+       "n_graded": 21
+      },
+      "before": {
+       "a_share": 0.9608,
+       "n_graded": 51
+      }
+     },
+     "MATE 1220": {
+      "after": {
+       "a_share": 0.7302,
+       "n_graded": 63
+      },
+      "before": {
+       "a_share": 0.4296,
+       "n_graded": 135
+      }
+     },
+     "MATH 2263": {
+      "after": {
+       "a_share": 0.5735,
+       "n_graded": 136
+      },
+      "before": {
+       "a_share": 0.4187,
+       "n_graded": 535
+      }
+     },
+     "MATH 3152": {
+      "after": {
+       "a_share": 0.6154,
+       "n_graded": 13
+      },
+      "before": {
+       "a_share": 0.4615,
+       "n_graded": 26
+      }
+     },
+     "MATH 3351": {
+      "after": {
+       "a_share": 0.5278,
+       "n_graded": 36
+      },
+      "before": {
+       "a_share": 0.4118,
+       "n_graded": 85
+      }
+     },
+     "ME 2210": {
+      "after": {
+       "a_share": 0.5833,
+       "n_graded": 72
+      },
+      "before": {
+       "a_share": 0.3813,
+       "n_graded": 257
+      }
+     },
+     "ME 3302": {
+      "after": {
+       "a_share": 0.5882,
+       "n_graded": 17
+      },
+      "before": {
+       "a_share": 0.2917,
+       "n_graded": 48
+      }
+     },
+     "ME 3318": {
+      "after": {
+       "a_share": 0.6,
+       "n_graded": 10
+      },
+      "before": {
+       "a_share": 0.3333,
+       "n_graded": 51
+      }
+     },
+     "PHYS 2211": {
+      "after": {
+       "a_share": 0.6667,
+       "n_graded": 15
+      },
+      "before": {
+       "a_share": 0.3333,
+       "n_graded": 51
+      }
+     },
+     "STAT 1510": {
+      "after": {
+       "a_share": 0.5,
+       "n_graded": 22
+      },
+      "before": {
+       "a_share": 0.6,
+       "n_graded": 25
+      }
+     },
+     "STAT 3800": {
+      "after": {
+       "a_share": 0.6,
+       "n_graded": 10
+      },
+      "before": {
+       "a_share": 0.4483,
+       "n_graded": 29
+      }
+     }
+    },
+    "fell": 4,
+    "mean_difference": 0.1721,
+    "min_graded_each_period": 10,
+    "n_courses": 31,
+    "periods": {
+     "after": "posted in 2022 or later",
+     "before": "posted before 2022"
+    },
+    "rose": 26,
+    "same": 1,
+    "spearman": 0.374
+   },
+   "excl_copied": {
+    "courses": {
+     "BIO 1113": {
+      "after": {
+       "a_share": 0.3571,
+       "n_graded": 14
+      },
+      "before": {
+       "a_share": 0.5,
+       "n_graded": 12
+      }
+     },
+     "BIO 1114": {
+      "after": {
+       "a_share": 0.6364,
+       "n_graded": 11
+      },
+      "before": {
+       "a_share": 0.3514,
+       "n_graded": 37
+      }
+     },
+     "BIO 2217": {
+      "after": {
+       "a_share": 0.6957,
+       "n_graded": 23
+      },
+      "before": {
+       "a_share": 0.3077,
+       "n_graded": 13
+      }
+     },
+     "CHEM 1122": {
+      "after": {
+       "a_share": 0.3846,
+       "n_graded": 78
+      },
+      "before": {
+       "a_share": 0.2701,
+       "n_graded": 137
+      }
+     },
+     "CPE 2301": {
+      "after": {
+       "a_share": 0.8077,
+       "n_graded": 26
+      },
+      "before": {
+       "a_share": 0.4138,
+       "n_graded": 29
+      }
+     },
+     "CPE 4300": {
+      "after": {
+       "a_share": 0.8,
+       "n_graded": 10
+      },
+      "before": {
+       "a_share": 0.1667,
+       "n_graded": 12
+      }
+     },
+     "CSC 2001": {
+      "after": {
+       "a_share": 0.6667,
+       "n_graded": 15
+      },
+      "before": {
+       "a_share": 0.6667,
+       "n_graded": 12
+      }
+     },
+     "CSC 3445": {
+      "after": {
+       "a_share": 0.4,
+       "n_graded": 10
+      },
+      "before": {
+       "a_share": 0.2917,
+       "n_graded": 24
+      }
+     },
+     "CSC 3449": {
+      "after": {
+       "a_share": 0.6829,
+       "n_graded": 41
+      },
+      "before": {
+       "a_share": 0.2353,
+       "n_graded": 34
+      }
+     },
+     "ECON 3030": {
+      "after": {
+       "a_share": 0.7059,
+       "n_graded": 17
+      },
+      "before": {
+       "a_share": 0.463,
+       "n_graded": 54
+      }
+     },
+     "EE 2115": {
+      "after": {
+       "a_share": 0.7333,
+       "n_graded": 15
+      },
+      "before": {
+       "a_share": 0.5208,
+       "n_graded": 48
+      }
+     },
+     "EE 2201": {
+      "after": {
+       "a_share": 0.8235,
+       "n_graded": 34
+      },
+      "before": {
+       "a_share": 0.5902,
+       "n_graded": 61
+      }
+     },
+     "EE 2211": {
+      "after": {
+       "a_share": 0.7143,
+       "n_graded": 14
+      },
+      "before": {
+       "a_share": 0.5217,
+       "n_graded": 46
+      }
+     },
+     "EE 2212": {
+      "after": {
+       "a_share": 0.6667,
+       "n_graded": 15
+      },
+      "before": {
+       "a_share": 0.4286,
+       "n_graded": 35
+      }
+     },
+     "EE 3302": {
+      "after": {
+       "a_share": 0.6,
+       "n_graded": 15
+      },
+      "before": {
+       "a_share": 0.4,
+       "n_graded": 15
+      }
+     },
+     "EE 3335": {
+      "after": {
+       "a_share": 0.4815,
+       "n_graded": 27
+      },
+      "before": {
+       "a_share": 0.5,
+       "n_graded": 10
+      }
+     },
+     "IME 1140": {
+      "after": {
+       "a_share": 0.7083,
+       "n_graded": 24
+      },
+      "before": {
+       "a_share": 0.7222,
+       "n_graded": 18
+      }
+     },
+     "IME 1141": {
+      "after": {
+       "a_share": 0.9412,
+       "n_graded": 17
+      },
+      "before": {
+       "a_share": 0.9821,
+       "n_graded": 56
+      }
+     },
+     "IME 1142": {
+      "after": {
+       "a_share": 1.0,
+       "n_graded": 20
+      },
+      "before": {
+       "a_share": 0.9677,
+       "n_graded": 31
+      }
+     },
+     "MATE 1220": {
+      "after": {
+       "a_share": 0.7167,
+       "n_graded": 60
+      },
+      "before": {
+       "a_share": 0.5231,
+       "n_graded": 65
+      }
+     },
+     "MATH 2263": {
+      "after": {
+       "a_share": 0.5682,
+       "n_graded": 132
+      },
+      "before": {
+       "a_share": 0.4099,
+       "n_graded": 344
+      }
+     },
+     "MATH 3152": {
+      "after": {
+       "a_share": 0.6154,
+       "n_graded": 13
+      },
+      "before": {
+       "a_share": 0.3125,
+       "n_graded": 16
+      }
+     },
+     "MATH 3351": {
+      "after": {
+       "a_share": 0.4848,
+       "n_graded": 33
+      },
+      "before": {
+       "a_share": 0.4386,
+       "n_graded": 57
+      }
+     },
+     "ME 2210": {
+      "after": {
+       "a_share": 0.5775,
+       "n_graded": 71
+      },
+      "before": {
+       "a_share": 0.4192,
+       "n_graded": 198
+      }
+     },
+     "ME 3302": {
+      "after": {
+       "a_share": 0.5882,
+       "n_graded": 17
+      },
+      "before": {
+       "a_share": 0.2955,
+       "n_graded": 44
+      }
+     },
+     "PHYS 2211": {
+      "after": {
+       "a_share": 0.6667,
+       "n_graded": 15
+      },
+      "before": {
+       "a_share": 0.2821,
+       "n_graded": 39
+      }
+     },
+     "STAT 1510": {
+      "after": {
+       "a_share": 0.5,
+       "n_graded": 22
+      },
+      "before": {
+       "a_share": 0.6,
+       "n_graded": 25
+      }
+     },
+     "STAT 3800": {
+      "after": {
+       "a_share": 0.6,
+       "n_graded": 10
+      },
+      "before": {
+       "a_share": 0.4211,
+       "n_graded": 19
+      }
+     }
+    },
+    "fell": 5,
+    "mean_difference": 0.1829,
+    "min_graded_each_period": 10,
+    "n_courses": 28,
+    "periods": {
+     "after": "posted in 2022 or later",
+     "before": "posted before 2022"
+    },
+    "rose": 22,
+    "same": 1,
+    "spearman": 0.346
+   },
+   "excl_copied_or_fractional": {
+    "courses": {},
+    "fell": 0,
+    "mean_difference": null,
+    "min_graded_each_period": 10,
+    "n_courses": 0,
+    "periods": {
+     "after": "posted in 2022 or later",
+     "before": "posted before 2022"
+    },
+    "rose": 0,
+    "same": 0,
+    "spearman": null
+   }
   },
   "exclusions": {
    "all": {
@@ -31143,6 +32800,1333 @@
     "2024": 273,
     "2025": 619,
     "2026": 680
+   }
+  },
+  "zero_review_audit": {
+   "CPE 4160": {
+    "predecessors": {
+     "CPE 416": {
+      "consolidated_targets": [
+       "CPE 4160"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CPE 4160"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Autonomous Mobile Robotics",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CPE 4180": {
+    "predecessors": {
+     "CPE 522": {
+      "consolidated_targets": [
+       "CPE 4180"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CPE 4180"
+       ]
+      },
+      "status": "counted"
+     },
+     "EE 522": {
+      "consolidated_targets": [
+       "CPE 4180"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CPE 4180"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Advanced Microcontrollers and Embedded Applications",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CPE 4220": {
+    "predecessors": {
+     "CPE 422": {
+      "consolidated_targets": [
+       "CPE 4220"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CPE 4220"
+       ]
+      },
+      "status": "counted"
+     },
+     "CSC 422": {
+      "consolidated_targets": [
+       "CPE 4220"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CPE 4220"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Network Security",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CPE 4250": {
+    "predecessors": {
+     "CPE 425": {
+      "consolidated_targets": [
+       "CPE 4250"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CPE 4250"
+       ]
+      },
+      "status": "counted"
+     },
+     "CSC 425": {
+      "consolidated_targets": [
+       "CPE 4250"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CPE 4250"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Wireless Security",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CPE 4400": {
+    "predecessors": {
+     "CPE 400": {
+      "consolidated_targets": [
+       "CPE 4400"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CPE 4400"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Special Problems for Undergraduates",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CPE 4455": {
+    "predecessors": {
+     "CPE 446": {
+      "consolidated_targets": [
+       "CPE 4455"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CPE 4455"
+       ]
+      },
+      "status": "counted"
+     },
+     "EE 446": {
+      "consolidated_targets": [
+       "CPE 4455"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CPE 4455"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Design of Fault-Tolerant Systems",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CPE 4471": {
+    "predecessors": {
+     "CPE 479": {
+      "consolidated_targets": [
+       "CPE 4471"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CPE 4471"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Special Advanced Laboratory",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CPE 4472": {
+    "predecessors": {},
+    "title": "Special Advanced Activity",
+    "why": "no predecessor found"
+   },
+   "CPE 4491": {
+    "predecessors": {},
+    "title": "Seminar in Computer Engineering",
+    "why": "no predecessor found"
+   },
+   "CPE 4492": {
+    "predecessors": {},
+    "title": "Research Experience in Computer Engineering",
+    "why": "no predecessor found"
+   },
+   "CPE 4493": {
+    "predecessors": {},
+    "title": "Projects in Computer Engineering",
+    "why": "no predecessor found"
+   },
+   "CPE 4495": {
+    "predecessors": {
+     "CPE 493": {
+      "consolidated_targets": [
+       "CPE 4495"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CPE 4495"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Cooperative Education Experience",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CPE 4650": {
+    "predecessors": {},
+    "title": "Scalable Server Implementation and Testing",
+    "why": "no predecessor found"
+   },
+   "CPE 5300": {
+    "predecessors": {
+     "CPE 515": {
+      "consolidated_targets": [
+       "CPE 5300"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CPE 5300"
+       ]
+      },
+      "status": "counted"
+     },
+     "CSC 515": {
+      "consolidated_targets": [
+       "CPE 5300"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CPE 5300"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Computer Microarchitecture",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CSC 2001L": {
+    "predecessors": {
+     "CSC 202": {
+      "consolidated_targets": [
+       "CSC 2001",
+       "CSC 2001L"
+      ],
+      "dump_reviews": 102,
+      "sources": {
+       "official": [
+        "CSC 2001",
+        "CSC 2001L"
+       ]
+      },
+      "status": "one_to_many"
+     }
+    },
+    "title": "Data Structures Laboratory",
+    "why": "reviews excluded: one_to_many"
+   },
+   "CSC 2600": {
+    "predecessors": {},
+    "title": "Computing with Data",
+    "why": "no predecessor found"
+   },
+   "CSC 3001": {
+    "predecessors": {
+     "CSC 364": {
+      "consolidated_targets": [
+       "CSC 3001"
+      ],
+      "dump_reviews": 5,
+      "sources": {
+       "formerly": [
+        "CSC 3001"
+       ],
+       "official": [
+        "CSC 3001"
+       ],
+       "req-text": [
+        "CSC 3001"
+       ]
+      },
+      "status": "merged"
+     },
+     "CSC 464": {
+      "consolidated_targets": [
+       "CSC 3001"
+      ],
+      "dump_reviews": 12,
+      "sources": {
+       "official": [
+        "CSC 3001"
+       ]
+      },
+      "status": "merged"
+     }
+    },
+    "title": "Modern Application Development",
+    "why": "reviews excluded: merged"
+   },
+   "CSC 3203": {
+    "predecessors": {
+     "CSC 323": {
+      "consolidated_targets": [
+       "CSC 3201"
+      ],
+      "dump_reviews": 3,
+      "sources": {
+       "formerly": [
+        "CSC 3203"
+       ]
+      },
+      "status": "merged into CSC 3201"
+     }
+    },
+    "title": "Cryptography Engineering and Applications",
+    "why": "reviews excluded: merged into CSC 3201"
+   },
+   "CSC 3250": {
+    "predecessors": {
+     "CSC 325": {
+      "consolidated_targets": [
+       "CSC 3201"
+      ],
+      "dump_reviews": 2,
+      "sources": {
+       "formerly": [
+        "CSC 3250"
+       ]
+      },
+      "status": "merged into CSC 3201"
+     }
+    },
+    "title": "Introduction to Privacy: Policy and Technology",
+    "why": "reviews excluded: merged into CSC 3201"
+   },
+   "CSC 3662": {
+    "predecessors": {},
+    "title": "Introduction to Non-Relational Database Systems",
+    "why": "no predecessor found"
+   },
+   "CSC 4091": {
+    "predecessors": {},
+    "title": "Seminars in Computer Science",
+    "why": "no predecessor found"
+   },
+   "CSC 4092": {
+    "predecessors": {},
+    "title": "Research Experience in Computer Science",
+    "why": "no predecessor found"
+   },
+   "CSC 4093": {
+    "predecessors": {},
+    "title": "Projects in Computer Science",
+    "why": "no predecessor found"
+   },
+   "CSC 4100": {
+    "predecessors": {
+     "CSC 410": {
+      "consolidated_targets": [
+       "CSC 4100"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CSC 4100"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Software Evaluation",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CSC 4191": {
+    "predecessors": {},
+    "title": "Seminars in Software Engineering",
+    "why": "no predecessor found"
+   },
+   "CSC 4192": {
+    "predecessors": {},
+    "title": "Research Experience in Software Engineering",
+    "why": "no predecessor found"
+   },
+   "CSC 4193": {
+    "predecessors": {},
+    "title": "Projects in Software Engineering",
+    "why": "no predecessor found"
+   },
+   "CSC 4210": {
+    "predecessors": {
+     "CSC 424": {
+      "consolidated_targets": [
+       "CSC 4210"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CSC 4210"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Software Security",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CSC 4212": {
+    "predecessors": {},
+    "title": "Malware Design and Analysis",
+    "why": "no predecessor found"
+   },
+   "CSC 4214": {
+    "predecessors": {
+     "CSC 421": {
+      "consolidated_targets": [
+       "CSC 4214"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CSC 4214"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Binary Exploitation: Tools and Techniques",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CSC 4230": {
+    "predecessors": {},
+    "title": "Web and Cloud Security",
+    "why": "no predecessor found"
+   },
+   "CSC 4260": {
+    "predecessors": {},
+    "title": "Interdisciplinary Privacy and Security Capstone I",
+    "why": "no predecessor found"
+   },
+   "CSC 4261": {
+    "predecessors": {},
+    "title": "Senior Project - Privacy and Security Capstone II",
+    "why": "no predecessor found"
+   },
+   "CSC 4291": {
+    "predecessors": {},
+    "title": "Seminars in Privacy and Security",
+    "why": "no predecessor found"
+   },
+   "CSC 4292": {
+    "predecessors": {},
+    "title": "Research Experience in Privacy and Security",
+    "why": "no predecessor found"
+   },
+   "CSC 4293": {
+    "predecessors": {},
+    "title": "Projects in Privacy and Security",
+    "why": "no predecessor found"
+   },
+   "CSC 4471": {
+    "predecessors": {
+     "CSC 496": {
+      "consolidated_targets": [
+       "CSC 4471"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CSC 4471"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Special Advanced Laboratory",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CSC 4472": {
+    "predecessors": {},
+    "title": "Special Advanced Activity",
+    "why": "no predecessor found"
+   },
+   "CSC 4495": {
+    "predecessors": {
+     "CSC 493": {
+      "consolidated_targets": [
+       "CSC 4495"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CSC 4495"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Cooperative Education Experience",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CSC 4610": {
+    "predecessors": {
+     "CSC 487": {
+      "consolidated_targets": [
+       "CSC 4667"
+      ],
+      "dump_reviews": 2,
+      "sources": {
+       "req-text": [
+        "CSC 4610",
+        "CSC 4667"
+       ]
+      },
+      "status": "counted for CSC 4667"
+     }
+    },
+    "title": "Fundamentals of Machine Learning",
+    "why": "reviews excluded: counted for CSC 4667"
+   },
+   "CSC 4620": {
+    "predecessors": {},
+    "title": "Foundations and Applications of Deep Learning",
+    "why": "no predecessor found"
+   },
+   "CSC 4691": {
+    "predecessors": {},
+    "title": "Seminars in Data Engineering",
+    "why": "no predecessor found"
+   },
+   "CSC 4692": {
+    "predecessors": {},
+    "title": "Research Experience in Data Engineering",
+    "why": "no predecessor found"
+   },
+   "CSC 4693": {
+    "predecessors": {},
+    "title": "Projects in Data Engineering",
+    "why": "no predecessor found"
+   },
+   "CSC 4760": {
+    "predecessors": {
+     "CPE 476": {
+      "consolidated_targets": [
+       "CSC 4760"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CSC 4760"
+       ]
+      },
+      "status": "counted"
+     },
+     "CSC 476": {
+      "consolidated_targets": [
+       "CSC 4760"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CSC 4760"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Real-Time 3D Computer Graphics Software",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CSC 4770": {
+    "predecessors": {
+     "CSC 478": {
+      "consolidated_targets": [
+       "CSC 4770"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CSC 4770"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Special Advanced Topics in Computer Graphics",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CSC 4791": {
+    "predecessors": {},
+    "title": "Seminars in Graphics",
+    "why": "no predecessor found"
+   },
+   "CSC 4792": {
+    "predecessors": {},
+    "title": "Research Experience in Graphics",
+    "why": "no predecessor found"
+   },
+   "CSC 4793": {
+    "predecessors": {},
+    "title": "Projects in Graphics",
+    "why": "no predecessor found"
+   },
+   "CSC 4881": {
+    "predecessors": {},
+    "title": "Semantic Computing",
+    "why": "no predecessor found"
+   },
+   "CSC 4891": {
+    "predecessors": {},
+    "title": "Seminars in Artificial Intelligence and Machine Learning",
+    "why": "no predecessor found"
+   },
+   "CSC 4892": {
+    "predecessors": {},
+    "title": "Research Experience in Artificial Intelligence and Machine Learning",
+    "why": "no predecessor found"
+   },
+   "CSC 4893": {
+    "predecessors": {},
+    "title": "Projects in Artificial Intelligence and Machine Learning",
+    "why": "no predecessor found"
+   },
+   "CSC 4991": {
+    "predecessors": {},
+    "title": "Seminars in Game Development",
+    "why": "no predecessor found"
+   },
+   "CSC 4992": {
+    "predecessors": {},
+    "title": "Research Experience in Game Development",
+    "why": "no predecessor found"
+   },
+   "CSC 4993": {
+    "predecessors": {},
+    "title": "Projects in Game Development",
+    "why": "no predecessor found"
+   },
+   "CSC 5170": {
+    "predecessors": {},
+    "title": "Special Advanced Topics in Software Engineering",
+    "why": "no predecessor found"
+   },
+   "CSC 5201": {
+    "predecessors": {
+     "CSC 521": {
+      "consolidated_targets": [
+       "CSC 5201"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CSC 5201"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Computer Security and Privacy",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CSC 5210": {
+    "predecessors": {},
+    "title": "Software Security",
+    "why": "no predecessor found"
+   },
+   "CSC 5220": {
+    "predecessors": {
+     "CSC 522": {
+      "consolidated_targets": [
+       "CSC 5220"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CSC 5220"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Advanced Network Security and Privacy",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CSC 5270": {
+    "predecessors": {},
+    "title": "Special Advanced Topics in Computer Security",
+    "why": "no predecessor found"
+   },
+   "CSC 5370": {
+    "predecessors": {},
+    "title": "Special Advanced Topics in Programming Languages",
+    "why": "no predecessor found"
+   },
+   "CSC 5447": {
+    "predecessors": {},
+    "title": "Advanced Algorithmic Graph Theory",
+    "why": "no predecessor found"
+   },
+   "CSC 5571": {
+    "predecessors": {},
+    "title": "Special Advanced Laboratory",
+    "why": "no predecessor found"
+   },
+   "CSC 5572": {
+    "predecessors": {},
+    "title": "Special Advanced Activity",
+    "why": "no predecessor found"
+   },
+   "CSC 5666": {
+    "predecessors": {
+     "CSC 566": {
+      "consolidated_targets": [
+       "CSC 5666"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CSC 5666"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Advanced Machine Learning",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CSC 5670": {
+    "predecessors": {},
+    "title": "Special Advanced Topics in Computer Systems",
+    "why": "no predecessor found"
+   },
+   "CSC 5740": {
+    "predecessors": {
+     "CSC 574": {
+      "consolidated_targets": [
+       "CSC 5740"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CSC 5740"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Advanced Compute Shaders in Computer Graphics",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CSC 5770": {
+    "predecessors": {},
+    "title": "Special Advanced Topics in Computer Graphics",
+    "why": "no predecessor found"
+   },
+   "CSC 5820": {
+    "predecessors": {
+     "CSC 582": {
+      "consolidated_targets": [
+       "CSC 5820"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CSC 5820"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Computational Linguistics",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "CSC 5870": {
+    "predecessors": {},
+    "title": "Special Advanced Topics in Artificial Intelligence",
+    "why": "no predecessor found"
+   },
+   "CSC 5887": {
+    "predecessors": {
+     "CSC 587": {
+      "consolidated_targets": [
+       "CSC 5887"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "CSC 5887"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Advanced Deep Learning",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "DATA 3302": {
+    "predecessors": {},
+    "title": "Data Visualization",
+    "why": "no predecessor found"
+   },
+   "DATA 4632": {
+    "predecessors": {},
+    "title": "Graph Mining",
+    "why": "no predecessor found"
+   },
+   "DATA 4720": {
+    "predecessors": {
+     "DATA 472": {
+      "consolidated_targets": [
+       "DATA 4720"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "DATA 4720"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Data Science Seminar",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "EE 2115L": {
+    "predecessors": {
+     "EE 241": {
+      "consolidated_targets": [
+       "EE 2241"
+      ],
+      "dump_reviews": 35,
+      "sources": {
+       "req-text": [
+        "EE 2115L",
+        "EE 2241"
+       ]
+      },
+      "status": "counted for EE 2241"
+     }
+    },
+    "title": "Circuits & Electronics Laboratory for Non-Majors",
+    "why": "reviews excluded: counted for EE 2241"
+   },
+   "EE 2261": {
+    "predecessors": {
+     "EE 261": {
+      "consolidated_targets": [
+       "EE 2261"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 2261"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Introduction to C Programming with a Hardware Emphasis",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "EE 2262": {
+    "predecessors": {
+     "EE 262": {
+      "consolidated_targets": [
+       "EE 2262"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 2262"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Object-Oriented Programming with a Hardware Emphasis",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "EE 3255": {
+    "predecessors": {
+     "EE 225": {
+      "consolidated_targets": [
+       "EE 3255"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "req-text": [
+        "EE 3255"
+       ]
+      },
+      "status": "merged"
+     },
+     "EE 255": {
+      "consolidated_targets": [
+       "EE 3255"
+      ],
+      "dump_reviews": 52,
+      "sources": {
+       "formerly": [
+        "EE 3255"
+       ],
+       "req-text": [
+        "EE 3255"
+       ]
+      },
+      "status": "merged"
+     }
+    },
+    "title": "Electric Machines and Power Systems",
+    "why": "reviews excluded: merged"
+   },
+   "EE 4418L": {
+    "predecessors": {
+     "EE 458": {
+      "consolidated_targets": [
+       "EE 4418L"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 4418L"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Photonic Engineering Laboratory",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "EE 4425L": {
+    "predecessors": {},
+    "title": "Signal Integrity Electronics and Test Automation Laboratory",
+    "why": "no predecessor found"
+   },
+   "EE 4431": {
+    "predecessors": {
+     "CPE 441": {
+      "consolidated_targets": [
+       "EE 4431"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 4431"
+       ]
+      },
+      "status": "merged"
+     },
+     "EE 431": {
+      "consolidated_targets": [
+       "EE 4431"
+      ],
+      "dump_reviews": 1,
+      "sources": {
+       "formerly": [
+        "EE 4431"
+       ],
+       "req-text": [
+        "EE 4431"
+       ]
+      },
+      "status": "merged"
+     }
+    },
+    "title": "Computer-Aided Design of VLSI Devices",
+    "why": "reviews excluded: merged"
+   },
+   "EE 4435": {
+    "predecessors": {
+     "EE 435": {
+      "consolidated_targets": [
+       "EE 4435"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 4435"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Industrial Power Control and Automation",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "EE 4440L": {
+    "predecessors": {
+     "EE 480": {
+      "consolidated_targets": [
+       "EE 4440L"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 4440L"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Wireless Communications Laboratory",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "EE 4452": {
+    "predecessors": {
+     "EE 452": {
+      "consolidated_targets": [
+       "EE 4452"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 4452"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Advanced Analog and Mixed-Signal Electronics Laboratory",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "EE 4456": {
+    "predecessors": {
+     "EE 456": {
+      "consolidated_targets": [
+       "EE 4456"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 4456"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Modern Communication Systems Laboratory",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "EE 4471": {
+    "predecessors": {
+     "EE 471": {
+      "consolidated_targets": [
+       "EE 4471"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 4471"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Special Advanced Laboratory",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "EE 5344": {
+    "predecessors": {},
+    "title": "Phased Array Antennas",
+    "why": "no predecessor found"
+   },
+   "EE 5424": {
+    "predecessors": {},
+    "title": "Principles of Remote Sensing and Radar",
+    "why": "no predecessor found"
+   },
+   "EE 5428": {
+    "predecessors": {},
+    "title": "Computer Vision",
+    "why": "no predecessor found"
+   },
+   "EE 5500": {
+    "predecessors": {
+     "EE 500": {
+      "consolidated_targets": [
+       "EE 5500"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 5500"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Individual Study",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "EE 5509": {
+    "predecessors": {
+     "EE 509": {
+      "consolidated_targets": [
+       "EE 5509"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 5509"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Computational Intelligence",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "EE 5510": {
+    "predecessors": {
+     "EE 527": {
+      "consolidated_targets": [
+       "EE 5510"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 5510"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Advanced Power Electronics",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "EE 5512": {
+    "predecessors": {},
+    "title": "Advanced Control Techniques in Modern Power Systems",
+    "why": "no predecessor found"
+   },
+   "EE 5513": {
+    "predecessors": {},
+    "title": "Modern Control Systems",
+    "why": "no predecessor found"
+   },
+   "EE 5514": {
+    "predecessors": {},
+    "title": "Advanced Modern Control Systems",
+    "why": "no predecessor found"
+   },
+   "EE 5515": {
+    "predecessors": {},
+    "title": "Advanced Digital Signal Processing",
+    "why": "no predecessor found"
+   },
+   "EE 5517": {
+    "predecessors": {},
+    "title": "Data Analytics for Cyber-Physical Systems",
+    "why": "no predecessor found"
+   },
+   "EE 5519": {
+    "predecessors": {},
+    "title": "Electric Power Distribution and Microgrids",
+    "why": "no predecessor found"
+   },
+   "EE 5524": {
+    "predecessors": {
+     "EE 524": {
+      "consolidated_targets": [
+       "EE 5524"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 5524"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Solid State Electronics",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "EE 5526": {
+    "predecessors": {
+     "EE 526": {
+      "consolidated_targets": [
+       "EE 5526"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 5526"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Advanced Digital Communications",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "EE 5530": {
+    "predecessors": {
+     "EE 530": {
+      "consolidated_targets": [
+       "EE 5530"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 5530"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Advanced Photonic Systems",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "EE 5531": {
+    "predecessors": {
+     "CPE 541": {
+      "consolidated_targets": [
+       "EE 5531"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 5531"
+       ]
+      },
+      "status": "merged"
+     },
+     "EE 531": {
+      "consolidated_targets": [
+       "EE 5531"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 5531"
+       ]
+      },
+      "status": "merged"
+     }
+    },
+    "title": "Advanced VLSI Design and Validation",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "EE 5532": {
+    "predecessors": {
+     "CPE 532": {
+      "consolidated_targets": [
+       "EE 5532"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 5532"
+       ]
+      },
+      "status": "counted"
+     },
+     "EE 532": {
+      "consolidated_targets": [
+       "EE 5532"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 5532"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "VLSI Test Laboratory",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "EE 5535": {
+    "predecessors": {},
+    "title": "Utility Applications of Power Electronics and Power Quality",
+    "why": "no predecessor found"
+   },
+   "EE 5544": {
+    "predecessors": {
+     "EE 544": {
+      "consolidated_targets": [
+       "EE 5544"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 5544"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Solid-state Electronics Laboratory",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "EE 5571": {
+    "predecessors": {
+     "EE 571": {
+      "consolidated_targets": [
+       "EE 5571"
+      ],
+      "dump_reviews": 0,
+      "sources": {
+       "formerly": [
+        "EE 5571"
+       ]
+      },
+      "status": "counted"
+     }
+    },
+    "title": "Special Advanced Laboratory",
+    "why": "predecessors have no reviews in the dump"
+   },
+   "EE 5594": {
+    "predecessors": {},
+    "title": "Professional Engineer Examination",
+    "why": "no predecessor found"
    }
   }
  }
