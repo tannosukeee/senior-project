@@ -400,8 +400,8 @@ def test_polyratings_lines_and_coverage(page, server):
     by_code = {r["code"]: r["line"] for r in rows}
     p = POLY["CSC 3665"]
     years = f"{p['first_year']}" if p["first_year"] == p["last_year"] else f"{p['first_year']}–{p['last_year']}"
-    m = re.fullmatch(rf"Polyratings, {years}: {p['n_a']} of {p['n_graded']} reported grades A · rating (\d\.\d) / 4 "
-                     rf"\({p['n_reviews']} reviews, {p['n_professors']} instructors\)", by_code["CSC 3665"])
+    m = re.fullmatch(rf"Polyratings, {years}: {p['n_a']} of {p['n_graded']} reported grades A · rating (\d\.\d)\u00a0/\u00a04 "
+                     rf"\({p['n_reviews']}\u00a0reviews, {p['n_professors']}\u00a0instructors\)", by_code["CSC 3665"])   # \u00a0: no-break spaces
     assert m and abs(float(m.group(1)) - p["mean_rating"]) <= 0.05 + 1e-9
     absent = [r["code"] for r in rows if r["code"] not in POLY]
     assert absent and "CSC 3660" in absent and by_code["CSC 3660"] is None

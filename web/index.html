@@ -2077,7 +2077,7 @@
             // One line explaining why a course is suggested, in the advising sentence's terms.
             const reason = id => {
                 const parts = [];
-                if (needed.has(id)) parts.push(needed.get(id).section || needed.get(id).label);
+                if (needed.has(id)) { const g = needed.get(id); parts.push(isElective(g) ? (g.label || g.section) : (g.section || g.label)); }   // elective: the group's label
                 const f = floats.get(id);
                 // A negative float is critical too: the forward pass took a quicker either/or branch than the one the
                 // plan takes (docs/report/limitations.md (c), "Negative float"); "can wait -1 terms" would be wrong.
@@ -2544,9 +2544,9 @@
             const p = POLY && POLY[id];
             if (!p) return "";
             const years = p.first_year === p.last_year ? `${p.first_year}` : `${p.first_year}–${p.last_year}`;
-            const rating = p.mean_rating === null ? "" : ` · rating ${p.mean_rating.toFixed(1)} / 4`;
+            const rating = p.mean_rating === null ? "" : ` · rating ${p.mean_rating.toFixed(1)}\u00a0/\u00a04`;     // no-break spaces
             return `<span class="grey poly-line">Polyratings, ${years}: ${p.n_a} of ${p.n_graded} reported grades A${rating}`
-                + ` (${p.n_reviews} reviews, ${p.n_professors} instructors)</span>`;
+                + ` (${p.n_reviews}\u00a0reviews, ${p.n_professors}\u00a0instructors)</span>`;
         }
         function electivesSection(ids, section, floats, reason) {
             const POLY = polyData();
