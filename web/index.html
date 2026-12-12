@@ -590,7 +590,7 @@
     <script src="requirements_data.js"></script>
     <script src="dominance_data.js"></script>
     <script src="programs_data.js"></script>
-    <script src="elective_fill_data.js"></script>
+    <script src="elective_fill_data.js"></script><script src="polyratings_data.js"></script>
     <script src="programs_index.js"></script>
     <script>
         // Load the signed-in student's major before the planner starts: every analysis in the
@@ -2103,7 +2103,7 @@
 
             html += `<div class="lead"><span class="big">${total}</span><span class="what">terms left at minimum</span></div>`;
             html += section("Take next", required, true);
-            html += section("Electives", electives, false);
+            html += typeof electivesSection === "function" ? electivesSection(electives, section, floats, reason) : section("Electives", electives, false);   // Polyratings lines: electivesSection; scripts/*.mjs load showOverview alone
             html += section("Other courses", others, false);
             html += `<details class="section" open><summary>Plan</summary>${planHtml()}</details>`;
             html += `<details class="section"><summary>Progress</summary>${progressHtml()}</details>`;
@@ -2529,6 +2529,62 @@
         // The graph is drawn on a canvas, so redraw the labels once the web font has loaded.
         if (document.fonts) document.fonts.ready.then(() => cy.style().update());
         window.__viewer = { cy, focus, statusOf, buildPlan, floatTable, delayCosts, passTerm, startAccount, showGate, get me() { return me; }, get store() { return store; } };
+        // ---------------- Polyratings in the Electives list (display only) ----------------
+        // window.POLYRATINGS (web/polyratings_data.js, written by prereq.analysis.polyratings from display.json) holds
+        // only the courses that pass the privacy rule and have at least 5 letter-graded reviews from 2022 on. A course
+        // in it gets one muted line from raw counts; a course not in it gets nothing. The sort control reorders the
+        // rendered list only: no planner state, option rule or auto-fill reads it. Planner majors only (the data
+        // covers the 8 analysed majors).
+        // Declared with var and read through polyData(): the first overview is drawn (startAccount, above) before
+        // these lines run, and a let/const would not be initialised yet.
+        var polySort = false;
+        function polyData() { return (!window.EXTRA_MAJOR && window.POLYRATINGS && window.POLYRATINGS.courses) || null; }
+        function polyLine(id) {
+            const POLY = polyData();
+            const p = POLY && POLY[id];
+            if (!p) return "";
+            const years = p.first_year === p.last_year ? `${p.first_year}` : `${p.first_year}–${p.last_year}`;
+            const rating = p.mean_rating === null ? "" : ` · rating ${p.mean_rating.toFixed(1)} / 4`;
+            return `<span class="grey poly-line">Polyratings, ${years}: ${p.n_a} of ${p.n_graded} reported grades A${rating}`
+                + ` (${p.n_reviews} reviews, ${p.n_professors} instructors)</span>`;
+        }
+        function electivesSection(ids, section, floats, reason) {
+            const POLY = polyData();
+            if (!POLY || !ids.length) return section("Electives", ids, false);
+            const withData = ids.filter(id => POLY[id]).length;
+            const items = ids.map((id, i) => `<li class="${floats.get(id) <= 0 ? "crit" : ""}" data-i="${i}"`
+                + (POLY[id] ? ` data-pr="${POLY[id].a_share_shrunk}"` : "")
+                + `>${link(id)} ${byId[id].title}<br><span class="grey">${reason(id)}</span>${polyLine(id)}</li>`).join("");
+            const head = `<p class="grey poly-coverage">Polyratings data for ${withData} of ${ids.length} courses in this list`
+                + ` · <a href="${POLYRATINGS.source}" target="_blank" rel="noopener">polyratings.dev</a>`
+                + ` · <a href="${POLYRATINGS.licence_url}" target="_blank" rel="noopener">AGPL-3.0</a></p>`
+                + `<label class="check"><input type="checkbox" id="polySort" ${polySort ? "checked" : ""}> Sort by share of reported A grades</label>`;
+            const html = `<details class="section"><summary>Electives <span class="count">${ids.length}</span></summary>`
+                + `${head}<ul class="courses poly-list">${items}</ul></details>`;
+            return polySort ? html.replace(/<ul class="courses poly-list">[\s\S]*<\/ul>/, m => sortPolyHtml(m)) : html;
+        }
+        // On: the courses with data first, by shrunk A-share descending, ties by course code; then the rest in their
+        // original order. Off: the original order (data-i).
+        function polyOrder(lis) {
+            const code = li => li.querySelector("a, .code").textContent;
+            const withPr = lis.filter(li => li.dataset.pr !== undefined)
+                .sort((a, b) => b.dataset.pr - a.dataset.pr || code(a).localeCompare(code(b)));
+            const rest = lis.filter(li => li.dataset.pr === undefined).sort((a, b) => a.dataset.i - b.dataset.i);
+            return polySort ? [...withPr, ...rest] : [...lis].sort((a, b) => a.dataset.i - b.dataset.i);
+        }
+        function sortPolyHtml(ulHtml) {
+            const t = document.createElement("template");
+            t.innerHTML = ulHtml;
+            const ul = t.content.firstElementChild;
+            for (const li of polyOrder([...ul.children])) ul.appendChild(li);
+            return ul.outerHTML;
+        }
+        document.getElementById("panel").addEventListener("change", ev => {
+            if (ev.target.id !== "polySort") return;
+            polySort = ev.target.checked;
+            for (const ul of document.querySelectorAll("#panel ul.poly-list"))
+                for (const li of polyOrder([...ul.children])) ul.appendChild(li);
+        });
     </script>
     <script>
         // Course suggestions, a progressive enhancement: every <input list> gets this popup in place of the

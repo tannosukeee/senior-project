@@ -179,7 +179,7 @@ def keys_of(o, path=""):
 
 DISPLAY_COUNT_KEYS = {"title", "majors", "groups", "n_reviews", "n_graded", "n_rated", "n_professors", "first_year",
                       "last_year", "shown", "shown_without_share_rule"}
-DISPLAY_VALUE_KEYS = {"a_share", "a_share_shrunk", "mean_rating", "mean_rating_shrunk"}
+DISPLAY_VALUE_KEYS = {"n_a", "a_share", "a_share_shrunk", "mean_rating", "mean_rating_shrunk"}   # n_a gives the A-share
 
 
 def check_display(d):
@@ -294,14 +294,21 @@ def test_licence_and_notice():
     assert notice == P.NOTICE
 
 
-def test_no_difficulty_wording():
-    """Rule: no number is called difficulty. The word may only appear in the sentence that says so."""
-    for path in [P.OUT_MD, P.OUT_DIR / "NOTICE"]:
-        for line in (ROOT / path).read_text(encoding="utf-8").splitlines():
-            if "difficult" in line.lower():
-                assert "Neither is a measure of difficulty" in line, line
-    res_text = (ROOT / P.OUT_JSON).read_text(encoding="utf-8").lower()
-    assert "difficult" not in res_text
+# Words that never describe a course here (stage 2 rule for the UI, the planner's data file and these tests'
+# expected strings). Built from parts so that no expected string in this file contains them.
+BANNED = re.compile(r"\b(" + "|".join(["diffi" + "culty", "diffi" + "cult", "ea" + "sy", "ha" + "rd"]) + r")\b", re.I)
+
+
+def test_banned_pattern_works():
+    assert BANNED.search("a Diffi" + "cult course") and BANNED.search("ha" + "rd")
+    assert not BANNED.search("Computer Hardware Engineering") and not BANNED.search("Eastern")
+
+
+def test_no_banned_wording_in_outputs():
+    """No output calls a number by those words: the report, NOTICE, the JSON files and the planner's data file."""
+    for path in [P.OUT_MD, P.OUT_DIR / "NOTICE", P.OUT_JSON, P.OUT_DISPLAY, P.OUT_WEB]:
+        text = (ROOT / path).read_text(encoding="utf-8")
+        assert not BANNED.search(text), (path, BANNED.search(text))
 
 
 # ---------------------------------------------------------------- stage 1b: era, display threshold, audit, groups
@@ -636,3 +643,45 @@ def test_rule_in_every_output_file(monkeypatch):
             assert y["values"] is ok, (c, v)
             if v == P.DISPLAY_SET:
                 assert display["courses"][c]["shown"] is (ok and y["n_graded"] >= 5), c
+
+
+# ---------------------------------------------------------------- stage 2: the planner's data file
+
+
+def web_payload(text):
+    return json.loads(text.split("window.POLYRATINGS = ", 1)[1].rstrip().rstrip(";"))
+
+
+def test_web_js_keeps_shown_courses_and_web_keys_only():
+    display = {"courses": {
+        "A 1000": {"shown": True, "n_reviews": 10, "n_graded": 8, "n_a": 4, "n_rated": 10, "mean_rating": 3.1,
+                   "n_professors": 3, "first_year": 2023, "last_year": 2026, "a_share_shrunk": 0.55, "a_share": 0.5,
+                   "mean_rating_shrunk": 3.0, "majors": ["CS"], "groups": ["CS-g24"], "title": "T"},
+        "B 1000": {"shown": False, "n_reviews": 3, "n_graded": 3, "n_rated": 3, "n_professors": 1,
+                   "first_year": 2024, "last_year": 2024, "majors": ["CS"], "groups": [], "title": "U"}}}
+    text = P.web_js(display)
+    data = web_payload(text)
+    assert list(data["courses"]) == ["A 1000"]
+    assert set(data["courses"]["A 1000"]) == set(P.WEB_KEYS)
+    assert set(data) == {"commit", "licence_url", "source", "courses"}
+    assert text == P.web_js(display)
+
+
+def test_web_data_file_matches_display(monkeypatch):
+    monkeypatch.chdir(ROOT)
+    display = json.loads(P.OUT_DISPLAY.read_text(encoding="utf-8"))
+    text = P.OUT_WEB.read_text(encoding="utf-8")
+    assert text == P.web_js(display), "rerun prereq.analysis.polyratings"
+    head = "".join(line for line in text.splitlines() if line.startswith("//"))
+    for part in ["https://polyratings.dev", P.SHA, "AGPL-3.0", "data/processed/polyratings/NOTICE"]:
+        assert part in head, part
+    data = web_payload(text)
+    shown = {c for c, x in display["courses"].items() if x["shown"]}
+    assert set(data["courses"]) == shown and shown                              # no course that is not shown
+    for c, x in data["courses"].items():
+        assert set(x) == set(P.WEB_KEYS), c                                     # and no other keys
+        assert all(x[k] == display["courses"][c][k] for k in P.WEB_KEYS), c
+        assert x["n_professors"] >= P.MIN_PROFESSORS and x["n_graded"] >= P.SHOW_MIN_GRADED
+    assert data["licence_url"].endswith(f"/{P.SHA}/LICENSE")
+    assert not BANNED.search(text)
+    assert '<script src="polyratings_data.js"></script>' in Path("web/index.html").read_text(encoding="utf-8")

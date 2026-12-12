@@ -226,6 +226,30 @@ changed in.
     Electrical Engineering case CPE 5350 (3 units) takes its place; EE-g31 to EE-g33 reach exactly 15 units,
     EE-g31 exactly 8. The prerequisite keeps the planner's reading. A course whose offering is
     "TBD" counts as offered every term, as for required courses (EE 4420 and CPE 5350 in the same case).
+- **Polyratings lines in the Electives list are what reviewers report and rate, not how demanding a course is.**
+  Under a course in the overview's Electives list the planner shows, from Polyratings reviews posted in 2022 or
+  later, how many of the reported grades are A, the mean student rating (0-4), the number of reviews and of
+  instructors; a control (off by default) sorts the list by the share of reported A grades, shrunk toward the
+  pool mean (`electivesSection` in `web/index.html`; data `web/polyratings_data.js` from
+  `prereq.analysis.polyratings`). Grades are self-reported by the reviewers who chose to write a review; the
+  rating is their opinion of the instructor. Neither says how demanding a course is, and the sort and the lines
+  change nothing the planner or auto-fill picks.
+  - *2022 on only.* Before 2020 a review's three ratings are its professor's average copied in, not the review's
+    own (1,385 of the 1,422 professors with two or more pre-2020 reviews have one identical rating triple on
+    all of them), and reported grades shift by era: for the courses with at least 10 letter grades in both
+    periods that pass the privacy rule, the A-share from 2022 on minus the one before is +0.213 on average
+    (22 courses, 21 rose, 1 fell; Spearman 0.387 between the periods) over every review, and +0.230 without
+    copied reviews (19 courses; Spearman 0.216) (`docs/analysis/polyratings.md`, "Reported grades before and
+    after 2022").
+  - *Coverage.* A course has a line only with at least 5 letter-graded reviews from 2022 on and the privacy rule
+    met: 37 of the 313 elective-list courses in scope (groups whose label contains "External" are out of
+    scope); per major CS 9 of 136, SE 1 of 14, CPE 8 of 68, EE 8 of 75, ME 3 of 29, MATH 9 of 47, STAT 8 of
+    24, PHYS 1 of 2. A course can carry a line in a CS "Approved External Electives" list when another major's
+    list puts it in scope (IME 1140, IME 1143 through EE-g33). The 59 programs beyond our 8 majors (section (f)) have no lines.
+  - *Privacy rule.* A course's A-share and rating are written only if, in that review set, it has at least 2
+    distinct professors and the professor with the most reviews has at most 75% of its reviews; no professor's
+    name, id or share leaves the script (`values_allowed` in `src/prereq/analysis/polyratings.py`). Data:
+    the Polyratings dump, AGPL-3.0, at a pinned commit (`data/raw/polyratings/SOURCE.md`).
 - **The site needs three public CDNs:** cdnjs.cloudflare.com (cytoscape, dagre), cdn.jsdelivr.net (cytoscape-dagre, GSAP on the about page); without them the graph and the about page's animation do not load (`web/index.html:585-587`, `web/about.html:240-241`), and `tests/e2e` skips with "CDN unreachable".
 
 ## (b) Rules the planner and the analyses share
