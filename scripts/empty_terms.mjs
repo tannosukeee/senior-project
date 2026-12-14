@@ -9,14 +9,14 @@
 //
 // Loads web/index.html's planner functions in a Node sandbox with the data files in web/, as
 // scripts/planner_cases_e2e.mjs does. For every plan: the terms, each term's class standing as schedulePlan
-// counts it, and for every sparse term (no course, or exactly one, between the first and the last non-empty term;
-// and a last term with exactly one course) the courses of the next non-empty term with every reason each could not
-// go in the sparse term, read from the plan: not offered that season, a prerequisite not finished before it
-// (with the term the plan finishes it), class standing, a corequisite taken later, the capstone pairing's hold
-// (buildPlan's notBefore), a "Concurrent:" partner that is itself blocked, the unit cap. A course of any later term
-// with no such reason is listed as movable: the plan could have placed it in the sparse term. end: the last term's
-// courses with the reasons each could not go one term earlier (why the plan ends where it does). noPairing: the
-// course count per term of the same plan without the capstone pairing (schedulePlan alone).
+// counts it, and the page's own sparseTerms(r): for every sparse term (no course, or exactly one, between the
+// first and the last non-empty term; and a last term with exactly one course) the courses of the next non-empty
+// term with every reason each could not go in the sparse term (not offered that season, a prerequisite not
+// finished before it, class standing, a corequisite taken later, the capstone pairing's hold, a "Concurrent:"
+// partner that is itself blocked, the unit cap); movable, a course of any later term with no such reason (the plan
+// could have placed it in the sparse term); end, the last term's courses with the reasons each could not go one
+// term earlier (why the plan ends where it does). noPairing: the course count per term of the same plan without
+// the capstone pairing (schedulePlan alone).
 // Changes nothing in web/.
 
 import fs from "node:fs";
@@ -79,92 +79,10 @@ function gridCourses(progress, start) {
     return { courses: list.filter(c => done.has(c)), standing: LEVELS[progress], units, total };
 }
 
+// The plan's terms with each term's standing, and sparseTerms(r) (web/index.html): the page's own diagnosis.
 function diagnose(r) {
-    const T = r.terms;
-    const levels = [];
-    {   // standing at the start of each term, as schedulePlan counts it (empty fall/spring terms count too)
-        let level = LEVELS.indexOf(me.standing), earned = 0;
-        for (const t of T) {
-            levels.push(level);
-            const lost = t.failed.reduce((s, c) => s + planUnits(c), 0);
-            earned += Math.max(0, Math.min(t.cap, 30 / TERMS_PER_LEVEL) - lost);
-            while (earned >= 30 && level < LEVELS.length - 1) { earned -= 30; level++; }
-        }
-    }
-    const termOf = {};
-    T.forEach((t, i) => t.courses.forEach(c => { if (!t.failed.includes(c)) termOf[c] = i; }));
-    const doneBefore = T.map((_, k) => new Set([...me.courses, ...T.slice(0, k).flatMap(t => t.courses.filter(c => !t.failed.includes(c)))]));
-    const paired = r.paired || {};
-    const partnersOf = c => G.edges.filter(e => e.type === "concurrent" && (e.source === c || e.target === c))
-        .map(e => e.source === c ? e.target : e.source).filter(x => termOf[x] !== undefined);
-
-    // The leaves that keep tree t from being met: every unmet branch of an AND; of an OR, the branch the plan
-    // took (all its courses finished somewhere in the plan, the earliest), else the first usable branch.
-    function blockers(t, done, level, out) {
-        if (satisfied(t, done, level)) return out;
-        if (t.leaf) {
-            if (t.leaf === "COURSE") out.courses.push(t.code);
-            if (t.leaf === "STANDING") out.standing = t.level;
-            return out;
-        }
-        const args = usableArgs(t);
-        if (t.op === "AND") { args.forEach(a => blockers(a, done, level, out)); return out; }
-        const when = a => { const cs = [...usedCourses(a)]; return cs.every(c => done.has(c) || termOf[c] !== undefined) ? Math.max(-1, ...cs.map(c => termOf[c] ?? -1)) : Infinity; };
-        const best = args.reduce((b, a) => when(a) < when(b) ? a : b, args[0]);
-        return blockers(best, done, level, out);
-    }
-
-    function why(c, k, partners = true) {
-        const R = [], t = T[k], n = byId[c];
-        if (!seasonsOf(c).includes(t.season)) R.push({ kind: "season", offered: seasonsOf(c).join(", ") });
-        if (n && n.tree && !satisfied(n.tree, doneBefore[k], levels[k])) {
-            const b = blockers(n.tree, doneBefore[k], levels[k], { courses: [], standing: null });
-            for (const x of b.courses) R.push({ kind: "prereq", course: x, term: termOf[x] ?? null });
-            if (b.standing) R.push({ kind: "standing", need: b.standing, have: LEVELS[levels[k]] });
-        }
-        if (n && n.coreq) {
-            const have = new Set([...doneBefore[k], ...t.courses, c]);
-            if (!satisfied(n.coreq, have, levels[k]))
-                for (const x of blockers(n.coreq, have, levels[k], { courses: [], standing: null }).courses)
-                    if ((termOf[x] ?? Infinity) > k) R.push({ kind: "coreq", course: x, term: termOf[x] ?? null });
-        }
-        if (paired[c] !== undefined && paired[c] > t.seq) R.push({ kind: "pairing", until: paired[c] });
-        if (partners) for (const p of partnersOf(c)) {
-            if (termOf[p] < k) continue;                    // partner finished before: nothing to wait for
-            const w = why(p, k, false);
-            if (w.length) R.push({ kind: "partner", course: p, reasons: w.map(x => x.kind) });
-        }
-        if (!R.length) {
-            const u = planUnits(c) + (partners ? partnersOf(c).filter(p => termOf[p] !== k).reduce((s, p) => s + planUnits(p), 0) : 0);
-            if (t.courses.length > 0 && t.units + u > t.cap) R.push({ kind: "cap", units: t.units, add: u, cap: t.cap });
-        }
-        return R;
-    }
-
-    const nonEmpty = T.map((t, i) => t.courses.length ? i : -1).filter(i => i >= 0);
-    const sparse = [], movable = [];
-    let end = null;                                             // why the plan ends where it does
-    if (nonEmpty.length > 1) {
-        const l = nonEmpty[nonEmpty.length - 1];
-        end = { k: l, waiting: T[l].courses.map(c => ({ course: c, reasons: why(c, l - 1) })) };
-    }
-    if (nonEmpty.length) {
-        const f = nonEmpty[0], l = nonEmpty[nonEmpty.length - 1];
-        const look = (k, kind) => {
-            const n = T.findIndex((t, i) => i > k && t.courses.length > 0);
-            const target = kind === "final-single" ? l : n;
-            const at = kind === "final-single" ? l - 1 : k;     // a lone last course: why not one term earlier
-            sparse.push({ k, kind, at, next: target,
-                waiting: T[target].courses.map(c => ({ course: c, reasons: why(c, at) })) });
-            for (let j = at + 1; j < T.length; j++) for (const c of T[j].courses)
-                if (!why(c, at).length) movable.push({ k: at, course: c, from: j });
-        };
-        for (let k = f + 1; k < l; k++) {
-            if (T[k].courses.length === 0) look(k, "empty");
-            else if (T[k].courses.length === 1) look(k, "single");
-        }
-        if (l > f && T[l].courses.length === 1) look(l, "final-single");
-    }
+    const { levels, sparse, movable, end } = sparseTerms(r);
+    const T = r.terms, paired = r.paired || {};
     return {
         terms: T.map((t, i) => ({ label: t.label, season: t.season, seq: t.seq, courses: t.courses, units: t.units,
             cap: t.cap, level: LEVELS[levels[i]],

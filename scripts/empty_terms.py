@@ -1,6 +1,7 @@
 """Empty and one-course terms inside plans: how often, and why.
 
     PYTHONPATH=src .venv/bin/python scripts/empty_terms.py      writes docs/analysis/empty_terms.md
+                                                                 and data/processed/empty_terms_web.json
 
 Testers said some plans show terms with no course, then a term with a single course. The pattern, in a plan's
 list of terms: a term with 0 courses or exactly 1 course between the plan's first and last non-empty term (an
@@ -22,7 +23,8 @@ Sources:
 For every sparse term: the courses of the next non-empty term and every reason each could not be in the sparse
 term, read from the plan (see scripts/empty_terms.mjs for the planner, sim_reasons below for the simulation). A
 course of a later term with no reason at all is "movable": the scheduler could have put it in the sparse term,
-which would be a planner bug. Changes no file but docs/analysis/empty_terms.md.
+which would be a planner bug. Writes docs/analysis/empty_terms.md and data/processed/empty_terms_web.json (the web
+planner's cases and the harness's output for them, which tests/test_empty_terms.py checks the page against).
 """
 import csv
 import json
@@ -42,6 +44,7 @@ SIM = ROOT / "data/processed/simulation.json"
 FEATURES = ROOT / "data/processed/features_{}.csv"
 HARNESS = ROOT / "scripts/empty_terms.mjs"
 DOC = ROOT / "docs/analysis/empty_terms.md"
+WEB_OUT = ROOT / "data/processed/empty_terms_web.json"     # the web planner's cases and plans, for tests/test_empty_terms.py
 MAJORS = ["CS", "SE", "CPE", "EE", "ME", "MATH", "STAT", "PHYS"]
 GRID_STARTS = ["F 2027", "SP 2028"]
 TYPES = ["freshman", "transfer", "mid-degree"]
@@ -99,6 +102,8 @@ def planner_cases():
         cin.write_text(json.dumps(cases))
         run(["node", str(HARNESS), "--cases", str(cin), "--out", str(cout)])
         plans = json.loads(cout.read_text())
+    WEB_OUT.write_text(json.dumps({"source": "scripts/empty_terms.py", "cases": cases, "plans": plans}, indent=1) + "\n",
+                       encoding="utf-8")
     for p in plans:
         if "expect" in p:
             got = [t["courses"] for t in p["terms"]]

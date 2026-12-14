@@ -183,10 +183,8 @@ def test_cs_aiml_flow(page, server, cases):
     page.watch.check()
 
 
-@pytest.mark.parametrize("major", ["SE", "CPE", "EE", "ME"])
-def test_new_student_in_another_major(page, server, cases, major):
+def new_freshman(page, server, major):
     """Sign-up wizard: a new student, freshman, no courses, in another major -> Fall 2027."""
-    case = cases[f"{major.lower()}-freshman"]
     load(page, server + "/index.html")
     page.fill("#email", "e2e-student@calpoly.edu")          # a made-up address; the page keeps it in localStorage
     page.press("#email", "Enter")
@@ -203,7 +201,53 @@ def test_new_student_in_another_major(page, server, cases, major):
     assert page.input_value("#majorPick") == major and page.input_value("#planStart") == "SP 2027"
     assert page.inner_text("#myList").strip() == "No courses yet"
     set_start(page, "F 2027")
-    assert rendered_plan(page) == expected(case)
+
+
+@pytest.mark.parametrize("major", ["SE", "CPE", "EE", "ME"])
+def test_new_student_in_another_major(page, server, cases, major):
+    new_freshman(page, server, major)
+    assert rendered_plan(page) == expected(cases[f"{major.lower()}-freshman"])
+    page.watch.check()
+
+
+def sparse_notes(page):
+    """{term label: (kind, text)} of the note under each sparse term (sparseTerms in web/index.html)."""
+    return {k: tuple(v) for k, v in page.eval_on_selector_all("#panel .term", """terms => terms.filter(t => t.querySelector("[data-sparse]"))
+        .map(t => [t.querySelector(".term-head span").textContent.trim(),
+                   [t.querySelector("[data-sparse]").dataset.sparse, t.querySelector("[data-sparse]").textContent.trim()]])""")}
+
+
+def test_sparse_terms_are_explained(page, server, cases):
+    """SE freshman (7 5 4 5 4 0 1 1): the empty Spring 2030 names the course Fall 2030 waits for, CSC 4160, and why
+    (offered in Fall only, held for the capstone pairing), and the room the term leaves; the one-course terms
+    after it say why CSC 4161 waits. The plan itself is unchanged."""
+    new_freshman(page, server, "SE")
+    assert rendered_plan(page) == expected(cases["se-freshman"])
+    notes = sparse_notes(page)
+    assert notes == {
+        "Spring 2030": ("empty", "No required course fits this term: CSC 4160 is offered in Fall only and is kept for "
+                        "the term before CSC 4161 (capstone pairing). Room for 16 units of GE or electives."),
+        "Fall 2030": ("single", "No other required course fits this term: CSC 4161 needs CSC 4160 first (Fall 2030) "
+                      "and is offered in Spring only. Room for 12 units of GE or electives."),
+        "Spring 2031": ("final-single", "Could not go in Fall 2030: CSC 4161 needs CSC 4160 first (Fall 2030) and is "
+                        "offered in Spring only. Room for 12 units of GE or electives."),
+    }
+    assert page.locator("#panel .term .room").count() == len(cases["se-freshman"]["terms"])   # one line per term
+    page.watch.check()
+
+
+def test_standing_reason_and_no_note_without_sparse_terms(page, server, cases):
+    """CPE freshman: the empty Spring 2030 waits for CPE 4460, which needs senior standing (reached in Fall 2030)
+    and is offered in Fall only. EE freshman (6 5 4 6 6 4 3 2) has no sparse term: no such line."""
+    new_freshman(page, server, "CPE")
+    assert sparse_notes(page)["Spring 2030"] == ("empty", "No required course fits this term: CPE 4460 needs senior "
+        "standing (from Fall 2030) and is offered in Fall only. Room for 16 units of GE or electives.")
+    page.watch.check()
+    page.evaluate("localStorage.clear()")                  # a second new student in the same browser context
+    new_freshman(page, server, "EE")
+    assert rendered_plan(page) == expected(cases["ee-freshman"])
+    assert sparse_notes(page) == {}
+    assert "fits this term" not in page.inner_text("#panel")
     page.watch.check()
 
 
