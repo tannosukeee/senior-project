@@ -3,7 +3,10 @@
 Fixture tests always run. Tests that read the dump (data/raw/polyratings/professor-dump.json, gitignored; get it with
 scripts/fetch_polyratings.py) skip when it is absent."""
 import json
+import math
 import re
+import shutil
+import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -179,7 +182,8 @@ def keys_of(o, path=""):
 
 DISPLAY_COUNT_KEYS = {"title", "majors", "groups", "n_reviews", "n_graded", "n_rated", "n_professors", "first_year",
                       "last_year", "shown", "shown_without_share_rule"}
-DISPLAY_VALUE_KEYS = {"n_a", "a_share", "a_share_shrunk", "mean_rating", "mean_rating_shrunk"}   # n_a gives the A-share
+DISPLAY_VALUE_KEYS = {"n_a", "a_share", "a_share_shrunk", "mean_rating", "mean_rating_shrunk",   # n_a gives the A-share
+                      "grade_counts", "grade_mean", "grade_mean_shrunk", "grade_label"}
 
 
 def check_display(d):
@@ -297,17 +301,31 @@ def test_licence_and_notice():
 # Words that never describe a course here (stage 2 rule for the UI, the planner's data file and these tests'
 # expected strings). Built from parts so that no expected string in this file contains them.
 BANNED = re.compile(r"\b(" + "|".join(["diffi" + "culty", "diffi" + "cult", "ea" + "sy", "ha" + "rd"]) + r")\b", re.I)
+# The one exception (stage 3): the label by reported grades, as the value of a course's `grade_label` key and nowhere
+# else in the files (the page shows it as "<label> by reported grades": tests/e2e/test_user_flow.py).
+LABEL_VALUE = re.compile(r'"grade_label": ?"(' + "|".join(P.LABEL_NAMES) + ')"')
+
+
+def without_label_values(text):
+    return LABEL_VALUE.sub("", text)
 
 
 def test_banned_pattern_works():
     assert BANNED.search("a Diffi" + "cult course") and BANNED.search("ha" + "rd")
     assert not BANNED.search("Computer Hardware Engineering") and not BANNED.search("Eastern")
+    assert not BANNED.search(without_label_values('{"grade_label": "' + "Ea" + 'sy", "grade_label":"' + "Ha" + 'rd"}'))
+    assert BANNED.search(without_label_values('{"label": "' + "Ea" + 'sy"}'))         # any other key still fails
+    assert BANNED.search(without_label_values('{"grade_label": "' + "Ha" + 'rd course"}'))
 
 
 def test_no_banned_wording_in_outputs():
-    """No output calls a number by those words: the report, NOTICE, the JSON files and the planner's data file."""
-    for path in [P.OUT_MD, P.OUT_DIR / "NOTICE", P.OUT_JSON, P.OUT_DISPLAY, P.OUT_WEB]:
+    """No output calls a number by those words except the label value itself: the report, NOTICE and electives.json
+    not at all, display.json and the planner's data file only as `grade_label` values."""
+    for path in [P.OUT_MD, P.OUT_DIR / "NOTICE", P.OUT_JSON]:
         text = (ROOT / path).read_text(encoding="utf-8")
+        assert not BANNED.search(text), (path, BANNED.search(text))
+    for path in [P.OUT_DISPLAY, P.OUT_WEB]:
+        text = without_label_values((ROOT / path).read_text(encoding="utf-8"))
         assert not BANNED.search(text), (path, BANNED.search(text))
 
 
@@ -526,6 +544,11 @@ def test_display_report_counts_only_when_not_shown():
     assert d["coverage"]["per_group"] == [{"major": "CS", "group": "CS-g1", "label": "Technical Electives",
                                            "where": "major groups", "courses": 2, "shown": 1}]
     assert d["meta"]["C"] == 10 and d["meta"]["priors"] == {"a_share": 0.5, "student_rating": 3.0}
+    # label by reported grades: shown courses only; prior over the shown courses' letter grades only (not B 1000's)
+    assert a["grade_counts"] == {"A": 7, "B": 3, "C": 0, "D": 0, "F": 0} and a["grade_mean"] == 3.7
+    assert d["meta"]["grade_prior"] == {"points": 37, "n": 10, "mean": 3.7}
+    assert a["grade_mean_shrunk"] == 3.7 and a["grade_label"] == "Easy"
+    assert d["meta"]["grade_labels"] == P.GRADE_LABELS and d["meta"]["period"] == "2022-2025"
 
 
 def test_q2s_outputs_unchanged():
@@ -658,12 +681,17 @@ def test_web_js_keeps_shown_courses_and_web_keys_only():
                    "n_professors": 3, "first_year": 2023, "last_year": 2026, "a_share_shrunk": 0.55, "a_share": 0.5,
                    "mean_rating_shrunk": 3.0, "majors": ["CS"], "groups": ["CS-g24"], "title": "T"},
         "B 1000": {"shown": False, "n_reviews": 3, "n_graded": 3, "n_rated": 3, "n_professors": 1,
-                   "first_year": 2024, "last_year": 2024, "majors": ["CS"], "groups": [], "title": "U"}}}
+                   "first_year": 2024, "last_year": 2024, "majors": ["CS"], "groups": [], "title": "U"}},
+        "meta": {"grade_labels": P.GRADE_LABELS, "grade_prior": {"points": 30, "n": 9, "mean": 3.3333},
+                 "period": "2022-2026"}}
+    display["courses"]["A 1000"].update({"grade_counts": {"A": 4, "B": 4, "C": 0, "D": 0, "F": 0},
+                                         "grade_mean": 3.5, "grade_mean_shrunk": 3.4, "grade_label": "Medium"})
     text = P.web_js(display)
     data = web_payload(text)
     assert list(data["courses"]) == ["A 1000"]
     assert set(data["courses"]["A 1000"]) == set(P.WEB_KEYS)
-    assert set(data) == {"commit", "licence_url", "source", "courses"}
+    assert set(data) == {"commit", "licence_url", "source", "courses", "grade_labels", "grade_prior", "period"}
+    assert data["grade_prior"] == {"points": 30, "n": 9} and data["grade_labels"] == P.GRADE_LABELS
     assert text == P.web_js(display)
 
 
@@ -683,5 +711,89 @@ def test_web_data_file_matches_display(monkeypatch):
         assert all(x[k] == display["courses"][c][k] for k in P.WEB_KEYS), c
         assert x["n_professors"] >= P.MIN_PROFESSORS and x["n_graded"] >= P.SHOW_MIN_GRADED
     assert data["licence_url"].endswith(f"/{P.SHA}/LICENSE")
-    assert not BANNED.search(text)
+    assert not BANNED.search(without_label_values(text))
+    assert data["grade_labels"] == display["meta"]["grade_labels"] == P.GRADE_LABELS
     assert '<script src="polyratings_data.js"></script>' in Path("web/index.html").read_text(encoding="utf-8")
+
+
+# ---------------------------------------------------------------- stage 3: label by reported grades
+
+
+def test_letter_mapping():
+    assert P.GRADE_LABELS["points"] == {"A": 4, "B": 3, "C": 2, "D": 1, "F": 0}
+    for g, want in [("A", "A"), ("A-", "A"), ("A+", "A"), ("B+", "B"), ("b-", "B"), (" C ", "C"), ("D", "D"),
+                    ("F", "F"), ("F+", "F")]:
+        assert P.letter(g) == want, g
+    for g in ["CR", "NC", "W", "N/A", "", "E", "A++", "P", None, 4]:
+        assert P.letter(g) is None, g
+
+
+def test_non_letter_grades_are_left_out_and_counted():
+    rs = [{"grade": g} for g in ["A", "A-", "B+", "C", "F", "CR", "NC", "W", "N/A", None]]
+    counts, other = P.grade_counts(rs)
+    assert counts == {"A": 2, "B": 1, "C": 1, "D": 0, "F": 1} and other == 5
+    assert P.grade_points(counts) == (4 + 4 + 3 + 2 + 0, 5)
+
+
+def test_grade_shrink_formula():
+    counts = {"A": 3, "B": 1, "C": 0, "D": 0, "F": 1}                       # 15 points, 5 grades
+    assert P.grade_shrunk(counts, 70, 20) == pytest.approx((15 + 10 * 3.5) / (5 + 10))
+    assert P.grade_shrunk({"A": 0, "B": 0, "C": 0, "D": 0, "F": 0}, 70, 20) == 3.5   # no grades: the prior
+    big = {"A": 1000, "B": 0, "C": 0, "D": 0, "F": 0}
+    assert P.grade_shrunk(big, 70, 20) == pytest.approx(4.0, abs=0.01)       # many grades: near the raw mean
+    assert P.GRADE_LABELS["C"] == 10
+
+
+def test_cutoff_boundaries():
+    up, lo = P.GRADE_LABELS["upper"], P.GRADE_LABELS["lower"]
+    assert (up, lo) == (3.59, 3.30)
+    assert P.grade_label(up) == "Easy"                                       # exactly X: Easy
+    assert P.grade_label(math.nextafter(up, 0)) == "Medium"
+    assert P.grade_label(lo) == "Medium"                                     # exactly Y: not Hard
+    assert P.grade_label(math.nextafter(lo, 0)) == "Hard"
+    assert P.grade_label(4.0) == "Easy" and P.grade_label(0.0) == "Hard" and P.grade_label(3.45) == "Medium"
+
+
+@needs_dump
+def test_labels_recomputed_from_the_dump_counts(monkeypatch):
+    """display.json's labels: the prior over every letter grade of the shown courses, then the rule per course."""
+    monkeypatch.chdir(ROOT)
+    d = json.loads(P.OUT_DISPLAY.read_text(encoding="utf-8"))
+    shown = {c: x for c, x in d["courses"].items() if x["shown"]}
+    pts = sum(sum(P.GRADE_LABELS["points"][g] * k for g, k in x["grade_counts"].items()) for x in shown.values())
+    n = sum(sum(x["grade_counts"].values()) for x in shown.values())
+    assert d["meta"]["grade_prior"] == {"points": pts, "n": n, "mean": round(pts / n, 4)}
+    for c, x in shown.items():
+        s = P.grade_shrunk(x["grade_counts"], pts, n)
+        assert x["grade_mean_shrunk"] == round(s, 4) and x["grade_label"] == P.grade_label(s), c
+    assert not any("grade_label" in x for x in d["courses"].values() if not x["shown"])
+
+
+def node_labels(values=()):
+    if not shutil.which("node"):
+        pytest.skip("node is not installed")
+    run = subprocess.run(["node", "tests/poly_labels_check.mjs", json.dumps(list(values))], cwd=ROOT,
+                         capture_output=True, text=True, check=True)
+    return json.loads(run.stdout)
+
+
+def test_python_and_planner_labels_agree_for_every_course():
+    """The planner's polyGrade (web/index.html) on the data file gives the export's label, and the same shrunk mean
+    to the last bit, for every course with data."""
+    out = node_labels()
+    display = json.loads((ROOT / P.OUT_DISPLAY).read_text(encoding="utf-8"))
+    m = display["meta"]["grade_prior"]
+    shown = {c: x for c, x in display["courses"].items() if x["shown"]}
+    assert set(out["courses"]) == set(shown) and shown
+    for c, x in shown.items():
+        js = out["courses"][c]
+        assert js["label"] == x["grade_label"], c
+        assert js["shrunk"] == P.grade_shrunk(x["grade_counts"], m["points"], m["n"]), c
+        assert js["n"] == sum(x["grade_counts"].values()), c
+
+
+def test_planner_cutoff_boundaries():
+    up, lo = P.GRADE_LABELS["upper"], P.GRADE_LABELS["lower"]
+    values = [up, math.nextafter(up, 0), lo, math.nextafter(lo, 0)]
+    assert node_labels(values)["labels"] == ["Easy", "Medium", "Medium", "Hard"]
+    assert [P.grade_label(v) for v in values] == ["Easy", "Medium", "Medium", "Hard"]

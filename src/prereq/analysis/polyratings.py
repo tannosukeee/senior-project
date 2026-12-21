@@ -7,7 +7,8 @@ Privacy: everything written is per course. Professor ids are used in memory to c
 are never written; names and review text are never read into the output.
 
 Words: "reported grades" is the grade a reviewer self-reports; "student rating" is the review's overallRating
-(0-4). No number here is a difficulty.
+(0-4). The one label word per shown course (grade_label, below) is named "<label> by reported grades" wherever it
+is shown; no other number here is called by such a word.
 
 Scope: every course in a group flagged `elective` in programs.json, in a major's groups or in one of its
 concentrations, for the 8 majors, except groups whose label contains "External" (EXTERNAL_RE).
@@ -44,6 +45,12 @@ values only for shown courses, counts only for the rest.
 Shrinkage, per signal, n = reviews with a usable value (A-share: a letter grade A-F; student rating: a number):
     shrunk = (sum + C * prior) / (n + C),  C = 10,  prior = the mean over every counted in-scope review.
 
+Label by reported grades (display.json and the planner only; shown courses only): the mean of the letter grades
+(GRADE_LABELS["points"]: A=4 ... F=0; A+/A- count as A, and so on; CR, NC, W, N/A and any other value are left
+out and counted), shrunk with GRADE_LABELS["C"] toward the prior = the mean over every letter grade of the shown
+courses (points / n, both written). Label: "Easy" if shrunk >= upper, "Hard" if shrunk < lower, else "Medium".
+The planner computes the same label from the same constant (web/index.html, polyGrade).
+
 Run from the repo root (after scripts/fetch_polyratings.py):
     PYTHONPATH=src .venv/bin/python -m prereq.analysis.polyratings
 
@@ -79,7 +86,7 @@ OUT_WEB = Path("web/polyratings_data.js")
 # The planner's per-course fields (shown courses only): raw counts for the line under a course, the shrunk A-share
 # only for the sort control.
 WEB_KEYS = ("n_reviews", "n_graded", "n_a", "n_rated", "mean_rating", "n_professors", "first_year", "last_year",
-            "a_share_shrunk")
+            "grade_counts", "grade_mean_shrunk", "grade_label")
 
 # Same pin as scripts/fetch_polyratings.py (tests/test_polyratings.py checks they agree).
 REPO = "Polyratings/polyratings-data"
@@ -100,6 +107,15 @@ VARIANTS = {
     "recent": "posted in 2022 or later, not copied, no fractional rating",
 }
 DISPLAY_SET = "recent"
+# The label by reported grades: the one place for C, the points and the cutoffs (chosen by the project owner). The
+# export writes it into display.json and web/polyratings_data.js (grade_labels); the planner reads it from there.
+GRADE_LABELS = {
+    "C": 10,
+    "points": {"A": 4, "B": 3, "C": 2, "D": 1, "F": 0},
+    "upper": 3.59,     # shrunk mean >= upper: "Easy"
+    "lower": 3.30,     # shrunk mean <  lower: "Hard"; otherwise "Medium"
+}
+LABEL_NAMES = ("Easy", "Medium", "Hard")
 EXTERNAL_RE = re.compile(r"external", re.I)     # elective groups with this in the label are out of scope
 SEMESTER_RE = re.compile(r"^[A-Z]{2,5} \d{4}[A-Z]?$")
 QUARTER_RE = re.compile(r"^[A-Z]{2,5} \d{3}[A-Z]?$")
@@ -358,6 +374,38 @@ def grade_bucket(g):
     return g if g in LETTERS else "other"
 
 
+def letter(grade):
+    """A reported grade -> its base letter A-F ("A-" and "A+" -> "A"), or None for CR, NC, W, N/A and the rest."""
+    if not isinstance(grade, str):
+        return None
+    g = grade.strip().upper()
+    if len(g) == 2 and g[1] in "+-":
+        g = g[0]
+    return g if g in GRADE_LABELS["points"] else None
+
+
+def grade_counts(rs):
+    """Letter grades per base letter (every letter present, in A-F order) and the number of non-letter grades."""
+    letters = [letter(r["grade"]) for r in rs]
+    counts = Counter(g for g in letters if g)
+    return {g: counts[g] for g in GRADE_LABELS["points"]}, sum(g is None for g in letters)
+
+
+def grade_points(counts, cfg=GRADE_LABELS):
+    return sum(cfg["points"][g] * k for g, k in counts.items()), sum(counts.values())
+
+
+def grade_shrunk(counts, prior_points, prior_n, cfg=GRADE_LABELS):
+    """(points + C * prior) / (n + C), prior = prior_points / prior_n; the planner's polyGrade does the same sums
+    in the same order, so the two agree to the last bit."""
+    points, n = grade_points(counts, cfg)
+    return (points + cfg["C"] * (prior_points / prior_n)) / (n + cfg["C"])
+
+
+def grade_label(shrunk, cfg=GRADE_LABELS):
+    return "Easy" if shrunk >= cfg["upper"] else "Hard" if shrunk < cfg["lower"] else "Medium"
+
+
 def values_allowed(rs, min_professors=MIN_PROFESSORS, max_share=MAX_PROFESSOR_SHARE):
     """The privacy rule: at least min_professors distinct professors, and no professor has more than max_share of
     the reviews. Only the verdict leaves this function."""
@@ -562,6 +610,19 @@ def display_report(by_course, scope, group_list, priors, titles):
                       "mean_rating": r4(sum(rated) / len(rated)) if rated else None,
                       "mean_rating_shrunk": r4(shrink(sum(rated), len(rated), priors["student_rating"]))})
         courses[c] = e
+    # Label by reported grades: prior = every letter grade of the shown courses.
+    shown = [c for c in courses if courses[c]["shown"]]
+    counts = {c: grade_counts(by_course.get(c, [])) for c in shown}
+    prior_points = sum(grade_points(counts[c][0])[0] for c in shown)
+    prior_n = sum(grade_points(counts[c][0])[1] for c in shown)
+    for c in shown:
+        g = counts[c][0]
+        points, n = grade_points(g)
+        s = grade_shrunk(g, prior_points, prior_n)
+        courses[c].update({"grade_counts": g, "grade_mean": r4(points / n), "grade_mean_shrunk": r4(s),
+                           "grade_label": grade_label(s)})
+    other = Counter(str(r["grade"]) for c in shown for r in by_course.get(c, []) if letter(r["grade"]) is None)
+    last = max((courses[c]["last_year"] for c in shown), default=None)
     per_major = {m: {"courses": sum(m in courses[c]["majors"] for c in courses),
                      "shown": sum(m in courses[c]["majors"] and courses[c]["shown"] for c in courses),
                      "shown_without_share_rule": sum(m in courses[c]["majors"] and courses[c]["shown_without_share_rule"]
@@ -576,6 +637,15 @@ def display_report(by_course, scope, group_list, priors, titles):
                  "max_professor_share": MAX_PROFESSOR_SHARE,
                  "C": C, "priors": priors,
                  "prior_rule": f"mean over every counted in-scope review of `{DISPLAY_SET}`",
+                 "grade_labels": GRADE_LABELS,
+                 "grade_prior": {"points": prior_points, "n": prior_n,
+                                 "mean": r4(prior_points / prior_n) if prior_n else None},
+                 "grade_rule": "mean of the letter grades (points), A+/A- as A and so on; shrunk = (points + C x "
+                               "prior) / (n + C), prior = grade_prior.points / grade_prior.n, every letter grade of "
+                               "the shown courses; grade_label from shrunk and grade_labels.upper (at or above) / .lower "
+                               "(below) as in prereq.analysis.polyratings.grade_label",
+                 "grade_non_letter": {"n": sum(other.values()), "values": dict(sorted(other.items()))},
+                 "period": f"{ERA_YEAR}-{last}" if last else None,
                  "n_professors": "distinct professors among the course's reviews in the set (a count only)",
                  "not_shown": "counts only: no A-share or student rating values",
                  "source": {"repo": f"https://github.com/{REPO}", "branch": BRANCH, "commit": SHA,
@@ -1078,7 +1148,10 @@ def display_json(res):
 def web_js(display):
     """web/polyratings_data.js: window.POLYRATINGS, the shown courses of display.json and WEB_KEYS only."""
     courses = {c: {k: x[k] for k in WEB_KEYS} for c, x in sorted(display["courses"].items()) if x["shown"]}
-    data = {"commit": SHA, "licence_url": LICENCE_URL, "source": "https://polyratings.dev", "courses": courses}
+    m = display["meta"]
+    data = {"commit": SHA, "licence_url": LICENCE_URL, "source": "https://polyratings.dev", "courses": courses,
+            "grade_labels": m["grade_labels"], "grade_prior": {k: m["grade_prior"][k] for k in ("points", "n")},
+            "period": m["period"]}
     return ("// Derived from the Polyratings (https://polyratings.dev) data dump: https://github.com/" + REPO +
             f", branch {BRANCH}, commit {SHA}.\n"
             "// Licence AGPL-3.0; see data/processed/polyratings/NOTICE and LICENSE.\n"

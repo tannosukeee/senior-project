@@ -416,10 +416,15 @@ def test_every_new_major_renders_a_plan(page, server):
 
 # ---------------------------------------------------------------- Polyratings in the Electives list (display only)
 
-POLY = json.loads((WEB / "polyratings_data.js").read_text(encoding="utf-8").split("window.POLYRATINGS = ", 1)[1]
-                  .rstrip().rstrip(";"))["courses"]
-# Words the page never uses about a course; built from parts so no expected string here contains them.
+POLY_DATA = json.loads((WEB / "polyratings_data.js").read_text(encoding="utf-8").split("window.POLYRATINGS = ", 1)[1]
+                       .rstrip().rstrip(";"))
+POLY = POLY_DATA["courses"]
+# Words the page never uses about a course; built from parts so no expected string here contains them. The one
+# exception is the label by reported grades: "<label> by reported grades" in a .poly-label and in the filter's options.
 BANNED = re.compile(r"\b(" + "|".join(["diffi" + "culty", "diffi" + "cult", "ea" + "sy", "ha" + "rd"]) + r")\b", re.I)
+LABEL_TEXT = re.compile(r"(Easy|Medium|Hard) by reported grades")
+TOOLTIP = ("Based on {n} reported letter grades in Polyratings reviews, 2022-2026, compared with the other courses that "
+           "have enough data. Grades are self-reported by reviewers and do not measure workload.")
 
 
 def open_electives(page, server):
@@ -435,7 +440,11 @@ def open_electives(page, server):
 def poly_rows(page):
     return page.eval_on_selector_all("#panel ul.poly-list > li", """ls => ls.map(l => ({
         code: l.querySelector('a, .code').textContent.trim(),
-        line: (l.querySelector('.poly-line') || {}).textContent || null }))""")
+        line: (l.querySelector('.poly-line') || {}).textContent || null,
+        label: (l.querySelector('.poly-label') || {}).textContent || null,
+        tip: (l.querySelector('.poly-label') || {getAttribute: () => null}).getAttribute('title'),
+        nodata: (l.querySelector('.poly-nodata') || {}).textContent || null,
+        hidden: l.hidden }))""")
 
 
 def test_polyratings_lines_and_coverage(page, server):
@@ -467,7 +476,7 @@ def test_polyratings_sort_is_display_only(page, server):
     state = page.evaluate("JSON.stringify(window.__viewer.me)")
     page.check("#polySort")
     on = [r["code"] for r in poly_rows(page)]
-    shown = sorted((c for c in original if c in POLY), key=lambda c: (-POLY[c]["a_share_shrunk"], c))
+    shown = sorted((c for c in original if c in POLY), key=lambda c: (-POLY[c]["grade_mean_shrunk"], c))
     assert on == shown + [c for c in original if c not in POLY]
     assert rendered_plan(page) == plan and page.evaluate("JSON.stringify(window.__viewer.me)") == state
     page.uncheck("#polySort")
@@ -477,9 +486,56 @@ def test_polyratings_sort_is_display_only(page, server):
 
 
 def test_polyratings_page_text_has_no_banned_words(page, server):
+    """The words appear only as the label by reported grades: in .poly-label (exactly "<label> by reported grades")
+    and in the filter's options; nowhere else in the page text, the tooltips included."""
     open_electives(page, server)
     for sort in (False, True):
         page.set_checked("#polySort", sort)
-        text = page.inner_text("body")
+        labels = page.eval_on_selector_all("#panel .poly-label", "ls => ls.map(l => l.textContent)")
+        assert labels and all(LABEL_TEXT.fullmatch(t) for t in labels), labels
+        options = page.eval_on_selector_all("#polyFilter option", "os => os.map(o => o.textContent)")
+        assert options == ["All courses", "Easy by reported grades", "Medium by reported grades",
+                           "Hard by reported grades", "Not enough data"]
+        tips = page.eval_on_selector_all("#panel [title]", "ls => ls.map(l => l.title)")
+        assert not any(BANNED.search(t) for t in tips)
+        text = page.evaluate("""() => { const b = document.body.cloneNode(true);
+            b.querySelectorAll('.poly-label, #polyFilter').forEach(e => e.remove());
+            document.body.appendChild(b); const t = b.innerText; b.remove(); return t; }""")
         assert not BANNED.search(text), BANNED.search(text)
+    page.watch.check()
+
+
+def test_polyratings_label_and_tooltip(page, server):
+    """A course with enough data: its label and tooltip, next to the raw-count line; one without: "Not enough data"
+    and no label."""
+    open_electives(page, server)
+    by_code = {r["code"]: r for r in poly_rows(page)}
+    p = POLY["CSC 3665"]
+    row = by_code["CSC 3665"]
+    assert row["label"] == f"{p['grade_label']} by reported grades" and p["grade_label"] == "Medium"
+    assert row["tip"] == TOOLTIP.format(n=p["n_graded"]) and row["line"] and row["nodata"] is None
+    assert POLY_DATA["period"] == "2022-2026"
+    no = by_code["CSC 3660"]
+    assert "CSC 3660" not in POLY
+    assert no["nodata"] == "Not enough data" and no["label"] is None and no["line"] is None
+    assert all((r["label"] is None) == (c not in POLY) for c, r in by_code.items())
+    assert all(r["label"] == f"{POLY[c]['grade_label']} by reported grades" for c, r in by_code.items() if c in POLY)
+    page.watch.check()
+
+
+def test_polyratings_filter_is_display_only(page, server):
+    open_electives(page, server)
+    rows = poly_rows(page)
+    plan = rendered_plan(page)
+    state = page.evaluate("JSON.stringify(window.__viewer.me)")
+    want = lambda r, v: (POLY[r["code"]]["grade_label"] if r["code"] in POLY else "none") == v
+    for value in ["Easy", "Medium", "Hard", "none"]:
+        page.select_option("#polyFilter", value)
+        now = poly_rows(page)
+        assert [r["code"] for r in now if not r["hidden"]] == [r["code"] for r in rows if want(r, value)], value
+    page.check("#polySort")                                                     # the filter survives a sort
+    assert all(r["hidden"] != want(r, "none") for r in poly_rows(page))
+    page.select_option("#polyFilter", "")
+    assert not any(r["hidden"] for r in poly_rows(page))
+    assert rendered_plan(page) == plan and page.evaluate("JSON.stringify(window.__viewer.me)") == state
     page.watch.check()

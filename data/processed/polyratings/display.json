@@ -55,6 +55,16 @@
    "a_share": 0.4417,
    "a_share_shrunk": 0.4494,
    "first_year": 2022,
+   "grade_counts": {
+    "A": 91,
+    "B": 71,
+    "C": 34,
+    "D": 4,
+    "F": 6
+   },
+   "grade_label": "Hard",
+   "grade_mean": 3.1505,
+   "grade_mean_shrunk": 3.1639,
    "groups": [
     "EE-g33"
    ],
@@ -77,6 +87,16 @@
    "a_share": 0.3846,
    "a_share_shrunk": 0.41,
    "first_year": 2022,
+   "grade_counts": {
+    "A": 30,
+    "B": 32,
+    "C": 10,
+    "D": 5,
+    "F": 1
+   },
+   "grade_label": "Hard",
+   "grade_mean": 3.0897,
+   "grade_mean_shrunk": 3.1297,
    "groups": [
     "PHYS-g14"
    ],
@@ -99,6 +119,16 @@
    "a_share": 0.8077,
    "a_share_shrunk": 0.7521,
    "first_year": 2023,
+   "grade_counts": {
+    "A": 21,
+    "B": 2,
+    "C": 1,
+    "D": 1,
+    "F": 1
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.5769,
+   "grade_mean_shrunk": 3.5392,
    "groups": [
     "CS-g24",
     "CS-privacy-and-security-g3"
@@ -122,6 +152,16 @@
    "a_share": 0.625,
    "a_share_shrunk": 0.6153,
    "first_year": 2022,
+   "grade_counts": {
+    "A": 5,
+    "B": 2,
+    "C": 0,
+    "D": 0,
+    "F": 1
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.25,
+   "grade_mean_shrunk": 3.3562,
    "groups": [
     "CS-g24"
    ],
@@ -144,6 +184,16 @@
    "a_share": 1.0,
    "a_share_shrunk": 0.8131,
    "first_year": 2023,
+   "grade_counts": {
+    "A": 11,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Easy",
+   "grade_mean": 4.0,
+   "grade_mean_shrunk": 3.7339,
    "groups": [
     "CS-g24",
     "CS-privacy-and-security-g3",
@@ -307,6 +357,16 @@
    "a_share": 0.8,
    "a_share_shrunk": 0.7038,
    "first_year": 2022,
+   "grade_counts": {
+    "A": 8,
+    "B": 2,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Easy",
+   "grade_mean": 3.8,
+   "grade_mean_shrunk": 3.6206,
    "groups": [
     "CS-g24",
     "EE-g32"
@@ -677,6 +737,16 @@
    "a_share": 0.6962,
    "a_share_shrunk": 0.6862,
    "first_year": 2022,
+   "grade_counts": {
+    "A": 55,
+    "B": 23,
+    "C": 1,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Easy",
+   "grade_mean": 3.6835,
+   "grade_mean_shrunk": 3.6563,
    "groups": [
     "EE-g33",
     "STAT-g14"
@@ -827,6 +897,16 @@
    "a_share": 0.4,
    "a_share_shrunk": 0.5038,
    "first_year": 2024,
+   "grade_counts": {
+    "A": 4,
+    "B": 5,
+    "C": 0,
+    "D": 1,
+    "F": 0
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.2,
+   "grade_mean_shrunk": 3.3206,
    "groups": [
     "CS-g24"
    ],
@@ -849,6 +929,16 @@
    "a_share": 0.6829,
    "a_share_shrunk": 0.6682,
    "first_year": 2022,
+   "grade_counts": {
+    "A": 28,
+    "B": 13,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Easy",
+   "grade_mean": 3.6829,
+   "grade_mean_shrunk": 3.6355,
    "groups": [
     "MATH-g17",
     "STAT-g14"
@@ -907,6 +997,16 @@
    "a_share": 0.5789,
    "a_share_shrunk": 0.5888,
    "first_year": 2022,
+   "grade_counts": {
+    "A": 11,
+    "B": 8,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.5789,
+   "grade_mean_shrunk": 3.5315,
    "groups": [
     "CS-g24",
     "MATH-g17",
@@ -1147,6 +1247,16 @@
    "a_share": 1.0,
    "a_share_shrunk": 0.7548,
    "first_year": 2023,
+   "grade_counts": {
+    "A": 6,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Easy",
+   "grade_mean": 4.0,
+   "grade_mean_shrunk": 3.6508,
    "groups": [
     "CS-g24",
     "CS-game-development-g4",
@@ -1936,6 +2046,16 @@
    "a_share": 0.8889,
    "a_share_shrunk": 0.7408,
    "first_year": 2024,
+   "grade_counts": {
+    "A": 8,
+    "B": 1,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Easy",
+   "grade_mean": 3.8889,
+   "grade_mean_shrunk": 3.6533,
    "groups": [
     "CS-artificial-intelligence-and-machine-learning-g4",
     "CS-g24",
@@ -2614,6 +2734,16 @@
    "a_share": 0.75,
    "a_share_shrunk": 0.7025,
    "first_year": 2023,
+   "grade_counts": {
+    "A": 15,
+    "B": 2,
+    "C": 2,
+    "D": 0,
+    "F": 1
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.5,
+   "grade_mean_shrunk": 3.4804,
    "groups": [
     "CS-g24",
     "STAT-g14"
@@ -2710,6 +2840,16 @@
    "a_share": 0.7059,
    "a_share_shrunk": 0.6695,
    "first_year": 2023,
+   "grade_counts": {
+    "A": 12,
+    "B": 5,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Easy",
+   "grade_mean": 3.7059,
+   "grade_mean_shrunk": 3.6079,
    "groups": [
     "MATH-g17"
    ],
@@ -2766,6 +2906,16 @@
    "a_share": 0.6667,
    "a_share_shrunk": 0.643,
    "first_year": 2023,
+   "grade_counts": {
+    "A": 10,
+    "B": 5,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.6667,
+   "grade_mean_shrunk": 3.5765,
    "groups": [
     "CPE-computer-hardware-engineering-g3"
    ],
@@ -2839,6 +2989,16 @@
    "a_share": 0.9,
    "a_share_shrunk": 0.7538,
    "first_year": 2022,
+   "grade_counts": {
+    "A": 9,
+    "B": 1,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Easy",
+   "grade_mean": 3.9,
+   "grade_mean_shrunk": 3.6706,
    "groups": [
     "ME-energy-resources-g5"
    ],
@@ -2861,6 +3021,16 @@
    "a_share": 1.0,
    "a_share_shrunk": 0.7935,
    "first_year": 2025,
+   "grade_counts": {
+    "A": 9,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Easy",
+   "grade_mean": 4.0,
+   "grade_mean_shrunk": 3.7059,
    "groups": [
     "ME-energy-resources-g5"
    ],
@@ -2883,6 +3053,16 @@
    "a_share": 0.6,
    "a_share_shrunk": 0.603,
    "first_year": 2022,
+   "grade_counts": {
+    "A": 9,
+    "B": 5,
+    "C": 0,
+    "D": 1,
+    "F": 0
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.4667,
+   "grade_mean_shrunk": 3.4565,
    "groups": [
     "CPE-computer-hardware-engineering-g3",
     "CPE-robotics-and-autonomous-systems-g4"
@@ -2958,6 +3138,16 @@
    "a_share": 0.4815,
    "a_share_shrunk": 0.5156,
    "first_year": 2022,
+   "grade_counts": {
+    "A": 13,
+    "B": 11,
+    "C": 3,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.3704,
+   "grade_mean_shrunk": 3.3895,
    "groups": [
     "CPE-computer-hardware-engineering-g3"
    ],
@@ -2980,6 +3170,16 @@
    "a_share": 0.8571,
    "a_share_shrunk": 0.7104,
    "first_year": 2022,
+   "grade_counts": {
+    "A": 6,
+    "B": 1,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Easy",
+   "grade_mean": 3.8571,
+   "grade_mean_shrunk": 3.6125,
    "groups": [
     "CPE-computer-hardware-engineering-g3"
    ],
@@ -3965,6 +4165,16 @@
    "a_share": 0.6,
    "a_share_shrunk": 0.6051,
    "first_year": 2026,
+   "grade_counts": {
+    "A": 3,
+    "B": 1,
+    "C": 1,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.4,
+   "grade_mean_shrunk": 3.4275,
    "groups": [
     "MATH-g17"
    ],
@@ -4117,6 +4327,16 @@
    "a_share": 0.7083,
    "a_share_shrunk": 0.6787,
    "first_year": 2023,
+   "grade_counts": {
+    "A": 17,
+    "B": 6,
+    "C": 1,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Easy",
+   "grade_mean": 3.6667,
+   "grade_mean_shrunk": 3.6004,
    "groups": [
     "EE-g33"
    ],
@@ -4139,6 +4359,16 @@
    "a_share": 1.0,
    "a_share_shrunk": 0.7384,
    "first_year": 2025,
+   "grade_counts": {
+    "A": 5,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Easy",
+   "grade_mean": 4.0,
+   "grade_mean_shrunk": 3.6275,
    "groups": [
     "EE-g33"
    ],
@@ -4348,6 +4578,16 @@
    "a_share": 0.5714,
    "a_share_shrunk": 0.5865,
    "first_year": 2024,
+   "grade_counts": {
+    "A": 8,
+    "B": 5,
+    "C": 1,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.5,
+   "grade_mean_shrunk": 3.4755,
    "groups": [
     "STAT-g14"
    ],
@@ -4370,6 +4610,16 @@
    "a_share": 0.7167,
    "a_share_shrunk": 0.7011,
    "first_year": 2022,
+   "grade_counts": {
+    "A": 43,
+    "B": 13,
+    "C": 4,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Easy",
+   "grade_mean": 3.65,
+   "grade_mean_shrunk": 3.6202,
    "groups": [
     "CPE-computer-hardware-engineering-g3"
    ],
@@ -4426,6 +4676,16 @@
    "a_share": 0.8,
    "a_share_shrunk": 0.6717,
    "first_year": 2024,
+   "grade_counts": {
+    "A": 4,
+    "B": 1,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.8,
+   "grade_mean_shrunk": 3.5608,
    "groups": [
     "STAT-g14"
    ],
@@ -4544,6 +4804,16 @@
    "a_share": 0.6154,
    "a_share_shrunk": 0.612,
    "first_year": 2023,
+   "grade_counts": {
+    "A": 8,
+    "B": 5,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.6154,
+   "grade_mean_shrunk": 3.5397,
    "groups": [
     "STAT-g14"
    ],
@@ -4583,6 +4853,16 @@
    "a_share": 0.4848,
    "a_share_shrunk": 0.5134,
    "first_year": 2022,
+   "grade_counts": {
+    "A": 16,
+    "B": 6,
+    "C": 10,
+    "D": 1,
+    "F": 0
+   },
+   "grade_label": "Hard",
+   "grade_mean": 3.1212,
+   "grade_mean_shrunk": 3.1956,
    "groups": [
     "MATH-g17"
    ],
@@ -4994,6 +5274,16 @@
    "a_share": 0.5775,
    "a_share_shrunk": 0.5812,
    "first_year": 2022,
+   "grade_counts": {
+    "A": 41,
+    "B": 22,
+    "C": 7,
+    "D": 0,
+    "F": 1
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.4366,
+   "grade_mean_shrunk": 3.4372,
    "groups": [
     "EE-g33"
    ],
@@ -5016,6 +5306,16 @@
    "a_share": 0.5882,
    "a_share_shrunk": 0.5954,
    "first_year": 2022,
+   "grade_counts": {
+    "A": 10,
+    "B": 6,
+    "C": 0,
+    "D": 0,
+    "F": 1
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.4118,
+   "grade_mean_shrunk": 3.4227,
    "groups": [
     "MATH-g17"
    ],
@@ -5056,6 +5356,16 @@
    "a_share": 1.0,
    "a_share_shrunk": 0.7384,
    "first_year": 2022,
+   "grade_counts": {
+    "A": 5,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Easy",
+   "grade_mean": 4.0,
+   "grade_mean_shrunk": 3.6275,
    "groups": [
     "CPE-robotics-and-autonomous-systems-g4",
     "ME-g33"
@@ -5114,6 +5424,16 @@
    "a_share": 0.5556,
    "a_share_shrunk": 0.5829,
    "first_year": 2023,
+   "grade_counts": {
+    "A": 5,
+    "B": 4,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.5556,
+   "grade_mean_shrunk": 3.4954,
    "groups": [
     "CPE-robotics-and-autonomous-systems-g4"
    ],
@@ -5463,6 +5783,16 @@
    "a_share": 0.6667,
    "a_share_shrunk": 0.643,
    "first_year": 2022,
+   "grade_counts": {
+    "A": 10,
+    "B": 3,
+    "C": 2,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.5333,
+   "grade_mean_shrunk": 3.4965,
    "groups": [
     "CPE-computer-hardware-engineering-g3",
     "EE-g33"
@@ -5589,6 +5919,16 @@
    "a_share": 0.4167,
    "a_share_shrunk": 0.5035,
    "first_year": 2023,
+   "grade_counts": {
+    "A": 5,
+    "B": 6,
+    "C": 1,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.3333,
+   "grade_mean_shrunk": 3.3824,
    "groups": [
     "MATH-g17"
    ],
@@ -5611,6 +5951,16 @@
    "a_share": 0.7143,
    "a_share_shrunk": 0.6515,
    "first_year": 2024,
+   "grade_counts": {
+    "A": 5,
+    "B": 0,
+    "C": 1,
+    "D": 1,
+    "F": 0
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.2857,
+   "grade_mean_shrunk": 3.3772,
    "groups": [
     "MATH-g17"
    ],
@@ -5650,6 +6000,16 @@
    "a_share": 0.6,
    "a_share_shrunk": 0.6038,
    "first_year": 2022,
+   "grade_counts": {
+    "A": 6,
+    "B": 4,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.6,
+   "grade_mean_shrunk": 3.5206,
    "groups": [
     "STAT-g14"
    ],
@@ -5672,6 +6032,16 @@
    "a_share": 0.625,
    "a_share_shrunk": 0.6153,
    "first_year": 2023,
+   "grade_counts": {
+    "A": 5,
+    "B": 2,
+    "C": 1,
+    "D": 0,
+    "F": 0
+   },
+   "grade_label": "Medium",
+   "grade_mean": 3.5,
+   "grade_mean_shrunk": 3.4674,
    "groups": [
     "MATH-g17"
    ],
@@ -6009,10 +6379,37 @@
  },
  "meta": {
   "C": 10,
+  "grade_labels": {
+   "C": 10,
+   "lower": 3.3,
+   "points": {
+    "A": 4,
+    "B": 3,
+    "C": 2,
+    "D": 1,
+    "F": 0
+   },
+   "upper": 3.59
+  },
+  "grade_non_letter": {
+   "n": 420,
+   "values": {
+    "CR": 1,
+    "N/A": 412,
+    "W": 7
+   }
+  },
+  "grade_prior": {
+   "mean": 3.4412,
+   "n": 936,
+   "points": 3221
+  },
+  "grade_rule": "mean of the letter grades (points), A+/A- as A and so on; shrunk = (points + C x prior) / (n + C), prior = grade_prior.points / grade_prior.n, every letter grade of the shown courses; grade_label from shrunk and grade_labels.upper (at or above) / .lower (below) as in prereq.analysis.polyratings.grade_label",
   "max_professor_share": 0.75,
   "min_professors": 2,
   "n_professors": "distinct professors among the course's reviews in the set (a count only)",
   "not_shown": "counts only: no A-share or student rating values",
+  "period": "2022-2026",
   "prior_rule": "mean over every counted in-scope review of `recent`",
   "priors": {
    "a_share": 0.6076,

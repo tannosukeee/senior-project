@@ -2666,12 +2666,32 @@
         // ---------------- Polyratings in the Electives list (display only) ----------------
         // window.POLYRATINGS (web/polyratings_data.js, written by prereq.analysis.polyratings from display.json) holds
         // only the courses that pass the privacy rule and have at least 5 letter-graded reviews from 2022 on. A course
-        // in it gets one muted line from raw counts; a course not in it gets nothing. The sort control reorders the
-        // rendered list only: no planner state, option rule or auto-fill reads it. Planner majors only (the data
-        // covers the 8 analysed majors).
+        // in it gets a label by reported grades (polyGrade) and one muted line from raw counts; a course not in it gets
+        // "Not enough data". The sort and filter controls reorder or hide rendered rows only: no planner state, option
+        // rule or auto-fill reads them. Planner majors only (the data covers the 8 analysed majors).
         // Declared with var and read through polyData(): the first overview is drawn (startAccount, above) before
         // these lines run, and a let/const would not be initialised yet.
-        var polySort = false;
+        var polySort = false, polyFilter = "";
+        // The label by reported grades, from GRADE_LABELS in prereq.analysis.polyratings (copied into the data file as
+        // grade_labels): mean of the letter grades (points), shrunk with C toward the pooled prior (grade_prior.points
+        // / grade_prior.n); Easy if shrunk >= upper, Hard if shrunk < lower, else Medium. The same sums in the same
+        // order as grade_shrunk there, so the two agree exactly (tests/test_polyratings.py checks every course).
+        function polyLabel(shrunk, cfg) { return shrunk >= cfg.upper ? "Easy" : shrunk < cfg.lower ? "Hard" : "Medium"; }
+        function polyGrade(p, data) {
+            const cfg = data.grade_labels;
+            let points = 0, n = 0;
+            for (const g of Object.keys(cfg.points)) { points += cfg.points[g] * (p.grade_counts[g] || 0); n += p.grade_counts[g] || 0; }
+            const shrunk = (points + cfg.C * (data.grade_prior.points / data.grade_prior.n)) / (n + cfg.C);
+            return { n, shrunk, label: polyLabel(shrunk, cfg) };
+        }
+        function polyTag(id) {
+            const p = polyData() && polyData()[id];
+            if (!p) return `<span class="grey poly-nodata">Not enough data</span>`;
+            const g = polyGrade(p, POLYRATINGS);
+            const tip = `Based on ${g.n} reported letter grades in Polyratings reviews, ${POLYRATINGS.period}, compared with the other`
+                + ` courses that have enough data. Grades are self-reported by reviewers and do not measure workload.`;
+            return `<span class="grey poly-label" title="${tip}"><b>${g.label}</b> by reported grades</span>`;
+        }
         function polyData() { return (!window.EXTRA_MAJOR && window.POLYRATINGS && window.POLYRATINGS.courses) || null; }
         function polyLine(id) {
             const POLY = polyData();
@@ -2686,19 +2706,25 @@
             const POLY = polyData();
             if (!POLY || !ids.length) return section("Electives", ids, false);
             const withData = ids.filter(id => POLY[id]).length;
-            const items = ids.map((id, i) => `<li class="${floats.get(id) <= 0 ? "crit" : ""}" data-i="${i}"`
-                + (POLY[id] ? ` data-pr="${POLY[id].a_share_shrunk}"` : "")
-                + `>${link(id)} ${byId[id].title}<br><span class="grey">${reason(id)}</span>${polyLine(id)}</li>`).join("");
+            const items = ids.map((id, i) => {
+                const g = POLY[id] && polyGrade(POLY[id], POLYRATINGS), label = g ? g.label : "none";
+                return `<li class="${floats.get(id) <= 0 ? "crit" : ""}" data-i="${i}" data-label="${label}"`
+                    + (g ? ` data-pr="${g.shrunk}"` : "") + (polyFilter && polyFilter !== label ? " hidden" : "")
+                    + `>${link(id)} ${byId[id].title}<br><span class="grey">${reason(id)}</span>${polyTag(id)}${polyLine(id)}</li>`;
+            }).join("");
+            const opt = (v, text) => `<option value="${v}"${polyFilter === v ? " selected" : ""}>${text}</option>`;
             const head = `<p class="grey poly-coverage">Polyratings data for ${withData} of ${ids.length} courses in this list`
                 + ` · <a href="${POLYRATINGS.source}" target="_blank" rel="noopener">polyratings.dev</a>`
                 + ` · <a href="${POLYRATINGS.licence_url}" target="_blank" rel="noopener">AGPL-3.0</a></p>`
-                + `<label class="check"><input type="checkbox" id="polySort" ${polySort ? "checked" : ""}> Sort by share of reported A grades</label>`;
+                + `<label class="check"><input type="checkbox" id="polySort" ${polySort ? "checked" : ""}> Sort by mean reported grade</label>`
+                + ` <label class="check">Show <select id="polyFilter">${opt("", "All courses")}`
+                + ["Easy", "Medium", "Hard"].map(l => opt(l, `${l} by reported grades`)).join("") + `${opt("none", "Not enough data")}</select></label>`;
             const html = `<details class="section"><summary>Electives <span class="count">${ids.length}</span></summary>`
                 + `${head}<ul class="courses poly-list">${items}</ul></details>`;
             return polySort ? html.replace(/<ul class="courses poly-list">[\s\S]*<\/ul>/, m => sortPolyHtml(m)) : html;
         }
-        // On: the courses with data first, by shrunk A-share descending, ties by course code; then the rest in their
-        // original order. Off: the original order (data-i).
+        // On: the courses with data first, by shrunk mean reported grade descending, ties by course code; then the rest
+        // in their original order. Off: the original order (data-i).
         function polyOrder(lis) {
             const code = li => li.querySelector("a, .code").textContent;
             const withPr = lis.filter(li => li.dataset.pr !== undefined)
@@ -2714,10 +2740,15 @@
             return ul.outerHTML;
         }
         document.getElementById("panel").addEventListener("change", ev => {
-            if (ev.target.id !== "polySort") return;
-            polySort = ev.target.checked;
-            for (const ul of document.querySelectorAll("#panel ul.poly-list"))
-                for (const li of polyOrder([...ul.children])) ul.appendChild(li);
+            if (ev.target.id === "polySort") {
+                polySort = ev.target.checked;
+                for (const ul of document.querySelectorAll("#panel ul.poly-list"))
+                    for (const li of polyOrder([...ul.children])) ul.appendChild(li);
+            } else if (ev.target.id === "polyFilter") {
+                polyFilter = ev.target.value;
+                for (const li of document.querySelectorAll("#panel ul.poly-list > li"))
+                    li.hidden = !!polyFilter && li.dataset.label !== polyFilter;
+            }
         });
     </script>
     <script>

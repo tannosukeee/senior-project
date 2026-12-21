@@ -246,11 +246,25 @@ changed in.
 - **Polyratings lines in the Electives list are what reviewers report and rate, not how demanding a course is.**
   Under a course in the overview's Electives list the planner shows, from Polyratings reviews posted in 2022 or
   later, how many of the reported grades are A, the mean student rating (0-4), the number of reviews and of
-  instructors; a control (off by default) sorts the list by the share of reported A grades, shrunk toward the
-  pool mean (`electivesSection` in `web/index.html`; data `web/polyratings_data.js` from
-  `prereq.analysis.polyratings`). Grades are self-reported by the reviewers who chose to write a review; the
-  rating is their opinion of the instructor. Neither says how demanding a course is, and the sort and the lines
-  change nothing the planner or auto-fill picks.
+  instructors, and a label by reported grades (below); a control (off by default) sorts the list by the mean
+  reported grade, shrunk toward the pool mean, and another filters it by label (`electivesSection` in
+  `web/index.html`; data `web/polyratings_data.js` from `prereq.analysis.polyratings`). Grades are self-reported
+  by the reviewers who chose to write a review; the rating is their opinion of the instructor. Neither says how
+  demanding a course is, and the sort, the filter, the labels and the lines change nothing the planner or
+  auto-fill picks.
+  - *Labels by reported grades.* Each course with a line gets "Easy", "Medium" or "Hard" "by reported grades",
+    from the mean of its reported letter grades only (A=4 to F=0; CR, NC, W and N/A left out: 420 of the shown
+    courses' reviews, 412 of them N/A), shrunk with C = 10 toward the mean of all 936 letter grades of the 37
+    shown courses (3,221 points, 3.441): Easy at 3.59 or above, Hard below 3.30. Result: 14 Easy, 20 Medium, 3
+    Hard; shrunk means 3.130 to 3.734 (`GRADE_LABELS`, `grade_label` in `src/prereq/analysis/polyratings.py`;
+    `polyGrade` in `web/index.html` computes the same label from the same constant). The labels inherit every
+    limit below and add four: (1) the grades are self-reported by reviewers who chose to write a review, not
+    registrar grades, and say nothing about workload; (2) reported grades rose after 2022 (the next item), so a
+    label describes 2022 to 2026 and is not comparable with older reviews; (3) coverage is small, 37 of the 313
+    courses in scope, and a label compares a course only with those 37; (4) the cutoffs 3.59 and 3.30 are the
+    project's choice, not derived from the data: three of the 37 are Hard and the shrunk means are close together
+    (the nearest to a cutoff, IME 1140 at 3.600 and CSC 3445 at 3.321, are 0.010 and 0.021 above it), so other
+    reasonable cutoffs would move courses between labels. Courses with no line show "Not enough data".
   - *2022 on only.* Before 2020 a review's three ratings are its professor's average copied in, not the review's
     own (1,385 of the 1,422 professors with two or more pre-2020 reviews have one identical rating triple on
     all of them), and reported grades shift by era: for the courses with at least 10 letter grades in both
