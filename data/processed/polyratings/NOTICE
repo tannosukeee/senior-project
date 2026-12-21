@@ -1,0 +1,10 @@
+Polyratings per-course aggregates (electives.json, display.json)
+
+Derived from the Polyratings data dump, https://github.com/Polyratings/polyratings-data, branch `data`,
+commit d17883428713b458a15d26a362d0f2994c12e888, file professor-dump.json. Polyratings (https://polyratings.dev) and its
+data are published under the GNU Affero General Public License v3.0; this derived data is distributed under
+the same licence (see LICENSE in this folder).
+
+Produced by src/prereq/analysis/polyratings.py in this repository. Changes from the source: reviews were
+mapped to semester course codes and aggregated per course; no professor names or ids, no review text and no
+per-professor numbers are included.

@@ -412,3 +412,74 @@ def test_every_new_major_renders_a_plan(page, server):
         panel = page.inner_text("#panel")
         assert "undefined" not in panel and "NaN" not in panel, p["code"]
     page.watch.check()
+
+
+# ---------------------------------------------------------------- Polyratings in the Electives list (display only)
+
+POLY = json.loads((WEB / "polyratings_data.js").read_text(encoding="utf-8").split("window.POLYRATINGS = ", 1)[1]
+                  .rstrip().rstrip(";"))["courses"]
+# Words the page never uses about a course; built from parts so no expected string here contains them.
+BANNED = re.compile(r"\b(" + "|".join(["diffi" + "culty", "diffi" + "cult", "ea" + "sy", "ha" + "rd"]) + r")\b", re.I)
+
+
+def open_electives(page, server):
+    """The sample student (CS) with MATH 2031 added, so CSC 3665 (CSC 2001 and MATH 2031) is open; Electives open."""
+    open_sample(page, server)
+    page.fill("#addCourse", "MATH 2031")
+    page.press("#addCourse", "Enter")
+    page.wait_for_selector("#panel ul.poly-list li:has(a[data-go='CSC 3665'])", state="attached")
+    page.click("#panel details.section:has(ul.poly-list) > summary")
+    page.watch.check()
+
+
+def poly_rows(page):
+    return page.eval_on_selector_all("#panel ul.poly-list > li", """ls => ls.map(l => ({
+        code: l.querySelector('a, .code').textContent.trim(),
+        line: (l.querySelector('.poly-line') || {}).textContent || null }))""")
+
+
+def test_polyratings_lines_and_coverage(page, server):
+    open_electives(page, server)
+    rows = poly_rows(page)
+    by_code = {r["code"]: r["line"] for r in rows}
+    p = POLY["CSC 3665"]
+    years = f"{p['first_year']}" if p["first_year"] == p["last_year"] else f"{p['first_year']}–{p['last_year']}"
+    m = re.fullmatch(rf"Polyratings, {years}: {p['n_a']} of {p['n_graded']} reported grades A · rating (\d\.\d)\u00a0/\u00a04 "
+                     rf"\({p['n_reviews']}\u00a0reviews, {p['n_professors']}\u00a0instructors\)", by_code["CSC 3665"])   # \u00a0: no-break spaces
+    assert m and abs(float(m.group(1)) - p["mean_rating"]) <= 0.05 + 1e-9
+    absent = [r["code"] for r in rows if r["code"] not in POLY]
+    assert absent and "CSC 3660" in absent and by_code["CSC 3660"] is None
+    assert all(by_code[c] is None for c in absent)
+    assert all(by_code[c] for c in by_code if c in POLY)
+    coverage = page.inner_text("#panel .poly-coverage")
+    n = sum(r["code"] in POLY for r in rows)
+    assert coverage.startswith(f"Polyratings data for {n} of {len(rows)} courses in this list")
+    assert page.get_attribute("#panel .poly-coverage a[href='https://polyratings.dev']", "href")
+    assert page.inner_text("#panel .poly-coverage a[href$='/LICENSE']") == "AGPL-3.0"
+    assert not page.is_checked("#polySort")                                  # off by default
+    page.watch.check()
+
+
+def test_polyratings_sort_is_display_only(page, server):
+    open_electives(page, server)
+    original = [r["code"] for r in poly_rows(page)]
+    plan = rendered_plan(page)
+    state = page.evaluate("JSON.stringify(window.__viewer.me)")
+    page.check("#polySort")
+    on = [r["code"] for r in poly_rows(page)]
+    shown = sorted((c for c in original if c in POLY), key=lambda c: (-POLY[c]["a_share_shrunk"], c))
+    assert on == shown + [c for c in original if c not in POLY]
+    assert rendered_plan(page) == plan and page.evaluate("JSON.stringify(window.__viewer.me)") == state
+    page.uncheck("#polySort")
+    assert [r["code"] for r in poly_rows(page)] == original                  # exactly the original order
+    assert rendered_plan(page) == plan and page.evaluate("JSON.stringify(window.__viewer.me)") == state
+    page.watch.check()
+
+
+def test_polyratings_page_text_has_no_banned_words(page, server):
+    open_electives(page, server)
+    for sort in (False, True):
+        page.set_checked("#polySort", sort)
+        text = page.inner_text("body")
+        assert not BANNED.search(text), BANNED.search(text)
+    page.watch.check()

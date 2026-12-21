@@ -7,3 +7,9 @@ data/processed/features_*.csv
 .DS_Store
 .taste-skill/
 .claude/settings.local.json
+data/raw/polyratings/*
+!data/raw/polyratings/SOURCE.md
+
+# Polyratings dump is AGPL-3.0: never commit it, only SOURCE.md
+data/raw/polyratings/*
+!data/raw/polyratings/SOURCE.md
