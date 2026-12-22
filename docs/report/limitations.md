@@ -110,7 +110,7 @@ changed in.
   5 for Computer Science (`bs-cs.html:600-612`), 6 for Computer Engineering (`bs-cpe.html:597-612`) and 4
   for Mechanical Engineering (`bs-me.html:587-596`), into `programs.json` `<major>.concentrations`, each with
   its table's page and line in `source`. The planner's "Concentration" control (`web/index.html:561-563`,
-  filled at `:2398-2401`) defaults to "General Curriculum"; a concentration's groups replace the General
+  filled at `:2399-2402`) defaults to "General Curriculum"; a concentration's groups replace the General
   Curriculum groups at the end of the list (`web/index.html:600-631`), and its dominance results are
   computed on that list (`src/prereq/web/export_programs.py:25`, `with_concentration`). A concentration
   group with the same options as a General Curriculum group (the CPE senior project, ME 3317, ME 4417,
@@ -201,7 +201,7 @@ changed in.
   planned course depends on one: STAT 3210's list of majors (CPE, CSC, EE, ..., SE) is in an either/or with
   junior standing and names every major that plans it.
 - **GE courses in subjects with no catalog page are not in the course picker.** The picker lists catalog
-  courses (`web/index.html:2329`); GE courses in other subjects (HIST, SOC, ...) have no node, so they cannot
+  courses (`web/index.html:2330`); GE courses in other subjects (HIST, SOC, ...) have no node, so they cannot
   be added as taken. GE is not scheduled in any case (above).
 - **Suggested electives ("Auto-fill electives", off by default) fill only the room the required plan leaves.**
   With `me.plan.fillElectives` on, `fillElectives` (`web/index.html:1714`, `fillElectives`) adds courses from
@@ -300,6 +300,30 @@ changed in.
     distinct professors and the professor with the most reviews has at most 75% of its reviews; no professor's
     name, id or share leaves the script (`values_allowed` in `src/prereq/analysis/polyratings.py`). Data:
     the Polyratings dump, AGPL-3.0, at a pinned commit (`data/raw/polyratings/SOURCE.md`).
+- **"Electives like your courses" compares catalog wording, nothing else.** A section of the overview lists up to 5
+  electives from the major's lists whose catalog descriptions are most similar (TF-IDF; the highest cosine to any one
+  profile course) to the courses
+  the student listed beyond the major core plus the chosen concentration's required courses, each with "Similar
+  to: X, Y" and "needs ..." when its prerequisites are not met (`likeSuggestions` in `web/index.html`;
+  `prereq.analysis.elective_suggest`; `docs/analysis/elective_suggest.md`). It is display only: it writes no
+  planner state and feeds neither the plan nor auto-fill, and its table (`web/elective_similarity_data.js`,
+  470,858 bytes) loads only when the section is opened.
+  - *What it rests on.* Cleaned catalog descriptions only (prerequisite sentences and course codes removed); no
+    grades, outcomes or student preferences. The TF-IDF settings were chosen for quarter-to-semester matching
+    (`embed_mapping.json`), a different task, and are not tuned here. A listed course outside the 516 courses of
+    the 8 majors' groups is not compared, and a student with only core courses gets no suggestions.
+  - *How well, by a proxy.* Hiding one of a concentration's own courses at a time, the rule ranks it at test
+    MRR 0.584 (95% interval 0.473 to 0.696; hit@5 0.699, hit@10 0.794), against 0.098 for random order and
+    0.043 for popularity among the other concentrations. Only CS, CPE and ME have concentrations (5, 29 and 19
+    test instances); the popularity baseline is weak by construction; and resembling a concentration's other
+    courses is not the same as being a good suggestion for a student.
+  - *Which rule.* The rule (highest similarity) was chosen on validation, and chosen again after the major core
+    was widened to every non-elective group (required and choose-one; with only the required groups, validation
+    had chosen the mean). The test difference between the highest and the mean similarity, MRR -0.048 to 0.108,
+    is within noise.
+  - *One course can drive a suggestion.* With the highest similarity, a single listed course is enough to put an
+    elective in the list, so an off-topic listed course (a course taken for another reason) pulls suggestions
+    toward it.
 - **The site needs three public CDNs:** cdnjs.cloudflare.com (cytoscape, dagre), cdn.jsdelivr.net (cytoscape-dagre, GSAP on the about page); without them the graph and the about page's animation do not load (`web/index.html:589-591`, `web/about.html:240-241`), and `tests/e2e` skips with "CDN unreachable".
 
 ## (b) Rules the planner and the analyses share
@@ -382,7 +406,7 @@ changed in.
      changed 3 to 7 times for 102 of 1000 simulated Physics students. The simulation keeps the choice in
      the student's state (`simulate.py:424`); the planner stores it in the plan settings as
      `me.plan.rule`, next to the student's own picks in `me.plan.choice`, each time the page refreshes
-     (`web/index.html:1224-1229`, `settleChoices`; called at `:2311`);
+     (`web/index.html:1224-1229`, `settleChoices`; called at `:2312`);
   3. catalog order stays the last tie-break.
 
   All 1000 simulated Computer Science students complete CSC 4460 and all 1000 Statistics students
@@ -395,7 +419,7 @@ changed in.
   students, CPE-g26 for 14 Computer Engineering students and EE-g15 for 4 Electrical Engineering students.
   `tests/test_web_planner.py:19` replans a Statistics and a Computer Science freshman term by term in the
   planner and checks that no choice changes.
-  Picks reset on a major or concentration change and when a completed course is removed: the planner clears `me.plan.rule` and `me.plan.choice` (`web/index.html:2729`, `resetPicks`; `web/index.html:2730`, `removeCourse`; and the major and concentration controls). Adding a course keeps them (the sticky rule). Reason: a pick computed from courses the student has since removed came from input that was wrong. The simulation never removes courses, so the planner and the analyses still agree. `tests/test_web_planner.py` (`test_removing_a_course_clears_the_picks_adding_one_keeps_them`) and `tests/e2e/test_user_flow.py` (`test_major_change_resets_the_picks`) check it.
+  Picks reset on a major or concentration change and when a completed course is removed: the planner clears `me.plan.rule` and `me.plan.choice` (`web/index.html:2730`, `resetPicks`; `web/index.html:2731`, `removeCourse`; and the major and concentration controls). Adding a course keeps them (the sticky rule). Reason: a pick computed from courses the student has since removed came from input that was wrong. The simulation never removes courses, so the planner and the analyses still agree. `tests/test_web_planner.py` (`test_removing_a_course_clears_the_picks_adding_one_keeps_them`) and `tests/e2e/test_user_flow.py` (`test_major_change_resets_the_picks`) check it.
 - **Catalog order is still the final tie-break.** An option is chosen by fewest extra prerequisite
   units, then the earliest finish term, then the first listed (`web/index.html:1200-1211`,
   `src/prereq/analysis/choice.py:9-11`, `:98-101`). In CS-g23, CSC 4460 and CSC 4461 tie on both and
@@ -574,7 +598,7 @@ changed in.
   `test_the_patch_never_changes_a_course_of_todays_graph`). The planner loads the extra graph and a new
   major's own `programs/<code>.js` only when that major is chosen (`web/index.html:619`,
   `window.EXTRA_MAJOR = { code, want }`) and then applies the patch (`:645`, `edges_remove`). Our 8 majors
-  never load it (`tests/e2e/test_user_flow.py:347`, `test_our_majors_never_load_the_extra_graph`). For a
+  never load it (`tests/e2e/test_user_flow.py:352`, `test_our_majors_never_load_the_extra_graph`). For a
   new major, the forward pass can therefore use a branch our 8 majors cannot (Aerospace's ENGR 2212, see (c),
   "Negative float").
 - **New majors: planner only.** Dominance is off (no "Bottleneck" in the course panel), auto-fill electives

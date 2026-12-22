@@ -1,0 +1,532 @@
+{
+ "evaluation": {
+  "chosen": "interest/max",
+  "core_only_test": {
+   "core+concentration/mean": {
+    "hit10": 0.189,
+    "hit5": 0.075,
+    "mrr": 0.065,
+    "n": 53
+   },
+   "random": {
+    "hit10": 0.177,
+    "hit5": 0.089,
+    "mrr": 0.081,
+    "n": 53
+   }
+  },
+  "export": {
+   "above 0.05": {
+    "bytes": 338615,
+    "validation": {
+     "hit10": 0.809,
+     "hit5": 0.77,
+     "mrr": 0.59,
+     "n": 52
+    }
+   },
+   "above 0.10": {
+    "bytes": 84298,
+    "validation": {
+     "hit10": 0.783,
+     "hit5": 0.772,
+     "mrr": 0.588,
+     "n": 52
+    }
+   },
+   "full validation": {
+    "hit10": 0.809,
+    "hit5": 0.77,
+    "mrr": 0.59,
+    "n": 52
+   },
+   "table": {
+    "test": {
+     "hit10": 0.794,
+     "hit5": 0.699,
+     "mrr": 0.584,
+     "n": 53
+    },
+    "validation": {
+     "hit10": 0.809,
+     "hit5": 0.77,
+     "mrr": 0.59,
+     "n": 52
+    }
+   }
+  },
+  "instances": {
+   "all": 105,
+   "per_major": {
+    "CPE": 58,
+    "CS": 10,
+    "EE": 0,
+    "MATH": 0,
+    "ME": 37,
+    "PHYS": 0,
+    "SE": 0,
+    "STAT": 0
+   },
+   "test": 53,
+   "validation": 52
+  },
+  "planner_rule": "interest/max",
+  "sizes": {
+   "courses": 516,
+   "electives": 324,
+   "web_bytes": 470858
+  },
+  "test": {
+   "CPE": {
+    "core+concentration/max": {
+     "hit10": 0.552,
+     "hit5": 0.448,
+     "mrr": 0.295,
+     "n": 29
+    },
+    "core+concentration/mean": {
+     "hit10": 0.379,
+     "hit5": 0.172,
+     "mrr": 0.139,
+     "n": 29
+    },
+    "core+concentration/top3": {
+     "hit10": 0.379,
+     "hit5": 0.379,
+     "mrr": 0.294,
+     "n": 29
+    },
+    "interest/max": {
+     "hit10": 0.724,
+     "hit5": 0.621,
+     "mrr": 0.556,
+     "n": 29
+    },
+    "interest/mean": {
+     "hit10": 0.621,
+     "hit5": 0.517,
+     "mrr": 0.448,
+     "n": 29
+    },
+    "interest/top3": {
+     "hit10": 0.69,
+     "hit5": 0.621,
+     "mrr": 0.488,
+     "n": 29
+    },
+    "popular": {
+     "hit10": 0.034,
+     "hit5": 0.034,
+     "mrr": 0.031,
+     "n": 29
+    },
+    "random": {
+     "hit10": 0.168,
+     "hit5": 0.083,
+     "mrr": 0.078,
+     "n": 29
+    }
+   },
+   "CS": {
+    "core+concentration/max": {
+     "hit10": 0.0,
+     "hit5": 0.0,
+     "mrr": 0.036,
+     "n": 5
+    },
+    "core+concentration/mean": {
+     "hit10": 0.2,
+     "hit5": 0.0,
+     "mrr": 0.054,
+     "n": 5
+    },
+    "core+concentration/top3": {
+     "hit10": 0.0,
+     "hit5": 0.0,
+     "mrr": 0.038,
+     "n": 5
+    },
+    "interest/max": {
+     "hit10": 0.417,
+     "hit5": 0.407,
+     "mrr": 0.423,
+     "n": 5
+    },
+    "interest/mean": {
+     "hit10": 0.417,
+     "hit5": 0.407,
+     "mrr": 0.424,
+     "n": 5
+    },
+    "interest/top3": {
+     "hit10": 0.417,
+     "hit5": 0.407,
+     "mrr": 0.424,
+     "n": 5
+    },
+    "popular": {
+     "hit10": 0.4,
+     "hit5": 0.239,
+     "mrr": 0.138,
+     "n": 5
+    },
+    "random": {
+     "hit10": 0.078,
+     "hit5": 0.034,
+     "mrr": 0.04,
+     "n": 5
+    }
+   },
+   "ME": {
+    "core+concentration/max": {
+     "hit10": 0.789,
+     "hit5": 0.421,
+     "mrr": 0.433,
+     "n": 19
+    },
+    "core+concentration/mean": {
+     "hit10": 0.895,
+     "hit5": 0.526,
+     "mrr": 0.346,
+     "n": 19
+    },
+    "core+concentration/top3": {
+     "hit10": 0.789,
+     "hit5": 0.632,
+     "mrr": 0.496,
+     "n": 19
+    },
+    "interest/max": {
+     "hit10": 1.0,
+     "hit5": 0.895,
+     "mrr": 0.668,
+     "n": 19
+    },
+    "interest/mean": {
+     "hit10": 0.947,
+     "hit5": 0.842,
+     "mrr": 0.754,
+     "n": 19
+    },
+    "interest/top3": {
+     "hit10": 1.0,
+     "hit5": 0.895,
+     "mrr": 0.738,
+     "n": 19
+    },
+    "popular": {
+     "hit10": 0.0,
+     "hit5": 0.0,
+     "mrr": 0.037,
+     "n": 19
+    },
+    "random": {
+     "hit10": 0.375,
+     "hit5": 0.186,
+     "mrr": 0.144,
+     "n": 19
+    }
+   },
+   "all": {
+    "core+concentration/max": {
+     "hit10": 0.585,
+     "hit5": 0.396,
+     "mrr": 0.32,
+     "n": 53
+    },
+    "core+concentration/mean": {
+     "hit10": 0.547,
+     "hit5": 0.283,
+     "mrr": 0.205,
+     "n": 53
+    },
+    "core+concentration/top3": {
+     "hit10": 0.491,
+     "hit5": 0.434,
+     "mrr": 0.342,
+     "n": 53
+    },
+    "interest/max": {
+     "hit10": 0.794,
+     "hit5": 0.699,
+     "mrr": 0.584,
+     "n": 53
+    },
+    "interest/mean": {
+     "hit10": 0.719,
+     "hit5": 0.623,
+     "mrr": 0.555,
+     "n": 53
+    },
+    "interest/top3": {
+     "hit10": 0.775,
+     "hit5": 0.699,
+     "mrr": 0.572,
+     "n": 53
+    },
+    "popular": {
+     "hit10": 0.057,
+     "hit5": 0.041,
+     "mrr": 0.043,
+     "n": 53
+    },
+    "random": {
+     "hit10": 0.233,
+     "hit5": 0.116,
+     "mrr": 0.098,
+     "n": 53
+    }
+   }
+  },
+  "test_ci": {
+   "interest/max": {
+    "hit10": [
+     0.681,
+     0.89
+    ],
+    "hit5": [
+     0.568,
+     0.813
+    ],
+    "mrr": [
+     0.473,
+     0.696
+    ]
+   },
+   "interest/mean": {
+    "hit10": [
+     0.59,
+     0.832
+    ],
+    "hit5": [
+     0.491,
+     0.755
+    ],
+    "mrr": [
+     0.438,
+     0.674
+    ]
+   },
+   "popular": {
+    "hit10": [
+     0.0,
+     0.132
+    ],
+    "hit5": [
+     0.0,
+     0.098
+    ],
+    "mrr": [
+     0.025,
+     0.069
+    ]
+   },
+   "random": {
+    "hit10": [
+     0.203,
+     0.263
+    ],
+    "hit5": [
+     0.101,
+     0.131
+    ],
+    "mrr": [
+     0.088,
+     0.109
+    ]
+   }
+  },
+  "test_diff_mrr": {
+   "interest/max - interest/mean": [
+    -0.048,
+    0.108
+   ],
+   "interest/max - popular": [
+    0.428,
+    0.656
+   ],
+   "interest/max - random": [
+    0.374,
+    0.597
+   ]
+  },
+  "validation": {
+   "core+concentration/max": {
+    "hit10": 0.519,
+    "hit5": 0.423,
+    "mrr": 0.309,
+    "n": 52
+   },
+   "core+concentration/mean": {
+    "hit10": 0.462,
+    "hit5": 0.365,
+    "mrr": 0.314,
+    "n": 52
+   },
+   "core+concentration/top3": {
+    "hit10": 0.462,
+    "hit5": 0.423,
+    "mrr": 0.359,
+    "n": 52
+   },
+   "interest/max": {
+    "hit10": 0.809,
+    "hit5": 0.77,
+    "mrr": 0.59,
+    "n": 52
+   },
+   "interest/mean": {
+    "hit10": 0.732,
+    "hit5": 0.654,
+    "mrr": 0.579,
+    "n": 52
+   },
+   "interest/top3": {
+    "hit10": 0.809,
+    "hit5": 0.712,
+    "mrr": 0.581,
+    "n": 52
+   }
+  }
+ },
+ "example": {
+  "concentration": "artificial-intelligence-and-machine-learning",
+  "major": "CS",
+  "profile": [
+   "DATA 3301",
+   "MATH 2621"
+  ],
+  "top": [
+   {
+    "best": 263,
+    "code": "DATA 4401",
+    "score": 0.263,
+    "similar": [
+     "DATA 3301",
+     "MATH 2621"
+    ],
+    "title": "Data Science Process and Ethics"
+   },
+   {
+    "best": 148,
+    "code": "DATA 4720",
+    "score": 0.148,
+    "similar": [
+     "DATA 3301",
+     "MATH 2621"
+    ],
+    "title": "Data Science Seminar"
+   },
+   {
+    "best": 147,
+    "code": "CSC 4620",
+    "score": 0.147,
+    "similar": [
+     "MATH 2621",
+     "DATA 3301"
+    ],
+    "title": "Foundations and Applications of Deep Learning"
+   },
+   {
+    "best": 126,
+    "code": "CSC 5666",
+    "score": 0.126,
+    "similar": [
+     "DATA 3301",
+     "MATH 2621"
+    ],
+    "title": "Advanced Machine Learning"
+   },
+   {
+    "best": 113,
+    "code": "DATA 3302",
+    "score": 0.113,
+    "similar": [
+     "DATA 3301",
+     "MATH 2621"
+    ],
+    "title": "Data Visualization"
+   }
+  ]
+ },
+ "meta": {
+  "codes_left_in_texts": 0,
+  "n_boot": 10000,
+  "n_shuf": 1000,
+  "rule": "profile = listed courses outside the major core + the concentration's required courses outside the core; score = the highest sim1000 / 1000 over the profile; top 5 of the major's pool without taken, planned and core courses, score above 0, ties by code",
+  "seed": 2026,
+  "source": "data/processed/embed_mapping.json",
+  "texts": 2084,
+  "tfidf": {
+   "analyzer": "word",
+   "field": "both",
+   "min_df": 2,
+   "ngram": [
+    1,
+    2
+   ],
+   "stop_words": null,
+   "sublinear": true
+  }
+ },
+ "scope": {
+  "CPE": {
+   "core": 41,
+   "pool": 75,
+   "targets": {
+    "computer-architecture": 3,
+    "computer-hardware-engineering": 13,
+    "computer-systems": 2,
+    "embedded-systems": 4,
+    "robotics-and-autonomous-systems": 14,
+    "security": 22
+   }
+  },
+  "CS": {
+   "core": 43,
+   "pool": 138,
+   "targets": {
+    "artificial-intelligence-and-machine-learning": 2,
+    "data-engineering": 3,
+    "game-development": 3,
+    "graphics": 1,
+    "privacy-and-security": 1
+   }
+  },
+  "EE": {
+   "core": 38,
+   "pool": 75,
+   "targets": {}
+  },
+  "MATH": {
+   "core": 30,
+   "pool": 47,
+   "targets": {}
+  },
+  "ME": {
+   "core": 38,
+   "pool": 38,
+   "targets": {
+    "energy-resources": 12,
+    "manufacturing": 15,
+    "mechatronics": 4,
+    "sustainable-technology-for-the-built-environment-hvac-r": 6
+   }
+  },
+  "PHYS": {
+   "core": 26,
+   "pool": 2,
+   "targets": {}
+  },
+  "SE": {
+   "core": 37,
+   "pool": 14,
+   "targets": {}
+  },
+  "STAT": {
+   "core": 29,
+   "pool": 24,
+   "targets": {}
+  }
+ }
+}

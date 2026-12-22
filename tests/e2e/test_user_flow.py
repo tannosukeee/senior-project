@@ -64,7 +64,8 @@ class Watch:
 
     def __init__(self, page):
         self.errors, self.cdn = [], []
-        page.on("console", lambda m: m.type == "error" and self.errors.append(f"console: {m.text}"))
+        page.on("console", lambda m: m.type == "error" and self.errors.append(
+            f"console: {m.text} ({(m.location or {}).get('url', '')})"))
         page.on("pageerror", lambda e: self.errors.append(f"pageerror: {e}"))
         page.on("requestfailed", lambda r: self._cdn(r.url, r.failure))
         page.on("response", lambda r: r.status >= 400 and self._cdn(r.url, r.status))
@@ -75,10 +76,14 @@ class Watch:
         elif isinstance(why, int):
             self.errors.append(f"HTTP {why}: {url}")
 
-    def check(self):
+    def check(self, allow=()):
+        """No error but those containing one of `allow`; each of `allow` must have occurred (an expected failure
+        that never happened is a failure too)."""
         if self.cdn:
             pytest.skip("CDN unreachable: " + "; ".join(self.cdn))
-        assert self.errors == []
+        assert [e for e in self.errors if not any(a in e for a in allow)] == []
+        for a in allow:
+            assert any(a in e for e in self.errors), f"expected an error with {a!r}, got {self.errors}"
 
 
 @pytest.fixture
@@ -628,4 +633,135 @@ def test_settings_other_units_floor_invalid_and_reload(page, server):
     page.press("#extraUnits", "Tab")
     page.wait_for_function("document.querySelector('#extraUnits').value === '0'")
     assert stored_me(page, "sample")["extraUnits"] == 0 and rendered_plan(page) == before
+    page.watch.check()
+
+
+# ---------------------------------------------------------------- Electives like your courses (display only, lazy)
+
+LIKE_NOTE = ("Based on catalog descriptions only, compared with the courses you listed beyond the major core and your "
+             "concentration's required courses.")
+LIKE_EMPTY = "Add courses you took beyond the major core, or choose a concentration, to see electives like yours."
+
+
+def like_requests(page):
+    """Requests for the similarity table, recorded from now on."""
+    seen = []
+    page.on("request", lambda r: seen.append(r.url) if "elective_similarity_data.js" in r.url else None)
+    return seen
+
+
+def open_like(page):
+    page.click("#likeSection > summary")
+    page.wait_for_function("document.querySelector('#likeBody') && !document.querySelector('#likeBody').textContent"
+                           ".includes('Loading')")
+
+
+def like_rows(page):
+    return page.eval_on_selector_all("#likeBody ul.like-list > li", """ls => ls.map(l => ({
+        code: l.dataset.code, why: l.querySelector('.like-why').textContent,
+        needs: (l.querySelector('.like-needs') || {}).textContent || null,
+        label: (l.querySelector('.poly-label') || {}).textContent || null, hidden: l.hidden }))""")
+
+
+def test_like_table_loads_only_when_opened_and_once(page, server):
+    seen = like_requests(page)
+    open_sample(page, server)
+    assert seen == [] and page.evaluate("window.ELECTIVE_SIMILARITY === undefined")
+    assert page.evaluate("document.querySelector('script[src*=elective_similarity]') === null")
+    assert page.text_content("#likeSection > summary") == "Electives like your courses"
+    assert page.text_content("#likeSection .like-note") == LIKE_NOTE
+    page.fill("#addCourse", "DATA 3301")                                             # a refresh: still not loaded
+    page.press("#addCourse", "Enter")
+    page.wait_for_selector("#myList .chip:has-text('DATA 3301')")
+    assert seen == [] and page.evaluate("window.ELECTIVE_SIMILARITY === undefined")
+    open_like(page)
+    assert len(seen) == 1 and page.evaluate("typeof window.ELECTIVE_SIMILARITY === 'object'")
+    page.click("#likeSection > summary")                                             # close
+    page.click("#likeSection > summary")                                             # open again
+    page.fill("#addCourse", "MATH 2031")                                             # re-render while open
+    page.press("#addCourse", "Enter")
+    page.wait_for_selector("#myList .chip:has-text('MATH 2031')")
+    assert page.evaluate("document.querySelector('#likeSection').open")
+    assert len(seen) == 1 and page.evaluate("document.querySelectorAll('script[data-like]').length") == 1
+    page.watch.check()
+
+
+def test_like_shows_loading_then_rows_with_reasons(page, server):
+    """Loading... while the table is on its way; then at most 5 rows, each with Similar to, none taken, planned or
+    in the core; a locked course says what it needs; nothing in the plan or the saved state changes."""
+    open_sample(page, server)
+    page.fill("#addCourse", "DATA 3301")
+    page.press("#addCourse", "Enter")
+    page.wait_for_selector("#myList .chip:has-text('DATA 3301')")
+    plan = rendered_plan(page)
+    state = page.evaluate("JSON.stringify(window.__viewer.me)")
+    release = []
+    page.route("**/elective_similarity_data.js", lambda route: release.append(route))
+    page.click("#likeSection > summary")
+    page.wait_for_function("document.querySelector('#likeBody').textContent === 'Loading...'")
+    page.wait_for_function("document.querySelector('script[data-like]') !== null")
+    for _ in range(100):                                                     # the held request reaches the route
+        if release:
+            break
+        page.wait_for_timeout(50)
+    assert len(release) == 1, "the table request never reached the route"
+    assert page.text_content("#likeBody") == "Loading..."
+    release[0].continue_()
+    page.wait_for_selector("#likeBody ul.like-list")
+    rows = like_rows(page)
+    assert 1 <= len(rows) <= 5
+    me = json.loads(state)
+    data = page.evaluate("window.ELECTIVE_SIMILARITY")
+    planned = set(page.evaluate("[...window.__viewer.me.courses]"))
+    for r in rows:
+        assert r["why"].startswith("Similar to: ") and "DATA 3301" in r["why"]
+        assert r["code"] not in me["courses"] and r["code"] not in data["core"]["CS"]
+        assert r["code"] not in planned
+    assert any(r["needs"] and r["needs"].startswith("needs ") for r in rows), rows      # a locked course
+    assert rendered_plan(page) == plan and page.evaluate("JSON.stringify(window.__viewer.me)") == state
+    page.watch.check()
+
+
+def test_like_empty_profile_and_label_filter(page, server):
+    """The sample student lists only core courses: the empty message. With an elective added, the Polyratings label
+    filter (Electives list) leaves this section's rows alone."""
+    open_sample(page, server)
+    open_like(page)
+    assert page.inner_text("#likeBody .like-empty") == LIKE_EMPTY
+    page.fill("#addCourse", "MATH 2031")                                             # opens CSC 3665 (Electives list)
+    page.press("#addCourse", "Enter")
+    page.fill("#addCourse", "DATA 3301")
+    page.press("#addCourse", "Enter")
+    page.wait_for_selector("#likeBody ul.like-list")
+    before = like_rows(page)
+    page.click("#panel details.section:has(ul.poly-list) > summary")
+    for value in ["Easy", "Hard", "none"]:
+        page.select_option("#polyFilter", value)
+        assert like_rows(page) == before, value
+    page.watch.check()
+
+
+def test_like_load_failure_then_retry(page, server):
+    page.route("**/elective_similarity_data.js", lambda route: route.abort())
+    open_sample(page, server)
+    page.click("#likeSection > summary")
+    page.wait_for_selector("#likeBody p.no")
+    assert page.inner_text("#likeBody p.no") == ("Could not load the similarity data. Close and open this section "
+                                                 "to try again.")
+    page.unroute("**/elective_similarity_data.js")
+    page.click("#likeSection > summary")
+    page.click("#likeSection > summary")
+    page.wait_for_selector("#likeBody .like-empty")
+    assert page.evaluate("document.querySelectorAll('script[data-like]').length") == 1
+    page.watch.check(allow=["elective_similarity_data.js"])                 # the aborted load, and nothing else
+
+
+def test_like_concentration_profile(page, server):
+    """CS AI & ML: the concentration's required courses (DATA 3301, MATH 2621) make the profile, with nothing listed
+    beyond the core."""
+    open_sample(page, server)
+    reload_after(page, lambda: page.select_option("#concPick", AIML))
+    open_like(page)
+    rows = like_rows(page)
+    assert rows and all("DATA 3301" in r["why"] or "MATH 2621" in r["why"] for r in rows)
     page.watch.check()

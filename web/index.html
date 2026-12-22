@@ -2290,6 +2290,7 @@
 
             html += `<div class="lead"><span class="big">${total}</span><span class="what">terms left at minimum</span></div>`;
             html += section("Take next", required, true);
+            if (typeof likeSection === "function") html += likeSection();                                  // Electives like your courses (display only)
             html += typeof electivesSection === "function" ? electivesSection(electives, section, floats, reason) : section("Electives", electives, false);   // Polyratings lines: electivesSection; scripts/*.mjs load showOverview alone
             html += section("Other courses", others, false);
             html += `<details class="section" open><summary>Plan</summary>${planHtml()}</details>`;
@@ -2837,6 +2838,109 @@
                     li.hidden = !!polyFilter && li.dataset.label !== polyFilter;
             }
         });
+
+        // ---------------- Electives like your courses (display only) ----------------
+        // window.ELECTIVE_SIMILARITY (web/elective_similarity_data.js, written by prereq.analysis.elective_suggest:
+        // round(1000 x TF-IDF cosine) of catalog descriptions, plus each major's pool, core and concentration required
+        // courses) is not in the page's script tags: likeLoad inserts it the first time the section is opened, once.
+        // likeProfile and likeSuggestions are the rule of elective_suggest.suggest (PLANNER_RULE: the highest similarity
+        // to a profile course), with the same integers and the same code-unit order, so both rank identically
+        // (tests/test_elective_suggest.py runs both). Display only:
+        // nothing here writes planner state, the plan or auto-fill; the Polyratings label filter does not apply here.
+        // The state is read through likeSt(): the first overview can be drawn (startAccount, above) before these
+        // lines run, and a value assigned here would not be there yet.
+        var likeState;                                              // { status: idle | loading | ready | failed, open }
+        function likeSt() { return likeState || (likeState = { status: "idle", open: false }); }
+        function codeOrder(a, b) { return a < b ? -1 : a > b ? 1 : 0; }   // code units, as Python's sort
+        // The profile: the courses listed outside the major core (those in the table), plus the chosen concentration's
+        // required courses outside the core. unknown: listed courses outside the core that the table does not hold.
+        function likeProfile(data, major, conc, courses) {
+            const core = new Set(data.core[major] || []), known = new Set(data.courses);
+            const listed = courses.filter(c => !core.has(c));
+            const req = (conc && data.required[major] && data.required[major][conc]) || [];
+            return { profile: [...new Set([...listed.filter(c => known.has(c)), ...req])].sort(codeOrder),
+                     unknown: listed.filter(c => !known.has(c)).sort(codeOrder) };
+        }
+        // The top `top` of `pool` (not in `exclude` or the profile) by the highest sim1000 over the profile, above 0,
+        // ties by code; similar: the `similar` profile courses with the highest sim1000 (above 0), ties by code.
+        function likeSuggestions(data, profile, pool, exclude, top = 5, similar = 2) {
+            const col = new Map(data.courses.map((c, j) => [c, j])), row = new Map(data.electives.map((c, i) => [c, i]));
+            const prof = [...new Set(profile.filter(p => col.has(p)))].sort(codeOrder);
+            if (!prof.length) return [];
+            const out = [];
+            for (const e of pool) {
+                if (exclude.has(e) || prof.includes(e) || !row.has(e)) continue;
+                const r = data.sim1000[row.get(e)];
+                const sims = prof.map(p => [r[col.get(p)], p]);
+                const best = Math.max(...sims.map(x => x[0]));
+                if (best <= 0) continue;
+                const near = sims.filter(x => x[0] > 0).sort((a, b) => b[0] - a[0] || codeOrder(a[1], b[1])).slice(0, similar).map(x => x[1]);
+                out.push({ code: e, best, score: best / 1000, similar: near });
+            }
+            out.sort((a, b) => b.best - a.best || codeOrder(a.code, b.code));
+            return out.slice(0, top);
+        }
+        // "needs ...": the prerequisite courses not listed as taken (the branch the planner takes, usedCourses) and a
+        // class standing not reached yet; empty when the prerequisites are met.
+        function likeNeeds(code) {
+            const n = byId[code];
+            if (!n || !n.tree) return "";
+            const done = new Set(me.courses), level = startStanding().level;
+            if (satisfied(n.tree, done, level)) return "";
+            const need = [...usedCourses(n.tree)].filter(c => !done.has(c)).sort(codeOrder);
+            const standings = [];
+            const walk = t => {
+                if (t.leaf === "STANDING" && LEVELS.indexOf(t.level) > level && !standings.includes(t.level)) standings.push(t.level);
+                if (!t.leaf) usableArgs(t).forEach(walk);
+            };
+            walk(n.tree);
+            const parts = [...need, ...standings.map(l => `${l} standing`)];
+            return parts.length ? `<span class="grey like-needs">needs ${parts.join(", ")}</span>` : "";
+        }
+        function likeInner() {
+            if (likeSt().status === "loading") return `<p class="grey">Loading...</p>`;
+            if (likeSt().status === "failed") return `<p class="no">Could not load the similarity data. Close and open this section to try again.</p>`;
+            if (likeSt().status !== "ready") return "";
+            const data = window.ELECTIVE_SIMILARITY;
+            const { profile, unknown } = likeProfile(data, MAJOR, CONCENTRATION, me.courses);
+            const missing = unknown.length ? `<p class="grey like-unknown">Not compared (no catalog description here): ${unknown.join(", ")}.</p>` : "";
+            if (!profile.length)
+                return `<p class="grey like-empty">Add courses you took beyond the major core, or choose a concentration, to see electives like yours.</p>${missing}`;
+            const exclude = new Set([...me.courses, ...plannedCourses(), ...(data.core[MAJOR] || [])]);
+            const list = likeSuggestions(data, profile, data.pool[MAJOR] || [], exclude);
+            if (!list.length) return `<p class="grey like-empty">No course in your major's elective lists is similar to these courses.</p>${missing}`;
+            const POLY = polyData();
+            return `<ul class="courses like-list">` + list.map(x => `<li data-code="${x.code}">${link(x.code)} ${byId[x.code] ? byId[x.code].title : ""}`
+                + `<br><span class="grey like-why">Similar to: ${x.similar.join(", ")}</span>${likeNeeds(x.code)}`
+                + `${POLY && POLY[x.code] ? polyTag(x.code) : ""}</li>`).join("") + `</ul>${missing}`;
+        }
+        function likeSection() {
+            if (window.EXTRA_MAJOR) return "";                                    // the table covers the 8 planner majors
+            return `<details class="section" id="likeSection"${likeSt().open ? " open" : ""}><summary>Electives like your courses</summary>`
+                + `<p class="grey like-note">Based on catalog descriptions only, compared with the courses you listed beyond the major core and your concentration's required courses.</p>`
+                + `<div id="likeBody">${likeInner()}</div></details>`;
+        }
+        function likeRender() { const b = document.getElementById("likeBody"); if (b) b.innerHTML = likeInner(); }
+        function likeLoad() {
+            if (likeSt().status === "loading" || likeSt().status === "ready") return;
+            const old = document.querySelector("script[data-like]");
+            if (old) old.remove();                                                 // a failed attempt: try again
+            likeSt().status = "loading";
+            likeRender();
+            const tag = document.createElement("script");
+            tag.src = "elective_similarity_data.js";
+            tag.dataset.like = "1";
+            tag.onload = () => { likeSt().status = window.ELECTIVE_SIMILARITY ? "ready" : "failed"; likeRender(); };
+            tag.onerror = () => { likeSt().status = "failed"; likeRender(); };
+            document.head.appendChild(tag);
+        }
+        // toggle does not bubble: listen in the capture phase. Re-rendering an open section fires it again; likeLoad
+        // then does nothing.
+        document.addEventListener("toggle", ev => {
+            if (ev.target.id !== "likeSection") return;
+            likeSt().open = ev.target.open;
+            if (ev.target.open) likeLoad();
+        }, true);
     </script>
     <script>
         // Course suggestions, a progressive enhancement: every <input list> gets this popup in place of the
