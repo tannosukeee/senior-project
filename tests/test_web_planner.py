@@ -162,3 +162,88 @@ def test_removing_a_course_clears_the_picks_adding_one_keeps_them(out):
     assert p["removed"]["rule"] is None and p["removed"]["choice"] is None
     assert "MATH 1262" not in p["removed"]["courses"] and "PHYS 1141" in p["removed"]["courses"]
     assert p["after_refresh"]["rule"]                                                          # stored afresh
+
+
+# ---------------------------------------------------------------- class standing from units (startStanding)
+
+ESS_PAGE = ("data/raw/official/Navigating the Semester Conversion - Engineering Student Services - Cal Poly, "
+            "San Luis Obispo.html")
+
+
+def test_standing_thresholds_come_from_the_ess_page(out):
+    """The saved Engineering Student Services page, row "Class Standing", Semesters column: 0-29 Freshman, 30-59
+    Sophomore, 60-89 Junior, 90+ Senior. Both the planner and the simulation use 30 semester units per level."""
+    import html
+    import re
+    from prereq.analysis import simulate as S
+    text = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", open(ESS_PAGE, encoding="utf-8").read())))
+    row = text[text.index("Class Standing"):][:400]
+    quarter, semester = [m.group(1) for m in re.finditer(r"Units Completed: (.*?)(?=Units Completed:|What is)", row)]
+    assert quarter.split() == ["0-44", "Freshman", "45-89", "Sophomore", "90-134", "Junior", "135+", "Senior"]
+    assert semester.split() == ["0-29", "Freshman", "30-59", "Sophomore", "60-89", "Junior", "90+", "Senior"]
+    starts = [int(re.match(r"\d+", x).group()) for x in semester.split()[0::2]]
+    assert starts == [0, 30, 60, 90]
+    assert all(b - a == S.UNITS_PER_LEVEL for a, b in zip(starts, starts[1:]))
+    assert out["standing"]["units_per_level"] == S.UNITS_PER_LEVEL == 30
+
+
+def test_simulation_standing_term_counts_units_already_earned():
+    """State.standing_term (unchanged; the simulation's students start with 0): 20 units earned toward sophomore
+    leave 10, one fall or spring term."""
+    from prereq.analysis import simulate as S
+    assert S.State(None, set(), 0, "F", earned=20).standing_term("sophomore") == 1
+    assert S.State(None, set(), 0, "F", earned=0).standing_term("sophomore") == 2
+    assert S.State(None, set(), 0, "F", earned=20).standing_term("junior") == 3
+
+
+def test_start_standing_rule(out):
+    """u = listed units + other units; level = min(senior, u // 30), earned = u - 30 x level, with the selected
+    standing as a floor (then earned 0); at senior earned is 0; units never make a graduate."""
+    c = {k: (v["level"], v["earned"], v["rule"]) for k, v in out["standing"]["cases"].items()}
+    assert c["freshman+0"] == (0, 0, "units") and c["absent"] == c["freshman+0"]       # no field: 0
+    assert c["freshman+29"] == (0, 29, "units") and c["freshman+30"] == (1, 0, "units")
+    assert c["freshman+59"] == (1, 29, "units") and c["freshman+60"] == (2, 0, "units")
+    assert c["freshman+89"] == (2, 29, "units") and c["freshman+90"] == (3, 0, "units")
+    assert c["freshman+200"] == (3, 0, "units")                                          # capped at senior
+    assert c["sophomore+10"] == (1, 0, "selected") and c["sophomore+45"] == (1, 15, "units")
+    assert c["senior+0"] == (3, 0, "selected") and c["graduate+200"] == (4, 0, "selected")
+    s = out["standing"]["cases"]
+    assert s["sample+0"]["listed"] == 16 and c["sample+0"] == (1, 0, "selected")         # the sample student: as before
+    assert c["sample+14"] == (1, 0, "units") and c["sample+44"] == (2, 0, "units")
+    assert c["sample_freshman+0"] == (0, 16, "units")                                    # listed units count
+    assert out["standing"]["terms45"] == {"sophomore": 0, "junior": 1, "senior": 3}      # 15 of 30 toward junior
+
+
+def test_planning_as_line_names_the_rule(out):
+    n = out["standing"]["notes"]
+    assert n["sample+44"] == "Planning as: junior (60 units: 16 from listed courses, 44 other)"
+    assert n["sample+0"] == "Planning as: sophomore (your selected standing; listed and other units add up to 16)"
+    assert n["freshman+0"] == "Planning as: freshman (0 units: 0 from listed courses, 0 other)"
+    assert n["graduate+200"] == "Planning as: graduate (your selected standing; listed and other units add up to 200)"
+
+
+def test_units_box_validation(out):
+    p = out["standing"]["parse"]
+    for raw, value in [("", 0), (" ", 0), ("0", 0), ("45", 45), (" 45 ", 45), ("200", 200)]:
+        assert p[raw] == {"value": value}, raw
+    for raw in ["201", "1000", "-5", "12.5", "abc", "1e2", "4 5"]:
+        assert p[raw] == {"error": "Enter a whole number of semester units from 0 to 200."}, raw
+
+
+def test_planner_with_other_units_finishes_like_the_simulation(out):
+    """For every major, a freshman from Fall 2027 with 0, 15, 30 or 45 other units: each scheduled course whose tree
+    has a standing leaf finishes in the same term in the planner (finishOfOption) as in the simulation's State
+    started from the same level and units earned (standing_term). With 0 units the start is level 0, 0 earned:
+    the simulation's own students."""
+    from prereq.analysis import simulate as S
+    graph = S.load_graph(S.GRAPH)
+    programs = json.loads(S.PROGRAMS.read_text(encoding="utf-8"))
+    expect = {0: (0, 0), 15: (0, 15), 30: (1, 0), 45: (1, 15)}
+    for m, by_e in out["standing"]["finish"].items():
+        cur = S.Curriculum(graph, programs[m], S.transition_only(graph))
+        for e, x in by_e.items():
+            assert (x["level"], x["earned"]) == expect[int(e)], (m, e)
+            s = S.State(cur, set(), x["level"], "F", earned=x["earned"])
+            assert x["finish"] and {c: s.finish(c) for c in x["finish"]} == x["finish"], (m, e)
+    cs = out["standing"]["finish"]["CS"]
+    assert cs["0"]["finish"]["WGQS 3350"] == 4 and cs["45"]["finish"]["WGQS 3350"] == 1  # junior standing, earlier

@@ -573,7 +573,11 @@
                             <option>senior</option>
                             <option>graduate</option>
                         </select></label>
+                    <label>Units earned outside the courses you list <input type="text" id="extraUnits" inputmode="numeric"
+                            autocomplete="off" aria-describedby="standingNote unitsMsg"></label>
                 </div>
+                <p id="standingNote" class="grey"></p>
+                <p id="unitsMsg" class="no" role="alert"></p>
                 <div id="myList"></div>
                 <p id="msg" class="no"></p>
             </div>
@@ -722,7 +726,7 @@
         // plus the ones you finished, about 40 instead of the whole catalog of about 1000.
         let degreeCache = { key: null, set: null };
         function degreeSet() {
-            const key = me.courses.join() + "|" + me.standing + "|" + planKey();
+            const key = me.courses.join() + "|" + standingKey() + "|" + planKey();
             if (degreeCache.key !== key) degreeCache = { key, set: new Set([...plannedCourses(), ...me.courses]) };
             return degreeCache.set;
         }
@@ -795,7 +799,7 @@
         function evalTree(t) {
             if (t.leaf) {
                 if (t.leaf === "COURSE") return me.courses.includes(t.code);
-                if (t.leaf === "STANDING") return LEVELS.indexOf(me.standing) >= LEVELS.indexOf(t.level);
+                if (t.leaf === "STANDING") return startStanding().level >= LEVELS.indexOf(t.level);
                 if (requiredMajor(t) !== null) return requiredMajor(t) === MAJOR_NAME;
                 return null;
             }
@@ -919,12 +923,61 @@
 
         // How many terms is one standing level? 30 units at about 15 units per term (see ADR 0001).
         const TERMS_PER_LEVEL = 2;
+        // Semester units per class standing level: sophomore from 30, junior from 60, senior from 90. Source: Engineering
+        // Student Services, "Navigating the Semester Conversion", data/raw/official/Navigating the Semester Conversion -
+        // Engineering Student Services - Cal Poly, San Luis Obispo.html, row "Class Standing", Semesters column
+        // ("0-29 Freshman, 30-59 Sophomore, 60-89 Junior, 90+ Senior"). simulate.py's UNITS_PER_LEVEL is the same 30.
+        const UNITS_PER_LEVEL = 30;
+        const MAX_EXTRA_UNITS = 200;
 
-        // Terms until the student reaches a class standing.
+        // Terms until the student reaches a class standing: the units still missing (from startStanding) at 15 units
+        // per fall or spring term; 2 terms per level when the student starts at the beginning of a level.
         function termsToStanding(level) {
-            const gap = LEVELS.indexOf(level) - LEVELS.indexOf(me.standing);
-            return gap > 0 ? gap * TERMS_PER_LEVEL : 0;                                        // (M)
+            const s = startStanding();
+            const need = (LEVELS.indexOf(level) - s.level) * UNITS_PER_LEVEL - s.earned;
+            return need > 0 ? Math.ceil(need / (UNITS_PER_LEVEL / TERMS_PER_LEVEL)) : 0;          // (M)
         }
+
+        // Class standing at the start of the plan, from units: the units of the courses listed as taken (planUnits)
+        // plus the units earned outside them (m.extraUnits: AP, IB, transfer, community college; semester units), with
+        // the selected standing as a floor, so a student who lists only some of their courses keeps the level chosen.
+        // level = min(senior, floor(u / 30)), earned = u - 30 x level toward the next level, u = max(30 x selected
+        // level, listed + other). Units never make a graduate (only the selection does) and count nothing toward it:
+        // at senior, earned is 0, as before. rule: "units" when the units decide, "selected" when the floor does.
+        // With no extra units and listed units under the floor, this is the selected level with 0 earned, as before.
+        let standingMemo = { key: null, val: null };
+        function startStanding(m = me) {
+            const key = m.courses.join("|") + "|" + m.standing + "|" + (m.extraUnits || 0);
+            if (standingMemo.key === key) return standingMemo.val;
+            const listed = m.courses.reduce((sum, c) => sum + planUnits(c), 0), other = m.extraUnits || 0;
+            const selected = Math.max(0, LEVELS.indexOf(m.standing)), floor = selected * UNITS_PER_LEVEL;
+            const senior = LEVELS.indexOf("senior");
+            const u = listed + other, byUnits = Math.min(senior, Math.floor(u / UNITS_PER_LEVEL));
+            let val;
+            if (u >= floor && byUnits >= selected) {
+                val = { level: byUnits, earned: byUnits >= senior ? 0 : u - byUnits * UNITS_PER_LEVEL, units: u, listed, other, rule: "units" };
+            } else {
+                val = { level: selected, earned: 0, units: listed + other, listed, other, rule: "selected" };
+            }
+            standingMemo = { key, val };
+            return val;
+        }
+        // The line under the standing controls: which rule decided the level.
+        function standingNote(s) {
+            return s.rule === "units"
+                ? `Planning as: ${LEVELS[s.level]} (${s.units} units: ${s.listed} from listed courses, ${s.other} other)`
+                : `Planning as: ${LEVELS[s.level]} (your selected standing; listed and other units add up to ${s.units})`;
+        }
+        // "Units earned outside the courses you list": blank is 0, otherwise a whole number from 0 to MAX_EXTRA_UNITS.
+        function parseExtraUnits(raw) {
+            const v = String(raw == null ? "" : raw).trim();
+            if (v === "") return { value: 0 };
+            if (!/^\d+$/.test(v) || Number(v) > MAX_EXTRA_UNITS)
+                return { error: `Enter a whole number of semester units from 0 to ${MAX_EXTRA_UNITS}.` };
+            return { value: Number(v) };
+        }
+        // Everything the starting standing depends on besides the courses (memo keys below).
+        const standingKey = () => me.standing + "/" + (me.extraUnits || 0);
 
         // Minimum number of terms until this course can be COMPLETED (0 if already done).
         // Lower bound: assumes every course is offered every term and no unit limit.
@@ -953,7 +1006,7 @@
         // or done. Recomputed when the courses or standing change, and with stepsMemo in degreeTerms.
         let onPlanMemo = null;
         function onPlan() {
-            const key = me.standing + "|" + me.courses.join("|") + "|" + planKey();
+            const key = standingKey() + "|" + me.courses.join("|") + "|" + planKey();
             if (!onPlanMemo || onPlanMemo.key !== key) onPlanMemo = { key, set: new Set([...plannedCourses(), ...me.courses]) };
             return onPlanMemo.set;
         }
@@ -1088,8 +1141,10 @@
             const seq = termSequence(w.start, 80, w.summer).map(t => t.season);
             const regularBefore = [0];
             seq.forEach((s, k) => regularBefore.push(regularBefore[k] + (s === "SU" ? 0 : 1)));
-            const standingTerm = level => {
-                const need = (LEVELS.indexOf(level) - LEVELS.indexOf(me.standing)) * TERMS_PER_LEVEL;
+            const start = startStanding();
+            const standingTerm = level => {         // regular terms needed for the missing units, 15 a term
+                const units = (LEVELS.indexOf(level) - start.level) * UNITS_PER_LEVEL - start.earned;
+                const need = Math.ceil(units / (UNITS_PER_LEVEL / TERMS_PER_LEVEL));
                 if (need <= 0) return 0;
                 const k = regularBefore.findIndex(n => n >= need);
                 return k < 0 ? Infinity : k;
@@ -1120,7 +1175,7 @@
         }
         let finishMemo = { key: null, fn: null };
         function finishFn() {
-            const key = me.standing + "|" + me.courses.join("|") + "|" + planKey();
+            const key = standingKey() + "|" + me.courses.join("|") + "|" + planKey();
             if (finishMemo.key !== key) finishMemo = { key, fn: makeFinish() };
             return finishMemo.fn;
         }
@@ -1181,7 +1236,7 @@
         // no claimed course (all options if every one is claimed). Same rule as claim_options in choice.py.
         let claimMemo = { key: null, usable: null };
         function usableOptions(g) {
-            const key = me.standing + "|" + me.courses.join("|") + "|" + planKey();
+            const key = standingKey() + "|" + me.courses.join("|") + "|" + planKey();
             if (claimMemo.key !== key) {
                 const usable = new Map(), claimed = new Set();
                 claimMemo = { key, usable };
@@ -1403,12 +1458,12 @@
             const T = r.terms;
             const levels = [];
             {   // standing at the start of each term, as schedulePlan counts it (empty fall/spring terms count too)
-                let level = LEVELS.indexOf(me.standing), earned = 0;
+                let { level, earned } = startStanding();
                 for (const t of T) {
                     levels.push(level);
                     const lost = t.failed.reduce((s, c) => s + planUnits(c), 0);
-                    earned += Math.max(0, Math.min(t.cap, 30 / TERMS_PER_LEVEL) - lost);
-                    while (earned >= 30 && level < LEVELS.length - 1) { earned -= 30; level++; }
+                    earned += Math.max(0, Math.min(t.cap, UNITS_PER_LEVEL / TERMS_PER_LEVEL) - lost);
+                    while (earned >= UNITS_PER_LEVEL && level < LEVELS.length - 1) { earned -= UNITS_PER_LEVEL; level++; }
                 }
             }
             const termOf = {};
@@ -1529,12 +1584,10 @@
 
             const done = new Set(me.courses);
             const attempted = new Set(me.courses);       // done or failed: what a corequisite needs
-            let level = LEVELS.indexOf(me.standing);
-            // Standing follows units earned (30 per level), starting at the beginning of the current
-            // level. Each term is assumed full: required courses plus GE/electives up to the cap.
-            // A failed course earns nothing, so failures can also delay standing.
-            const UNITS_PER_LEVEL = 30;
-            let earned = 0;
+            // Standing follows units earned (30 per level), starting from startStanding (listed courses and
+            // other units, the selected standing as a floor). Each term is assumed full: required courses plus
+            // GE/electives up to the cap. A failed course earns nothing, so failures can also delay standing.
+            let { level, earned } = startStanding();
             const terms = [];
             const MAX_TERMS = 20;
 
@@ -1695,12 +1748,12 @@
             const terms = r.terms.map(t => ({ season: t.season, cap: t.cap, units: t.units, courses: t.courses, failed: t.failed, sugg: [] }));
             const levels = [];
             {
-                let level = LEVELS.indexOf(me.standing), earned = 0;
+                let { level, earned } = startStanding();
                 for (const t of r.terms) {
                     levels.push(level);
                     const lost = t.failed.reduce((s, c) => s + planUnits(c), 0);
-                    earned += Math.max(0, Math.min(t.cap, 30 / TERMS_PER_LEVEL) - lost);
-                    while (earned >= 30 && level < LEVELS.length - 1) { earned -= 30; level++; }
+                    earned += Math.max(0, Math.min(t.cap, UNITS_PER_LEVEL / TERMS_PER_LEVEL) - lost);
+                    while (earned >= UNITS_PER_LEVEL && level < LEVELS.length - 1) { earned -= UNITS_PER_LEVEL; level++; }
                 }
             }
             const suggested = new Set();
@@ -2252,6 +2305,9 @@
             me.catalog = catalogMode();
             fillAddList();
             document.getElementById("standing").value = me.standing;
+            document.getElementById("extraUnits").value = String(me.extraUnits || 0);
+            document.getElementById("unitsMsg").textContent = "";
+            document.getElementById("standingNote").textContent = standingNote(startStanding());
             settleChoices(planOpts());
             save();
             computeBehind();
@@ -2404,7 +2460,7 @@
             const legacy = firstHere ? legacyCourses() : null;
             wizard = {
                 email, step: 1, name: "", major: "CS", catalog: (legacy && legacy.catalog) || "semester",
-                standing: (legacy && legacy.standing) || "freshman",
+                standing: (legacy && legacy.standing) || "freshman", extraUnits: 0, extraRaw: "0",
                 courses: legacy ? [...legacy.courses] : [], from: legacy ? { ...(legacy.from || {}) } : {},
                 imported: !!legacy, msg: ""
             };
@@ -2439,6 +2495,11 @@
             } else if (w.step === 4) {
                 body = `<h1>Class standing</h1>
                     <div class="field"><div class="choices cap">${LEVELS.slice(0, 4).map(v => radio("wzStanding", v, v, w.standing === v)).join("")}</div></div>
+                    <div class="field"><label for="wzExtra">Units earned outside the courses you list</label><br>
+                        <input type="text" id="wzExtra" inputmode="numeric" autocomplete="off" value="${escapeHtml(w.extraRaw)}" aria-describedby="wzExtraHelp wzPlanning">
+                        <p class="sub" id="wzExtraHelp">AP, IB, transfer or community college units, in semester units, for courses you did not list. Leave 0 if none. Used only to work out your class standing.</p>
+                        <p class="grey" id="wzPlanning">${wizardPlanning(w)}</p>
+                        ${w.msg ? `<p class="no" role="alert">${w.msg}</p>` : ""}</div>
                     ${nav("wizardNext")}`;
             } else {
                 const chips = w.courses.length
@@ -2490,8 +2551,16 @@
             return { codes: [], error: `${v} is not in the semester catalog.${mode === "quarter" ? "" : " Choose the quarter catalog for old course numbers."}` };
         }
 
+        // The wizard's "Planning as:" line, from its own standing, courses and other units (0 while the box is invalid).
+        function wizardPlanning(w) {
+            const r = parseExtraUnits(w.extraRaw);
+            return standingNote(startStanding({ courses: w.courses, standing: w.standing, extraUnits: r.error ? 0 : r.value }));
+        }
+
         function syncWizard() {
             if (!wizard || gateMode !== "wizard") return;
+            const extra = gateCard.querySelector("#wzExtra");
+            if (extra) wizard.extraRaw = extra.value;
             const name = gateCard.querySelector("#wzName");
             if (name) wizard.name = name.value.trim();
             const pick = gateCard.querySelector("#wzMajor");
@@ -2564,17 +2633,29 @@
                 case "wizardBack": wizard.step--; wizard.msg = ""; return renderWizard();
                 case "wizardNext":
                     if (wizard.step === 1 && !wizard.name) { wizard.msg = "Enter a name."; return renderWizard(); }
+                    if (wizard.step === 4) {
+                        const r = parseExtraUnits(wizard.extraRaw);
+                        if (r.error) { wizard.msg = r.error; return renderWizard(); }
+                        wizard.extraUnits = r.value;
+                    }
                     wizard.step++; wizard.msg = ""; return renderWizard();
                 case "wizardAdd": return wizardAdd();
                 case "wizardDone":
                     store.accounts[wizard.email] = {
                         name: wizard.name,
-                        me: { courses: wizard.courses, standing: wizard.standing, from: wizard.from, catalog: wizard.catalog, major: wizard.major }
+                        me: { courses: wizard.courses, standing: wizard.standing, extraUnits: wizard.extraUnits, from: wizard.from, catalog: wizard.catalog, major: wizard.major }
                     };
                     { const id = wizard.email; wizard = null; return startAccount(id); }
                 case "signOut": return signOut();
                 case "closeGate": return hideGate();
             }
+        });
+        // The "Planning as:" line follows the standing radios and the units box as they change.
+        gate.addEventListener("input", ev => {
+            if (!wizard || !["wzExtra", "wzStanding"].includes(ev.target.id || ev.target.name)) return;
+            syncWizard();
+            const line = gateCard.querySelector("#wzPlanning");
+            if (line) line.textContent = wizardPlanning(wizard);
         });
         gate.addEventListener("keydown", ev => {
             if (ev.key === "Enter" && ev.target.id === "wzCourse") { ev.preventDefault(); syncWizard(); wizardAdd(); }
@@ -2617,6 +2698,12 @@
         document.getElementById("addBtn").addEventListener("click", addCourse);
         document.getElementById("addCourse").addEventListener("keydown", ev => { if (ev.key === "Enter") addCourse(); });
         document.getElementById("standing").addEventListener("change", ev => { me.standing = ev.target.value; refresh(); });
+        document.getElementById("extraUnits").addEventListener("change", ev => {
+            const r = parseExtraUnits(ev.target.value);
+            if (r.error) { document.getElementById("unitsMsg").textContent = r.error; return; }     // not saved
+            me.extraUnits = r.value;
+            refresh();
+        });
         document.getElementById("hideFinished").addEventListener("change", refresh);
         document.getElementById("hideLocked").addEventListener("change", refresh);
         document.getElementById("major").addEventListener("change", () => { current = null; refresh(); });

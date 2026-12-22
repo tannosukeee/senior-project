@@ -539,3 +539,93 @@ def test_polyratings_filter_is_display_only(page, server):
     assert not any(r["hidden"] for r in poly_rows(page))
     assert rendered_plan(page) == plan and page.evaluate("JSON.stringify(window.__viewer.me)") == state
     page.watch.check()
+
+
+# ---------------------------------------------------------------- class standing from units (other units field)
+
+UNITS_ERROR = "Enter a whole number of semester units from 0 to 200."
+
+
+def stored_me(page, account):
+    return page.evaluate(f"JSON.parse(localStorage.getItem('prereq-accounts')).accounts[{json.dumps(account)}].me")
+
+
+def term_of(plan, code):
+    return next((i for i, t in enumerate(plan) if code in t["courses"]), None)
+
+
+def test_wizard_other_units_validation_and_effect(page, server):
+    """The Class standing step: invalid units are refused, 45 makes a freshman plan as a sophomore with 15 units
+    toward junior, is saved with the account, and moves a junior-standing course earlier."""
+    load(page, server + "/index.html")
+    page.fill("#email", "e2e-units@calpoly.edu")             # a made-up address
+    page.press("#email", "Enter")
+    page.fill("#wzName", "Units")
+    page.click("button[data-act=wizardNext]")
+    page.select_option("#wzMajor", "CS")
+    page.click("button[data-act=wizardNext]")
+    page.check("input[name=wzCatalog][value=semester]")
+    page.click("button[data-act=wizardNext]")
+    page.check("input[name=wzStanding][value=freshman]")
+    assert page.input_value("#wzExtra") == "0"
+    assert page.inner_text("#wzPlanning") == "Planning as: freshman (0 units: 0 from listed courses, 0 other)"
+    assert "AP, IB, transfer or community college units, in semester units" in page.inner_text("#wzExtraHelp")
+    for bad in ["abc", "-5", "12.5", "1000"]:
+        page.fill("#wzExtra", bad)
+        page.click("button[data-act=wizardNext]")
+        assert page.text_content("#gate h1") == "Class standing", bad              # still on this step
+        assert page.inner_text("#gate [role=alert]") == UNITS_ERROR, bad
+    page.fill("#wzExtra", "45")
+    assert page.inner_text("#wzPlanning") == "Planning as: sophomore (45 units: 0 from listed courses, 45 other)"
+    page.check("input[name=wzStanding][value=junior]")                        # the floor decides
+    assert page.inner_text("#wzPlanning") == ("Planning as: junior (your selected standing; listed and other units "
+                                              "add up to 45)")
+    page.check("input[name=wzStanding][value=freshman]")
+    page.click("button[data-act=wizardNext]")
+    page.click("button[data-act=wizardDone]")
+    page.wait_for_selector("#panel .term")
+    me = stored_me(page, "e2e-units@calpoly.edu")
+    assert me["extraUnits"] == 45 and me["standing"] == "freshman"
+    assert page.input_value("#extraUnits") == "45"
+    assert page.inner_text("#standingNote") == "Planning as: sophomore (45 units: 0 from listed courses, 45 other)"
+    set_start(page, "F 2027")
+    with45 = rendered_plan(page)
+    page.fill("#extraUnits", "0")
+    page.press("#extraUnits", "Tab")                                         # change fires on leaving the box
+    page.wait_for_function("document.querySelector('#standingNote').textContent.includes('(0 units')")
+    with0 = rendered_plan(page)
+    assert term_of(with45, "WGQS 3350") is not None and term_of(with0, "WGQS 3350") is not None
+    assert term_of(with45, "WGQS 3350") < term_of(with0, "WGQS 3350")         # junior standing comes sooner
+    page.watch.check()
+
+
+def test_settings_other_units_floor_invalid_and_reload(page, server):
+    """The settings row: the sample student (saved without the field) reads 0 and plans at the selected standing; 44
+    makes 60 units (junior); an invalid value is refused and not saved; a reload keeps the saved value."""
+    open_sample(page, server)
+    assert "extraUnits" not in stored_me(page, "sample")                     # an account saved before the field
+    assert page.input_value("#extraUnits") == "0"
+    assert page.inner_text("#standingNote") == ("Planning as: sophomore (your selected standing; listed and other "
+                                                "units add up to 16)")
+    before = rendered_plan(page)
+    page.fill("#extraUnits", "44")
+    page.press("#extraUnits", "Tab")
+    page.wait_for_function("document.querySelector('#standingNote').textContent.startsWith('Planning as: junior')")
+    assert page.inner_text("#standingNote") == "Planning as: junior (60 units: 16 from listed courses, 44 other)"
+    assert stored_me(page, "sample")["extraUnits"] == 44
+    after = rendered_plan(page)
+    assert after != before
+    page.fill("#extraUnits", "-5")
+    page.press("#extraUnits", "Tab")
+    assert page.inner_text("#unitsMsg") == UNITS_ERROR
+    assert stored_me(page, "sample")["extraUnits"] == 44 and rendered_plan(page) == after
+    page.reload(wait_until="load")
+    page.wait_for_selector("#panel .term")
+    assert page.input_value("#extraUnits") == "44" and page.inner_text("#unitsMsg") == ""
+    assert page.inner_text("#standingNote") == "Planning as: junior (60 units: 16 from listed courses, 44 other)"
+    assert rendered_plan(page) == after
+    page.fill("#extraUnits", "")                                             # blank is 0
+    page.press("#extraUnits", "Tab")
+    page.wait_for_function("document.querySelector('#extraUnits').value === '0'")
+    assert stored_me(page, "sample")["extraUnits"] == 0 and rendered_plan(page) == before
+    page.watch.check()

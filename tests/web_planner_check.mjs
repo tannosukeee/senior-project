@@ -42,7 +42,7 @@ function load(major, concentration) {
     vm.runInContext(pure + grab("resetPicks") + grab("removeCourse") + `
 ;globalThis.__p = { buildPlan, resetPicks, removeCourse, ruleOption, chosenOption, settleChoices, usableOptions, groupDone, isElective, termSequence,
     finishOfOption, passTerm, byId, SWITCH_TERMS, isBridge, statusOf, scheduleSet, groupName, plannedCourses, usedCourses, REQUIREMENTS, LEVELS,
-    forMajor, requiredMajor, withCoreqs, MAJOR_NAME, bundles,
+    forMajor, requiredMajor, withCoreqs, MAJOR_NAME, bundles, startStanding, standingNote, parseExtraUnits, termsToStanding, UNITS_PER_LEVEL,
     get CONCENTRATION() { return CONCENTRATION; }, set me(v) { me = v; }, get me() { return me; } };`, ctx);
     return ctx.__p;
 }
@@ -238,5 +238,43 @@ out.bundles_ee = load("EE").bundles(new Set(["EE 4465", "EE 4463", "MATH 1261", 
             return r.terms.map(t => ({ season: t.season, courses: t.courses, units: t.units }));
         })(),
     };
+}
+// Class standing from units (startStanding): the rule on hand-made students, the "Planning as:" line, the units box's
+// validation, and for every major the finish term of each scheduled course whose tree has a standing leaf, for a
+// freshman from Fall 2027 with 0, 15, 30 and 45 other units (tests/test_web_planner.py compares them with the
+// simulation's State.finish started from the same level and earned units).
+{
+    const P = load("CS");
+    const SAMPLE = ["CSC 1001", "CSC 1001L", "CSC 2001", "CSC 2001L", "MATH 1261", "MATH 1262"];
+    const st = (standing, extraUnits, courses = []) => P.startStanding({ courses, standing, extraUnits });
+    const cases = {};
+    for (const e of [0, 29, 30, 59, 60, 89, 90, 200]) cases[`freshman+${e}`] = st("freshman", e);
+    cases["absent"] = P.startStanding({ courses: [], standing: "freshman" });
+    cases["sophomore+10"] = st("sophomore", 10);
+    cases["sophomore+45"] = st("sophomore", 45);
+    cases["senior+0"] = st("senior", 0);
+    cases["graduate+200"] = st("graduate", 200);
+    cases["sample+0"] = st("sophomore", 0, SAMPLE);
+    cases["sample+14"] = st("sophomore", 14, SAMPLE);
+    cases["sample+44"] = st("sophomore", 44, SAMPLE);
+    cases["sample_freshman+0"] = st("freshman", 0, SAMPLE);
+    const notes = Object.fromEntries(Object.entries(cases).map(([k, v]) => [k, P.standingNote(v)]));
+    const parse = Object.fromEntries(["", " ", "0", "45", " 45 ", "200", "201", "-5", "12.5", "abc", "1e2", "1000", "4 5"]
+        .map(v => [v, P.parseExtraUnits(v)]));
+    P.me = { courses: [], standing: "freshman", extraUnits: 45, from: {}, major: "CS", plan: { start: "F 2027", cap: 16, summer: false, failed: [] } };
+    const terms = Object.fromEntries(["sophomore", "junior", "senior"].map(l => [l, P.termsToStanding(l)]));
+    out.standing = { cases, notes, parse, terms45: terms, units_per_level: P.UNITS_PER_LEVEL, finish: {} };
+    const hasStanding = t => t.leaf ? t.leaf === "STANDING" : t.args.some(hasStanding);
+    for (const major of ["CS", "SE", "CPE", "EE", "ME", "MATH", "STAT", "PHYS"]) {
+        const Q = load(major);
+        out.standing.finish[major] = {};
+        for (const e of [0, 15, 30, 45]) {
+            Q.me = { courses: [], standing: "freshman", extraUnits: e, from: {}, major, plan: { start: "F 2027", cap: 16, summer: false, failed: [] } };
+            const codes = [...Q.scheduleSet()].filter(c => Q.byId[c] && Q.byId[c].tree && hasStanding(Q.byId[c].tree)).sort();
+            const s = Q.startStanding();
+            out.standing.finish[major][e] = { level: s.level, earned: s.earned,
+                finish: Object.fromEntries(codes.map(c => [c, Q.finishOfOption([c])])) };
+        }
+    }
 }
 console.log(JSON.stringify(out));
