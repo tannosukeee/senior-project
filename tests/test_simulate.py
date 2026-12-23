@@ -1,6 +1,10 @@
 """Tests for the cohort simulator and the structural features."""
+import hashlib
+import json
 import random
+from pathlib import Path
 
+from prereq.analysis import simulate
 from prereq.analysis.simulate import Curriculum, auc, critical_set, default_opts, simulate_student
 
 
@@ -62,3 +66,10 @@ def test_auc():
     assert auc([3, 2, 1, 0], [1, 1, 0, 0]) == 1.0
     assert auc([0, 1, 2, 3], [1, 1, 0, 0]) == 0.0
     assert auc([1, 1], [1, 0]) == 0.5
+
+
+def test_options_taken_was_made_by_the_current_simulator():
+    """options_taken.json records the simulator that made its counts; a change to simulate.py must regenerate it."""
+    stored = json.loads(Path("data/processed/options_taken.json").read_text(encoding="utf-8"))["simulator_sha256"]
+    assert stored == hashlib.sha256(Path(simulate.__file__).read_bytes()).hexdigest()[:12], \
+        "rerun: python -m prereq.analysis.options_taken 1000"
