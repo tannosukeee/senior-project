@@ -67,16 +67,61 @@ def units_range(text):
     return [lo, int(m.group(2) or lo)]
 
 
-def parse_table(table, catalog, source):
+def link_amounts(groups, page, free=()):
+    """After ids are set: each amount names the groups it covers (EE's 15 units cover three lists), and the
+    catalog lines of amounts and free text become page:line."""
+    seen = set()
+    for g in groups:
+        a = g.get("amount")
+        if a is not None and id(a) not in seen:
+            seen.add(id(a))
+            a["groups"] = [h["id"] for h in groups if h.get("amount") is a]
+            a["line"] = f"{page}:{a['line']}"
+    for f in free:
+        f["line"] = f"{page}:{f['line']}"
+    return groups
+
+
+def parse_table(table, catalog, source, free=None):
+    """free (a list, optional): receives each "Select ..." amount the parser reads no course for (free text,
+    "Select any 3000-4000 level AGB courses 12"), with its units, rows and line: nothing is dropped."""
     groups, section, label, current = [], None, None, None
+    amount = None                 # an open "Select ... N" whose courses follow in sub-rows or sub-lists
+    free = free if free is not None else []
 
     def close():
         nonlocal current
         if current and current["options"]:
             if "plus" in current:                 # one entry per option
                 current["plus"] += [None] * (len(current["options"]) - len(current["plus"]))
+            if amount is not None:
+                current["amount"] = amount
+                amount["_members"] += 1
+            current.pop("_select", None)
             groups.append(current)
+        elif current and current.get("_select") and current["units"] and amount is None:
+            free.append({"label": current["label"], "section": current["section"], "units": current["units"],
+                         "text": current["_select"]["text"], "rows": [], "line": current["_select"]["line"]})
         current = None
+
+    def end_amount():
+        nonlocal amount
+        close()
+        if amount is not None and not amount["_members"]:
+            free.append({"label": amount["label"], "section": amount["section"], "units": amount["units"],
+                         "text": amount["text"], "rows": amount["rows"], "line": amount["line"]})
+        if amount is not None:
+            for k in ("_members", "label", "section"):
+                amount.pop(k)
+        amount = None
+
+    def open_amount():
+        """current is a "Select ... N" row with no option yet, and a sub-row follows: its N covers what
+        follows, up to the next row with units, area header or table end."""
+        nonlocal amount
+        amount = {"units": current["units"], "text": current["_select"]["text"], "line": current["_select"]["line"],
+                  "rows": [], "label": current["label"], "section": current["section"], "_members": 0}
+        current["units"] = None                   # the group stays an elective list, as before
 
     for tr in table.select("tr"):
         cls = tr.get("class") or []
@@ -88,9 +133,10 @@ def parse_table(table, catalog, source):
         text = normalize(tds[0].get_text(" ", strip=True))
 
         if "areaheader" in cls:
-            close()
+            end_amount()
             section, label = text.title(), None
             continue
+        sub_row = "blockindent" in str(tds[0])
 
         if code_td is None:                       # a comment row
             # "& Select any BIO, BOT, ... course" continues the option above it inside a choice group
@@ -105,10 +151,27 @@ def parse_table(table, catalog, source):
                 continue
             # "Select from the following", "Select 8-12 units from the following ...",
             # "Select any course from List A ...": all start a choice group.
+            if current is not None and current.get("_select") and not current["options"] and amount is None \
+                    and hours is None and (sub_row or not text.lower().startswith("select")):
+                open_amount()                     # "Select from the following: 15", then "EE Technical Electives"
+            if amount is not None and sub_row and hours is None:
+                amount["rows"].append(text)       # "Select any course from List A ...", "Any ME 4000 ...": kept
+                heading = not re.match(r"(select|any|a minimum)\b", text, re.I)
+                if current is not None and current["options"]:
+                    close()                       # a second sub-list ("Financial Management Track")
+                    label = text if heading else None
+                elif current is not None and heading:
+                    current["label"] = text       # the first sub-list's heading names it
+                elif current is None and heading:
+                    label = text
+                continue
+            if amount is not None and hours is not None:
+                end_amount()
             if text.lower().startswith("select") and not text.lower().startswith("select from the list"):
                 close()
                 current = {"source": source, "section": section, "label": label or section,
-                           "kind": "choose", "units": hours, "options": []}
+                           "kind": "choose", "units": hours, "options": [],
+                           "_select": {"text": text, "line": f"{tr.sourceline}"}}
                 label = None
             elif hours is None:                   # plain label, e.g. "Technical Electives"
                 close()
@@ -145,12 +208,12 @@ def parse_table(table, catalog, source):
             label = None
             continue
 
-        close()
+        end_amount() if amount is not None else close()
         title = normalize(tds[1].get_text(" ", strip=True)) if len(tds) > 2 else ""
         groups.append({"source": source, "section": section, "label": label or title,
                        "kind": "required", "units": hours, "options": [codes]})
         label = None
-    close()
+    end_amount()
     return groups
 
 

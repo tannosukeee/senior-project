@@ -87,8 +87,8 @@ Every group flagged `elective`, as `programs.json` reads it from the catalog: wh
 | MATH | major groups | MATH-g17 | List A - General Mathematics Electives | 45 | CSC 2, ECON 3, ENGR 1, MATH 25, ME 1, PHYS 6, STAT 7 |
 | MATH | major groups | MATH-g18 | List B - Applied Mathematics Electives | 6 | MATH 6 |
 | MATH | major groups | MATH-g19 | List C - Teaching Mathematics Electives | 4 | MATH 4 |
-| STAT | major groups | STAT-g14 | Statistics Electives: | 24 | CSC 6, DATA 3, ITP 1, MATH 10, STAT 4 |
-| PHYS | major groups | PHYS-g14 | Major Courses | 2 | CHEM 1, CSC 1 |
+| STAT | major groups | STAT-g14 | List B | 24 | CSC 6, DATA 3, ITP 1, MATH 10, STAT 4 |
+| PHYS | major groups | PHYS-g14 | Technical Electives | 2 | CHEM 1, CSC 1 |
 
 **Dropped (label contains "External"): 6 groups**
 
@@ -141,8 +141,8 @@ Per kept group:
 | MATH | MATH-g17 | List A - General Mathematics Electives | 45 | 9 |
 | MATH | MATH-g18 | List B - Applied Mathematics Electives | 6 | 0 |
 | MATH | MATH-g19 | List C - Teaching Mathematics Electives | 4 | 0 |
-| STAT | STAT-g14 | Statistics Electives: | 24 | 8 |
-| PHYS | PHYS-g14 | Major Courses | 2 | 1 |
+| STAT | STAT-g14 | List B | 24 | 8 |
+| PHYS | PHYS-g14 | Technical Electives | 2 | 1 |
 
 ### Shown courses by major
 

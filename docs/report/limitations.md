@@ -63,7 +63,8 @@ changed in.
   Statistics (`data/processed/planner_cases_electives.json`: `ge` minus the room left under `cap` in `terms`).
   The Statistics number mixes two things: the required-only lower bound, and required courses the planner
   undercounts, so its plan is short to begin with: STAT-g13 (List A, 9 units) is planned as one course of
-  three, and STAT-g14's units are lost to the parse gap (both under "Suggested electives" below).
+  three, and STAT-g14 (List B, 9 units) is an elective list, left to the suggestions (both under "Suggested
+  electives" below).
 - **The catalog's degree totals are larger than what the planner schedules.** The catalog states
   "Total Units 120" for Computer Science (`data/raw/programs/bs-cs.html:593`), Software Engineering
   (`bs-se.html:569`), Mathematics (`bs-math.html:569`), Statistics (`bs-stat.html:569`) and Physics
@@ -126,7 +127,7 @@ changed in.
   2343" or "MATH 2341" with "& Select any BIO, BOT, MCRO, MSCI, CHEM, MATH, ASTR, GEOL, PHYS, or STAT
   course", and Computer Hardware Engineering for "MATH 2341" with "& Select any MATH course"
   (`data/raw/programs/bs-cpe.html:606`, `:600`). The extra course has no code; it is kept in the group's
-  `plus` field (`src/prereq/graph/requirements.py:101`), shown in the requirement's name
+  `plus` field (`src/prereq/graph/requirements.py:147`), shown in the requirement's name
   (`web/index.html:869`, `plusOf`) and under the plan when the plan takes that option (`:2057-2060`), but not
   placed in a term. The option rule does not count it (it counts only extra prerequisite units).
 - **Fixed: an either/or prerequisite takes the cheapest branch, with the option rule's keys.** When
@@ -232,10 +233,16 @@ changed in.
     5000 level course" and College of Engineering parts of ME-g33 and the "up to 4 units" part of CPE Robotic
     Electives. Mathematics is filled for the General track only (7 courses from List A, labelled "assuming
     General track"); the Applied and Teaching tracks are notes, and the planner has no track choice.
-  - <a id="lost-amounts"></a>The requirements parser starts a new group at a "Select ..." row that follows a "Select from the
-    following: N" row, so `programs.json` has no amount for ME-g33, STAT-g14, PHYS-g14, EE-g31 to EE-g33 and
-    the CPE General Curriculum lists. `elective_fill.py` reads those amounts from the catalog lines; the
-    parser is unchanged.
+  - <a id="lost-amounts"></a>A "Select from the following: N" row whose courses follow in sub-rows or
+    sub-lists keeps its N in the `amount` of the groups it covers, with their ids, its row text, its sub-rows and
+    its catalog line (`src/prereq/graph/requirements.py:118`, `open_amount`): ME-g33 (11-12), STAT-g14 (9),
+    PHYS-g14 (19), EE-g31 to EE-g33 (15 over the three lists) and MATH-g17 to MATH-g19 (the tracks, 21-23). A
+    "Select" row the parser reads no course for is kept in the major's `free_text` with its units: the CPE
+    General Curriculum's Math/Science Support Elective (3) and Technical Electives (14). The group's `units`
+    and `elective` flag are as before, so no plan or analysis changes: the planner reads `units` on elective
+    lists too (`web/index.html:848`, `doneWith`), and `elective_fill.py` reads the same amounts from the
+    catalog lines (`tests/test_amounts.py` checks that the two agree). Before this fix the parser dropped
+    the amount and started a new group at the next row (`docs/report/changes_since_report.md`, fix a).
   - STAT-g13 (Statistics List A, 9 units) stays a planned group of one course and is not topped up; the note
     next to STAT-g14 says that List A courses not used there also count toward List B.
   - Courses that need department approval or consent, variable topics and Credit/No Credit-only courses are
@@ -584,7 +591,7 @@ changed in.
 - <a id="extra-graph"></a>**The extra graph is planner-only.** The 59 San Luis Obispo bachelor's programs
   beyond our 8 majors use 46 subjects the analyses never scraped. Their pages are in
   `data/raw/semester-2026-extra/` (listed in `data/raw/semester-2026/MANIFEST.json`), which
-  `prereq.scrape.extract` does not read. `all_programs.py:117` (`graph_patch`) builds the graph twice:
+  `prereq.scrape.extract` does not read. `all_programs.py:121` (`graph_patch`) builds the graph twice:
   from today's rows, which gives `graph.json` exactly, and from today's rows plus the new pages. The patch
   is the difference: 1843 new nodes, 84 changed nodes, 2514 added edges, nothing removed
   (`web/graph_extra_data.js`). `graph.json`, `graph_data.js`, `programs.json` and every analysis output are
@@ -619,18 +626,23 @@ changed in.
   only that the checks found nothing, and the checks cannot see a requirement read wrongly into an existing
   group, a footnote rule ("not used to meet another requirement", Credit/No Credit), or a prerequisite parsed
   wrongly. At every level the banner lists each failed check in plain words
-  (`data/processed/program_health.json`), so a higher label never hides a known gap: PHYS shows "19 units of
-  Technical Electives not read". Every banner links to the major's catalog page ("Check these against the
+  (`data/processed/program_health.json`), so a higher label never hides a known gap: PHYS shows "Select any
+  3000-4000 level ASTR, CSC, DATA, GEOL, MATH, PHYS, or STAT courses ... (part of 19 units) in Technical
+  Electives is free text, not read as courses". Every banner links to the major's catalog page ("Check these against the
   catalog page"); the page does not link this report. For our 8 majors each check is mapped in the data
   to its entry here (`web/programs_index.js`, `checks[].doc`: lost-amounts, free-text-lists, unit-ranges,
-  program-checks), and `tests/test_all_programs.py` checks that every such anchor exists. Counts: of the 59
-  new majors, 19 pass and 40 need work; of the 125 concentrations, 84 pass and 41 need work (`docs/analysis/program_health.md`).
+  tracks, program-checks), and `tests/test_all_programs.py` checks that every such anchor exists. EE has no
+  failed check since its three elective lists and their 15 units are read. Counts: of the 59 new majors, 20
+  pass and 39 need work; of the 125 concentrations, 92 pass and 33 need work
+  (`docs/analysis/program_health.md`; before fix a, 19 and 40, 84 and 41: `docs/report/changes_since_report.md`).
   A new major's label with a concentration covers the major courses and that concentration.
-- <a id="program-checks"></a>**The automated checks** (`all_programs.py:281`, `plain_checks`). For the main
+- <a id="program-checks"></a>**The automated checks** (`all_programs.py:329`, `plain_checks`). For the main
   table, the General Curriculum and each concentration:
   - the units read against the table's "Total Units";
-  - a "Select from the following: N" amount the parser loses to the next "Select" row (see "lost amounts" above);
-  - a "Select any ..." row that names its courses in words (free text);
+  - a "Select from the following: N" amount the parser loses to the next "Select" row (see "lost amounts" above;
+    none since fix a);
+  - a "Select any ..." row, or a worded sub-row of a kept amount, that names its courses in words (free text);
+  - an amount over several lists with a rule on which lists (see "Tracks" below);
   - a course row with no readable code;
   - a requirement that lists no course;
   - a course with no catalog data, even with the extra graph.
@@ -643,7 +655,13 @@ changed in.
 - <a id="unit-ranges"></a>**Unit ranges.** A table whose requirements give units as ranges ("2-8", "9-16") is
   reported when the catalog's total is inside the range the planner reads but not at its low end. The plan
   counts each range's low end: the CS General Curriculum reads 16-30 against 23, SE 116-124 against 120,
-  MATH 114-124 and STAT 119-121 against 120.
+  MATH 114-126 and STAT 119-121 against 120.
+- <a id="tracks"></a>**Tracks.** An amount over several lists with a rule on which lists to take from is read
+  (each list a group, the amount on all of them) but the rule is not: "Select one track from the following"
+  (the Financial Management concentrations of Business Administration and Economics), "Select one of the
+  following Tracks" (MATH), "Select Emphasis Area of choice" (Agricultural Science), "Select courses from two
+  different subdisciplines" (Chemistry) and "Select from the following focus areas" (Communication Studies).
+  Each is a "tracks" check, so these stay "Needs work".
 - **Load cost.** Measured in headless Chromium against a local server, cache disabled, median of 7 loads
   until the plan is shown: CS 429 ms, 24.0 MB JS heap after garbage collection, 2.4 MB of local files;
   Business Administration (the largest program file, 18 KB) 639 ms, 34.5 MB, 3.1 MB, of which 0.7 MB is the

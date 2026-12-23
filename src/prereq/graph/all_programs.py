@@ -32,9 +32,13 @@ code is its catalog URL slug (aerospace-engineering-bs).
 The health checks (automated; a pass is not a verification):
   units          parsed units of the main table (each group's lower bound, notes included) against its "Total
                  Units" row; the same for the General Curriculum table and each concentration table
-  lost amounts   a "Select ... N" row directly followed by another "Select" row: the parser starts a new group
-                 at the second one and the first one's amount is lost (docs/report/limitations.md)
-  free text      a "Select ..." row the parser read no option for ("Select any 3000-4000 level ART courses")
+  lost amounts   a "Select ... N" row followed by another "Select" row whose amount the parser did not keep
+                 (docs/report/limitations.md). The parser keeps such an amount in the "amount" of the groups it
+                 covers (EE's "Select from the following: 15" over three lists), and its units count here
+  free text      a "Select ..." row the parser read no option for ("Select any 3000-4000 level ART courses"); the
+                 parser keeps it, with its units, in "free_text"
+  tracks         an amount over several lists with a rule on which lists ("Select one track from the following",
+                 "Select Emphasis Area of choice", "two different subdisciplines"): the plan does not check it
   skipped rows   a course row with no code the parser can read
   missing        a course in the requirements with no catalog node, even with the extra graph
 Status: "fails" if the main table is missing, its parsed units are under 75% of its total, or more than half of
@@ -50,7 +54,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from prereq.graph import build as B
-from prereq.graph.requirements import codes_in, mark_electives, parse_table, units_range
+from prereq.graph.requirements import codes_in, link_amounts, mark_electives, parse_table, units_range
 from prereq.parse.clauses import split_clauses
 from prereq.parse.normalize import normalize
 from prereq.scrape.extract import extract_block
@@ -189,10 +193,10 @@ def total_of(table):
     return None
 
 
-def parse_named(table, catalog, source, name):
+def parse_named(table, catalog, source, name, free=None):
     """parse_table, with the table's heading as the label of a group that has none (a table with no section
     header: Agricultural Systems Management, "Approved Electives")."""
-    groups = parse_table(table, catalog, source)
+    groups = parse_table(table, catalog, source, free)
     for g in groups:
         g["label"] = g["label"] or name
         g["section"] = g["section"] or name
@@ -203,8 +207,16 @@ def lo(u):
     return (u or [0, 0])[0]
 
 
-def row_checks(table, catalog, page):
-    """Rows the parser skips or loses, each with its catalog line (page:line)."""
+# an amount over several lists with a rule on which lists ("Select one track from the following", "Select Emphasis
+# Area of choice", "courses from two different subdisciplines", "focus areas"): the rule is not modelled
+TRACKS = re.compile(r"\btracks?\b|\bemphasis areas?\b|\bsubdisciplines?\b|\bfocus areas?\b", re.I)
+FREE_WORDS = re.compile(r"\bany\b|\bcourses from List\b", re.I)
+
+
+def row_checks(table, catalog, page, read=None, read_free=None):
+    """Rows the parser skips or loses, each with its catalog line (page:line). read / read_free: Counters of
+    the "Select" row texts the parser kept as an amount over its groups / as free text with its units."""
+    read, read_free = read or Counter(), read_free or Counter()
     skipped, lost, free = [], [], []
     trs = [tr for tr in table.select("tr") if tr.select("td") and not set(tr.get("class") or []) & {"listsum", "hidden"}]
     text_of = lambda tr: normalize(tr.select("td")[0].get_text(" ", strip=True))
@@ -233,6 +245,33 @@ def row_checks(table, catalog, page):
             continue
         under = (label or section or "").rstrip(":") or None
         nxt = trs[i + 1] if i + 1 < len(trs) else None
+        flagged = (nxt is not None and is_select(nxt) and hours) or is_free(i)
+        if flagged and hours and read[text] > 0:
+            read[text] -= 1                       # kept as the amount of the groups that follow: not lost
+            for j in range(i + 1, len(trs)):      # its sub-rows: those that name courses in words stay free text
+                t2 = trs[j]
+                if "areaheader" in (t2.get("class") or []) or units_of(t2):
+                    break
+                if t2.select_one("td.codecol") is not None or "blockindent" not in str(t2.select("td")[0]):
+                    continue
+                merged.add(j)
+                x = text_of(t2)
+                if FREE_WORDS.search(x) and not re.search(r"any course from List [A-Z] that was not taken", x):
+                    free.append({"text": x, "units": None, "of": hours, "under": under, "line": where(t2), "read": True})
+            label = None
+            continue
+        if flagged and hours and read_free[text] > 0:
+            read_free[text] -= 1                  # kept as free text with its units: still free text
+            for j in range(i + 1, len(trs)):
+                t2 = trs[j]
+                if "areaheader" in (t2.get("class") or []) or units_of(t2) or t2.select_one("td.codecol") is not None \
+                        or "blockindent" not in str(t2.select("td")[0]):
+                    break
+                merged.add(j)
+                text = f"{text} {text_of(t2)}"
+            free.append({"text": text, "units": hours, "under": under, "line": where(tr), "read": True})
+            label = None
+            continue
         if nxt is not None and is_select(nxt) and hours and is_free(i + 1) and units_of(nxt) is None:
             # "Select from the following: 18" then "Select any 4000-5000 level CE or ENVE course ..." and no
             # option (Civil Engineering): one free-text requirement with the first row's amount, not two checks
@@ -248,17 +287,26 @@ def row_checks(table, catalog, page):
     return skipped, lost, free
 
 
-def table_record(label, table, groups, catalog, nodes, page):
+def table_record(label, table, groups, catalog, nodes, page, free_read=()):
     total = total_of(table)
-    parsed = sum(lo(g["units"]) for g in groups)
-    parsed_max = sum((g["units"] or [0, 0])[1] for g in groups)
-    skipped, lost, free = row_checks(table, catalog, page)
+    amounts = list({id(g["amount"]): g["amount"] for g in groups if g.get("amount")}.values())
+    extra = amounts + [f for f in free_read if f["units"]]
+    parsed = sum(lo(g["units"]) for g in groups) + sum(lo(a["units"]) for a in extra)
+    parsed_max = sum((g["units"] or [0, 0])[1] for g in groups) + sum(a["units"][1] for a in extra if a["units"])
+    unmatched = Counter(f["text"] for f in free_read)
+    skipped, lost, free = row_checks(table, catalog, page, Counter(a["text"] for a in amounts), unmatched)
+    for f in free_read:                           # free text the row checks did not flag: still not planned
+        if unmatched[f["text"]] > 0 and not any(x["text"].startswith(f["text"]) for x in free):
+            unmatched[f["text"]] -= 1
+            free.append({"text": f["text"], "units": f["units"], "under": f["label"], "line": f["line"], "read": True})
     codes = sorted({c for g in groups for o in g["options"] for c in o})
     missing = [c for c in codes if c not in nodes or nodes[c].get("kind") != "catalog"]
     rec = {"table": label, "line": f"{page.as_posix()}:{table.sourceline}", "total": total, "parsed_units": parsed,
            "parsed_units_max": parsed_max, "units_ok": total is None or parsed == total[0], "courses": len(codes),
            "missing": missing, "lost_amounts": lost, "free_text": free, "skipped_rows": skipped,
-           "no_options": [g["label"] for g in groups if g["kind"] in ("required", "choose") and not g["options"]]}
+           "no_options": [g["label"] for g in groups if g["kind"] in ("required", "choose") and not g["options"]],
+           "tracks": [{"text": a["text"], "units": a["units"], "line": a["line"], "groups": len(a["groups"])}
+                      for a in amounts if TRACKS.search(a["text"]) and len(a["groups"]) > 1]}
     rec["checks"] = plain_checks(rec)
     return rec
 
@@ -275,7 +323,7 @@ def where_text(table):
 # limitations.md entries that explain each kind of check (linked from the planner's banner for our 8 majors)
 DOC_ANCHOR = {"lost_amount": "lost-amounts", "free_text": "free-text-lists", "unit_ranges": "unit-ranges",
               "units_short": "program-checks", "missing": "program-checks", "skipped_rows": "program-checks",
-              "no_options": "program-checks"}
+              "no_options": "program-checks", "tracks": "tracks"}
 
 
 def plain_checks(r):
@@ -287,10 +335,12 @@ def plain_checks(r):
                             f"(catalog line \u201c{x['text']}\u201d)"})
     for x in r["free_text"]:
         out.append({"kind": "free_text", "line": x["line"],
-                    "text": f"\u201c{x['text']}\u201d" + (f" ({units_text(x['units'])} units)" if x["units"] else "")
+                    "text": f"\u201c{x['text']}\u201d" + (f" ({units_text(x['units'])} units)" if x["units"] else
+                                                            f" (part of {units_text(x['of'])} units)" if x.get("of") else "")
                             + f" in {x['under'] or where} is free text, not read as courses"})
     if r["total"] is not None and not r["units_ok"]:
-        known = sum(x["units"][0] for x in r["lost_amounts"]) + sum((x["units"] or [0])[0] for x in r["free_text"])
+        known = sum(x["units"][0] for x in r["lost_amounts"]) + sum((x["units"] or [0])[0] for x in r["free_text"]
+                                                                    if not x.get("read"))
         short = r["total"][0] - r["parsed_units"] - known
         if short and r["parsed_units"] + known <= r["total"][0] <= r["parsed_units_max"] + known:
             out.append({"kind": "unit_ranges", "line": r["line"],
@@ -313,6 +363,10 @@ def plain_checks(r):
     if r["no_options"]:
         out.append({"kind": "no_options", "line": r["line"],
                     "text": f"{len(r['no_options'])} requirement(s) in {where} list no course: {'; '.join(r['no_options'][:3])}"})
+    for x in r["tracks"]:
+        out.append({"kind": "tracks", "line": x["line"],
+                    "text": f"\u201c{x['text']}\u201d ({units_text(x['units'])} units) in {where} sets a rule on "
+                            f"which of its {x['groups']} lists to take from; the plan does not check that rule"})
     return out
 
 
@@ -337,6 +391,9 @@ def status_of(records, main):
             reasons.append(f"{r['table']}: {len(r['skipped_rows'])} course row(s) with no readable code")
         if r["no_options"]:
             reasons.append(f"{r['table']}: {len(r['no_options'])} group(s) with no options")
+        if r["tracks"]:
+            reasons.append(f"{r['table']}: rule over {r['tracks'][0]['groups']} lists (\"{r['tracks'][0]['text']}\") "
+                           f"not checked")
     return ("fails" if severe else "needs work" if reasons else "pass"), severe + reasons
 
 
@@ -354,18 +411,22 @@ def read_program(entry, code, catalog, nodes, page):
             "page": page.as_posix(), "offered_at": entry.get("offered_at")}
     if main is None:
         return None, {**base, "status": "fails", "reasons": ["no requirements table"], "tables": [], "concentrations": []}
-    core = parse_table(main, catalog, "core")
-    gen = parse_table(gc, catalog, "general curriculum") if gc is not None else []
-    extra = [g for name, t in other for g in parse_named(t, catalog, "core", name)]
+    fc, fg = [], []
+    core = parse_table(main, catalog, "core", fc)
+    gen = parse_table(gc, catalog, "general curriculum", fg) if gc is not None else []
+    fo = [[] for _ in other]                     # free text of each extra table
+    by_table = [parse_named(t, catalog, "core", name, fo[i]) for i, (name, t) in enumerate(other)]
+    extra = [g for gs in by_table for g in gs]
     groups = core + gen + extra
     for k, g in enumerate(groups):
         g["id"] = f"{code}-g{k}"
     mark_electives(groups)
-    records = [table_record("main table", main, core, catalog, nodes, page)]
+    link_amounts(groups, page.as_posix(), fc + fg + [f for v in fo for f in v])
+    records = [table_record("main table", main, core, catalog, nodes, page, fc)]
     if gc is not None:
-        records.append(table_record("general curriculum", gc, gen, catalog, nodes, page))
-    for (name, t) in other:
-        records.append(table_record(name, t, parse_named(t, catalog, "core", name), catalog, nodes, page))
+        records.append(table_record("general curriculum", gc, gen, catalog, nodes, page, fg))
+    for i, (name, t) in enumerate(other):
+        records.append(table_record(name, t, by_table[i], catalog, nodes, page, fo[i]))
     status, reasons = status_of(records, records[0])
     same = {(g["kind"], json.dumps(g["options"])): g["id"] for g in gen}
     concs, conc_health, excluded = [], [], []
@@ -374,13 +435,15 @@ def read_program(entry, code, catalog, nodes, page):
         if where is not None and "San Luis Obispo" not in where:
             excluded.append({"name": name, "offered_at": where, "reason": f"Offered at: {where} (catalog page); out of scope"})
             continue
-        cg = mark_electives(parse_named(t, catalog, "concentration", name))
+        fx = []
+        cg = mark_electives(parse_named(t, catalog, "concentration", name, fx))
         used = set()
         for k, g in enumerate(cg):
             gid = same.get((g["kind"], json.dumps(g["options"])))
             g["id"] = gid if gid and gid not in used else f"{code}-{slug(name)}-g{k}"
             used.add(g["id"])
-        rec = table_record(name, t, cg, catalog, nodes, page)
+        link_amounts(cg, page.as_posix(), fx)
+        rec = table_record(name, t, cg, catalog, nodes, page, fx)
         cs, cr = status_of([rec], None)
         concs.append({"key": slug(name), "name": name, "source": f"{page.as_posix()}:{t.sourceline}", "groups": cg})
         conc_health.append({"key": slug(name), "name": name, "status": cs, "reasons": cr, "table": rec})
@@ -429,7 +492,8 @@ def banner(h, ours):
                 checks.append({"table": t, **c, **({"doc": f"{LIMITATIONS}#{DOC_ANCHOR[c['kind']]}"} if ours else {})})
             for k in ("lost_amounts", "free_text"):
                 for x in r[k]:
-                    notes.append({"table": t, "kind": k, "text": x["text"], "units": x["units"], "under": x["under"], "line": x["line"]})
+                    notes.append({"table": t, "kind": k, "text": x["text"], "units": x["units"], "under": x["under"],
+                                  "line": x["line"], **({"of": x["of"]} if x.get("of") else {})})
         return checks, notes
     checks, notes = one(h["tables"])
     level = (1 if h["flowchart"] else 2) if ours else (3 if h["status"] == "pass" else 4)

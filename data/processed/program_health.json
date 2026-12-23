@@ -65,6 +65,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -90,6 +91,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -114,6 +116,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -132,7 +135,7 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 98 of 120 units read",
+    "main table: 119 of 120 units read",
     "main table: 3 free-text row(s) not read as options: \"Select any 3000-4000 level AGB courses\"; \"Select any 4000 level AGB course\"; \"Select any AG, AGC, AGED, ASCI, BRAE, DSCI, EIM, ERSC, ESCI, FSN, NR, PLSC, SS, or WVIT courses 2\""
    ],
    "tables": [
@@ -143,8 +146,8 @@
       120,
       120
      ],
-     "parsed_units": 98,
-     "parsed_units_max": 100,
+     "parsed_units": 119,
+     "parsed_units_max": 121,
      "units_ok": false,
      "courses": 26,
      "missing": [],
@@ -157,7 +160,8 @@
         12
        ],
        "under": "Agribusiness General Electives",
-       "line": "data/raw/programs-all/agricultural-business-bs.html:575"
+       "line": "data/raw/programs-all/agricultural-business-bs.html:575",
+       "read": true
       },
       {
        "text": "Select any 4000 level AGB course",
@@ -166,7 +170,8 @@
         3
        ],
        "under": "Major Courses",
-       "line": "data/raw/programs-all/agricultural-business-bs.html:575"
+       "line": "data/raw/programs-all/agricultural-business-bs.html:575",
+       "read": true
       },
       {
        "text": "Select any AG, AGC, AGED, ASCI, BRAE, DSCI, EIM, ERSC, ESCI, FSN, NR, PLSC, SS, or WVIT courses 2",
@@ -175,11 +180,13 @@
         6
        ],
        "under": "Support Courses",
-       "line": "data/raw/programs-all/agricultural-business-bs.html:575"
+       "line": "data/raw/programs-all/agricultural-business-bs.html:575",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -236,6 +243,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -254,9 +262,9 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 95 of 120 units read",
+    "main table: 113 of 120 units read",
     "main table: 1 free-text row(s) not read as options: \"Select courses from the Guide to Approved Electives - Emphasis Areas below\"",
-    "Guide to Approved Agricultural Electives - Emphasis Areas: 1 free-text row(s) not read as options: \"Select Emphasis Area of choice:\""
+    "Guide to Approved Agricultural Electives - Emphasis Areas: rule over 6 lists (\"Select Emphasis Area of choice:\") not checked"
    ],
    "tables": [
     {
@@ -266,8 +274,8 @@
       120,
       120
      ],
-     "parsed_units": 95,
-     "parsed_units_max": 109,
+     "parsed_units": 113,
+     "parsed_units_max": 127,
      "units_ok": false,
      "courses": 37,
      "missing": [],
@@ -280,11 +288,13 @@
         18
        ],
        "under": "Approved Electives",
-       "line": "data/raw/programs-all/agricultural-science-bs.html:575"
+       "line": "data/raw/programs-all/agricultural-science-bs.html:575",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -302,30 +312,31 @@
      "table": "Guide to Approved Agricultural Electives - Emphasis Areas",
      "line": "data/raw/programs-all/agricultural-science-bs.html:575",
      "total": null,
-     "parsed_units": 0,
-     "parsed_units_max": 0,
+     "parsed_units": 18,
+     "parsed_units_max": 18,
      "units_ok": true,
      "courses": 64,
      "missing": [],
      "lost_amounts": [],
-     "free_text": [
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": [],
+     "tracks": [
       {
        "text": "Select Emphasis Area of choice:",
        "units": [
         18,
         18
        ],
-       "under": "Required Courses",
-       "line": "data/raw/programs-all/agricultural-science-bs.html:575"
+       "line": "data/raw/programs-all/agricultural-science-bs.html:575",
+       "groups": 6
       }
      ],
-     "skipped_rows": [],
-     "no_options": [],
      "checks": [
       {
-       "kind": "free_text",
+       "kind": "tracks",
        "line": "data/raw/programs-all/agricultural-science-bs.html:575",
-       "text": "“Select Emphasis Area of choice:” (18 units) in Required Courses is free text, not read as courses"
+       "text": "“Select Emphasis Area of choice:” (18 units) in “Guide to Approved Agricultural Electives - Emphasis Areas” sets a rule on which of its 6 lists to take from; the plan does not check that rule"
       }
      ]
     }
@@ -364,6 +375,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     },
     {
@@ -389,6 +401,7 @@
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -413,7 +426,7 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 105 of 120 units read",
+    "main table: 117 of 120 units read",
     "main table: 1 free-text row(s) not read as options: \"Select any 3000-5000 level ASCI or DSCI courses 3, 4\""
    ],
    "tables": [
@@ -424,8 +437,8 @@
       120,
       120
      ],
-     "parsed_units": 105,
-     "parsed_units_max": 111,
+     "parsed_units": 117,
+     "parsed_units_max": 123,
      "units_ok": false,
      "courses": 73,
      "missing": [],
@@ -438,11 +451,13 @@
         12
        ],
        "under": "Approved Electives",
-       "line": "data/raw/programs-all/animal-science-bs.html:574"
+       "line": "data/raw/programs-all/animal-science-bs.html:574",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -472,7 +487,6 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 108 of 120 units read",
     "main table: 3 free-text row(s) not read as options: \"Select any 3000-4000 level ANT courses\"; \"Select any 3000-4000 level GEOG course\"; \"Select any 3000-4000 level ANT, GEOG, or SOC course\""
    ],
    "tables": [
@@ -483,9 +497,9 @@
       120,
       120
      ],
-     "parsed_units": 108,
-     "parsed_units_max": 108,
-     "units_ok": false,
+     "parsed_units": 120,
+     "parsed_units_max": 120,
+     "units_ok": true,
      "courses": 25,
      "missing": [],
      "lost_amounts": [],
@@ -497,7 +511,8 @@
         6
        ],
        "under": "Major Courses",
-       "line": "data/raw/programs-all/anthropology-geography-bs.html:587"
+       "line": "data/raw/programs-all/anthropology-geography-bs.html:587",
+       "read": true
       },
       {
        "text": "Select any 3000-4000 level GEOG course",
@@ -506,7 +521,8 @@
         3
        ],
        "under": "Major Courses",
-       "line": "data/raw/programs-all/anthropology-geography-bs.html:587"
+       "line": "data/raw/programs-all/anthropology-geography-bs.html:587",
+       "read": true
       },
       {
        "text": "Select any 3000-4000 level ANT, GEOG, or SOC course",
@@ -515,11 +531,13 @@
         3
        ],
        "under": "Major Courses",
-       "line": "data/raw/programs-all/anthropology-geography-bs.html:587"
+       "line": "data/raw/programs-all/anthropology-geography-bs.html:587",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -561,6 +579,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -585,6 +604,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -609,6 +629,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -627,7 +648,6 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 125 of 128 units read",
     "main table: 2 free-text row(s) not read as options: \"Select any 3000-5000 level ARCE course\"; \"Select any 3000-5000-level ARCH, CM, CRP, or LA course up to 3 units\""
    ],
    "tables": [
@@ -638,9 +658,9 @@
       128,
       131
      ],
-     "parsed_units": 125,
-     "parsed_units_max": 128,
-     "units_ok": false,
+     "parsed_units": 128,
+     "parsed_units_max": 131,
+     "units_ok": true,
      "courses": 43,
      "missing": [],
      "lost_amounts": [],
@@ -652,7 +672,8 @@
         3
        ],
        "under": "ARCE Electives",
-       "line": "data/raw/programs-all/architectural-engineering-bs.html:575"
+       "line": "data/raw/programs-all/architectural-engineering-bs.html:575",
+       "read": true
       },
       {
        "text": "Select any 3000-5000-level ARCH, CM, CRP, or LA course up to 3 units",
@@ -663,6 +684,7 @@
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -692,9 +714,8 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 139 of 150 units read",
-    "main table: 1 amount(s) lost: \"Select from the following: 2\" (10)",
-    "main table: 2 free-text row(s) not read as options: \"Select any ARCH, ARCE, ART, CM, CRP, EDES, or LA courses\"; \"Select any courses included in any College of Architecture and Environmental Design minor or any ART minor\""
+    "main table: 149 of 150 units read",
+    "main table: 3 free-text row(s) not read as options: \"Select from the following: 2\"; \"Select any ARCH, ARCE, ART, CM, CRP, EDES, or LA courses\"; \"Select any courses included in any College of Architecture and Environmental Design minor or any ART minor\""
    ],
    "tables": [
     {
@@ -704,12 +725,13 @@
       150,
       150
      ],
-     "parsed_units": 139,
-     "parsed_units_max": 140,
+     "parsed_units": 149,
+     "parsed_units_max": 151,
      "units_ok": false,
      "courses": 30,
      "missing": [],
-     "lost_amounts": [
+     "lost_amounts": [],
+     "free_text": [
       {
        "text": "Select from the following: 2",
        "units": [
@@ -717,10 +739,9 @@
         11
        ],
        "under": "Professional Electives",
-       "line": "data/raw/programs-all/architecture-barch.html:575"
-      }
-     ],
-     "free_text": [
+       "line": "data/raw/programs-all/architecture-barch.html:575",
+       "read": true
+      },
       {
        "text": "Select any ARCH, ARCE, ART, CM, CRP, EDES, or LA courses",
        "units": null,
@@ -736,11 +757,12 @@
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
-       "kind": "lost_amount",
+       "kind": "free_text",
        "line": "data/raw/programs-all/architecture-barch.html:575",
-       "text": "10-11 units of Professional Electives not read (catalog line “Select from the following: 2”)"
+       "text": "“Select from the following: 2” (10-11 units) in Professional Electives is free text, not read as courses"
       },
       {
        "kind": "free_text",
@@ -755,7 +777,7 @@
       {
        "kind": "unit_ranges",
        "line": "data/raw/programs-all/architecture-barch.html:575",
-       "text": "Units in the degree requirements are given as ranges that add up to 149-150; the catalog total is 150 (the plan counts the low end of each range)"
+       "text": "Units in the degree requirements are given as ranges that add up to 149-151; the catalog total is 150 (the plan counts the low end of each range)"
       }
      ]
     }
@@ -775,7 +797,6 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 112 of 120 units read",
     "main table: 1 free-text row(s) not read as options: \"Select any 3000 - 4000 level ART courses not already used to meet the Major or Concentration requirement 3\""
    ],
    "tables": [
@@ -786,9 +807,9 @@
       120,
       120
      ],
-     "parsed_units": 112,
-     "parsed_units_max": 112,
-     "units_ok": false,
+     "parsed_units": 120,
+     "parsed_units_max": 120,
+     "units_ok": true,
      "courses": 23,
      "missing": [],
      "lost_amounts": [],
@@ -800,11 +821,13 @@
         8
        ],
        "under": "Major Courses",
-       "line": "data/raw/programs-all/art-design-bfa.html:582"
+       "line": "data/raw/programs-all/art-design-bfa.html:582",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -836,6 +859,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -844,7 +868,6 @@
      "name": "Photography and Video",
      "status": "needs work",
      "reasons": [
-      "Photography and Video: 36 of 39 units read",
       "Photography and Video: 1 free-text row(s) not read as options: \"Select any 3000-4000 level ART courses not already used to meet the Major or Concentration requirement\""
      ],
      "table": {
@@ -854,9 +877,9 @@
        39,
        39
       ],
-      "parsed_units": 36,
-      "parsed_units_max": 36,
-      "units_ok": false,
+      "parsed_units": 39,
+      "parsed_units_max": 39,
+      "units_ok": true,
       "courses": 21,
       "missing": [],
       "lost_amounts": [],
@@ -868,11 +891,13 @@
          3
         ],
         "under": "Required Courses",
-        "line": "data/raw/programs-all/art-design-bfa.html:589"
+        "line": "data/raw/programs-all/art-design-bfa.html:589",
+        "read": true
        }
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "free_text",
@@ -903,6 +928,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -940,6 +966,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "units_short",
@@ -971,6 +998,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -990,8 +1018,7 @@
    "status": "needs work",
    "reasons": [
     "main table: 118 of 120 units read",
-    "general curriculum: 0 of 34 units read",
-    "general curriculum: 3 free-text row(s) not read as options: \"Select any 4000-level BIO, BOT, MCRO, or MSCI courses except BIO 4400, BIO 4450, BIO 4461, BIO 4462, BIO 4463\"; \"Select any 3000-4000 level BIO, BOT, MCRO, or MSCI courses except BIO 3300, BIO 4400, BIO 4450, BIO 4461, BIO 4462, BIO 4463, and courses which are \"not open for major credit in Biological Sciences\"\"; \"Select from the following: Select any BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences\""
+    "general curriculum: 3 free-text row(s) not read as options: \"Select any 4000-level BIO, BOT, MCRO, or MSCI courses except BIO 4400, BIO 4450, BIO 4461, BIO 4462, BIO 4463\"; \"Select any 3000-4000 level BIO, BOT, MCRO, or MSCI courses except BIO 3300, BIO 4400, BIO 4450, BIO 4461, BIO 4462, BIO 4463, and courses which are \"not open for major credit in Biological Sciences\"\"; \"Select any BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences\""
    ],
    "tables": [
     {
@@ -1010,6 +1037,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "unit_ranges",
@@ -1025,9 +1053,9 @@
       34,
       34
      ],
-     "parsed_units": 0,
-     "parsed_units_max": 0,
-     "units_ok": false,
+     "parsed_units": 34,
+     "parsed_units_max": 34,
+     "units_ok": true,
      "courses": 45,
      "missing": [],
      "lost_amounts": [],
@@ -1039,7 +1067,8 @@
         9
        ],
        "under": "4000-level Electives 1,2",
-       "line": "data/raw/programs-all/biological-sciences-bs.html:588"
+       "line": "data/raw/programs-all/biological-sciences-bs.html:588",
+       "read": true
       },
       {
        "text": "Select any 3000-4000 level BIO, BOT, MCRO, or MSCI courses except BIO 3300, BIO 4400, BIO 4450, BIO 4461, BIO 4462, BIO 4463, and courses which are \"not open for major credit in Biological Sciences\"",
@@ -1048,20 +1077,24 @@
         9
        ],
        "under": "Bioscience Electives 1,2",
-       "line": "data/raw/programs-all/biological-sciences-bs.html:588"
+       "line": "data/raw/programs-all/biological-sciences-bs.html:588",
+       "read": true
       },
       {
-       "text": "Select from the following: Select any BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences",
-       "units": [
+       "text": "Select any BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences",
+       "units": null,
+       "of": [
         16,
         16
        ],
        "under": "A minimum of 3 units must be BIO, BOT, MCRO, or MSCI course(s)",
-       "line": "data/raw/programs-all/biological-sciences-bs.html:588"
+       "line": "data/raw/programs-all/biological-sciences-bs.html:588",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -1076,7 +1109,7 @@
       {
        "kind": "free_text",
        "line": "data/raw/programs-all/biological-sciences-bs.html:588",
-       "text": "“Select from the following: Select any BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences” (16 units) in A minimum of 3 units must be BIO, BOT, MCRO, or MSCI course(s) is free text, not read as courses"
+       "text": "“Select any BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences” (part of 16 units) in A minimum of 3 units must be BIO, BOT, MCRO, or MSCI course(s) is free text, not read as courses"
       }
      ]
     }
@@ -1087,8 +1120,7 @@
      "name": "Anatomy and Physiology",
      "status": "needs work",
      "reasons": [
-      "Anatomy and Physiology: 23 of 34 units read",
-      "Anatomy and Physiology: 1 free-text row(s) not read as options: \"Select from the following (a minimum of 3 units must be 3000-4000 level):\""
+      "Anatomy and Physiology: 1 free-text row(s) not read as options: \"Any 3000-4000 level BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences\""
      ],
      "table": {
       "table": "Anatomy and Physiology",
@@ -1097,30 +1129,33 @@
        34,
        34
       ],
-      "parsed_units": 23,
-      "parsed_units_max": 23,
-      "units_ok": false,
+      "parsed_units": 34,
+      "parsed_units_max": 34,
+      "units_ok": true,
       "courses": 38,
       "missing": [],
       "lost_amounts": [],
       "free_text": [
        {
-        "text": "Select from the following (a minimum of 3 units must be 3000-4000 level):",
-        "units": [
+        "text": "Any 3000-4000 level BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences",
+        "units": null,
+        "of": [
          11,
          11
         ],
         "under": "Approved Electives 2,3,4,5",
-        "line": "data/raw/programs-all/biological-sciences-bs.html:591"
+        "line": "data/raw/programs-all/biological-sciences-bs.html:591",
+        "read": true
        }
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "free_text",
         "line": "data/raw/programs-all/biological-sciences-bs.html:591",
-        "text": "“Select from the following (a minimum of 3 units must be 3000-4000 level):” (11 units) in Approved Electives 2,3,4,5 is free text, not read as courses"
+        "text": "“Any 3000-4000 level BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences” (part of 11 units) in Approved Electives 2,3,4,5 is free text, not read as courses"
        }
       ]
      }
@@ -1130,8 +1165,7 @@
      "name": "Ecology, Evolution, Biodiversity, and Conservation",
      "status": "needs work",
      "reasons": [
-      "Ecology, Evolution, Biodiversity, and Conservation: 22 of 34 units read",
-      "Ecology, Evolution, Biodiversity, and Conservation: 1 amount(s) lost: \"Select from the following:\" (12)"
+      "Ecology, Evolution, Biodiversity, and Conservation: 1 free-text row(s) not read as options: \"Select any 3000-4000 level BIO, BOT, MCRO, or MSCI courses, except those excluded for major credit in Biological Sciences\""
      ],
      "table": {
       "table": "Ecology, Evolution, Biodiversity, and Conservation",
@@ -1140,30 +1174,33 @@
        34,
        34
       ],
-      "parsed_units": 22,
-      "parsed_units_max": 22,
-      "units_ok": false,
+      "parsed_units": 34,
+      "parsed_units_max": 34,
+      "units_ok": true,
       "courses": 44,
       "missing": [],
-      "lost_amounts": [
+      "lost_amounts": [],
+      "free_text": [
        {
-        "text": "Select from the following:",
-        "units": [
+        "text": "Select any 3000-4000 level BIO, BOT, MCRO, or MSCI courses, except those excluded for major credit in Biological Sciences",
+        "units": null,
+        "of": [
          12,
          12
         ],
         "under": "Approved Electives 3,4,5,6,7",
-        "line": "data/raw/programs-all/biological-sciences-bs.html:594"
+        "line": "data/raw/programs-all/biological-sciences-bs.html:594",
+        "read": true
        }
       ],
-      "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
-        "kind": "lost_amount",
+        "kind": "free_text",
         "line": "data/raw/programs-all/biological-sciences-bs.html:594",
-        "text": "12 units of Approved Electives 3,4,5,6,7 not read (catalog line “Select from the following:”)"
+        "text": "“Select any 3000-4000 level BIO, BOT, MCRO, or MSCI courses, except those excluded for major credit in Biological Sciences” (part of 12 units) in Approved Electives 3,4,5,6,7 is free text, not read as courses"
        }
       ]
      }
@@ -1189,6 +1226,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -1224,6 +1262,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -1249,6 +1288,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -1273,6 +1313,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -1297,6 +1338,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -1321,6 +1363,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -1356,6 +1399,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -1393,6 +1437,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "unit_ranges",
@@ -1424,6 +1469,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -1448,6 +1494,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -1472,6 +1519,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -1480,8 +1528,7 @@
      "name": "Financial Management",
      "status": "needs work",
      "reasons": [
-      "Financial Management: 13 of 22 units read",
-      "Financial Management: 1 free-text row(s) not read as options: \"Select one track from the following: 2\""
+      "Financial Management: rule over 3 lists (\"Select one track from the following: 2\") not checked"
      ],
      "table": {
       "table": "Financial Management",
@@ -1490,30 +1537,31 @@
        22,
        22
       ],
-      "parsed_units": 13,
-      "parsed_units_max": 13,
-      "units_ok": false,
+      "parsed_units": 22,
+      "parsed_units_max": 24,
+      "units_ok": true,
       "courses": 17,
       "missing": [],
       "lost_amounts": [],
-      "free_text": [
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": [],
+      "tracks": [
        {
         "text": "Select one track from the following: 2",
         "units": [
          9,
          11
         ],
-        "under": "Required Courses 1",
-        "line": "data/raw/programs-all/business-administration-bs.html:630"
+        "line": "data/raw/programs-all/business-administration-bs.html:630",
+        "groups": 3
        }
       ],
-      "skipped_rows": [],
-      "no_options": [],
       "checks": [
        {
-        "kind": "free_text",
+        "kind": "tracks",
         "line": "data/raw/programs-all/business-administration-bs.html:630",
-        "text": "“Select one track from the following: 2” (9-11 units) in Required Courses 1 is free text, not read as courses"
+        "text": "“Select one track from the following: 2” (9-11 units) in “Financial Management” sets a rule on which of its 3 lists to take from; the plan does not check that rule"
        }
       ]
      }
@@ -1539,6 +1587,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -1563,6 +1612,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -1587,6 +1637,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -1611,6 +1662,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -1635,8 +1687,8 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 94 of 120 units read",
-    "main table: 1 free-text row(s) not read as options: \"Select courses from two different subdisciplines from the following:\""
+    "main table: 102 of 120 units read",
+    "main table: rule over 6 lists (\"Select courses from two different subdisciplines from the following:\") not checked"
    ],
    "tables": [
     {
@@ -1646,35 +1698,36 @@
       120,
       120
      ],
-     "parsed_units": 94,
-     "parsed_units_max": 99,
+     "parsed_units": 102,
+     "parsed_units_max": 109,
      "units_ok": false,
      "courses": 62,
      "missing": [],
      "lost_amounts": [],
-     "free_text": [
+     "free_text": [],
+     "skipped_rows": [],
+     "no_options": [],
+     "tracks": [
       {
        "text": "Select courses from two different subdisciplines from the following:",
        "units": [
         8,
         10
        ],
-       "under": "Advanced Lecture/Laboratory Subdiscipline Extension Electives",
-       "line": "data/raw/programs-all/chemistry-bs.html:579"
+       "line": "data/raw/programs-all/chemistry-bs.html:579",
+       "groups": 6
       }
      ],
-     "skipped_rows": [],
-     "no_options": [],
      "checks": [
-      {
-       "kind": "free_text",
-       "line": "data/raw/programs-all/chemistry-bs.html:579",
-       "text": "“Select courses from two different subdisciplines from the following:” (8-10 units) in Advanced Lecture/Laboratory Subdiscipline Extension Electives is free text, not read as courses"
-      },
       {
        "kind": "units_short",
        "line": "data/raw/programs-all/chemistry-bs.html:579",
        "text": "18 of the 120 units in the degree requirements are in no requirement read"
+      },
+      {
+       "kind": "tracks",
+       "line": "data/raw/programs-all/chemistry-bs.html:579",
+       "text": "“Select courses from two different subdisciplines from the following:” (8-10 units) in the degree requirements sets a rule on which of its 6 lists to take from; the plan does not check that rule"
       }
      ]
     }
@@ -1701,6 +1754,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -1719,7 +1773,7 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 101 of 120 units read",
+    "main table: 117 of 120 units read",
     "main table: 1 free-text row(s) not read as options: \"Select any 3000-4000 level CD courses\""
    ],
    "tables": [
@@ -1730,8 +1784,8 @@
       120,
       120
      ],
-     "parsed_units": 101,
-     "parsed_units_max": 107,
+     "parsed_units": 117,
+     "parsed_units_max": 123,
      "units_ok": false,
      "courses": 36,
      "missing": [],
@@ -1744,11 +1798,13 @@
         16
        ],
        "under": "Child Development Electives",
-       "line": "data/raw/programs-all/child-development-bs.html:575"
+       "line": "data/raw/programs-all/child-development-bs.html:575",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -1795,6 +1851,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -1813,7 +1870,6 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 114 of 132 units read",
     "main table: 1 free-text row(s) not read as options: \"Select from the following: Select any 4000-5000 level CE or ENVE course not required in major\""
    ],
    "tables": [
@@ -1824,9 +1880,9 @@
       132,
       132
      ],
-     "parsed_units": 114,
-     "parsed_units_max": 114,
-     "units_ok": false,
+     "parsed_units": 132,
+     "parsed_units_max": 132,
+     "units_ok": true,
      "courses": 25,
      "missing": [],
      "lost_amounts": [],
@@ -1838,11 +1894,13 @@
         18
        ],
        "under": "Technical Electives",
-       "line": "data/raw/programs-all/civil-engineering-bs.html:575"
+       "line": "data/raw/programs-all/civil-engineering-bs.html:575",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -1867,8 +1925,8 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 96 of 120 units read",
-    "main table: 2 free-text row(s) not read as options: \"Select from the following focus areas or any courses in the list below:\"; \"Select any 3000-4000 level COMS courses 4, 5\""
+    "main table: 1 free-text row(s) not read as options: \"Select any 3000-4000 level COMS courses 4, 5\"",
+    "main table: rule over 5 lists (\"Select from the following focus areas or any courses in the list below:\") not checked"
    ],
    "tables": [
     {
@@ -1878,22 +1936,13 @@
       120,
       120
      ],
-     "parsed_units": 96,
-     "parsed_units_max": 96,
-     "units_ok": false,
+     "parsed_units": 120,
+     "parsed_units_max": 120,
+     "units_ok": true,
      "courses": 49,
      "missing": [],
      "lost_amounts": [],
      "free_text": [
-      {
-       "text": "Select from the following focus areas or any courses in the list below:",
-       "units": [
-        18,
-        18
-       ],
-       "under": "Focus Area",
-       "line": "data/raw/programs-all/communication-studies-ba.html:575"
-      },
       {
        "text": "Select any 3000-4000 level COMS courses 4, 5",
        "units": [
@@ -1901,21 +1950,33 @@
         6
        ],
        "under": "COMS Electives",
-       "line": "data/raw/programs-all/communication-studies-ba.html:575"
+       "line": "data/raw/programs-all/communication-studies-ba.html:575",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [
+      {
+       "text": "Select from the following focus areas or any courses in the list below:",
+       "units": [
+        18,
+        18
+       ],
+       "line": "data/raw/programs-all/communication-studies-ba.html:575",
+       "groups": 5
+      }
+     ],
      "checks": [
       {
        "kind": "free_text",
        "line": "data/raw/programs-all/communication-studies-ba.html:575",
-       "text": "“Select from the following focus areas or any courses in the list below:” (18 units) in Focus Area is free text, not read as courses"
+       "text": "“Select any 3000-4000 level COMS courses 4, 5” (6 units) in COMS Electives is free text, not read as courses"
       },
       {
-       "kind": "free_text",
+       "kind": "tracks",
        "line": "data/raw/programs-all/communication-studies-ba.html:575",
-       "text": "“Select any 3000-4000 level COMS courses 4, 5” (6 units) in COMS Electives is free text, not read as courses"
+       "text": "“Select from the following focus areas or any courses in the list below:” (18 units) in the degree requirements sets a rule on which of its 5 lists to take from; the plan does not check that rule"
       }
      ]
     }
@@ -1935,7 +1996,6 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 108 of 120 units read",
     "main table: 1 free-text row(s) not read as options: \"Select any 3000-4000 level ES courses\""
    ],
    "tables": [
@@ -1946,9 +2006,9 @@
       120,
       120
      ],
-     "parsed_units": 108,
-     "parsed_units_max": 108,
-     "units_ok": false,
+     "parsed_units": 120,
+     "parsed_units_max": 120,
+     "units_ok": true,
      "courses": 27,
      "missing": [],
      "lost_amounts": [],
@@ -1960,11 +2020,13 @@
         12
        ],
        "under": "Upper Division Ethnic Studies Electives",
-       "line": "data/raw/programs-all/comparative-ethnic-studies-ba.html:575"
+       "line": "data/raw/programs-all/comparative-ethnic-studies-ba.html:575",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -1989,9 +2051,7 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "general curriculum: 11 of 28 units read",
-    "general curriculum: 1 amount(s) lost: \"Select from the following: 2\" (14)",
-    "general curriculum: 2 free-text row(s) not read as options: \"Select any 2000-5000 level course offered by the College of Engineering or Bailey College of Science and Mathematics up to 4 units\"; \"Select any 3000-5000 level CPE, CSC, or EE courses\""
+    "general curriculum: 2 free-text row(s) not read as options: \"Select from the following: 2 Select any 2000-5000 level course offered by the College of Engineering or Bailey College of Science and Mathematics up to 4 units Select any 3000-5000 level CPE, CSC, or EE courses\"; \"Select any ASTR, BIO, BOT, CHEM, GEOL, MATH, MCRO, MSCI, PHYS, or STAT course 1\""
    ],
    "tables": [
     {
@@ -2010,6 +2070,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     },
     {
@@ -2019,58 +2080,47 @@
       28,
       28
      ],
-     "parsed_units": 11,
-     "parsed_units_max": 11,
-     "units_ok": false,
+     "parsed_units": 28,
+     "parsed_units_max": 28,
+     "units_ok": true,
      "courses": 11,
      "missing": [],
-     "lost_amounts": [
+     "lost_amounts": [],
+     "free_text": [
       {
-       "text": "Select from the following: 2",
+       "text": "Select from the following: 2 Select any 2000-5000 level course offered by the College of Engineering or Bailey College of Science and Mathematics up to 4 units Select any 3000-5000 level CPE, CSC, or EE courses",
        "units": [
         14,
         14
        ],
        "under": "Technical Electives",
-       "line": "data/raw/programs/bs-cpe.html:594"
-      }
-     ],
-     "free_text": [
-      {
-       "text": "Select any 2000-5000 level course offered by the College of Engineering or Bailey College of Science and Mathematics up to 4 units",
-       "units": null,
-       "under": "Required Courses",
-       "line": "data/raw/programs/bs-cpe.html:594"
+       "line": "data/raw/programs/bs-cpe.html:594",
+       "read": true
       },
       {
-       "text": "Select any 3000-5000 level CPE, CSC, or EE courses",
-       "units": null,
-       "under": "Required Courses",
-       "line": "data/raw/programs/bs-cpe.html:594"
+       "text": "Select any ASTR, BIO, BOT, CHEM, GEOL, MATH, MCRO, MSCI, PHYS, or STAT course 1",
+       "units": [
+        3,
+        3
+       ],
+       "under": "Math/Science Support Elective",
+       "line": "data/raw/programs/bs-cpe.html:594",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
-       "kind": "lost_amount",
+       "kind": "free_text",
        "line": "data/raw/programs/bs-cpe.html:594",
-       "text": "14 units of Technical Electives not read (catalog line “Select from the following: 2”)"
+       "text": "“Select from the following: 2 Select any 2000-5000 level course offered by the College of Engineering or Bailey College of Science and Mathematics up to 4 units Select any 3000-5000 level CPE, CSC, or EE courses” (14 units) in Technical Electives is free text, not read as courses"
       },
       {
        "kind": "free_text",
        "line": "data/raw/programs/bs-cpe.html:594",
-       "text": "“Select any 2000-5000 level course offered by the College of Engineering or Bailey College of Science and Mathematics up to 4 units” in Required Courses is free text, not read as courses"
-      },
-      {
-       "kind": "free_text",
-       "line": "data/raw/programs/bs-cpe.html:594",
-       "text": "“Select any 3000-5000 level CPE, CSC, or EE courses” in Required Courses is free text, not read as courses"
-      },
-      {
-       "kind": "units_short",
-       "line": "data/raw/programs/bs-cpe.html:594",
-       "text": "3 of the 28 units in the General Curriculum are in no requirement read"
+       "text": "“Select any ASTR, BIO, BOT, CHEM, GEOL, MATH, MCRO, MSCI, PHYS, or STAT course 1” (3 units) in Math/Science Support Elective is free text, not read as courses"
       }
      ]
     }
@@ -2097,6 +2147,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -2121,6 +2172,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -2129,7 +2181,7 @@
      "name": "Computer Systems",
      "status": "needs work",
      "reasons": [
-      "Computer Systems: 26 of 29 units read"
+      "Computer Systems: 1 free-text row(s) not read as options: \"Select any BIO, BOT, MCRO, MSCI, CHEM, MATH, ASTR, GEOL, PHYS, or STAT course\""
      ],
      "table": {
       "table": "Computer Systems",
@@ -2138,20 +2190,32 @@
        29,
        30
       ],
-      "parsed_units": 26,
-      "parsed_units_max": 28,
-      "units_ok": false,
+      "parsed_units": 29,
+      "parsed_units_max": 31,
+      "units_ok": true,
       "courses": 17,
       "missing": [],
       "lost_amounts": [],
-      "free_text": [],
+      "free_text": [
+       {
+        "text": "Select any BIO, BOT, MCRO, MSCI, CHEM, MATH, ASTR, GEOL, PHYS, or STAT course",
+        "units": [
+         3,
+         3
+        ],
+        "under": "Math/Science Elective",
+        "line": "data/raw/programs/bs-cpe.html:603",
+        "read": true
+       }
+      ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
-        "kind": "units_short",
+        "kind": "free_text",
         "line": "data/raw/programs/bs-cpe.html:603",
-        "text": "3 of the 29 units in “Computer Systems” are in no requirement read"
+        "text": "“Select any BIO, BOT, MCRO, MSCI, CHEM, MATH, ASTR, GEOL, PHYS, or STAT course” (3 units) in Math/Science Elective is free text, not read as courses"
        }
       ]
      }
@@ -2177,6 +2241,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -2210,6 +2275,7 @@
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "free_text",
@@ -2240,6 +2306,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -2277,6 +2344,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     },
     {
@@ -2295,6 +2363,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "unit_ranges",
@@ -2328,6 +2397,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "unit_ranges",
@@ -2360,6 +2430,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "unit_ranges",
@@ -2392,6 +2463,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "unit_ranges",
@@ -2424,6 +2496,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "unit_ranges",
@@ -2456,6 +2529,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "unit_ranges",
@@ -2497,6 +2571,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -2515,8 +2590,7 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 102 of 120 units read",
-    "main table: 1 amount(s) lost: \"Select from the following: 2\" (18)"
+    "main table: 1 free-text row(s) not read as options: \"Select any ASCI or DSCI courses\""
    ],
    "tables": [
     {
@@ -2526,30 +2600,33 @@
       120,
       120
      ],
-     "parsed_units": 102,
-     "parsed_units_max": 102,
-     "units_ok": false,
+     "parsed_units": 120,
+     "parsed_units_max": 120,
+     "units_ok": true,
      "courses": 54,
      "missing": [],
-     "lost_amounts": [
+     "lost_amounts": [],
+     "free_text": [
       {
-       "text": "Select from the following: 2",
-       "units": [
+       "text": "Select any ASCI or DSCI courses",
+       "units": null,
+       "of": [
         18,
         18
        ],
        "under": "Approved Electives",
-       "line": "data/raw/programs-all/dairy-science-bs.html:575"
+       "line": "data/raw/programs-all/dairy-science-bs.html:575",
+       "read": true
       }
      ],
-     "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
-       "kind": "lost_amount",
+       "kind": "free_text",
        "line": "data/raw/programs-all/dairy-science-bs.html:575",
-       "text": "18 units of Approved Electives not read (catalog line “Select from the following: 2”)"
+       "text": "“Select any ASCI or DSCI courses” (part of 18 units) in Approved Electives is free text, not read as courses"
       }
      ]
     }
@@ -2588,6 +2665,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "unit_ranges",
@@ -2621,6 +2699,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "unit_ranges",
@@ -2651,6 +2730,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -2675,6 +2755,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -2720,6 +2801,7 @@
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -2756,6 +2838,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -2780,6 +2863,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -2804,6 +2888,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -2828,6 +2913,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -2836,8 +2922,7 @@
      "name": "Financial Management",
      "status": "needs work",
      "reasons": [
-      "Financial Management: 13 of 22 units read",
-      "Financial Management: 1 free-text row(s) not read as options: \"Select one track from the following: 2\""
+      "Financial Management: rule over 3 lists (\"Select one track from the following: 2\") not checked"
      ],
      "table": {
       "table": "Financial Management",
@@ -2846,30 +2931,31 @@
        22,
        22
       ],
-      "parsed_units": 13,
-      "parsed_units_max": 13,
-      "units_ok": false,
+      "parsed_units": 22,
+      "parsed_units_max": 24,
+      "units_ok": true,
       "courses": 17,
       "missing": [],
       "lost_amounts": [],
-      "free_text": [
+      "free_text": [],
+      "skipped_rows": [],
+      "no_options": [],
+      "tracks": [
        {
         "text": "Select one track from the following: 2",
         "units": [
          9,
          11
         ],
-        "under": "Required Courses 1",
-        "line": "data/raw/programs-all/economics-bs.html:637"
+        "line": "data/raw/programs-all/economics-bs.html:637",
+        "groups": 3
        }
       ],
-      "skipped_rows": [],
-      "no_options": [],
       "checks": [
        {
-        "kind": "free_text",
+        "kind": "tracks",
         "line": "data/raw/programs-all/economics-bs.html:637",
-        "text": "“Select one track from the following: 2” (9-11 units) in Required Courses 1 is free text, not read as courses"
+        "text": "“Select one track from the following: 2” (9-11 units) in “Financial Management” sets a rule on which of its 3 lists to take from; the plan does not check that rule"
        }
       ]
      }
@@ -2895,6 +2981,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -2919,6 +3006,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -2943,6 +3031,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -2967,6 +3056,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -2983,11 +3073,8 @@
    "url": "https://catalog.calpoly.edu/engineering/electrical/electrical-engineering-bs/",
    "page": "data/raw/programs/bs-ee.html",
    "offered_at": "San Luis Obispo Campus",
-   "status": "needs work",
-   "reasons": [
-    "general curriculum: 0 of 15 units read",
-    "general curriculum: 1 free-text row(s) not read as options: \"Select from the following:\""
-   ],
+   "status": "pass",
+   "reasons": [],
    "tables": [
     {
      "table": "main table",
@@ -3005,6 +3092,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     },
     {
@@ -3014,43 +3102,25 @@
       15,
       15
      ],
-     "parsed_units": 0,
-     "parsed_units_max": 0,
-     "units_ok": false,
+     "parsed_units": 15,
+     "parsed_units_max": 15,
+     "units_ok": true,
      "courses": 75,
      "missing": [],
      "lost_amounts": [],
-     "free_text": [
-      {
-       "text": "Select from the following:",
-       "units": [
-        15,
-        15
-       ],
-       "under": "Approved Electrical Engineering Electives",
-       "line": "data/raw/programs/bs-ee.html:580"
-      }
-     ],
+     "free_text": [],
      "skipped_rows": [],
      "no_options": [],
-     "checks": [
-      {
-       "kind": "free_text",
-       "line": "data/raw/programs/bs-ee.html:580",
-       "text": "“Select from the following:” (15 units) in Approved Electrical Engineering Electives is free text, not read as courses"
-      }
-     ]
+     "tracks": [],
+     "checks": []
     }
    ],
    "concentrations": [
     {
      "key": "electronics-controls-and-communications",
      "name": "Electronics, Controls, and Communications",
-     "status": "needs work",
-     "reasons": [
-      "Electronics, Controls, and Communications: 0 of 15 units read",
-      "Electronics, Controls, and Communications: 1 free-text row(s) not read as options: \"Select from the following: 1\""
-     ],
+     "status": "pass",
+     "reasons": [],
      "table": {
       "table": "Electronics, Controls, and Communications",
       "line": "data/raw/programs/bs-ee.html:583",
@@ -3058,42 +3128,24 @@
        15,
        15
       ],
-      "parsed_units": 0,
-      "parsed_units_max": 0,
-      "units_ok": false,
+      "parsed_units": 15,
+      "parsed_units_max": 15,
+      "units_ok": true,
       "courses": 42,
       "missing": [],
       "lost_amounts": [],
-      "free_text": [
-       {
-        "text": "Select from the following: 1",
-        "units": [
-         15,
-         15
-        ],
-        "under": "Approved Electrical Engineering Electives",
-        "line": "data/raw/programs/bs-ee.html:583"
-       }
-      ],
+      "free_text": [],
       "skipped_rows": [],
       "no_options": [],
-      "checks": [
-       {
-        "kind": "free_text",
-        "line": "data/raw/programs/bs-ee.html:583",
-        "text": "“Select from the following: 1” (15 units) in Approved Electrical Engineering Electives is free text, not read as courses"
-       }
-      ]
+      "tracks": [],
+      "checks": []
      }
     },
     {
      "key": "power",
      "name": "Power",
-     "status": "needs work",
-     "reasons": [
-      "Power: 3 of 15 units read",
-      "Power: 1 free-text row(s) not read as options: \"Select from the following:\""
-     ],
+     "status": "pass",
+     "reasons": [],
      "table": {
       "table": "Power",
       "line": "data/raw/programs/bs-ee.html:586",
@@ -3101,32 +3153,17 @@
        15,
        15
       ],
-      "parsed_units": 3,
-      "parsed_units_max": 3,
-      "units_ok": false,
+      "parsed_units": 15,
+      "parsed_units_max": 15,
+      "units_ok": true,
       "courses": 27,
       "missing": [],
       "lost_amounts": [],
-      "free_text": [
-       {
-        "text": "Select from the following:",
-        "units": [
-         12,
-         12
-        ],
-        "under": "Approved Electrical Engineering Electives",
-        "line": "data/raw/programs/bs-ee.html:586"
-       }
-      ],
+      "free_text": [],
       "skipped_rows": [],
       "no_options": [],
-      "checks": [
-       {
-        "kind": "free_text",
-        "line": "data/raw/programs/bs-ee.html:586",
-        "text": "“Select from the following:” (12 units) in Approved Electrical Engineering Electives is free text, not read as courses"
-       }
-      ]
+      "tracks": [],
+      "checks": []
      }
     }
    ],
@@ -3144,7 +3181,7 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 116 of 120 units read",
+    "main table: 119 of 120 units read",
     "main table: 1 free-text row(s) not read as options: \"Select any GE 3B course in ENGL 1\""
    ],
    "tables": [
@@ -3155,8 +3192,8 @@
       120,
       120
      ],
-     "parsed_units": 116,
-     "parsed_units_max": 118,
+     "parsed_units": 119,
+     "parsed_units_max": 121,
      "units_ok": false,
      "courses": 83,
      "missing": [],
@@ -3169,11 +3206,13 @@
         3
        ],
        "under": "Literature Elective",
-       "line": "data/raw/programs-all/english-ba.html:575"
+       "line": "data/raw/programs-all/english-ba.html:575",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -3223,6 +3262,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "unit_ranges",
@@ -3235,8 +3275,8 @@
      "table": "Approved Electives",
      "line": "data/raw/programs-all/environmental-earth-soil-sciences-bs.html:578",
      "total": null,
-     "parsed_units": 0,
-     "parsed_units_max": 0,
+     "parsed_units": 20,
+     "parsed_units_max": 22,
      "units_ok": true,
      "courses": 71,
      "missing": [],
@@ -3249,11 +3289,13 @@
         22
        ],
        "under": "Approved Electives",
-       "line": "data/raw/programs-all/environmental-earth-soil-sciences-bs.html:578"
+       "line": "data/raw/programs-all/environmental-earth-soil-sciences-bs.html:578",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -3285,6 +3327,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -3303,8 +3346,7 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 119 of 132 units read",
-    "main table: 1 free-text row(s) not read as options: \"Select from the following:\""
+    "main table: 1 free-text row(s) not read as options: \"A minimum of 6 units of any 3000, 4000, or 5000 level ENVE class not taken to satisfy other curriculum requirements, with the following exceptions: ENVE 5500, ENVE 5591 & ENVE 5592, ENVE 5597, ENVE 5599, or classes that satisfy a General Education requirement. 2\""
    ],
    "tables": [
     {
@@ -3314,30 +3356,33 @@
       132,
       132
      ],
-     "parsed_units": 119,
-     "parsed_units_max": 119,
-     "units_ok": false,
+     "parsed_units": 132,
+     "parsed_units_max": 132,
+     "units_ok": true,
      "courses": 44,
      "missing": [],
      "lost_amounts": [],
      "free_text": [
       {
-       "text": "Select from the following:",
-       "units": [
+       "text": "A minimum of 6 units of any 3000, 4000, or 5000 level ENVE class not taken to satisfy other curriculum requirements, with the following exceptions: ENVE 5500, ENVE 5591 & ENVE 5592, ENVE 5597, ENVE 5599, or classes that satisfy a General Education requirement. 2",
+       "units": null,
+       "of": [
         13,
         13
        ],
        "under": "Technical Electives",
-       "line": "data/raw/programs-all/environmental-engineering-bs.html:575"
+       "line": "data/raw/programs-all/environmental-engineering-bs.html:575",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
        "line": "data/raw/programs-all/environmental-engineering-bs.html:575",
-       "text": "“Select from the following:” (13 units) in Technical Electives is free text, not read as courses"
+       "text": "“A minimum of 6 units of any 3000, 4000, or 5000 level ENVE class not taken to satisfy other curriculum requirements, with the following exceptions: ENVE 5500, ENVE 5591 & ENVE 5592, ENVE 5597, ENVE 5599, or classes that satisfy a General Education requirement. 2” (part of 13 units) in Technical Electives is free text, not read as courses"
       }
      ]
     }
@@ -3376,6 +3421,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "unit_ranges",
@@ -3407,6 +3453,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -3431,6 +3478,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -3455,6 +3503,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -3479,6 +3528,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -3503,6 +3553,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -3527,6 +3578,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -3551,6 +3603,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -3588,6 +3641,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "unit_ranges",
@@ -3619,17 +3673,15 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
     {
      "key": "sport-and-recreation-management",
      "name": "Sport and Recreation Management",
-     "status": "needs work",
-     "reasons": [
-      "Sport and Recreation Management: 9 of 18 units read",
-      "Sport and Recreation Management: 1 free-text row(s) not read as options: \"Select from the following:\""
-     ],
+     "status": "pass",
+     "reasons": [],
      "table": {
       "table": "Sport and Recreation Management",
       "line": "data/raw/programs-all/experience-and-event-management-bs.html:589",
@@ -3637,42 +3689,24 @@
        18,
        18
       ],
-      "parsed_units": 9,
-      "parsed_units_max": 9,
-      "units_ok": false,
+      "parsed_units": 18,
+      "parsed_units_max": 18,
+      "units_ok": true,
       "courses": 46,
       "missing": [],
       "lost_amounts": [],
-      "free_text": [
-       {
-        "text": "Select from the following:",
-        "units": [
-         9,
-         9
-        ],
-        "under": "Approved Electives",
-        "line": "data/raw/programs-all/experience-and-event-management-bs.html:589"
-       }
-      ],
+      "free_text": [],
       "skipped_rows": [],
       "no_options": [],
-      "checks": [
-       {
-        "kind": "free_text",
-        "line": "data/raw/programs-all/experience-and-event-management-bs.html:589",
-        "text": "“Select from the following:” (9 units) in Approved Electives is free text, not read as courses"
-       }
-      ]
+      "tracks": [],
+      "checks": []
      }
     },
     {
      "key": "tourism-hospitality-and-destination-management",
      "name": "Tourism, Hospitality, and Destination Management",
-     "status": "needs work",
-     "reasons": [
-      "Tourism, Hospitality, and Destination Management: 12 of 18 units read",
-      "Tourism, Hospitality, and Destination Management: 1 free-text row(s) not read as options: \"Select from the following:\""
-     ],
+     "status": "pass",
+     "reasons": [],
      "table": {
       "table": "Tourism, Hospitality, and Destination Management",
       "line": "data/raw/programs-all/experience-and-event-management-bs.html:592",
@@ -3680,32 +3714,17 @@
        18,
        18
       ],
-      "parsed_units": 12,
-      "parsed_units_max": 12,
-      "units_ok": false,
+      "parsed_units": 18,
+      "parsed_units_max": 18,
+      "units_ok": true,
       "courses": 46,
       "missing": [],
       "lost_amounts": [],
-      "free_text": [
-       {
-        "text": "Select from the following:",
-        "units": [
-         6,
-         6
-        ],
-        "under": "Approved Electives",
-        "line": "data/raw/programs-all/experience-and-event-management-bs.html:592"
-       }
-      ],
+      "free_text": [],
       "skipped_rows": [],
       "no_options": [],
-      "checks": [
-       {
-        "kind": "free_text",
-        "line": "data/raw/programs-all/experience-and-event-management-bs.html:592",
-        "text": "“Select from the following:” (6 units) in Approved Electives is free text, not read as courses"
-       }
-      ]
+      "tracks": [],
+      "checks": []
      }
     }
    ],
@@ -3740,6 +3759,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -3765,6 +3785,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -3789,6 +3810,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -3813,6 +3835,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -3848,6 +3871,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -3873,6 +3897,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -3897,6 +3922,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -3921,6 +3947,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -3956,6 +3983,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -3991,6 +4019,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -4016,6 +4045,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -4040,6 +4070,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -4064,6 +4095,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -4088,6 +4120,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -4112,6 +4145,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -4130,7 +4164,6 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 103 of 120 units read",
     "main table: 3 free-text row(s) not read as options: \"Select any 2000 level HIST courses\"; \"Select any 3000-4000 level HIST courses 2, 3\"; \"Select any GE Upper-Division 4 course not in HIST 1\""
    ],
    "tables": [
@@ -4141,9 +4174,9 @@
       120,
       120
      ],
-     "parsed_units": 103,
-     "parsed_units_max": 103,
-     "units_ok": false,
+     "parsed_units": 120,
+     "parsed_units_max": 120,
+     "units_ok": true,
      "courses": 38,
      "missing": [],
      "lost_amounts": [],
@@ -4155,7 +4188,8 @@
         6
        ],
        "under": "History Electives",
-       "line": "data/raw/programs-all/history-ba.html:575"
+       "line": "data/raw/programs-all/history-ba.html:575",
+       "read": true
       },
       {
        "text": "Select any 3000-4000 level HIST courses 2, 3",
@@ -4164,7 +4198,8 @@
         8
        ],
        "under": "Major Courses",
-       "line": "data/raw/programs-all/history-ba.html:575"
+       "line": "data/raw/programs-all/history-ba.html:575",
+       "read": true
       },
       {
        "text": "Select any GE Upper-Division 4 course not in HIST 1",
@@ -4173,11 +4208,13 @@
         3
        ],
        "under": "Support Courses",
-       "line": "data/raw/programs-all/history-ba.html:575"
+       "line": "data/raw/programs-all/history-ba.html:575",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -4229,6 +4266,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -4266,6 +4304,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "unit_ranges",
@@ -4279,11 +4318,8 @@
     {
      "key": "industrial-technology",
      "name": "Industrial Technology",
-     "status": "needs work",
-     "reasons": [
-      "Industrial Technology: 24 of 30 units read",
-      "Industrial Technology: 1 free-text row(s) not read as options: \"Select from the following: 1\""
-     ],
+     "status": "pass",
+     "reasons": [],
      "table": {
       "table": "Industrial Technology",
       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:592",
@@ -4291,42 +4327,24 @@
        30,
        30
       ],
-      "parsed_units": 24,
-      "parsed_units_max": 24,
-      "units_ok": false,
+      "parsed_units": 30,
+      "parsed_units_max": 32,
+      "units_ok": true,
       "courses": 37,
       "missing": [],
       "lost_amounts": [],
-      "free_text": [
-       {
-        "text": "Select from the following: 1",
-        "units": [
-         6,
-         8
-        ],
-        "under": "Approved Electives",
-        "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:592"
-       }
-      ],
+      "free_text": [],
       "skipped_rows": [],
       "no_options": [],
-      "checks": [
-       {
-        "kind": "free_text",
-        "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:592",
-        "text": "“Select from the following: 1” (6-8 units) in Approved Electives is free text, not read as courses"
-       }
-      ]
+      "tracks": [],
+      "checks": []
      }
     },
     {
      "key": "packaging",
      "name": "Packaging",
-     "status": "needs work",
-     "reasons": [
-      "Packaging: 21 of 30 units read",
-      "Packaging: 1 free-text row(s) not read as options: \"Select from the following: 1\""
-     ],
+     "status": "pass",
+     "reasons": [],
      "table": {
       "table": "Packaging",
       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:595",
@@ -4334,32 +4352,17 @@
        30,
        30
       ],
-      "parsed_units": 21,
-      "parsed_units_max": 21,
-      "units_ok": false,
+      "parsed_units": 30,
+      "parsed_units_max": 32,
+      "units_ok": true,
       "courses": 36,
       "missing": [],
       "lost_amounts": [],
-      "free_text": [
-       {
-        "text": "Select from the following: 1",
-        "units": [
-         9,
-         11
-        ],
-        "under": "Approved Electives",
-        "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:595"
-       }
-      ],
+      "free_text": [],
       "skipped_rows": [],
       "no_options": [],
-      "checks": [
-       {
-        "kind": "free_text",
-        "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:595",
-        "text": "“Select from the following: 1” (9-11 units) in Approved Electives is free text, not read as courses"
-       }
-      ]
+      "tracks": [],
+      "checks": []
      }
     }
    ],
@@ -4396,6 +4399,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "unit_ranges",
@@ -4427,6 +4431,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -4466,6 +4471,7 @@
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "free_text",
@@ -4510,6 +4516,7 @@
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "free_text",
@@ -4549,6 +4556,7 @@
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "free_text",
@@ -4588,6 +4596,7 @@
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "free_text",
@@ -4612,7 +4621,6 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 111 of 120 units read",
     "main table: 1 free-text row(s) not read as options: \"Select any JOUR courses 2\""
    ],
    "tables": [
@@ -4623,9 +4631,9 @@
       120,
       120
      ],
-     "parsed_units": 111,
-     "parsed_units_max": 111,
-     "units_ok": false,
+     "parsed_units": 120,
+     "parsed_units_max": 120,
+     "units_ok": true,
      "courses": 16,
      "missing": [],
      "lost_amounts": [],
@@ -4637,11 +4645,13 @@
         9
        ],
        "under": "Journalism Electives",
-       "line": "data/raw/programs-all/journalism-bs.html:584"
+       "line": "data/raw/programs-all/journalism-bs.html:584",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -4673,17 +4683,15 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
     {
      "key": "news",
      "name": "News",
-     "status": "needs work",
-     "reasons": [
-      "News: 6 of 15 units read",
-      "News: 1 free-text row(s) not read as options: \"Select from the following:\""
-     ],
+     "status": "pass",
+     "reasons": [],
      "table": {
       "table": "News",
       "line": "data/raw/programs-all/journalism-bs.html:591",
@@ -4691,32 +4699,17 @@
        15,
        15
       ],
-      "parsed_units": 6,
-      "parsed_units_max": 6,
-      "units_ok": false,
+      "parsed_units": 15,
+      "parsed_units_max": 15,
+      "units_ok": true,
       "courses": 11,
       "missing": [],
       "lost_amounts": [],
-      "free_text": [
-       {
-        "text": "Select from the following:",
-        "units": [
-         9,
-         9
-        ],
-        "under": "Required Courses",
-        "line": "data/raw/programs-all/journalism-bs.html:591"
-       }
-      ],
+      "free_text": [],
       "skipped_rows": [],
       "no_options": [],
-      "checks": [
-       {
-        "kind": "free_text",
-        "line": "data/raw/programs-all/journalism-bs.html:591",
-        "text": "“Select from the following:” (9 units) in Required Courses is free text, not read as courses"
-       }
-      ]
+      "tracks": [],
+      "checks": []
      }
     },
     {
@@ -4740,6 +4733,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -4764,6 +4758,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -4801,6 +4796,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "unit_ranges",
@@ -4832,6 +4828,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -4856,6 +4853,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -4880,6 +4878,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -4896,11 +4895,8 @@
    "url": "https://catalog.calpoly.edu/architecture-environmental-design/landscape-architecture/landscape-architecture-bla/",
    "page": "data/raw/programs-all/landscape-architecture-bla.html",
    "offered_at": "San Luis Obispo Campus",
-   "status": "needs work",
-   "reasons": [
-    "main table: 137 of 146 units read",
-    "main table: 1 free-text row(s) not read as options: \"Select from the following:\""
-   ],
+   "status": "pass",
+   "reasons": [],
    "tables": [
     {
      "table": "main table",
@@ -4909,32 +4905,17 @@
       146,
       148
      ],
-     "parsed_units": 137,
-     "parsed_units_max": 139,
-     "units_ok": false,
+     "parsed_units": 146,
+     "parsed_units_max": 148,
+     "units_ok": true,
      "courses": 87,
      "missing": [],
      "lost_amounts": [],
-     "free_text": [
-      {
-       "text": "Select from the following:",
-       "units": [
-        9,
-        9
-       ],
-       "under": "CAED Designated Electives",
-       "line": "data/raw/programs-all/landscape-architecture-bla.html:575"
-      }
-     ],
+     "free_text": [],
      "skipped_rows": [],
      "no_options": [],
-     "checks": [
-      {
-       "kind": "free_text",
-       "line": "data/raw/programs-all/landscape-architecture-bla.html:575",
-       "text": "“Select from the following:” (9 units) in CAED Designated Electives is free text, not read as courses"
-      }
-     ]
+     "tracks": [],
+     "checks": []
     }
    ],
    "concentrations": [],
@@ -4969,6 +4950,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -4994,6 +4976,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -5020,6 +5003,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "unit_ranges",
@@ -5050,6 +5034,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -5074,6 +5059,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -5082,8 +5068,7 @@
      "name": "Liberal Arts Focused Course of Study",
      "status": "needs work",
      "reasons": [
-      "Liberal Arts Focused Course of Study: 0 of 16 units read",
-      "Liberal Arts Focused Course of Study: 1 free-text row(s) not read as options: \"Select from the following: 1,2,3,4\""
+      "Liberal Arts Focused Course of Study: 1 free-text row(s) not read as options: \"Select from the following: 1,2,3,4 Art History Asian Studies Child Development English Ethics, Public Policy, Science and Technology Ethnic Studies Gender, Race, Culture, Science and Technology Gerontology History Law and Society Linguistics Photography and Video Psychology Religious Studies Science Communication Social and Environmental Justice Studio Art Theatre\""
      ],
      "table": {
       "table": "Liberal Arts Focused Course of Study",
@@ -5092,30 +5077,32 @@
        16,
        16
       ],
-      "parsed_units": 0,
-      "parsed_units_max": 0,
-      "units_ok": false,
+      "parsed_units": 16,
+      "parsed_units_max": 16,
+      "units_ok": true,
       "courses": 0,
       "missing": [],
       "lost_amounts": [],
       "free_text": [
        {
-        "text": "Select from the following: 1,2,3,4",
+        "text": "Select from the following: 1,2,3,4 Art History Asian Studies Child Development English Ethics, Public Policy, Science and Technology Ethnic Studies Gender, Race, Culture, Science and Technology Gerontology History Law and Society Linguistics Photography and Video Psychology Religious Studies Science Communication Social and Environmental Justice Studio Art Theatre",
         "units": [
          16,
          16
         ],
         "under": "College of Liberal Arts Minor Coursework",
-        "line": "data/raw/programs-all/liberal-arts-engineering-studies-bs.html:610"
+        "line": "data/raw/programs-all/liberal-arts-engineering-studies-bs.html:610",
+        "read": true
        }
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "free_text",
         "line": "data/raw/programs-all/liberal-arts-engineering-studies-bs.html:610",
-        "text": "“Select from the following: 1,2,3,4” (16 units) in College of Liberal Arts Minor Coursework is free text, not read as courses"
+        "text": "“Select from the following: 1,2,3,4 Art History Asian Studies Child Development English Ethics, Public Policy, Science and Technology Ethnic Studies Gender, Race, Culture, Science and Technology Gerontology History Law and Society Linguistics Photography and Video Psychology Religious Studies Science Communication Social and Environmental Justice Studio Art Theatre” (16 units) in College of Liberal Arts Minor Coursework is free text, not read as courses"
        }
       ]
      }
@@ -5141,6 +5128,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -5165,6 +5153,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -5202,6 +5191,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "unit_ranges",
@@ -5233,6 +5223,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -5241,7 +5232,6 @@
      "name": "Human Development",
      "status": "needs work",
      "reasons": [
-      "Human Development: 10 of 12 units read",
       "Human Development: 1 free-text row(s) not read as options: \"Select any CD course\""
      ],
      "table": {
@@ -5251,9 +5241,9 @@
        12,
        12
       ],
-      "parsed_units": 10,
-      "parsed_units_max": 12,
-      "units_ok": false,
+      "parsed_units": 12,
+      "parsed_units_max": 14,
+      "units_ok": true,
       "courses": 19,
       "missing": [],
       "lost_amounts": [],
@@ -5265,11 +5255,13 @@
          2
         ],
         "under": "Child Development",
-        "line": "data/raw/programs-all/liberal-studies-bs.html:599"
+        "line": "data/raw/programs-all/liberal-studies-bs.html:599",
+        "read": true
        }
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "free_text",
@@ -5300,17 +5292,15 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
     {
      "key": "english",
      "name": "English",
-     "status": "needs work",
-     "reasons": [
-      "English: 11 of 14 units read",
-      "English: 1 free-text row(s) not read as options: \"Select from the following:\""
-     ],
+     "status": "pass",
+     "reasons": [],
      "table": {
       "table": "English",
       "line": "data/raw/programs-all/liberal-studies-bs.html:605",
@@ -5318,32 +5308,17 @@
        14,
        14
       ],
-      "parsed_units": 11,
-      "parsed_units_max": 11,
-      "units_ok": false,
+      "parsed_units": 14,
+      "parsed_units_max": 14,
+      "units_ok": true,
       "courses": 20,
       "missing": [],
       "lost_amounts": [],
-      "free_text": [
-       {
-        "text": "Select from the following:",
-        "units": [
-         3,
-         3
-        ],
-        "under": "Approved Electives",
-        "line": "data/raw/programs-all/liberal-studies-bs.html:605"
-       }
-      ],
+      "free_text": [],
       "skipped_rows": [],
       "no_options": [],
-      "checks": [
-       {
-        "kind": "free_text",
-        "line": "data/raw/programs-all/liberal-studies-bs.html:605",
-        "text": "“Select from the following:” (3 units) in Approved Electives is free text, not read as courses"
-       }
-      ]
+      "tracks": [],
+      "checks": []
      }
     },
     {
@@ -5351,8 +5326,7 @@
      "name": "Science",
      "status": "needs work",
      "reasons": [
-      "Science: 4 of 12 units read",
-      "Science: 1 free-text row(s) not read as options: \"Select from the following: 1, 2\""
+      "Science: 11 of 12 units read"
      ],
      "table": {
       "table": "Science",
@@ -5361,35 +5335,21 @@
        12,
        12
       ],
-      "parsed_units": 4,
-      "parsed_units_max": 6,
+      "parsed_units": 11,
+      "parsed_units_max": 14,
       "units_ok": false,
       "courses": 39,
       "missing": [],
       "lost_amounts": [],
-      "free_text": [
-       {
-        "text": "Select from the following: 1, 2",
-        "units": [
-         7,
-         8
-        ],
-        "under": "Required Courses",
-        "line": "data/raw/programs-all/liberal-studies-bs.html:608"
-       }
-      ],
+      "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
-       {
-        "kind": "free_text",
-        "line": "data/raw/programs-all/liberal-studies-bs.html:608",
-        "text": "“Select from the following: 1, 2” (7-8 units) in Required Courses is free text, not read as courses"
-       },
        {
         "kind": "unit_ranges",
         "line": "data/raw/programs-all/liberal-studies-bs.html:608",
-        "text": "Units in “Science” are given as ranges that add up to 11-13; the catalog total is 12 (the plan counts the low end of each range)"
+        "text": "Units in “Science” are given as ranges that add up to 11-14; the catalog total is 12 (the plan counts the low end of each range)"
        }
       ]
      }
@@ -5415,6 +5375,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -5439,6 +5400,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -5474,6 +5436,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -5511,6 +5474,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "unit_ranges",
@@ -5552,6 +5516,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -5570,8 +5535,9 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 93 of 120 units read",
-    "main table: 4 free-text row(s) not read as options: \"Select one of the following Tracks: 2, 3, 4, 5\"; \"Select 7 courses from List A\"; \"Select 4 courses from List A and 3 courses from List B\""
+    "main table: 114 of 120 units read",
+    "main table: 3 free-text row(s) not read as options: \"Select 7 courses from List A\"; \"Select 4 courses from List A and 3 courses from List B\"; \"Select 3 courses from List A and 4 courses from List C\"",
+    "main table: rule over 3 lists (\"Select one of the following Tracks: 2, 3, 4, 5\") not checked"
    ],
    "tables": [
     {
@@ -5581,68 +5547,85 @@
       120,
       120
      ],
-     "parsed_units": 93,
-     "parsed_units_max": 103,
+     "parsed_units": 114,
+     "parsed_units_max": 126,
      "units_ok": false,
      "courses": 69,
      "missing": [],
      "lost_amounts": [],
      "free_text": [
       {
+       "text": "Select 7 courses from List A",
+       "units": null,
+       "of": [
+        21,
+        23
+       ],
+       "under": "Required Courses",
+       "line": "data/raw/programs/bs-math.html:569",
+       "read": true
+      },
+      {
+       "text": "Select 4 courses from List A and 3 courses from List B",
+       "units": null,
+       "of": [
+        21,
+        23
+       ],
+       "under": "Required Courses",
+       "line": "data/raw/programs/bs-math.html:569",
+       "read": true
+      },
+      {
+       "text": "Select 3 courses from List A and 4 courses from List C",
+       "units": null,
+       "of": [
+        21,
+        23
+       ],
+       "under": "Required Courses",
+       "line": "data/raw/programs/bs-math.html:569",
+       "read": true
+      }
+     ],
+     "skipped_rows": [],
+     "no_options": [],
+     "tracks": [
+      {
        "text": "Select one of the following Tracks: 2, 3, 4, 5",
        "units": [
         21,
         23
        ],
-       "under": "Required Courses",
-       "line": "data/raw/programs/bs-math.html:569"
-      },
-      {
-       "text": "Select 7 courses from List A",
-       "units": null,
-       "under": "General Mathematics Track",
-       "line": "data/raw/programs/bs-math.html:569"
-      },
-      {
-       "text": "Select 4 courses from List A and 3 courses from List B",
-       "units": null,
-       "under": "Applied Mathematics Track",
-       "line": "data/raw/programs/bs-math.html:569"
-      },
-      {
-       "text": "Select 3 courses from List A and 4 courses from List C",
-       "units": null,
-       "under": "Teaching Mathematics Track",
-       "line": "data/raw/programs/bs-math.html:569"
+       "line": "data/raw/programs/bs-math.html:569",
+       "groups": 3
       }
      ],
-     "skipped_rows": [],
-     "no_options": [],
      "checks": [
       {
        "kind": "free_text",
        "line": "data/raw/programs/bs-math.html:569",
-       "text": "“Select one of the following Tracks: 2, 3, 4, 5” (21-23 units) in Required Courses is free text, not read as courses"
+       "text": "“Select 7 courses from List A” (part of 21-23 units) in Required Courses is free text, not read as courses"
       },
       {
        "kind": "free_text",
        "line": "data/raw/programs/bs-math.html:569",
-       "text": "“Select 7 courses from List A” in General Mathematics Track is free text, not read as courses"
+       "text": "“Select 4 courses from List A and 3 courses from List B” (part of 21-23 units) in Required Courses is free text, not read as courses"
       },
       {
        "kind": "free_text",
        "line": "data/raw/programs/bs-math.html:569",
-       "text": "“Select 4 courses from List A and 3 courses from List B” in Applied Mathematics Track is free text, not read as courses"
-      },
-      {
-       "kind": "free_text",
-       "line": "data/raw/programs/bs-math.html:569",
-       "text": "“Select 3 courses from List A and 4 courses from List C” in Teaching Mathematics Track is free text, not read as courses"
+       "text": "“Select 3 courses from List A and 4 courses from List C” (part of 21-23 units) in Required Courses is free text, not read as courses"
       },
       {
        "kind": "unit_ranges",
        "line": "data/raw/programs/bs-math.html:569",
-       "text": "Units in the degree requirements are given as ranges that add up to 114-124; the catalog total is 120 (the plan counts the low end of each range)"
+       "text": "Units in the degree requirements are given as ranges that add up to 114-126; the catalog total is 120 (the plan counts the low end of each range)"
+      },
+      {
+       "kind": "tracks",
+       "line": "data/raw/programs/bs-math.html:569",
+       "text": "“Select one of the following Tracks: 2, 3, 4, 5” (21-23 units) in the degree requirements sets a rule on which of its 3 lists to take from; the plan does not check that rule"
       }
      ]
     }
@@ -5681,6 +5664,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "unit_ranges",
@@ -5724,6 +5708,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "unit_ranges",
@@ -5765,6 +5750,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -5799,6 +5785,7 @@
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "free_text",
@@ -5838,6 +5825,7 @@
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "free_text",
@@ -5862,7 +5850,6 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 114 of 120 units read",
     "main table: 2 free-text row(s) not read as options: \"Select any course not taken from History of Philosophy Electives or PHIL 4429\"; \"Select any GE Upper-Division 3 course not in PHIL 4\""
    ],
    "tables": [
@@ -5873,9 +5860,9 @@
       120,
       120
      ],
-     "parsed_units": 114,
-     "parsed_units_max": 114,
-     "units_ok": false,
+     "parsed_units": 120,
+     "parsed_units_max": 120,
+     "units_ok": true,
      "courses": 21,
      "missing": [],
      "lost_amounts": [],
@@ -5887,7 +5874,8 @@
         3
        ],
        "under": "Major Courses",
-       "line": "data/raw/programs-all/philosophy-ba.html:582"
+       "line": "data/raw/programs-all/philosophy-ba.html:582",
+       "read": true
       },
       {
        "text": "Select any GE Upper-Division 3 course not in PHIL 4",
@@ -5896,11 +5884,13 @@
         3
        ],
        "under": "Arts and Humanities Breadth",
-       "line": "data/raw/programs-all/philosophy-ba.html:582"
+       "line": "data/raw/programs-all/philosophy-ba.html:582",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -5946,6 +5936,7 @@
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "free_text",
@@ -5985,6 +5976,7 @@
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "free_text",
@@ -6024,6 +6016,7 @@
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "free_text",
@@ -6065,6 +6058,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -6083,8 +6077,7 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 101 of 120 units read",
-    "main table: 1 amount(s) lost: \"Select from the following:\" (19)"
+    "main table: 1 free-text row(s) not read as options: \"Select any 3000-4000 level ASTR, CSC, DATA, GEOL, MATH, PHYS, or STAT courses 2, 3\""
    ],
    "tables": [
     {
@@ -6094,30 +6087,33 @@
       120,
       120
      ],
-     "parsed_units": 101,
-     "parsed_units_max": 101,
-     "units_ok": false,
+     "parsed_units": 120,
+     "parsed_units_max": 120,
+     "units_ok": true,
      "courses": 28,
      "missing": [],
-     "lost_amounts": [
+     "lost_amounts": [],
+     "free_text": [
       {
-       "text": "Select from the following:",
-       "units": [
+       "text": "Select any 3000-4000 level ASTR, CSC, DATA, GEOL, MATH, PHYS, or STAT courses 2, 3",
+       "units": null,
+       "of": [
         19,
         19
        ],
        "under": "Technical Electives",
-       "line": "data/raw/programs/bs-phys.html:569"
+       "line": "data/raw/programs/bs-phys.html:569",
+       "read": true
       }
      ],
-     "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
-       "kind": "lost_amount",
+       "kind": "free_text",
        "line": "data/raw/programs/bs-phys.html:569",
-       "text": "19 units of Technical Electives not read (catalog line “Select from the following:”)"
+       "text": "“Select any 3000-4000 level ASTR, CSC, DATA, GEOL, MATH, PHYS, or STAT courses 2, 3” (part of 19 units) in Technical Electives is free text, not read as courses"
       }
      ]
     }
@@ -6154,6 +6150,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -6163,9 +6160,7 @@
      "name": "Fruit and Crop Science",
      "status": "needs work",
      "reasons": [
-      "Fruit and Crop Science: 20 of 37 units read",
-      "Fruit and Crop Science: 1 amount(s) lost: \"Select from the following: 1\" (17)",
-      "Fruit and Crop Science: 3 free-text row(s) not read as options: \"Select any AGB or ECON courses 2\"; \"Select any BRAE courses 2\"; \"Select any CHEM or MICRO courses 2\""
+      "Fruit and Crop Science: 4 free-text row(s) not read as options: \"Select any AGB or ECON courses 2\"; \"Select any BRAE courses 2\"; \"Select any CHEM or MICRO courses 2\""
      ],
      "table": {
       "table": "Fruit and Crop Science",
@@ -6174,64 +6169,81 @@
        37,
        37
       ],
-      "parsed_units": 20,
-      "parsed_units_max": 20,
-      "units_ok": false,
+      "parsed_units": 37,
+      "parsed_units_max": 37,
+      "units_ok": true,
       "courses": 27,
       "missing": [],
-      "lost_amounts": [
-       {
-        "text": "Select from the following: 1",
-        "units": [
-         17,
-         17
-        ],
-        "under": "Approved Electives",
-        "line": "data/raw/programs-all/plant-sciences-bs.html:585"
-       }
-      ],
+      "lost_amounts": [],
       "free_text": [
        {
         "text": "Select any AGB or ECON courses 2",
         "units": null,
+        "of": [
+         17,
+         17
+        ],
         "under": "Approved Electives",
-        "line": "data/raw/programs-all/plant-sciences-bs.html:585"
+        "line": "data/raw/programs-all/plant-sciences-bs.html:585",
+        "read": true
        },
        {
         "text": "Select any BRAE courses 2",
         "units": null,
+        "of": [
+         17,
+         17
+        ],
         "under": "Approved Electives",
-        "line": "data/raw/programs-all/plant-sciences-bs.html:585"
+        "line": "data/raw/programs-all/plant-sciences-bs.html:585",
+        "read": true
        },
        {
         "text": "Select any CHEM or MICRO courses 2",
         "units": null,
+        "of": [
+         17,
+         17
+        ],
         "under": "Approved Electives",
-        "line": "data/raw/programs-all/plant-sciences-bs.html:585"
+        "line": "data/raw/programs-all/plant-sciences-bs.html:585",
+        "read": true
+       },
+       {
+        "text": "Select any SPAN courses 2",
+        "units": null,
+        "of": [
+         17,
+         17
+        ],
+        "under": "Approved Electives",
+        "line": "data/raw/programs-all/plant-sciences-bs.html:585",
+        "read": true
        }
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
-        "kind": "lost_amount",
+        "kind": "free_text",
         "line": "data/raw/programs-all/plant-sciences-bs.html:585",
-        "text": "17 units of Approved Electives not read (catalog line “Select from the following: 1”)"
+        "text": "“Select any AGB or ECON courses 2” (part of 17 units) in Approved Electives is free text, not read as courses"
        },
        {
         "kind": "free_text",
         "line": "data/raw/programs-all/plant-sciences-bs.html:585",
-        "text": "“Select any AGB or ECON courses 2” in Approved Electives is free text, not read as courses"
+        "text": "“Select any BRAE courses 2” (part of 17 units) in Approved Electives is free text, not read as courses"
        },
        {
         "kind": "free_text",
         "line": "data/raw/programs-all/plant-sciences-bs.html:585",
-        "text": "“Select any BRAE courses 2” in Approved Electives is free text, not read as courses"
+        "text": "“Select any CHEM or MICRO courses 2” (part of 17 units) in Approved Electives is free text, not read as courses"
        },
        {
         "kind": "free_text",
         "line": "data/raw/programs-all/plant-sciences-bs.html:585",
-        "text": "“Select any CHEM or MICRO courses 2” in Approved Electives is free text, not read as courses"
+        "text": "“Select any SPAN courses 2” (part of 17 units) in Approved Electives is free text, not read as courses"
        }
       ]
      }
@@ -6241,9 +6253,7 @@
      "name": "Environmental Horticultural Science",
      "status": "needs work",
      "reasons": [
-      "Environmental Horticultural Science: 22 of 37 units read",
-      "Environmental Horticultural Science: 1 amount(s) lost: \"Select from the following:\" (15)",
-      "Environmental Horticultural Science: 3 free-text row(s) not read as options: \"Select any AGB or ECON courses 1\"; \"Select any BRAE courses 1\"; \"Select any CHEM or MICRO courses 1\""
+      "Environmental Horticultural Science: 4 free-text row(s) not read as options: \"Select any AGB or ECON courses 1\"; \"Select any BRAE courses 1\"; \"Select any CHEM or MICRO courses 1\""
      ],
      "table": {
       "table": "Environmental Horticultural Science",
@@ -6252,64 +6262,81 @@
        37,
        37
       ],
-      "parsed_units": 22,
-      "parsed_units_max": 22,
-      "units_ok": false,
+      "parsed_units": 37,
+      "parsed_units_max": 37,
+      "units_ok": true,
       "courses": 19,
       "missing": [],
-      "lost_amounts": [
-       {
-        "text": "Select from the following:",
-        "units": [
-         15,
-         15
-        ],
-        "under": "Approved Electives",
-        "line": "data/raw/programs-all/plant-sciences-bs.html:588"
-       }
-      ],
+      "lost_amounts": [],
       "free_text": [
        {
         "text": "Select any AGB or ECON courses 1",
         "units": null,
+        "of": [
+         15,
+         15
+        ],
         "under": "Approved Electives",
-        "line": "data/raw/programs-all/plant-sciences-bs.html:588"
+        "line": "data/raw/programs-all/plant-sciences-bs.html:588",
+        "read": true
        },
        {
         "text": "Select any BRAE courses 1",
         "units": null,
+        "of": [
+         15,
+         15
+        ],
         "under": "Approved Electives",
-        "line": "data/raw/programs-all/plant-sciences-bs.html:588"
+        "line": "data/raw/programs-all/plant-sciences-bs.html:588",
+        "read": true
        },
        {
         "text": "Select any CHEM or MICRO courses 1",
         "units": null,
+        "of": [
+         15,
+         15
+        ],
         "under": "Approved Electives",
-        "line": "data/raw/programs-all/plant-sciences-bs.html:588"
+        "line": "data/raw/programs-all/plant-sciences-bs.html:588",
+        "read": true
+       },
+       {
+        "text": "Select any SPAN courses 1",
+        "units": null,
+        "of": [
+         15,
+         15
+        ],
+        "under": "Approved Electives",
+        "line": "data/raw/programs-all/plant-sciences-bs.html:588",
+        "read": true
        }
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
-        "kind": "lost_amount",
+        "kind": "free_text",
         "line": "data/raw/programs-all/plant-sciences-bs.html:588",
-        "text": "15 units of Approved Electives not read (catalog line “Select from the following:”)"
+        "text": "“Select any AGB or ECON courses 1” (part of 15 units) in Approved Electives is free text, not read as courses"
        },
        {
         "kind": "free_text",
         "line": "data/raw/programs-all/plant-sciences-bs.html:588",
-        "text": "“Select any AGB or ECON courses 1” in Approved Electives is free text, not read as courses"
+        "text": "“Select any BRAE courses 1” (part of 15 units) in Approved Electives is free text, not read as courses"
        },
        {
         "kind": "free_text",
         "line": "data/raw/programs-all/plant-sciences-bs.html:588",
-        "text": "“Select any BRAE courses 1” in Approved Electives is free text, not read as courses"
+        "text": "“Select any CHEM or MICRO courses 1” (part of 15 units) in Approved Electives is free text, not read as courses"
        },
        {
         "kind": "free_text",
         "line": "data/raw/programs-all/plant-sciences-bs.html:588",
-        "text": "“Select any CHEM or MICRO courses 1” in Approved Electives is free text, not read as courses"
+        "text": "“Select any SPAN courses 1” (part of 15 units) in Approved Electives is free text, not read as courses"
        }
       ]
      }
@@ -6319,9 +6346,7 @@
      "name": "Plant Protection Science",
      "status": "needs work",
      "reasons": [
-      "Plant Protection Science: 19 of 37 units read",
-      "Plant Protection Science: 1 amount(s) lost: \"Select from the following:\" (18)",
-      "Plant Protection Science: 3 free-text row(s) not read as options: \"Select any AGB or ECON courses 1\"; \"Select any BRAE courses 1\"; \"Select any CHEM or MCRO courses 1\""
+      "Plant Protection Science: 4 free-text row(s) not read as options: \"Select any AGB or ECON courses 1\"; \"Select any BRAE courses 1\"; \"Select any CHEM or MCRO courses 1\""
      ],
      "table": {
       "table": "Plant Protection Science",
@@ -6330,64 +6355,81 @@
        37,
        37
       ],
-      "parsed_units": 19,
-      "parsed_units_max": 19,
-      "units_ok": false,
+      "parsed_units": 37,
+      "parsed_units_max": 37,
+      "units_ok": true,
       "courses": 26,
       "missing": [],
-      "lost_amounts": [
-       {
-        "text": "Select from the following:",
-        "units": [
-         18,
-         18
-        ],
-        "under": "Approved Electives",
-        "line": "data/raw/programs-all/plant-sciences-bs.html:591"
-       }
-      ],
+      "lost_amounts": [],
       "free_text": [
        {
         "text": "Select any AGB or ECON courses 1",
         "units": null,
+        "of": [
+         18,
+         18
+        ],
         "under": "Approved Electives",
-        "line": "data/raw/programs-all/plant-sciences-bs.html:591"
+        "line": "data/raw/programs-all/plant-sciences-bs.html:591",
+        "read": true
        },
        {
         "text": "Select any BRAE courses 1",
         "units": null,
+        "of": [
+         18,
+         18
+        ],
         "under": "Approved Electives",
-        "line": "data/raw/programs-all/plant-sciences-bs.html:591"
+        "line": "data/raw/programs-all/plant-sciences-bs.html:591",
+        "read": true
        },
        {
         "text": "Select any CHEM or MCRO courses 1",
         "units": null,
+        "of": [
+         18,
+         18
+        ],
         "under": "Approved Electives",
-        "line": "data/raw/programs-all/plant-sciences-bs.html:591"
+        "line": "data/raw/programs-all/plant-sciences-bs.html:591",
+        "read": true
+       },
+       {
+        "text": "Select any SPAN courses 1",
+        "units": null,
+        "of": [
+         18,
+         18
+        ],
+        "under": "Approved Electives",
+        "line": "data/raw/programs-all/plant-sciences-bs.html:591",
+        "read": true
        }
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
-        "kind": "lost_amount",
+        "kind": "free_text",
         "line": "data/raw/programs-all/plant-sciences-bs.html:591",
-        "text": "18 units of Approved Electives not read (catalog line “Select from the following:”)"
+        "text": "“Select any AGB or ECON courses 1” (part of 18 units) in Approved Electives is free text, not read as courses"
        },
        {
         "kind": "free_text",
         "line": "data/raw/programs-all/plant-sciences-bs.html:591",
-        "text": "“Select any AGB or ECON courses 1” in Approved Electives is free text, not read as courses"
+        "text": "“Select any BRAE courses 1” (part of 18 units) in Approved Electives is free text, not read as courses"
        },
        {
         "kind": "free_text",
         "line": "data/raw/programs-all/plant-sciences-bs.html:591",
-        "text": "“Select any BRAE courses 1” in Approved Electives is free text, not read as courses"
+        "text": "“Select any CHEM or MCRO courses 1” (part of 18 units) in Approved Electives is free text, not read as courses"
        },
        {
         "kind": "free_text",
         "line": "data/raw/programs-all/plant-sciences-bs.html:591",
-        "text": "“Select any CHEM or MCRO courses 1” in Approved Electives is free text, not read as courses"
+        "text": "“Select any SPAN courses 1” (part of 18 units) in Approved Electives is free text, not read as courses"
        }
       ]
      }
@@ -6407,7 +6449,6 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 108 of 120 units read",
     "main table: 1 free-text row(s) not read as options: \"Select any 3000-4000 level POLS courses 2, 3\""
    ],
    "tables": [
@@ -6418,9 +6459,9 @@
       120,
       120
      ],
-     "parsed_units": 108,
-     "parsed_units_max": 108,
-     "units_ok": false,
+     "parsed_units": 120,
+     "parsed_units_max": 120,
+     "units_ok": true,
      "courses": 24,
      "missing": [],
      "lost_amounts": [],
@@ -6432,11 +6473,13 @@
         12
        ],
        "under": "Upper-Division Electives",
-       "line": "data/raw/programs-all/political-science-ba.html:584"
+       "line": "data/raw/programs-all/political-science-ba.html:584",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -6477,6 +6520,7 @@
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "free_text",
@@ -6507,6 +6551,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -6515,7 +6560,6 @@
      "name": "U.S. Politics",
      "status": "needs work",
      "reasons": [
-      "U.S. Politics: 18 of 21 units read",
       "U.S. Politics: 1 free-text row(s) not read as options: \"Select any course that was not taken to satisfy a requirement listed above 1, 2, 3\""
      ],
      "table": {
@@ -6525,9 +6569,9 @@
        21,
        21
       ],
-      "parsed_units": 18,
-      "parsed_units_max": 18,
-      "units_ok": false,
+      "parsed_units": 21,
+      "parsed_units_max": 21,
+      "units_ok": true,
       "courses": 23,
       "missing": [],
       "lost_amounts": [],
@@ -6539,11 +6583,13 @@
          3
         ],
         "under": "Approved Electives",
-        "line": "data/raw/programs-all/political-science-ba.html:594"
+        "line": "data/raw/programs-all/political-science-ba.html:594",
+        "read": true
        }
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "free_text",
@@ -6568,7 +6614,7 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 109 of 120 units read",
+    "main table: 117 of 120 units read",
     "main table: 1 free-text row(s) not read as options: \"Select any 3000-4000 level PSY courses\""
    ],
    "tables": [
@@ -6579,8 +6625,8 @@
       120,
       120
      ],
-     "parsed_units": 109,
-     "parsed_units_max": 115,
+     "parsed_units": 117,
+     "parsed_units_max": 123,
      "units_ok": false,
      "courses": 49,
      "missing": [],
@@ -6593,11 +6639,13 @@
         8
        ],
        "under": "Approved Electives",
-       "line": "data/raw/programs-all/psychology-bs.html:575"
+       "line": "data/raw/programs-all/psychology-bs.html:575",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -6644,6 +6692,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -6669,6 +6718,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -6693,6 +6743,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -6717,6 +6768,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -6735,7 +6787,6 @@
    "offered_at": "San Luis Obispo Campus and Allan Hancock College",
    "status": "needs work",
    "reasons": [
-    "main table: 105 of 120 units read",
     "main table: 1 free-text row(s) not read as options: \"Select any SOC course 2\""
    ],
    "tables": [
@@ -6746,9 +6797,9 @@
       120,
       120
      ],
-     "parsed_units": 105,
-     "parsed_units_max": 105,
-     "units_ok": false,
+     "parsed_units": 120,
+     "parsed_units_max": 120,
+     "units_ok": true,
      "courses": 16,
      "missing": [],
      "lost_amounts": [],
@@ -6760,11 +6811,13 @@
         15
        ],
        "under": "Sociology Electives",
-       "line": "data/raw/programs-all/sociology-ba.html:589"
+       "line": "data/raw/programs-all/sociology-ba.html:589",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "free_text",
@@ -6796,6 +6849,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -6830,6 +6884,7 @@
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "free_text",
@@ -6875,6 +6930,7 @@
       ],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": [
        {
         "kind": "free_text",
@@ -6910,6 +6966,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -6947,6 +7004,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "unit_ranges",
@@ -6968,6 +7026,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     },
     {
@@ -6983,6 +7042,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -7020,6 +7080,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "unit_ranges",
@@ -7044,8 +7105,7 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 110 of 120 units read",
-    "main table: 1 amount(s) lost: \"Select from the following:\" (9)"
+    "main table: 119 of 120 units read"
    ],
    "tables": [
     {
@@ -7055,31 +7115,17 @@
       120,
       120
      ],
-     "parsed_units": 110,
-     "parsed_units_max": 112,
+     "parsed_units": 119,
+     "parsed_units_max": 121,
      "units_ok": false,
      "courses": 51,
      "missing": [],
-     "lost_amounts": [
-      {
-       "text": "Select from the following:",
-       "units": [
-        9,
-        9
-       ],
-       "under": "List B",
-       "line": "data/raw/programs/bs-stat.html:569"
-      }
-     ],
+     "lost_amounts": [],
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
-      {
-       "kind": "lost_amount",
-       "line": "data/raw/programs/bs-stat.html:569",
-       "text": "9 units of List B not read (catalog line “Select from the following:”)"
-      },
       {
        "kind": "unit_ranges",
        "line": "data/raw/programs/bs-stat.html:569",
@@ -7120,6 +7166,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     }
    ],
@@ -7157,6 +7204,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
        "kind": "unit_ranges",
@@ -7188,6 +7236,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -7212,6 +7261,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -7236,6 +7286,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }
@@ -7254,9 +7305,7 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "general curriculum: 11 of 22 units read",
-    "general curriculum: 1 amount(s) lost: \"Select from the following: 2,3,4\" (11)",
-    "general curriculum: 1 free-text row(s) not read as options: \"Select 0 - 4 units from:\""
+    "general curriculum: 2 free-text row(s) not read as options: \"Any ME 4000 or 5000 level course with the exception of required (major) and senior project courses.\"; \"Any 3000-4000 level or 5000 level course in the College of Engineering with the exception of GE Upper-Division 2 or 5, ENGR 3301, senior project, thesis, special problems, and co-op courses.\""
    ],
    "tables": [
     {
@@ -7275,6 +7324,7 @@
      "free_text": [],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": []
     },
     {
@@ -7284,42 +7334,49 @@
       22,
       23
      ],
-     "parsed_units": 11,
-     "parsed_units_max": 11,
-     "units_ok": false,
+     "parsed_units": 22,
+     "parsed_units_max": 23,
+     "units_ok": true,
      "courses": 8,
      "missing": [],
-     "lost_amounts": [
+     "lost_amounts": [],
+     "free_text": [
       {
-       "text": "Select from the following: 2,3,4",
-       "units": [
+       "text": "Any ME 4000 or 5000 level course with the exception of required (major) and senior project courses.",
+       "units": null,
+       "of": [
         11,
         12
        ],
        "under": "Technical Electives",
-       "line": "data/raw/programs/bs-me.html:584"
-      }
-     ],
-     "free_text": [
+       "line": "data/raw/programs/bs-me.html:584",
+       "read": true
+      },
       {
-       "text": "Select 0 - 4 units from:",
+       "text": "Any 3000-4000 level or 5000 level course in the College of Engineering with the exception of GE Upper-Division 2 or 5, ENGR 3301, senior project, thesis, special problems, and co-op courses.",
        "units": null,
-       "under": "Any ME 4000 or 5000 level course with the exception of required (major) and senior project courses.",
-       "line": "data/raw/programs/bs-me.html:584"
+       "of": [
+        11,
+        12
+       ],
+       "under": "Technical Electives",
+       "line": "data/raw/programs/bs-me.html:584",
+       "read": true
       }
      ],
      "skipped_rows": [],
      "no_options": [],
+     "tracks": [],
      "checks": [
       {
-       "kind": "lost_amount",
+       "kind": "free_text",
        "line": "data/raw/programs/bs-me.html:584",
-       "text": "11-12 units of Technical Electives not read (catalog line “Select from the following: 2,3,4”)"
+       "text": "“Any ME 4000 or 5000 level course with the exception of required (major) and senior project courses.” (part of 11-12 units) in Technical Electives is free text, not read as courses"
       },
       {
        "kind": "free_text",
        "line": "data/raw/programs/bs-me.html:584",
-       "text": "“Select 0 - 4 units from:” in Any ME 4000 or 5000 level course with the exception of required (major) and senior project courses. is free text, not read as courses"
+       "text": "“Any 3000-4000 level or 5000 level course in the College of Engineering with the exception of GE Upper-Division 2 or 5, ENGR 3301, senior project, thesis, special problems, and co-op courses.” (part of 11-12 units) in Technical Electives is free text, not read as courses"
       }
      ]
     }
@@ -7346,6 +7403,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -7370,6 +7428,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -7394,6 +7453,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     },
@@ -7418,6 +7478,7 @@
       "free_text": [],
       "skipped_rows": [],
       "no_options": [],
+      "tracks": [],
       "checks": []
      }
     }

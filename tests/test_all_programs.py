@@ -82,12 +82,17 @@ def test_our_8_majors_are_not_in_the_new_program_files():
 
 
 def test_the_health_checks_find_the_known_gaps_of_our_majors():
-    """Calibration: the gaps docs/report/limitations.md records for our majors show up."""
+    """Calibration: the gaps docs/report/limitations.md records for our majors show up. Since fix a
+    (docs/report/changes_since_report.md) no amount of ours is lost: PHYS's 19 and STAT's 9 units are read, and what
+    is left is the course set PHYS names in words, MATH's track rule, and the unit ranges. EE's lists are all read,
+    so it is the one of our 8 that passes."""
     h = {p["code"]: p for p in load(A.OUT_HEALTH)["programs"]}
-    lost = lambda code: [x["units"][0] for t in h[code]["tables"] for x in t["lost_amounts"]]
-    assert lost("PHYS") == [19] and lost("STAT") == [9]
-    assert any("Tracks" in x["text"] for t in h["MATH"]["tables"] for x in t["free_text"])
-    assert all(p["status"] != "pass" for c, p in h.items() if c in ("CS", "CPE", "EE", "ME", "MATH", "PHYS", "STAT", "SE"))
+    ours = ("CS", "CPE", "EE", "ME", "MATH", "PHYS", "STAT", "SE")
+    kinds = lambda code: [x["kind"] for t in h[code]["tables"] for x in t["checks"]]
+    assert not [c for c in ours for t in h[c]["tables"] if t["lost_amounts"]]
+    assert kinds("PHYS") == ["free_text"] and kinds("STAT") == ["unit_ranges"] and "tracks" in kinds("MATH")
+    assert any("3000-4000 level ASTR" in x["text"] for t in h["PHYS"]["tables"] for x in t["free_text"])
+    assert {c for c in ours if h[c]["status"] == "pass"} == {"EE"} and not kinds("EE")
 
 
 def test_manifest_has_one_entry_per_subject_page():
@@ -129,23 +134,30 @@ def test_a_higher_label_never_hides_a_known_gap():
     assert set(ours) == {"CS", "SE", "CPE", "EE", "ME", "MATH", "STAT", "PHYS"} and not any("file" in p for p in ours.values())
     health = {p["code"]: p for p in load(A.OUT_HEALTH)["programs"]}
     for code, p in ours.items():
-        assert len(p["health"]["checks"]) == sum(len(t["checks"]) for t in health[code]["tables"]) > 0, code
+        # every failed check is shown; EE has none since fix a (its three lists and their 15 units are read)
+        assert len(p["health"]["checks"]) == sum(len(t["checks"]) for t in health[code]["tables"]), code
+        assert (len(p["health"]["checks"]) == 0) == (code == "EE") == (health[code]["status"] == "pass"), code
         for c in p["health"]["checks"] + [x for cc in p["health"]["concentrations"].values() for x in cc["checks"]]:
             path, anchor = c["doc"].split("#")
             assert path == "docs/report/limitations.md"
             assert f'<a id="{anchor}"></a>' in doc, anchor
     phys = [c["text"] for c in ours["PHYS"]["health"]["checks"]]
-    assert phys[0].startswith("19 units of Technical Electives not read")
+    assert phys == ["\u201cSelect any 3000-4000 level ASTR, CSC, DATA, GEOL, MATH, PHYS, or STAT courses 2, 3\u201d "
+                    "(part of 19 units) in Technical Electives is free text, not read as courses"]
 
 
 def test_requirements_not_read_are_notes_never_planned():
     """Every lost amount and free-text "Select" row is a note with its catalog line; no group a plan schedules
-    (not a note, not an elective list) has a missing or zero amount."""
+    (not a note, not an elective list) has a missing or zero amount. Since fix a a note can also be a worded sub-row
+    of a kept amount ("Any 3000-4000 level BIO ...", "A minimum of 6 units of any ... ENVE class"): it is one of
+    that amount's rows."""
     programs = load(A.OUT_PROGRAMS)
     for code, p in programs.items():
-        for n in p["health"]["notes"] + [x for c in p["health"]["concentrations"].values() for x in c["notes"]]:
-            assert re.fullmatch(r"data/raw/programs-all/[\w-]+\.html:\d+", n["line"]) and n["text"].startswith("Select"), (code, n)
         groups = p["groups"] + [g for c in p.get("concentrations", []) for g in c["groups"]]
+        sub_rows = {r for g in groups if g.get("amount") for r in g["amount"]["rows"]}
+        for n in p["health"]["notes"] + [x for c in p["health"]["concentrations"].values() for x in c["notes"]]:
+            assert re.fullmatch(r"data/raw/programs-all/[\w-]+\.html:\d+", n["line"]), (code, n)
+            assert n["text"].startswith("Select") or n["text"] in sub_rows, (code, n)
         for g in groups:
             if g["kind"] != "note" and not g["elective"]:
                 assert g["units"] and g["units"][0] > 0, (code, g["id"])

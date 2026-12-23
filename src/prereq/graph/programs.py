@@ -25,7 +25,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from prereq.graph import build
-from prereq.graph.requirements import mark_electives, parse_table
+from prereq.graph.requirements import link_amounts, mark_electives, parse_table
 
 PROGRAMS = {
     "CS": ("bs-cs.html", "Computer Science"),
@@ -96,15 +96,20 @@ def read_concentrations(key, page, soup, catalog, general):
     same = {(g["kind"], json.dumps(g["options"])): g["id"] for g in general}
     out = []
     for name, table in concentration_tables(soup):
-        groups = parse_table(table, catalog, "concentration")
+        free = []
+        groups = parse_table(table, catalog, "concentration", free)
         mark_electives(groups)
         used = set()
         for k, g in enumerate(groups):
             gid = same.get((g["kind"], json.dumps(g["options"])))
             g["id"] = gid if gid and gid not in used else f"{key}-{slug(name)}-g{k}"
             used.add(g["id"])
-        out.append({"key": slug(name), "name": name, "source": f"{(PAGES / page).as_posix()}:{table.sourceline}",
-                    "groups": groups})
+        link_amounts(groups, (PAGES / page).as_posix(), free)
+        c = {"key": slug(name), "name": name, "source": f"{(PAGES / page).as_posix()}:{table.sourceline}",
+             "groups": groups}
+        if free:
+            c["free_text"] = free
+        out.append(c)
     return out
 
 
@@ -134,13 +139,19 @@ def main():
     out, missing = {}, Counter()
     for key, (page, name) in PROGRAMS.items():
         soup = BeautifulSoup((PAGES / page).read_text(encoding="utf-8"), "html.parser")
-        groups = []
+        groups, free = [], []
         for table, source in tables_for(soup):
-            groups += parse_table(table, catalog, source)
+            n = len(free)
+            groups += parse_table(table, catalog, source, free)
+            for f in free[n:]:
+                f["source"] = source
         for k, g in enumerate(groups):
             g["id"] = f"{key}-g{k}"
         mark_electives(groups)
+        link_amounts(groups, (PAGES / page).as_posix(), free)
         out[key] = {"name": name, "page": page, "catalog_total": catalog_total(page), "groups": groups}
+        if free:
+            out[key]["free_text"] = free
         conc = read_concentrations(key, page, soup, catalog, [g for g in groups if g["source"] == "general curriculum"]) \
             if key in CONCENTRATION_MAJORS else []
         if conc:

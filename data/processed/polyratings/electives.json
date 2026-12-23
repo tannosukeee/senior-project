@@ -20025,7 +20025,7 @@
     "courses": 24,
     "group": "STAT-g14",
     "kept": true,
-    "label": "Statistics Electives:",
+    "label": "List B",
     "major": "STAT",
     "section": "Statistics Electives:",
     "subjects": {
@@ -20045,7 +20045,7 @@
     "courses": 2,
     "group": "PHYS-g14",
     "kept": true,
-    "label": "Major Courses",
+    "label": "Technical Electives",
     "major": "PHYS",
     "section": "Major Courses",
     "subjects": {

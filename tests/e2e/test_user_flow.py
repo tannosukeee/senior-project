@@ -364,10 +364,15 @@ def test_our_majors_never_load_the_extra_graph(page, server):
 
 
 @pytest.mark.parametrize("code, label, text, note", [
-    ("CPE", "Checked against an example flowchart", "14 units of Technical Electives not read",
-     "Technical Electives: “Select from the following: 2”, 14 units (amount not read)"),
-    ("PHYS", "Reviewed by hand, no example flowchart", "19 units of Technical Electives not read",
-     "Technical Electives: “Select from the following:”, 19 units (amount not read)"),
+    # since fix a (docs/report/changes_since_report.md) the CPE and PHYS amounts are read: what is left is the
+    # course set they give in words, a note with its units (CPE) or the units of the list it is part of (PHYS)
+    ("CPE", "Checked against an example flowchart", "(14 units) in Technical Electives is free text",
+     "Technical Electives: “Select from the following: 2 Select any 2000-5000 level course offered by the College of "
+     "Engineering or Bailey College of Science and Mathematics up to 4 units Select any 3000-5000 level CPE, CSC, or "
+     "EE courses”, 14 units (free text)"),
+    ("PHYS", "Reviewed by hand, no example flowchart", "(part of 19 units) in Technical Electives is free text",
+     "Technical Electives: “Select any 3000-4000 level ASTR, CSC, DATA, GEOL, MATH, PHYS, or STAT courses 2, 3”, "
+     "part of 19 units (free text)"),
     ("aerospace-engineering-bs", "Automated checks passed, not verified", "No automated check failed.", None),
     ("civil-engineering-bs", "Needs work", "“Select from the following: Select any 4000-5000 level CE or ENVE course not required in major” (18 units)",
      "Technical Electives: “Select from the following: Select any 4000-5000 level CE or ENVE course not required in major”, 18 units (free text)"),
@@ -651,9 +656,11 @@ def like_requests(page):
 
 
 def open_like(page):
+    """Open the section and wait until the load has settled. The toggle event comes after the click, and until it does
+    #likeBody is empty: an empty body is not settled (every settled state, rows or a message, has text)."""
     page.click("#likeSection > summary")
-    page.wait_for_function("document.querySelector('#likeBody') && !document.querySelector('#likeBody').textContent"
-                           ".includes('Loading')")
+    page.wait_for_function("(b => b && b.textContent.trim() !== '' && !b.textContent.includes('Loading'))"
+                           "(document.querySelector('#likeBody'))")
 
 
 def like_rows(page):

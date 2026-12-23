@@ -4732,6 +4732,35 @@
         "elective": false
       }
     ],
+    "free_text": [
+      {
+        "label": "Math/Science Support Elective",
+        "section": "Required Courses",
+        "units": [
+          3,
+          3
+        ],
+        "text": "Select any ASTR, BIO, BOT, CHEM, GEOL, MATH, MCRO, MSCI, PHYS, or STAT course 1",
+        "rows": [],
+        "line": "data/raw/programs/bs-cpe.html:594",
+        "source": "general curriculum"
+      },
+      {
+        "label": "Technical Electives",
+        "section": "Required Courses",
+        "units": [
+          14,
+          14
+        ],
+        "text": "Select from the following: 2",
+        "rows": [
+          "Select any 2000-5000 level course offered by the College of Engineering or Bailey College of Science and Mathematics up to 4 units",
+          "Select any 3000-5000 level CPE, CSC, or EE courses"
+        ],
+        "line": "data/raw/programs/bs-cpe.html:594",
+        "source": "general curriculum"
+      }
+    ],
     "general_curriculum": {
       "name": "General Curriculum in Computer Engineering",
       "source": "data/raw/programs/bs-cpe.html:594"
@@ -5208,6 +5237,19 @@
             "elective": false,
             "id": "CPE-computer-systems-g6"
           }
+        ],
+        "free_text": [
+          {
+            "label": "Math/Science Elective",
+            "section": "Required Courses",
+            "units": [
+              3,
+              3
+            ],
+            "text": "Select any BIO, BOT, MCRO, MSCI, CHEM, MATH, ASTR, GEOL, PHYS, or STAT course",
+            "rows": [],
+            "line": "data/raw/programs/bs-cpe.html:603"
+          }
         ]
       },
       {
@@ -5541,6 +5583,16 @@
             ],
             "elective": false,
             "id": "CPE-g27"
+          }
+        ],
+        "free_text": [
+          {
+            "label": "Required Courses",
+            "section": "Required Courses",
+            "units": null,
+            "text": "Select any 3000-4000 level CPE, CSC, EE, ENGR, or ME courses up to 4 units",
+            "rows": [],
+            "line": "data/raw/programs/bs-cpe.html:609"
           }
         ]
       },
@@ -6480,6 +6532,20 @@
             "EE 5594"
           ]
         ],
+        "amount": {
+          "units": [
+            15,
+            15
+          ],
+          "text": "Select from the following:",
+          "line": "data/raw/programs/bs-ee.html:580",
+          "rows": [],
+          "groups": [
+            "EE-g31",
+            "EE-g32",
+            "EE-g33"
+          ]
+        },
         "id": "EE-g31",
         "elective": true
       },
@@ -6521,6 +6587,20 @@
             "ME 4305"
           ]
         ],
+        "amount": {
+          "units": [
+            15,
+            15
+          ],
+          "text": "Select from the following:",
+          "line": "data/raw/programs/bs-ee.html:580",
+          "rows": [],
+          "groups": [
+            "EE-g31",
+            "EE-g32",
+            "EE-g33"
+          ]
+        },
         "id": "EE-g32",
         "elective": true
       },
@@ -6557,6 +6637,20 @@
             "PHYS 2211"
           ]
         ],
+        "amount": {
+          "units": [
+            15,
+            15
+          ],
+          "text": "Select from the following:",
+          "line": "data/raw/programs/bs-ee.html:580",
+          "rows": [],
+          "groups": [
+            "EE-g31",
+            "EE-g32",
+            "EE-g33"
+          ]
+        },
         "id": "EE-g33",
         "elective": true
       }
@@ -7159,6 +7253,23 @@
             "ME 3355"
           ]
         ],
+        "amount": {
+          "units": [
+            11,
+            12
+          ],
+          "text": "Select from the following: 2,3,4",
+          "line": "data/raw/programs/bs-me.html:584",
+          "rows": [
+            "Select 8-12 units from the following ME courses:",
+            "Any ME 4000 or 5000 level course with the exception of required (major) and senior project courses.",
+            "Select 0 - 4 units from:",
+            "Any 3000-4000 level or 5000 level course in the College of Engineering with the exception of GE Upper-Division 2 or 5, ENGR 3301, senior project, thesis, special problems, and co-op courses."
+          ],
+          "groups": [
+            "ME-g33"
+          ]
+        },
         "id": "ME-g33",
         "elective": true
       }
@@ -8227,6 +8338,24 @@
             "STAT 4790"
           ]
         ],
+        "amount": {
+          "units": [
+            21,
+            23
+          ],
+          "text": "Select one of the following Tracks: 2, 3, 4, 5",
+          "line": "data/raw/programs/bs-math.html:569",
+          "rows": [
+            "Select 7 courses from List A",
+            "Select 4 courses from List A and 3 courses from List B",
+            "Select 3 courses from List A and 4 courses from List C"
+          ],
+          "groups": [
+            "MATH-g17",
+            "MATH-g18",
+            "MATH-g19"
+          ]
+        },
         "id": "MATH-g17",
         "elective": true
       },
@@ -8256,6 +8385,24 @@
             "MATH 4911"
           ]
         ],
+        "amount": {
+          "units": [
+            21,
+            23
+          ],
+          "text": "Select one of the following Tracks: 2, 3, 4, 5",
+          "line": "data/raw/programs/bs-math.html:569",
+          "rows": [
+            "Select 7 courses from List A",
+            "Select 4 courses from List A and 3 courses from List B",
+            "Select 3 courses from List A and 4 courses from List C"
+          ],
+          "groups": [
+            "MATH-g17",
+            "MATH-g18",
+            "MATH-g19"
+          ]
+        },
         "id": "MATH-g18",
         "elective": true
       },
@@ -8279,6 +8426,24 @@
             "MATH 4972"
           ]
         ],
+        "amount": {
+          "units": [
+            21,
+            23
+          ],
+          "text": "Select one of the following Tracks: 2, 3, 4, 5",
+          "line": "data/raw/programs/bs-math.html:569",
+          "rows": [
+            "Select 7 courses from List A",
+            "Select 4 courses from List A and 3 courses from List B",
+            "Select 3 courses from List A and 4 courses from List C"
+          ],
+          "groups": [
+            "MATH-g17",
+            "MATH-g18",
+            "MATH-g19"
+          ]
+        },
         "id": "MATH-g19",
         "elective": true
       },
@@ -8591,7 +8756,7 @@
       {
         "source": "core",
         "section": "Statistics Electives:",
-        "label": "Statistics Electives:",
+        "label": "List B",
         "kind": "choose",
         "units": null,
         "options": [
@@ -8666,6 +8831,20 @@
             "ITP 3303"
           ]
         ],
+        "amount": {
+          "units": [
+            9,
+            9
+          ],
+          "text": "Select from the following:",
+          "line": "data/raw/programs/bs-stat.html:569",
+          "rows": [
+            "Select any course from List A that was not taken to satisfy the requirement listed above"
+          ],
+          "groups": [
+            "STAT-g14"
+          ]
+        },
         "id": "STAT-g14",
         "elective": true
       },
@@ -9021,7 +9200,7 @@
       {
         "source": "core",
         "section": "Major Courses",
-        "label": "Major Courses",
+        "label": "Technical Electives",
         "kind": "choose",
         "units": null,
         "options": [
@@ -9032,6 +9211,20 @@
             "CHEM 1122"
           ]
         ],
+        "amount": {
+          "units": [
+            19,
+            19
+          ],
+          "text": "Select from the following:",
+          "line": "data/raw/programs/bs-phys.html:569",
+          "rows": [
+            "Select any 3000-4000 level ASTR, CSC, DATA, GEOL, MATH, PHYS, or STAT courses 2, 3"
+          ],
+          "groups": [
+            "PHYS-g14"
+          ]
+        },
         "id": "PHYS-g14",
         "elective": true
       },

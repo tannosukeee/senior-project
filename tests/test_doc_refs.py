@@ -61,7 +61,7 @@ TEXT = {
     "data/raw/programs/bs-ee.html:585-586": ["Power", "EE 4406"],
     "data/raw/programs/bs-cpe.html:606": ["MATH 2341", "Select any BIO"],
     "data/raw/programs/bs-cpe.html:600": ["MATH 2341", "Select any MATH course"],
-    "src/prereq/graph/requirements.py:101": ['text.startswith("&")'],
+    "src/prereq/graph/requirements.py:147": ['text.startswith("&")'],
     "web/index.html:2057-2060": ["plusOf(g, chosenOption(g))", "not placed in a term"],
     "data/raw/semester-2026/wgqs.html:790": ["Junior standing", "GE Area"],
     "data/raw/semester-2026/bio.html:660-662": ["BIO 1112", "(1 unit)"],

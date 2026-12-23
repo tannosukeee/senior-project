@@ -6320,7 +6320,7 @@
    {
     "courses": 24,
     "group": "STAT-g14",
-    "label": "Statistics Electives:",
+    "label": "List B",
     "major": "STAT",
     "shown": 8,
     "where": "major groups"
@@ -6328,7 +6328,7 @@
    {
     "courses": 2,
     "group": "PHYS-g14",
-    "label": "Major Courses",
+    "label": "Technical Electives",
     "major": "PHYS",
     "shown": 1,
     "where": "major groups"

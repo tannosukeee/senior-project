@@ -1894,9 +1894,9 @@
         function notesHtml() {
             const h = majorHealth();
             if (!h || !h.notes.length) return "";
-            const units = u => u ? `${u[0] === u[1] ? u[0] : u[0] + "-" + u[1]} units` : "amount not given";
+            const r = u => u[0] === u[1] ? u[0] : u[0] + "-" + u[1], units = n => n.units ? `${r(n.units)} units` : n.of ? `part of ${r(n.of)} units` : "amount not given";
             return `<p class="note req-notes">Not in the plan (the catalog gives these as text the parser does not read):<br>` + h.notes.map(n =>
-                `${escapeHtml(n.under || "Requirement")}: “${escapeHtml(n.text)}”, ${units(n.units)}`
+                `${escapeHtml(n.under || "Requirement")}: “${escapeHtml(n.text)}”, ${units(n)}`
                 + `${n.kind === "lost_amounts" ? " (amount not read)" : " (free text)"} <span class="grey">${lineOf(n.line)}</span>`).join("<br>") + `</p>`;
         }
         const canFill = () => !window.EXTRA_MAJOR;

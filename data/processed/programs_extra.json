@@ -2449,6 +2449,23 @@
       "BRAE 4440"
      ]
     ],
+    "amount": {
+     "units": [
+      18,
+      18
+     ],
+     "text": "Select Emphasis Area of choice:",
+     "line": "data/raw/programs-all/agricultural-science-bs.html:575",
+     "rows": [],
+     "groups": [
+      "agricultural-science-bs-g24",
+      "agricultural-science-bs-g25",
+      "agricultural-science-bs-g26",
+      "agricultural-science-bs-g27",
+      "agricultural-science-bs-g28",
+      "agricultural-science-bs-g29"
+     ]
+    },
     "id": "agricultural-science-bs-g24",
     "elective": true
    },
@@ -2496,6 +2513,23 @@
       "AGC 4475"
      ]
     ],
+    "amount": {
+     "units": [
+      18,
+      18
+     ],
+     "text": "Select Emphasis Area of choice:",
+     "line": "data/raw/programs-all/agricultural-science-bs.html:575",
+     "rows": [],
+     "groups": [
+      "agricultural-science-bs-g24",
+      "agricultural-science-bs-g25",
+      "agricultural-science-bs-g26",
+      "agricultural-science-bs-g27",
+      "agricultural-science-bs-g28",
+      "agricultural-science-bs-g29"
+     ]
+    },
     "id": "agricultural-science-bs-g25",
     "elective": true
    },
@@ -2549,6 +2583,23 @@
       "DSCI 2230"
      ]
     ],
+    "amount": {
+     "units": [
+      18,
+      18
+     ],
+     "text": "Select Emphasis Area of choice:",
+     "line": "data/raw/programs-all/agricultural-science-bs.html:575",
+     "rows": [],
+     "groups": [
+      "agricultural-science-bs-g24",
+      "agricultural-science-bs-g25",
+      "agricultural-science-bs-g26",
+      "agricultural-science-bs-g27",
+      "agricultural-science-bs-g28",
+      "agricultural-science-bs-g29"
+     ]
+    },
     "id": "agricultural-science-bs-g26",
     "elective": true
    },
@@ -2590,6 +2641,23 @@
       "SS 4444"
      ]
     ],
+    "amount": {
+     "units": [
+      18,
+      18
+     ],
+     "text": "Select Emphasis Area of choice:",
+     "line": "data/raw/programs-all/agricultural-science-bs.html:575",
+     "rows": [],
+     "groups": [
+      "agricultural-science-bs-g24",
+      "agricultural-science-bs-g25",
+      "agricultural-science-bs-g26",
+      "agricultural-science-bs-g27",
+      "agricultural-science-bs-g28",
+      "agricultural-science-bs-g29"
+     ]
+    },
     "id": "agricultural-science-bs-g27",
     "elective": true
    },
@@ -2641,6 +2709,23 @@
       "CRP 4408"
      ]
     ],
+    "amount": {
+     "units": [
+      18,
+      18
+     ],
+     "text": "Select Emphasis Area of choice:",
+     "line": "data/raw/programs-all/agricultural-science-bs.html:575",
+     "rows": [],
+     "groups": [
+      "agricultural-science-bs-g24",
+      "agricultural-science-bs-g25",
+      "agricultural-science-bs-g26",
+      "agricultural-science-bs-g27",
+      "agricultural-science-bs-g28",
+      "agricultural-science-bs-g29"
+     ]
+    },
     "id": "agricultural-science-bs-g28",
     "elective": true
    },
@@ -2676,6 +2761,23 @@
       "PLSC 4437"
      ]
     ],
+    "amount": {
+     "units": [
+      18,
+      18
+     ],
+     "text": "Select Emphasis Area of choice:",
+     "line": "data/raw/programs-all/agricultural-science-bs.html:575",
+     "rows": [],
+     "groups": [
+      "agricultural-science-bs-g24",
+      "agricultural-science-bs-g25",
+      "agricultural-science-bs-g26",
+      "agricultural-science-bs-g27",
+      "agricultural-science-bs-g28",
+      "agricultural-science-bs-g29"
+     ]
+    },
     "id": "agricultural-science-bs-g29",
     "elective": true
    }
@@ -2700,9 +2802,9 @@
     },
     {
      "table": "Guide to Approved Agricultural Electives - Emphasis Areas",
-     "kind": "free_text",
+     "kind": "tracks",
      "line": "data/raw/programs-all/agricultural-science-bs.html:575",
-     "text": "“Select Emphasis Area of choice:” (18 units) in Required Courses is free text, not read as courses"
+     "text": "“Select Emphasis Area of choice:” (18 units) in “Guide to Approved Agricultural Electives - Emphasis Areas” sets a rule on which of its 6 lists to take from; the plan does not check that rule"
     }
    ],
    "notes": [
@@ -2715,17 +2817,6 @@
       18
      ],
      "under": "Approved Electives",
-     "line": "data/raw/programs-all/agricultural-science-bs.html:575"
-    },
-    {
-     "table": "Guide to Approved Agricultural Electives - Emphasis Areas",
-     "kind": "free_text",
-     "text": "Select Emphasis Area of choice:",
-     "units": [
-      18,
-      18
-     ],
-     "under": "Required Courses",
      "line": "data/raw/programs-all/agricultural-science-bs.html:575"
     }
    ],
@@ -6011,9 +6102,9 @@
    "checks": [
     {
      "table": "core",
-     "kind": "lost_amount",
+     "kind": "free_text",
      "line": "data/raw/programs-all/architecture-barch.html:575",
-     "text": "10-11 units of Professional Electives not read (catalog line “Select from the following: 2”)"
+     "text": "“Select from the following: 2” (10-11 units) in Professional Electives is free text, not read as courses"
     },
     {
      "table": "core",
@@ -6031,13 +6122,13 @@
      "table": "core",
      "kind": "unit_ranges",
      "line": "data/raw/programs-all/architecture-barch.html:575",
-     "text": "Units in the degree requirements are given as ranges that add up to 149-150; the catalog total is 150 (the plan counts the low end of each range)"
+     "text": "Units in the degree requirements are given as ranges that add up to 149-151; the catalog total is 150 (the plan counts the low end of each range)"
     }
    ],
    "notes": [
     {
      "table": "core",
-     "kind": "lost_amounts",
+     "kind": "free_text",
      "text": "Select from the following: 2",
      "units": [
       10,
@@ -8326,6 +8417,20 @@
       "WGQS 3350"
      ]
     ],
+    "amount": {
+     "units": [
+      16,
+      16
+     ],
+     "text": "Select from the following:",
+     "line": "data/raw/programs-all/biological-sciences-bs.html:588",
+     "rows": [
+      "Select any BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences"
+     ],
+     "groups": [
+      "biological-sciences-bs-g16"
+     ]
+    },
     "id": "biological-sciences-bs-g16",
     "elective": true
    }
@@ -8439,7 +8544,7 @@
      {
       "source": "concentration",
       "section": "Approved Electives 2,3,4,5",
-      "label": "Any 3000-4000 level BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences",
+      "label": "Approved Electives 2,3,4,5",
       "kind": "choose",
       "units": null,
       "options": [
@@ -8520,6 +8625,20 @@
         "WGQS 3350"
        ]
       ],
+      "amount": {
+       "units": [
+        11,
+        11
+       ],
+       "text": "Select from the following (a minimum of 3 units must be 3000-4000 level):",
+       "line": "data/raw/programs-all/biological-sciences-bs.html:591",
+       "rows": [
+        "Any 3000-4000 level BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences"
+       ],
+       "groups": [
+        "biological-sciences-bs-anatomy-and-physiology-g4"
+       ]
+      },
       "elective": true,
       "id": "biological-sciences-bs-anatomy-and-physiology-g4"
      }
@@ -8724,6 +8843,20 @@
         "STAT 4790"
        ]
       ],
+      "amount": {
+       "units": [
+        12,
+        12
+       ],
+       "text": "Select from the following:",
+       "line": "data/raw/programs-all/biological-sciences-bs.html:594",
+       "rows": [
+        "Select any 3000-4000 level BIO, BOT, MCRO, or MSCI courses, except those excluded for major credit in Biological Sciences"
+       ],
+       "groups": [
+        "biological-sciences-bs-ecology-evolution-biodiversity-and-conservation-g4"
+       ]
+      },
       "elective": true,
       "id": "biological-sciences-bs-ecology-evolution-biodiversity-and-conservation-g4"
      }
@@ -8928,7 +9061,7 @@
      "table": "general curriculum",
      "kind": "free_text",
      "line": "data/raw/programs-all/biological-sciences-bs.html:588",
-     "text": "“Select from the following: Select any BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences” (16 units) in A minimum of 3 units must be BIO, BOT, MCRO, or MSCI course(s) is free text, not read as courses"
+     "text": "“Select any BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences” (part of 16 units) in A minimum of 3 units must be BIO, BOT, MCRO, or MSCI course(s) is free text, not read as courses"
     }
    ],
    "notes": [
@@ -8957,13 +9090,14 @@
     {
      "table": "general curriculum",
      "kind": "free_text",
-     "text": "Select from the following: Select any BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences",
-     "units": [
+     "text": "Select any BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences",
+     "units": null,
+     "under": "A minimum of 3 units must be BIO, BOT, MCRO, or MSCI course(s)",
+     "line": "data/raw/programs-all/biological-sciences-bs.html:588",
+     "of": [
       16,
       16
-     ],
-     "under": "A minimum of 3 units must be BIO, BOT, MCRO, or MSCI course(s)",
-     "line": "data/raw/programs-all/biological-sciences-bs.html:588"
+     ]
     }
    ],
    "concentrations": {
@@ -8974,20 +9108,21 @@
        "table": "concentration",
        "kind": "free_text",
        "line": "data/raw/programs-all/biological-sciences-bs.html:591",
-       "text": "“Select from the following (a minimum of 3 units must be 3000-4000 level):” (11 units) in Approved Electives 2,3,4,5 is free text, not read as courses"
+       "text": "“Any 3000-4000 level BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences” (part of 11 units) in Approved Electives 2,3,4,5 is free text, not read as courses"
       }
      ],
      "notes": [
       {
        "table": "concentration",
        "kind": "free_text",
-       "text": "Select from the following (a minimum of 3 units must be 3000-4000 level):",
-       "units": [
+       "text": "Any 3000-4000 level BIO, BOT, MCRO, or MSCI courses except those excluded for major credit in Biological Sciences",
+       "units": null,
+       "under": "Approved Electives 2,3,4,5",
+       "line": "data/raw/programs-all/biological-sciences-bs.html:591",
+       "of": [
         11,
         11
-       ],
-       "under": "Approved Electives 2,3,4,5",
-       "line": "data/raw/programs-all/biological-sciences-bs.html:591"
+       ]
       }
      ]
     },
@@ -8996,22 +9131,23 @@
      "checks": [
       {
        "table": "concentration",
-       "kind": "lost_amount",
+       "kind": "free_text",
        "line": "data/raw/programs-all/biological-sciences-bs.html:594",
-       "text": "12 units of Approved Electives 3,4,5,6,7 not read (catalog line “Select from the following:”)"
+       "text": "“Select any 3000-4000 level BIO, BOT, MCRO, or MSCI courses, except those excluded for major credit in Biological Sciences” (part of 12 units) in Approved Electives 3,4,5,6,7 is free text, not read as courses"
       }
      ],
      "notes": [
       {
        "table": "concentration",
-       "kind": "lost_amounts",
-       "text": "Select from the following:",
-       "units": [
+       "kind": "free_text",
+       "text": "Select any 3000-4000 level BIO, BOT, MCRO, or MSCI courses, except those excluded for major credit in Biological Sciences",
+       "units": null,
+       "under": "Approved Electives 3,4,5,6,7",
+       "line": "data/raw/programs-all/biological-sciences-bs.html:594",
+       "of": [
         12,
         12
-       ],
-       "under": "Approved Electives 3,4,5,6,7",
-       "line": "data/raw/programs-all/biological-sciences-bs.html:594"
+       ]
       }
      ]
     },
@@ -11639,6 +11775,24 @@
         "STAT 3430"
        ]
       ],
+      "amount": {
+       "units": [
+        9,
+        11
+       ],
+       "text": "Select one track from the following: 2",
+       "line": "data/raw/programs-all/business-administration-bs.html:630",
+       "rows": [
+        "Financial Analytics Track",
+        "Financial Management Track",
+        "Financial Planning and Wealth Management Track"
+       ],
+       "groups": [
+        "business-administration-bs-financial-management-g4",
+        "business-administration-bs-financial-management-g5",
+        "business-administration-bs-financial-management-g6"
+       ]
+      },
       "elective": true,
       "id": "business-administration-bs-financial-management-g4"
      },
@@ -11674,6 +11828,24 @@
         "STAT 3430"
        ]
       ],
+      "amount": {
+       "units": [
+        9,
+        11
+       ],
+       "text": "Select one track from the following: 2",
+       "line": "data/raw/programs-all/business-administration-bs.html:630",
+       "rows": [
+        "Financial Analytics Track",
+        "Financial Management Track",
+        "Financial Planning and Wealth Management Track"
+       ],
+       "groups": [
+        "business-administration-bs-financial-management-g4",
+        "business-administration-bs-financial-management-g5",
+        "business-administration-bs-financial-management-g6"
+       ]
+      },
       "elective": true,
       "id": "business-administration-bs-financial-management-g5"
      },
@@ -11703,6 +11875,24 @@
         "STAT 3430"
        ]
       ],
+      "amount": {
+       "units": [
+        9,
+        11
+       ],
+       "text": "Select one track from the following: 2",
+       "line": "data/raw/programs-all/business-administration-bs.html:630",
+       "rows": [
+        "Financial Analytics Track",
+        "Financial Management Track",
+        "Financial Planning and Wealth Management Track"
+       ],
+       "groups": [
+        "business-administration-bs-financial-management-g4",
+        "business-administration-bs-financial-management-g5",
+        "business-administration-bs-financial-management-g6"
+       ]
+      },
       "elective": true,
       "id": "business-administration-bs-financial-management-g6"
      }
@@ -12244,24 +12434,12 @@
      "checks": [
       {
        "table": "concentration",
-       "kind": "free_text",
+       "kind": "tracks",
        "line": "data/raw/programs-all/business-administration-bs.html:630",
-       "text": "“Select one track from the following: 2” (9-11 units) in Required Courses 1 is free text, not read as courses"
+       "text": "“Select one track from the following: 2” (9-11 units) in “Financial Management” sets a rule on which of its 3 lists to take from; the plan does not check that rule"
       }
      ],
-     "notes": [
-      {
-       "table": "concentration",
-       "kind": "free_text",
-       "text": "Select one track from the following: 2",
-       "units": [
-        9,
-        11
-       ],
-       "under": "Required Courses 1",
-       "line": "data/raw/programs-all/business-administration-bs.html:630"
-      }
-     ]
+     "notes": []
     },
     "information-systems-and-analytics": {
      "status": "pass",
@@ -12570,6 +12748,23 @@
       "CHEM 4430"
      ]
     ],
+    "amount": {
+     "units": [
+      8,
+      10
+     ],
+     "text": "Select courses from two different subdisciplines from the following:",
+     "line": "data/raw/programs-all/chemistry-bs.html:579",
+     "rows": [],
+     "groups": [
+      "chemistry-bs-g15",
+      "chemistry-bs-g16",
+      "chemistry-bs-g17",
+      "chemistry-bs-g18",
+      "chemistry-bs-g19",
+      "chemistry-bs-g20"
+     ]
+    },
     "id": "chemistry-bs-g15",
     "elective": true
    },
@@ -12584,6 +12779,23 @@
       "CHEM 3356"
      ]
     ],
+    "amount": {
+     "units": [
+      8,
+      10
+     ],
+     "text": "Select courses from two different subdisciplines from the following:",
+     "line": "data/raw/programs-all/chemistry-bs.html:579",
+     "rows": [],
+     "groups": [
+      "chemistry-bs-g15",
+      "chemistry-bs-g16",
+      "chemistry-bs-g17",
+      "chemistry-bs-g18",
+      "chemistry-bs-g19",
+      "chemistry-bs-g20"
+     ]
+    },
     "id": "chemistry-bs-g16",
     "elective": true
    },
@@ -12599,6 +12811,23 @@
       "CHEM 3321"
      ]
     ],
+    "amount": {
+     "units": [
+      8,
+      10
+     ],
+     "text": "Select courses from two different subdisciplines from the following:",
+     "line": "data/raw/programs-all/chemistry-bs.html:579",
+     "rows": [],
+     "groups": [
+      "chemistry-bs-g15",
+      "chemistry-bs-g16",
+      "chemistry-bs-g17",
+      "chemistry-bs-g18",
+      "chemistry-bs-g19",
+      "chemistry-bs-g20"
+     ]
+    },
     "id": "chemistry-bs-g17",
     "elective": true
    },
@@ -12613,6 +12842,23 @@
       "CHEM 2244"
      ]
     ],
+    "amount": {
+     "units": [
+      8,
+      10
+     ],
+     "text": "Select courses from two different subdisciplines from the following:",
+     "line": "data/raw/programs-all/chemistry-bs.html:579",
+     "rows": [],
+     "groups": [
+      "chemistry-bs-g15",
+      "chemistry-bs-g16",
+      "chemistry-bs-g17",
+      "chemistry-bs-g18",
+      "chemistry-bs-g19",
+      "chemistry-bs-g20"
+     ]
+    },
     "id": "chemistry-bs-g18",
     "elective": true
    },
@@ -12628,6 +12874,23 @@
       "CHEM 3395"
      ]
     ],
+    "amount": {
+     "units": [
+      8,
+      10
+     ],
+     "text": "Select courses from two different subdisciplines from the following:",
+     "line": "data/raw/programs-all/chemistry-bs.html:579",
+     "rows": [],
+     "groups": [
+      "chemistry-bs-g15",
+      "chemistry-bs-g16",
+      "chemistry-bs-g17",
+      "chemistry-bs-g18",
+      "chemistry-bs-g19",
+      "chemistry-bs-g20"
+     ]
+    },
     "id": "chemistry-bs-g19",
     "elective": true
    },
@@ -12643,6 +12906,23 @@
       "CHEM 4481"
      ]
     ],
+    "amount": {
+     "units": [
+      8,
+      10
+     ],
+     "text": "Select courses from two different subdisciplines from the following:",
+     "line": "data/raw/programs-all/chemistry-bs.html:579",
+     "rows": [],
+     "groups": [
+      "chemistry-bs-g15",
+      "chemistry-bs-g16",
+      "chemistry-bs-g17",
+      "chemistry-bs-g18",
+      "chemistry-bs-g19",
+      "chemistry-bs-g20"
+     ]
+    },
     "id": "chemistry-bs-g20",
     "elective": true
    },
@@ -13002,30 +13282,18 @@
    "checks": [
     {
      "table": "core",
-     "kind": "free_text",
-     "line": "data/raw/programs-all/chemistry-bs.html:579",
-     "text": "“Select courses from two different subdisciplines from the following:” (8-10 units) in Advanced Lecture/Laboratory Subdiscipline Extension Electives is free text, not read as courses"
-    },
-    {
-     "table": "core",
      "kind": "units_short",
      "line": "data/raw/programs-all/chemistry-bs.html:579",
      "text": "18 of the 120 units in the degree requirements are in no requirement read"
-    }
-   ],
-   "notes": [
+    },
     {
      "table": "core",
-     "kind": "free_text",
-     "text": "Select courses from two different subdisciplines from the following:",
-     "units": [
-      8,
-      10
-     ],
-     "under": "Advanced Lecture/Laboratory Subdiscipline Extension Electives",
-     "line": "data/raw/programs-all/chemistry-bs.html:579"
+     "kind": "tracks",
+     "line": "data/raw/programs-all/chemistry-bs.html:579",
+     "text": "“Select courses from two different subdisciplines from the following:” (8-10 units) in the degree requirements sets a rule on which of its 6 lists to take from; the plan does not check that rule"
     }
    ],
+   "notes": [],
    "concentrations": {
     "polymers-and-coatings": {
      "status": "pass",
@@ -14626,6 +14894,22 @@
       "COMS 4435"
      ]
     ],
+    "amount": {
+     "units": [
+      18,
+      18
+     ],
+     "text": "Select from the following focus areas or any courses in the list below:",
+     "line": "data/raw/programs-all/communication-studies-ba.html:575",
+     "rows": [],
+     "groups": [
+      "communication-studies-ba-g11",
+      "communication-studies-ba-g12",
+      "communication-studies-ba-g13",
+      "communication-studies-ba-g14",
+      "communication-studies-ba-g15"
+     ]
+    },
     "id": "communication-studies-ba-g11",
     "elective": true
    },
@@ -14670,6 +14954,22 @@
       "ISLA 3303"
      ]
     ],
+    "amount": {
+     "units": [
+      18,
+      18
+     ],
+     "text": "Select from the following focus areas or any courses in the list below:",
+     "line": "data/raw/programs-all/communication-studies-ba.html:575",
+     "rows": [],
+     "groups": [
+      "communication-studies-ba-g11",
+      "communication-studies-ba-g12",
+      "communication-studies-ba-g13",
+      "communication-studies-ba-g14",
+      "communication-studies-ba-g15"
+     ]
+    },
     "id": "communication-studies-ba-g12",
     "elective": true
    },
@@ -14723,6 +15023,22 @@
       "COMS 4435"
      ]
     ],
+    "amount": {
+     "units": [
+      18,
+      18
+     ],
+     "text": "Select from the following focus areas or any courses in the list below:",
+     "line": "data/raw/programs-all/communication-studies-ba.html:575",
+     "rows": [],
+     "groups": [
+      "communication-studies-ba-g11",
+      "communication-studies-ba-g12",
+      "communication-studies-ba-g13",
+      "communication-studies-ba-g14",
+      "communication-studies-ba-g15"
+     ]
+    },
     "id": "communication-studies-ba-g13",
     "elective": true
    },
@@ -14779,6 +15095,22 @@
       "COMS 4435"
      ]
     ],
+    "amount": {
+     "units": [
+      18,
+      18
+     ],
+     "text": "Select from the following focus areas or any courses in the list below:",
+     "line": "data/raw/programs-all/communication-studies-ba.html:575",
+     "rows": [],
+     "groups": [
+      "communication-studies-ba-g11",
+      "communication-studies-ba-g12",
+      "communication-studies-ba-g13",
+      "communication-studies-ba-g14",
+      "communication-studies-ba-g15"
+     ]
+    },
     "id": "communication-studies-ba-g14",
     "elective": true
    },
@@ -14820,6 +15152,22 @@
       "BUS 4458"
      ]
     ],
+    "amount": {
+     "units": [
+      18,
+      18
+     ],
+     "text": "Select from the following focus areas or any courses in the list below:",
+     "line": "data/raw/programs-all/communication-studies-ba.html:575",
+     "rows": [],
+     "groups": [
+      "communication-studies-ba-g11",
+      "communication-studies-ba-g12",
+      "communication-studies-ba-g13",
+      "communication-studies-ba-g14",
+      "communication-studies-ba-g15"
+     ]
+    },
     "id": "communication-studies-ba-g15",
     "elective": true
    },
@@ -14877,27 +15225,16 @@
      "table": "core",
      "kind": "free_text",
      "line": "data/raw/programs-all/communication-studies-ba.html:575",
-     "text": "“Select from the following focus areas or any courses in the list below:” (18 units) in Focus Area is free text, not read as courses"
+     "text": "“Select any 3000-4000 level COMS courses 4, 5” (6 units) in COMS Electives is free text, not read as courses"
     },
     {
      "table": "core",
-     "kind": "free_text",
+     "kind": "tracks",
      "line": "data/raw/programs-all/communication-studies-ba.html:575",
-     "text": "“Select any 3000-4000 level COMS courses 4, 5” (6 units) in COMS Electives is free text, not read as courses"
+     "text": "“Select from the following focus areas or any courses in the list below:” (18 units) in the degree requirements sets a rule on which of its 5 lists to take from; the plan does not check that rule"
     }
    ],
    "notes": [
-    {
-     "table": "core",
-     "kind": "free_text",
-     "text": "Select from the following focus areas or any courses in the list below:",
-     "units": [
-      18,
-      18
-     ],
-     "under": "Focus Area",
-     "line": "data/raw/programs-all/communication-studies-ba.html:575"
-    },
     {
      "table": "core",
      "kind": "free_text",
@@ -16333,6 +16670,32 @@
       "STAT 3520"
      ]
     ],
+    "amount": {
+     "units": [
+      18,
+      18
+     ],
+     "text": "Select from the following: 2",
+     "line": "data/raw/programs-all/dairy-science-bs.html:575",
+     "rows": [
+      "Select any ASCI or DSCI courses",
+      "Agribusiness",
+      "Agricultural Communication",
+      "Agricultural Education",
+      "Agricultural Leadership",
+      "Biotechnology",
+      "Crop Science",
+      "Environmental Soil Science",
+      "Food Science",
+      "Meat Science and Processing",
+      "Rangeland Ecology and Management",
+      "Spanish",
+      "Water Science"
+     ],
+     "groups": [
+      "dairy-science-bs-g17"
+     ]
+    },
     "id": "dairy-science-bs-g17",
     "elective": true
    },
@@ -16439,22 +16802,23 @@
    "checks": [
     {
      "table": "core",
-     "kind": "lost_amount",
+     "kind": "free_text",
      "line": "data/raw/programs-all/dairy-science-bs.html:575",
-     "text": "18 units of Approved Electives not read (catalog line “Select from the following: 2”)"
+     "text": "“Select any ASCI or DSCI courses” (part of 18 units) in Approved Electives is free text, not read as courses"
     }
    ],
    "notes": [
     {
      "table": "core",
-     "kind": "lost_amounts",
-     "text": "Select from the following: 2",
-     "units": [
+     "kind": "free_text",
+     "text": "Select any ASCI or DSCI courses",
+     "units": null,
+     "under": "Approved Electives",
+     "line": "data/raw/programs-all/dairy-science-bs.html:575",
+     "of": [
       18,
       18
-     ],
-     "under": "Approved Electives",
-     "line": "data/raw/programs-all/dairy-science-bs.html:575"
+     ]
     }
    ],
    "concentrations": {}
@@ -18285,6 +18649,24 @@
         "STAT 3430"
        ]
       ],
+      "amount": {
+       "units": [
+        9,
+        11
+       ],
+       "text": "Select one track from the following: 2",
+       "line": "data/raw/programs-all/economics-bs.html:637",
+       "rows": [
+        "Financial Analytics Track",
+        "Financial Management Track",
+        "Financial Planning and Wealth Management Track"
+       ],
+       "groups": [
+        "economics-bs-financial-management-g4",
+        "economics-bs-financial-management-g5",
+        "economics-bs-financial-management-g6"
+       ]
+      },
       "elective": true,
       "id": "economics-bs-financial-management-g4"
      },
@@ -18320,6 +18702,24 @@
         "STAT 3430"
        ]
       ],
+      "amount": {
+       "units": [
+        9,
+        11
+       ],
+       "text": "Select one track from the following: 2",
+       "line": "data/raw/programs-all/economics-bs.html:637",
+       "rows": [
+        "Financial Analytics Track",
+        "Financial Management Track",
+        "Financial Planning and Wealth Management Track"
+       ],
+       "groups": [
+        "economics-bs-financial-management-g4",
+        "economics-bs-financial-management-g5",
+        "economics-bs-financial-management-g6"
+       ]
+      },
       "elective": true,
       "id": "economics-bs-financial-management-g5"
      },
@@ -18349,6 +18749,24 @@
         "STAT 3430"
        ]
       ],
+      "amount": {
+       "units": [
+        9,
+        11
+       ],
+       "text": "Select one track from the following: 2",
+       "line": "data/raw/programs-all/economics-bs.html:637",
+       "rows": [
+        "Financial Analytics Track",
+        "Financial Management Track",
+        "Financial Planning and Wealth Management Track"
+       ],
+       "groups": [
+        "economics-bs-financial-management-g4",
+        "economics-bs-financial-management-g5",
+        "economics-bs-financial-management-g6"
+       ]
+      },
       "elective": true,
       "id": "economics-bs-financial-management-g6"
      }
@@ -18910,24 +19328,12 @@
      "checks": [
       {
        "table": "concentration",
-       "kind": "free_text",
+       "kind": "tracks",
        "line": "data/raw/programs-all/economics-bs.html:637",
-       "text": "“Select one track from the following: 2” (9-11 units) in Required Courses 1 is free text, not read as courses"
+       "text": "“Select one track from the following: 2” (9-11 units) in “Financial Management” sets a rule on which of its 3 lists to take from; the plan does not check that rule"
       }
      ],
-     "notes": [
-      {
-       "table": "concentration",
-       "kind": "free_text",
-       "text": "Select one track from the following: 2",
-       "units": [
-        9,
-        11
-       ],
-       "under": "Required Courses 1",
-       "line": "data/raw/programs-all/economics-bs.html:637"
-      }
-     ]
+     "notes": []
     },
     "information-systems-and-analytics": {
      "status": "pass",
@@ -20791,7 +21197,7 @@
    {
     "source": "core",
     "section": "Major Courses",
-    "label": "A minimum of 6 units from the following:",
+    "label": "Technical Electives",
     "kind": "choose",
     "units": null,
     "options": [
@@ -20847,6 +21253,21 @@
       "CE 5541"
      ]
     ],
+    "amount": {
+     "units": [
+      13,
+      13
+     ],
+     "text": "Select from the following:",
+     "line": "data/raw/programs-all/environmental-engineering-bs.html:575",
+     "rows": [
+      "A minimum of 6 units of any 3000, 4000, or 5000 level ENVE class not taken to satisfy other curriculum requirements, with the following exceptions: ENVE 5500, ENVE 5591 & ENVE 5592, ENVE 5597, ENVE 5599, or classes that satisfy a General Education requirement. 2",
+      "A minimum of 6 units from the following:"
+     ],
+     "groups": [
+      "environmental-engineering-bs-g17"
+     ]
+    },
     "id": "environmental-engineering-bs-g17",
     "elective": true
    },
@@ -21057,20 +21478,21 @@
      "table": "core",
      "kind": "free_text",
      "line": "data/raw/programs-all/environmental-engineering-bs.html:575",
-     "text": "“Select from the following:” (13 units) in Technical Electives is free text, not read as courses"
+     "text": "“A minimum of 6 units of any 3000, 4000, or 5000 level ENVE class not taken to satisfy other curriculum requirements, with the following exceptions: ENVE 5500, ENVE 5591 & ENVE 5592, ENVE 5597, ENVE 5599, or classes that satisfy a General Education requirement. 2” (part of 13 units) in Technical Electives is free text, not read as courses"
     }
    ],
    "notes": [
     {
      "table": "core",
      "kind": "free_text",
-     "text": "Select from the following:",
-     "units": [
+     "text": "A minimum of 6 units of any 3000, 4000, or 5000 level ENVE class not taken to satisfy other curriculum requirements, with the following exceptions: ENVE 5500, ENVE 5591 & ENVE 5592, ENVE 5597, ENVE 5599, or classes that satisfy a General Education requirement. 2",
+     "units": null,
+     "under": "Technical Electives",
+     "line": "data/raw/programs-all/environmental-engineering-bs.html:575",
+     "of": [
       13,
       13
-     ],
-     "under": "Technical Electives",
-     "line": "data/raw/programs-all/environmental-engineering-bs.html:575"
+     ]
     }
    ],
    "concentrations": {}
@@ -22836,6 +23258,21 @@
         "KINE 3324"
        ]
       ],
+      "amount": {
+       "units": [
+        9,
+        9
+       ],
+       "text": "Select from the following:",
+       "line": "data/raw/programs-all/experience-and-event-management-bs.html:589",
+       "rows": [],
+       "groups": [
+        "experience-and-event-management-bs-sport-and-recreation-management-g3",
+        "experience-and-event-management-bs-sport-and-recreation-management-g4",
+        "experience-and-event-management-bs-sport-and-recreation-management-g5",
+        "experience-and-event-management-bs-sport-and-recreation-management-g6"
+       ]
+      },
       "elective": true,
       "id": "experience-and-event-management-bs-sport-and-recreation-management-g3"
      },
@@ -22907,6 +23344,21 @@
         "PSC 3391"
        ]
       ],
+      "amount": {
+       "units": [
+        9,
+        9
+       ],
+       "text": "Select from the following:",
+       "line": "data/raw/programs-all/experience-and-event-management-bs.html:589",
+       "rows": [],
+       "groups": [
+        "experience-and-event-management-bs-sport-and-recreation-management-g3",
+        "experience-and-event-management-bs-sport-and-recreation-management-g4",
+        "experience-and-event-management-bs-sport-and-recreation-management-g5",
+        "experience-and-event-management-bs-sport-and-recreation-management-g6"
+       ]
+      },
       "elective": true,
       "id": "experience-and-event-management-bs-sport-and-recreation-management-g4"
      },
@@ -22954,6 +23406,21 @@
         "KINE 3324"
        ]
       ],
+      "amount": {
+       "units": [
+        9,
+        9
+       ],
+       "text": "Select from the following:",
+       "line": "data/raw/programs-all/experience-and-event-management-bs.html:589",
+       "rows": [],
+       "groups": [
+        "experience-and-event-management-bs-sport-and-recreation-management-g3",
+        "experience-and-event-management-bs-sport-and-recreation-management-g4",
+        "experience-and-event-management-bs-sport-and-recreation-management-g5",
+        "experience-and-event-management-bs-sport-and-recreation-management-g6"
+       ]
+      },
       "elective": true,
       "id": "experience-and-event-management-bs-sport-and-recreation-management-g5"
      },
@@ -23019,6 +23486,21 @@
         "POLS 3351"
        ]
       ],
+      "amount": {
+       "units": [
+        9,
+        9
+       ],
+       "text": "Select from the following:",
+       "line": "data/raw/programs-all/experience-and-event-management-bs.html:589",
+       "rows": [],
+       "groups": [
+        "experience-and-event-management-bs-sport-and-recreation-management-g3",
+        "experience-and-event-management-bs-sport-and-recreation-management-g4",
+        "experience-and-event-management-bs-sport-and-recreation-management-g5",
+        "experience-and-event-management-bs-sport-and-recreation-management-g6"
+       ]
+      },
       "elective": true,
       "id": "experience-and-event-management-bs-sport-and-recreation-management-g6"
      }
@@ -23162,6 +23644,20 @@
         "WVIT 4433"
        ]
       ],
+      "amount": {
+       "units": [
+        6,
+        6
+       ],
+       "text": "Select from the following:",
+       "line": "data/raw/programs-all/experience-and-event-management-bs.html:592",
+       "rows": [],
+       "groups": [
+        "experience-and-event-management-bs-tourism-hospitality-and-destination-management-g4",
+        "experience-and-event-management-bs-tourism-hospitality-and-destination-management-g5",
+        "experience-and-event-management-bs-tourism-hospitality-and-destination-management-g6"
+       ]
+      },
       "elective": true,
       "id": "experience-and-event-management-bs-tourism-hospitality-and-destination-management-g4"
      },
@@ -23254,6 +23750,20 @@
         "WVIT 4433"
        ]
       ],
+      "amount": {
+       "units": [
+        6,
+        6
+       ],
+       "text": "Select from the following:",
+       "line": "data/raw/programs-all/experience-and-event-management-bs.html:592",
+       "rows": [],
+       "groups": [
+        "experience-and-event-management-bs-tourism-hospitality-and-destination-management-g4",
+        "experience-and-event-management-bs-tourism-hospitality-and-destination-management-g5",
+        "experience-and-event-management-bs-tourism-hospitality-and-destination-management-g6"
+       ]
+      },
       "elective": true,
       "id": "experience-and-event-management-bs-tourism-hospitality-and-destination-management-g5"
      },
@@ -23355,6 +23865,20 @@
         "WVIT 4433"
        ]
       ],
+      "amount": {
+       "units": [
+        6,
+        6
+       ],
+       "text": "Select from the following:",
+       "line": "data/raw/programs-all/experience-and-event-management-bs.html:592",
+       "rows": [],
+       "groups": [
+        "experience-and-event-management-bs-tourism-hospitality-and-destination-management-g4",
+        "experience-and-event-management-bs-tourism-hospitality-and-destination-management-g5",
+        "experience-and-event-management-bs-tourism-hospitality-and-destination-management-g6"
+       ]
+      },
       "elective": true,
       "id": "experience-and-event-management-bs-tourism-hospitality-and-destination-management-g6"
      }
@@ -23381,52 +23905,14 @@
      "notes": []
     },
     "sport-and-recreation-management": {
-     "status": "needs work",
-     "checks": [
-      {
-       "table": "concentration",
-       "kind": "free_text",
-       "line": "data/raw/programs-all/experience-and-event-management-bs.html:589",
-       "text": "“Select from the following:” (9 units) in Approved Electives is free text, not read as courses"
-      }
-     ],
-     "notes": [
-      {
-       "table": "concentration",
-       "kind": "free_text",
-       "text": "Select from the following:",
-       "units": [
-        9,
-        9
-       ],
-       "under": "Approved Electives",
-       "line": "data/raw/programs-all/experience-and-event-management-bs.html:589"
-      }
-     ]
+     "status": "pass",
+     "checks": [],
+     "notes": []
     },
     "tourism-hospitality-and-destination-management": {
-     "status": "needs work",
-     "checks": [
-      {
-       "table": "concentration",
-       "kind": "free_text",
-       "line": "data/raw/programs-all/experience-and-event-management-bs.html:592",
-       "text": "“Select from the following:” (6 units) in Approved Electives is free text, not read as courses"
-      }
-     ],
-     "notes": [
-      {
-       "table": "concentration",
-       "kind": "free_text",
-       "text": "Select from the following:",
-       "units": [
-        6,
-        6
-       ],
-       "under": "Approved Electives",
-       "line": "data/raw/programs-all/experience-and-event-management-bs.html:592"
-      }
-     ]
+     "status": "pass",
+     "checks": [],
+     "notes": []
     }
    }
   }
@@ -28153,6 +28639,26 @@
         "ITP 4498"
        ]
       ],
+      "amount": {
+       "units": [
+        6,
+        8
+       ],
+       "text": "Select from the following: 1",
+       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:592",
+       "rows": [
+        "Industrial Technology and Packaging",
+        "Business Analytics",
+        "Business Management",
+        "Entrepreneurship"
+       ],
+       "groups": [
+        "industrial-technology-packaging-bs-industrial-technology-g8",
+        "industrial-technology-packaging-bs-industrial-technology-g9",
+        "industrial-technology-packaging-bs-industrial-technology-g10",
+        "industrial-technology-packaging-bs-industrial-technology-g11"
+       ]
+      },
       "elective": true,
       "id": "industrial-technology-packaging-bs-industrial-technology-g8"
      },
@@ -28170,6 +28676,26 @@
         "BUS 3393"
        ]
       ],
+      "amount": {
+       "units": [
+        6,
+        8
+       ],
+       "text": "Select from the following: 1",
+       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:592",
+       "rows": [
+        "Industrial Technology and Packaging",
+        "Business Analytics",
+        "Business Management",
+        "Entrepreneurship"
+       ],
+       "groups": [
+        "industrial-technology-packaging-bs-industrial-technology-g8",
+        "industrial-technology-packaging-bs-industrial-technology-g9",
+        "industrial-technology-packaging-bs-industrial-technology-g10",
+        "industrial-technology-packaging-bs-industrial-technology-g11"
+       ]
+      },
       "elective": true,
       "id": "industrial-technology-packaging-bs-industrial-technology-g9"
      },
@@ -28201,6 +28727,26 @@
         "BUS 4489A"
        ]
       ],
+      "amount": {
+       "units": [
+        6,
+        8
+       ],
+       "text": "Select from the following: 1",
+       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:592",
+       "rows": [
+        "Industrial Technology and Packaging",
+        "Business Analytics",
+        "Business Management",
+        "Entrepreneurship"
+       ],
+       "groups": [
+        "industrial-technology-packaging-bs-industrial-technology-g8",
+        "industrial-technology-packaging-bs-industrial-technology-g9",
+        "industrial-technology-packaging-bs-industrial-technology-g10",
+        "industrial-technology-packaging-bs-industrial-technology-g11"
+       ]
+      },
       "elective": true,
       "id": "industrial-technology-packaging-bs-industrial-technology-g10"
      },
@@ -28218,6 +28764,26 @@
         "BUS 3313"
        ]
       ],
+      "amount": {
+       "units": [
+        6,
+        8
+       ],
+       "text": "Select from the following: 1",
+       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:592",
+       "rows": [
+        "Industrial Technology and Packaging",
+        "Business Analytics",
+        "Business Management",
+        "Entrepreneurship"
+       ],
+       "groups": [
+        "industrial-technology-packaging-bs-industrial-technology-g8",
+        "industrial-technology-packaging-bs-industrial-technology-g9",
+        "industrial-technology-packaging-bs-industrial-technology-g10",
+        "industrial-technology-packaging-bs-industrial-technology-g11"
+       ]
+      },
       "elective": true,
       "id": "industrial-technology-packaging-bs-industrial-technology-g11"
      }
@@ -28403,6 +28969,28 @@
         "ITP 4428"
        ]
       ],
+      "amount": {
+       "units": [
+        9,
+        11
+       ],
+       "text": "Select from the following: 1",
+       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:595",
+       "rows": [
+        "Industrial Technology and Packaging",
+        "Food Science",
+        "Business Analytics",
+        "Business Management",
+        "Entrepreneurship"
+       ],
+       "groups": [
+        "industrial-technology-packaging-bs-packaging-g7",
+        "industrial-technology-packaging-bs-packaging-g8",
+        "industrial-technology-packaging-bs-packaging-g9",
+        "industrial-technology-packaging-bs-packaging-g10",
+        "industrial-technology-packaging-bs-packaging-g11"
+       ]
+      },
       "elective": true,
       "id": "industrial-technology-packaging-bs-packaging-g7"
      },
@@ -28417,6 +29005,28 @@
         "FSN 3319"
        ]
       ],
+      "amount": {
+       "units": [
+        9,
+        11
+       ],
+       "text": "Select from the following: 1",
+       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:595",
+       "rows": [
+        "Industrial Technology and Packaging",
+        "Food Science",
+        "Business Analytics",
+        "Business Management",
+        "Entrepreneurship"
+       ],
+       "groups": [
+        "industrial-technology-packaging-bs-packaging-g7",
+        "industrial-technology-packaging-bs-packaging-g8",
+        "industrial-technology-packaging-bs-packaging-g9",
+        "industrial-technology-packaging-bs-packaging-g10",
+        "industrial-technology-packaging-bs-packaging-g11"
+       ]
+      },
       "elective": true,
       "id": "industrial-technology-packaging-bs-packaging-g8"
      },
@@ -28434,6 +29044,28 @@
         "BUS 3393"
        ]
       ],
+      "amount": {
+       "units": [
+        9,
+        11
+       ],
+       "text": "Select from the following: 1",
+       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:595",
+       "rows": [
+        "Industrial Technology and Packaging",
+        "Food Science",
+        "Business Analytics",
+        "Business Management",
+        "Entrepreneurship"
+       ],
+       "groups": [
+        "industrial-technology-packaging-bs-packaging-g7",
+        "industrial-technology-packaging-bs-packaging-g8",
+        "industrial-technology-packaging-bs-packaging-g9",
+        "industrial-technology-packaging-bs-packaging-g10",
+        "industrial-technology-packaging-bs-packaging-g11"
+       ]
+      },
       "elective": true,
       "id": "industrial-technology-packaging-bs-packaging-g9"
      },
@@ -28465,6 +29097,28 @@
         "BUS 4489A"
        ]
       ],
+      "amount": {
+       "units": [
+        9,
+        11
+       ],
+       "text": "Select from the following: 1",
+       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:595",
+       "rows": [
+        "Industrial Technology and Packaging",
+        "Food Science",
+        "Business Analytics",
+        "Business Management",
+        "Entrepreneurship"
+       ],
+       "groups": [
+        "industrial-technology-packaging-bs-packaging-g7",
+        "industrial-technology-packaging-bs-packaging-g8",
+        "industrial-technology-packaging-bs-packaging-g9",
+        "industrial-technology-packaging-bs-packaging-g10",
+        "industrial-technology-packaging-bs-packaging-g11"
+       ]
+      },
       "elective": true,
       "id": "industrial-technology-packaging-bs-packaging-g10"
      },
@@ -28482,6 +29136,28 @@
         "BUS 3313"
        ]
       ],
+      "amount": {
+       "units": [
+        9,
+        11
+       ],
+       "text": "Select from the following: 1",
+       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:595",
+       "rows": [
+        "Industrial Technology and Packaging",
+        "Food Science",
+        "Business Analytics",
+        "Business Management",
+        "Entrepreneurship"
+       ],
+       "groups": [
+        "industrial-technology-packaging-bs-packaging-g7",
+        "industrial-technology-packaging-bs-packaging-g8",
+        "industrial-technology-packaging-bs-packaging-g9",
+        "industrial-technology-packaging-bs-packaging-g10",
+        "industrial-technology-packaging-bs-packaging-g11"
+       ]
+      },
       "elective": true,
       "id": "industrial-technology-packaging-bs-packaging-g11"
      }
@@ -28503,52 +29179,14 @@
    "notes": [],
    "concentrations": {
     "industrial-technology": {
-     "status": "needs work",
-     "checks": [
-      {
-       "table": "concentration",
-       "kind": "free_text",
-       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:592",
-       "text": "“Select from the following: 1” (6-8 units) in Approved Electives is free text, not read as courses"
-      }
-     ],
-     "notes": [
-      {
-       "table": "concentration",
-       "kind": "free_text",
-       "text": "Select from the following: 1",
-       "units": [
-        6,
-        8
-       ],
-       "under": "Approved Electives",
-       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:592"
-      }
-     ]
+     "status": "pass",
+     "checks": [],
+     "notes": []
     },
     "packaging": {
-     "status": "needs work",
-     "checks": [
-      {
-       "table": "concentration",
-       "kind": "free_text",
-       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:595",
-       "text": "“Select from the following: 1” (9-11 units) in Approved Electives is free text, not read as courses"
-      }
-     ],
-     "notes": [
-      {
-       "table": "concentration",
-       "kind": "free_text",
-       "text": "Select from the following: 1",
-       "units": [
-        9,
-        11
-       ],
-       "under": "Approved Electives",
-       "line": "data/raw/programs-all/industrial-technology-packaging-bs.html:595"
-      }
-     ]
+     "status": "pass",
+     "checks": [],
+     "notes": []
     }
    }
   }
@@ -30317,6 +30955,19 @@
         "JOUR 3352"
        ]
       ],
+      "amount": {
+       "units": [
+        9,
+        9
+       ],
+       "text": "Select from the following:",
+       "line": "data/raw/programs-all/journalism-bs.html:591",
+       "rows": [],
+       "groups": [
+        "journalism-bs-news-g2",
+        "journalism-bs-news-g3"
+       ]
+      },
       "elective": true,
       "id": "journalism-bs-news-g2"
      },
@@ -30346,6 +30997,19 @@
         "JOUR 3378"
        ]
       ],
+      "amount": {
+       "units": [
+        9,
+        9
+       ],
+       "text": "Select from the following:",
+       "line": "data/raw/programs-all/journalism-bs.html:591",
+       "rows": [],
+       "groups": [
+        "journalism-bs-news-g2",
+        "journalism-bs-news-g3"
+       ]
+      },
       "elective": true,
       "id": "journalism-bs-news-g3"
      }
@@ -30628,28 +31292,9 @@
      "notes": []
     },
     "news": {
-     "status": "needs work",
-     "checks": [
-      {
-       "table": "concentration",
-       "kind": "free_text",
-       "line": "data/raw/programs-all/journalism-bs.html:591",
-       "text": "“Select from the following:” (9 units) in Required Courses is free text, not read as courses"
-      }
-     ],
-     "notes": [
-      {
-       "table": "concentration",
-       "kind": "free_text",
-       "text": "Select from the following:",
-       "units": [
-        9,
-        9
-       ],
-       "under": "Required Courses",
-       "line": "data/raw/programs-all/journalism-bs.html:591"
-      }
-     ]
+     "status": "pass",
+     "checks": [],
+     "notes": []
     },
     "public-relations": {
      "status": "pass",
@@ -32182,6 +32827,20 @@
       "CRP 4448"
      ]
     ],
+    "amount": {
+     "units": [
+      9,
+      9
+     ],
+     "text": "Select from the following:",
+     "line": "data/raw/programs-all/landscape-architecture-bla.html:575",
+     "rows": [],
+     "groups": [
+      "landscape-architecture-bla-g35",
+      "landscape-architecture-bla-g36",
+      "landscape-architecture-bla-g37"
+     ]
+    },
     "id": "landscape-architecture-bla-g35",
     "elective": true
    },
@@ -32217,6 +32876,20 @@
       "CRP 5538"
      ]
     ],
+    "amount": {
+     "units": [
+      9,
+      9
+     ],
+     "text": "Select from the following:",
+     "line": "data/raw/programs-all/landscape-architecture-bla.html:575",
+     "rows": [],
+     "groups": [
+      "landscape-architecture-bla-g35",
+      "landscape-architecture-bla-g36",
+      "landscape-architecture-bla-g37"
+     ]
+    },
     "id": "landscape-architecture-bla-g36",
     "elective": true
    },
@@ -32249,6 +32922,20 @@
       "LA 5521"
      ]
     ],
+    "amount": {
+     "units": [
+      9,
+      9
+     ],
+     "text": "Select from the following:",
+     "line": "data/raw/programs-all/landscape-architecture-bla.html:575",
+     "rows": [],
+     "groups": [
+      "landscape-architecture-bla-g35",
+      "landscape-architecture-bla-g36",
+      "landscape-architecture-bla-g37"
+     ]
+    },
     "id": "landscape-architecture-bla-g37",
     "elective": true
    },
@@ -32281,30 +32968,11 @@
   ],
   "dominance": null,
   "health": {
-   "status": "needs work",
-   "level": 4,
-   "label": "Needs work",
-   "checks": [
-    {
-     "table": "core",
-     "kind": "free_text",
-     "line": "data/raw/programs-all/landscape-architecture-bla.html:575",
-     "text": "“Select from the following:” (9 units) in CAED Designated Electives is free text, not read as courses"
-    }
-   ],
-   "notes": [
-    {
-     "table": "core",
-     "kind": "free_text",
-     "text": "Select from the following:",
-     "units": [
-      9,
-      9
-     ],
-     "under": "CAED Designated Electives",
-     "line": "data/raw/programs-all/landscape-architecture-bla.html:575"
-    }
-   ],
+   "status": "pass",
+   "level": 3,
+   "label": "Automated checks passed, not verified",
+   "checks": [],
+   "notes": [],
    "concentrations": {}
   }
  },
@@ -33041,14 +33709,14 @@
        "table": "concentration",
        "kind": "free_text",
        "line": "data/raw/programs-all/liberal-arts-engineering-studies-bs.html:610",
-       "text": "“Select from the following: 1,2,3,4” (16 units) in College of Liberal Arts Minor Coursework is free text, not read as courses"
+       "text": "“Select from the following: 1,2,3,4 Art History Asian Studies Child Development English Ethics, Public Policy, Science and Technology Ethnic Studies Gender, Race, Culture, Science and Technology Gerontology History Law and Society Linguistics Photography and Video Psychology Religious Studies Science Communication Social and Environmental Justice Studio Art Theatre” (16 units) in College of Liberal Arts Minor Coursework is free text, not read as courses"
       }
      ],
      "notes": [
       {
        "table": "concentration",
        "kind": "free_text",
-       "text": "Select from the following: 1,2,3,4",
+       "text": "Select from the following: 1,2,3,4 Art History Asian Studies Child Development English Ethics, Public Policy, Science and Technology Ethnic Studies Gender, Race, Culture, Science and Technology Gerontology History Law and Society Linguistics Photography and Video Psychology Religious Studies Science Communication Social and Environmental Justice Studio Art Theatre",
        "units": [
         16,
         16
@@ -34030,6 +34698,20 @@
         "ENGL 3347"
        ]
       ],
+      "amount": {
+       "units": [
+        3,
+        3
+       ],
+       "text": "Select from the following:",
+       "line": "data/raw/programs-all/liberal-studies-bs.html:605",
+       "rows": [],
+       "groups": [
+        "liberal-studies-bs-english-g3",
+        "liberal-studies-bs-english-g4",
+        "liberal-studies-bs-english-g5"
+       ]
+      },
       "elective": true,
       "id": "liberal-studies-bs-english-g3"
      },
@@ -34062,6 +34744,20 @@
         "ENGL 3339"
        ]
       ],
+      "amount": {
+       "units": [
+        3,
+        3
+       ],
+       "text": "Select from the following:",
+       "line": "data/raw/programs-all/liberal-studies-bs.html:605",
+       "rows": [],
+       "groups": [
+        "liberal-studies-bs-english-g3",
+        "liberal-studies-bs-english-g4",
+        "liberal-studies-bs-english-g5"
+       ]
+      },
       "elective": true,
       "id": "liberal-studies-bs-english-g4"
      },
@@ -34079,6 +34775,20 @@
         "ENGL 3351"
        ]
       ],
+      "amount": {
+       "units": [
+        3,
+        3
+       ],
+       "text": "Select from the following:",
+       "line": "data/raw/programs-all/liberal-studies-bs.html:605",
+       "rows": [],
+       "groups": [
+        "liberal-studies-bs-english-g3",
+        "liberal-studies-bs-english-g4",
+        "liberal-studies-bs-english-g5"
+       ]
+      },
       "elective": true,
       "id": "liberal-studies-bs-english-g5"
      }
@@ -34112,6 +34822,19 @@
         "CHEM 2240"
        ]
       ],
+      "amount": {
+       "units": [
+        7,
+        8
+       ],
+       "text": "Select from the following: 1, 2",
+       "line": "data/raw/programs-all/liberal-studies-bs.html:608",
+       "rows": [],
+       "groups": [
+        "liberal-studies-bs-science-g0",
+        "liberal-studies-bs-science-g1"
+       ]
+      },
       "elective": true,
       "id": "liberal-studies-bs-science-g0"
      },
@@ -34135,6 +34858,19 @@
         "PHYS 1141"
        ]
       ],
+      "amount": {
+       "units": [
+        7,
+        8
+       ],
+       "text": "Select from the following: 1, 2",
+       "line": "data/raw/programs-all/liberal-studies-bs.html:608",
+       "rows": [],
+       "groups": [
+        "liberal-studies-bs-science-g0",
+        "liberal-studies-bs-science-g1"
+       ]
+      },
       "elective": true,
       "id": "liberal-studies-bs-science-g1"
      },
@@ -34563,58 +35299,21 @@
      "notes": []
     },
     "english": {
-     "status": "needs work",
-     "checks": [
-      {
-       "table": "concentration",
-       "kind": "free_text",
-       "line": "data/raw/programs-all/liberal-studies-bs.html:605",
-       "text": "“Select from the following:” (3 units) in Approved Electives is free text, not read as courses"
-      }
-     ],
-     "notes": [
-      {
-       "table": "concentration",
-       "kind": "free_text",
-       "text": "Select from the following:",
-       "units": [
-        3,
-        3
-       ],
-       "under": "Approved Electives",
-       "line": "data/raw/programs-all/liberal-studies-bs.html:605"
-      }
-     ]
+     "status": "pass",
+     "checks": [],
+     "notes": []
     },
     "science": {
      "status": "needs work",
      "checks": [
       {
        "table": "concentration",
-       "kind": "free_text",
-       "line": "data/raw/programs-all/liberal-studies-bs.html:608",
-       "text": "“Select from the following: 1, 2” (7-8 units) in Required Courses is free text, not read as courses"
-      },
-      {
-       "table": "concentration",
        "kind": "unit_ranges",
        "line": "data/raw/programs-all/liberal-studies-bs.html:608",
-       "text": "Units in “Science” are given as ranges that add up to 11-13; the catalog total is 12 (the plan counts the low end of each range)"
+       "text": "Units in “Science” are given as ranges that add up to 11-14; the catalog total is 12 (the plan counts the low end of each range)"
       }
      ],
-     "notes": [
-      {
-       "table": "concentration",
-       "kind": "free_text",
-       "text": "Select from the following: 1, 2",
-       "units": [
-        7,
-        8
-       ],
-       "under": "Required Courses",
-       "line": "data/raw/programs-all/liberal-studies-bs.html:608"
-      }
-     ]
+     "notes": []
     },
     "social-science": {
      "status": "pass",
@@ -40292,6 +40991,23 @@
         "WVIT 4414"
        ]
       ],
+      "amount": {
+       "units": [
+        17,
+        17
+       ],
+       "text": "Select from the following: 1",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:585",
+       "rows": [
+        "Select any AGB or ECON courses 2",
+        "Select any BRAE courses 2",
+        "Select any CHEM or MICRO courses 2",
+        "Select any SPAN courses 2"
+       ],
+       "groups": [
+        "plant-sciences-bs-fruit-and-crop-science-g6"
+       ]
+      },
       "elective": true,
       "id": "plant-sciences-bs-fruit-and-crop-science-g6"
      }
@@ -40465,6 +41181,23 @@
         "PLSC 4450"
        ]
       ],
+      "amount": {
+       "units": [
+        15,
+        15
+       ],
+       "text": "Select from the following:",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:588",
+       "rows": [
+        "Select any AGB or ECON courses 1",
+        "Select any BRAE courses 1",
+        "Select any CHEM or MICRO courses 1",
+        "Select any SPAN courses 1"
+       ],
+       "groups": [
+        "plant-sciences-bs-environmental-horticultural-science-g7"
+       ]
+      },
       "elective": true,
       "id": "plant-sciences-bs-environmental-horticultural-science-g7"
      }
@@ -40644,6 +41377,23 @@
         "WVIT 4414"
        ]
       ],
+      "amount": {
+       "units": [
+        18,
+        18
+       ],
+       "text": "Select from the following:",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:591",
+       "rows": [
+        "Select any AGB or ECON courses 1",
+        "Select any BRAE courses 1",
+        "Select any CHEM or MCRO courses 1",
+        "Select any SPAN courses 1"
+       ],
+       "groups": [
+        "plant-sciences-bs-plant-protection-science-g6"
+       ]
+      },
       "elective": true,
       "id": "plant-sciences-bs-plant-protection-science-g6"
      }
@@ -40662,48 +41412,41 @@
      "checks": [
       {
        "table": "concentration",
-       "kind": "lost_amount",
+       "kind": "free_text",
        "line": "data/raw/programs-all/plant-sciences-bs.html:585",
-       "text": "17 units of Approved Electives not read (catalog line “Select from the following: 1”)"
+       "text": "“Select any AGB or ECON courses 2” (part of 17 units) in Approved Electives is free text, not read as courses"
       },
       {
        "table": "concentration",
        "kind": "free_text",
        "line": "data/raw/programs-all/plant-sciences-bs.html:585",
-       "text": "“Select any AGB or ECON courses 2” in Approved Electives is free text, not read as courses"
+       "text": "“Select any BRAE courses 2” (part of 17 units) in Approved Electives is free text, not read as courses"
       },
       {
        "table": "concentration",
        "kind": "free_text",
        "line": "data/raw/programs-all/plant-sciences-bs.html:585",
-       "text": "“Select any BRAE courses 2” in Approved Electives is free text, not read as courses"
+       "text": "“Select any CHEM or MICRO courses 2” (part of 17 units) in Approved Electives is free text, not read as courses"
       },
       {
        "table": "concentration",
        "kind": "free_text",
        "line": "data/raw/programs-all/plant-sciences-bs.html:585",
-       "text": "“Select any CHEM or MICRO courses 2” in Approved Electives is free text, not read as courses"
+       "text": "“Select any SPAN courses 2” (part of 17 units) in Approved Electives is free text, not read as courses"
       }
      ],
      "notes": [
-      {
-       "table": "concentration",
-       "kind": "lost_amounts",
-       "text": "Select from the following: 1",
-       "units": [
-        17,
-        17
-       ],
-       "under": "Approved Electives",
-       "line": "data/raw/programs-all/plant-sciences-bs.html:585"
-      },
       {
        "table": "concentration",
        "kind": "free_text",
        "text": "Select any AGB or ECON courses 2",
        "units": null,
        "under": "Approved Electives",
-       "line": "data/raw/programs-all/plant-sciences-bs.html:585"
+       "line": "data/raw/programs-all/plant-sciences-bs.html:585",
+       "of": [
+        17,
+        17
+       ]
       },
       {
        "table": "concentration",
@@ -40711,7 +41454,11 @@
        "text": "Select any BRAE courses 2",
        "units": null,
        "under": "Approved Electives",
-       "line": "data/raw/programs-all/plant-sciences-bs.html:585"
+       "line": "data/raw/programs-all/plant-sciences-bs.html:585",
+       "of": [
+        17,
+        17
+       ]
       },
       {
        "table": "concentration",
@@ -40719,7 +41466,23 @@
        "text": "Select any CHEM or MICRO courses 2",
        "units": null,
        "under": "Approved Electives",
-       "line": "data/raw/programs-all/plant-sciences-bs.html:585"
+       "line": "data/raw/programs-all/plant-sciences-bs.html:585",
+       "of": [
+        17,
+        17
+       ]
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "text": "Select any SPAN courses 2",
+       "units": null,
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:585",
+       "of": [
+        17,
+        17
+       ]
       }
      ]
     },
@@ -40728,48 +41491,41 @@
      "checks": [
       {
        "table": "concentration",
-       "kind": "lost_amount",
+       "kind": "free_text",
        "line": "data/raw/programs-all/plant-sciences-bs.html:588",
-       "text": "15 units of Approved Electives not read (catalog line “Select from the following:”)"
+       "text": "“Select any AGB or ECON courses 1” (part of 15 units) in Approved Electives is free text, not read as courses"
       },
       {
        "table": "concentration",
        "kind": "free_text",
        "line": "data/raw/programs-all/plant-sciences-bs.html:588",
-       "text": "“Select any AGB or ECON courses 1” in Approved Electives is free text, not read as courses"
+       "text": "“Select any BRAE courses 1” (part of 15 units) in Approved Electives is free text, not read as courses"
       },
       {
        "table": "concentration",
        "kind": "free_text",
        "line": "data/raw/programs-all/plant-sciences-bs.html:588",
-       "text": "“Select any BRAE courses 1” in Approved Electives is free text, not read as courses"
+       "text": "“Select any CHEM or MICRO courses 1” (part of 15 units) in Approved Electives is free text, not read as courses"
       },
       {
        "table": "concentration",
        "kind": "free_text",
        "line": "data/raw/programs-all/plant-sciences-bs.html:588",
-       "text": "“Select any CHEM or MICRO courses 1” in Approved Electives is free text, not read as courses"
+       "text": "“Select any SPAN courses 1” (part of 15 units) in Approved Electives is free text, not read as courses"
       }
      ],
      "notes": [
-      {
-       "table": "concentration",
-       "kind": "lost_amounts",
-       "text": "Select from the following:",
-       "units": [
-        15,
-        15
-       ],
-       "under": "Approved Electives",
-       "line": "data/raw/programs-all/plant-sciences-bs.html:588"
-      },
       {
        "table": "concentration",
        "kind": "free_text",
        "text": "Select any AGB or ECON courses 1",
        "units": null,
        "under": "Approved Electives",
-       "line": "data/raw/programs-all/plant-sciences-bs.html:588"
+       "line": "data/raw/programs-all/plant-sciences-bs.html:588",
+       "of": [
+        15,
+        15
+       ]
       },
       {
        "table": "concentration",
@@ -40777,7 +41533,11 @@
        "text": "Select any BRAE courses 1",
        "units": null,
        "under": "Approved Electives",
-       "line": "data/raw/programs-all/plant-sciences-bs.html:588"
+       "line": "data/raw/programs-all/plant-sciences-bs.html:588",
+       "of": [
+        15,
+        15
+       ]
       },
       {
        "table": "concentration",
@@ -40785,7 +41545,23 @@
        "text": "Select any CHEM or MICRO courses 1",
        "units": null,
        "under": "Approved Electives",
-       "line": "data/raw/programs-all/plant-sciences-bs.html:588"
+       "line": "data/raw/programs-all/plant-sciences-bs.html:588",
+       "of": [
+        15,
+        15
+       ]
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "text": "Select any SPAN courses 1",
+       "units": null,
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:588",
+       "of": [
+        15,
+        15
+       ]
       }
      ]
     },
@@ -40794,48 +41570,41 @@
      "checks": [
       {
        "table": "concentration",
-       "kind": "lost_amount",
+       "kind": "free_text",
        "line": "data/raw/programs-all/plant-sciences-bs.html:591",
-       "text": "18 units of Approved Electives not read (catalog line “Select from the following:”)"
+       "text": "“Select any AGB or ECON courses 1” (part of 18 units) in Approved Electives is free text, not read as courses"
       },
       {
        "table": "concentration",
        "kind": "free_text",
        "line": "data/raw/programs-all/plant-sciences-bs.html:591",
-       "text": "“Select any AGB or ECON courses 1” in Approved Electives is free text, not read as courses"
+       "text": "“Select any BRAE courses 1” (part of 18 units) in Approved Electives is free text, not read as courses"
       },
       {
        "table": "concentration",
        "kind": "free_text",
        "line": "data/raw/programs-all/plant-sciences-bs.html:591",
-       "text": "“Select any BRAE courses 1” in Approved Electives is free text, not read as courses"
+       "text": "“Select any CHEM or MCRO courses 1” (part of 18 units) in Approved Electives is free text, not read as courses"
       },
       {
        "table": "concentration",
        "kind": "free_text",
        "line": "data/raw/programs-all/plant-sciences-bs.html:591",
-       "text": "“Select any CHEM or MCRO courses 1” in Approved Electives is free text, not read as courses"
+       "text": "“Select any SPAN courses 1” (part of 18 units) in Approved Electives is free text, not read as courses"
       }
      ],
      "notes": [
-      {
-       "table": "concentration",
-       "kind": "lost_amounts",
-       "text": "Select from the following:",
-       "units": [
-        18,
-        18
-       ],
-       "under": "Approved Electives",
-       "line": "data/raw/programs-all/plant-sciences-bs.html:591"
-      },
       {
        "table": "concentration",
        "kind": "free_text",
        "text": "Select any AGB or ECON courses 1",
        "units": null,
        "under": "Approved Electives",
-       "line": "data/raw/programs-all/plant-sciences-bs.html:591"
+       "line": "data/raw/programs-all/plant-sciences-bs.html:591",
+       "of": [
+        18,
+        18
+       ]
       },
       {
        "table": "concentration",
@@ -40843,7 +41612,11 @@
        "text": "Select any BRAE courses 1",
        "units": null,
        "under": "Approved Electives",
-       "line": "data/raw/programs-all/plant-sciences-bs.html:591"
+       "line": "data/raw/programs-all/plant-sciences-bs.html:591",
+       "of": [
+        18,
+        18
+       ]
       },
       {
        "table": "concentration",
@@ -40851,7 +41624,23 @@
        "text": "Select any CHEM or MCRO courses 1",
        "units": null,
        "under": "Approved Electives",
-       "line": "data/raw/programs-all/plant-sciences-bs.html:591"
+       "line": "data/raw/programs-all/plant-sciences-bs.html:591",
+       "of": [
+        18,
+        18
+       ]
+      },
+      {
+       "table": "concentration",
+       "kind": "free_text",
+       "text": "Select any SPAN courses 1",
+       "units": null,
+       "under": "Approved Electives",
+       "line": "data/raw/programs-all/plant-sciences-bs.html:591",
+       "of": [
+        18,
+        18
+       ]
       }
      ]
     }
