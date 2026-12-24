@@ -74,7 +74,7 @@
   "sizes": {
    "courses": 516,
    "electives": 324,
-   "web_bytes": 470858
+   "web_bytes": 470913
   },
   "test": {
    "CPE": {
@@ -496,7 +496,10 @@
   "EE": {
    "core": 38,
    "pool": 75,
-   "targets": {}
+   "targets": {
+    "electronics-controls-and-communications": 0,
+    "power": 0
+   }
   },
   "MATH": {
    "core": 30,

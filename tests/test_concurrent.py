@@ -52,7 +52,7 @@ def test_bundles_are_connected_sets(graph):
 
 def test_the_planner_and_the_simulation_bundle_alike(graph, web):
     partner = concurrent_partner(graph)
-    assert len(web["bundles"]) == 8 + 5 + 6 + 4
+    assert len(web["bundles"]) == 8 + 5 + 6 + 4 + 2          # 8 majors; CS, CPE, ME and EE concentrations
     for key, v in web["bundles"].items():
         assert partition(v["bundles"]) == partition(bundles(sorted(v["schedule"]), partner)), key
     assert partition(web["bundles_ee"]) == [["EE 4461", "EE 4463", "EE 4465"], ["MATH 1261"]]

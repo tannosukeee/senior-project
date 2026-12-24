@@ -5,7 +5,7 @@
 //            each term, for STAT and CS;
 //   cases:   single checks of the sticky rule, the elective flag and the one-group-per-course rule;
 //   picks:   adding a completed course keeps the stored picks, removing one clears them (removeCourse, resetPicks);
-//   concentrations: the groups the planner loads for each concentration of CS, CPE and ME, and by default.
+//   concentrations: the groups the planner loads for each concentration of CS, CPE, ME and EE, and by default.
 //   node tests/web_planner_check.mjs
 import fs from "node:fs";
 import path from "node:path";

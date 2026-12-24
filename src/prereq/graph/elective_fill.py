@@ -85,6 +85,7 @@ CS, CPE, EE, ME = "bs-cs.html", "bs-cpe.html", "bs-ee.html", "bs-me.html"
 MATH, STAT, PHYS, SE = "bs-math.html", "bs-stat.html", "bs-phys.html", "bs-se.html"
 AI, DE, GD, GR, PS = ("CS-artificial-intelligence-and-machine-learning", "CS-data-engineering",
                       "CS-game-development", "CS-graphics", "CS-privacy-and-security")
+ECC = "EE-electronics-controls-and-communications"
 COMBINED = "A combined maximum of"
 MIN23 = "A minimum of 23 units is required to complete the concentration."
 
@@ -165,6 +166,17 @@ SPEC = {
         U(["EE-g33"], "A maximum of 4 units may come from either the Non-EE Technical Electives or the "
                       "Lower-Division Electives list", f"{EE}:580", hi=4),
         U(["EE-g32", "EE-g33"], "with a combined maximum of 7 units allowed across both lists.", f"{EE}:580", hi=7),
+        # The concentrations (fix c). ECC's Lower-Division list has the General Curriculum's options, so it keeps the
+        # id EE-g33, and a row applies wherever all its groups are: EE-r4 (the General Curriculum's footnote) and
+        # EE-r8 (ECC's) both cap EE-g33 at 4 units in both plans, the same cap.
+        U([f"{ECC}-g0", "EE-g33"], "Approved Electrical Engineering Electives Select from the following: 1 15",
+          f"{EE}:583", 15),
+        U([f"{ECC}-g0"], "A minimum of 11 units from the EE Technical Electives list is required.", f"{EE}:583", 11),
+        U(["EE-g33"], "A maximum of 4 units may come from the Lower-Division Electives list.", f"{EE}:583", hi=4),
+        U(["EE-power-g1", "EE-power-g2"], "Approved Electrical Engineering Electives Select from the following: 12",
+          f"{EE}:586", 12),
+        U(["EE-power-g1"], "A minimum of 8 units from the EE Technical Electives list is required.", f"{EE}:586", 8),
+        U(["EE-power-g2"], "A maximum of 4 units may come from the Lower-Division Electives list.", f"{EE}:586", hi=4),
     ],
     "ME": [
         U(["ME-g33"], "Technical Electives Select from the following: 2,3,4 11-12", f"{ME}:584", 11, 12),

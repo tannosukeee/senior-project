@@ -12,7 +12,7 @@ Rule: profile = listed courses outside the major core + the concentration's requ
 
 There is no ground truth for a good suggestion. Proxy: for each concentration, its own courses are the targets (its required courses outside the core, plus the courses its elective groups list that no other concentration of the major and not the general curriculum lists). Leave one out: the profile is the concentration's other targets (`interest`) or the core plus them (`core+concentration`); the held-out course is ranked among the major's pool minus the profile and the core. Aggregations: the mean, the max, or the mean of the top 3 similarities. Baselines: random order, and popularity (how many of the major's other concentrations list the candidate). Ties are broken at random (1,000 seeded shuffles). The instances are split once (seed 2026), by major, into validation and test halves; the variant is chosen on validation MRR, and every number below is on the test half.
 
-Instances per major: CPE 58, CS 10, ME 37 (52 validation, 53 test). Only CS, CPE and ME have concentrations in `programs.json`; the other majors cannot be evaluated this way.
+Instances per major: CPE 58, CS 10, ME 37 (52 validation, 53 test). CS, CPE, ME and EE have concentrations in `programs.json`. EE's two have no target: every course they list is also in a General Curriculum list, and they have no required group outside the core (Power's EE 4406 or EE 4410 is a choice). The other majors have no concentration; none of these can be evaluated this way.
 
 Pools: CPE 75 candidates, core 41; CS 138 candidates, core 43; EE 75 candidates, core 38; MATH 47 candidates, core 30; ME 38 candidates, core 38; PHYS 2 candidates, core 26; SE 14 candidates, core 37; STAT 24 candidates, core 29.
 
@@ -65,13 +65,13 @@ Core only (the profile is the major core, no concentration courses; the same ran
 - Real profiles (the courses a student lists) are noisier than a concentration's list.
 - The popularity baseline is weak by construction: the elective-group targets are, by definition, listed by no other concentration.
 - Small samples: CS has 5 test instances, CPE 29, ME 19; a concentration with one target has an empty profile and ranks at random. The ME pool is small (38 candidates), which makes ME easier.
-- 5 of the 8 majors (SE, EE, MATH, STAT, PHYS) have no concentration and are not evaluated.
+- 5 of the 8 majors are not evaluated: SE, MATH, STAT and PHYS have no concentration, and EE's two have no target.
 - The TF-IDF settings were chosen for course equivalence (a quarter course and its semester successor), not for topical similarity between different courses.
 - With the max, one profile course can carry a suggestion on its own: an off-topic listed course pulls suggestions toward it.
 
 ## The planner's table
 
-`web/elective_similarity_data.js`: round(1000 x cosine) between 324 candidates (every major's pool) and 516 courses (every course in a group of the 8 majors), 470,858 bytes, loaded only when the section is opened. A listed course outside the 516 is not in the profile.
+`web/elective_similarity_data.js`: round(1000 x cosine) between 324 candidates (every major's pool) and 516 courses (every course in a group of the 8 majors), 470,913 bytes, loaded only when the section is opened. A listed course outside the 516 is not in the profile.
 
 Rounding to thousandths: `interest/max` with the table, validation MRR 0.590 (unrounded 0.590), test MRR 0.584. Sparse alternatives (validation): above 0.05: 338,615 bytes as JSON, MRR 0.590; above 0.10: 84,298 bytes as JSON, MRR 0.588.
 

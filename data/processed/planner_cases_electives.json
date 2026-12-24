@@ -1295,6 +1295,20 @@
      "quote": "with a combined maximum of 7 units allowed across both lists.",
      "file": "data/raw/programs/bs-ee.html",
      "line": 580
+    },
+    {
+     "id": "EE-r8",
+     "groups": [
+      "EE-g33"
+     ],
+     "count": "units",
+     "value": 4,
+     "min": null,
+     "max": 4,
+     "short": 0,
+     "quote": "A maximum of 4 units may come from the Lower-Division Electives list.",
+     "file": "data/raw/programs/bs-ee.html",
+     "line": 583
     }
    ],
    "notes": [],
@@ -2197,6 +2211,1082 @@
      "id": "STAT-g18",
      "courses": [
       "MATH 1265"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "EE Electronics, Controls, and Communications freshman, F 2027",
+   "major": "EE",
+   "ge": 30,
+   "concentration": "electronics-controls-and-communications",
+   "terms": [
+    {
+     "label": "Fall 2027",
+     "season": "F",
+     "cap": 16,
+     "required": [
+      "MATH 1261",
+      "PHYS 1141",
+      "CSC 1001",
+      "CSC 1001L",
+      "EE 1111",
+      "EE 1111L"
+     ],
+     "requiredUnits": 14,
+     "suggested": [],
+     "units": 14
+    },
+    {
+     "label": "Spring 2028",
+     "season": "SP",
+     "cap": 16,
+     "required": [
+      "MATH 1262",
+      "PHYS 1143",
+      "CPE 2300",
+      "CPE 2301",
+      "BIO 2213"
+     ],
+     "requiredUnits": 15,
+     "suggested": [],
+     "units": 15
+    },
+    {
+     "label": "Fall 2028",
+     "season": "F",
+     "cap": 16,
+     "required": [
+      "EE 2211",
+      "MATH 2263",
+      "MATH 2341",
+      "EE 2241"
+     ],
+     "requiredUnits": 11,
+     "suggested": [],
+     "units": 11
+    },
+    {
+     "label": "Spring 2029",
+     "season": "SP",
+     "cap": 16,
+     "required": [
+      "EE 2328",
+      "EE 3306",
+      "EE 2212",
+      "EE 3335",
+      "EE 3306L",
+      "EE 3335L"
+     ],
+     "requiredUnits": 15,
+     "suggested": [],
+     "units": 15
+    },
+    {
+     "label": "Fall 2029",
+     "season": "F",
+     "cap": 16,
+     "required": [
+      "EE 3302",
+      "EE 3302L",
+      "EE 3308",
+      "EE 3329",
+      "STAT 3310",
+      "EE 3308L"
+     ],
+     "requiredUnits": 15,
+     "suggested": [],
+     "units": 15
+    },
+    {
+     "label": "Spring 2030",
+     "season": "SP",
+     "cap": 16,
+     "required": [
+      "EE 4314",
+      "EE 3255",
+      "EE 3255L",
+      "EE 4314L"
+     ],
+     "requiredUnits": 8,
+     "suggested": [],
+     "units": 8
+    },
+    {
+     "label": "Fall 2030",
+     "season": "F",
+     "cap": 16,
+     "required": [
+      "EE 4461",
+      "EE 4463",
+      "EE 4459"
+     ],
+     "requiredUnits": 3,
+     "suggested": [
+      {
+       "group": "EE-electronics-controls-and-communications-g0",
+       "courses": [
+        "EE 4410"
+       ],
+       "units": 3
+      },
+      {
+       "group": "EE-electronics-controls-and-communications-g0",
+       "courses": [
+        "EE 4419"
+       ],
+       "units": 3
+      },
+      {
+       "group": "EE-electronics-controls-and-communications-g0",
+       "courses": [
+        "EE 5344"
+       ],
+       "units": 3
+      }
+     ],
+     "units": 12
+    },
+    {
+     "label": "Spring 2031",
+     "season": "SP",
+     "cap": 16,
+     "required": [
+      "EE 4462",
+      "EE 4464"
+     ],
+     "requiredUnits": 2,
+     "suggested": [
+      {
+       "group": "EE-electronics-controls-and-communications-g0",
+       "courses": [
+        "ME 4434"
+       ],
+       "units": 2
+      },
+      {
+       "group": "EE-g33",
+       "courses": [
+        "CHEM 1120"
+       ],
+       "units": 4
+      }
+     ],
+     "units": 8
+    }
+   ],
+   "off": [
+    {
+     "label": "Fall 2027",
+     "courses": [
+      "MATH 1261",
+      "PHYS 1141",
+      "CSC 1001",
+      "CSC 1001L",
+      "EE 1111",
+      "EE 1111L"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "courses": [
+      "MATH 1262",
+      "PHYS 1143",
+      "CPE 2300",
+      "CPE 2301",
+      "BIO 2213"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "courses": [
+      "EE 2211",
+      "MATH 2263",
+      "MATH 2341",
+      "EE 2241"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "courses": [
+      "EE 2328",
+      "EE 3306",
+      "EE 2212",
+      "EE 3335",
+      "EE 3306L",
+      "EE 3335L"
+     ]
+    },
+    {
+     "label": "Fall 2029",
+     "courses": [
+      "EE 3302",
+      "EE 3302L",
+      "EE 3308",
+      "EE 3329",
+      "STAT 3310",
+      "EE 3308L"
+     ]
+    },
+    {
+     "label": "Spring 2030",
+     "courses": [
+      "EE 4314",
+      "EE 3255",
+      "EE 3255L",
+      "EE 4314L"
+     ]
+    },
+    {
+     "label": "Fall 2030",
+     "courses": [
+      "EE 4461",
+      "EE 4463",
+      "EE 4459"
+     ]
+    },
+    {
+     "label": "Spring 2031",
+     "courses": [
+      "EE 4462",
+      "EE 4464"
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "id": "EE-electronics-controls-and-communications-g0",
+     "label": "EE Technical Electives 1",
+     "suggested": [
+      "EE 4410",
+      "EE 4419",
+      "EE 5344",
+      "ME 4434"
+     ],
+     "units": 11
+    },
+    {
+     "id": "EE-g33",
+     "label": "Lower-Division Electives 2",
+     "suggested": [
+      "CHEM 1120"
+     ],
+     "units": 4
+    }
+   ],
+   "rows": [
+    {
+     "id": "EE-r4",
+     "groups": [
+      "EE-g33"
+     ],
+     "count": "units",
+     "value": 4,
+     "min": null,
+     "max": 4,
+     "short": 0,
+     "quote": "A maximum of 4 units may come from either the Non-EE Technical Electives or the Lower-Division Electives list",
+     "file": "data/raw/programs/bs-ee.html",
+     "line": 580
+    },
+    {
+     "id": "EE-r6",
+     "groups": [
+      "EE-electronics-controls-and-communications-g0",
+      "EE-g33"
+     ],
+     "count": "units",
+     "value": 15,
+     "min": 15,
+     "max": null,
+     "short": 0,
+     "quote": "Approved Electrical Engineering Electives Select from the following: 1 15",
+     "file": "data/raw/programs/bs-ee.html",
+     "line": 583
+    },
+    {
+     "id": "EE-r7",
+     "groups": [
+      "EE-electronics-controls-and-communications-g0"
+     ],
+     "count": "units",
+     "value": 11,
+     "min": 11,
+     "max": null,
+     "short": 0,
+     "quote": "A minimum of 11 units from the EE Technical Electives list is required.",
+     "file": "data/raw/programs/bs-ee.html",
+     "line": 583
+    },
+    {
+     "id": "EE-r8",
+     "groups": [
+      "EE-g33"
+     ],
+     "count": "units",
+     "value": 4,
+     "min": null,
+     "max": 4,
+     "short": 0,
+     "quote": "A maximum of 4 units may come from the Lower-Division Electives list.",
+     "file": "data/raw/programs/bs-ee.html",
+     "line": 583
+    }
+   ],
+   "notes": [],
+   "planned": [
+    "BIO 2213",
+    "CPE 2300",
+    "CPE 2301",
+    "CSC 1001",
+    "CSC 1001L",
+    "EE 1111",
+    "EE 1111L",
+    "EE 2211",
+    "EE 2212",
+    "EE 2241",
+    "EE 2328",
+    "EE 3255",
+    "EE 3255L",
+    "EE 3302",
+    "EE 3302L",
+    "EE 3306",
+    "EE 3306L",
+    "EE 3308",
+    "EE 3308L",
+    "EE 3329",
+    "EE 3335",
+    "EE 3335L",
+    "EE 4314",
+    "EE 4314L",
+    "EE 4459",
+    "EE 4461",
+    "EE 4462",
+    "EE 4463",
+    "EE 4464",
+    "MATH 1261",
+    "MATH 1262",
+    "MATH 2263",
+    "MATH 2341",
+    "PHYS 1141",
+    "PHYS 1143",
+    "STAT 3310"
+   ],
+   "claimed": [
+    {
+     "id": "EE-g0",
+     "courses": [
+      "EE 1111",
+      "EE 1111L"
+     ]
+    },
+    {
+     "id": "EE-g1",
+     "courses": [
+      "EE 2211"
+     ]
+    },
+    {
+     "id": "EE-g2",
+     "courses": [
+      "EE 2241"
+     ]
+    },
+    {
+     "id": "EE-g3",
+     "courses": [
+      "EE 2212"
+     ]
+    },
+    {
+     "id": "EE-g4",
+     "courses": [
+      "EE 2328"
+     ]
+    },
+    {
+     "id": "EE-g5",
+     "courses": [
+      "EE 3302",
+      "EE 3302L"
+     ]
+    },
+    {
+     "id": "EE-g6",
+     "courses": [
+      "EE 3306",
+      "EE 3306L"
+     ]
+    },
+    {
+     "id": "EE-g7",
+     "courses": [
+      "EE 3308",
+      "EE 3308L"
+     ]
+    },
+    {
+     "id": "EE-g8",
+     "courses": [
+      "EE 3255",
+      "EE 3255L"
+     ]
+    },
+    {
+     "id": "EE-g9",
+     "courses": [
+      "EE 3335",
+      "EE 3335L"
+     ]
+    },
+    {
+     "id": "EE-g10",
+     "courses": [
+      "EE 3329"
+     ]
+    },
+    {
+     "id": "EE-g11",
+     "courses": [
+      "EE 4314",
+      "EE 4314L"
+     ]
+    },
+    {
+     "id": "EE-g12",
+     "courses": [
+      "EE 4461"
+     ]
+    },
+    {
+     "id": "EE-g13",
+     "courses": [
+      "EE 4462"
+     ]
+    },
+    {
+     "id": "EE-g14",
+     "courses": [
+      "EE 4463"
+     ]
+    },
+    {
+     "id": "EE-g15",
+     "courses": [
+      "EE 4464"
+     ]
+    },
+    {
+     "id": "EE-g16",
+     "courses": [
+      "EE 4459"
+     ]
+    },
+    {
+     "id": "EE-g18",
+     "courses": [
+      "BIO 2213"
+     ]
+    },
+    {
+     "id": "EE-g19",
+     "courses": [
+      "CSC 1001",
+      "CSC 1001L"
+     ]
+    },
+    {
+     "id": "EE-g20",
+     "courses": [
+      "CPE 2300"
+     ]
+    },
+    {
+     "id": "EE-g21",
+     "courses": [
+      "CPE 2301"
+     ]
+    },
+    {
+     "id": "EE-g22",
+     "courses": [
+      "MATH 1261"
+     ]
+    },
+    {
+     "id": "EE-g23",
+     "courses": [
+      "MATH 1262"
+     ]
+    },
+    {
+     "id": "EE-g24",
+     "courses": [
+      "MATH 2263"
+     ]
+    },
+    {
+     "id": "EE-g25",
+     "courses": [
+      "MATH 2341"
+     ]
+    },
+    {
+     "id": "EE-g26",
+     "courses": [
+      "PHYS 1141"
+     ]
+    },
+    {
+     "id": "EE-g27",
+     "courses": [
+      "PHYS 1143"
+     ]
+    },
+    {
+     "id": "EE-g28",
+     "courses": [
+      "STAT 3310"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "EE Power freshman, F 2027",
+   "major": "EE",
+   "ge": 30,
+   "concentration": "power",
+   "terms": [
+    {
+     "label": "Fall 2027",
+     "season": "F",
+     "cap": 16,
+     "required": [
+      "MATH 1261",
+      "PHYS 1141",
+      "CSC 1001",
+      "CSC 1001L",
+      "EE 1111",
+      "EE 1111L"
+     ],
+     "requiredUnits": 14,
+     "suggested": [],
+     "units": 14
+    },
+    {
+     "label": "Spring 2028",
+     "season": "SP",
+     "cap": 16,
+     "required": [
+      "MATH 1262",
+      "PHYS 1143",
+      "CPE 2300",
+      "CPE 2301",
+      "BIO 2213"
+     ],
+     "requiredUnits": 15,
+     "suggested": [],
+     "units": 15
+    },
+    {
+     "label": "Fall 2028",
+     "season": "F",
+     "cap": 16,
+     "required": [
+      "EE 2211",
+      "MATH 2341",
+      "EE 2241",
+      "MATH 2263"
+     ],
+     "requiredUnits": 11,
+     "suggested": [
+      {
+       "group": "EE-power-g2",
+       "courses": [
+        "EE 2261"
+       ],
+       "units": 1
+      },
+      {
+       "group": "EE-power-g2",
+       "courses": [
+        "IME 1140"
+       ],
+       "units": 1
+      }
+     ],
+     "units": 13
+    },
+    {
+     "label": "Spring 2029",
+     "season": "SP",
+     "cap": 16,
+     "required": [
+      "EE 2328",
+      "EE 2212",
+      "EE 3306",
+      "EE 3335",
+      "EE 3306L",
+      "EE 3335L"
+     ],
+     "requiredUnits": 15,
+     "suggested": [],
+     "units": 15
+    },
+    {
+     "label": "Fall 2029",
+     "season": "F",
+     "cap": 16,
+     "required": [
+      "EE 3302",
+      "EE 3302L",
+      "EE 3255",
+      "EE 3308",
+      "EE 3329",
+      "EE 3255L",
+      "EE 3308L"
+     ],
+     "requiredUnits": 16,
+     "suggested": [],
+     "units": 16
+    },
+    {
+     "label": "Spring 2030",
+     "season": "SP",
+     "cap": 16,
+     "required": [
+      "EE 4314",
+      "STAT 3310",
+      "EE 4314L"
+     ],
+     "requiredUnits": 7,
+     "suggested": [],
+     "units": 7
+    },
+    {
+     "label": "Fall 2030",
+     "season": "F",
+     "cap": 16,
+     "required": [
+      "EE 4461",
+      "EE 4463",
+      "EE 4459",
+      "EE 4406"
+     ],
+     "requiredUnits": 6,
+     "suggested": [
+      {
+       "group": "EE-power-g1",
+       "courses": [
+        "EE 4410"
+       ],
+       "units": 3
+      },
+      {
+       "group": "EE-power-g1",
+       "courses": [
+        "EE 4417"
+       ],
+       "units": 3
+      }
+     ],
+     "units": 12
+    },
+    {
+     "label": "Spring 2031",
+     "season": "SP",
+     "cap": 16,
+     "required": [
+      "EE 4462",
+      "EE 4464"
+     ],
+     "requiredUnits": 2,
+     "suggested": [
+      {
+       "group": "EE-power-g1",
+       "courses": [
+        "EE 4420"
+       ],
+       "units": 3
+      },
+      {
+       "group": "EE-power-g1",
+       "courses": [
+        "EE 4435"
+       ],
+       "units": 1
+      }
+     ],
+     "units": 6
+    }
+   ],
+   "off": [
+    {
+     "label": "Fall 2027",
+     "courses": [
+      "MATH 1261",
+      "PHYS 1141",
+      "CSC 1001",
+      "CSC 1001L",
+      "EE 1111",
+      "EE 1111L"
+     ]
+    },
+    {
+     "label": "Spring 2028",
+     "courses": [
+      "MATH 1262",
+      "PHYS 1143",
+      "CPE 2300",
+      "CPE 2301",
+      "BIO 2213"
+     ]
+    },
+    {
+     "label": "Fall 2028",
+     "courses": [
+      "EE 2211",
+      "MATH 2341",
+      "EE 2241",
+      "MATH 2263"
+     ]
+    },
+    {
+     "label": "Spring 2029",
+     "courses": [
+      "EE 2328",
+      "EE 2212",
+      "EE 3306",
+      "EE 3335",
+      "EE 3306L",
+      "EE 3335L"
+     ]
+    },
+    {
+     "label": "Fall 2029",
+     "courses": [
+      "EE 3302",
+      "EE 3302L",
+      "EE 3255",
+      "EE 3308",
+      "EE 3329",
+      "EE 3255L",
+      "EE 3308L"
+     ]
+    },
+    {
+     "label": "Spring 2030",
+     "courses": [
+      "EE 4314",
+      "STAT 3310",
+      "EE 4314L"
+     ]
+    },
+    {
+     "label": "Fall 2030",
+     "courses": [
+      "EE 4461",
+      "EE 4463",
+      "EE 4459",
+      "EE 4406"
+     ]
+    },
+    {
+     "label": "Spring 2031",
+     "courses": [
+      "EE 4462",
+      "EE 4464"
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "id": "EE-power-g1",
+     "label": "EE Technical Electives 1",
+     "suggested": [
+      "EE 4410",
+      "EE 4417",
+      "EE 4420",
+      "EE 4435"
+     ],
+     "units": 10
+    },
+    {
+     "id": "EE-power-g2",
+     "label": "Lower-Division Electives 2",
+     "suggested": [
+      "EE 2261",
+      "IME 1140"
+     ],
+     "units": 2
+    }
+   ],
+   "rows": [
+    {
+     "id": "EE-r9",
+     "groups": [
+      "EE-power-g1",
+      "EE-power-g2"
+     ],
+     "count": "units",
+     "value": 12,
+     "min": 12,
+     "max": null,
+     "short": 0,
+     "quote": "Approved Electrical Engineering Electives Select from the following: 12",
+     "file": "data/raw/programs/bs-ee.html",
+     "line": 586
+    },
+    {
+     "id": "EE-r10",
+     "groups": [
+      "EE-power-g1"
+     ],
+     "count": "units",
+     "value": 10,
+     "min": 8,
+     "max": null,
+     "short": 0,
+     "quote": "A minimum of 8 units from the EE Technical Electives list is required.",
+     "file": "data/raw/programs/bs-ee.html",
+     "line": 586
+    },
+    {
+     "id": "EE-r11",
+     "groups": [
+      "EE-power-g2"
+     ],
+     "count": "units",
+     "value": 2,
+     "min": null,
+     "max": 4,
+     "short": 0,
+     "quote": "A maximum of 4 units may come from the Lower-Division Electives list.",
+     "file": "data/raw/programs/bs-ee.html",
+     "line": 586
+    }
+   ],
+   "notes": [],
+   "planned": [
+    "BIO 2213",
+    "CPE 2300",
+    "CPE 2301",
+    "CSC 1001",
+    "CSC 1001L",
+    "EE 1111",
+    "EE 1111L",
+    "EE 2211",
+    "EE 2212",
+    "EE 2241",
+    "EE 2328",
+    "EE 3255",
+    "EE 3255L",
+    "EE 3302",
+    "EE 3302L",
+    "EE 3306",
+    "EE 3306L",
+    "EE 3308",
+    "EE 3308L",
+    "EE 3329",
+    "EE 3335",
+    "EE 3335L",
+    "EE 4314",
+    "EE 4314L",
+    "EE 4406",
+    "EE 4459",
+    "EE 4461",
+    "EE 4462",
+    "EE 4463",
+    "EE 4464",
+    "MATH 1261",
+    "MATH 1262",
+    "MATH 2263",
+    "MATH 2341",
+    "PHYS 1141",
+    "PHYS 1143",
+    "STAT 3310"
+   ],
+   "claimed": [
+    {
+     "id": "EE-g0",
+     "courses": [
+      "EE 1111",
+      "EE 1111L"
+     ]
+    },
+    {
+     "id": "EE-g1",
+     "courses": [
+      "EE 2211"
+     ]
+    },
+    {
+     "id": "EE-g2",
+     "courses": [
+      "EE 2241"
+     ]
+    },
+    {
+     "id": "EE-g3",
+     "courses": [
+      "EE 2212"
+     ]
+    },
+    {
+     "id": "EE-g4",
+     "courses": [
+      "EE 2328"
+     ]
+    },
+    {
+     "id": "EE-g5",
+     "courses": [
+      "EE 3302",
+      "EE 3302L"
+     ]
+    },
+    {
+     "id": "EE-g6",
+     "courses": [
+      "EE 3306",
+      "EE 3306L"
+     ]
+    },
+    {
+     "id": "EE-g7",
+     "courses": [
+      "EE 3308",
+      "EE 3308L"
+     ]
+    },
+    {
+     "id": "EE-g8",
+     "courses": [
+      "EE 3255",
+      "EE 3255L"
+     ]
+    },
+    {
+     "id": "EE-g9",
+     "courses": [
+      "EE 3335",
+      "EE 3335L"
+     ]
+    },
+    {
+     "id": "EE-g10",
+     "courses": [
+      "EE 3329"
+     ]
+    },
+    {
+     "id": "EE-g11",
+     "courses": [
+      "EE 4314",
+      "EE 4314L"
+     ]
+    },
+    {
+     "id": "EE-g12",
+     "courses": [
+      "EE 4461"
+     ]
+    },
+    {
+     "id": "EE-g13",
+     "courses": [
+      "EE 4462"
+     ]
+    },
+    {
+     "id": "EE-g14",
+     "courses": [
+      "EE 4463"
+     ]
+    },
+    {
+     "id": "EE-g15",
+     "courses": [
+      "EE 4464"
+     ]
+    },
+    {
+     "id": "EE-g16",
+     "courses": [
+      "EE 4459"
+     ]
+    },
+    {
+     "id": "EE-g18",
+     "courses": [
+      "BIO 2213"
+     ]
+    },
+    {
+     "id": "EE-g19",
+     "courses": [
+      "CSC 1001",
+      "CSC 1001L"
+     ]
+    },
+    {
+     "id": "EE-g20",
+     "courses": [
+      "CPE 2300"
+     ]
+    },
+    {
+     "id": "EE-g21",
+     "courses": [
+      "CPE 2301"
+     ]
+    },
+    {
+     "id": "EE-g22",
+     "courses": [
+      "MATH 1261"
+     ]
+    },
+    {
+     "id": "EE-g23",
+     "courses": [
+      "MATH 1262"
+     ]
+    },
+    {
+     "id": "EE-g24",
+     "courses": [
+      "MATH 2263"
+     ]
+    },
+    {
+     "id": "EE-g25",
+     "courses": [
+      "MATH 2341"
+     ]
+    },
+    {
+     "id": "EE-g26",
+     "courses": [
+      "PHYS 1141"
+     ]
+    },
+    {
+     "id": "EE-g27",
+     "courses": [
+      "PHYS 1143"
+     ]
+    },
+    {
+     "id": "EE-g28",
+     "courses": [
+      "STAT 3310"
+     ]
+    },
+    {
+     "id": "EE-power-g0",
+     "courses": [
+      "EE 4406"
      ]
     }
    ]

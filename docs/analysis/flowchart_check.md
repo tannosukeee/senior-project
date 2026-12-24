@@ -26,7 +26,7 @@ So a difference between a chart and our plan is a difference from one example se
 - Start F 2026, cap 16, no summers, auto-fill electives off; the planner's own `buildPlan` (`scripts/flowchart_plans.mjs`).
 - 4-year charts: freshman, no courses. Transfer charts: junior, the panel's courses as completed (our assumption).
 - Transfer: the "Potential Cal Poly equivalent (transfer) credit" panel lists courses a student "may have" transfer credit for. We assume the student has all of them, at junior standing. For a choice in the panel we take the option a course on the chart (or one already taken from the panel) needs; when none is implied, the first option. Each pick is listed below.
-- EE Electronics, Controls, and Communications and EE Power do not map (our data does not read EE concentrations): reverse check only.
+- EE Electronics, Controls, and Communications and EE Power are not compared with a plan (their transcriptions are marked as not mapping; `programs.json` reads the EE concentrations since fix c, docs/report/changes_since_report.md): reverse check only.
 
 ## Summary
 

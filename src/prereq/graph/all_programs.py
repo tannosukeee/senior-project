@@ -526,8 +526,7 @@ def _run():
             _, h = read_program(entry, code, base_catalog, base_nodes, OUR_PAGES / ours[code]["page"])
             h["ours"] = True
             h["flowchart"] = code in FLOWCHART
-            assert {c["key"] for c in h["concentrations"]} == {c["key"] for c in ours[code].get("concentrations", [])} \
-                or code == "EE", code      # EE's concentrations are not in programs.json (limitations.md)
+            assert {c["key"] for c in h["concentrations"]} == {c["key"] for c in ours[code].get("concentrations", [])}, code
         else:
             B.ALIAS.clear(); B.ALIAS.update(alias)
             p, h = read_program(entry, s, all_catalog, nodes, Path(entry["file"]))

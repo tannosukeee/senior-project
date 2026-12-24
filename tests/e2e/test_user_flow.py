@@ -215,6 +215,28 @@ def test_new_student_in_another_major(page, server, cases, major):
     page.watch.check()
 
 
+def test_ee_concentrations_in_the_planner(page, server):
+    """EE's two concentrations (fix c): offered in the Concentration control; with Power and auto-fill on, the plan
+    takes EE 4406 or EE 4410 and suggests the courses scripts/planner_cases_electives.mjs records for the same
+    freshman (Fall 2027, 16 units, no summers), meeting Power's 12 units with no shortfall."""
+    new_freshman(page, server, "EE")
+    names = page.eval_on_selector_all("#concPick option", "os => os.map(o => o.textContent)")
+    assert names == ["General Curriculum", "Electronics, Controls, and Communications", "Power"]
+    reload_after(page, lambda: page.select_option("#concPick", "power"))
+    assert page.input_value("#concPick") == "power"
+    page.check("#planFill")
+    page.wait_for_selector("#panel .term-list li:has-text('suggested elective')")
+    plan = rendered_plan(page)
+    required = {c for t in plan for c in t["courses"]}
+    assert len(required & {"EE 4406", "EE 4410"}) == 1
+    case = next(c for c in json.loads(Path("data/processed/planner_cases_electives.json").read_text(encoding="utf-8"))
+                ["cases"] if c.get("concentration") == "power")
+    want = sorted(x for g in case["groups"] for x in g["suggested"])
+    assert sorted(x for t in plan for s in t["suggested"] for x in s.split(" & ")) == want
+    assert not [r for r in case["rows"] if r["short"]] and "Still missing" not in page.inner_text("#panel")
+    page.watch.check()
+
+
 def sparse_notes(page):
     """{term label: (kind, text)} of the note under each sparse term (sparseTerms in web/index.html)."""
     return {k: tuple(v) for k, v in page.eval_on_selector_all("#panel .term", """terms => terms.filter(t => t.querySelector("[data-sparse]"))

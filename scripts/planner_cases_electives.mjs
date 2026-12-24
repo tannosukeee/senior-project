@@ -1,6 +1,6 @@
-// The planner with "Auto-fill electives" on, for four freshmen from Fall 2027 with a 16-unit cap and no summers:
+// The planner with "Auto-fill electives" on, for seven freshmen from Fall 2027 with a 16-unit cap and no summers:
 // CS General Curriculum, CS Artificial Intelligence and Machine Learning, EE, MATH and STAT (STAT sources the GE
-// that does not fit, cited in docs/report/limitations.md).
+// that does not fit, cited in docs/report/limitations.md), and EE's two concentrations (fix c).
 //
 //   node scripts/planner_cases_electives.mjs                writes data/processed/planner_cases_electives.json
 //   node scripts/planner_cases_electives.mjs --out <file>   writes elsewhere
@@ -35,6 +35,8 @@ const CASES = [
     ["EE freshman", "EE", null],
     ["MATH freshman", "MATH", null],
     ["STAT freshman", "STAT", null],
+    ["EE Electronics, Controls, and Communications freshman", "EE", "electronics-controls-and-communications"],
+    ["EE Power freshman", "EE", "power"],
 ];
 const START = "F 2027";
 

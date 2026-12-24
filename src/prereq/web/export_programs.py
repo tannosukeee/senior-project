@@ -4,7 +4,7 @@ Writes web/programs_data.js as window.PROGRAMS = { CODE: { name, catalog_total, 
 The web app picks the student's major from this file; requirements_data.js and
 dominance_data.js stay as the Computer Science fallback.
 
-CS, CPE and ME also get general_curriculum { name, source } and concentrations [{ key, name, source, groups,
+CS, CPE, ME and EE also get general_curriculum { name, source } and concentrations [{ key, name, source, groups,
 dominance }]. A concentration's groups replace the General Curriculum groups (source "general curriculum"),
 in the same place, at the end of the list (with_concentration); its dominance is computed on that list.
 

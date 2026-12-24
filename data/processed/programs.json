@@ -6654,6 +6654,339 @@
         "id": "EE-g33",
         "elective": true
       }
+    ],
+    "general_curriculum": {
+      "name": "General Curriculum in Electrical Engineering",
+      "source": "data/raw/programs/bs-ee.html:580"
+    },
+    "concentrations": [
+      {
+        "key": "electronics-controls-and-communications",
+        "name": "Electronics, Controls, and Communications",
+        "source": "data/raw/programs/bs-ee.html:583",
+        "groups": [
+          {
+            "source": "concentration",
+            "section": "Approved Electrical Engineering Electives",
+            "label": "EE Technical Electives 1",
+            "kind": "choose",
+            "units": null,
+            "options": [
+              [
+                "ME 4434"
+              ],
+              [
+                "ME 4435"
+              ],
+              [
+                "EE 4410"
+              ],
+              [
+                "EE 4412"
+              ],
+              [
+                "EE 4452"
+              ],
+              [
+                "EE 4416"
+              ],
+              [
+                "EE 4456"
+              ],
+              [
+                "EE 4418",
+                "EE 4418L"
+              ],
+              [
+                "EE 4419"
+              ],
+              [
+                "EE 4425",
+                "EE 4425L"
+              ],
+              [
+                "EE 4431"
+              ],
+              [
+                "EE 4440",
+                "EE 4440L"
+              ],
+              [
+                "EE 4470"
+              ],
+              [
+                "EE 4471"
+              ],
+              [
+                "EE 5344"
+              ],
+              [
+                "EE 5424"
+              ],
+              [
+                "EE 5502"
+              ],
+              [
+                "EE 5504"
+              ],
+              [
+                "EE 5509"
+              ],
+              [
+                "EE 5513"
+              ],
+              [
+                "EE 5514"
+              ],
+              [
+                "EE 5515"
+              ],
+              [
+                "EE 5524"
+              ],
+              [
+                "EE 5525"
+              ],
+              [
+                "EE 5526"
+              ],
+              [
+                "EE 5530"
+              ],
+              [
+                "EE 5531"
+              ],
+              [
+                "EE 5532"
+              ],
+              [
+                "EE 5533"
+              ],
+              [
+                "EE 5544"
+              ]
+            ],
+            "amount": {
+              "units": [
+                15,
+                15
+              ],
+              "text": "Select from the following: 1",
+              "line": "data/raw/programs/bs-ee.html:583",
+              "rows": [],
+              "groups": [
+                "EE-electronics-controls-and-communications-g0",
+                "EE-g33"
+              ]
+            },
+            "elective": true,
+            "id": "EE-electronics-controls-and-communications-g0"
+          },
+          {
+            "source": "concentration",
+            "section": "Approved Electrical Engineering Electives",
+            "label": "Lower-Division Electives 2",
+            "kind": "choose",
+            "units": null,
+            "options": [
+              [
+                "CHEM 1120"
+              ],
+              [
+                "CSC 2001",
+                "CSC 2001L"
+              ],
+              [
+                "EE 2261"
+              ],
+              [
+                "EE 2262"
+              ],
+              [
+                "IME 1140"
+              ],
+              [
+                "IME 1143"
+              ],
+              [
+                "ME 2210"
+              ],
+              [
+                "PHYS 2211"
+              ]
+            ],
+            "amount": {
+              "units": [
+                15,
+                15
+              ],
+              "text": "Select from the following: 1",
+              "line": "data/raw/programs/bs-ee.html:583",
+              "rows": [],
+              "groups": [
+                "EE-electronics-controls-and-communications-g0",
+                "EE-g33"
+              ]
+            },
+            "elective": true,
+            "id": "EE-g33"
+          }
+        ]
+      },
+      {
+        "key": "power",
+        "name": "Power",
+        "source": "data/raw/programs/bs-ee.html:586",
+        "groups": [
+          {
+            "source": "concentration",
+            "section": "Required Courses",
+            "label": "Power System Analysis I",
+            "kind": "choose",
+            "units": [
+              3,
+              3
+            ],
+            "options": [
+              [
+                "EE 4406"
+              ],
+              [
+                "EE 4410"
+              ]
+            ],
+            "elective": false,
+            "id": "EE-power-g0"
+          },
+          {
+            "source": "concentration",
+            "section": "Approved Electrical Engineering Electives",
+            "label": "EE Technical Electives 1",
+            "kind": "choose",
+            "units": null,
+            "options": [
+              [
+                "EE 4406"
+              ],
+              [
+                "EE 4407"
+              ],
+              [
+                "EE 4410"
+              ],
+              [
+                "EE 4417"
+              ],
+              [
+                "EE 4420"
+              ],
+              [
+                "EE 4433"
+              ],
+              [
+                "EE 4434"
+              ],
+              [
+                "EE 4435"
+              ],
+              [
+                "EE 4450"
+              ],
+              [
+                "EE 4470"
+              ],
+              [
+                "EE 4471"
+              ],
+              [
+                "EE 5510"
+              ],
+              [
+                "EE 5511"
+              ],
+              [
+                "EE 5512"
+              ],
+              [
+                "EE 5517"
+              ],
+              [
+                "EE 5518"
+              ],
+              [
+                "EE 5519"
+              ],
+              [
+                "EE 5520"
+              ],
+              [
+                "EE 5535"
+              ]
+            ],
+            "amount": {
+              "units": [
+                12,
+                12
+              ],
+              "text": "Select from the following:",
+              "line": "data/raw/programs/bs-ee.html:586",
+              "rows": [],
+              "groups": [
+                "EE-power-g1",
+                "EE-power-g2"
+              ]
+            },
+            "elective": true,
+            "id": "EE-power-g1"
+          },
+          {
+            "source": "concentration",
+            "section": "Approved Electrical Engineering Electives",
+            "label": "Lower-Division Electives 2",
+            "kind": "choose",
+            "units": null,
+            "options": [
+              [
+                "CHEM 1120"
+              ],
+              [
+                "CSC 2001",
+                "CSC 2001L"
+              ],
+              [
+                "EE 2261"
+              ],
+              [
+                "EE 2262"
+              ],
+              [
+                "IME 1140"
+              ],
+              [
+                "IME 1143"
+              ],
+              [
+                "ME 2210"
+              ]
+            ],
+            "amount": {
+              "units": [
+                12,
+                12
+              ],
+              "text": "Select from the following:",
+              "line": "data/raw/programs/bs-ee.html:586",
+              "rows": [],
+              "groups": [
+                "EE-power-g1",
+                "EE-power-g2"
+              ]
+            },
+            "elective": true,
+            "id": "EE-power-g2"
+          }
+        ]
+      }
     ]
   },
   "ME": {

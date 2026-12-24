@@ -37,9 +37,8 @@ PROGRAMS = {
     "STAT": ("bs-stat.html", "Statistics"),
     "PHYS": ("bs-phys.html", "Physics"),
 }
-# Majors whose concentrations are read. EE's two (Electronics, Controls, and Communications; Power) are not
-# read yet.
-CONCENTRATION_MAJORS = ("CS", "CPE", "ME")
+# Majors whose concentrations are read (EE's two since fix c: Electronics, Controls, and Communications; Power).
+CONCENTRATION_MAJORS = ("CS", "CPE", "ME", "EE")
 PAGES = Path("data/raw/programs")
 COURSES = Path("data/interim/courses_raw.json")
 OUT = Path("data/processed/programs.json")

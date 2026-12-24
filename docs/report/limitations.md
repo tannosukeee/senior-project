@@ -107,22 +107,27 @@ changed in.
   (`data/raw/programs/bs-cs.html:593`; the same row for Computer Engineering, `bs-cpe.html:590`, and
   Mechanical Engineering, `bs-me.html:580`): a concentration replaces the General Curriculum table, it does
   not add to it. `prereq.graph.programs` reads the concentration tables that follow the General
-  Curriculum (`src/prereq/graph/programs.py:69`, `concentration_tables`; `:93`, `read_concentrations`):
-  5 for Computer Science (`bs-cs.html:600-612`), 6 for Computer Engineering (`bs-cpe.html:597-612`) and 4
-  for Mechanical Engineering (`bs-me.html:587-596`), into `programs.json` `<major>.concentrations`, each with
+  Curriculum (`src/prereq/graph/programs.py:68`, `concentration_tables`; `:92`, `read_concentrations`):
+  5 for Computer Science (`bs-cs.html:600-612`), 6 for Computer Engineering (`bs-cpe.html:597-612`), 4
+  for Mechanical Engineering (`bs-me.html:587-596`) and 2 for Electrical Engineering (`bs-ee.html:582-583`,
+  `:585-586`), into `programs.json` `<major>.concentrations`, each with
   its table's page and line in `source`. The planner's "Concentration" control (`web/index.html:561-563`,
   filled at `:2399-2402`) defaults to "General Curriculum"; a concentration's groups replace the General
   Curriculum groups at the end of the list (`web/index.html:600-631`), and its dominance results are
   computed on that list (`src/prereq/web/export_programs.py:25`, `with_concentration`). A concentration
   group with the same options as a General Curriculum group (the CPE senior project, ME 3317, ME 4417,
-  ME 4460, ME 4461) keeps that group's id, so it appears once and a choice made in it carries over
+  ME 4460, ME 4461, EE Electronics, Controls, and Communications' Lower-Division Electives, EE-g33) keeps that
+  group's id, so it appears once and a choice made in it carries over
   (`tests/test_concentrations.py`). Every analysis reads `programs.json` `<major>.groups`, which still holds
   the core and the General Curriculum only, so no number in the analyses or the report changes: rerun from
   the new `programs.json`, `simulation.json`, `options_taken.json`, `crossmajor.json`, `dominance.json`
   and `q2s.json` (compared parsed, see (c)) are identical to the committed files, as are
   `planner_units.json`, `web/about_whatif.js` and the first 10 cases of `planner_cases.json`. The two
-  Electrical Engineering concentrations (`bs-ee.html:582-583`, `:585-586`) are not read
-  (`src/prereq/graph/programs.py:42`, `CONCENTRATION_MAJORS`).
+  Electrical Engineering concentrations are read since fix c (`src/prereq/graph/programs.py:41`,
+  `CONCENTRATION_MAJORS`; `docs/report/changes_since_report.md`), with the same result: no analysis number
+  changes. Their auto-fill rows come from their footnotes: 15 units for Electronics, Controls, and
+  Communications with at least 11 from its EE Technical Electives, 12 for Power with at least 8, and at most 4
+  from Lower-Division Electives in both (`src/prereq/graph/elective_fill.py`, rows EE-r6 to EE-r11).
 - **A concentration's free course is not scheduled.** CPE Embedded Systems asks for "MATH 1151 & MATH
   2343" or "MATH 2341" with "& Select any BIO, BOT, MCRO, MSCI, CHEM, MATH, ASTR, GEOL, PHYS, or STAT
   course", and Computer Hardware Engineering for "MATH 2341" with "& Select any MATH course"
@@ -246,7 +251,7 @@ changed in.
   - STAT-g13 (Statistics List A, 9 units) stays a planned group of one course and is not topped up; the note
     next to STAT-g14 says that List A courses not used there also count toward List B.
   - Courses that need department approval or consent, variable topics and Credit/No Credit-only courses are
-    never suggested (`src/prereq/graph/elective_fill.py:249`, `needs_consent`; `:259`, `exclusion`); each is
+    never suggested (`src/prereq/graph/elective_fill.py:261`, `needs_consent`; `:271`, `exclusion`); each is
     listed with its reason in `elective_fill.json` (`excluded`). So the caps that name only excluded courses
     never bind: the 4-unit parts of the CS footnotes for the AI and ML, Data Engineering, Game Development and
     Graphics concentrations, the Data Engineering 6-unit cap, Software Engineering's 4-unit part, both
@@ -321,8 +326,8 @@ changed in.
     the 8 majors' groups is not compared, and a student with only core courses gets no suggestions.
   - *How well, by a proxy.* Hiding one of a concentration's own courses at a time, the rule ranks it at test
     MRR 0.584 (95% interval 0.473 to 0.696; hit@5 0.699, hit@10 0.794), against 0.098 for random order and
-    0.043 for popularity among the other concentrations. Only CS, CPE and ME have concentrations (5, 29 and 19
-    test instances); the popularity baseline is weak by construction; and resembling a concentration's other
+    0.043 for popularity among the other concentrations. Only CS, CPE and ME have concentrations with
+    targets (5, 29 and 19 test instances; EE's two list only General Curriculum courses); the popularity baseline is weak by construction; and resembling a concentration's other
     courses is not the same as being a good suggestion for a student.
   - *Which rule.* The rule (highest similarity) was chosen on validation, and chosen again after the major core
     was widened to every non-elective group (required and choose-one; with only the required groups, validation
@@ -605,7 +610,7 @@ changed in.
   `test_the_patch_never_changes_a_course_of_todays_graph`). The planner loads the extra graph and a new
   major's own `programs/<code>.js` only when that major is chosen (`web/index.html:619`,
   `window.EXTRA_MAJOR = { code, want }`) and then applies the patch (`:645`, `edges_remove`). Our 8 majors
-  never load it (`tests/e2e/test_user_flow.py:352`, `test_our_majors_never_load_the_extra_graph`). For a
+  never load it (`tests/e2e/test_user_flow.py:374`, `test_our_majors_never_load_the_extra_graph`). For a
   new major, the forward pass can therefore use a branch our 8 majors cannot (Aerospace's ENGR 2212, see (c),
   "Negative float").
 - **New majors: planner only.** Dominance is off (no "Bottleneck" in the course panel), auto-fill electives

@@ -64,7 +64,7 @@ Distinct courses in scope: 313.
 
 Every group flagged `elective`, as `programs.json` reads it from the catalog: where it comes from (the major's own groups or a concentration), its label, its number of distinct courses and their subjects (courses per subject).
 
-**Kept: 21 groups**
+**Kept: 25 groups**
 
 | Major | From | Group | Label | Courses | Subjects |
 |---|---|---|---|---|---|
@@ -81,6 +81,10 @@ Every group flagged `elective`, as `programs.json` reads it from the catalog: wh
 | EE | major groups | EE-g31 | EE Technical Electives 1 | 56 | EE 56 |
 | EE | major groups | EE-g32 | Non-EE Electives 2 | 10 | CPE 7, ME 3 |
 | EE | major groups | EE-g33 | Lower-Division Electives 2 | 9 | CHEM 1, CSC 2, EE 2, IME 2, ME 1, PHYS 1 |
+| EE | Electronics, Controls, and Communications | EE-electronics-controls-and-communications-g0 | EE Technical Electives 1 | 33 | EE 31, ME 2 |
+| EE | Electronics, Controls, and Communications | EE-g33 | Lower-Division Electives 2 | 9 | CHEM 1, CSC 2, EE 2, IME 2, ME 1, PHYS 1 |
+| EE | Power | EE-power-g1 | EE Technical Electives 1 | 19 | EE 19 |
+| EE | Power | EE-power-g2 | Lower-Division Electives 2 | 8 | CHEM 1, CSC 2, EE 2, IME 2, ME 1 |
 | ME | major groups | ME-g33 | Technical Electives | 4 | ME 4 |
 | ME | Energy Resources | ME-energy-resources-g5 | Technical Electives | 12 | EE 3, ME 9 |
 | ME | Manufacturing | ME-manufacturing-g6 | Manufacturing Electives | 14 | IME 9, ME 5 |
@@ -135,6 +139,10 @@ Per kept group:
 | EE | EE-g31 | EE Technical Electives 1 | 56 | 0 |
 | EE | EE-g32 | Non-EE Electives 2 | 10 | 2 |
 | EE | EE-g33 | Lower-Division Electives 2 | 9 | 6 |
+| EE | EE-electronics-controls-and-communications-g0 | EE Technical Electives 1 | 33 | 0 |
+| EE | EE-g33 | Lower-Division Electives 2 | 9 | 6 |
+| EE | EE-power-g1 | EE Technical Electives 1 | 19 | 0 |
+| EE | EE-power-g2 | Lower-Division Electives 2 | 8 | 5 |
 | ME | ME-g33 | Technical Electives | 4 | 1 |
 | ME | ME-energy-resources-g5 | Technical Electives | 12 | 2 |
 | ME | ME-manufacturing-g6 | Manufacturing Electives | 14 | 0 |

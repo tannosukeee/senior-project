@@ -20,6 +20,17 @@ from that tag, with its value then, its value now and the fix that changed it. A
   Electives"), and a new "tracks" check for an amount over several lists with a rule on which lists, so that
   layouts whose rule is not modelled stay "Needs work" (`docs/report/limitations.md`, "Tracks").
 
+- **Fix c, EE concentrations.** `programs.json` now reads EE's two concentrations, Electronics, Controls, and
+  Communications and Power (`data/raw/programs/bs-ee.html:583`, `:586`), as it reads those of CS, CPE and ME, and
+  `elective_fill.json` has their footnote rules (EE-r6 to EE-r11: 15 units with at least 11 from EE Technical
+  Electives; 12 units with at least 8; at most 4 from Lower-Division Electives). The planner offers the two in its
+  Concentration control. Every analysis reads the General Curriculum, so no analysis number changes. Planner
+  configurations go from 23 to 25. The two EE concentration flowcharts are still not compared with a plan (their
+  transcriptions are marked as not mapping), so the flowchart check is unchanged. Outside the report (added after
+  the tag): the Polyratings electives cover 25 groups instead of 21 (the four EE concentration lists,
+  `docs/analysis/polyratings.md`), and the "Electives like your courses" evaluation is unchanged (EE's two
+  concentrations list only General Curriculum courses, so they add no test instance).
+
 ## Numbers that differ
 
 Program health (`data/processed/program_health.json`, `docs/analysis/program_health.md`):

@@ -931,6 +931,80 @@
      "quote": "with a combined maximum of 7 units allowed across both lists.",
      "file": "data/raw/programs/bs-ee.html",
      "line": 580
+    },
+    {
+     "id": "EE-r6",
+     "groups": [
+      "EE-electronics-controls-and-communications-g0",
+      "EE-g33"
+     ],
+     "count": "units",
+     "min": 15,
+     "max": null,
+     "quote": "Approved Electrical Engineering Electives Select from the following: 1 15",
+     "file": "data/raw/programs/bs-ee.html",
+     "line": 583
+    },
+    {
+     "id": "EE-r7",
+     "groups": [
+      "EE-electronics-controls-and-communications-g0"
+     ],
+     "count": "units",
+     "min": 11,
+     "max": null,
+     "quote": "A minimum of 11 units from the EE Technical Electives list is required.",
+     "file": "data/raw/programs/bs-ee.html",
+     "line": 583
+    },
+    {
+     "id": "EE-r8",
+     "groups": [
+      "EE-g33"
+     ],
+     "count": "units",
+     "min": null,
+     "max": 4,
+     "quote": "A maximum of 4 units may come from the Lower-Division Electives list.",
+     "file": "data/raw/programs/bs-ee.html",
+     "line": 583
+    },
+    {
+     "id": "EE-r9",
+     "groups": [
+      "EE-power-g1",
+      "EE-power-g2"
+     ],
+     "count": "units",
+     "min": 12,
+     "max": null,
+     "quote": "Approved Electrical Engineering Electives Select from the following: 12",
+     "file": "data/raw/programs/bs-ee.html",
+     "line": 586
+    },
+    {
+     "id": "EE-r10",
+     "groups": [
+      "EE-power-g1"
+     ],
+     "count": "units",
+     "min": 8,
+     "max": null,
+     "quote": "A minimum of 8 units from the EE Technical Electives list is required.",
+     "file": "data/raw/programs/bs-ee.html",
+     "line": 586
+    },
+    {
+     "id": "EE-r11",
+     "groups": [
+      "EE-power-g2"
+     ],
+     "count": "units",
+     "min": null,
+     "max": 4,
+     "quote": "A maximum of 4 units may come from the Lower-Division Electives list.",
+     "file": "data/raw/programs/bs-ee.html",
+     "line": 586
     }
    ],
    "notes": []

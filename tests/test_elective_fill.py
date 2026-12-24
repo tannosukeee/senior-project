@@ -1,5 +1,5 @@
 """Suggested electives ("Auto-fill electives"): the constraint rows in data/processed/elective_fill.json and the
-four toggle-on cases in data/processed/planner_cases_electives.json (scripts/planner_cases_electives.mjs).
+seven toggle-on cases in data/processed/planner_cases_electives.json (scripts/planner_cases_electives.mjs).
 
 Every check here is recomputed from graph.json, programs.json and the catalog HTML, not read from the planner.
 """
@@ -101,7 +101,7 @@ def test_committed_cases_match_a_fresh_run(tmp_path, cases):
     assert load(out)["cases"] == cases
     assert [(c["major"], c.get("concentration")) for c in cases] == [
         ("CS", None), ("CS", "artificial-intelligence-and-machine-learning"), ("EE", None), ("MATH", None),
-        ("STAT", None)]
+        ("STAT", None), ("EE", "electronics-controls-and-communications"), ("EE", "power")]
 
 
 def test_every_quote_is_on_its_line(fill):
@@ -110,7 +110,7 @@ def test_every_quote_is_on_its_line(fill):
         for x in m["rows"] + m["notes"]:
             assert x["quote"] in EF.line_text(x["file"], x["line"]), (x["id"], x["quote"])
             n += 1
-    assert n == 69
+    assert n == 75                                    # 6 rows for the EE concentrations since fix c
 
 
 def test_rows_are_generic_constraints(fill, groups):
@@ -127,7 +127,13 @@ def test_rows_per_major(fill):
     rows = {m: [(r["groups"], r["count"], r["min"], r["max"]) for r in x["rows"]] for m, x in fill["majors"].items()}
     assert rows["EE"] == [(["EE-g31", "EE-g32", "EE-g33"], "units", 15, None), (["EE-g31"], "units", 8, None),
                           (["EE-g32"], "units", None, 4), (["EE-g33"], "units", None, 4),
-                          (["EE-g32", "EE-g33"], "units", None, 7)]
+                          (["EE-g32", "EE-g33"], "units", None, 7),
+                          # the concentrations' footnotes (fix c): bs-ee.html:583 and :586
+                          (["EE-electronics-controls-and-communications-g0", "EE-g33"], "units", 15, None),
+                          (["EE-electronics-controls-and-communications-g0"], "units", 11, None),
+                          (["EE-g33"], "units", None, 4),
+                          (["EE-power-g1", "EE-power-g2"], "units", 12, None), (["EE-power-g1"], "units", 8, None),
+                          (["EE-power-g2"], "units", None, 4)]
     assert rows["MATH"] == [(["MATH-g17"], "courses", 7, 7), (["MATH-g17"], "units", 21, 23),
                             (["MATH-g17"], "units", None, 14), (["MATH-g17"], "units", None, 4),
                             (["MATH-g17"], "units", None, 8)]
@@ -241,6 +247,11 @@ def test_cases_fill_their_lists(cases):
     assert ai["-g4"] == ["CSC 4610", "CSC 4667"]                       # a range row keeps the option rule's order
     ee = {r["id"]: r["value"] for r in next(c for c in cases if c["major"] == "EE")["rows"]}
     assert ee["EE-r1"] == 15 and ee["EE-r2"] == 8                    # no overshoot
+    conc = lambda key: {r["id"]: r["value"] for r in next(c for c in cases if c.get("concentration") == key)["rows"]}
+    ecc, power = conc("electronics-controls-and-communications"), conc("power")
+    assert set(ecc) == {"EE-r4", "EE-r6", "EE-r7", "EE-r8"} and set(power) == {"EE-r9", "EE-r10", "EE-r11"}
+    assert ecc["EE-r6"] == 15 and ecc["EE-r7"] >= 11 and ecc["EE-r8"] <= 4     # the General Curriculum's EE-r1 is not
+    assert power["EE-r9"] == 12 and power["EE-r10"] >= 8 and power["EE-r11"] <= 4   # applied: not all its groups
     assert "ME 4435" not in {x for c in cases for g in c["groups"] for x in g["suggested"]}
     math = next(c for c in cases if c["major"] == "MATH")
     assert len([x for g in math["groups"] if g["id"] == "MATH-g17" for x in g["suggested"]]) == 7
@@ -249,9 +260,11 @@ def test_cases_fill_their_lists(cases):
 
 def test_ge_that_does_not_fit(cases):
     """The numbers docs/report/limitations.md cites: GE units minus the room left after the suggestions."""
-    got = {c["major"] + (" AI" if c.get("concentration") else ""):
+    short = {"artificial-intelligence-and-machine-learning": " AI", "electronics-controls-and-communications": " ECC",
+             "power": " Power"}
+    got = {c["major"] + short.get(c.get("concentration"), ""):
            max(0, c["ge"] - sum(max(0, t["cap"] - t["units"]) for t in c["terms"])) for c in cases}
-    assert got == {"CS": 8, "CS AI": 12, "EE": 0, "MATH": 15, "STAT": 36}
+    assert got == {"CS": 8, "CS AI": 12, "EE": 0, "MATH": 15, "STAT": 36, "EE ECC": 0, "EE Power": 0}
 
 
 def test_unparsed_corequisite_blocks_a_suggestion(nodes):

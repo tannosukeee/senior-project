@@ -66,7 +66,8 @@
    "grade_mean": 3.1505,
    "grade_mean_shrunk": 3.1639,
    "groups": [
-    "EE-g33"
+    "EE-g33",
+    "EE-power-g2"
    ],
    "last_year": 2026,
    "majors": [
@@ -749,6 +750,7 @@
    "grade_mean_shrunk": 3.6563,
    "groups": [
     "EE-g33",
+    "EE-power-g2",
     "STAT-g14"
    ],
    "last_year": 2026,
@@ -771,6 +773,7 @@
    "first_year": null,
    "groups": [
     "EE-g33",
+    "EE-power-g2",
     "STAT-g14"
    ],
    "last_year": null,
@@ -2937,7 +2940,8 @@
   "EE 2261": {
    "first_year": null,
    "groups": [
-    "EE-g33"
+    "EE-g33",
+    "EE-power-g2"
    ],
    "last_year": null,
    "majors": [
@@ -2954,7 +2958,8 @@
   "EE 2262": {
    "first_year": null,
    "groups": [
-    "EE-g33"
+    "EE-g33",
+    "EE-power-g2"
    ],
    "last_year": null,
    "majors": [
@@ -3201,7 +3206,8 @@
   "EE 4406": {
    "first_year": 2026,
    "groups": [
-    "EE-g31"
+    "EE-g31",
+    "EE-power-g1"
    ],
    "last_year": 2026,
    "majors": [
@@ -3218,7 +3224,8 @@
   "EE 4407": {
    "first_year": 2025,
    "groups": [
-    "EE-g31"
+    "EE-g31",
+    "EE-power-g1"
    ],
    "last_year": 2026,
    "majors": [
@@ -3235,7 +3242,9 @@
   "EE 4410": {
    "first_year": null,
    "groups": [
-    "EE-g31"
+    "EE-electronics-controls-and-communications-g0",
+    "EE-g31",
+    "EE-power-g1"
    ],
    "last_year": null,
    "majors": [
@@ -3253,6 +3262,7 @@
    "first_year": 2025,
    "groups": [
     "CPE-computer-hardware-engineering-g3",
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": 2025,
@@ -3271,6 +3281,7 @@
   "EE 4416": {
    "first_year": 2026,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": 2026,
@@ -3288,7 +3299,8 @@
   "EE 4417": {
    "first_year": 2025,
    "groups": [
-    "EE-g31"
+    "EE-g31",
+    "EE-power-g1"
    ],
    "last_year": 2025,
    "majors": [
@@ -3305,6 +3317,7 @@
   "EE 4418": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3322,6 +3335,7 @@
   "EE 4418L": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3340,6 +3354,7 @@
    "first_year": null,
    "groups": [
     "CPE-robotics-and-autonomous-systems-g4",
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3359,6 +3374,7 @@
    "first_year": null,
    "groups": [
     "EE-g31",
+    "EE-power-g1",
     "ME-energy-resources-g5"
    ],
    "last_year": null,
@@ -3394,6 +3410,7 @@
   "EE 4425": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3411,6 +3428,7 @@
   "EE 4425L": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3428,6 +3446,7 @@
   "EE 4431": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3445,7 +3464,8 @@
   "EE 4433": {
    "first_year": null,
    "groups": [
-    "EE-g31"
+    "EE-g31",
+    "EE-power-g1"
    ],
    "last_year": null,
    "majors": [
@@ -3462,7 +3482,8 @@
   "EE 4434": {
    "first_year": null,
    "groups": [
-    "EE-g31"
+    "EE-g31",
+    "EE-power-g1"
    ],
    "last_year": null,
    "majors": [
@@ -3479,7 +3500,8 @@
   "EE 4435": {
    "first_year": null,
    "groups": [
-    "EE-g31"
+    "EE-g31",
+    "EE-power-g1"
    ],
    "last_year": null,
    "majors": [
@@ -3496,6 +3518,7 @@
   "EE 4440": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3513,6 +3536,7 @@
   "EE 4440L": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3530,7 +3554,8 @@
   "EE 4450": {
    "first_year": null,
    "groups": [
-    "EE-g31"
+    "EE-g31",
+    "EE-power-g1"
    ],
    "last_year": null,
    "majors": [
@@ -3548,6 +3573,7 @@
    "first_year": null,
    "groups": [
     "CPE-computer-hardware-engineering-g3",
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3566,6 +3592,7 @@
   "EE 4456": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3583,7 +3610,9 @@
   "EE 4470": {
    "first_year": 2025,
    "groups": [
-    "EE-g31"
+    "EE-electronics-controls-and-communications-g0",
+    "EE-g31",
+    "EE-power-g1"
    ],
    "last_year": 2025,
    "majors": [
@@ -3600,7 +3629,9 @@
   "EE 4471": {
    "first_year": null,
    "groups": [
-    "EE-g31"
+    "EE-electronics-controls-and-communications-g0",
+    "EE-g31",
+    "EE-power-g1"
    ],
    "last_year": null,
    "majors": [
@@ -3637,6 +3668,7 @@
   "EE 5344": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3654,6 +3686,7 @@
   "EE 5424": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3705,6 +3738,7 @@
   "EE 5502": {
    "first_year": 2026,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": 2026,
@@ -3722,6 +3756,7 @@
   "EE 5504": {
    "first_year": 2022,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": 2026,
@@ -3739,6 +3774,7 @@
   "EE 5509": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3756,7 +3792,8 @@
   "EE 5510": {
    "first_year": null,
    "groups": [
-    "EE-g31"
+    "EE-g31",
+    "EE-power-g1"
    ],
    "last_year": null,
    "majors": [
@@ -3773,7 +3810,8 @@
   "EE 5511": {
    "first_year": 2025,
    "groups": [
-    "EE-g31"
+    "EE-g31",
+    "EE-power-g1"
    ],
    "last_year": 2026,
    "majors": [
@@ -3790,7 +3828,8 @@
   "EE 5512": {
    "first_year": null,
    "groups": [
-    "EE-g31"
+    "EE-g31",
+    "EE-power-g1"
    ],
    "last_year": null,
    "majors": [
@@ -3807,6 +3846,7 @@
   "EE 5513": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3824,6 +3864,7 @@
   "EE 5514": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3841,6 +3882,7 @@
   "EE 5515": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3858,7 +3900,8 @@
   "EE 5517": {
    "first_year": null,
    "groups": [
-    "EE-g31"
+    "EE-g31",
+    "EE-power-g1"
    ],
    "last_year": null,
    "majors": [
@@ -3875,7 +3918,8 @@
   "EE 5518": {
    "first_year": null,
    "groups": [
-    "EE-g31"
+    "EE-g31",
+    "EE-power-g1"
    ],
    "last_year": null,
    "majors": [
@@ -3892,7 +3936,8 @@
   "EE 5519": {
    "first_year": null,
    "groups": [
-    "EE-g31"
+    "EE-g31",
+    "EE-power-g1"
    ],
    "last_year": null,
    "majors": [
@@ -3909,7 +3954,8 @@
   "EE 5520": {
    "first_year": 2025,
    "groups": [
-    "EE-g31"
+    "EE-g31",
+    "EE-power-g1"
    ],
    "last_year": 2025,
    "majors": [
@@ -3926,6 +3972,7 @@
   "EE 5524": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3943,6 +3990,7 @@
   "EE 5525": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3960,6 +4008,7 @@
   "EE 5526": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3977,6 +4026,7 @@
   "EE 5530": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -3994,6 +4044,7 @@
   "EE 5531": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -4011,6 +4062,7 @@
   "EE 5532": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -4028,6 +4080,7 @@
   "EE 5533": {
    "first_year": 2025,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": 2026,
@@ -4045,7 +4098,8 @@
   "EE 5535": {
    "first_year": null,
    "groups": [
-    "EE-g31"
+    "EE-g31",
+    "EE-power-g1"
    ],
    "last_year": null,
    "majors": [
@@ -4079,6 +4133,7 @@
   "EE 5544": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g31"
    ],
    "last_year": null,
@@ -4338,7 +4393,8 @@
    "grade_mean": 3.6667,
    "grade_mean_shrunk": 3.6004,
    "groups": [
-    "EE-g33"
+    "EE-g33",
+    "EE-power-g2"
    ],
    "last_year": 2026,
    "majors": [
@@ -4370,7 +4426,8 @@
    "grade_mean": 4.0,
    "grade_mean_shrunk": 3.6275,
    "groups": [
-    "EE-g33"
+    "EE-g33",
+    "EE-power-g2"
    ],
    "last_year": 2026,
    "majors": [
@@ -5285,7 +5342,8 @@
    "grade_mean": 3.4366,
    "grade_mean_shrunk": 3.4372,
    "groups": [
-    "EE-g33"
+    "EE-g33",
+    "EE-power-g2"
    ],
    "last_year": 2026,
    "majors": [
@@ -5557,6 +5615,7 @@
   "ME 4434": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g32",
     "ME-manufacturing-g6"
    ],
@@ -5576,6 +5635,7 @@
   "ME 4435": {
    "first_year": null,
    "groups": [
+    "EE-electronics-controls-and-communications-g0",
     "EE-g32",
     "ME-manufacturing-g6"
    ],
@@ -6268,6 +6328,38 @@
     "major": "EE",
     "shown": 6,
     "where": "major groups"
+   },
+   {
+    "courses": 33,
+    "group": "EE-electronics-controls-and-communications-g0",
+    "label": "EE Technical Electives 1",
+    "major": "EE",
+    "shown": 0,
+    "where": "Electronics, Controls, and Communications"
+   },
+   {
+    "courses": 9,
+    "group": "EE-g33",
+    "label": "Lower-Division Electives 2",
+    "major": "EE",
+    "shown": 6,
+    "where": "Electronics, Controls, and Communications"
+   },
+   {
+    "courses": 19,
+    "group": "EE-power-g1",
+    "label": "EE Technical Electives 1",
+    "major": "EE",
+    "shown": 0,
+    "where": "Power"
+   },
+   {
+    "courses": 8,
+    "group": "EE-power-g2",
+    "label": "Lower-Division Electives 2",
+    "major": "EE",
+    "shown": 5,
+    "where": "Power"
    },
    {
     "courses": 4,

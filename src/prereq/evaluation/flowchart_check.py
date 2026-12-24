@@ -612,8 +612,9 @@ def report(res):
       "transfer credit for. We assume the student has all of them, at junior standing. For a choice in the panel we "
       "take the option a course on the chart (or one already taken from the panel) needs; when none is implied, the "
       "first option. Each pick is listed below.")
-    w("- EE Electronics, Controls, and Communications and EE Power do not map (our data does not read EE "
-      "concentrations): reverse check only.")
+    w("- EE Electronics, Controls, and Communications and EE Power are not compared with a plan (their transcriptions "
+      "are marked as not mapping; `programs.json` reads the EE concentrations since fix c, "
+      "docs/report/changes_since_report.md): reverse check only.")
     w("")
     w("## Summary")
     w("")

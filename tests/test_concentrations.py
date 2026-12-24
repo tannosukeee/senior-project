@@ -1,4 +1,5 @@
-"""Concentrations of CS, CPE and ME (programs.json "concentrations"), read by prereq.graph.programs.
+"""Concentrations of CS, CPE, ME and EE (programs.json "concentrations"), read by prereq.graph.programs; EE's two
+since fix c (docs/report/changes_since_report.md).
 
 A concentration replaces the General Curriculum table ("General Curriculum in Computer Science or
 Concentration", data/raw/programs/bs-cs.html:593). Only the web planner uses them; the analyses read "groups",
@@ -13,7 +14,7 @@ from prereq.graph import build, programs as P
 from prereq.graph.requirements import codes_in
 
 PROGRAMS = Path("data/processed/programs.json")
-COUNTS = {"CS": 5, "CPE": 6, "ME": 4}
+COUNTS = {"CS": 5, "CPE": 6, "ME": 4, "EE": 2}
 
 
 @pytest.fixture(scope="module")
@@ -36,7 +37,7 @@ def combined(prog, conc):
     return [g for g in prog["groups"] if g["source"] != "general curriculum"] + conc["groups"]
 
 
-def test_concentrations_of_cs_cpe_me_only(data):
+def test_concentrations_of_cs_cpe_me_ee_only(data):
     assert {m for m, p in data.items() if p.get("concentrations")} == set(COUNTS)
     for m, n in COUNTS.items():
         assert len(data[m]["concentrations"]) == n, m
@@ -44,6 +45,24 @@ def test_concentrations_of_cs_cpe_me_only(data):
     assert [c["name"] for c in data["CPE"]["concentrations"]] == [
         "Computer Architecture", "Computer Hardware Engineering", "Computer Systems", "Embedded Systems",
         "Robotics and Autonomous Systems", "Security"]
+    assert [c["name"] for c in data["EE"]["concentrations"]] == [
+        "Electronics, Controls, and Communications", "Power"]
+
+
+def test_ee_concentrations_read_their_lists_and_amounts(data):
+    """bs-ee.html:583, :586. ECC: 15 units over EE Technical Electives (its own list) and Lower-Division Electives
+    (the General Curriculum's options, so the id EE-g33). Power: EE 4406 or EE 4410, then 12 units over two lists."""
+    ecc, power = data["EE"]["concentrations"]
+    shape = lambda c: [(g["id"], g["kind"], g["units"], len(g["options"]), g["elective"]) for g in c["groups"]]
+    assert shape(ecc) == [("EE-electronics-controls-and-communications-g0", "choose", None, 30, True),
+                          ("EE-g33", "choose", None, 8, True)]
+    assert shape(power) == [("EE-power-g0", "choose", [3, 3], 2, False), ("EE-power-g1", "choose", None, 19, True),
+                            ("EE-power-g2", "choose", None, 7, True)]
+    assert power["groups"][0]["options"] == [["EE 4406"], ["EE 4410"]]
+    for c, units in ((ecc, [15, 15]), (power, [12, 12])):
+        amounts = [g["amount"] for g in c["groups"] if g.get("amount")]
+        assert amounts and all(a["units"] == units for a in amounts), c["key"]
+        assert amounts[0]["groups"] == [g["id"] for g in c["groups"] if g.get("amount")], c["key"]
 
 
 def test_every_course_code_in_each_concentration_table_lands_in_a_group(data, catalog):

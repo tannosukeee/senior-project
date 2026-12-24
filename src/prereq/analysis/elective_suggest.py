@@ -21,15 +21,16 @@ core was widened to the choose-one groups); the top 5 of the major's pool, witho
 planned or in the core, score above 0, ties by course code; "Similar to" names the two profile courses most similar
 to it (above 0). An empty profile gives no suggestions.
 
-Evaluation (a proxy; no ground truth for a good suggestion): for each concentration (CS, CPE and ME have them), its
-own courses are the targets: its required courses outside the core, plus the courses its elective groups list that no
-other concentration of the major and not the general curriculum lists. Leave one out: the profile is the
-concentration's other targets (interest profile) or the core plus them; the held-out course is ranked among the
-major's pool minus the profile and the core. Six variants: those two profiles x the mean, the max or the mean of the
-top 3 similarities. Baselines: random order, and popularity (how many of the major's other concentrations list the
-candidate). Ties are broken at random, averaged over N_SHUF seeded shuffles. The instances are split once (SEED), by
-major, into validation and test halves; the variant is chosen on validation MRR (the first in VARIANTS wins a tie);
-every reported number is on the test half, with 95% percentile bootstrap CIs (N_BOOT) for all majors together.
+Evaluation (a proxy; no ground truth for a good suggestion): for each concentration (CS, CPE, ME and EE have them;
+EE's have no target), its own courses are the targets: its required courses outside the core, plus the courses its
+elective groups list that no other concentration of the major and not the general curriculum lists. Leave one out:
+the profile is the concentration's other targets (interest profile) or the core plus them; the held-out course is
+ranked among the major's pool minus the profile and the core. Six variants: those two profiles x the mean, the max
+or the mean of the top 3 similarities. Baselines: random order, and popularity (how many of the major's other
+concentrations list the candidate). Ties are broken at random, averaged over N_SHUF seeded shuffles. The instances
+are split once (SEED), by major, into validation and test halves; the variant is chosen on validation MRR (the first
+in VARIANTS wins a tie); every reported number is on the test half, with 95% percentile bootstrap CIs (N_BOOT) for
+all majors together.
 
 Run from the repo root:
     PYTHONPATH=src python -m prereq.analysis.elective_suggest
@@ -239,7 +240,7 @@ def evaluate(S, idx, sc, tab, sizes):
     chosen = max(VARIANTS, key=lambda v: (valid[v]["mrr"], -VARIANTS.index(v)))
     methods = VARIANTS + ["popular", "random"]
     per_major = {}
-    for major in [m for m in MAJORS if sc[m]["targets"]] + ["all"]:
+    for major in [m for m in MAJORS if any(sc[m]["targets"].values())] + ["all"]:     # EE: concentrations, no target
         mine = [i for i in test if major == "all" or i[0] == major]
         per_major[major] = {meth: summary(per_instance(S, idx, sc, mine, meth)) for meth in methods}
     rule = PLANNER_RULE
@@ -362,8 +363,10 @@ def report(res):
          f"instances are split once (seed {m['seed']}), by major, into validation and test halves; the variant is "
          "chosen on validation MRR, and every number below is on the test half.", "",
          "Instances per major: " + ", ".join(f"{k} {v}" for k, v in ev["instances"]["per_major"].items() if v) +
-         f" ({ev['instances']['validation']} validation, {ev['instances']['test']} test). Only CS, CPE and ME have "
-         "concentrations in `programs.json`; the other majors cannot be evaluated this way.", "",
+         f" ({ev['instances']['validation']} validation, {ev['instances']['test']} test). CS, CPE, ME and EE have "
+         "concentrations in `programs.json`. EE's two have no target: every course they list is also in a General "
+         "Curriculum list, and they have no required group outside the core (Power's EE 4406 or EE 4410 is a "
+         "choice). The other majors have no concentration; none of these can be evaluated this way.", "",
          "Pools: " + "; ".join(f"{k} {v['pool']} candidates, core {v['core']}" for k, v in res["scope"].items()) + ".",
          "", "Validation MRR: " + ", ".join(f"`{k}` {f3(v['mrr'])}" for k, v in ev["validation"].items()) +
          f". Chosen on validation: `{ch}`; the planner runs `{rule}`. The rule was chosen again on validation after "
@@ -394,7 +397,8 @@ def report(res):
           f"- Small samples: CS has {ev['test']['CS'][rule]['n']} test instances, CPE {ev['test']['CPE'][rule]['n']}, "
           f"ME {ev['test']['ME'][rule]['n']}; a concentration with one target has an empty profile and ranks at "
           f"random. The ME pool is small ({res['scope']['ME']['pool']} candidates), which makes ME easier.",
-          "- 5 of the 8 majors (SE, EE, MATH, STAT, PHYS) have no concentration and are not evaluated.",
+          "- 5 of the 8 majors are not evaluated: SE, MATH, STAT and PHYS have no concentration, and EE's two have "
+          "no target.",
           "- The TF-IDF settings were chosen for course equivalence (a quarter course and its semester successor), "
           "not for topical similarity between different courses.",
           "- With the max, one profile course can carry a suggestion on its own: an off-topic listed course pulls "
