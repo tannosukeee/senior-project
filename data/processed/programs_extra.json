@@ -7698,6 +7698,18 @@
       "ENGR 3302"
      ]
     ],
+    "amount": {
+     "units": [
+      17,
+      17
+     ],
+     "text": "Concentration or Advanced Elective Courses",
+     "line": "data/raw/programs-all/biochemistry-bs.html:578",
+     "rows": [],
+     "groups": [
+      "biochemistry-bs-g17"
+     ]
+    },
     "id": "biochemistry-bs-g17",
     "elective": true
    },
@@ -7949,9 +7961,9 @@
    "checks": [
     {
      "table": "core",
-     "kind": "units_short",
+     "kind": "unit_ranges",
      "line": "data/raw/programs-all/biochemistry-bs.html:578",
-     "text": "19 of the 120 units in the degree requirements are in no requirement read"
+     "text": "Units in the degree requirements are given as ranges that add up to 118-122; the catalog total is 120 (the plan counts the low end of each range)"
     }
    ],
    "notes": [],
@@ -13048,6 +13060,18 @@
       "ENGR 3302"
      ]
     ],
+    "amount": {
+     "units": [
+      13,
+      16
+     ],
+     "text": "Concentration or Advanced Elective Courses",
+     "line": "data/raw/programs-all/chemistry-bs.html:579",
+     "rows": [],
+     "groups": [
+      "chemistry-bs-g21"
+     ]
+    },
     "id": "chemistry-bs-g21",
     "elective": true
    },
@@ -13282,9 +13306,9 @@
    "checks": [
     {
      "table": "core",
-     "kind": "units_short",
+     "kind": "unit_ranges",
      "line": "data/raw/programs-all/chemistry-bs.html:579",
-     "text": "18 of the 120 units in the degree requirements are in no requirement read"
+     "text": "Units in the degree requirements are given as ranges that add up to 115-125; the catalog total is 120 (the plan counts the low end of each range)"
     },
     {
      "table": "core",

@@ -947,7 +947,7 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 101 of 120 units read"
+    "main table: 118 of 120 units read"
    ],
    "tables": [
     {
@@ -957,8 +957,8 @@
       120,
       120
      ],
-     "parsed_units": 101,
-     "parsed_units_max": 105,
+     "parsed_units": 118,
+     "parsed_units_max": 122,
      "units_ok": false,
      "courses": 74,
      "missing": [],
@@ -969,9 +969,9 @@
      "tracks": [],
      "checks": [
       {
-       "kind": "units_short",
+       "kind": "unit_ranges",
        "line": "data/raw/programs-all/biochemistry-bs.html:578",
-       "text": "19 of the 120 units in the degree requirements are in no requirement read"
+       "text": "Units in the degree requirements are given as ranges that add up to 118-122; the catalog total is 120 (the plan counts the low end of each range)"
       }
      ]
     }
@@ -1687,7 +1687,7 @@
    "offered_at": "San Luis Obispo Campus",
    "status": "needs work",
    "reasons": [
-    "main table: 102 of 120 units read",
+    "main table: 115 of 120 units read",
     "main table: rule over 6 lists (\"Select courses from two different subdisciplines from the following:\") not checked"
    ],
    "tables": [
@@ -1698,8 +1698,8 @@
       120,
       120
      ],
-     "parsed_units": 102,
-     "parsed_units_max": 109,
+     "parsed_units": 115,
+     "parsed_units_max": 125,
      "units_ok": false,
      "courses": 62,
      "missing": [],
@@ -1720,9 +1720,9 @@
      ],
      "checks": [
       {
-       "kind": "units_short",
+       "kind": "unit_ranges",
        "line": "data/raw/programs-all/chemistry-bs.html:579",
-       "text": "18 of the 120 units in the degree requirements are in no requirement read"
+       "text": "Units in the degree requirements are given as ranges that add up to 115-125; the catalog total is 120 (the plan counts the low end of each range)"
       },
       {
        "kind": "tracks",

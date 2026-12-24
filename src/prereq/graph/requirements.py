@@ -1,7 +1,7 @@
 """Read a degree's requirement page into structured requirement groups.
 
 Courseleaf program pages list requirements in <table class="sc_courselist">:
-  - a row with class "areaheader"           -> starts a section (MAJOR COURSES, SUPPORT COURSES, ...)
+  - a row with class "areaheader"           -> starts a section (MAJOR COURSES, ...); its units: an amount
   - a comment row "Select ..." (from the following, N units from, any course from List A)
                                             -> starts a choice group; its options are the
                                                following rows marked with "blockindent"
@@ -153,6 +153,12 @@ def parse_table(table, catalog, source, free=None):
         if "areaheader" in cls:
             end_amount()
             section, label = text.title(), None
+            if hours is not None:
+                # units on a section header ("Concentration or Advanced Elective Courses 17", Biochemistry and
+                # Chemistry, data/raw/programs-all/biochemistry-bs.html:578): an amount over the groups of the
+                # section, kept as a "Select ... N" amount is (fix d). Before, the header's units were dropped.
+                amount = {"units": hours, "text": text, "line": f"{tr.sourceline}", "rows": [], "label": text,
+                          "section": section, "_members": 0}
             continue
         sub_row = "blockindent" in str(tds[0])
 

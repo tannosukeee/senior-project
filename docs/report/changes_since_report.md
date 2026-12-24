@@ -43,6 +43,20 @@ from that tag, with its value then, its value now and the fix that changed it. A
   are byte-identical. The quarter-to-semester analysis and the dominance analysis (STAT essential courses: 17)
   are unchanged; the dominance check of the new 3-of-10 node against brute force finds no mismatch.
 
+- **Fix d, units on a section header.** Biochemistry and Chemistry put the units of "Concentration or Advanced
+  Elective Courses" on the section header row (17 and 13-16; `data/raw/programs-all/biochemistry-bs.html:578`,
+  `chemistry-bs.html:579`), and the parser dropped them. It now keeps them as the `amount` of the section's
+  groups (Advanced Electives, biochemistry-bs-g17 and chemistry-bs-g21), as fix a keeps a "Select" row's amount;
+  ids, kinds, units, options and elective flags are unchanged. No other catalog page has units on a header, none
+  of our 8 majors' pages included, so `programs.json` and every analysis output are byte-identical: simulation,
+  options taken, cross-major, quarter to semester, dominance, prediction, explain, GNN, flowchart check, sparse
+  terms, elective suggestions, Polyratings, planner cases and planner units. What changes is the two majors'
+  planner files (`web/programs/biochemistry-bs.js`, `chemistry-bs.js`: the amount and the banner check),
+  `programs_extra.json` and the program health. Neither major passes: each moves from "units short" to "unit
+  ranges" (Chemistry also keeps its "tracks" check), so the pass and needs-work counts are unchanged. (I had
+  expected both to pass; that was wrong, because the catalog's 120 is inside their unit ranges, not at the
+  low end.)
+
 ## Numbers that differ
 
 Program health (`data/processed/program_health.json`, `docs/analysis/program_health.md`):
@@ -57,8 +71,10 @@ Program health (`data/processed/program_health.json`, `docs/analysis/program_hea
 | New majors failing "free text" | 25 | 24 | a | Landscape Architecture passes (−1); Chemistry's only free-text row, "two different subdisciplines", is now a "tracks" check (−1); Dairy Science's lost amount is read and its sub-row, which names courses in words, is free text (+1) |
 | New majors failing "lost amount" | 2 | 0 | a | Architecture and Dairy Science: the amount is read |
 | New majors failing "tracks" | — | 3 | a | new check: Agricultural Science (emphasis area), Chemistry (two subdisciplines), Communication Studies (focus areas) |
-| New majors failing "unit ranges" | 23 | 23 | — | unchanged |
-| New majors failing "units short" | 2 | 2 | — | unchanged (Biochemistry, Chemistry) |
+| New majors failing "unit ranges" | 23 | 25 | d | Biochemistry (118-122 read against 120) and Chemistry (115-125): the units on their section header are read, and what is left is the low ends of unit ranges |
+| New majors failing "units short" | 2 | 0 | d | the same two: 19 and 18 units were on a section header the parser dropped |
+| Biochemistry units read (degree requirements) | 101 of 120 | 118 of 120 | d | "Concentration or Advanced Elective Courses 17" is read as the amount of Advanced Electives |
+| Chemistry units read (degree requirements) | 102 of 120 | 115 of 120 | d | the same header, 13-16 |
 | Concentrations failing "free text" | 32 | 23 | a | the 8 that pass, and Business Administration and Economics Financial Management, which move to "tracks"; CPE Computer Systems moves from "units short" to "free text" |
 | Concentrations failing "lost amount" | 4 | 0 | a | Biological Sciences Ecology, Evolution, Biodiversity, and Conservation; the three Plant Sciences concentrations |
 | Concentrations failing "tracks" | — | 2 | a | the two Financial Management concentrations ("Select one track from the following") |

@@ -187,3 +187,50 @@ def test_mark_counts_rule():
               g([["A"], ["B"], ["C"]], [9, 9], elective=True)]
     mark_counts(groups, units)
     assert [x.get("count") for x in groups] == [3, None, None, None, None]
+
+
+def test_units_on_a_section_header_are_an_amount_over_its_groups():
+    """Fix d: "Concentration or Advanced Elective Courses 17" is a section header with units, then a label and an
+    elective list (Biochemistry, data/raw/programs-all/biochemistry-bs.html:578). Its units are kept as the amount of
+    the section's groups; the next header ends it. A header with no units is unchanged."""
+    html = ('<table class="sc_courselist">'
+            '<tr class="areaheader"><td colspan="2">MAJOR COURSES</td><td class="hourscol"></td></tr>'
+            '<tr><td class="codecol"><a>AAA 1000</a></td><td>t</td><td class="hourscol">4</td></tr>'
+            '<tr class="areaheader"><td colspan="2">Concentration or Advanced Elective Courses</td>'
+            '<td class="hourscol">13-16</td></tr>'
+            '<tr><td colspan="2"><span class="courselistcomment">Advanced Electives 2,3</span></td>'
+            '<td class="hourscol"></td></tr>'
+            '<tr><td class="codecol"><div class="blockindent"><a>BBB 1000</a></div></td><td>t</td>'
+            '<td class="hourscol"></td></tr>'
+            '<tr><td class="codecol"><div class="blockindent"><a>BBB 2000</a></div></td><td>t</td>'
+            '<td class="hourscol"></td></tr>'
+            '<tr class="areaheader"><td colspan="2">SUPPORT COURSES</td><td class="hourscol"></td></tr>'
+            '<tr><td class="codecol"><a>CCC 1000</a></td><td>t</td><td class="hourscol">4</td></tr></table>')
+    free = []
+    groups = mark_electives(parse_table(BeautifulSoup(html, "html.parser").table, CATALOG, "core", free))
+    for k, g in enumerate(groups):
+        g["id"] = f"X-g{k}"
+    groups = link_amounts(groups, "page.html", free)
+    assert [("amount" in g, g["units"]) for g in groups] == [(False, [4, 4]), (True, None), (False, [4, 4])]
+    g = groups[1]
+    assert g["label"] == "Advanced Electives 2,3" and g["elective"] and g["options"] == [["BBB 1000"], ["BBB 2000"]]
+    assert g["amount"]["units"] == [13, 16] and g["amount"]["groups"] == ["X-g1"]
+    assert g["amount"]["text"] == "Concentration or Advanced Elective Courses" and not free
+
+
+def test_the_header_amounts_are_read():
+    """Only Biochemistry and Chemistry have units on a section header; none of our 8 majors does, so programs.json
+    has no such amount. Their tables now read 118 and 115 of 120 units: what is left is the low ends of unit ranges
+    (118-122, 115-125), a "unit ranges" check, not "units short". Both stay "Needs work"."""
+    header = lambda p: {(c, g["id"]): g["amount"]["units"] for c, k, g in all_groups(p)
+                        if g.get("amount") and not g["amount"]["text"].lower().startswith("select")}
+    assert header(load("data/processed/programs.json")) == {}
+    assert header(load("data/processed/programs_extra.json")) == {("biochemistry-bs", "biochemistry-bs-g17"): [17, 17],
+                                                                 ("chemistry-bs", "chemistry-bs-g21"): [13, 16]}
+    h = {p["code"]: p for p in load(A.OUT_HEALTH)["programs"]}
+    for code, units, kinds in (("biochemistry-bs", 118, ["unit_ranges"]), ("chemistry-bs", 115, ["unit_ranges", "tracks"])):
+        [t] = h[code]["tables"]
+        assert t["parsed_units"] == units and [x["kind"] for x in t["checks"]] == kinds, code
+        assert h[code]["status"] == "needs work", code
+    assert not any(x["kind"] == "units_short" for p in h.values() if not p["ours"] for t in p["tables"]
+                   for x in t["checks"])

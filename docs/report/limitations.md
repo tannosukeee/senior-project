@@ -131,7 +131,7 @@ changed in.
   2343" or "MATH 2341" with "& Select any BIO, BOT, MCRO, MSCI, CHEM, MATH, ASTR, GEOL, PHYS, or STAT
   course", and Computer Hardware Engineering for "MATH 2341" with "& Select any MATH course"
   (`data/raw/programs/bs-cpe.html:606`, `:600`). The extra course has no code; it is kept in the group's
-  `plus` field (`src/prereq/graph/requirements.py:165`), shown in the requirement's name
+  `plus` field (`src/prereq/graph/requirements.py:171`), shown in the requirement's name
   (`web/index.html:872`, `plusOf`) and under the plan when the plan takes that option (`:2099-2102`), but not
   placed in a term. The option rule does not count it (it counts only extra prerequisite units).
 - **Fixed: an either/or prerequisite takes the cheapest branch, with the option rule's keys.** When
@@ -247,6 +247,11 @@ changed in.
     lists too (`web/index.html:850`, `doneWith`), and `elective_fill.py` reads the same amounts from the
     catalog lines (`tests/test_amounts.py` checks that the two agree). Before this fix the parser dropped
     the amount and started a new group at the next row (`docs/report/changes_since_report.md`, fix a).
+    Units on a section header row are kept the same way, as the amount of the section's groups
+    (`src/prereq/graph/requirements.py:156`): "Concentration or Advanced Elective Courses" with 17 units in
+    Biochemistry and 13-16 in Chemistry, on their Advanced Electives lists (fix d). No catalog page of our 8 majors
+    has one, so `programs.json` is unchanged; before fix d these units were dropped and both new majors showed a
+    "units short" check.
   - STAT-g13 (Statistics List A, 9 units) is a planned group of three courses (fix b, "A group that needs
     several options" below), so it is not topped up; the note next to STAT-g14 says that List A courses not used
     there also count toward List B.
@@ -682,7 +687,8 @@ changed in.
 - <a id="unit-ranges"></a>**Unit ranges.** A table whose requirements give units as ranges ("2-8", "9-16") is
   reported when the catalog's total is inside the range the planner reads but not at its low end. The plan
   counts each range's low end: the CS General Curriculum reads 16-30 against 23, SE 116-124 against 120,
-  MATH 114-126 and STAT 119-121 against 120.
+  MATH 114-126 and STAT 119-121 against 120. Biochemistry (118-122) and Chemistry (115-125) are in this case
+  since fix d reads the units on their section header; before, they were "units short". Both still need work.
 - <a id="tracks"></a>**Tracks.** An amount over several lists with a rule on which lists to take from is read
   (each list a group, the amount on all of them) but the rule is not: "Select one track from the following"
   (the Financial Management concentrations of Business Administration and Economics), "Select one of the

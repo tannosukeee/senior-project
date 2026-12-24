@@ -406,7 +406,7 @@ Checks: parsed units against each table's "Total Units" (main table, General Cur
 ### Biochemistry (BS): needs work
 
 [https://catalog.calpoly.edu/science-mathematics/chemistry-biochemistry/biochemistry-bs/](https://catalog.calpoly.edu/science-mathematics/chemistry-biochemistry/biochemistry-bs/), `data/raw/programs-all/biochemistry-bs.html`
-- main table: 101 of 120 units read
+- main table: 118 of 120 units read
 - Concentration Polymers and Coatings: pass
 
 ### Biological Sciences (BS): needs work
@@ -421,7 +421,7 @@ Checks: parsed units against each table's "Total Units" (main table, General Cur
 ### Chemistry (BS): needs work
 
 [https://catalog.calpoly.edu/science-mathematics/chemistry-biochemistry/chemistry-bs/](https://catalog.calpoly.edu/science-mathematics/chemistry-biochemistry/chemistry-bs/), `data/raw/programs-all/chemistry-bs.html`
-- main table: 102 of 120 units read
+- main table: 115 of 120 units read
 - main table: rule over 6 lists ("Select courses from two different subdisciplines from the following:") not checked
 - Concentration Polymers and Coatings: pass
 
