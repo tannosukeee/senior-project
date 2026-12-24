@@ -3,7 +3,8 @@
 //   replan:  a freshman who replans every term (the courses of the term just planned become done, the start
 //            moves on a term, settleChoices stores the rule's choice) and the choice of every open group
 //            each term, for STAT and CS;
-//   cases:   single checks of the sticky rule, the elective flag and the one-group-per-course rule;
+//   cases:   single checks of the sticky rule (one option, and a set for a group that needs several), the elective
+//            flag and the one-group-per-course rule;
 //   picks:   adding a completed course keeps the stored picks, removing one clears them (removeCourse, resetPicks);
 //   concentrations: the groups the planner loads for each concentration of CS, CPE, ME and EE, and by default.
 //   node tests/web_planner_check.mjs
@@ -43,7 +44,7 @@ function load(major, concentration) {
 ;globalThis.__p = { buildPlan, resetPicks, removeCourse, ruleOption, chosenOption, settleChoices, usableOptions, groupDone, isElective, termSequence,
     finishOfOption, passTerm, byId, SWITCH_TERMS, isBridge, statusOf, scheduleSet, groupName, plannedCourses, usedCourses, REQUIREMENTS, LEVELS,
     forMajor, requiredMajor, withCoreqs, MAJOR_NAME, bundles, startStanding, standingNote, parseExtraUnits, termsToStanding, UNITS_PER_LEVEL,
-    get CONCENTRATION() { return CONCENTRATION; }, set me(v) { me = v; }, get me() { return me; } };`, ctx);
+    ruleSet, get CONCENTRATION() { return CONCENTRATION; }, set me(v) { me = v; }, get me() { return me; } };`, ctx);
     return ctx.__p;
 }
 
@@ -89,10 +90,11 @@ const out = { replan: { STAT: replan("STAT", "F 2027"), CS: replan("CS", "F 2027
     out.cases.cs_started_wins = P.ruleOption(g).join("+");
     out.cases.elective_flag = Object.fromEntries(P.REQUIREMENTS.groups.map(x => [x.id, [P.isElective(x), Boolean(x.elective)]]));
 }
-{   // STAT-g13 for a freshman from Fall 2027: with each option stored as the previous choice, what the rule
+{   // The single-option rule on STAT-g13's options (seasons that differ) for a freshman from Fall 2027: the group
+    // without its count (it needs 3 since fix b), with each option stored as the previous choice, what the rule
     // returns, with the finish terms, so the test can check the two-term threshold.
     const P = load("STAT");
-    const g = P.REQUIREMENTS.groups.find(x => x.id === "STAT-g13");
+    const g = { ...P.REQUIREMENTS.groups.find(x => x.id === "STAT-g13"), count: undefined };
     const me = rule => ({ courses: [], standing: "freshman", from: {}, major: "STAT", plan: { start: "F 2027", cap: 16, summer: false, failed: [], rule } });
     P.me = me({});
     const pick = P.ruleOption(g).join("+");
@@ -102,6 +104,35 @@ const out = { replan: { STAT: replan("STAT", "F 2027"), CS: replan("CS", "F 2027
         return { previous: o.join("+"), previous_finish: P.finishOfOption(o), pick, pick_finish: P.finishOfOption(pick.split("+")),
                  result: P.ruleOption(g).join("+") };
     });
+}
+{   // STAT-g13 as it is, a group that needs 3 of its 10 options (fix b): the rule's set for a freshman from Fall
+    // 2027; then, with every 3-option set stored as the previous choice, the set settleChoices stores and the term
+    // in which the plan ends with each set (buildPlan, unit cap included); and a student with one, two or three
+    // List A courses done.
+    const P = load("STAT");
+    const g = P.REQUIREMENTS.groups.find(x => x.id === "STAT-g13");
+    const me = (rule, courses = []) => ({ courses, standing: "freshman", from: {}, major: "STAT",
+                                          plan: { start: "F 2027", cap: 16, summer: false, failed: [], rule } });
+    const key = set => set.map(o => o.join("+")).join("|");
+    const ends = k => { P.me = me({ "STAT-g13": k }); const r = P.buildPlan(P.me.plan); return r.unscheduled.length ? null : r.terms.at(-1).seq; };
+    P.me = me({});
+    const pick = key(P.ruleSet(g));
+    const sets = [];
+    for (let a = 0; a < g.options.length; a++) for (let b = a + 1; b < g.options.length; b++)
+        for (let c = b + 1; c < g.options.length; c++) sets.push([g.options[a], g.options[b], g.options[c]]);
+    P.me = me({});
+    out.cases.stat_set = { pick, pick_end: ends(pick), count: g.count,
+        planned: (P.me = me({}), [...P.plannedCourses()].filter(c => g.options.some(o => o.includes(c))).sort()),
+        rows: sets.map(s => {
+            const previous = key(s), previous_end = ends(previous);
+            P.me = me({ "STAT-g13": previous });
+            const kept = key(P.ruleSet(g));
+            P.settleChoices(P.me.plan);
+            return { previous, previous_end, kept, result: P.me.plan.rule["STAT-g13"] };
+        }) };
+    const done = c => { P.me = me({ "STAT-g13": pick }, c); return { result: key(P.ruleSet(g)), done: P.groupDone(g) }; };
+    out.cases.stat_set_started = { one: done(["STAT 5530"]), two: done(["STAT 5530", "STAT 5710"]),
+                                   three: done(["STAT 5530", "STAT 5710", "STAT 5740"]) };
 }
 {   // EE: EE 4465 has only "Consent of instructor." (graph.json prereq_text); our assumption adds senior standing.
     const P = load("EE");

@@ -1975,8 +1975,8 @@
      "cap": 16,
      "required": [
       "STAT 2610",
-      "STAT 1810",
       "MATH 1151",
+      "STAT 1810",
       "STAT 4366"
      ],
      "requiredUnits": 14,
@@ -1991,8 +1991,8 @@
       "STAT 4610",
       "STAT 3530",
       "STAT 3820",
-      "STAT 3540",
-      "STAT 4460"
+      "STAT 1510",
+      "STAT 3800"
      ],
      "requiredUnits": 16,
      "suggested": [],
@@ -2004,14 +2004,49 @@
      "cap": 16,
      "required": [
       "STAT 4620",
-      "STAT 3800",
-      "MATH 1265",
-      "STAT 1510",
-      "STAT 4790"
+      "STAT 4750",
+      "STAT 3540",
+      "STAT 4460",
+      "MATH 1265"
      ],
      "requiredUnits": 16,
      "suggested": [],
      "units": 16
+    },
+    {
+     "label": "Fall 2029",
+     "season": "F",
+     "cap": 16,
+     "required": [
+      "STAT 4740",
+      "STAT 4790"
+     ],
+     "requiredUnits": 6,
+     "suggested": [
+      {
+       "group": "STAT-g14",
+       "courses": [
+        "CSC 2001",
+        "CSC 2001L"
+       ],
+       "units": 4
+      },
+      {
+       "group": "STAT-g14",
+       "courses": [
+        "ITP 3303"
+       ],
+       "units": 3
+      },
+      {
+       "group": "STAT-g14",
+       "courses": [
+        "STAT 4810"
+       ],
+       "units": 1
+      }
+     ],
+     "units": 14
     }
    ],
    "off": [
@@ -2029,8 +2064,8 @@
      "label": "Spring 2028",
      "courses": [
       "STAT 2610",
-      "STAT 1810",
       "MATH 1151",
+      "STAT 1810",
       "STAT 4366"
      ]
     },
@@ -2040,17 +2075,24 @@
       "STAT 4610",
       "STAT 3530",
       "STAT 3820",
-      "STAT 3540",
-      "STAT 4460"
+      "STAT 1510",
+      "STAT 3800"
      ]
     },
     {
      "label": "Spring 2029",
      "courses": [
       "STAT 4620",
-      "STAT 3800",
-      "MATH 1265",
-      "STAT 1510",
+      "STAT 4750",
+      "STAT 3540",
+      "STAT 4460",
+      "MATH 1265"
+     ]
+    },
+    {
+     "label": "Fall 2029",
+     "courses": [
+      "STAT 4740",
       "STAT 4790"
      ]
     }
@@ -2059,8 +2101,13 @@
     {
      "id": "STAT-g14",
      "label": "List B",
-     "suggested": [],
-     "units": 0
+     "suggested": [
+      "CSC 2001",
+      "CSC 2001L",
+      "ITP 3303",
+      "STAT 4810"
+     ],
+     "units": 8
     }
    ],
    "rows": [
@@ -2070,10 +2117,10 @@
       "STAT-g14"
      ],
      "count": "units",
-     "value": 0,
+     "value": 8,
      "min": 9,
      "max": null,
-     "short": 9,
+     "short": 1,
      "quote": "List B Select from the following: 9",
      "file": "data/raw/programs/bs-stat.html",
      "line": 569
@@ -2101,6 +2148,8 @@
     "STAT 4460",
     "STAT 4610",
     "STAT 4620",
+    "STAT 4740",
+    "STAT 4750",
     "STAT 4790"
    ],
    "claimed": [
@@ -2185,6 +2234,8 @@
     {
      "id": "STAT-g13",
      "courses": [
+      "STAT 4740",
+      "STAT 4750",
       "STAT 4790"
      ]
     },

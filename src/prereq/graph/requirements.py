@@ -54,6 +54,24 @@ def mark_electives(groups):
     return groups
 
 
+def mark_counts(groups, units):
+    """Write "count" into a planned choice group whose amount needs more than one of its options: every option has
+    the same units u and the group's low units are more than u, so it needs ceil(low / u) distinct options. "List A
+    — Select from the following: 9" of ten 3-unit courses (data/raw/programs/bs-stat.html:569, STAT-g13) needs 3.
+    units(code) -> the course's minimum units (0 if unknown). The planner (countOf in web/index.html) and the
+    analyses (choice.count_of) read it; a group without it needs one option, as before."""
+    for g in groups:
+        g.pop("count", None)
+        if g["kind"] != "choose" or g.get("elective") or not g["units"]:
+            continue
+        u = {sum(units(c) for c in o) for o in g["options"]}
+        if len(u) == 1 and 0 < min(u) < g["units"][0]:
+            n = -(-g["units"][0] // min(u))
+            if n <= len(g["options"]):            # a group with too few options for its units is left as it was
+                g["count"] = n
+    return groups
+
+
 def codes_in(text, catalog):
     return [resolve(m.group(1).split("/"), m.group(2), catalog) for m in CODE_RE.finditer(normalize(text))]
 

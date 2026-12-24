@@ -21056,7 +21056,7 @@
     "courses": [],
     "standing": "freshman",
     "units": 0,
-    "total": 60
+    "total": 66
    },
    "terms": [
     {
@@ -21087,8 +21087,8 @@
      "seq": 1,
      "courses": [
       "STAT 2610",
-      "STAT 1810",
       "MATH 1151",
+      "STAT 1810",
       "STAT 4366"
      ],
      "units": 14,
@@ -21096,8 +21096,8 @@
      "level": "freshman",
      "offered": {
       "STAT 2610": "F, SP",
-      "STAT 1810": "F, SP",
       "MATH 1151": "F, SP, SU",
+      "STAT 1810": "F, SP",
       "STAT 4366": "SP"
      }
     },
@@ -21109,8 +21109,8 @@
       "STAT 4610",
       "STAT 3530",
       "STAT 3820",
-      "STAT 3540",
-      "STAT 4460"
+      "STAT 1510",
+      "STAT 3800"
      ],
      "units": 16,
      "cap": 16,
@@ -21119,8 +21119,8 @@
       "STAT 4610": "F",
       "STAT 3530": "F, SP",
       "STAT 3820": "F, SP",
-      "STAT 3540": "F, SP",
-      "STAT 4460": "F, SP"
+      "STAT 1510": "F, SP",
+      "STAT 3800": "F, SP"
      }
     },
     {
@@ -21129,19 +21129,35 @@
      "seq": 3,
      "courses": [
       "STAT 4620",
-      "STAT 3800",
-      "MATH 1265",
-      "STAT 1510",
-      "STAT 4790"
+      "STAT 4750",
+      "STAT 3540",
+      "STAT 4460",
+      "MATH 1265"
      ],
      "units": 16,
      "cap": 16,
      "level": "sophomore",
      "offered": {
       "STAT 4620": "SP",
-      "STAT 3800": "F, SP",
-      "MATH 1265": "F, SP, SU",
-      "STAT 1510": "F, SP",
+      "STAT 4750": "SP",
+      "STAT 3540": "F, SP",
+      "STAT 4460": "F, SP",
+      "MATH 1265": "F, SP, SU"
+     }
+    },
+    {
+     "label": "Fall 2029",
+     "season": "F",
+     "seq": 4,
+     "courses": [
+      "STAT 4740",
+      "STAT 4790"
+     ],
+     "units": 6,
+     "cap": 16,
+     "level": "junior",
+     "offered": {
+      "STAT 4740": "F",
       "STAT 4790": "F, SP"
      }
     }
@@ -21151,52 +21167,14 @@
    "sparse": [],
    "movable": [],
    "end": {
-    "k": 3,
+    "k": 4,
     "waiting": [
      {
-      "course": "STAT 4620",
+      "course": "STAT 4740",
       "reasons": [
        {
         "kind": "season",
-        "offered": "SP"
-       },
-       {
-        "kind": "prereq",
-        "course": "STAT 4610",
-        "term": 2
-       }
-      ]
-     },
-     {
-      "course": "STAT 3800",
-      "reasons": [
-       {
-        "kind": "cap",
-        "units": 16,
-        "add": 3,
-        "cap": 16
-       }
-      ]
-     },
-     {
-      "course": "MATH 1265",
-      "reasons": [
-       {
-        "kind": "cap",
-        "units": 16,
-        "add": 4,
-        "cap": 16
-       }
-      ]
-     },
-     {
-      "course": "STAT 1510",
-      "reasons": [
-       {
-        "kind": "cap",
-        "units": 16,
-        "add": 3,
-        "cap": 16
+        "offered": "F"
        }
       ]
      },
@@ -21225,7 +21203,8 @@
     5,
     4,
     5,
-    5
+    5,
+    2
    ]
   },
   {
@@ -21242,7 +21221,8 @@
     "STAT 1810",
     "STAT 1510",
     "STAT 3520",
-    "STAT 3540"
+    "STAT 3540",
+    "STAT 3800"
    ],
    "standing": "sophomore",
    "grid": {
@@ -21251,11 +21231,12 @@
      "STAT 1810",
      "STAT 1510",
      "STAT 3520",
-     "STAT 3540"
+     "STAT 3540",
+     "STAT 3800"
     ],
     "standing": "sophomore",
-    "units": 16,
-    "total": 60
+    "units": 19,
+    "total": 66
    },
    "terms": [
     {
@@ -21308,7 +21289,7 @@
       "STAT 4610",
       "STAT 3530",
       "STAT 4460",
-      "STAT 3800"
+      "STAT 4790"
      ],
      "units": 12,
      "cap": 16,
@@ -21317,7 +21298,7 @@
       "STAT 4610": "F",
       "STAT 3530": "F, SP",
       "STAT 4460": "F, SP",
-      "STAT 3800": "F, SP"
+      "STAT 4790": "F, SP"
      }
     },
     {
@@ -21325,42 +21306,21 @@
      "season": "SP",
      "seq": 3,
      "courses": [
-      "STAT 4620"
+      "STAT 4620",
+      "STAT 4750"
      ],
-     "units": 3,
+     "units": 6,
      "cap": 16,
      "level": "junior",
      "offered": {
-      "STAT 4620": "SP"
+      "STAT 4620": "SP",
+      "STAT 4750": "SP"
      }
     }
    ],
    "unscheduled": [],
    "paired": {},
-   "sparse": [
-    {
-     "k": 3,
-     "kind": "final-single",
-     "at": 2,
-     "next": 3,
-     "waiting": [
-      {
-       "course": "STAT 4620",
-       "reasons": [
-        {
-         "kind": "season",
-         "offered": "SP"
-        },
-        {
-         "kind": "prereq",
-         "course": "STAT 4610",
-         "term": 2
-        }
-       ]
-      }
-     ]
-    }
-   ],
+   "sparse": [],
    "movable": [],
    "end": {
     "k": 3,
@@ -21378,6 +21338,15 @@
         "term": 2
        }
       ]
+     },
+     {
+      "course": "STAT 4750",
+      "reasons": [
+       {
+        "kind": "season",
+        "offered": "SP"
+       }
+      ]
      }
     ]
    },
@@ -21388,12 +21357,12 @@
     "source": "data/raw/programs/bs-stat.html:569"
    },
    "ge": 40,
-   "doneUnits": 16,
+   "doneUnits": 19,
    "noPairing": [
     5,
     4,
     4,
-    1
+    2
    ]
   },
   {
@@ -21414,6 +21383,7 @@
     "STAT 3800",
     "STAT 4366",
     "STAT 4460",
+    "STAT 4750",
     "STAT 4790",
     "CSC 1001",
     "CSC 1001L"
@@ -21429,13 +21399,14 @@
      "STAT 3800",
      "STAT 4366",
      "STAT 4460",
+     "STAT 4750",
      "STAT 4790",
      "CSC 1001",
      "CSC 1001L"
     ],
     "standing": "junior",
-    "units": 33,
-    "total": 60
+    "units": 36,
+    "total": 66
    },
    "terms": [
     {
@@ -21444,13 +21415,15 @@
      "seq": 0,
      "courses": [
       "MATH 1264",
+      "STAT 4770",
       "STAT 3820"
      ],
-     "units": 7,
+     "units": 10,
      "cap": 16,
      "level": "junior",
      "offered": {
       "MATH 1264": "F, SP",
+      "STAT 4770": "F",
       "STAT 3820": "F, SP"
      }
     },
@@ -21556,9 +21529,9 @@
     "source": "data/raw/programs/bs-stat.html:569"
    },
    "ge": 40,
-   "doneUnits": 33,
+   "doneUnits": 36,
    "noPairing": [
-    2,
+    3,
     3,
     2,
     1
@@ -21584,6 +21557,7 @@
     "STAT 3800",
     "STAT 4366",
     "STAT 4460",
+    "STAT 4750",
     "STAT 4790",
     "CSC 1001",
     "CSC 1001L",
@@ -21603,6 +21577,7 @@
      "STAT 3800",
      "STAT 4366",
      "STAT 4460",
+     "STAT 4750",
      "STAT 4790",
      "CSC 1001",
      "CSC 1001L",
@@ -21610,8 +21585,8 @@
      "MATH 1265"
     ],
     "standing": "senior",
-    "units": 47,
-    "total": 60
+    "units": 50,
+    "total": 66
    },
    "terms": [
     {
@@ -21620,14 +21595,16 @@
      "seq": 0,
      "courses": [
       "STAT 4610",
-      "MATH 1151"
+      "MATH 1151",
+      "STAT 4770"
      ],
-     "units": 6,
+     "units": 9,
      "cap": 16,
      "level": "senior",
      "offered": {
       "STAT 4610": "F",
-      "MATH 1151": "F, SP, SU"
+      "MATH 1151": "F, SP, SU",
+      "STAT 4770": "F"
      }
     },
     {
@@ -21687,9 +21664,9 @@
     "source": "data/raw/programs/bs-stat.html:569"
    },
    "ge": 40,
-   "doneUnits": 47,
+   "doneUnits": 50,
    "noPairing": [
-    2,
+    3,
     2
    ]
   },
@@ -21708,7 +21685,7 @@
     "courses": [],
     "standing": "freshman",
     "units": 0,
-    "total": 60
+    "total": 66
    },
    "terms": [
     {
@@ -21741,18 +21718,18 @@
       "STAT 2610",
       "STAT 1810",
       "MATH 1151",
-      "STAT 3520",
-      "STAT 4460"
+      "STAT 4770",
+      "STAT 1510"
      ],
-     "units": 14,
+     "units": 15,
      "cap": 16,
      "level": "freshman",
      "offered": {
       "STAT 2610": "F, SP",
       "STAT 1810": "F, SP",
       "MATH 1151": "F, SP, SU",
-      "STAT 3520": "F, SP",
-      "STAT 4460": "F, SP"
+      "STAT 4770": "F",
+      "STAT 1510": "F, SP"
      }
     },
     {
@@ -21760,19 +21737,21 @@
      "season": "SP",
      "seq": 2,
      "courses": [
-      "STAT 3530",
-      "STAT 3820",
-      "STAT 3540",
-      "STAT 3800"
+      "STAT 4750",
+      "STAT 3520",
+      "STAT 4460",
+      "MATH 1265",
+      "STAT 4790"
      ],
-     "units": 14,
+     "units": 15,
      "cap": 16,
      "level": "sophomore",
      "offered": {
-      "STAT 3530": "F, SP",
-      "STAT 3820": "F, SP",
-      "STAT 3540": "F, SP",
-      "STAT 3800": "F, SP"
+      "STAT 4750": "SP",
+      "STAT 3520": "F, SP",
+      "STAT 4460": "F, SP",
+      "MATH 1265": "F, SP, SU",
+      "STAT 4790": "F, SP"
      }
     },
     {
@@ -21781,18 +21760,18 @@
      "seq": 3,
      "courses": [
       "STAT 4610",
-      "MATH 1265",
-      "STAT 1510",
-      "STAT 4790"
+      "STAT 3530",
+      "STAT 3820",
+      "STAT 3540"
      ],
-     "units": 13,
+     "units": 14,
      "cap": 16,
      "level": "sophomore",
      "offered": {
       "STAT 4610": "F",
-      "MATH 1265": "F, SP, SU",
-      "STAT 1510": "F, SP",
-      "STAT 4790": "F, SP"
+      "STAT 3530": "F, SP",
+      "STAT 3820": "F, SP",
+      "STAT 3540": "F, SP"
      }
     },
     {
@@ -21800,42 +21779,21 @@
      "season": "SP",
      "seq": 4,
      "courses": [
-      "STAT 4620"
+      "STAT 4620",
+      "STAT 3800"
      ],
-     "units": 3,
+     "units": 6,
      "cap": 16,
      "level": "junior",
      "offered": {
-      "STAT 4620": "SP"
+      "STAT 4620": "SP",
+      "STAT 3800": "F, SP"
      }
     }
    ],
    "unscheduled": [],
    "paired": {},
-   "sparse": [
-    {
-     "k": 4,
-     "kind": "final-single",
-     "at": 3,
-     "next": 4,
-     "waiting": [
-      {
-       "course": "STAT 4620",
-       "reasons": [
-        {
-         "kind": "season",
-         "offered": "SP"
-        },
-        {
-         "kind": "prereq",
-         "course": "STAT 4610",
-         "term": 3
-        }
-       ]
-      }
-     ]
-    }
-   ],
+   "sparse": [],
    "movable": [],
    "end": {
     "k": 4,
@@ -21853,6 +21811,17 @@
         "term": 3
        }
       ]
+     },
+     {
+      "course": "STAT 3800",
+      "reasons": [
+       {
+        "kind": "cap",
+        "units": 14,
+        "add": 3,
+        "cap": 16
+       }
+      ]
      }
     ]
    },
@@ -21867,9 +21836,9 @@
    "noPairing": [
     5,
     5,
+    5,
     4,
-    4,
-    1
+    2
    ]
   },
   {
@@ -21886,7 +21855,8 @@
     "STAT 1810",
     "STAT 1510",
     "STAT 3520",
-    "STAT 3540"
+    "STAT 3540",
+    "STAT 3800"
    ],
    "standing": "sophomore",
    "grid": {
@@ -21895,11 +21865,12 @@
      "STAT 1810",
      "STAT 1510",
      "STAT 3520",
-     "STAT 3540"
+     "STAT 3540",
+     "STAT 3800"
     ],
     "standing": "sophomore",
-    "units": 16,
-    "total": 60
+    "units": 19,
+    "total": 66
    },
    "terms": [
     {
@@ -21952,14 +21923,14 @@
      "seq": 2,
      "courses": [
       "STAT 3530",
-      "STAT 3800"
+      "STAT 4790"
      ],
      "units": 7,
      "cap": 16,
      "level": "junior",
      "offered": {
       "STAT 3530": "F, SP",
-      "STAT 3800": "F, SP"
+      "STAT 4790": "F, SP"
      }
     },
     {
@@ -21967,13 +21938,15 @@
      "season": "F",
      "seq": 3,
      "courses": [
-      "STAT 4610"
+      "STAT 4610",
+      "STAT 4740"
      ],
-     "units": 3,
+     "units": 6,
      "cap": 16,
      "level": "junior",
      "offered": {
-      "STAT 4610": "F"
+      "STAT 4610": "F",
+      "STAT 4740": "F"
      }
     },
     {
@@ -21994,28 +21967,6 @@
    "unscheduled": [],
    "paired": {},
    "sparse": [
-    {
-     "k": 3,
-     "kind": "single",
-     "at": 3,
-     "next": 4,
-     "waiting": [
-      {
-       "course": "STAT 4620",
-       "reasons": [
-        {
-         "kind": "season",
-         "offered": "SP"
-        },
-        {
-         "kind": "prereq",
-         "course": "STAT 4610",
-         "term": 3
-        }
-       ]
-      }
-     ]
-    },
     {
      "k": 4,
      "kind": "final-single",
@@ -22066,12 +22017,12 @@
     "source": "data/raw/programs/bs-stat.html:569"
    },
    "ge": 40,
-   "doneUnits": 16,
+   "doneUnits": 19,
    "noPairing": [
     5,
     5,
     2,
-    1,
+    2,
     1
    ]
   },
@@ -22093,9 +22044,9 @@
     "STAT 3800",
     "STAT 4366",
     "STAT 4460",
-    "STAT 4790",
-    "CSC 1001",
-    "CSC 1001L"
+    "STAT 4750",
+    "STAT 4770",
+    "STAT 4790"
    ],
    "standing": "junior",
    "grid": {
@@ -22108,13 +22059,13 @@
      "STAT 3800",
      "STAT 4366",
      "STAT 4460",
-     "STAT 4790",
-     "CSC 1001",
-     "CSC 1001L"
+     "STAT 4750",
+     "STAT 4770",
+     "STAT 4790"
     ],
     "standing": "junior",
-    "units": 33,
-    "total": 60
+    "units": 35,
+    "total": 66
    },
    "terms": [
     {
@@ -22123,13 +22074,17 @@
      "seq": 0,
      "courses": [
       "MATH 1264",
+      "CSC 1001",
+      "CSC 1001L",
       "STAT 3820"
      ],
-     "units": 7,
+     "units": 11,
      "cap": 16,
      "level": "junior",
      "offered": {
       "MATH 1264": "F, SP",
+      "CSC 1001": "F, SP",
+      "CSC 1001L": "F, SP",
       "STAT 3820": "F, SP"
      }
     },
@@ -22286,9 +22241,9 @@
     "source": "data/raw/programs/bs-stat.html:569"
    },
    "ge": 40,
-   "doneUnits": 33,
+   "doneUnits": 35,
    "noPairing": [
-    2,
+    4,
     3,
     1,
     1,
@@ -22309,12 +22264,13 @@
     "STAT 1810",
     "STAT 3820",
     "STAT 1510",
-    "STAT 2610",
     "STAT 3520",
     "STAT 3540",
     "STAT 3800",
     "STAT 4366",
     "STAT 4460",
+    "STAT 4750",
+    "STAT 4770",
     "STAT 4790",
     "CSC 1001",
     "CSC 1001L",
@@ -22328,12 +22284,13 @@
      "STAT 1810",
      "STAT 3820",
      "STAT 1510",
-     "STAT 2610",
      "STAT 3520",
      "STAT 3540",
      "STAT 3800",
      "STAT 4366",
      "STAT 4460",
+     "STAT 4750",
+     "STAT 4770",
      "STAT 4790",
      "CSC 1001",
      "CSC 1001L",
@@ -22341,8 +22298,8 @@
      "MATH 1265"
     ],
     "standing": "senior",
-    "units": 47,
-    "total": 60
+    "units": 50,
+    "total": 66
    },
    "terms": [
     {
@@ -22350,13 +22307,15 @@
      "season": "SP",
      "seq": 0,
      "courses": [
-      "MATH 1151"
+      "MATH 1151",
+      "STAT 2610"
      ],
-     "units": 3,
+     "units": 6,
      "cap": 16,
      "level": "senior",
      "offered": {
-      "MATH 1151": "F, SP, SU"
+      "MATH 1151": "F, SP, SU",
+      "STAT 2610": "F, SP"
      }
     },
     {
@@ -22443,9 +22402,9 @@
     "source": "data/raw/programs/bs-stat.html:569"
    },
    "ge": 40,
-   "doneUnits": 47,
+   "doneUnits": 50,
    "noPairing": [
-    1,
+    2,
     2,
     1
    ]

@@ -9084,7 +9084,8 @@
           ]
         ],
         "id": "STAT-g13",
-        "elective": false
+        "elective": false,
+        "count": 3
       },
       {
         "source": "core",

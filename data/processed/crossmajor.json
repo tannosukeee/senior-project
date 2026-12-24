@@ -359,14 +359,14 @@
     "STAT": {
       "name": "Statistics",
       "components": {
-        "critical": 0.263,
-        "essential": 0.895,
-        "spof": 0.053,
+        "critical": 0.333,
+        "essential": 0.81,
+        "spof": 0.048,
         "depth": 0.5
       },
-      "index": 0.428,
-      "plan_courses": 19,
-      "closure_courses": 19,
+      "index": 0.423,
+      "plan_courses": 21,
+      "closure_courses": 21,
       "hidden_prerequisites": [],
       "essential": [
         "CSC 1001",
@@ -389,8 +389,10 @@
       ],
       "critical_courses": [
         "CSC 1001",
+        "MATH 1151",
         "MATH 1264",
         "STAT 2610",
+        "STAT 3530",
         "STAT 4610",
         "STAT 4620"
       ],

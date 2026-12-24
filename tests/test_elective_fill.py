@@ -264,7 +264,9 @@ def test_ge_that_does_not_fit(cases):
              "power": " Power"}
     got = {c["major"] + short.get(c.get("concentration"), ""):
            max(0, c["ge"] - sum(max(0, t["cap"] - t["units"]) for t in c["terms"])) for c in cases}
-    assert got == {"CS": 8, "CS AI": 12, "EE": 0, "MATH": 15, "STAT": 36, "EE ECC": 0, "EE Power": 0}
+    # STAT 36 before fix b (40 - 2 - 2); with List A planned as three courses a fifth term (STAT 4740, STAT 4790 and
+    # the List B suggestions, 14 units) leaves 2 more units of room: 40 - 2 - 2 - 2 = 34.
+    assert got == {"CS": 8, "CS AI": 12, "EE": 0, "MATH": 15, "STAT": 34, "EE ECC": 0, "EE Power": 0}
 
 
 def test_unparsed_corequisite_blocks_a_suggestion(nodes):

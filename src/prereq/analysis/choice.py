@@ -12,6 +12,11 @@
   sticky_option    choose_option made stable from term to term: a started option wins, else the option
                    chosen before is kept unless the rule's pick finishes at least SWITCH_TERMS (two)
                    terms earlier. As ruleOption.
+  count_of         how many distinct options a group needs: its "count" (STAT-g13, List A: 3 of 10), else 1.
+                   As countOf.
+  sticky_set       the rule for a group that needs count_of(g) > 1 options: chosen and kept as a set, switched
+                   only when the whole degree finishes a term earlier with the new set. As ruleSet.
+  group_done       a planned group is done when count_of(g) of its options are finished. As doneWith.
   claim_options    no course counts for two requirement groups (catalog footnote, see the function). As
                    claimedBefore.
   finish_terms     the term in which each course would be finished, counted from the student's next term:
@@ -119,6 +124,53 @@ def sticky_option(options, *, extra, finish, started, previous=None):
 
 
 SWITCH_TERMS = 2      # as SWITCH_TERMS in web/index.html
+
+
+def count_of(g):
+    """Distinct options a group needs: "count" (written by prereq.graph.requirements.mark_counts), else 1."""
+    return g.get("count") or 1
+
+
+def group_done(g, options, done):
+    """A planned group is done when count_of(g) of its options are finished (all their courses in done)."""
+    return sum(1 for o in options if all(c in done for c in o)) >= count_of(g)
+
+
+def sticky_set(options, n, *, extra, finish, started, previous=None, degree_finish=None):
+    """The n options a student takes in a group that needs n distinct ones (STAT-g13: 3 of List A), kept as a set
+    so advice does not flip from term to term:
+    1. started options (a course done or in progress) are in the set first, the best of them by the option rule's
+       keys if there are more than n;
+    2. the other places go to the best other options by those keys: fewest extra units, then the earliest finish,
+       then catalog order;
+    3. the set chosen before (previous) is kept, with the started options in it, unless the degree with the new
+       set finishes at least one term earlier than with the kept set: degree_finish(set) is the term in which the
+       whole degree is done with that set planned, unit cap included (simulate.State.degree_finish runs both
+       schedules forward; the planner builds both plans). Without degree_finish the kept set stays.
+    Why the degree finish and not the option finish (SWITCH_TERMS, sticky_option): the option finish ignores the
+    unit cap. With three options in the set, the cap delays one of them often (a prerequisite moved a term by
+    the cap); the option finish then saw a set two terms earlier that the cap delays just as much, and 699 of
+    1000 simulated Statistics students switched their List A set once with no gain. A set of one (n = 1) keeps
+    the option rule. Returns the options as a tuple in catalog order, so an unchanged set compares equal (no
+    switch). As ruleSet and settleChoices in web/index.html."""
+    options = list(options)
+    rank = lambda o: (extra(o), finish(o), options.index(o))
+    base = sorted((o for o in options if started(o)), key=rank)[:n]
+    rest = sorted((o for o in options if o not in base), key=rank)
+    k = n - len(base)
+    in_order = lambda xs: tuple(sorted(xs, key=options.index))
+    pick = in_order(base + rest[:k])
+    if previous is not None:
+        kept = [o for o in rest if o in previous][:k]
+        before = in_order(base + kept)
+        if len(kept) == k and before != pick:
+            if n == 1:
+                if not max(finish(o) for o in pick) <= max(finish(o) for o in before) - SWITCH_TERMS:
+                    return before
+            elif degree_finish is None or not degree_finish(pick) <= degree_finish(before) - 1:
+                return before
+    return pick
+
 
 # Our assumption, not catalog data: a 4000-level course whose only prerequisite is "consent of instructor"
 # also needs senior standing. The prerequisite tree becomes AND(the consent leaf, senior standing), so the
@@ -240,13 +292,19 @@ def claim_options(groups, *, done, chosen):
     later group can use only options with no claimed course. Source: "Courses used to satisfy any other
     Major or Support requirement are not allowed to count toward this electives requirement."
     (data/raw/programs/bs-cs.html:597, footnote 3; the same rule in bs-se.html:569).
+    A group that needs n options (count_of) claims its first n finished options, or else the courses of the set
+    chosen for it (chosen returns their courses).
     Returns {id(g): the options g may use}."""
     claimed, usable = set(), {}
     for g in groups:
         ok = [o for o in g["options"] if not claimed & set(o)]
         usable[id(g)] = ok
         fin = [o for o in ok if all(c in done for c in o)]
-        claimed |= set(fin[0] if fin else (chosen(g, ok) if ok else ()))
+        n = count_of(g)
+        if len(fin) >= n:
+            claimed |= {c for o in fin[:n] for c in o}
+        else:
+            claimed |= set(chosen(g, ok) if ok else ())
     return usable
 
 

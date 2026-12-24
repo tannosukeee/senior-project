@@ -552,15 +552,19 @@ def test_display_report_counts_only_when_not_shown():
 
 
 def test_q2s_outputs_unchanged():
-    """The correction layer lives in polyratings.py only: q2s.json and the modules it comes from match git HEAD."""
+    """The correction layer lives in polyratings.py only: q2s.json's values, the quarter mapping and
+    embed_mapping.json match git HEAD. q2s.json is compared as values: its "floats" follow the iteration order of
+    a set of course codes, which changes with Python's hash seed from run to run. q2s.py itself is not pinned:
+    fix b gave CPM.chosen the rule for a group that needs several options (choice.sticky_set)."""
+    import json
     import subprocess
-    for path in ["data/processed/q2s.json", "src/prereq/analysis/q2s.py", "src/prereq/graph/quarter.py",
-                 "data/processed/embed_mapping.json"]:
+    for path in ["data/processed/q2s.json", "src/prereq/graph/quarter.py", "data/processed/embed_mapping.json"]:
         try:
             head = subprocess.run(["git", "show", f"HEAD:{path}"], cwd=ROOT, capture_output=True, check=True).stdout
         except (OSError, subprocess.CalledProcessError):
             pytest.skip("not a git checkout")
-        assert (ROOT / path).read_bytes() == head, path
+        now = (ROOT / path).read_bytes()
+        assert (json.loads(now) == json.loads(head)) if path.endswith("q2s.json") else now == head, path
 
 
 # ---------------------------------------------------------------- stage 1d: one privacy rule for every output

@@ -28,7 +28,7 @@ def test_without_the_stored_choice_the_advice_would_flip(out):
     """The case the sticky rule exists for: the plain rule changes its answer as the seasons turn."""
     assert len({t["plain"]["STAT-g13"] for t in out["replan"]["STAT"]}) > 1
     assert len({t["plain"]["CS-g23"] for t in out["replan"]["CS"]}) > 1
-    assert out["replan"]["STAT"][0]["choices"]["STAT-g13"] == "STAT 4790"
+    assert out["replan"]["STAT"][0]["choices"]["STAT-g13"] == "STAT 4740+STAT 4750+STAT 4790"   # 3 of List A (fix b)
 
 
 def test_sticky_rule_cases(out):
@@ -49,6 +49,38 @@ def test_a_course_counts_for_one_group(out):
     assert "STAT 3800" not in c["stat_g14_usable_new"]               # planned for STAT-g8
     assert c["stat_g8_done"] and "STAT 3800" not in c["stat_g14_usable_with_3800"]
     assert c["stat_g14_units_done"] is False
+
+
+def test_a_group_that_needs_three_options_plans_three(out):
+    """STAT-g13, "List A — Select from the following: 9" of 3-unit courses (data/raw/programs/bs-stat.html:569):
+    count 3, three distinct courses on the plan (fix b; before, one)."""
+    c = out["cases"]["stat_set"]
+    assert c["count"] == 3 and len(c["pick"].split("|")) == 3
+    assert c["planned"] == sorted(c["pick"].split("|"))
+
+
+def test_a_set_switches_only_when_the_plan_ends_earlier(out):
+    """The rule on a set (settleChoices): a stored set is kept unless the plan with the rule's set ends at least
+    one term earlier (buildPlan, unit cap included); a stored set equal to the rule's is returned as it is (no
+    switch). Both sides are exercised: stored sets whose plan ends as early as the rule's (kept) and later (switched)."""
+    c = out["cases"]["stat_set"]
+    for r in c["rows"]:
+        assert r["kept"] == r["previous"]                                   # ruleSet alone never switches
+        switch = r["previous_end"] is None or c["pick_end"] <= r["previous_end"] - 1
+        assert r["result"] == (c["pick"] if switch else r["previous"]), r
+    gaps = {(r["previous_end"] - c["pick_end"]) if r["previous_end"] is not None else 99 for r in c["rows"]}
+    assert 0 in gaps and any(g >= 1 for g in gaps)
+    assert next(r for r in c["rows"] if r["previous"] == c["pick"])["result"] == c["pick"]
+
+
+def test_a_set_keeps_the_courses_done_and_adds_only_what_is_missing(out):
+    """One or two List A courses done: they are in the set, the stored set fills the other places; three done: the
+    group is done."""
+    c, pick = out["cases"]["stat_set_started"], out["cases"]["stat_set"]["pick"].split("|")
+    one, two = c["one"]["result"].split("|"), c["two"]["result"].split("|")
+    assert "STAT 5530" in one and len(one) == 3 and set(one) - {"STAT 5530"} <= set(pick)
+    assert {"STAT 5530", "STAT 5710"} <= set(two) and len(two) == 3 and set(two) - {"STAT 5530", "STAT 5710"} <= set(pick)
+    assert not c["one"]["done"] and not c["two"]["done"] and c["three"]["done"]
 
 
 def test_switch_threshold_two_terms(out):

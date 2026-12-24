@@ -637,9 +637,9 @@
     },
     "STAT": {
       "name": "Statistics",
-      "terms": 4,
-      "courses": 19,
-      "units_scheduled": 60,
+      "terms": 5,
+      "courses": 21,
+      "units_scheduled": 66,
       "catalog_total": {
         "text": "Total Units 120",
         "min": 120,
@@ -665,8 +665,8 @@
           "room": 2,
           "courses": [
             "STAT 2610",
-            "STAT 1810",
             "MATH 1151",
+            "STAT 1810",
             "STAT 4366"
           ]
         },
@@ -678,8 +678,8 @@
             "STAT 4610",
             "STAT 3530",
             "STAT 3820",
-            "STAT 3540",
-            "STAT 4460"
+            "STAT 1510",
+            "STAT 3800"
           ]
         },
         {
@@ -688,20 +688,29 @@
           "room": 0,
           "courses": [
             "STAT 4620",
-            "STAT 3800",
-            "MATH 1265",
-            "STAT 1510",
+            "STAT 4750",
+            "STAT 3540",
+            "STAT 4460",
+            "MATH 1265"
+          ]
+        },
+        {
+          "term": "Fall 2029",
+          "units": 6,
+          "room": 10,
+          "courses": [
+            "STAT 4740",
             "STAT 4790"
           ]
         }
       ],
       "choices": {
         "STAT-g8": "STAT 3800",
-        "STAT-g13": "STAT 4790"
+        "STAT-g13": "STAT 4740+STAT 4750+STAT 4790"
       },
       "share": {
-        "of_min": 0.5,
-        "of_max": 0.5
+        "of_min": 0.55,
+        "of_max": 0.55
       }
     },
     "PHYS": {

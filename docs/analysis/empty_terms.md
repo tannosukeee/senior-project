@@ -15,10 +15,10 @@ Student types: *freshman* (no courses), *transfer* (the flowchart transfer cases
 
 ## Summary
 
-- Web planner: 32 of 96 plans have the pattern (freshman 21 of 40; transfer 0 of 6; mid-degree 11 of 50). Interior sparse terms: 11 empty, 32 with one course.
-- Simulation: 5942 of 8000 simulated freshmen; the deterministic student (everyone passes) in 5 of 8 majors.
-- Causes of the web planner's interior sparse terms: standing 14, chain 11, chain + season 8, season 7, pairing 3.
-- Causes in the simulation: failure 3750, standing 3648, chain 1805, season 1155, chain + season 371, pairing 12.
+- Web planner: 31 of 96 plans have the pattern (freshman 21 of 40; transfer 0 of 6; mid-degree 10 of 50). Interior sparse terms: 11 empty, 31 with one course.
+- Simulation: 5884 of 8000 simulated freshmen; the deterministic student (everyone passes) in 5 of 8 majors.
+- Causes of the web planner's interior sparse terms: standing 14, chain 11, chain + season 7, season 7, pairing 3.
+- Causes in the simulation: failure 3735, standing 3648, chain 1805, season 1153, chain + season 314, pairing 12.
 - Planner bug: none found.
 
 ## Counts
@@ -31,9 +31,9 @@ Student types: *freshman* (no courses), *transfer* (the flowchart transfer cases
 | e2e, mid-degree | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | flowchart, freshman | 20 | 10 | 4 | 8 | 4 | 9 | 17 |
 | flowchart, transfer | 6 | 0 | 0 | 0 | 0 | 0 | 2 |
-| grid, freshman | 16 | 9 | 4 | 8 | 4 | 9 | 11 |
-| grid, mid-degree | 48 | 11 | 1 | 11 | 1 | 12 | 21 |
-| all | 96 | 32 | 11 | 29 | 11 | 32 | 54 |
+| grid, freshman | 16 | 9 | 4 | 8 | 4 | 9 | 10 |
+| grid, mid-degree | 48 | 10 | 1 | 10 | 1 | 11 | 20 |
+| all | 96 | 31 | 11 | 28 | 11 | 31 | 52 |
 
 **Web planner, by major (all sources)**
 
@@ -45,9 +45,9 @@ Student types: *freshman* (no courses), *transfer* (the flowchart transfer cases
 | EE | 11 | 2 | 0 | 2 | 0 | 2 | 0 |
 | ME | 16 | 0 | 0 | 0 | 0 | 0 | 8 |
 | MATH | 8 | 4 | 0 | 4 | 0 | 4 | 3 |
-| STAT | 8 | 2 | 0 | 2 | 0 | 3 | 6 |
+| STAT | 8 | 1 | 0 | 1 | 0 | 2 | 4 |
 | PHYS | 8 | 2 | 0 | 2 | 0 | 2 | 5 |
-| all | 96 | 32 | 11 | 29 | 11 | 32 | 54 |
+| all | 96 | 31 | 11 | 28 | 11 | 31 | 52 |
 
 **Grid only, by major and years done**
 
@@ -77,15 +77,15 @@ Student types: *freshman* (no courses), *transfer* (the flowchart transfer cases
 | MATH 1y | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | MATH 2y | 2 | 1 | 0 | 1 | 0 | 1 | 1 |
 | MATH 3y | 2 | 1 | 0 | 1 | 0 | 1 | 1 |
-| STAT 0y | 2 | 0 | 0 | 0 | 0 | 0 | 1 |
-| STAT 1y | 2 | 1 | 0 | 1 | 0 | 1 | 2 |
+| STAT 0y | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| STAT 1y | 2 | 0 | 0 | 0 | 0 | 0 | 1 |
 | STAT 2y | 2 | 1 | 0 | 1 | 0 | 2 | 2 |
 | STAT 3y | 2 | 0 | 0 | 0 | 0 | 0 | 1 |
 | PHYS 0y | 2 | 1 | 0 | 1 | 0 | 1 | 1 |
 | PHYS 1y | 2 | 1 | 0 | 1 | 0 | 1 | 1 |
 | PHYS 2y | 2 | 0 | 0 | 0 | 0 | 0 | 1 |
 | PHYS 3y | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
-| all | 64 | 20 | 5 | 19 | 5 | 21 | 32 |
+| all | 64 | 19 | 5 | 18 | 5 | 20 | 30 |
 
 **Simulation (all freshmen), by major**
 
@@ -97,9 +97,9 @@ Student types: *freshman* (no courses), *transfer* (the flowchart transfer cases
 | EE | 1000 | 655 | 253 | 442 | 253 | 584 | 195 |
 | ME | 1000 | 633 | 6 | 633 | 6 | 1019 | 874 |
 | MATH | 1000 | 728 | 99 | 708 | 109 | 1009 | 404 |
-| STAT | 1000 | 218 | 84 | 192 | 104 | 244 | 564 |
+| STAT | 1000 | 160 | 103 | 114 | 124 | 150 | 467 |
 | PHYS | 1000 | 860 | 112 | 857 | 126 | 1201 | 678 |
-| all | 8000 | 5942 | 2609 | 5135 | 3382 | 7359 | 5673 |
+| all | 8000 | 5884 | 2628 | 5057 | 3402 | 7265 | 5576 |
 
 **Simulation, deterministic student (everyone passes), by major**
 
@@ -134,10 +134,10 @@ For each sparse term: the courses of the next non-empty term (for a last term wi
 |---|---|---|---|
 | standing | 6 | 8 | 9 |
 | pairing | 3 | 0 | 0 |
-| chain + season | 0 | 8 | 17 |
+| chain + season | 0 | 7 | 15 |
 | chain | 0 | 11 | 24 |
 | season | 2 | 5 | 4 |
-| all | 11 | 32 | 54 |
+| all | 11 | 31 | 52 |
 
 **Web planner, freshman plans only (e2e, flowchart 4-year, grid 0 years)**
 
@@ -145,10 +145,10 @@ For each sparse term: the courses of the next non-empty term (for a last term wi
 |---|---|---|---|
 | standing | 6 | 6 | 8 |
 | pairing | 3 | 0 | 0 |
-| chain + season | 0 | 6 | 8 |
+| chain + season | 0 | 6 | 7 |
 | chain | 0 | 7 | 14 |
 | season | 1 | 1 | 1 |
-| all | 10 | 20 | 31 |
+| all | 10 | 20 | 30 |
 
 **Simulation, deterministic student (everyone passes)**
 
@@ -164,14 +164,14 @@ For each sparse term: the courses of the next non-empty term (for a last term wi
 
 | Cause | Empty interior terms | 1-course interior terms | Last term with 1 course |
 |---|---|---|---|
-| failure | 746 | 3004 | 1949 |
+| failure | 767 | 2968 | 1993 |
 | standing | 1739 | 1909 | 1646 |
 | pairing | 0 | 12 | 0 |
-| chain + season | 0 | 371 | 358 |
+| chain + season | 0 | 314 | 308 |
 | chain | 0 | 1805 | 1425 |
-| season | 897 | 258 | 185 |
-| cap | 0 | 0 | 110 |
-| all | 3382 | 7359 | 5673 |
+| season | 896 | 257 | 185 |
+| cap | 0 | 0 | 19 |
+| all | 3402 | 7265 | 5576 |
 
 The full combination of reasons behind each cause is in the appendix.
 
@@ -296,7 +296,7 @@ Waiting in term 8, checked against term 7:
 
 ## Does the pattern make the estimate longer?
 
-Of the 32 web-planner plans with the pattern, the last term's courses could not move one term earlier because of: standing 8, chain + season 9, chain 11, season 4. So the plan's end is set by a real constraint (as the planner models it), and the sparse terms sit before that end: they do not add terms by themselves.
+Of the 31 web-planner plans with the pattern, the last term's courses could not move one term earlier because of: standing 8, chain + season 8, chain 11, season 4. So the plan's end is set by a real constraint (as the planner models it), and the sparse terms sit before that end: they do not add terms by themselves.
 
 Freshman plans with the pattern have 6 terms: 1, 7 terms: 7, 8 terms: 12, 9 terms: 1 (8 terms = four years). Longer than 8: grid `CPE SP 2028 0y` (9 terms; last courses: CPE 4461: needs CPE 4460 (finished in term 8), checked against term 8; term 6 (single) waits for CPE 4460 (needs senior standing (student is junior)); term 7 (empty) waits for CPE 4460 (offered F only); term 8 (single) waits for CPE 4461 (needs CPE 4460 (finished in term 8))).
 
@@ -353,7 +353,7 @@ No case looks like a scheduler bug. In the web planner's plans, no course of any
 | Reason kinds (all reasons of the next term's courses) | Empty interior terms | 1-course interior terms | Last term with 1 course |
 |---|---|---|---|
 | prereq | 0 | 9 | 24 |
-| prereq + season | 0 | 8 | 17 |
+| prereq + season | 0 | 7 | 15 |
 | season | 2 | 5 | 4 |
 | standing | 3 | 2 | 7 |
 | standing + season | 3 | 1 | 0 |
@@ -367,8 +367,8 @@ Reason kinds over the waiting courses of interior sparse terms (a course with se
 | Reason | Waiting courses |
 |---|---|
 | standing: class standing not reached yet | 15 |
-| prereq: a prerequisite is finished only in that term or later (chain) | 28 |
-| season: not offered in that season | 25 |
+| prereq: a prerequisite is finished only in that term or later (chain) | 27 |
+| season: not offered in that season | 24 |
 | coreq: a corequisite is taken later | 2 |
 | pairing: held back so the two capstone courses sit in consecutive terms (planner preference) | 3 |
 
@@ -397,16 +397,16 @@ Reason kinds over the waiting courses of interior sparse terms (a course with se
 |---|---|---|---|
 | standing | 1283 | 634 | 1101 |
 | prereq | 0 | 1801 | 1425 |
-| failed-here | 0 | 1250 | 874 |
-| season | 897 | 258 | 185 |
-| retake + season | 710 | 84 | 429 |
+| failed-here | 0 | 1218 | 820 |
+| season | 896 | 257 | 185 |
+| retake + season | 731 | 113 | 538 |
 | standing + prereq + season | 0 | 496 | 545 |
 | standing + prereq | 0 | 435 | 0 |
-| failed-prereq | 0 | 425 | 211 |
 | standing + partner | 253 | 170 | 0 |
-| prereq + season | 0 | 371 | 358 |
+| failed-prereq | 0 | 420 | 207 |
+| prereq + season | 0 | 314 | 308 |
 | standing + season | 203 | 92 | 0 |
-| failed-prereq + season | 0 | 271 | 366 |
+| failed-prereq + season | 0 | 239 | 359 |
 | failed-prereq + partner | 0 | 195 | 0 |
 | standing + failed-prereq | 0 | 186 | 69 |
 | failed-prereq + coreq | 0 | 151 | 0 |
@@ -416,8 +416,8 @@ Reason kinds over the waiting courses of interior sparse terms (a course with se
 | prereq + retake + season | 0 | 75 | 0 |
 | failed-here + season | 0 | 56 | 0 |
 | standing + failed-prereq + season + partner + option | 0 | 54 | 0 |
-| failed-here + retake + season | 0 | 34 | 0 |
-| failed-prereq + retake + season | 0 | 20 | 0 |
+| failed-here + retake + season | 0 | 36 | 0 |
+| failed-prereq + retake + season | 0 | 22 | 0 |
 | standing + failed-prereq + coreq | 0 | 18 | 0 |
 | failed-here + standing + partner | 0 | 12 | 0 |
 | pairing | 0 | 12 | 0 |
@@ -436,18 +436,18 @@ Reason kinds over the waiting courses of interior sparse terms (a course with se
 | standing + failed-prereq + partner | 0 | 1 | 0 |
 | standing + failed-prereq + retake + season + partner | 0 | 1 | 0 |
 | standing + prereq + retake + season | 0 | 1 | 0 |
-| cap | 0 | 0 | 110 |
+| cap | 0 | 0 | 19 |
 
 Reason kinds over the waiting courses of interior sparse terms (a course with several reasons counts in each):
 
 | Reason | Waiting courses |
 |---|---|
-| failed-here: the same course was taken and failed in that term; this is its retake (simulation) | 1456 |
+| failed-here: the same course was taken and failed in that term; this is its retake (simulation) | 1426 |
 | standing: class standing not reached yet | 4867 |
-| prereq: a prerequisite is finished only in that term or later (chain) | 4577 |
-| failed-prereq: a prerequisite was failed and is not retaken yet (simulation) | 2307 |
-| retake: the course itself was failed and waits for its retake (simulation) | 1043 |
-| season: not offered in that season | 4117 |
+| prereq: a prerequisite is finished only in that term or later (chain) | 4520 |
+| failed-prereq: a prerequisite was failed and is not retaken yet (simulation) | 2270 |
+| retake: the course itself was failed and waits for its retake (simulation) | 1103 |
+| season: not offered in that season | 4087 |
 | coreq: a corequisite is taken later | 253 |
 | partner: a "Concurrent:" partner is blocked | 1005 |
 | pairing: held back so the two capstone courses sit in consecutive terms (planner preference) | 12 |

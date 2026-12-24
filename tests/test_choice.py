@@ -2,7 +2,8 @@
 import json
 
 from prereq.analysis.choice import (CAPSTONE_PAIRS, SWITCH_TERMS, choose_option, claim_options, consent_needs_senior,
-                                    extra_units, finish_terms, is_elective, load_graph, pick_branch, sticky_option)
+                                    count_of, extra_units, finish_terms, group_done, is_elective, load_graph,
+                                    pick_branch, sticky_option, sticky_set)
 from prereq.analysis.q2s import CPM
 from prereq.analysis.simulate import Curriculum, State
 
@@ -290,3 +291,71 @@ def test_bridge_course_rule_in_the_simulation():
     taken = State(cur, {"B 1"}, 0, "F")                                   # a transfer student took it
     assert taken.open_groups() == [req] and taken.satisfied(nodes[3]["tree"])
     assert transition_only(graph) == {"B 1"}
+
+
+# ---- a group that needs n distinct options (fix b: STAT-g13, 3 of List A)
+
+SET = [["A"], ["B"], ["C"], ["D"]]
+FIN = {"A": 3, "B": 1, "C": 2, "D": 1}
+
+
+def pick_set(previous=None, started=(), extra=lambda o: 0):
+    return sticky_set(SET, 2, extra=extra, finish=lambda o: FIN[o[0]], started=lambda o: o[0] in started,
+                      previous=previous)
+
+
+def test_count_and_done():
+    assert count_of({"options": SET}) == 1 and count_of({"count": 3, "options": SET}) == 3
+    g = {"count": 2, "options": SET}
+    assert not group_done(g, SET, {"A"}) and group_done(g, SET, {"A", "C"})
+    assert group_done({"options": SET}, SET, {"A"})                  # one option, as before
+
+
+def test_sticky_set_takes_the_best_n_in_catalog_order():
+    assert pick_set() == (["B"], ["D"])                               # earliest finish; a tie goes to catalog order
+    assert pick_set(extra=lambda o: 4 if o == ["B"] else 0) == (["C"], ["D"])      # extra units first
+
+
+def test_sticky_set_keeps_the_started_options_and_the_stored_set():
+    assert pick_set(started={"A"}) == (["A"], ["B"])                  # started first, then the best other
+    assert pick_set(previous=(["A"], ["C"])) == (["A"], ["C"])        # no degree finish given: the stored set stays
+    assert pick_set(previous=(["B"], ["D"])) == (["B"], ["D"])        # unchanged: the same tuple, no switch
+    assert pick_set(started={"A"}, previous=(["C"], ["D"])) == (["A"], ["D"])      # started A takes one place, the
+    # best stored option the other
+    assert pick_set(previous=(["A"], ["E"])) == (["B"], ["D"])        # a stored option no longer offered: the rule's
+
+
+def test_sticky_set_switches_when_the_degree_finishes_a_term_earlier():
+    """A set of more than one switches on the whole degree's finish (cap included), not on the option finish:
+    one term earlier is enough; the same term keeps the stored set, however much earlier its options finish."""
+    calls = []
+
+    def pick(prev, degree):
+        def deg(s):
+            calls.append(s)
+            return degree["".join(o[0] for o in s)]
+        return sticky_set(SET, 2, extra=lambda o: 0, finish=lambda o: {"A": 9, "B": 1, "C": 2, "D": 1}[o[0]],
+                          started=lambda o: False, previous=prev, degree_finish=deg)
+    new, old = (["B"], ["D"]), (["A"], ["C"])
+    assert pick(old, {"BD": 5, "AC": 6}) == new                     # a term earlier: switch
+    assert pick(old, {"BD": 6, "AC": 6}) == old                       # same term: kept (option finish 1 vs 9 ignored)
+    calls.clear()
+    assert pick(new, {}) == new and not calls                       # unchanged: no look-ahead, no switch
+
+
+def test_sticky_set_of_one_is_sticky_option():
+    for prev in (None, ["A"], ["C"]):
+        one = sticky_set(SET, 1, extra=lambda o: 0, finish=lambda o: FIN[o[0]], started=lambda o: False,
+                         previous=None if prev is None else (prev,))
+        assert list(one) == [sticky_option(SET, extra=lambda o: 0, finish=lambda o: FIN[o[0]], started=lambda o: False,
+                                           previous=prev)], prev
+
+
+def test_claim_options_with_a_count():
+    """A group that needs 2 claims two finished options, or the courses of its chosen set; a later group cannot
+    use them."""
+    g, later = {"count": 2, "options": SET}, {"options": [["A"], ["E"]]}
+    usable = claim_options([g, later], done={"A", "B"}, chosen=lambda h, ok: [])
+    assert usable[id(later)] == [["E"]]
+    usable = claim_options([g, later], done={"A"}, chosen=lambda h, ok: ["A", "C"] if h is g else ["E"])
+    assert usable[id(later)] == [["E"]]

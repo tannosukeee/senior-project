@@ -7,7 +7,7 @@
     "summers": false,
     "seed": 2026
   },
-  "simulator_sha256": "a20ef7dd03fc",
+  "simulator_sha256": "7738af4c4a5a",
   "check": {
     "against": "data/processed/simulation.json",
     "majors": 8,
@@ -279,15 +279,14 @@
       "name": "Statistics",
       "cohort": 1000,
       "distribution": {
-        "4": 193,
-        "5": 338,
-        "6": 351,
-        "7": 36,
-        "8": 60,
-        "9": 5,
-        "10": 11,
-        "11": 1,
-        "12": 4,
+        "5": 410,
+        "6": 371,
+        "7": 120,
+        "8": 61,
+        "9": 14,
+        "10": 17,
+        "11": 3,
+        "12": 3,
         "14": 1
       },
       "groups": {
@@ -300,7 +299,10 @@
         "STAT-g13": {
           "label": "List A",
           "counts": {
-            "STAT 4790": 1000
+            "STAT 4740 | STAT 4750 | STAT 4790": 926,
+            "STAT 4750 | STAT 4770 | STAT 4790": 70,
+            "STAT 4760 | STAT 4780 | STAT 4790": 3,
+            "STAT 4770 | STAT 4790 | STAT 5710": 1
           }
         }
       }

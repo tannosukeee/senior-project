@@ -11,6 +11,9 @@ Dataflow equations (greatest fixpoint, starting from "unsatisfiable"):
     D(COURSE x)   = Dom(x)
     D(AND args)   = union of D(args)          every branch is taken
     D(OR args)    = intersection of D(args)   only what all alternatives share
+    D(k OF args)  = the courses in more than (live - k) of the D(args), for a group that needs k distinct
+                    options (STAT-g13: 3 of 10): a course is avoided only if k options avoid it; fewer than
+                    k live options is unsatisfiable. For k = 1 it is the intersection
     D(other leaf) = {}                        placement, standing, GE, consent: no course needed
     an unsatisfiable branch is dropped from an OR and poisons an AND
 
@@ -32,6 +35,7 @@ Writes: data/processed/dominance.json
 """
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
 import networkx as nx
@@ -89,13 +93,16 @@ class Model:
         return t["args"]
 
     def degree_tree(self):
-        """DEGREE = AND over groups; a group = OR over its options; an option = AND of courses."""
+        """DEGREE = AND over groups; a group = OR over its options (k OF them for a group that needs k > 1,
+        "count"); an option = AND of courses."""
         def opt_tree(opt):
             return {"op": "AND", "args": [{"leaf": "COURSE", "code": c} for c in opt]}
         args = []
         for g in self.groups:
             opts = [opt_tree(o) for o in g["options"]]
-            args.append(opts[0] if len(opts) == 1 else {"op": "OR", "args": opts})
+            k = g.get("count") or 1
+            args.append({"op": "OF", "k": k, "args": opts} if k > 1 else
+                        opts[0] if len(opts) == 1 else {"op": "OR", "args": opts})
         return {"op": "AND", "args": args}
 
     # ---- dominators (dataflow) ----
@@ -114,6 +121,11 @@ class Model:
                     return UNSAT
                 return frozenset().union(*parts)
             live = [p for p in parts if p is not UNSAT]
+            if t["op"] == "OF":                   # k distinct options: in more than len(live) - k of them
+                if len(live) < t["k"]:
+                    return UNSAT
+                seen = Counter(c for p in live for c in p)
+                return frozenset(c for c, n in seen.items() if n > len(live) - t["k"])
             if not live:
                 return UNSAT
             out = live[0]
@@ -145,6 +157,8 @@ class Model:
             if t.get("leaf"):
                 return t["code"] in done if t["leaf"] == "COURSE" else True
             args = self.usable_args(t)
+            if t["op"] == "OF":
+                return sum(1 for a in args if sat(a)) >= t["k"]
             return all(sat(a) for a in args) if t["op"] == "AND" else any(sat(a) for a in args)
 
         changed = True

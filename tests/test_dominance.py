@@ -68,3 +68,21 @@ def test_real_data_matches_brute_force():
     assert {"CSC 1001", "CSC 2001", "MATH 2031"} <= set(res["essential"])
     # The two calculus tracks (1261/1262 vs 1264/1265) make each track bypassable.
     assert "MATH 1262" not in res["essential"] and "MATH 1265" not in res["essential"]
+
+
+def test_a_group_that_needs_k_options_is_k_of_its_options():
+    """STAT-g13 needs 3 of 10 (fix b): a course is avoided only if k options avoid it. Here P is a prerequisite of
+    two of three options: one of three avoids it (P is not essential), two of three cannot (P is essential). The
+    dataflow agrees with the brute force (remove P, see whether the degree is still achievable)."""
+    trees = {"P 1000": None, "X 2000": C("P 1000"), "Y 2000": C("P 1000"), "Z 2000": None}
+    opts = [["X 2000"], ["Y 2000"], ["Z 2000"]]
+    for k, essential in ((1, False), (2, True), (3, True)):
+        graph = {"nodes": [{"id": c, "kind": "catalog", "tree": t} for c, t in trees.items()], "edges": []}
+        m = Model(graph, {"groups": [{"kind": "choose", "options": opts, **({"count": k} if k > 1 else {})}]})
+        dom = m.dominators()[DEGREE]
+        assert ("P 1000" in dom) == essential, k
+        assert (not m.achievable(removed="P 1000")[1]) == essential, k
+        assert ("Z 2000" in dom) == (k == 3), k
+    graph = {"nodes": [{"id": c, "kind": "catalog", "tree": t} for c, t in trees.items()], "edges": []}
+    m = Model(graph, {"groups": [{"kind": "choose", "count": 4, "options": opts}]})
+    assert m.dominators()[DEGREE] is None and not m.achievable()[1]        # 4 of 3: unsatisfiable

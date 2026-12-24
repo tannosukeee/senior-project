@@ -1209,7 +1209,7 @@
    "notes": [
     {
      "id": "STAT-n1",
-     "text": "List A courses not used for the required List A group (STAT-g13) also count here; that group asks for 9 units but the plan schedules one course of it.",
+     "text": "List A courses not used for the required List A group (STAT-g13, three courses) also count here.",
      "groups": [
       "STAT-g14"
      ],

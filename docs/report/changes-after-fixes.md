@@ -32,7 +32,7 @@ Everyone passes: semesters for a student who passes every course. On time: share
 | Electrical Engineering | 8 | 9.52 → 9.67 | 3.5% → 5.5% | 1 → 3 |
 | Mechanical Engineering | 8 | 9.60 → 9.57 | 5.0% → 5.7% | 1 → 0 |
 | Mathematics | 6 | 6.77 → 7.13 | 94.3% → 90.3% | 0 → 1 |
-| Statistics | 4 | 5.74 → 5.53 | 98.0% → 97.8% | 0 |
+| Statistics | 4 → 5 | 5.74 → 5.98 | 98.0% → 96.2% | 0 |
 | Physics | 7 | 8.69 → 8.64 | 50.4% → 55.1% | 1 |
 
 The largest change in the on-time share is in Computer Science: 84.4% → 78.8%, mean 7.63 → 8.14 semesters.
@@ -69,7 +69,7 @@ Courses with zero float in the plan of a student who passes everything.
 | Electrical Engineering | EE 2201 | EE 2211, EE 4464 | EE 2328, EE 3302, EE 4461, EE 4462, MATH 1261, MATH 1262 |
 | Mechanical Engineering | ENGR 2212 | ME 2212 | ENGR 2211, MATH 1261, MATH 1262, ME 3341, ME 3343, ME 4440, ME 4460, ME 4461 |
 | Mathematics | MATH 3111 | MATH 3152, MATH 4463 | MATH 1261, MATH 1262, MATH 2031, MATH 4201, MATH 4202 |
-| Statistics | MATH 1261 | MATH 1264 | CSC 1001, STAT 2610, STAT 4610, STAT 4620 |
+| Statistics | MATH 1261 | MATH 1151, MATH 1264, STAT 3530 | CSC 1001, STAT 2610, STAT 4610, STAT 4620 |
 | Physics | none | none | MATH 1261, MATH 1262, MATH 2263, PHYS 2211, PHYS 3340, PHYS 3341, PHYS 4461 |
 
 ## Cross-major fragility
@@ -82,7 +82,7 @@ Courses with zero float in the plan of a student who passes everything.
 | Electrical Engineering | 0.538 → 0.587 | EE 2115L, EE 2201, EE 4465, MATH 1264, MATH 1265 → none |
 | Mechanical Engineering | 0.542 → 0.590 | CSC 1001, CSC 1001L, ENGR 2212, IME 1140, ME 2204, ME 2210 → none |
 | Mathematics | 0.414 → 0.530 | MATH 1262, MATH 1264, MATH 1265, MATH 2341, MATH 3111, MATH 3351 → none |
-| Statistics | 0.403 → 0.428 | MATH 1261 → none |
+| Statistics | 0.403 → 0.423 | MATH 1261 → none |
 | Physics | 0.522 → 0.562 | ASTR 3301, PHYS 1121 → none |
 
 Ranking, most fragile first. Before: Mechanical Engineering > Electrical Engineering > Physics > Software Engineering > Mathematics > Computer Engineering > Computer Science > Statistics. After: Mechanical Engineering > Electrical Engineering > Physics > Mathematics > Computer Science > Software Engineering > Statistics > Computer Engineering.
@@ -113,19 +113,19 @@ Before the fixes the CPM took the quickest option, DATA 4460; the planner's rule
 
 ## Prediction of a late finish
 
-**Snapshot at the start of semester 3.** Students 8000, share finishing late 48.6% → 49.3%, pooled AUC of the major alone 0.925 → 0.903.
+**Snapshot at the start of semester 3.** Students 8000, share finishing late 48.6% → 49.5%, pooled AUC of the major alone 0.925 → 0.9.
 
 | Model | AUC, tabular + structure | AUC gain from structure (wins) | MAE change from structure |
 |---|---|---|---|
-| linear | 0.813 → 0.804 | +0.008 (15/40) → −0.005 (13/40) | −0.004 → −0.003 |
-| boosted trees | 0.767 → 0.753 | +0.009 (15/40) → −0.001 (13/40) | −0.007 → +0.000 |
+| linear | 0.813 → 0.801 | +0.008 (15/40) → −0.003 (14/40) | −0.004 → −0.001 |
+| boosted trees | 0.767 → 0.766 | +0.009 (15/40) → −0.001 (13/40) | −0.007 → +0.003 |
 
-**Snapshot at the start of semester 5.** Students 7860 → 7807, share finishing late 49.5% → 50.5%, pooled AUC of the major alone 0.923 → 0.898.
+**Snapshot at the start of semester 5.** Students 7860 → 8000, share finishing late 49.5%, pooled AUC of the major alone 0.923 → 0.9.
 
 | Model | AUC, tabular + structure | AUC gain from structure (wins) | MAE change from structure |
 |---|---|---|---|
-| linear | 0.874 → 0.875 | +0.014 (19/40) → +0.008 (18/40) | −0.034 → −0.031 |
-| boosted trees | 0.857 → 0.849 | +0.007 (22/40) → +0.014 (21/40) | −0.033 → −0.019 |
+| linear | 0.874 → 0.87 | +0.014 (19/40) → +0.007 (18/40) | −0.034 → −0.024 |
+| boosted trees | 0.857 → 0.844 | +0.007 (22/40) → +0.005 (18/40) | −0.033 → −0.013 |
 
 ## Graph neural network
 
@@ -133,29 +133,29 @@ Before the fixes the CPM took the quickest option, DATA 4460; the planner's rule
 
 | Model | AUC | Brier | MAE (semesters) |
 |---|---|---|---|
-| A: boosted trees, tabular | 0.758 → 0.754 | 0.1031 → 0.1169 | 0.806 |
-| B: boosted trees, tabular + hand-crafted structure | 0.767 → 0.753 | 0.1034 → 0.1177 | 0.800 → 0.806 |
-| C: boosted trees, tabular + course status | 0.773 → 0.750 | 0.1041 → 0.1182 | 0.803 → 0.806 |
-| D: GNN + tabular | 0.811 → 0.805 | 0.0874 → 0.1002 | 0.747 → 0.736 |
-| E: GNN without edges + tabular | 0.808 → 0.804 | 0.0877 → 0.1000 | 0.754 → 0.739 |
-| F: logistic / ridge, tabular + hand-crafted structure | 0.813 → 0.804 | 0.0873 → 0.1001 | 0.757 → 0.763 |
+| A: boosted trees, tabular | 0.758 → 0.767 | 0.1031 → 0.1192 | 0.806 → 0.801 |
+| B: boosted trees, tabular + hand-crafted structure | 0.767 → 0.766 | 0.1034 → 0.1198 | 0.800 → 0.804 |
+| C: boosted trees, tabular + course status | 0.773 → 0.763 | 0.1041 → 0.1198 | 0.803 → 0.802 |
+| D: GNN + tabular | 0.811 → 0.803 | 0.0874 → 0.1020 | 0.747 → 0.737 |
+| E: GNN without edges + tabular | 0.808 → 0.803 | 0.0877 → 0.1018 | 0.754 → 0.737 |
+| F: logistic / ridge, tabular + hand-crafted structure | 0.813 → 0.801 | 0.0873 → 0.1019 | 0.757 → 0.763 |
 
-Brier rose for every model. In 7 of 8 majors the share finishing late moved toward one half (Computer Science 15.6% → 21.2%; Software Engineering 30.9% → 35.3%; Computer Engineering 93.4% → 92.1%; Electrical Engineering 96.5% → 94.5%; Mechanical Engineering 95.0% → 94.3%; Mathematics 5.7% → 9.7%; Statistics 2.0% → 2.2%), which makes the outcome harder to predict for any model: the Brier score of always predicting each major's own late share, averaged over majors, rose from 0.1014 to 0.1163, more than any model's Brier rose (0.0143 at most). So the rise comes from the outcomes, not from worse models; AUC, which does not depend on the late share, moved by 0.0230 at most.
+Brier rose for every model. In 7 of 8 majors the share finishing late moved toward one half (Computer Science 15.6% → 21.2%; Software Engineering 30.9% → 35.3%; Computer Engineering 93.4% → 92.1%; Electrical Engineering 96.5% → 94.5%; Mechanical Engineering 95.0% → 94.3%; Mathematics 5.7% → 9.7%; Statistics 2.0% → 3.8%), which makes the outcome harder to predict for any model: the Brier score of always predicting each major's own late share, averaged over majors, rose from 0.1014 to 0.1182, more than any model's Brier rose (0.0164 at most). So the rise comes from the outcomes, not from worse models; AUC, which does not depend on the late share, moved by 0.0123 at most.
 
 | Comparison | AUC difference | Wins | p |
 |---|---|---|---|
-| D - B | +0.0440 → +0.0518 | 32/40 → 35/40 | 0.0000 |
-| D - F | −0.0025 → +0.0016 | 12/40 → 15/40 | 0.3870 → 0.8382 |
-| D - E | +0.0030 → +0.0014 | 14/40 | 0.4188 → 0.5165 |
-| F - B | +0.0465 → +0.0502 | 35/40 → 34/40 | 0.0000 |
-| B - A | +0.0088 → −0.0009 | 15/40 → 13/40 | 0.2297 → 0.6819 |
-| C - A | +0.0153 → −0.0043 | 21/40 → 12/40 | 0.0261 → 0.2022 |
+| D - B | +0.0440 → +0.0379 | 32/40 → 33/40 | 0.0000 |
+| D - F | −0.0025 → +0.0027 | 12/40 → 16/40 | 0.3870 → 0.5561 |
+| D - E | +0.0030 → +0.0004 | 14/40 → 16/40 | 0.4188 → 0.2022 |
+| F - B | +0.0465 → +0.0352 | 35/40 → 33/40 | 0.0000 |
+| B - A | +0.0088 → −0.0011 | 15/40 → 13/40 | 0.2297 → 0.8199 |
+| C - A | +0.0153 → −0.0037 | 21/40 → 13/40 | 0.0261 → 0.4662 |
 
 - Rule against boosted trees: the GNN passes the rule against boosted trees.
 - Conclusion: negative result: the graph does not earn its place.
 - Controls: removing the edges does not hurt the network, and logistic regression on the four hand-crafted features does as well as the GNN: any gain over boosted trees comes from the model class, not the graph.
 
-**Outside the rule: terms to degree.** The difference in mean absolute error between the GNN and logistic / ridge regression (D − F) changed from −0.0096 to −0.0266 semesters (D better in 35/40 → 39/40 pairs, p 0.0000 → 0.0000): significant at the rule's p after the fixes. Against the same network without edges (D − E) it changed from −0.0063 to −0.0026 (p 0.0278 → 0.7346): significant before the fixes, not after. Because the rule uses AUC only, neither result changes the verdict; as D − E is not significant, the smaller error does not come from the edges.
+**Outside the rule: terms to degree.** The difference in mean absolute error between the GNN and logistic / ridge regression (D − F) changed from −0.0096 to −0.0263 semesters (D better in 35/40 → 39/40 pairs, p 0.0000 → 0.0000): significant at the rule's p after the fixes. Against the same network without edges (D − E) it changed from −0.0063 to −0.0006 (p 0.0278 → 0.7146): significant before the fixes, not after. Because the rule uses AUC only, neither result changes the verdict; as D − E is not significant, the smaller error does not come from the edges.
 
 ## Two report sentences that were fixed text
 
@@ -163,4 +163,4 @@ Both sentences were typed into the report generators. They are now computed from
 
 **q2s report, finding 2.** The old sentence ended: the option that sets the semester minimum "has no standing requirement, only a prerequisite chain". Before the fixes that option was DATA 4460: no course in it has a standing requirement, so the sentence held. After them it is CSC 4460: CSC 4460 requires senior standing, so the same text would have been false. The generator now reads the standing requirement from the catalog prerequisites of the option the plan takes.
 
-**Simulation report, finding 3.** The old sentence said the signal of remaining float "grows through the second and third year" and that dominator depth "carries little signal early on", for every major. In the data before the fixes, remaining float's AUC was higher at the start of semester 7 than at semester three in 6 of 8 majors, and dominator depth had an AUC below 0.6 (the threshold in `simulate.WEAK_AUC`) in 8 of 8. After the fixes: 5 of 8, and 8 of 8. So the first claim did not hold for every major before or after the fixes, and the second holds before and after the fixes. The generator now states the counts.
+**Simulation report, finding 3.** The old sentence said the signal of remaining float "grows through the second and third year" and that dominator depth "carries little signal early on", for every major. In the data before the fixes, remaining float's AUC was higher at the start of semester 7 than at semester three in 6 of 8 majors, and dominator depth had an AUC below 0.6 (the threshold in `simulate.WEAK_AUC`) in 8 of 8. After the fixes: 4 of 8, and 8 of 8. So the first claim did not hold for every major before or after the fixes, and the second holds before and after the fixes. The generator now states the counts.

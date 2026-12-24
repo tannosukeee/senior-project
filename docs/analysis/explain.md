@@ -10,19 +10,19 @@ Full model (tabular + structure), fitted inside each major and fold; each column
 
 | feature | AUC drop | sd | positive | MAE rise (terms) | sd |
 |---|---|---|---|---|---|
-| gpa | +0.0739 | 0.0575 | 38/40 | +0.0543 | 0.0391 |
-| courses_failed | +0.0171 | 0.0254 | 32/40 | +0.0337 | 0.0455 |
-| retakes_pending | +0.0160 | 0.0407 | 25/40 | +0.0078 | 0.0127 |
-| standing | +0.0138 | 0.0268 | 27/40 | -0.0018 | 0.0162 |
-| courses_passed | +0.0089 | 0.0121 | 30/40 | +0.0194 | 0.0238 |
-| **all structure** | +0.0081 | 0.0260 | 29/40 | +0.0362 | 0.0699 |
-| units_earned | +0.0053 | 0.0135 | 27/40 | +0.0015 | 0.0070 |
-| **remaining_float** | +0.0049 | 0.0116 | 26/40 | +0.0040 | 0.0239 |
-| failed_units | +0.0047 | 0.0123 | 25/40 | +0.0016 | 0.0072 |
-| last_load | +0.0039 | 0.0174 | 25/40 | +0.0069 | 0.0114 |
-| **critical_done_frac** | +0.0024 | 0.0058 | 26/40 | +0.0131 | 0.0203 |
-| **dominator_depth** | +0.0003 | 0.0079 | 25/40 | +0.0018 | 0.0061 |
-| **blocked_downstream** | -0.0002 | 0.0119 | 29/40 | +0.0020 | 0.0077 |
+| gpa | +0.0866 | 0.0701 | 38/40 | +0.0582 | 0.0399 |
+| **all structure** | +0.0151 | 0.0207 | 32/40 | +0.0303 | 0.0690 |
+| courses_failed | +0.0107 | 0.0196 | 32/40 | +0.0356 | 0.0487 |
+| courses_passed | +0.0081 | 0.0131 | 28/40 | +0.0216 | 0.0297 |
+| retakes_pending | +0.0078 | 0.0163 | 25/40 | +0.0095 | 0.0147 |
+| standing | +0.0060 | 0.0094 | 26/40 | -0.0051 | 0.0108 |
+| **remaining_float** | +0.0046 | 0.0130 | 26/40 | +0.0056 | 0.0255 |
+| units_earned | +0.0040 | 0.0100 | 25/40 | +0.0025 | 0.0082 |
+| last_load | +0.0040 | 0.0145 | 24/40 | +0.0067 | 0.0135 |
+| **critical_done_frac** | +0.0037 | 0.0095 | 28/40 | +0.0114 | 0.0200 |
+| failed_units | +0.0032 | 0.0112 | 24/40 | +0.0027 | 0.0090 |
+| **dominator_depth** | +0.0028 | 0.0105 | 24/40 | +0.0005 | 0.0053 |
+| **blocked_downstream** | +0.0025 | 0.0037 | 31/40 | +0.0023 | 0.0079 |
 
 AUC drop by major (structural features):
 
@@ -34,26 +34,26 @@ AUC drop by major (structural features):
 | EE | +0.017 | +0.002 | +0.000 | +0.001 | +0.020 |
 | ME | +0.016 | +0.001 | -0.000 | +0.002 | +0.011 |
 | MATH | +0.003 | +0.003 | +0.005 | +0.002 | +0.017 |
-| STAT | -0.007 | -0.002 | -0.008 | -0.020 | -0.036 |
+| STAT | -0.008 | +0.008 | +0.012 | +0.001 | +0.020 |
 | PHYS | -0.001 | +0.013 | +0.004 | +0.004 | +0.027 |
 
 ### boosted trees
 
 | feature | AUC drop | sd | positive | MAE rise (terms) | sd |
 |---|---|---|---|---|---|
-| units_earned | +0.0901 | 0.1032 | 35/40 | +0.0111 | 0.0299 |
-| gpa | +0.0811 | 0.0754 | 36/40 | +0.0441 | 0.0507 |
-| **all structure** | +0.0039 | 0.0157 | 15/40 | +0.0329 | 0.0730 |
-| courses_passed | +0.0029 | 0.0101 | 19/40 | +0.0021 | 0.0162 |
-| **blocked_downstream** | +0.0026 | 0.0093 | 17/40 | -0.0008 | 0.0117 |
-| **remaining_float** | +0.0011 | 0.0073 | 7/40 | +0.0306 | 0.0702 |
-| failed_units | +0.0001 | 0.0030 | 18/40 | -0.0015 | 0.0032 |
+| units_earned | +0.0958 | 0.0960 | 39/40 | +0.0080 | 0.0286 |
+| gpa | +0.0868 | 0.0784 | 37/40 | +0.0528 | 0.0463 |
+| courses_passed | +0.0039 | 0.0094 | 21/40 | +0.0023 | 0.0162 |
+| **all structure** | +0.0039 | 0.0144 | 15/40 | +0.0357 | 0.0741 |
+| **blocked_downstream** | +0.0034 | 0.0084 | 18/40 | +0.0001 | 0.0118 |
+| last_load | +0.0021 | 0.0101 | 16/40 | +0.0016 | 0.0105 |
+| **remaining_float** | +0.0007 | 0.0073 | 7/40 | +0.0348 | 0.0715 |
+| failed_units | +0.0004 | 0.0028 | 19/40 | -0.0013 | 0.0034 |
 | standing | +0.0000 | 0.0000 | 0/40 | +0.0000 | 0.0000 |
-| retakes_pending | -0.0001 | 0.0188 | 11/40 | +0.0042 | 0.0102 |
-| courses_failed | -0.0007 | 0.0072 | 17/40 | +0.0018 | 0.0153 |
-| **critical_done_frac** | -0.0010 | 0.0040 | 9/40 | +0.0010 | 0.0048 |
-| **dominator_depth** | -0.0012 | 0.0037 | 8/40 | +0.0014 | 0.0042 |
-| last_load | -0.0018 | 0.0212 | 15/40 | +0.0018 | 0.0104 |
+| **critical_done_frac** | -0.0001 | 0.0053 | 11/40 | +0.0006 | 0.0055 |
+| courses_failed | -0.0003 | 0.0069 | 17/40 | +0.0028 | 0.0147 |
+| **dominator_depth** | -0.0004 | 0.0027 | 9/40 | +0.0011 | 0.0042 |
+| retakes_pending | -0.0030 | 0.0089 | 11/40 | +0.0035 | 0.0106 |
 
 AUC drop by major (structural features):
 
@@ -65,10 +65,10 @@ AUC drop by major (structural features):
 | EE | +0.000 | +0.000 | +0.000 | -0.000 | -0.000 |
 | ME | +0.000 | -0.000 | +0.000 | +0.000 | -0.000 |
 | MATH | +0.014 | +0.000 | -0.004 | +0.007 | +0.025 |
-| STAT | -0.004 | -0.003 | -0.004 | -0.001 | -0.001 |
+| STAT | -0.008 | +0.004 | +0.002 | +0.005 | -0.001 |
 | PHYS | +0.000 | +0.002 | +0.000 | +0.010 | +0.009 |
 
-- linear: among the structural features the model leans most on `remaining_float` (AUC drop +0.005); shuffling all four together costs +0.008 AUC on average, most in PHYS (+0.027).
+- linear: among the structural features the model leans most on `remaining_float` (AUC drop +0.005); shuffling all four together costs +0.015 AUC on average, most in PHYS (+0.027).
 - boosted trees: among the structural features the model leans most on `blocked_downstream` (AUC drop +0.003); shuffling all four together costs +0.004 AUC on average, most in MATH (+0.025).
 
 Reading the table: a structural feature with a large drop is one the model relies on; a value near zero means the model ignores it or gets the same information from another column. Compare "all structure" with the drop-column gain in `predict.md`: shuffling keeps the model fixed, while dropping a column lets the model be refitted without it.
@@ -85,7 +85,7 @@ Risk model per major: logistic regression on tabular + structure + term, trained
 | EE | 0.947 | 8000 | 94% |
 | ME | 0.954 | 8000 | 94% |
 | MATH | 0.816 | 6926 | 11% |
-| STAT | 0.782 | 5476 | 3% |
+| STAT | 0.759 | 5908 | 5% |
 | PHYS | 0.756 | 7876 | 46% |
 
 For each course in the recommended load, the model compares the predicted chance of finishing late if the student takes it now with putting it off one term (the load is refilled without it). Both futures assume every course taken is passed.
@@ -205,15 +205,15 @@ For each course in the recommended load, the model compares the predicted chance
 - Take STAT 4610 next term: zero float, unlocks one downstream course. The predicted risk is low either way, but any delay here delays graduation.
 - Take STAT 1510 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take STAT 3530 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk.
-- Take STAT 3800 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take STAT 4770 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk.
+- Take STAT 5710 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk.
 
-**Failed CSC 1001 in the first term and retook it**: next term Fall, at least 2 terms left, predicted chance of finishing late now 1%, recommended load 15 units.
+**Failed CSC 1001 in the first term and retook it**: next term Fall, at least 2 terms left, predicted chance of finishing late now 1%, recommended load 16 units.
 
+- Take STAT 1810 next term: zero float, unlocks one downstream course. The predicted risk is low either way, but any delay here delays graduation.
 - Take STAT 4610 next term: zero float, unlocks one downstream course. The predicted risk is low either way, but any delay here delays graduation.
-- Take MATH 1151 next term: zero float, nothing else depends on it. The predicted risk is low either way, but any delay here delays graduation.
-- Take STAT 1510 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk.
-- Take STAT 2610 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk.
+- Take STAT 1510 next term: zero float, nothing else depends on it. The predicted risk is low either way, but any delay here delays graduation.
+- Take STAT 3530 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk.
 - Take STAT 4770 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk.
 
 ### PHYS

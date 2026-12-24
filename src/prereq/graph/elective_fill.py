@@ -210,8 +210,7 @@ SPEC = {
     ],
     "STAT": [
         U(["STAT-g14"], "List B Select from the following: 9", f"{STAT}:569", 9),
-        NOTE("List A courses not used for the required List A group (STAT-g13) also count here; that group asks "
-             "for 9 units but the plan schedules one course of it.",
+        NOTE("List A courses not used for the required List A group (STAT-g13, three courses) also count here.",
              "Select any course from List A that was not taken to satisfy the requirement listed above",
              f"{STAT}:569", groups=["STAT-g14"]),
     ],

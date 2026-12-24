@@ -25,8 +25,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
 
-from prereq.analysis.choice import (branch_units, load_graph, choose_option, extra_units, finish_terms, is_elective, pick_branch,
-                                    required_courses, units_of, with_major)
+from prereq.analysis.choice import (branch_units, load_graph, choose_option, count_of, extra_units, finish_terms, is_elective,
+                                    pick_branch, required_courses, sticky_set, units_of, with_major)
 from prereq.analysis.dominance import DEGREE, UNSAT, Model, spearman
 from prereq.graph.quarter import build_mapping
 
@@ -315,15 +315,20 @@ class CPM:
     def chosen(self, g):
         """The web planner's rule: fewest extra prerequisite units, then the earliest finishing term
         (offerings and standing), then catalog order. The plan takes this option whether or not standing
-        is counted."""
+        is counted. A group that needs n > 1 options (choice.count_of): the courses of the n options the rule
+        takes (choice.sticky_set, nothing started or chosen before)."""
         key = id(g)
         if key not in self.chosen_memo:
-            self.chosen_memo[key] = choose_option(
-                self.options(g),
-                extra=lambda o: extra_units(o, tree=lambda c: self.byid.get(c, {}).get("tree"), args=self.usable_args,
-                                            catalog=self.is_catalog, units=lambda c: units_of(self.byid.get(c)),
-                                            free=lambda c: c in self.required),
-                finish=lambda o: max(self.finish(c) for c in o))
+            rule = dict(extra=lambda o: extra_units(o, tree=lambda c: self.byid.get(c, {}).get("tree"),
+                                                    args=self.usable_args, catalog=self.is_catalog,
+                                                    units=lambda c: units_of(self.byid.get(c)),
+                                                    free=lambda c: c in self.required),
+                        finish=lambda o: max(self.finish(c) for c in o))
+            if count_of(g) > 1:
+                pick = sticky_set(self.options(g), count_of(g), started=lambda o: False, **rule)
+                self.chosen_memo[key] = [c for o in pick for c in o]
+            else:
+                self.chosen_memo[key] = choose_option(self.options(g), **rule)
         return self.chosen_memo[key]
 
     def degree_terms(self, standing=True):

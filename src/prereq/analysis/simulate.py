@@ -46,7 +46,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
 
-from prereq.analysis.choice import (CAPSTONE_PAIRS, INF, branch_units, choose_option, claim_options, extra_units,
+from prereq.analysis.choice import (CAPSTONE_PAIRS, INF, branch_units, choose_option, claim_options, count_of,
+                                    extra_units, group_done, sticky_set,
                                     finish_terms, is_elective, load_graph, pick_branch, required_courses,
                                     sticky_option, units_of, with_major, bundles, concurrent_partner)
 from prereq.analysis.dominance import UNSAT, Model, is_retired
@@ -137,8 +138,8 @@ class State:
     chosen in the student's earlier terms; started: courses attempted but not passed (failed, to retake).
     Both feed the sticky option rule (choice.sticky_option)."""
 
-    def __init__(self, cur, done, level, season="F", summers=False, earned=0, prev=None, started=frozenset()):
-        self.cur, self.done, self.level = cur, done, level
+    def __init__(self, cur, done, level, season="F", summers=False, earned=0, prev=None, started=frozenset(), cap=None):
+        self.cur, self.done, self.level, self.cap = cur, done, level, cap
         self.prev, self.started = dict(prev or {}), set(started)
         self._chosen, self._usable = {}, None
         self.order = ["SP", "SU", "F"] if summers else ["SP", "F"]
@@ -256,7 +257,8 @@ class State:
         every one is claimed."""
         if self._usable is None:
             self._usable = {}
-            self._usable = claim_options(self.cur.groups, done=self.done, chosen=self._pick)
+            self._usable = claim_options(self.cur.groups, done=self.done,
+                                         chosen=lambda g, ok: self.courses_of(g, self._pick(g, ok)))
         return self._usable.get(id(g)) or g["options"]
 
     def options(self, g, ok=None):
@@ -268,35 +270,72 @@ class State:
         return known or ok
 
     def _pick(self, g, ok):
+        """The option chosen for g, or for a group that needs n > 1 options (choice.count_of) the tuple of the n
+        options (choice.sticky_set), in catalog order: what the student keeps for the next term."""
         key = group_key(g)
         if key not in self._chosen:
             cur = self.cur
+            rule = dict(extra=lambda o: extra_units(o, tree=cur.tree, args=self.args, catalog=cur.catalog,
+                                                    units=lambda c: units_of(cur.byid.get(c)),
+                                                    free=lambda c: c in cur.required or c in self.done),
+                        finish=lambda o: max(self.finish(c) for c in o),
+                        started=lambda o: any(c in self.done or c in self.started for c in o),
+                        previous=self.prev.get(key))
             if g.get("id") in cur.forced:
                 self._chosen[key] = cur.forced[g["id"]]
+            elif count_of(g) > 1:
+                deg = None if self.cap is None else lambda pick: self.degree_finish(key, pick)
+                self._chosen[key] = sticky_set(self.options(g, ok), count_of(g), **rule, degree_finish=deg)
             else:
-                self._chosen[key] = sticky_option(
-                    self.options(g, ok),
-                    extra=lambda o: extra_units(o, tree=cur.tree, args=self.args, catalog=cur.catalog,
-                                                units=lambda c: units_of(cur.byid.get(c)),
-                                                free=lambda c: c in cur.required or c in self.done),
-                    finish=lambda o: max(self.finish(c) for c in o),
-                    started=lambda o: any(c in self.done or c in self.started for c in o),
-                    previous=self.prev.get(key))
+                self._chosen[key] = sticky_option(self.options(g, ok), **rule)
         return self._chosen[key]
+
+    def degree_finish(self, key, pick):
+        """Terms (from the next one) until the degree is done if the student keeps `pick` for group `key` and
+        passes everything from now on: the simulator's own schedule run forward, unit cap included. The
+        set rule (choice.sticky_set) compares the stored set and the new one with it; in the forward run the
+        set stays fixed (no cap given, so no look-ahead inside it)."""
+        done, started, level, earned = set(self.done), set(self.started), self.level, self.earned
+        prev, summers = {**self.prev, key: pick}, len(self.order) == 3
+        k = 0
+        while k < MAX_TERMS:
+            season = self.season_at(k)
+            state = State(self.cur, done, level, season, summers, earned, prev, started)
+            if not state.open_groups():
+                return k
+            prev = {**prev, **state.choices()}
+            cap = self.cap if season != "SU" else self.cap // 2
+            plan = state.plan()
+            taken, _ = take_term(self.cur, state, plan, state.floats(plan)[1], season, cap, done | started)
+            done |= set(taken)
+            started -= set(taken)
+            if season != "SU" or taken:
+                earned += min(cap, FULL_LOAD)
+                while earned >= UNITS_PER_LEVEL and level < len(LEVELS) - 2:
+                    earned -= UNITS_PER_LEVEL
+                    level += 1
+            k += 1
+        return INF
+
+    @staticmethod
+    def courses_of(g, pick):
+        """The courses of a pick: the option's, or for a group that needs several options all of theirs."""
+        return [c for o in pick for c in o] if count_of(g) > 1 else pick
 
     def chosen(self, g):
         """The web planner's rule (ruleOption): fewest extra prerequisite units, then the earliest
-        finishing term (offerings and standing), then catalog order; made sticky by choice.sticky_option.
-        A forced option (sensitivity runs) wins."""
-        return self._pick(g, self.usable_options(g))
+        finishing term (offerings and standing), then catalog order; made sticky by choice.sticky_option
+        (choice.sticky_set for a group that needs several options). A forced option (sensitivity runs) wins.
+        The courses the plan takes for g."""
+        return self.courses_of(g, self._pick(g, self.usable_options(g)))
 
     def choices(self):
-        """{group key: option} for every open group: what the student keeps for the next term."""
-        return {group_key(g): self.chosen(g) for g in self.open_groups()}
+        """{group key: option, or the tuple of options of a group that needs several} for every open group:
+        what the student keeps for the next term. A set that does not change compares equal: no switch."""
+        return {group_key(g): self._pick(g, self.usable_options(g)) for g in self.open_groups()}
 
     def open_groups(self):
-        return [g for g in self.cur.groups
-                if not any(all(c in self.done for c in o) for o in self.usable_options(g))]
+        return [g for g in self.cur.groups if not group_done(g, self.usable_options(g), self.done)]
 
     def plan(self):
         """Chosen option of every open group, plus prerequisites and corequisites they still need."""
@@ -403,6 +442,31 @@ def logit(p):
     return math.log(p / (1 - p))
 
 
+def take_term(cur, state, plan, fl, season, cap, attempted):
+    """The courses a student takes in one term: the planned courses that are offered, not held back and
+    ready, by float, then fewest offerings, then most dependants, then code, up to the unit cap (one course
+    with its corequisites always fits). Returns (courses, units)."""
+    ready = [c for c in plan if cur.catalog(c) or cur.tree(c) is None]
+    hold = state.hold_back(plan)
+    ready = [c for c in ready if season in seasons_of(cur.byid.get(c)) and c not in hold
+             and (not cur.tree(c) or state.satisfied(cur.tree(c)))]
+    ready.sort(key=lambda c: (fl.get(c, 99), len(seasons_of(cur.byid.get(c))),
+                              -len(cur.out[c]), c))
+    taken, units = [], 0
+    bundle_of = {x: g for g in bundles(sorted(plan), cur.partner) for x in g}
+    for c in ready:
+        if c in taken:                          # came in with a corequisite or a concurrent partner
+            continue
+        group = state.with_coreqs(c, set(ready), attempted | set(taken), lambda x: bundle_of.get(x, [x]))
+        if group is None:
+            continue
+        u = sum(units_of(cur.byid.get(x)) for x in group)
+        if units + u <= cap or not taken:       # one course (with its corequisites) always fits
+            taken += group
+            units += u
+    return taken, units
+
+
 def simulate_student(cur, crit, rates, rng, opts, writer, sid, states=None):
     """One student, term by term. If `states` is a list, the student's state at the start of every
     term (courses passed, failed and not yet retaken, standing level) is appended to it; the random
@@ -416,7 +480,7 @@ def simulate_student(cur, crit, rates, rng, opts, writer, sid, states=None):
     total_units, gp_sum, gp_units, n_pass, n_fail, failed_units, last_load = 0, 0.0, 0, 0, 0, 0, 0
     while used_terms < MAX_TERMS:
         season = seasons[season_i]
-        state = State(cur, done, level, season, opts["summers"], earned, prev, failed_open)
+        state = State(cur, done, level, season, opts["summers"], earned, prev, failed_open, cap=opts["cap"])
         if not state.open_groups():
             break
         now = state.choices()
@@ -447,25 +511,8 @@ def simulate_student(cur, crit, rates, rng, opts, writer, sid, states=None):
             "last_load": last_load,
         }
         cap = opts["cap"] if season != "SU" else opts["cap"] // 2
-        ready = [c for c in plan if cur.catalog(c) or cur.tree(c) is None]
-        hold = state.hold_back(plan)
-        ready = [c for c in ready if season in seasons_of(cur.byid.get(c)) and c not in hold
-                 and (not cur.tree(c) or state.satisfied(cur.tree(c)))]
-        ready.sort(key=lambda c: (fl.get(c, 99), len(seasons_of(cur.byid.get(c))),
-                                  -len(cur.out[c]), c))
-        taken, units = [], 0
-        attempted = done | set(attempts)            # a failed course was attempted: its corequisite may follow
-        bundle_of = {x: g for g in bundles(sorted(plan), cur.partner) for x in g}
-        for c in ready:
-            if c in taken:                          # came in with a corequisite or a concurrent partner
-                continue
-            group = state.with_coreqs(c, set(ready), attempted | set(taken), lambda x: bundle_of.get(x, [x]))
-            if group is None:
-                continue
-            u = sum(units_of(cur.byid.get(x)) for x in group)
-            if units + u <= cap or not taken:       # one course (with its corequisites) always fits
-                taken += group
-                units += u
+        # a failed course was attempted: its corequisite may follow
+        taken, units = take_term(cur, state, plan, fl, season, cap, done | set(attempts))
         if states is not None:
             states[-1]["taken"] = list(taken)
         lost = 0

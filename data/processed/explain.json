@@ -5,161 +5,161 @@
     "linear": {
       "auc_drop": {
         "units_earned": [
-          0.0053,
-          0.0135,
-          27,
+          0.004,
+          0.01,
+          25,
           40
         ],
         "gpa": [
-          0.0739,
-          0.0575,
+          0.0866,
+          0.0701,
           38,
           40
         ],
         "courses_passed": [
-          0.0089,
-          0.0121,
-          30,
+          0.0081,
+          0.0131,
+          28,
           40
         ],
         "courses_failed": [
-          0.0171,
-          0.0254,
+          0.0107,
+          0.0196,
           32,
           40
         ],
         "failed_units": [
-          0.0047,
-          0.0123,
-          25,
+          0.0032,
+          0.0112,
+          24,
           40
         ],
         "retakes_pending": [
-          0.016,
-          0.0407,
+          0.0078,
+          0.0163,
           25,
           40
         ],
         "standing": [
-          0.0138,
-          0.0268,
-          27,
+          0.006,
+          0.0094,
+          26,
           40
         ],
         "last_load": [
-          0.0039,
-          0.0174,
-          25,
+          0.004,
+          0.0145,
+          24,
           40
         ],
         "remaining_float": [
-          0.0049,
-          0.0116,
+          0.0046,
+          0.013,
           26,
           40
         ],
         "critical_done_frac": [
-          0.0024,
-          0.0058,
-          26,
+          0.0037,
+          0.0095,
+          28,
           40
         ],
         "dominator_depth": [
-          0.0003,
-          0.0079,
-          25,
+          0.0028,
+          0.0105,
+          24,
           40
         ],
         "blocked_downstream": [
-          -0.0002,
-          0.0119,
-          29,
+          0.0025,
+          0.0037,
+          31,
           40
         ],
         "all structure": [
-          0.0081,
-          0.026,
-          29,
+          0.0151,
+          0.0207,
+          32,
           40
         ]
       },
       "mae_rise": {
         "units_earned": [
-          0.0015,
-          0.007,
-          23,
+          0.0025,
+          0.0082,
+          24,
           40
         ],
         "gpa": [
-          0.0543,
-          0.0391,
+          0.0582,
+          0.0399,
           38,
           40
         ],
         "courses_passed": [
-          0.0194,
-          0.0238,
-          31,
+          0.0216,
+          0.0297,
+          32,
           40
         ],
         "courses_failed": [
-          0.0337,
-          0.0455,
+          0.0356,
+          0.0487,
           32,
           40
         ],
         "failed_units": [
-          0.0016,
-          0.0072,
+          0.0027,
+          0.009,
           26,
           40
         ],
         "retakes_pending": [
-          0.0078,
-          0.0127,
+          0.0095,
+          0.0147,
           33,
           40
         ],
         "standing": [
-          -0.0018,
-          0.0162,
-          18,
+          -0.0051,
+          0.0108,
+          14,
           40
         ],
         "last_load": [
-          0.0069,
-          0.0114,
-          31,
+          0.0067,
+          0.0135,
+          29,
           40
         ],
         "remaining_float": [
-          0.004,
-          0.0239,
-          19,
+          0.0056,
+          0.0255,
+          20,
           40
         ],
         "critical_done_frac": [
-          0.0131,
-          0.0203,
-          31,
+          0.0114,
+          0.02,
+          32,
           40
         ],
         "dominator_depth": [
-          0.0018,
-          0.0061,
-          25,
+          0.0005,
+          0.0053,
+          21,
           40
         ],
         "blocked_downstream": [
-          0.002,
-          0.0077,
-          27,
+          0.0023,
+          0.0079,
+          26,
           40
         ],
         "all structure": [
-          0.0362,
-          0.0699,
-          23,
+          0.0303,
+          0.069,
+          22,
           40
         ]
       },
@@ -255,19 +255,19 @@
           "all structure": 0.0168
         },
         "STAT": {
-          "units_earned": 0.0044,
-          "gpa": 0.0893,
-          "courses_passed": 0.004,
-          "courses_failed": 0.0427,
-          "failed_units": 0.0053,
-          "retakes_pending": 0.1047,
-          "standing": 0.0654,
-          "last_load": 0.0107,
-          "remaining_float": -0.0066,
-          "critical_done_frac": -0.0016,
-          "dominator_depth": -0.0079,
-          "blocked_downstream": -0.0202,
-          "all structure": -0.0361
+          "units_earned": -0.0065,
+          "gpa": 0.1904,
+          "courses_passed": -0.0023,
+          "courses_failed": -0.008,
+          "failed_units": -0.0068,
+          "retakes_pending": 0.0385,
+          "standing": 0.0032,
+          "last_load": 0.0109,
+          "remaining_float": -0.0083,
+          "critical_done_frac": 0.0083,
+          "dominator_depth": 0.0122,
+          "blocked_downstream": 0.0011,
+          "all structure": 0.0199
         },
         "PHYS": {
           "units_earned": -0.001,
@@ -289,38 +289,38 @@
     "boosted trees": {
       "auc_drop": {
         "units_earned": [
-          0.0901,
-          0.1032,
-          35,
+          0.0958,
+          0.096,
+          39,
           40
         ],
         "gpa": [
-          0.0811,
-          0.0754,
-          36,
+          0.0868,
+          0.0784,
+          37,
           40
         ],
         "courses_passed": [
-          0.0029,
-          0.0101,
-          19,
+          0.0039,
+          0.0094,
+          21,
           40
         ],
         "courses_failed": [
-          -0.0007,
-          0.0072,
+          -0.0003,
+          0.0069,
           17,
           40
         ],
         "failed_units": [
-          0.0001,
-          0.003,
-          18,
+          0.0004,
+          0.0028,
+          19,
           40
         ],
         "retakes_pending": [
-          -0.0001,
-          0.0188,
+          -0.003,
+          0.0089,
           11,
           40
         ],
@@ -331,76 +331,76 @@
           40
         ],
         "last_load": [
-          -0.0018,
-          0.0212,
-          15,
+          0.0021,
+          0.0101,
+          16,
           40
         ],
         "remaining_float": [
-          0.0011,
+          0.0007,
           0.0073,
           7,
           40
         ],
         "critical_done_frac": [
-          -0.001,
-          0.004,
-          9,
+          -0.0001,
+          0.0053,
+          11,
           40
         ],
         "dominator_depth": [
-          -0.0012,
-          0.0037,
-          8,
+          -0.0004,
+          0.0027,
+          9,
           40
         ],
         "blocked_downstream": [
-          0.0026,
-          0.0093,
-          17,
+          0.0034,
+          0.0084,
+          18,
           40
         ],
         "all structure": [
           0.0039,
-          0.0157,
+          0.0144,
           15,
           40
         ]
       },
       "mae_rise": {
         "units_earned": [
-          0.0111,
-          0.0299,
-          26,
+          0.008,
+          0.0286,
+          25,
           40
         ],
         "gpa": [
-          0.0441,
-          0.0507,
-          30,
+          0.0528,
+          0.0463,
+          34,
           40
         ],
         "courses_passed": [
-          0.0021,
+          0.0023,
           0.0162,
-          13,
+          14,
           40
         ],
         "courses_failed": [
-          0.0018,
-          0.0153,
-          18,
+          0.0028,
+          0.0147,
+          19,
           40
         ],
         "failed_units": [
-          -0.0015,
-          0.0032,
-          11,
+          -0.0013,
+          0.0034,
+          12,
           40
         ],
         "retakes_pending": [
-          0.0042,
-          0.0102,
+          0.0035,
+          0.0106,
           28,
           40
         ],
@@ -411,38 +411,38 @@
           40
         ],
         "last_load": [
-          0.0018,
-          0.0104,
-          23,
+          0.0016,
+          0.0105,
+          24,
           40
         ],
         "remaining_float": [
-          0.0306,
-          0.0702,
+          0.0348,
+          0.0715,
           10,
           40
         ],
         "critical_done_frac": [
-          0.001,
-          0.0048,
+          0.0006,
+          0.0055,
           19,
           40
         ],
         "dominator_depth": [
-          0.0014,
+          0.0011,
           0.0042,
-          13,
+          12,
           40
         ],
         "blocked_downstream": [
-          -0.0008,
-          0.0117,
-          18,
+          0.0001,
+          0.0118,
+          20,
           40
         ],
         "all structure": [
-          0.0329,
-          0.073,
+          0.0357,
+          0.0741,
           25,
           40
         ]
@@ -539,19 +539,19 @@
           "all structure": 0.0247
         },
         "STAT": {
-          "units_earned": -0.027,
-          "gpa": 0.1116,
-          "courses_passed": -0.0045,
-          "courses_failed": -0.0041,
-          "failed_units": -0.0021,
-          "retakes_pending": 0.0265,
+          "units_earned": 0.0188,
+          "gpa": 0.1573,
+          "courses_passed": 0.003,
+          "courses_failed": -0.0011,
+          "failed_units": 0.0006,
+          "retakes_pending": 0.0034,
           "standing": 0.0,
-          "last_load": -0.0228,
-          "remaining_float": -0.0045,
-          "critical_done_frac": -0.003,
-          "dominator_depth": -0.0042,
-          "blocked_downstream": -0.0014,
-          "all structure": -0.0008
+          "last_load": 0.0087,
+          "remaining_float": -0.0078,
+          "critical_done_frac": 0.004,
+          "dominator_depth": 0.002,
+          "blocked_downstream": 0.0049,
+          "all structure": -0.0006
         },
         "PHYS": {
           "units_earned": 0.0319,
@@ -603,9 +603,9 @@
       "late_rate": 0.112
     },
     "STAT": {
-      "cv_auc": 0.782,
-      "rows": 5476,
-      "late_rate": 0.032
+      "cv_auc": 0.759,
+      "rows": 5908,
+      "late_rate": 0.051
     },
     "PHYS": {
       "cv_auc": 0.756,
@@ -1229,7 +1229,7 @@
       {
         "season": "F",
         "terms_left_min": 2,
-        "risk_now": 0.006,
+        "risk_now": 0.013,
         "load_units": 16,
         "items": [
           {
@@ -1237,7 +1237,7 @@
             "float": 0,
             "unlocks": 1,
             "risk_take": 0.007,
-            "risk_skip": 0.007,
+            "risk_skip": 0.019,
             "sentence": "Take STAT 4610 next term: zero float, unlocks one downstream course. The predicted risk is low either way, but any delay here delays graduation."
           },
           {
@@ -1245,7 +1245,7 @@
             "float": 1,
             "unlocks": 0,
             "risk_take": 0.007,
-            "risk_skip": 0.004,
+            "risk_skip": 0.007,
             "sentence": "Take STAT 1510 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
@@ -1253,24 +1253,24 @@
             "float": 1,
             "unlocks": 0,
             "risk_take": 0.007,
-            "risk_skip": 0.007,
+            "risk_skip": 0.008,
             "sentence": "Take STAT 3530 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
-          },
-          {
-            "course": "STAT 3800",
-            "float": 1,
-            "unlocks": 0,
-            "risk_take": 0.007,
-            "risk_skip": 0.004,
-            "sentence": "Take STAT 3800 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "STAT 4770",
             "float": 1,
             "unlocks": 0,
             "risk_take": 0.007,
-            "risk_skip": 0.004,
+            "risk_skip": 0.007,
             "sentence": "Take STAT 4770 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
+          },
+          {
+            "course": "STAT 5710",
+            "float": 1,
+            "unlocks": 0,
+            "risk_take": 0.007,
+            "risk_skip": 0.012,
+            "sentence": "Take STAT 5710 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],
         "student": "on track after two terms",
@@ -1280,47 +1280,47 @@
       {
         "season": "F",
         "terms_left_min": 2,
-        "risk_now": 0.01,
-        "load_units": 15,
+        "risk_now": 0.013,
+        "load_units": 16,
         "items": [
+          {
+            "course": "STAT 1810",
+            "float": 0,
+            "unlocks": 1,
+            "risk_take": 0.009,
+            "risk_skip": 0.019,
+            "sentence": "Take STAT 1810 next term: zero float, unlocks one downstream course. The predicted risk is low either way, but any delay here delays graduation."
+          },
           {
             "course": "STAT 4610",
             "float": 0,
             "unlocks": 1,
-            "risk_take": 0.005,
-            "risk_skip": 0.009,
+            "risk_take": 0.009,
+            "risk_skip": 0.02,
             "sentence": "Take STAT 4610 next term: zero float, unlocks one downstream course. The predicted risk is low either way, but any delay here delays graduation."
           },
           {
-            "course": "MATH 1151",
+            "course": "STAT 1510",
             "float": 0,
             "unlocks": 0,
-            "risk_take": 0.005,
-            "risk_skip": 0.007,
-            "sentence": "Take MATH 1151 next term: zero float, nothing else depends on it. The predicted risk is low either way, but any delay here delays graduation."
+            "risk_take": 0.009,
+            "risk_skip": 0.008,
+            "sentence": "Take STAT 1510 next term: zero float, nothing else depends on it. The predicted risk is low either way, but any delay here delays graduation."
           },
           {
-            "course": "STAT 1510",
+            "course": "STAT 3530",
             "float": 1,
             "unlocks": 0,
-            "risk_take": 0.005,
-            "risk_skip": 0.005,
-            "sentence": "Take STAT 1510 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
-          },
-          {
-            "course": "STAT 2610",
-            "float": 1,
-            "unlocks": 0,
-            "risk_take": 0.005,
-            "risk_skip": 0.007,
-            "sentence": "Take STAT 2610 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
+            "risk_take": 0.009,
+            "risk_skip": 0.008,
+            "sentence": "Take STAT 3530 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
           },
           {
             "course": "STAT 4770",
             "float": 1,
             "unlocks": 0,
-            "risk_take": 0.005,
-            "risk_skip": 0.005,
+            "risk_take": 0.009,
+            "risk_skip": 0.008,
             "sentence": "Take STAT 4770 next term: can wait one term, nothing else depends on it. Putting it off one term does not change the predicted risk."
           }
         ],

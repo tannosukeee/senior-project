@@ -25,7 +25,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from prereq.graph import build
-from prereq.graph.requirements import link_amounts, mark_electives, parse_table
+from prereq.graph.requirements import link_amounts, mark_counts, mark_electives, parse_table
 
 PROGRAMS = {
     "CS": ("bs-cs.html", "Computer Science"),
@@ -89,7 +89,17 @@ def slug(name):
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
-def read_concentrations(key, page, soup, catalog, general):
+def units_lookup(rows):
+    """code -> the course's minimum units from its catalog row ("(3 units)", "(1-4 units)" counts 1); 0 if none."""
+    out = {}
+    for r in rows:
+        m = re.search(r"(\d+)(?:-\d+)? units?", r.get("hours") or "")
+        if m:
+            out[r["code"]] = int(m.group(1))
+    return lambda c: out.get(c, 0)
+
+
+def read_concentrations(key, page, soup, catalog, general, units=lambda c: 0):
     """Each concentration: key, name, source (page:line of its table) and its groups, with ids. A group with
     the same kind and options as a General Curriculum group takes that group's id."""
     same = {(g["kind"], json.dumps(g["options"])): g["id"] for g in general}
@@ -98,6 +108,7 @@ def read_concentrations(key, page, soup, catalog, general):
         free = []
         groups = parse_table(table, catalog, "concentration", free)
         mark_electives(groups)
+        mark_counts(groups, units)
         used = set()
         for k, g in enumerate(groups):
             gid = same.get((g["kind"], json.dumps(g["options"])))
@@ -134,6 +145,7 @@ def main():
     build.ALIAS.update(build.crosslist_aliases(rows))
     catalog = {r["code"] for r in rows if r["code"] not in build.ALIAS}
     scraped = {r["code"].split()[0] for r in rows}
+    units = units_lookup(rows)
 
     out, missing = {}, Counter()
     for key, (page, name) in PROGRAMS.items():
@@ -147,11 +159,13 @@ def main():
         for k, g in enumerate(groups):
             g["id"] = f"{key}-g{k}"
         mark_electives(groups)
+        mark_counts(groups, units)
         link_amounts(groups, (PAGES / page).as_posix(), free)
         out[key] = {"name": name, "page": page, "catalog_total": catalog_total(page), "groups": groups}
         if free:
             out[key]["free_text"] = free
-        conc = read_concentrations(key, page, soup, catalog, [g for g in groups if g["source"] == "general curriculum"]) \
+        conc = read_concentrations(key, page, soup, catalog, [g for g in groups if g["source"] == "general curriculum"],
+                                   units) \
             if key in CONCENTRATION_MAJORS else []
         if conc:
             gc_table, gc_heading = general_curriculum(soup)

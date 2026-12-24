@@ -845,8 +845,11 @@
             return doneWith(g, usableOptions(g));
         }
 
+        // How many distinct options a group needs: its "count" (STAT-g13, List A: 3 of 10), else 1. As count_of in choice.py.
+        const countOf = g => g.count || 1;
         function doneWith(g, options) {
             if (g.kind === "required") return optionDone(g.options[0]);
+            if (countOf(g) > 1) return options.filter(optionDone).length >= countOf(g);
 
             const [minUnits, maxUnits] = g.units || [0, 0];
             if (minUnits === maxUnits) {
@@ -1198,6 +1201,7 @@
         // Same rule as sticky_option in src/prereq/analysis/choice.py.
         const SWITCH_TERMS = 2;
         function ruleOption(g) {
+            if (countOf(g) > 1) return ruleSet(g).flat();
             const usable = usableOptions(g);
             const known = usable.filter(isKnown);
             let opts = known.length > 0 ? known : usable;
@@ -1210,9 +1214,32 @@
             return prev && !(best.finish <= prev.finish - SWITCH_TERMS) ? prev.opt : best.opt;
         }
 
+        // A group that needs n > 1 distinct options (countOf): the rule applied to a set, kept as a set. Started
+        // options (a course done) come first, the best of them if more than n; the other places go to the best other
+        // options (fewest extra units, then the earliest finish, then catalog order). The set chosen before
+        // (me.plan.rule, options joined by "|") is kept, with the started options in it; only settleChoices switches
+        // it, when the whole plan with the new set ends at least a term earlier (buildPlan, unit cap included).
+        // Not the option finish of ruleOption: it ignores the unit cap, and a set of three often has one option the
+        // cap delays two terms, so the option finish saw a gain the plan never had. In catalog order, so an
+        // unchanged set is stored the same. Same rule as sticky_set in choice.py.
+        function setCandidates(g) {
+            const n = countOf(g), usable = usableOptions(g), known = usable.filter(isKnown);
+            const keyed = (known.length > 0 ? known : usable).map((opt, i) => ({ opt, i, units: extraUnits(opt), finish: finishOfOption(opt) }));
+            const better = (a, b) => a.units !== b.units ? a.units - b.units : a.finish !== b.finish ? (a.finish < b.finish ? -1 : 1) : a.i - b.i;
+            const inOrder = xs => [...xs].sort((a, b) => a.i - b.i).map(k => k.opt);
+            const base = keyed.filter(k => k.opt.some(c => me.courses.includes(c))).sort(better).slice(0, n);
+            const rest = keyed.filter(k => !base.includes(k)).sort(better), room = n - base.length;
+            const before = me.plan && me.plan.rule && me.plan.rule[g.id];
+            const was = new Set(before ? before.split("|") : []), kept = rest.filter(k => was.has(k.opt.join("+"))).slice(0, room);
+            return { pick: inOrder([...base, ...rest.slice(0, room)]), kept: before && kept.length === room ? inOrder([...base, ...kept]) : null };
+        }
+        const setKey = set => set.map(o => o.join("+")).join("|");
+        const ruleSet = g => { const c = setCandidates(g); return c.kept || c.pick; };
+
         // The option the plan takes: the student's own choice for the group if they made one (the
-        // senior-project control), else the rule's.
+        // senior-project control), else the rule's. A group that needs several options: the rule's set, its courses.
         function chosenOption(g) {
+            if (countOf(g) > 1) return ruleOption(g);
             const pick = me.plan && me.plan.choice && me.plan.choice[g.id];
             const own = pick && usableOptions(g).find(o => o.join("+") === pick);
             return own || ruleOption(g);
@@ -1221,11 +1248,25 @@
         // Store the rule's current choice of every open choose-one group in the plan settings (p.rule, next
         // to the student's own picks in p.choice), so the next visit, a term later, keeps it (ruleOption).
         // refresh() calls it with the student's plan settings.
+        // A group that needs several options switches its stored set here only (ruleSet): when the plan with the
+        // rule's new set ends at least a term earlier than with the kept set.
         function settleChoices(p) {
             const rule = {};
             for (const g of REQUIREMENTS.groups)
-                if (g.kind === "choose" && !isElective(g) && !groupDone(g)) rule[g.id] = ruleOption(g).join("+");
+                if (g.kind === "choose" && !isElective(g) && !groupDone(g))
+                    rule[g.id] = countOf(g) > 1 ? setKey(settleSet(g, p, rule)) : ruleOption(g).join("+");
             p.rule = { ...(p.rule || {}), ...rule };
+        }
+        function settleSet(g, p, rule) {
+            const { pick, kept } = setCandidates(g);
+            if (!kept || setKey(kept) === setKey(pick)) return kept || pick;
+            const ends = set => {
+                const saved = me.plan;
+                me.plan = { ...p, rule: { ...(p.rule || {}), ...rule, [g.id]: setKey(set) } };
+                try { const r = buildPlan(me.plan); return r.unscheduled.length ? Infinity : r.terms.length ? r.terms[r.terms.length - 1].seq : -1; }
+                finally { me.plan = saved; }
+            };
+            return ends(pick) <= ends(kept) - 1 ? pick : kept;
         }
 
         // No course counts for two requirement groups. The catalog states it for the elective lists:
@@ -1247,7 +1288,7 @@
                     usable.set(h.id, ok);
                     const done = ok.filter(optionDone);
                     const [minUnits, maxUnits] = h.units || [0, 0];
-                    const counts = h.kind === "choose" && minUnits !== maxUnits ? done : done.slice(0, 1);
+                    const counts = h.kind === "choose" && minUnits !== maxUnits ? done : done.slice(0, countOf(h));
                     if (!doneWith(h, ok) && !isElective(h)) counts.push(chosenOption(h));
                     for (const o of counts) for (const c of o) claimed.add(c);
                 }
@@ -1726,7 +1767,8 @@
             for (const g of groups) {
                 if (elective.has(g.id)) continue;
                 const opts = usableOptions(g).filter(optionDone);
-                const counts = opts.length ? opts.flat() : groupDone(g) ? [] : chosenOption(g);
+                const counts = countOf(g) > 1 ? (groupDone(g) ? opts.slice(0, countOf(g)).flat() : chosenOption(g))
+                    : opts.length ? opts.flat() : groupDone(g) ? [] : chosenOption(g);
                 assigned.set(g.id, [...counts]);
                 counts.forEach(c => used.add(c));
             }

@@ -73,3 +73,28 @@ def test_options_taken_was_made_by_the_current_simulator():
     stored = json.loads(Path("data/processed/options_taken.json").read_text(encoding="utf-8"))["simulator_sha256"]
     assert stored == hashlib.sha256(Path(simulate.__file__).read_bytes()).hexdigest()[:12], \
         "rerun: python -m prereq.analysis.options_taken 1000"
+
+
+def test_a_set_changes_only_after_a_failure():
+    """STAT-g13 needs 3 of List A (fix b). A student's set changes only when the degree with the new set finishes a
+    term earlier (choice.sticky_set, State.degree_finish); with everyone passing it never does, and in the cohort
+    (the first 300 students of the committed run: same seed) every change follows a failed course."""
+    graph = simulate.load_graph(simulate.GRAPH)
+    programs = json.loads(simulate.PROGRAMS.read_text(encoding="utf-8"))
+    rates = json.loads(simulate.PASS_RATES.read_text(encoding="utf-8")) if simulate.PASS_RATES.exists() else {}
+    opts = default_opts(cohort=1000)
+    cur = Curriculum(graph, programs["STAT"], simulate.transition_only(graph))
+    crit = critical_set(cur)
+    det = simulate_student(cur, crit, {}, random.Random(0), {**opts, "base_pass": 0.999999, "ability_sd": 0}, None, -1)
+    assert det["switches"] == {}
+    rng = random.Random(f"{opts['seed']}-STAT-{opts['base_pass']}")
+    changes = 0
+    for i in range(300):
+        states = []
+        simulate_student(cur, crit, rates, rng, opts, None, i, states)
+        for k in range(1, len(states)):
+            a, b = states[k - 1]["prev"].get("STAT-g13"), states[k]["prev"].get("STAT-g13")
+            if a is not None and a != b:
+                changes += 1
+                assert any(c not in states[j + 1]["done"] for j in range(k) for c in states[j]["taken"]), (i, k)
+    assert changes > 0                                  # the case is exercised

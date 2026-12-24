@@ -437,19 +437,21 @@
   {
    "label": "STAT freshman, F 2027",
    "major": "STAT",
-   "terms": 4,
-   "units": 60,
+   "terms": 5,
+   "units": 66,
    "unitsPerTerm": [
     14,
     14,
     16,
-    16
+    16,
+    6
    ],
    "termsList": [
     "Fall 2027: MATH 1264, CSC 1001, CSC 1001L, STAT 1000, STAT 3520",
-    "Spring 2028: STAT 2610, STAT 1810, MATH 1151, STAT 4366",
-    "Fall 2028: STAT 4610, STAT 3530, STAT 3820, STAT 3540, STAT 4460",
-    "Spring 2029: STAT 4620, STAT 3800, MATH 1265, STAT 1510, STAT 4790"
+    "Spring 2028: STAT 2610, MATH 1151, STAT 1810, STAT 4366",
+    "Fall 2028: STAT 4610, STAT 3530, STAT 3820, STAT 1510, STAT 3800",
+    "Spring 2029: STAT 4620, STAT 4750, STAT 3540, STAT 4460, MATH 1265",
+    "Fall 2029: STAT 4740, STAT 4790"
    ],
    "unscheduled": [],
    "chainBound": 4,
@@ -463,7 +465,7 @@
     {
      "id": "STAT-g13",
      "label": "List A",
-     "chosen": "STAT 4790"
+     "chosen": "STAT 4740+STAT 4750+STAT 4790"
     }
    ],
    "outside": [],

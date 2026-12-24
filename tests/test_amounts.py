@@ -165,3 +165,25 @@ def test_free_text_with_units_is_always_reported():
         for t in [*p["tables"], *[c["table"] for c in p["concentrations"]]]:
             texts = [x["text"] for x in t["checks"]]
             assert len(texts) == len(set(texts)), (p["code"], t["table"])
+
+
+def test_only_stat_list_a_needs_several_options():
+    """Fix b: a choice group of equal-unit options whose amount needs several of them gets "count" (mark_counts):
+    STAT-g13, "List A — Select from the following: 9" of 3-unit courses (data/raw/programs/bs-stat.html:569),
+    needs 3. No other group of our 8 majors or their concentrations; the new majors are not marked."""
+    marked = {(c, k, g["id"]): g["count"] for c, k, g in all_groups(load("data/processed/programs.json")) if "count" in g}
+    assert marked == {("STAT", None, "STAT-g13"): 3}
+    assert not any("count" in g for c, k, g in all_groups(load("data/processed/programs_extra.json")))
+
+
+def test_mark_counts_rule():
+    from prereq.graph.requirements import mark_counts
+    units = {"A": 3, "B": 3, "C": 3, "D": 4}.get
+    g = lambda opts, u, **kw: {"kind": "choose", "units": u, "options": opts, **kw}
+    groups = [g([["A"], ["B"], ["C"]], [9, 9]),          # 3 of 3-unit options
+              g([["A"], ["B"]], [9, 9]),                 # needs 3, only 2 options: left as it was
+              g([["A"], ["D"]], [6, 6]),                 # unequal units: left
+              g([["A"], ["B"]], [3, 3]),                 # one option is the amount
+              g([["A"], ["B"], ["C"]], [9, 9], elective=True)]
+    mark_counts(groups, units)
+    assert [x.get("count") for x in groups] == [3, None, None, None, None]
