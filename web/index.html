@@ -2845,7 +2845,8 @@
             const opt = (v, text) => `<option value="${v}"${polyFilter === v ? " selected" : ""}>${text}</option>`;
             const head = `<p class="grey poly-coverage">Polyratings data for ${withData} of ${ids.length} courses in this list`
                 + ` · <a href="${POLYRATINGS.source}" target="_blank" rel="noopener">polyratings.dev</a>`
-                + ` · <a href="${POLYRATINGS.licence_url}" target="_blank" rel="noopener">AGPL-3.0</a></p>`
+                + ` · <a href="${POLYRATINGS.licence_url}" target="_blank" rel="noopener">AGPL-3.0</a>`
+                + ` · <a href="polyratings/NOTICE" target="_blank" rel="noopener">notice</a></p>`
                 + `<label class="check"><input type="checkbox" id="polySort" ${polySort ? "checked" : ""}> Sort by mean reported grade</label>`
                 + ` <label class="check">Show <select id="polyFilter">${opt("", "All courses")}`
                 + ["Easy", "Medium", "Hard"].map(l => opt(l, `${l} by reported grades`)).join("") + `${opt("none", "Not enough data")}</select></label>`;

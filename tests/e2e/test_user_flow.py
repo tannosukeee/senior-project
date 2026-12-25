@@ -13,6 +13,7 @@ context (empty localStorage); web/ is served on a free port.
 import functools
 import http.server
 import json
+import os
 import re
 import threading
 import time
@@ -37,6 +38,10 @@ def cases():
 
 @pytest.fixture(scope="module")
 def server():
+    # E2E_BASE_URL: test a page served elsewhere, e.g. a copy of web/ under /senior-project/ as GitHub Pages serves it
+    if os.environ.get("E2E_BASE_URL"):
+        yield os.environ["E2E_BASE_URL"].rstrip("/")
+        return
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a):
             pass
@@ -497,7 +502,10 @@ def test_polyratings_lines_and_coverage(page, server):
     assert coverage.startswith(f"Polyratings data for {n} of {len(rows)} courses in this list")
     assert page.get_attribute("#panel .poly-coverage a[href='https://polyratings.dev']", "href")
     assert page.inner_text("#panel .poly-coverage a[href$='/LICENSE']") == "AGPL-3.0"
-    assert not page.is_checked("#polySort")                                  # off by default
+    notice = page.eval_on_selector("#panel .poly-coverage a[href='polyratings/NOTICE']", "a => a.href")
+    for url in (notice, notice.replace("/NOTICE", "/LICENSE")):              # served from web/, as on Pages
+        assert page.request.get(url).status == 200, url
+    assert not page.is_checked("#polySort")                                 # off by default
     page.watch.check()
 
 

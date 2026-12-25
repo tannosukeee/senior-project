@@ -801,3 +801,14 @@ def test_planner_cutoff_boundaries():
     values = [up, math.nextafter(up, 0), lo, math.nextafter(lo, 0)]
     assert node_labels(values)["labels"] == ["Easy", "Medium", "Medium", "Hard"]
     assert [P.grade_label(v) for v in values] == ["Easy", "Medium", "Medium", "Hard"]
+
+
+def test_the_notice_and_licence_are_served_with_the_planner():
+    """GitHub Pages serves web/ only, so the NOTICE and LICENSE go with polyratings_data.js (web/polyratings/), and
+    the Electives coverage line links the NOTICE (web/index.html, electivesSection)."""
+    web = ROOT / P.OUT_WEB_DIR
+    assert (web / "LICENSE").read_bytes() == (ROOT / P.OUT_DIR / "LICENSE").read_bytes()
+    notice = (web / "NOTICE").read_text(encoding="utf-8")
+    assert notice == P.WEB_NOTICE and "polyratings_data.js" in notice and P.SHA in notice
+    assert notice.split("\n", 1)[1] == P.NOTICE.split("\n", 1)[1]               # only the first line differs
+    assert 'href="polyratings/NOTICE"' in (ROOT / "web/index.html").read_text(encoding="utf-8")

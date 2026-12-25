@@ -637,7 +637,7 @@ changed in.
   `test_the_patch_never_changes_a_course_of_todays_graph`). The planner loads the extra graph and a new
   major's own `programs/<code>.js` only when that major is chosen (`web/index.html:619`,
   `window.EXTRA_MAJOR = { code, want }`) and then applies the patch (`:645`, `edges_remove`). Our 8 majors
-  never load it (`tests/e2e/test_user_flow.py:374`, `test_our_majors_never_load_the_extra_graph`). For a
+  never load it (`tests/e2e/test_user_flow.py:379`, `test_our_majors_never_load_the_extra_graph`). For a
   new major, the forward pass can therefore use a branch our 8 majors cannot (Aerospace's ENGR 2212, see (c),
   "Negative float").
 - **New majors: planner only.** Dominance is off (no "Bottleneck" in the course panel), auto-fill electives
