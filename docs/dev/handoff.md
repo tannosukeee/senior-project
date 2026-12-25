@@ -1,9 +1,29 @@
 # Handoff
 
-State after the 19 missing subjects were scraped and corequisites and "<Name> major" prerequisites were added
-(branch `missing-subjects`, from `main` after the concentrations work and the either/or branch rule). Every
-limitation, with sources, is in `docs/report/limitations.md`; this page only says where things are and how to
-rerun them.
+State of `main` after the fixes made since the reports (tag `report-2026-12-18`; fixes 0, a, b, c and d, below)
+and the GitHub Pages deployment. Every limitation, with sources, is in `docs/report/limitations.md`; this page
+only says where things are and how to rerun them.
+
+## Fixes since the report
+
+`docs/report/changes_since_report.md` describes each fix and lists every number that differs from the tag:
+
+- **Fix 0:** `options_taken.json` regenerated with the current simulator hash; `tests/test_simulate.py` checks it.
+- **Fix a:** a "Select from the following: N" amount is kept on the groups it covers (`tests/test_amounts.py`).
+- **Fix b:** STAT-g13 (List A) needs three courses (`count: 3`), planned as one set (`choice.sticky_set` in
+  Python, `ruleSet` and `settleChoices` in the planner).
+- **Fix c:** EE's two concentrations are read, with their footnote rules (EE-r6 to EE-r11).
+- **Fix d:** units on a section header row are kept as the amount of the section's groups (Biochemistry,
+  Chemistry).
+
+## Deployment
+
+`.github/workflows/pages.yml` deploys `web/` (and nothing else) to GitHub Pages on every push to `main` and on
+manual dispatch: https://tannosukeee.github.io/senior-project/. Settings > Pages > Source must be "GitHub
+Actions". The page loads only files inside `web/`, by relative path, so it works under the `/senior-project/`
+subpath; `data/raw/` is not served. `prereq.analysis.polyratings` also writes `web/polyratings/LICENSE` and
+`NOTICE`, linked from the Electives section. To run the browser test against a server that serves `web/` under
+a subpath, set `E2E_BASE_URL` (for example `http://127.0.0.1:8000/senior-project`).
 
 ## Rules shared by the planner and the analyses
 
@@ -30,18 +50,19 @@ Every analysis reads the graph through `choice.load_graph`, never with `json.loa
 
 ## Concentrations (planner only)
 
-- **Data.** `prereq.graph.programs` reads the concentration tables of CS (5), CPE (6) and ME (4) into
+- **Data.** `prereq.graph.programs` reads the concentration tables of CS (5), CPE (6), ME (4) and EE (2) into
   `programs.json` `<major>.concentrations` (`key`, `name`, `source` = page:line of the table, `groups`) and
   the General Curriculum heading into `<major>.general_curriculum`. `<major>.groups` is unchanged: core +
-  General Curriculum, which every analysis reads, so no analysis number changes. EE's two concentrations are
-  not read (`CONCENTRATION_MAJORS` in `src/prereq/graph/programs.py`).
+  General Curriculum, which every analysis reads, so no analysis number changes. EE's two (Electronics,
+  Controls, and Communications; Power) are read since fix c (`CONCENTRATION_MAJORS` in
+  `src/prereq/graph/programs.py`), with their footnote rules EE-r6 to EE-r11 in `elective_fill.json`.
 - **Ids.** A concentration group with the same kind and options as a General Curriculum group takes its id
   (CPE-g25, CPE-g26, CPE-g27; ME-g29 to ME-g32), so the senior project the CPE and ME concentrations repeat is
   one group, not two, and the student's choice in it carries over. Other ids are `<major>-<key>-g<k>`.
 - **Export.** `prereq.web.export_programs` adds `general_curriculum` and `concentrations` (each with its own
   dominance, computed on the core + concentration groups) to `web/programs_data.js`. With the 19 new
   subjects in the graph it takes about 13 minutes (23 analyses).
-- **Planner.** "Concentration" control under Major, shown for CS, CPE and ME, default "General Curriculum";
+- **Planner.** "Concentration" control under Major, shown for CS, CPE, ME and EE, default "General Curriculum";
   saved as `me.concentration`, cleared when the major changes; changing it reloads the page, as the major
   does. The bootstrap script swaps the General Curriculum groups for the concentration's groups and uses
   its dominance; an unknown key falls back to the General Curriculum.
@@ -162,7 +183,7 @@ Every analysis reads the graph through `choice.load_graph`, never with `json.loa
 - **Cases.** `node scripts/planner_cases_electives.mjs` -> `data/processed/planner_cases_electives.json` (CS,
   CS AI and ML, EE, MATH, STAT; Fall 2027 freshman, cap 16; `ge` per case). `tests/test_elective_fill.py` checks them against
   graph.json and the catalog, and that both files match a fresh run.
-- **Open.** Free-text lists are notes, not filled; MATH is General track only; STAT-g13 stays one course;
+- **Open.** Free-text lists are notes, not filled; MATH is General track only; STAT-g13 is three courses (`count: 3`, fix b);
   a suggestion's unparsed corequisite counts as not met (`coreqMet`; required courses keep "met"). See `docs/report/limitations.md`, section (a).
 
 ## Flowchart check (branch `evaluation`)
@@ -241,8 +262,8 @@ CPE Embedded Systems freshman (these two record `concentration`).
 - GE and technical electives are not scheduled; the plan holds 47.5-70.3% of the catalog's degree units.
 - Terms left is a lower bound (every course offered every term, no failures).
 - Catalog order is the final tie-break between options.
-- SE-g13 is flagged as an elective although it asks for one course; STAT-g13 needs three courses but is
-  planned as one.
+- SE-g13 is flagged as an elective although it asks for one course. (STAT-g13 is now planned as three
+  courses, fix b.)
 - Consent of instructor is not modelled beyond the senior-standing assumption.
 - `q2s.json` key order changes between runs.
 - Simulation parameters (pass rates, loads) are assumptions, not fitted; every model is evaluated on
@@ -250,7 +271,7 @@ CPE Embedded Systems freshman (these two record `concentration`).
 - The GNN decision rule uses AUC only.
 - The planner has no AP input, so it never suggests MATH 1263 Bridge Calculus II, meant for a 4 or 5 on AP
   Calculus BC.
-- Concentrations: planner only; EE's two are not read; a concentration's free course ("& Select any ...
+- Concentrations: planner only (EE's two are read since fix c); a concentration's free course ("& Select any ...
   course") is not scheduled.
 - GE-area prerequisites count as met; GE courses in subjects with no catalog page (HIST, SOC, ...) are not
   in the course picker.
@@ -260,8 +281,8 @@ CPE Embedded Systems freshman (these two record `concentration`).
 
 ## Planned next steps
 
-1. **Concentrations, what is left.** Done for CS, CPE and ME in the planner (above). Open: EE's two
-   concentrations; whether the analyses should run per concentration (they keep the General Curriculum).
+1. **Concentrations, what is left.** Done for CS, CPE, ME and EE (fix c) in the planner (above). Open:
+   whether the analyses should run per concentration (they keep the General Curriculum).
 2. **Subjects with no nodes: done** (December 2026, above), and "<Name> major" prerequisites. Open: the
    quarter-2025 pages of the new subjects, so the quarter picker lists their old codes. Bundling "concurrent"
    courses in the simulation: done (`tests/test_concurrent.py`).

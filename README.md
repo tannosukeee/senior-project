@@ -5,7 +5,7 @@ A course planner for Cal Poly San Luis Obispo bachelor's programs, built from th
 taken through the planner's own rules, late-graduation prediction, and checks of the plans against the
 catalog and against example flowcharts.
 
-**Live planner:** https://tannosukeee.github.io/senior-project/ (to be confirmed after the first deploy of
+**Live planner:** https://tannosukeee.github.io/senior-project/ (deployed from `web/` by
 `.github/workflows/pages.yml`).
 
 ## What the planner does
@@ -138,6 +138,7 @@ docs/report/    results, limitations, changes since the report
 docs/dev/       handoff notes; docs/decisions/, docs/weekly/
 tests/          pytest suite; tests/e2e/ browser tests
 .github/workflows/pages.yml   deploys web/ to GitHub Pages
+LICENSE       MIT License, for the code (see Licences)
 ```
 
 Only `web/` is published. Nothing under `data/raw/` is served.
@@ -159,7 +160,22 @@ Only `web/` is published. Nothing under `data/raw/` is served.
 - **Photo** on the about page: "Frank E. Pilling Building, exterior, Cal Poly SLO (September 2018) 1.jpg" by
   Stilfehler, CC BY-SA 4.0, modified (duotone).
 
-The repository has no licence file for its own code.
+## Licences
+
+- **Code:** the code in this repository is under the MIT License (`LICENSE`).
+- **Polyratings data:** `data/processed/polyratings/`, `web/polyratings_data.js` and `web/polyratings/` are
+  derived from the Polyratings data dump and remain under AGPL-3.0, with their own `LICENSE` and `NOTICE`
+  (`data/processed/polyratings/LICENSE` and `NOTICE`; served as `web/polyratings/LICENSE` and `NOTICE`).
+  Anyone who republishes the planner with that data must follow the AGPL for it.
+- **Fonts:** Barlow Condensed (Copyright 2017 The Barlow Project Authors) and Source Sans 3 (© 2023 Adobe),
+  SIL Open Font License 1.1 (`web/fonts/OFL-barlow-condensed.txt`, `web/fonts/OFL.txt`).
+- **Photo:** `web/img/pilling-building-duotone.jpg` and `-800.jpg`, "Frank E. Pilling Building, exterior,
+  Cal Poly SLO (September 2018) 1.jpg" by Stilfehler
+  (https://commons.wikimedia.org/wiki/File:Frank_E._Pilling_Building,_exterior,_Cal_Poly_SLO_(September_2018)_1.jpg),
+  CC BY-SA 4.0, modified (duotone); credited in `web/about.html`.
+- **Cal Poly catalog pages:** `data/raw/` holds Cal Poly's catalog pages (and the flowchart transcriptions and
+  mapping documents), kept for reproducibility and not covered by the MIT License. The repository records no
+  licence for them.
 
 ## Limitations
 
